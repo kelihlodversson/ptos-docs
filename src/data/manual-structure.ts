@@ -4,6 +4,7 @@ import { cuisGroupPath, cuisGroups } from './cuis-calls';
 
 export const historicalPath = (language: Edition, slug: string) => `/historical/${language}/${slug}/`;
 export const elfEntryPath = '/os-variants/ptos/elf-entry/';
+export const externalFilesystemsPath = '/subsystems/gemdos/support-for-alternative-file-systems/';
 export const systemVariablesPath = '/subsystems/bios/the-system-variables/';
 export const cookieJarPath = '/subsystems/bios/cookie-jar/';
 export const cookieKeysPath = historicalPath('en', 'cookie-and-xbra-list');

@@ -1,7 +1,9 @@
 ---
 import SourceList from './SourceList.astro';
+import TableScroll from './TableScroll.astro';
 import type { Source } from '../data/catalog';
 import { pollPath } from '../data/polling';
+import { externalFilesystemsPath } from '../data/manual-structure';
 
 interface Props { slug: 'fpoll' | 'fselect' | 'fcntl' }
 const { slug } = Astro.props;
@@ -10,7 +12,8 @@ const sources: Source[] = [
   ['ptos', 'bdos/bdosmain.c', 'GEMDOS dispatch'],
   ...(control ? [
     ['ptos', 'bdos/fsclose.c', 'Descriptor lookup and F_GETFL behavior'],
-    ['ptos', 'doc/open-file-description-audit.md', 'Open-file description and close semantics'],
+    ['ptos', 'fs/xfs_namespace.c', 'XFS command validation and user copy'],
+    ['ptos', 'doc/xfs-source-compatibility.txt', 'XFS file controls and ownership'],
   ] satisfies Source[] : [
     ['ptos', 'doc/fpoll-time64.txt', 'Legacy polling behavior and build requirements'],
     ['libcmini', 'include/mint/mintbind.h', '68k macros and ARM and x32 declarations'],
@@ -28,8 +31,29 @@ const sources: Source[] = [
       with command value <code>3</code>. The <code>arg</code> slot is ignored. The result is the open access mode
       <code>0</code> for read-only, <code>1</code> for write-only or <code>2</code> for read/write. BIOS device handles
       report <code>2</code>. Invalid descriptors return a negative lookup error such as <code>EIHNDL</code>.</p>
-    <p>Other commands return <code>EINVFN</code>. The internal PFS <code>ioctl</code> callback is a kernel interface.
-      For native readiness, use <a href={pollPath}>Fpoll_time64</a>.</p>
+    <h3 id="ptos-xfs-controls" class="prm-section-heading">Driver-specific XFS commands</h3>
+    <p>With <code>CONF_WITH_XFS</code> and <code>CONF_WITH_USER_ASPACE</code>, other commands can be dispatched on an open
+      XFS file. The driver’s <code>ioctl_spec</code> callback declares support and defines how to interpret <code>arg</code>
+      before the kernel accesses caller memory. Unsupported commands return <code>EINVFN</code>.</p>
+    <TableScroll label="XFS file control argument kinds">
+      <table class="prm-rule-table">
+        <caption>XFS file control argument kinds</caption>
+        <thead><tr><th scope="col">Kind</th><th scope="col">Driver receives</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>XFS_IOCTL_NONE</code></th><td>A null pointer and size zero. <code>arg</code> is ignored.</td></tr>
+          <tr><th scope="row"><code>XFS_IOCTL_SCALAR</code></th><td>The address of a kernel <code>ULONG</code> with the 32-bit argument value.</td></tr>
+          <tr><th scope="row"><code>XFS_IOCTL_IN</code></th><td>A checked copy of the caller’s input buffer.</td></tr>
+          <tr><th scope="row"><code>XFS_IOCTL_OUT</code></th><td>A zeroed kernel buffer for output.</td></tr>
+          <tr><th scope="row"><code>XFS_IOCTL_INOUT</code></th><td>A checked copy of the caller’s buffer, used for input and output.</td></tr>
+        </tbody>
+      </table>
+    </TableScroll>
+    <p>The command specification uses size zero for <code>NONE</code> and <code>SCALAR</code> and a nonzero byte count
+      for the buffer kinds. Output is copied back after a nonnegative driver result. If the writable backing is revoked
+      during the call, <code>Fcntl</code> returns <code>EIMBA</code>. A driver can already have changed device state when
+      copyout fails. File controls preserve the shared file position.</p>
+    <p><a href={externalFilesystemsPath + '#xfs-file-semantics'}>XFS open files and driver callbacks</a> ·
+      <a href={pollPath}>Fpoll_time64</a></p>
   </> : <>
     {slug === 'fpoll' ? <>
       <p><code>Fpoll</code> uses the eight-byte <code>POLLFD</code> record and a signed 32-bit timeout in milliseconds.
