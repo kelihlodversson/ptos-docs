@@ -301,6 +301,10 @@ Address%=Gemdos(&H4B,W:mode%,L:name%,L:cmdline%,L:env)
 <template data-part="68k-note">
 <p>Non-MMU 68k keeps its classic staged modes, with 104 and 106 refused. On eligible MMU builds, modes 4 and 104 use the shared-VM PRG path.
           On MMU builds, mode 200 is available with classic PRG or ELF loading, including PRG-only builds. The replacement format determines the startup ABI.</p>
+<p>On signal-enabled kernels, replacement preserves the THREAD mask and ignored dispositions and resets caught dispositions.
+  Ordinary inherited file descriptions remain open. On CUIS builds, committed replacement retires the previous image’s
+  <a href="/reference/cuis-endpoint-fd/">private endpoint descriptors</a>.
+  See <a href="/subsystems/gemdos/signals/#ptos-signals">pTOS signals</a> for inheritance and delivery.</p>
 </template>
 
 <template data-part="section">

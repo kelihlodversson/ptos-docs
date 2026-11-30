@@ -15,6 +15,27 @@
       "opcode": 291,
       "args": []
     }
+  },
+  "notes": {
+    "id": "ptos-signals",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "include/mintsignal.h",
+        "GEMDOS selectors and signal ABI"
+      ],
+      [
+        "ptos",
+        "bdos/ksignal.c",
+        "Signal dispositions, masks and delivery"
+      ],
+      [
+        "ptos",
+        "tests/pclone/signals.h",
+        "Native signal regression"
+      ]
+    ]
   }
 }
 -->
@@ -72,6 +93,11 @@ As of the first in MultiTOS integrated MiNT version 1.04, and
 <a href="/subsystems/gemdos/process-functions/psigpending/bindings-for-psigpending/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigblock/">Psigblock</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigsetmask/">Psigsetmask</a> &nbsp; <a href="/subsystems/gemdos/signals/">Signals</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>Returns the intersection of the calling THREAD’s blocked mask and the pending bits held by that THREAD or its PROCESS. Querying the mask does not dequeue signals.</p>
+<p>See <a href="/subsystems/gemdos/signals/#ptos-signals">pTOS signals</a> for target requirements and the signal ABI.</p>
 </template>
 
 <template data-part="assembly">

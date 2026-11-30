@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
-import { cuisGroupPath, cuisGroups, cuisPath } from './src/data/cuis-calls.ts';
+import { cuisGroupPath, cuisGroups, cuisPath, cuisPollPath, retiredCuisSelectors } from './src/data/cuis-calls.ts';
 
 const contentDirectory = fileURLToPath(new URL('./content/', import.meta.url));
 
@@ -26,6 +26,8 @@ export default defineConfig({
     '/abi/cuis/': cuisPath,
     '/subsystems/aes/cuis/': cuisPath,
     ...Object.fromEntries(cuisGroups.map(({ slug }) => [`/subsystems/aes/cuis/${slug}/`, cuisGroupPath(slug)])),
+    ...Object.fromEntries(Object.keys(retiredCuisSelectors).map(name =>
+      [`/reference/${name.toLowerCase().replaceAll('_', '-')}/`, cuisPollPath])),
     '/abi/elf-entry/': '/os-variants/ptos/elf-entry/',
     '/historical/': '/sources/',
     '/subsystems/bios/about-the-bios/': '/subsystems/bios/',

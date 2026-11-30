@@ -8,7 +8,8 @@
   "description": [
     "Creates a distinct PROCESS and PID with a private copy-on-write address space and user stack. It inherits open file bindings with shared file positions, current directories, DTA and search state, environment and limits.",
     "A shared-root or multithreaded caller receives EACCDN. The native caller needs a managed scheduler anchor and an admitted user-return context.",
-    "The calling parent THREAD resumes only after the exact child completes or commits Pexec(200) in the same PROCESS. Failed replacement or another child’s exit leaves it suspended. Ordinary private child writes are isolated from the parent."
+    "The calling parent THREAD resumes only after the exact child completes or commits Pexec(200) in the same PROCESS. Failed replacement or another child’s exit leaves it suspended. Ordinary private child writes are isolated from the parent.",
+    "On signal-enabled builds, the child inherits the caller’s mask and dispositions and starts with no pending signals."
   ],
   "result": "Parent receives the child PID, child receives zero, and failure returns a negative GEMDOS error.",
   "config": "CONF_WITH_FORK defaults on for eligible MMU builds with eager allocation or demand paging and requires CONF_WITH_EXEC_REPLACE. The saved-return path admits x32 with default segments and no FS/GS bases, ARMv7 A32 with idle VFP, or a 68040 format-0 trap frame with idle FPU on a stack-ABI build. Classic 68k ROM-window builds, fastcall builds and unsupported CPU return contexts return EINVFN.",
@@ -63,6 +64,11 @@
       "paratos",
       "host/ptos/dispatch.c",
       "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "ptos",
+      "doc/mint-signals.txt",
+      "Signal inheritance and wait semantics"
     ]
   ],
   "related": [

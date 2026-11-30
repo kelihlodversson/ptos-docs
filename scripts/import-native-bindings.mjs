@@ -32,6 +32,10 @@ for (const [symbol, args] of [
   gemdos[pollNumbers[symbol]] = { args, config: 'CONF_WITH_FPOLL_TIME64', source: 'bdos/bdosmain.c' };
 }
 
+const { GEMDOS_FPIPE } = defineNumbers(source('include/fpipe.h'));
+assert.match(dispatch, /#if CONF_WITH_FPIPE\s+if \(fn == GEMDOS_FPIPE\)\s+return xfpipe\(POLL_ARG\(1\)\);/);
+gemdos[GEMDOS_FPIPE] = { args: 'P', config: 'CONF_WITH_FPIPE', source: 'bdos/bdosmain.c' };
+
 const mint = source('bdos/mintproc.c');
 const mintNumbers = defineNumbers(source('bdos/mintproc.h'));
 const mintArgs = {
@@ -43,6 +47,16 @@ for (const [name, args] of Object.entries(mintArgs)) {
   assert.ok(symbol in mintNumbers && mint.includes('case ' + symbol + ':'), symbol);
   gemdos[mintNumbers[symbol]] = { args, config: 'CONF_WITH_KPROC', source: 'bdos/mintproc.c' };
 }
+const signalNumbers = defineNumbers(source('include/mintsignal.h'));
+for (const [name, args] of Object.entries({
+  PKILL: 'WW', PSIGNAL: 'WP', PSIGACTION: 'WPP', PSIGBLOCK: 'L', PSIGSETMASK: 'L',
+  PSIGPAUSE: 'L', PSIGRETURN: '', PSIGPENDING: '', PAUSE: '',
+})) {
+  const symbol = 'GEMDOS_' + name;
+  assert.ok(symbol in signalNumbers && mint.includes('case ' + symbol + ':'), symbol);
+  gemdos[signalNumbers[symbol]] = { args, config: 'CONF_WITH_SIGNALS', source: 'bdos/mintproc.c' };
+}
+
 const extendedNumbers = defineNumbers([dispatch, source('bdos/fs.h'), source('bdos/ssystem.h'), source('include/shutdown.h')].join('\n'));
 for (const [name, args, config] of [
   ['SUPER', 'L', undefined], ['PSETLIMIT', 'WL', 'CONF_WITH_USER_ASPACE'],

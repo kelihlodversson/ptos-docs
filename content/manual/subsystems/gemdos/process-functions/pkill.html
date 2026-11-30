@@ -24,6 +24,32 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-signals",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "include/mintsignal.h",
+        "GEMDOS selectors and signal ABI"
+      ],
+      [
+        "ptos",
+        "bdos/ksignal.c",
+        "Signal dispositions, masks and delivery"
+      ],
+      [
+        "ptos",
+        "tests/pclone/signals.h",
+        "Native signal regression"
+      ],
+      [
+        "ptos",
+        "bdos/kproc.c",
+        "PID and job-control policy"
+      ]
+    ]
   }
 }
 -->
@@ -135,6 +161,11 @@ As of the first in MultiTOS integrated MiNT version 1.04 and
 <a href="/subsystems/gemdos/process-functions/pkill/bindings-for-pkill/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psetpgrp/">Psetpgrp</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a> &nbsp; <a href="/subsystems/gemdos/signals/">Signals</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>A positive PID targets an executing managed PROCESS. PID zero targets the caller’s PROCESS. A negative PID selects the singleton group with that absolute PID, so −1 selects group 1. Signal zero checks for an eligible target. pTOS returns <code>E_OK</code> on success, <code>EFILNF</code> when the target is missing or ineligible, <code>ERANGE</code> for a signal number outside 0–31, and <code>EINVFN</code> for stop or continue signals. The current credential domain contains UID 0 only.</p>
+<p>See <a href="/subsystems/gemdos/signals/#ptos-signals">pTOS signals</a> for target requirements and the signal ABI.</p>
 </template>
 
 <template data-part="assembly">

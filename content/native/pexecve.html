@@ -31,7 +31,8 @@
     "Native ELF programs receive argc, argv, envp and auxv on the initial stack. A binfmt redirect prepends the interpreter name, its options and the program path to the original operands after argv[0]. The requested path remains the executable identity.",
     "Pexecve selects ordinary program startup. To request the accessory role from GEM on x32, use shel_write or shel_writeve with SWM_LAUNCHACC.",
     "A 68k PRG receives a basepage. An empty argv[0] and operands without spaces, quote characters or empty strings can use a classic counted tail of at most 126 bytes. Other representable vectors use tail marker 127 and an extended ARGV block. An empty argv vector, an empty envp entry, a variable starting with ARGV= or a compatibility block exceeding 32,766 bytes returns ERANGE for PRG startup. A zero-entry environment vector is valid.",
-    "The libcmini Pexecve wrapper on m68k falls back to the same Pexec mode using extended ARGV when the trap returns EINVFN. libcmini also exposes POSIX execve(), which uses mode 200 and returns −1 with errno on failure."
+    "The libcmini Pexecve wrapper on m68k falls back to the same Pexec mode using extended ARGV when the trap returns EINVFN. libcmini also exposes POSIX execve(), which uses mode 200 and returns −1 with errno on failure.",
+    "A managed child inherits the caller’s signal mask and ignored dispositions on signal-enabled kernels."
   ],
   "modes": [
     [
@@ -120,6 +121,11 @@
       "ptos",
       "bdos/Kconfig",
       "Configuration gates"
+    ],
+    [
+      "ptos",
+      "doc/mint-signals.txt",
+      "Signal inheritance and wait semantics"
     ]
   ],
   "related": [

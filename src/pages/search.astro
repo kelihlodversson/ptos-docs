@@ -1,6 +1,7 @@
 ---
 import Layout from '../components/Layout.astro';
 import CatalogList from '../components/CatalogList.astro';
+import { cuisPollPath } from '../data/cuis-calls';
 import { catalog } from '../data/catalog';
 import { manualArticles } from '../data/manual-routes';
 import { chapters, location } from '../data/manual-structure';
@@ -16,7 +17,10 @@ const sections = manualArticles.flatMap(({ page, href }) => {
     name: page.title, description: '', subsystem: chapter?.name ?? '', group: section?.name ?? chapter?.name ?? '', href,
   }];
 });
-const index = [...catalog, ...[...topics.values()].filter(topic => !catalogHrefs.has(topic.href)), ...sections];
+const index = [...catalog, ...[...topics.values()].filter(topic => !catalogHrefs.has(topic.href)), ...sections, {
+  name: 'Pollable CUIS endpoints', description: 'GEMDOS descriptor protocol and wait record layouts', subsystem: 'CUIS',
+  group: 'Input and waits', href: cuisPollPath,
+}];
 ---
 <Layout title="Search" description="Search the pTOS Programmer’s Reference Manual by symbol, operation or section title.">
   <header class="directory-head"><h1>Search</h1></header>

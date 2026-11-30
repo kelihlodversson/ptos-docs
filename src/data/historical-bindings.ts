@@ -142,6 +142,10 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
       'Compatibility stub. Returns zero and leaves the caller in user mode.',
       'Kompatibilitätsstub. Liefert null und lässt den Aufrufer im Benutzermodus.'));
     const config = entry.config && requires(entry.config);
+    const signalBackend = entry.config === 'CONF_WITH_SIGNALS'
+      ? { '68k': 'Requires an admitted 68040 MMU trap frame and the supported FPU backend.',
+          arm: 'Requires ARMv7 in A32 state.', x32: 'Requires a managed x32 user thread.' }[cpu]
+      : undefined;
     const notes: Record<string, string> = {
       dgetcwd: t('Returns ERANGE if the current directory path does not fit in the buffer.',
         'Liefert ERANGE, wenn der Pfad des aktuellen Verzeichnisses nicht in den Puffer passt.'),
@@ -149,6 +153,7 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
         'Prüft nur den aktuellen Adressraum. Ist der Flags-Zeiger nicht null, wird dort ein 32-Bit-Nullwert abgelegt.'),
     };
     const limitations: Record<string, string> = {
+      fpipe: 'Requires XFS and native descriptor polling. Other builds return EINVFN.',
       fcntl: t('Supports F_GETFL (3). With CONF_WITH_XFS, additional commands depend on the open file’s driver.',
         'Unterstützt F_GETFL (3). Mit CONF_WITH_XFS hängen weitere Befehle vom Treiber der geöffneten Datei ab.'),
       super: t('Switching to supervisor mode requires a single address space. Otherwise Super(1) reports user mode and attempts to switch return EACCDN.',
@@ -166,7 +171,7 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
     };
     const args = cpu === '68k' ? [] : [...entry.args].map((type, index): Register =>
       [argumentRegisters[cpu][index], `${t('Argument', 'Argument')} ${index + 1} · ${types[type]}`]);
-    return trap(entry.source ?? 'bdos/bdosmain.c', args, [config, limitations[name]].filter(Boolean).join(' '), notes[name]);
+    return trap(entry.source ?? 'bdos/bdosmain.c', args, [config, signalBackend, limitations[name]].filter(Boolean).join(' '), notes[name]);
   }
 
   if (page.subsystem === 'BIOS' || page.subsystem === 'XBIOS') {

@@ -82,6 +82,8 @@ node scripts/import-native-bindings.mjs .upstream/pTOS
 node scripts/import-native-bindings.mjs .upstream/pTOS --check
 ```
 
+The upstream validator uses a host C compiler (`cc`) to verify the documented wire record sizes and offsets against the pinned headers.
+
 The native binding inventory reads dispatch tables, libaes exports and the
 x32 VDI client at the pinned pTOS commit. To refresh the pin, review the
 changes on `origin/master`, set `ptos.revision` to the reviewed commit, and

@@ -15,6 +15,27 @@
       "opcode": 289,
       "args": []
     }
+  },
+  "notes": {
+    "id": "ptos-signals",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "include/mintsignal.h",
+        "GEMDOS selectors and signal ABI"
+      ],
+      [
+        "ptos",
+        "bdos/ksignal.c",
+        "Signal dispositions, masks and delivery"
+      ],
+      [
+        "ptos",
+        "tests/pclone/signals.h",
+        "Native signal regression"
+      ]
+    ]
   }
 }
 -->
@@ -74,6 +95,11 @@ As of the first in MultiTOS integrated MiNT version 1.04 and
 <a href="/subsystems/gemdos/signals/">Signals</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>Waits under the calling THREAD’s current mask until an eligible signal is pending. A caught signal runs at the syscall return checkpoint. The raw call succeeds with <code>E_OK</code> when it wakes for a signal. The libcmini binding has a void return type.</p>
+<p>See <a href="/subsystems/gemdos/signals/#ptos-signals">pTOS signals</a> for target requirements and the signal ABI.</p>
 </template>
 
 <template data-part="assembly">

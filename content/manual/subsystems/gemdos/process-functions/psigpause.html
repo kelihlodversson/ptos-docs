@@ -20,6 +20,27 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-signals",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "include/mintsignal.h",
+        "GEMDOS selectors and signal ABI"
+      ],
+      [
+        "ptos",
+        "bdos/ksignal.c",
+        "Signal dispositions, masks and delivery"
+      ],
+      [
+        "ptos",
+        "tests/pclone/signals.h",
+        "Native signal regression"
+      ]
+    ]
   }
 }
 -->
@@ -86,6 +107,11 @@ exists, and MagiC as of Version 4.50.
 <a href="/subsystems/gemdos/process-functions/psigpause/bindings-for-psigpause/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/pause/">Pause</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigblock/">Psigblock</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigsetmask/">Psigsetmask</a> &nbsp; <a href="/subsystems/gemdos/signals/">Signals</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>Waits using the supplied temporary THREAD mask. Delivery selects a signal using that temporary mask and restores the preceding mask when the handler returns. The raw call succeeds with <code>E_OK</code> when it wakes for a signal. The libcmini binding has a void return type.</p>
+<p>See <a href="/subsystems/gemdos/signals/#ptos-signals">pTOS signals</a> for target requirements and the signal ABI.</p>
 </template>
 
 <template data-part="assembly">
