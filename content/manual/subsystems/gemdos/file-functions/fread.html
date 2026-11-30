@@ -28,6 +28,17 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-pipe",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "fs/pipe_xfs.c",
+        "pTOS pipe transfer behavior"
+      ]
+    ]
   }
 }
 -->
@@ -121,6 +132,10 @@ All GEMDOS versions.
 <a href="/subsystems/gemdos/file-functions/fread/bindings-for-fread/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fwrite/">Fwrite</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fcntl/#FIONREAD">FIONREAD</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>An empty pipe with a writer blocks. Once the last writer closes, the reader drains the buffer and then receives zero. See <a href="/subsystems/gemdos/file-functions/fpipe/"><code>Fpipe</code></a> for nonblocking transfers, partial writes and signal interruption.</p>
 </template>
 
 <template data-part="assembly">

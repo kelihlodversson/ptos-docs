@@ -28,6 +28,17 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-pipe",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "fs/pipe_xfs.c",
+        "pTOS pipe transfer behavior"
+      ]
+    ]
   }
 }
 -->
@@ -123,6 +134,10 @@ All GEMDOS versions.
 <a href="/subsystems/gemdos/file-functions/fwrite/bindings-for-fwrite/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fread/">Fread</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fcntl/#FIONWRITE">FIONWRITE</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>A pipe with no reader returns EPIPE when no bytes were written. A signal-enabled build also posts SIGPIPE to the writer. See <a href="/subsystems/gemdos/file-functions/fpipe/"><code>Fpipe</code></a> for nonblocking transfers, partial writes and signal interruption.</p>
 </template>
 
 <template data-part="assembly">

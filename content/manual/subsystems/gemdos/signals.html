@@ -3,17 +3,85 @@
   "title": "Signals",
   "index": true,
   "id": "Signals",
-  "sectionOrder": 5
+  "sectionOrder": 5,
+  "sectionSources": [
+    [
+      "ptos",
+      "include/mintsignal.h",
+      "Signal numbers, flags and action layout"
+    ],
+    [
+      "ptos",
+      "doc/mint-signals.txt",
+      "pTOS signal semantics and scope"
+    ],
+    [
+      "ptos",
+      "bdos/ksignal.c",
+      "Masking, delivery and return"
+    ],
+    [
+      "ptos",
+      "bdos/Kconfig",
+      "Signal configuration and architecture gates"
+    ],
+    [
+      "ptos",
+      "tests/pclone/signals.h",
+      "Native signal regression"
+    ]
+  ]
 }
 -->
 
 <template data-part="introduction">
-<p>pTOS provides native process and thread control through the
-  <a href="/subsystems/gemdos/process-functions/">GEMDOS process functions</a>. The MiNT signal handling interfaces
-  described below are currently unimplemented in pTOS.</p>
+<p>pTOS implements a subset of the MiNT GEMDOS signal interface for managed user THREADs. Use
+  <a href="/subsystems/gemdos/process-functions/pkill/"><code>Pkill</code></a> to signal a PROCESS, <a href="/subsystems/gemdos/process-functions/psigaction/"><code>Psigaction</code></a> or
+  <a href="/subsystems/gemdos/process-functions/psignal/"><code>Psignal</code></a> to set its disposition, and the mask and wait calls below to control delivery.</p>
 </template>
 
 <template data-part="section">
+
+<h2 id="ptos-signals" class="prm-section-heading ruled">Signals on pTOS</h2>
+<p><code>CONF_WITH_SIGNALS</code> requires multithreading and checked user memory access.
+  The supported return paths are x32, ARMv7 A32 and admitted 68040 MMU trap frames with supported FPU state.
+  ROM-window, m68k fastcall and legacy non-MMU builds do not offer signal-frame delivery.
+  Caught signals run at an eligible outer user syscall return. A CPU-bound program can keep a signal pending until that point.
+  IRQ-return delivery, fault conversion to handlers, alarms, job control, alternate signal stacks and automatic syscall restart
+  are outside this implementation.</p>
+<p><a href="/subsystems/gemdos/process-functions/pkill/"><code>Pkill</code></a> · <a href="/subsystems/gemdos/process-functions/psigaction/"><code>Psigaction</code></a> · <a href="/subsystems/gemdos/process-functions/psignal/"><code>Psignal</code></a> · <a href="/subsystems/gemdos/process-functions/psigblock/"><code>Psigblock</code></a> · <a href="/subsystems/gemdos/process-functions/psigsetmask/"><code>Psigsetmask</code></a> · <a href="/subsystems/gemdos/process-functions/psigpending/"><code>Psigpending</code></a> · <a href="/subsystems/gemdos/process-functions/pause/"><code>Pause</code></a> · <a href="/subsystems/gemdos/process-functions/psigpause/"><code>Psigpause</code></a> · <a href="/subsystems/gemdos/process-functions/psigreturn/"><code>Psigreturn</code></a></p>
+<p>Dispositions are shared across the PROCESS. Masks and THREAD-directed pending bits belong to individual THREADs.
+  Standard signals coalesce per recipient. A blocked signal stays pending until deliverable or discarded. The signal number is the bit
+  index in the 32-bit mask. SIGKILL cannot be blocked, caught or ignored. A default fatal disposition terminates the PROCESS.</p>
+<p>A new managed image inherits the caller’s mask and ignored dispositions. Image replacement preserves the THREAD mask
+  and ignored dispositions, and resets caught dispositions. <a href="/reference/pfork/"><code>Pfork</code></a> and
+  <a href="/reference/pvfork/"><code>Pvfork</code></a> inherit mask and actions and start with empty pending queues.
+  An entry-point <a href="/reference/pclone/"><code>Pclone</code></a> THREAD inherits its creator’s mask without an active handler return frame.</p>
+<p><code>SIGPIPE</code> from <a href="/subsystems/gemdos/file-functions/fpipe/"><code>Fpipe</code></a> I/O is directed at the writer. Terminal child completion posts
+  <code>SIGCHLD</code>, ignored by default. <a href="/reference/pwaitpid/"><code>Pwaitpid</code></a> still reports the terminating signal
+  in the wait status. A deliverable signal can interrupt a pipe transfer, native descriptor poll or public child wait (<code>Pwait</code>, <code>Pwait3</code> or <code>Pwaitpid</code>).
+  An operation ready at the same time wins. If interrupted before any transfer or completion, the operation returns
+  <code>EINTR</code> (−128). Internal exact-child Pexec waits retain their existing policy.</p>
+<h3 id="signal-action-layout" class="prm-section-heading">Signal action record</h3>
+<p><code>Psigaction</code> exchanges packed, native-byte-order 10-byte <code>MINT_SIGACTION</code> records.
+  Handler addresses are 32-bit user addresses on all targets. Use <code>0</code> for <code>SIG_DFL</code> or
+  <code>1</code> for <code>SIG_IGN</code>.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="pTOS signal action layout">
+<table class="prm-rule-table">
+  <caption>MINT_SIGACTION layout</caption>
+  <thead><tr><th scope="col">Offset</th><th scope="col">Bytes</th><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>4</td><th scope="row"><code>handler</code></th><td>User handler address or disposition constant.</td></tr>
+    <tr><td>4</td><td>4</td><th scope="row"><code>mask</code></th><td>Additional signals blocked during the handler.</td></tr>
+    <tr><td>8</td><td>2</td><th scope="row"><code>flags</code></th><td><code>SA_NODEFER</code> (0x0010) leaves the delivered signal unblocked unless in the mask.
+      <code>SA_RESETHAND</code> (0x8000) resets the handler to default when selected. The kernel accepts <code>SA_NOCLDSTOP</code> (0x0001) for compatibility.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>x32 passes the signal number in <code>RDI</code>. ARM A32 passes it in <code>R0</code> with the return bridge in <code>LR</code>.
+  On 68k, the user stack holds a 32-bit return address, signal number, vector offset and context pointer, in that order.
+  The context is observational. The kernel restores its own saved state when the handler returns.</p>
+<h2 class="prm-section-heading ruled">MiNT and MagiC reference</h2>
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/signale.u -->
 <div class="historical-entry" data-astro-cid-a6qcl6ta> <div data-astro-cid-a6qcl6ta><p>The "signal" concept, originating from the U*NIX
 world, is also available in the operating systems MultiTOS (actually

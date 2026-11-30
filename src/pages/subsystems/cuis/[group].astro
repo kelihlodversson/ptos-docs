@@ -1,7 +1,7 @@
 ---
 import CatalogList from '../../../components/CatalogList.astro';
 import Layout from '../../../components/Layout.astro';
-import { cuisCallPath, cuisGroups } from '../../../data/cuis-calls';
+import { cuisCallPath, cuisGroups, cuisPollPath } from '../../../data/cuis-calls';
 import type { CuisGroup } from '../../../data/cuis-calls';
 import { manualBreadcrumbs } from '../../../data/manual-structure';
 
@@ -17,6 +17,7 @@ const records = group.calls.map(call => ({
 ---
 <Layout title={group.title} description={group.description} running="CUIS" breadcrumbs={manualBreadcrumbs('cuis')}>
   <header class="directory-head"><h1>{group.title}</h1><p>{group.description}</p></header>
+  {group.slug === 'input' && <p>Use the <a href={cuisPollPath}>pollable endpoint protocol</a> to wait for input, a timer, or other endpoint events.</p>}
   <div class="cuis-index"><CatalogList {records} showSubsystem={false} /></div>
 </Layout>
 

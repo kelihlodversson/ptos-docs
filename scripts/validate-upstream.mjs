@@ -107,7 +107,8 @@ assert.equal(define(fromKernel('bdos/fs.h'), 'GEMDOS_FCNTL'), 0x104);
 assert.equal(define(fromKernel('bdos/fs.h'), 'GEMDOS_F_GETFL'), 3);
 assert.match(dispatch, /#if CONF_WITH_USER_ASPACE\s+if \(fn == GEMDOS_FCNTL\)/);
 const fileClose = fromKernel('bdos/fsclose.c');
-assert.match(fileClose, /if \(command == GEMDOS_F_GETFL\)\s+return file_open_mode\(&handle\);\s*#if CONF_WITH_XFS\s+if \(!handle.bios && handle.slot->f_xfs\)\s+return DISK_CALL\(xfs_handle_user_ioctl\(&handle, command, arg\)\);/);
+assert.match(fileClose, /if \(command == GEMDOS_F_GETFL\) \{\s+#if CONF_WITH_FPIPE[\s\S]*?return xfs_handle_status_flags\(&handle\);[\s\S]*?return file_open_mode\(&handle\);/);
+assert.match(fileClose, /#if CONF_WITH_XFS\s+if \(!handle.bios && handle.slot->f_xfs\)\s+return DISK_CALL\(xfs_handle_user_ioctl\(&handle, command, arg\)\);/);
 const xfsConfig = fromKernel('fs/Kconfig');
 assert.match(xfsConfig, /config CONF_WITH_XFS\s+bool [^\n]+\s+default n/);
 assert.match(fromKernel('bios/Kconfig'), /config CONF_WITH_VIRTIO_9P\s+bool [^\n]+\s+depends on CONF_WITH_VIRTIO && CONF_WITH_XFS/);
@@ -167,12 +168,12 @@ for (const { name, number } of documentedModes) {
   assert.equal(Number(selector), number & 0xffff, name);
 }
 console.log(`Verified all ${documentedModes.length} documented Ssystem selectors against the dispatcher and header`);
-const { cuisArguments, cuisGroups, cuisImplementation } = await import('../src/data/cuis-calls.ts');
+const { cuisArguments, cuisGroups, cuisImplementation, retiredCuisSelectors } = await import('../src/data/cuis-calls.ts');
 const cuisCalls = cuisGroups.flatMap(group => group.calls);
 const cuisTrap = x32Trap.split('case CUIS_SERVICE_CLASS:')[1].split('case VDI_SERVICE_CLASS:')[0];
 const dispatchedCuisCalls = new Set([...cuisTrap.matchAll(/fn == (CUIS_\w+)/g)].map(match => match[1]));
 const cuisSession = fromKernel('aes/cuis_session.c');
-for (const handler of ['cuis_service', 'cuis_window_service', 'cuis_input_config', 'cuis_peer_service', 'cuis_entry_service']) {
+for (const handler of ['cuis_service', 'cuis_window_service', 'cuis_peer_service', 'cuis_entry_service']) {
   const body = new RegExp(`^LONG ${handler}\\([\\s\\S]*?^\\}`, 'm').exec(cuisSession)?.[0];
   assert.ok(body, handler);
   for (const [, name] of body.matchAll(/(?:case |function\s*(?:==|!=)\s*)(CUIS_\w+)/g)) dispatchedCuisCalls.add(name);
@@ -192,6 +193,43 @@ for (const call of cuisCalls) {
   assert.match(implementationSources.get(cuisImplementation(call)), new RegExp(`^LONG ${call.handler}\\(`, 'm'));
 }
 console.log(`Verified all ${cuisCalls.length} documented CUIS selectors and register slots against the dispatcher and header`);
+const { cuisPollCommands, cuisPollLayouts, cuisReadyEvents } = await import('../src/data/cuis-poll.ts');
+const cuisPollHeader = fromKernel('include/cuis_poll.h');
+const signalHeader = fromKernel('include/mintsignal.h');
+for (const { name, value } of cuisPollCommands) assert.equal(define(cuisPollHeader, name), value, name);
+for (const [name, value] of cuisReadyEvents) assert.equal(define(cuis, name), value, name);
+for (const [name, selector] of Object.entries(retiredCuisSelectors)) {
+  assert.ok(!dispatchedCuisCalls.has(name) && cuisCalls.every(call => call.opcode !== selector), name);
+}
+const structCheck = (type, bytes, alignment, fields) => [
+  `_Static_assert(sizeof(${type}) == ${bytes}, "${type} size");`,
+  `_Static_assert(_Alignof(${type}) == ${alignment}, "${type} alignment");`,
+  ...fields.flatMap(({ name, offset, bytes }) => {
+    const member = name.split('[')[0];
+    return [
+      `_Static_assert(offsetof(${type}, ${member}) == ${offset}, "${type}.${member} offset");`,
+      `_Static_assert(sizeof(((${type} *)0)->${member}) == ${bytes}, "${type}.${member} size");`,
+    ];
+  }),
+].join('\n');
+const layoutChecks = cuisPollLayouts.map(({ caption, bytes, alignment, fields }) => structCheck(caption, bytes, alignment, fields));
+layoutChecks.push(structCheck('PTOS_BOUND_POLLFD', 16, 8, [
+  { name: 'pollfd', offset: 0, bytes: 8 }, { name: 'binding', offset: 8, bytes: 8 },
+]));
+layoutChecks.push(structCheck('MINT_SIGACTION', 10, 1, [
+  { name: 'handler', offset: 0, bytes: 4 }, { name: 'mask', offset: 4, bytes: 4 }, { name: 'flags', offset: 8, bytes: 2 },
+]));
+const headers = [fromKernel('include/portab.h'), cuis, cuisPollHeader, pollHeader, signalHeader]
+  .map(header => header.replace(/^#include "(?:cuis|portab)\.h"\n/gm, ''));
+execFileSync('cc', ['-std=c11', '-x', 'c', '-fsyntax-only', '-'], { input: [...headers, ...layoutChecks].join('\n') });
+assert.equal(define(pollHeader, 'PTOS_POLL_BINDINGS'), 0x80000000);
+assert.match(fromKernel('lib/aes/session.c'), /PTOS_POLL_BINDINGS \| 1U[\s\S]*?CUIS_FD_COMMIT/);
+assert.match(fromKernel('fs/pipe_xfs.c'), /#define PIPE_CAPACITY 4096U\s+#define PIPE_ATOMIC\s+1024U/);
+const errors = fromKernel('include/gemerror.h');
+assert.match(errors, /^#define EINTR\s+-128L/m);
+assert.match(errors, /^#define EPIPE\s+-81L/m);
+assert.match(fromKernel('bdos/arch/m68k/uspace.c'), /BOOL ksignal_backend_ready\(void\)\s*\{[^}]*return mcpu == 40;/);
+console.log('Verified CUIS polling, bound descriptor and signal layouts against the pinned C headers');
 assert.equal(define(cuis, 'CUIS_STREAM_READ_ORIGIN'), 2);
 assert.match(fromKernel('lib/aes/lifecycle.c'), /cuis_call6\(CUIS_STREAM_READ,[^;]+CUIS_STREAM_READ_ORIGIN,[^;]+&own_receipt/);
 assert.match(fromKernel('bdos/ssystem.c'), /#if CONF_WITH_PROCESS_EXEC\s+case S_PROCEXEC/);

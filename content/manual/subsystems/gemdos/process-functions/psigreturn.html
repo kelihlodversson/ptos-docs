@@ -15,6 +15,27 @@
       "opcode": 282,
       "args": []
     }
+  },
+  "notes": {
+    "id": "ptos-signals",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "include/mintsignal.h",
+        "GEMDOS selectors and signal ABI"
+      ],
+      [
+        "ptos",
+        "bdos/ksignal.c",
+        "Signal dispositions, masks and delivery"
+      ],
+      [
+        "ptos",
+        "tests/pclone/signals.h",
+        "Native signal regression"
+      ]
+    ]
   }
 }
 -->
@@ -81,6 +102,11 @@ As of the first in MultiTOS integrated MiNT version 1.04, and
 <a href="/subsystems/gemdos/process-functions/psigreturn/bindings-for-psigreturn/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a> &nbsp; <a href="/subsystems/gemdos/signals/">Signals</a> &nbsp; <a href="/subsystems/gemdos/signals/signal-handler-in-magic/">Signal-handler in MagiC</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>A normal handler return invokes the kernel-installed return bridge, which restores the saved user state and mask. Calling Psigreturn directly from a handler unwinds its saved signal activations and restores the pre-handler mask so the caller can perform a MiNT-style <code>longjmp</code>. The raw trap returns <code>EACCDN</code> when no activation is present.</p>
+<p>See <a href="/subsystems/gemdos/signals/#ptos-signals">pTOS signals</a> for target requirements and the signal ABI.</p>
 </template>
 
 <template data-part="assembly">

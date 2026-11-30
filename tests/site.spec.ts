@@ -202,7 +202,7 @@ test('historical availability reports pTOS exceptions and build requirements acr
 
   const expected = [
     ['/subsystems/gemdos/directory-functions/dgetcwd/', '68k, ARM, x32', 'Implemented', 'CONF_WITH_KPROC'],
-    ['/subsystems/gemdos/file-functions/fpipe/', '68k, ARM, x32', 'Not implemented'],
+    ['/subsystems/gemdos/file-functions/fpipe/', '68k, ARM, x32', 'Implemented', 'CONF_WITH_FPIPE'],
     ['/subsystems/bios/getbpb/', '68k, ARM', 'Implemented', 'Requires a single address space'],
     ['/subsystems/aes/graphics-library/graf-mouse/', 'x32', 'Experimental', 'CONF_WITH_LIBAES'],
     ['/subsystems/vdi/control-functions/v-opnvwk/', 'x32', 'Implemented', 'CONF_WITH_X32_VDI'],
@@ -503,8 +503,8 @@ test('all CUIS call groups list distinct references with architecture-specific d
     callLinks.push(...await page.getByRole('main').locator('.manual-index a').evaluateAll(links => links.map(link => link.getAttribute('href')!)));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   }
-  expect(callLinks).toHaveLength(64);
-  expect(new Set(callLinks).size).toBe(64);
+  expect(callLinks).toHaveLength(59);
+  expect(new Set(callLinks).size).toBe(59);
   for (const href of callLinks) {
     const symbol = href.split('/')[2].replaceAll('-', '_');
     const response = await page.request.get(href);
@@ -753,7 +753,7 @@ test('compatibility sections introduce pTOS before other system behavior', async
   await expect(main.locator('p').first()).toContainText('built-in FAT filesystem');
   await expect(main).toContainText('MagiC as of Version 3.0');
   await page.goto('/subsystems/gemdos/signals/');
-  await expect(main.locator('p').first()).toContainText('currently unimplemented in pTOS');
+  await expect(main.locator('p').first()).toContainText('pTOS implements a subset of the MiNT GEMDOS signal interface');
   await expect(main.getByRole('table', { name: 'GEMDOS signal numbers and names' })).toBeVisible();
   await page.goto('/reference/pwaitpid/');
   await expect(main.locator('.historical-availability')).toContainText('MagiC as of Version 5.04');
@@ -914,8 +914,8 @@ test('pTOS setup links document the boot files and moved ELF convention', async 
 test('historical target notes distinguish traps, library bindings, and unavailable native calls', async ({ page }) => {
   const select = selectTarget(page);
   for (const [path, target, binding] of [
-    ['/subsystems/gemdos/file-functions/fpipe/', 'arm', 'This call is not implemented for native ARM programs'],
-    ['/subsystems/gemdos/file-functions/fpipe/', 'x32', 'This call is not implemented for native x32 programs'],
+    ['/subsystems/gemdos/file-functions/fpipe/', 'arm', 'CONF_WITH_FPIPE'],
+    ['/subsystems/gemdos/file-functions/fmidipipe/', 'x32', 'This call is not implemented for native x32 programs'],
     ['/subsystems/bios/rwabs/', 'x32', 'struct x32_bios_lrwabs_args'],
     ['/subsystems/xbios/special-commands/supexec/', 'arm', 'This call is not implemented for native ARM programs'],
     ['/subsystems/aes/graphics-library/graf-mouse/', 'x32', 'mt_graf_mouse()'],
@@ -1145,4 +1145,38 @@ test('GFA BASIC shows compendium provenance, direct traps and runtime wrappers',
   await expect(page.getByText('Result%=BIOS(&H2,W:Arg1%)')).toBeVisible();
   await page.goto('/subsystems/aes/application-library/appl-getinfo/');
   await expect(page.getByText('The Compendium documents a custom GFA BASIC helper', { exact: false })).toBeVisible();
+});
+
+test('native pipes and signals expose their supported targets and layouts', async ({ page }) => {
+  await page.goto('/subsystems/gemdos/file-functions/fpipe/');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('region', { name: 'pTOS behavior' })).toContainText('4096 bytes');
+  await expect(main.getByRole('region', { name: 'pTOS behavior' })).toContainText('SIGPIPE');
+  await selectTarget(page).selectOption('x32');
+  await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x1', '0x100']);
+  await main.getByRole('link', { name: 'pipe controls', exact: true }).click();
+  await expect(main.getByRole('row', { name: /F_SETFL/ }).last()).toContainText('O_NDELAY');
+
+  await page.goto('/subsystems/gemdos/process-functions/psigaction/');
+  await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x1', '0x137']);
+  await expect(page.locator('.prm-prototype')).toBeVisible();
+  await main.getByRole('link', { name: 'pTOS signals', exact: true }).click();
+  const action = main.getByRole('table', { name: 'MINT_SIGACTION layout' });
+  await expect(action.getByRole('rowheader')).toHaveText(['handler', 'mask', 'flags']);
+  await expect(action.getByRole('row').last()).toContainText('SA_RESETHAND');
+});
+
+test('pollable CUIS endpoints replace the reserved wait selectors', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/reference/cuis-session-wait/');
+  await expect(page).toHaveURL('/subsystems/cuis/input/pollable-endpoints/');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('table', { name: 'CUIS_POLL_REQUEST' })).toBeVisible();
+  await expect(main.getByRole('row', { name: /CUIS_FD_COMMIT/ })).toContainText('0x4353');
+  await expect(main.getByText('CUIS_SESSION_WAIT', { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await main.getByRole('link', { name: 'CUIS_ENDPOINT_FD', exact: true }).click();
+  await expect(page.locator('.prm-prototype')).toHaveText('LONG cuis_endpoint_fd(LONG session, ULONG action);');
+  await selectTarget(page).selectOption('x32');
+  await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x103', '0x61']);
 });

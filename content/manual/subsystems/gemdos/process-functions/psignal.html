@@ -24,6 +24,27 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-signals",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "include/mintsignal.h",
+        "GEMDOS selectors and signal ABI"
+      ],
+      [
+        "ptos",
+        "bdos/ksignal.c",
+        "Signal dispositions, masks and delivery"
+      ],
+      [
+        "ptos",
+        "tests/pclone/signals.h",
+        "Native signal regression"
+      ]
+    ]
   }
 }
 -->
@@ -145,6 +166,11 @@ Process Functions
 <a href="/subsystems/gemdos/process-functions/psignal/bindings-for-psignal/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/pkill/">Pkill</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigaction/">Psigaction</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigblock/">Psigblock</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigreturn/">Psigreturn</a> &nbsp; <a href="/subsystems/gemdos/signals/">Signals</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>Sets the PROCESS-wide disposition and returns the previous handler. Use 0 for <code>SIG_DFL</code> or 1 for <code>SIG_IGN</code>, or pass an executable user address. pTOS clears this signal from the caller’s THREAD mask when installing the disposition. <code>SIGKILL</code> and <code>SIGSTOP</code> cannot be assigned a handler. Use Psigaction to set a handler mask or flags.</p>
+<p>See <a href="/subsystems/gemdos/signals/#ptos-signals">pTOS signals</a> for target requirements and the signal ABI.</p>
 </template>
 
 <template data-part="assembly">

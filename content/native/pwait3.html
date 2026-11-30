@@ -18,9 +18,10 @@
   ],
   "description": [
     "Equivalent to Pwaitpid(-1, flags, usage).",
-    "The caller can reap direct children once. A public wait cannot consume the child claimed by synchronous managed Pexecve(0) or native 68k Pexec(0). An optional CUIS notification keeps its independent completion."
+    "The caller can reap direct children once. A public wait cannot consume the child claimed by synchronous managed Pexecve(0) or native 68k Pexec(0). An optional CUIS notification keeps its independent completion.",
+    "On signal-enabled builds, a deliverable signal can interrupt the wait with EINTR. A ready child completion takes precedence."
   ],
-  "result": "A successful reap consumes one completion. Bits 31–16 are PID, bits 15–8 are the fault signal, and bits 7–0 are the normal exit code. Failed usage copyout leaves the completion available. No matching unreaped child returns EFILNF.",
+  "result": "A successful reap consumes one completion. Bits 31–16 are PID, bits 15–8 are the terminating signal, and bits 7–0 are the normal exit code. Failed usage copyout leaves the completion available. No matching unreaped child returns EFILNF.",
   "config": "Requires a managed user process with CONF_WITH_MULTITHREADING. This option defaults on for eligible x32, ARMv7 and 68k builds with user address spaces.",
   "paraTos": "The POSIX backend collects eligible staged and native children. Synchronous Pexec reserves its own child. Staged waits report zero resource usage. The pTOS-hosted guest dispatcher handles this call through its guest task wait path.",
   "sources": [
@@ -58,6 +59,11 @@
       "paratos",
       "test_programs/syscalls/pfork_waitpid.c",
       "ParaTOS guest fork and wait test"
+    ],
+    [
+      "ptos",
+      "doc/mint-signals.txt",
+      "Signal inheritance and wait semantics"
     ]
   ],
   "related": [

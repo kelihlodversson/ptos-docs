@@ -21,6 +21,15 @@ export interface CuisGroup {
 
 export const cuisPath = '/subsystems/cuis/';
 export const cuisGroupPath = (slug: string) => `${cuisPath}${slug}/`;
+export const cuisPollPath = `${cuisGroupPath('input')}pollable-endpoints/`;
+export const retiredCuisSelectors = {
+  CUIS_EVENT_WAIT: 20,
+  CUIS_SESSION_DELAY: 24,
+  CUIS_SESSION_WAIT: 32,
+  CUIS_INPUT_RECT: 43,
+  CUIS_INPUT_BUTTON: 44,
+  CUIS_INPUT_RESULT: 45,
+} as const;
 export const cuisCallPath = (name: CuisCall['name']) => `/reference/${name.toLowerCase().replaceAll('_', '-')}/`;
 export const cuisArguments = ['RDI', 'RSI', 'RDX', 'R10', 'R8', 'R9'];
 export const cuisTransport = 'lib/aes/arch/x32/transport.c';
@@ -236,36 +245,18 @@ export const cuisGroups: CuisGroup[] = [
   },
   {
     slug: 'input', title: 'Input and waits',
-    description: 'Input routing, event predicates, timers and pointer or keyboard ownership.',
+    description: 'Pollable endpoints, input routing, click intervals, and pointer or keyboard ownership.',
     calls: [
       {
-        name: 'CUIS_EVENT_WAIT', opcode: 20, handler: 'cuis_event_service', title: 'Wait for readiness on a native window',
-        parameters: [window, ['events', 'ULONG', 'Nonzero mask of CUIS_EVENT_KEY (1), POINTER (2), REDRAW (4) and CONTROL (16).'],
-          ['timeout', 'LONG', 'Sign-extended LONG in milliseconds. Zero polls and −1 waits indefinitely.']],
-        detail: 'The window must stay visible. A key-only wait fails if the window loses focus. The call reports readiness without consuming the pending event.',
-        result: '1 when a requested event is ready, 0 on timeout, or a negative GEMDOS error.',
-      },
-      {
-        name: 'CUIS_SESSION_DELAY', opcode: 24, handler: 'cuis_delay_service', title: 'Delay an endpoint without consuming input',
-        parameters: [defaultSession, ['milliseconds', 'ULONG', 'Unsigned 32-bit interval. Zero yields to the scheduler.']],
-        detail: 'A positive wait uses the kernel tick clock. Message and input queues remain available for a later wait.',
-        result: 'E_OK after the delay, the scheduler result for a zero interval, or a negative GEMDOS error.',
-      },
-      {
-        name: 'CUIS_SESSION_WAIT', opcode: 32, handler: 'cuis_session_wait', title: 'Wait for one or more endpoint events',
-        parameters: [session, ['minimum', 'ULONG', 'Stream byte threshold from 1 to 32767 when CUIS_READY_STREAM is selected.'],
-          ['events', 'ULONG', 'Nonzero mask of CUIS_READY_* sources.'], ['milliseconds', 'ULONG', 'Unsigned 32-bit timeout interval when CUIS_READY_TIMER is selected.'],
-          ['observers', 'const ULONG *', 'Optional 4-byte-aligned pointer to an array of distinct owned 32-bit PROCESS observation handles.'],
-          ['count', 'ULONG', 'Number of handles from 0 to 16. An explicit array requires CUIS_READY_CHILD.']],
-        detail: 'Waits against one deadline. Input-enabled waits store their result for CUIS_INPUT_RESULT. Without an explicit observer array, a child wait follows the endpoint’s publication receipts.',
+        name: 'CUIS_ENDPOINT_FD', opcode: 97, handler: 'cuis_endpoint_fd', title: 'Acquire or release a pollable endpoint descriptor',
+        parameters: [session, ['action', 'ULONG', 'CUIS_FD_ACQUIRE (0) or CUIS_FD_RELEASE (1).']],
+        detail: 'Each endpoint has its own PROCESS-local descriptor. It cannot be duplicated or used as an Fforce source. Child snapshots omit it. Fclose, image replacement or PROCESS exit release it. If the endpoint retires while its descriptor remains open, the descriptor reports POLLHUP.',
         modes: [
-          ['Stream and notices', 'CUIS_READY_STREAM (1), CUIS_READY_NOTICE (4).'],
-          ['Timer', 'CUIS_READY_TIMER (2). A zero interval can yield when no other requested source is ready.'],
-          ['Input', 'CUIS_READY_KEY (8), CUIS_READY_BUTTON (16), CUIS_READY_RECT1 (32), CUIS_READY_RECT2 (64).'],
-          ['Display and controls', 'CUIS_READY_SURFACE (128), CUIS_READY_DISPLAY (256), CUIS_READY_CONTROL (512).'],
-          ['Coordination', 'CUIS_READY_SERVICE (1024), CUIS_READY_CHILD (2048), CUIS_READY_BATCH (4096).'],
+          ['CUIS_FD_ACQUIRE (0)', 'Return the existing live descriptor or acquire a new one for this endpoint.'],
+          ['CUIS_FD_RELEASE (1)', 'Close the exact descriptor binding. Return E_OK if this endpoint has no descriptor.'],
         ],
-        result: 'A mask of requested ready sources or a negative GEMDOS error.',
+        result: 'A nonnegative descriptor on acquire, E_OK on release, or a negative GEMDOS error. EACCDN indicates an absent or foreign endpoint, EIHNDL a stale binding, and EINVAL an invalid handle or action.',
+        related: ['CUIS_SESSION_START', 'CUIS_SESSION_END', 'CUIS_INPUT_STATE'],
       },
       {
         name: 'CUIS_INPUT_STATE', opcode: 33, handler: 'cuis_state_service', title: 'Sample the current pointer and modifier state',
@@ -275,31 +266,10 @@ export const cuisGroups: CuisGroup[] = [
         result: 'E_OK after copyout or a negative GEMDOS error.',
       },
       {
-        name: 'CUIS_INPUT_RECT', opcode: 43, handler: 'cuis_input_config', title: 'Configure a pointer rectangle predicate',
-        parameters: [defaultSession, ['slot_flags', 'ULONG', 'Bit 0 selects rectangle 0 or 1. Bit 1 selects outside rather than inside.'],
-          x, y, ['width', 'LONG', 'Rectangle width as a sign-extended LONG.'], ['height', 'LONG', 'Rectangle height as a sign-extended LONG.']],
-        detail: 'A later CUIS_SESSION_WAIT selects the predicate with CUIS_READY_RECT1 or CUIS_READY_RECT2.',
-        result: 'E_OK on success or a negative GEMDOS error.',
-      },
-      {
-        name: 'CUIS_INPUT_BUTTON', opcode: 44, handler: 'cuis_input_config', title: 'Configure a mouse button predicate',
-        parameters: [defaultSession, ['mask', 'UWORD', 'Unsigned 16-bit mask of buttons to examine.'], ['state', 'UWORD', 'Unsigned 16-bit state to match.'],
-          ['maximum_count', 'ULONG', 'Maximum click count from 0 to 255.'], ['invert', 'ULONG', '0 for equality, 1 for inequality.']],
-        detail: 'A subsequent CUIS_SESSION_WAIT can evaluate the predicate. Changing the filter abandons any retained accumulation for the old predicate.',
-        result: 'E_OK on success or a negative GEMDOS error.',
-      },
-      {
-        name: 'CUIS_INPUT_RESULT', opcode: 45, handler: 'cuis_input_config', title: 'Read the most recent input wait result',
-        parameters: [defaultSession, ['key', 'LONG *', 'LONG output for the native BIOS key encoding.'],
-          ['count', 'LONG *', 'LONG output for the click count.'], ...rectangle.slice(0, 2),
-          ['state', 'LONG *', 'LONG output with buttons in bits 15–0 and modifiers in bits 31–16.']],
-        detail: 'All five output pointers are required. Reading the snapshot does not consume it.',
-        result: 'E_OK after copyout or a negative GEMDOS error.',
-      },
-      {
-        name: 'CUIS_INPUT_INTERVAL', opcode: 46, handler: 'cuis_input_config', title: 'Read or set the click interval',
+        name: 'CUIS_INPUT_INTERVAL', opcode: 46, handler: 'cuis_input_interval', title: 'Read or set the click interval',
         parameters: [defaultSession, ['milliseconds', 'ULONG', 'New interval from 1 to 5000 ms when setting.'],
-          ['set', 'ULONG', '0 to query or 1 to set.']],
+          ['set', 'ULONG', '0 to query or 1 to set.'],
+          ['reserved1', 'UQUAD', 'Pass zero.'], ['reserved2', 'UQUAD', 'Pass zero.'], ['reserved3', 'UQUAD', 'Pass zero.']],
         detail: 'The interval is global. libaes maps the public GEM double-click rate to an interval.',
         result: 'The resulting interval in milliseconds or a negative GEMDOS error.',
       },
@@ -532,7 +502,7 @@ export const cuisGroups: CuisGroup[] = [
         ],
         detail: 'Prepares the native process, installs the requested console lease or observation receipt, and commits the launch. The console lease is tied to the child’s process lifetime.',
         result: 'The child’s positive PID, EAGAIN if console ownership or receipt capacity blocks the launch, or another negative GEMDOS error.',
-        related: ['CUIS_STREAM_RECEIPT', 'CUIS_SESSION_WAIT'],
+        related: ['CUIS_STREAM_RECEIPT', 'CUIS_ENDPOINT_FD'],
       },
       {
         name: 'CUIS_ENDPOINT_BARRIER', opcode: 95, handler: 'cuis_endpoint_barrier', title: 'Freeze or reopen endpoint registration',

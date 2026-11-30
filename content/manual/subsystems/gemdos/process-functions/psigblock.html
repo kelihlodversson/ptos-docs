@@ -20,6 +20,27 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-signals",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "include/mintsignal.h",
+        "GEMDOS selectors and signal ABI"
+      ],
+      [
+        "ptos",
+        "bdos/ksignal.c",
+        "Signal dispositions, masks and delivery"
+      ],
+      [
+        "ptos",
+        "tests/pclone/signals.h",
+        "Native signal regression"
+      ]
+    ]
   }
 }
 -->
@@ -90,6 +111,11 @@ As of the first in MultiTOS integrated MiNT version 1.04 and in
 <a href="/subsystems/gemdos/process-functions/psigblock/bindings-for-psigblock/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigsetmask/">Psigsetmask</a> &nbsp; <a href="/subsystems/gemdos/signals/">Signals</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>ORs the supplied 32-bit mask into the calling THREAD’s mask and returns its previous mask. Bit n represents signal n. The kernel clears bits 0, <code>SIGKILL</code>, <code>SIGSTOP</code> and <code>SIGCONT</code> from the resulting mask.</p>
+<p>See <a href="/subsystems/gemdos/signals/#ptos-signals">pTOS signals</a> for target requirements and the signal ABI.</p>
 </template>
 
 <template data-part="assembly">

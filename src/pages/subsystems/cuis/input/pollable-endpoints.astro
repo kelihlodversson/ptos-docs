@@ -1,0 +1,82 @@
+---
+import Layout from '../../../../components/Layout.astro';
+import MemoryLayout from '../../../../components/MemoryLayout.astro';
+import SourceList from '../../../../components/SourceList.astro';
+import TableScroll from '../../../../components/TableScroll.astro';
+import { retiredCuisSelectors } from '../../../../data/cuis-calls';
+import { cuisPollCommands, cuisPollLayouts, cuisReadyEvents } from '../../../../data/cuis-poll';
+import { manualBreadcrumbs } from '../../../../data/manual-structure';
+---
+<Layout title="Pollable CUIS endpoints" description="The x32 CUIS endpoint descriptor, wait protocol and binary record layouts."
+  running="CUIS" breadcrumbs={manualBreadcrumbs('cuis', 'input')}>
+  <header class="directory-head"><h1>Pollable CUIS endpoints</h1></header>
+  <p>On x32 with <code>CONF_WITH_CUIS</code> and XFS, libaes waits on a PROCESS-local GEMDOS descriptor.
+    The descriptor and the CUIS endpoint are separate handles. Applications use the
+    <a href="/subsystems/aes/event-library/">AES event calls</a>. The descriptor protocol serves native CUIS clients.</p>
+
+  <h2 class="prm-section-heading ruled">Register, wait and collect</h2>
+  <ol>
+    <li>Acquire the descriptor with <a href="/reference/cuis-endpoint-fd/"><code>CUIS_ENDPOINT_FD</code></a>.
+      Zero-initialize a request, set its size and event mask, and fill in the fields for the selected predicates.
+      Arm it with <code>Fcntl(fd, &amp;request, CUIS_FD_ARM)</code>. The registering THREAD owns the interest.
+      A failed arm leaves no new registration.</li>
+    <li>Wait for <code>POLLIN</code> with <a href="/reference/fpoll-time64/"><code>Fpoll_time64</code></a>.
+      Set <code>PTOS_POLL_BINDINGS</code> in its count and supply the returned token at byte 8 of the 16-byte entry.
+      Sampling does not consume any event. The kernel can resample timed predicates, such as a click interval,
+      even without new device input.</li>
+    <li>Use <code>Fcntl(fd, &amp;commit, CUIS_FD_COMMIT)</code> with the returned generation to copy a
+      <code>CUIS_POLL_RESULT</code>. A successful call consumes the relevant input once and ends the registration.
+      If readiness changed, <code>EAGAIN</code> allows a retry with the same registration.
+      A failed copyout or a stale generation leaves input pending.</li>
+    <li>Disarm with the matching generation when abandoning a wait. THREAD exit, endpoint retirement and the
+      final descriptor close also release the registration and its references.</li>
+  </ol>
+  <p><code>Fread</code> can also copy and consume the current result for the owning THREAD when its buffer
+    is at least 40 bytes. libaes uses <code>CUIS_FD_COMMIT</code> to match the exact generation after polling.
+    Stream and window control data still use their own authenticated reads.</p>
+  <p>A closed or replaced descriptor binding yields <code>POLLNVAL</code>. A still-open descriptor for
+    a retired endpoint yields <code>POLLHUP</code>. The endpoint rejects duplication and use as an
+    <code>Fforce</code> source. Child PROCESS snapshots omit its descriptor.</p>
+
+  <h2 id="descriptor-controls" class="prm-section-heading ruled">GEMDOS descriptor controls</h2>
+  <TableScroll label="CUIS descriptor control commands">
+    <table class="prm-rule-table">
+      <thead><tr><th scope="col">Command</th><th scope="col">Value</th><th scope="col">Argument and result</th></tr></thead>
+      <tbody>{cuisPollCommands.map(({ name, value, detail }) => <tr>
+        <th scope="row"><code>{name}</code></th><td><code>{'0x' + value.toString(16).toUpperCase()}</code></td><td>{detail}</td>
+      </tr>)}</tbody>
+    </table>
+  </TableScroll>
+  <p>libaes uses <code>CUIS_FD_CLOCK</code> and the original timer start when it rearms after internal servicing.
+    A zero-interval wait can give cooperative peers a turn before polling with a zero timeout.</p>
+
+  <h2 class="prm-section-heading ruled">Readiness masks</h2>
+  <TableScroll label="CUIS request and result event masks">
+    <table class="prm-rule-table">
+      <thead><tr><th scope="col">Mask</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+      <tbody>{cuisReadyEvents.map(([name, value, detail]) => <tr>
+        <th scope="row"><code>{name}</code></th><td><code>{value}</code></td><td>{detail}</td>
+      </tr>)}</tbody>
+    </table>
+  </TableScroll>
+  <p><code>window_events</code> selects an exact window and uses a separate mask.
+    <code>CUIS_EVENT_KEY</code> (1), <code>CUIS_EVENT_POINTER</code> (2), <code>CUIS_EVENT_REDRAW</code> (4)
+    and <code>CUIS_EVENT_CONTROL</code> (16) report through <code>CUIS_READY_CONTROL</code>.
+    An explicit child observer array must contain distinct live rights of the registering PROCESS.
+    Observation leaves the completion available to <a href="/reference/pwaitpid/"><code>Pwaitpid</code></a>.</p>
+
+  <h2 id="record-layouts" class="prm-section-heading ruled">Record layouts</h2>
+  {cuisPollLayouts.map(layout => <MemoryLayout {...layout} byteOrder="Little endian" />)}
+
+  <h2 id="retired-selectors" class="prm-section-heading ruled">Reserved selectors</h2>
+  <p>These former scalar calls return <code>EINVFN</code> at their reserved selector numbers.</p>
+  <ul class="related-links">{Object.entries(retiredCuisSelectors).map(([name, number]) =>
+    <li><code>{name}</code> ({number})</li>)}</ul>
+  <SourceList sources={[
+    ['ptos', 'include/cuis_poll.h', 'Descriptor controls and fixed-width layouts'],
+    ['ptos', 'aes/cuis_session.c', 'Endpoint admission, resampling, copyout and retirement'],
+    ['ptos', 'lib/aes/session.c', 'libaes adapter and original timer handling'],
+    ['ptos', 'tests/cuis/observer_wait.c', 'PROCESS observer and descriptor polling tests'],
+    ['ptos', 'tests/cuis/input.c', 'Native input wait tests'],
+  ]} />
+</Layout>

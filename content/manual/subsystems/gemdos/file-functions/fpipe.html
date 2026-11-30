@@ -20,6 +20,32 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-pipe",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "doc/fpipe.txt",
+        "GEMDOS pipe contract"
+      ],
+      [
+        "ptos",
+        "fs/pipe_xfs.c",
+        "Anonymous XFS pipe driver"
+      ],
+      [
+        "ptos",
+        "tests/pclone/fpipe.h",
+        "Pipe transfer, descriptor and readiness tests"
+      ],
+      [
+        "libcmini",
+        "include/mint/mintbind.h",
+        "Fpipe C binding"
+      ]
+    ]
   }
 }
 -->
@@ -39,6 +65,9 @@
 </template>
 
 <template data-part="fact" data-label="Description:">
+<p>The pTOS call creates anonymous descriptors for a managed PROCESS. See
+  <a href="#ptos-pipe">pTOS behavior</a> for target requirements, data transfer and compatible controls.</p>
+<p>The following describes the MiNT and MagiC interface.</p>
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpipe.ui -->
 The function Fpipe creates a pipe that may be used for
 inter-process communication (IPC). It is normally used by shells that
@@ -60,6 +89,7 @@ represent a three-digit integer.
 </template>
 
 <template data-part="fact" data-label="Return value:">
+<p>MiNT and MagiC return codes</p>
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpipe.ui -->
 The function can return the following results:
 <br>&nbsp;
@@ -104,6 +134,29 @@ exists and in <a href="/os-variants/magic/">MagiC</a> as of Version 3.0.
 <a href="/subsystems/gemdos/file-functions/fpipe/bindings-for-fpipe/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fmidipipe/">Fmidipipe</a> &nbsp; <a href="/subsystems/gemdos/pipes-test-for/">Test for pipes</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>With <code>CONF_WITH_FPIPE</code>, pTOS writes two 16-bit GEMDOS descriptors in native byte order.
+  The read end is at offset 0 and the write end at offset 2. Success returns <code>E_OK</code>.
+  If creation fails, both output words and the caller’s descriptor table stay unchanged. In an unmanaged PROCESS the call returns <code>EINVFN</code>.
+  <a href="/subsystems/gemdos/file-functions/fdup/"><code>Fdup</code></a> can duplicate either end, and <a href="/subsystems/gemdos/file-functions/fforce/"><code>Fforce</code></a> can redirect a standard handle to it.
+  The normal PROCESS inheritance rules apply, including across image replacement. The last reference to an end closes it.</p>
+<p>The pipe buffers 4096 bytes. A blocking write of up to 1024 bytes stays contiguous relative to competing writes.
+  Larger writes can interleave and a write can return a positive partial count. A read waits when the pipe is empty and a writer remains.
+  After the last writer closes, reads drain the queued data and then return zero.
+  A write with no reader returns <code>EPIPE</code> (−81) if nothing was written. Signal-enabled builds also post
+  <code>SIGPIPE</code> to the writing THREAD, whose default disposition terminates its PROCESS.
+  <a href="/subsystems/gemdos/file-functions/fseek/"><code>Fseek</code></a> returns the GEMDOS illegal-seek error (−6).</p>
+<p>The <a href="/subsystems/gemdos/file-functions/fcntl/#ptos-pipe-controls"><code>pipe controls</code></a> expose the shared <code>O_NDELAY</code> flag (0x0100)
+  and the queued byte or free space count. A nonblocking read or write that would block without transferring data returns
+  <code>EAGAIN</code> (−326). A signal interrupting a blocking transfer before it moves any bytes returns <code>EINTR</code> (−128)
+  on signal-enabled kernels. A transfer that would need to sleep outside a scheduler wait boundary returns <code>EAGAIN</code>.</p>
+<p><a href="/reference/fpoll-time64/"><code>Fpoll_time64</code></a> reports read readiness for data or EOF, <code>POLLHUP</code> after the
+  last writer closes, and <code>POLLERR</code> after the last reader closes. The 68k
+  <a href="/subsystems/gemdos/file-functions/fpoll/"><code>Fpoll</code></a> and <a href="/subsystems/gemdos/file-functions/fselect/"><code>Fselect</code></a> use that same readiness provider.
+  See <a href="/subsystems/gemdos/signals/#ptos-signals"><code>pTOS signals</code></a> for delivery and interruption.
+  The pTOS implementation creates anonymous endpoints. It does not create names in <code>U:\PIPE</code>.</p>
 </template>
 
 <template data-part="assembly">

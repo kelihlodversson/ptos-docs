@@ -41,6 +41,11 @@
         "paratos",
         "host/ptos/dispatch.c",
         "ParaTOS pTOS-hosted GEMDOS dispatch"
+      ],
+      [
+        "ptos",
+        "fs/pipe_xfs.c",
+        "Anonymous pipe control commands"
       ]
     ]
   },
@@ -826,7 +831,7 @@ As of the first in MultiTOS integrated MiNT version 1.04, and
 <p>Native pTOS builds with <code>CONF_WITH_USER_ASPACE</code> implement <code>Fcntl(handle, 0L, F_GETFL)</code>
 with command value <code>3</code>. The <code>arg</code> slot is ignored. The result is the open access mode
 <code>0</code> for read-only, <code>1</code> for write-only or <code>2</code> for read/write. BIOS device handles
-      report <code>2</code>. Invalid descriptors return a negative lookup error such as <code>EIHNDL</code>.</p>
+      report <code>2</code>. On XFS builds with <code>CONF_WITH_FPIPE</code>, the result also includes the open description’s shared <code>O_NDELAY</code> bit if set. Invalid descriptors return a negative lookup error such as <code>EIHNDL</code>.</p>
 
 <h3 id="ptos-xfs-controls" class="prm-section-heading">Driver-specific XFS commands</h3>
 
@@ -843,6 +848,24 @@ before the kernel accesses caller memory. Unsupported commands return <code>EINV
 
 <p><a href="/subsystems/gemdos/support-for-alternative-file-systems/#xfs-file-semantics">XFS open files and driver callbacks</a> ·
 <a href="/reference/fpoll-time64/">Fpoll_time64</a></p>
+
+<h3 id="ptos-pipe-controls" class="prm-section-heading">Anonymous pipe controls</h3>
+<p>The <a href="/subsystems/gemdos/file-functions/fpipe/"><code>Fpipe</code></a> driver implements these commands. The status flags belong to the open description and are shared
+  by duplicated and inherited descriptors.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="GEMDOS pipe controls">
+<table class="prm-rule-table"><caption>GEMDOS pipe controls</caption>
+  <thead><tr><th scope="col">Command</th><th scope="col">Value</th><th scope="col">Argument and result</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="#F_GETFL"><code>F_GETFL</code></a></th><td>3</td><td>Returns the endpoint access mode and <code>O_NDELAY</code> (0x0100) if set.</td></tr>
+    <tr><th scope="row"><a href="#F_SETFL"><code>F_SETFL</code></a></th><td>4</td><td>Replace <code>O_NDELAY</code> from the scalar <code>arg</code>. Other bits do not change the pipe’s flags.</td></tr>
+    <tr><th scope="row"><a href="#FIONREAD"><code>FIONREAD</code></a></th><td>0x4601</td><td>Write readable bytes to a 32-bit output. At terminal EOF, returns <code>UNLIMITED</code> (0x7FFFFFFF) in that output.</td></tr>
+    <tr><th scope="row"><a href="#FIONWRITE"><code>FIONWRITE</code></a></th><td>0x4602</td><td>Write free space to a 32-bit output, or <code>UNLIMITED</code> after the last reader closes.</td></tr>
+    <tr><th scope="row"><code>FIOEXCEPT</code></th><td>0x4605</td><td>Write 32-bit zero. The pipe has no out-of-band data.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The count queries return <code>UNLIMITED</code> for the opposite endpoint. CUIS descriptors expose a separate
+  <a href="/subsystems/cuis/input/pollable-endpoints/#descriptor-controls">documented set of controls</a>.</p>
 
 <p>ParaTOS supports this legacy call through its POSIX backend. The pTOS-hosted guest dispatcher leaves it unimplemented.</p>
 </template>

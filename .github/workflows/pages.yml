@@ -94,13 +94,16 @@ jobs:
             /reference/fpoll-time64/ /subsystems/gemdos/file-functions/fpoll/ /subsystems/gemdos/file-functions/fselect/ /subsystems/gemdos/file-functions/fcntl/ \
             /subsystems/gemdos/support-for-alternative-file-systems/ \
             /reference/shel-writeve/ /reference/shel-readve/ /reference/pexecve-guest-ssystem/ \
+            /subsystems/gemdos/file-functions/fpipe/ /subsystems/gemdos/signals/ /subsystems/gemdos/process-functions/psigaction/ \
             /subsystems/cuis/ /subsystems/cuis/sessions/ /reference/cuis-session-query/ \
+            /subsystems/cuis/input/pollable-endpoints/ /reference/cuis-endpoint-fd/ /reference/cuis-session-wait/ \
             /abi/cuis/ /subsystems/aes/cuis/ /subsystems/aes/cuis/sessions/ \
             /historical/en/fopen/ /subsystems/gemdos/file-functions/fopen/ /conventions/protocols/av-protocol/ /reference/pclone/ /gfa-basic/; do
             url="https://docs.ptos.dev${path}"
             canonical="$url"
             case "$path" in
               /historical/en/fopen/) canonical="https://docs.ptos.dev/subsystems/gemdos/file-functions/fopen/" ;;
+              /reference/cuis-session-wait/) canonical="https://docs.ptos.dev/subsystems/cuis/input/pollable-endpoints/" ;;
               /abi/cuis/) canonical="https://docs.ptos.dev/subsystems/cuis/" ;;
               /subsystems/aes/cuis/*) canonical="https://docs.ptos.dev/subsystems/${path#/subsystems/aes/}" ;;
               /reference/pexecve-guest-ssystem/) canonical="https://docs.ptos.dev/reference/pexecve/#paratos" ;;

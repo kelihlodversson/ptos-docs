@@ -111,6 +111,20 @@
   read and write operations. The virtio-9p driver explicitly declines readiness, so a poll on a 9p file reports <code>POLLERR</code>.
 <a href="/reference/fpoll-time64/">Fpoll_time64</a></p>
 
+
+<h3 id="xfs-readiness-and-streams" class="prm-section-heading">Timed readiness and positionless streams</h3>
+<p>When its size covers <code>ready_at</code>, an extension can supply it in place of <code>ready</code>.
+  It returns the current level without blocking or consuming data. Set <code>FS_READY_RESAMPLE</code> and write the
+  next absolute 200 Hz poll tick to <code>next_tick</code> to request a resample. Tick zero is valid after wrap.
+  Call <code>fpoll_notify()</code> after publishing a changed level or an earlier resample time.
+  The kernel samples again on the polling THREAD’s stack at the earlier of the provider tick and the caller’s deadline.</p>
+<p><code>PTOS_XFS_STREAM_IO</code> (0x0010) leaves the file offset unchanged on read or write.
+  <code>PTOS_XFS_CONCURRENT_IO</code> (0x0020) admits independent I/O on such a positionless stream.
+  A driver that can sleep during a user transfer can supply the size-gated <code>user_transfer</code> callback
+  alongside the regular kernel-buffer callbacks. The kernel pins the open description for this operation.
+  Use checked user access for the supplied 32-bit address and keep blocking and cancellation ownership in the driver.
+  See <a href="/subsystems/gemdos/file-functions/fpipe/"><code>Fpipe</code></a> and <a href="/subsystems/cuis/input/pollable-endpoints/">CUIS pollable endpoints</a> for the in-kernel users of these extensions.</p>
+
 <p>On user-address-space builds, an XFS driver can declare file control commands through <code>ioctl_spec</code> and
   execute them through the sized <code>ioctl</code> callback. The kernel validates caller data and transfers it through
   kernel-owned buffers. <a href="/subsystems/gemdos/file-functions/fcntl/#ptos-xfs-controls">Fcntl file controls</a></p>

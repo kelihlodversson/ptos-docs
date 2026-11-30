@@ -2,7 +2,7 @@
 import CuisTargetPanels from '../../../components/CuisTargetPanels.astro';
 import Layout from '../../../components/Layout.astro';
 import SourceList from '../../../components/SourceList.astro';
-import { cuisGroups, cuisGroupPath, cuisTransport } from '../../../data/cuis-calls';
+import { cuisGroups, cuisGroupPath, cuisPollPath, cuisTransport } from '../../../data/cuis-calls';
 import { chapterLocation } from '../../../data/manual-structure';
 import abi from '../../../data/abi.json';
 
@@ -22,6 +22,9 @@ const { area } = chapter!;
     <a href="/reference/appl_init/"><code>appl_init</code></a>. libaes translates those calls into CUIS operations
     when it needs a kernel service. It handles object trees, resources, dialogs and GEM policy in the application’s
     address space. <a href="/subsystems/vdi/">VDI</a> provides drawing operations.</p>
+  <p>libaes waits for GUI input on a <a href={cuisPollPath}>pollable CUIS endpoint</a> using
+    <a href="/reference/fpoll-time64/"><code>Fpoll_time64</code></a>. The endpoint and its GEMDOS descriptor
+    have separate identities.</p>
   <p>CUIS currently runs only on x32 builds with <code>CONF_WITH_CUIS</code>. The proposed 68k and ARM conventions
     are described below.</p>
   <section aria-labelledby="cuis-groups">
