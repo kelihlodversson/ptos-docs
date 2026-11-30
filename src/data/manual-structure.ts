@@ -1,14 +1,12 @@
 import { pages } from './historical';
 import { documentSlugs, readDocument } from './manual-content';
-import type { Edition, HistoricalPage } from './historical';
 import { cuisGroupPath, cuisGroups } from './cuis-calls';
 
-export const historicalPath = (language: Edition, slug: string) => `/historical/${language}/${slug}/`;
 export const elfEntryPath = '/os-variants/ptos/elf-entry/';
 export const externalFilesystemsPath = '/subsystems/gemdos/support-for-alternative-file-systems/';
 export const systemVariablesPath = '/subsystems/bios/the-system-variables/';
 export const cookieJarPath = '/subsystems/bios/cookie-jar/';
-export const cookieKeysPath = historicalPath('en', 'cookie-and-xbra-list');
+export const cookieKeysPath = `${cookieJarPath}cookie-and-xbra-list/`;
 export const argvProcedurePath = '/conventions/protocols/argv-procedure/';
 
 const areas = [
@@ -121,20 +119,16 @@ const gemdosSectionNames: Record<string, string> = {
 
 const english = pages('en');
 const englishBySlug = new Map(english.map(page => [page.slug, page]));
-const germanBySlug = new Map(pages('de').map(({ slug, title, path, id }) => [slug, { title, path, id }]));
 export const englishPage = (slug: string) => englishBySlug.get(slug);
 export const historicalSectionBody = (slug: string) => englishPage(slug)?.body;
-const parents = {
-  en: new Map(english.map(({ slug, parent }) => [slug, parent])),
-  de: new Map(pages('de').map(({ slug, parent }) => [slug, parent])),
-};
+const parents = new Map(english.map(({ slug, parent }) => [slug, parent]));
 const standaloneIntroductions = new Map(documentSlugs('introductions').map(slug =>
   [slug, readDocument('introductions', slug).parts.introduction]));
 export const manualIntroduction = (slug: string) => englishPage(slug)?.introduction ?? standaloneIntroductions.get(slug);
 
-export function ancestors(language: Edition, slug: string) {
+export function ancestors(slug: string) {
   const chain: string[] = [];
-  for (let parent = parents[language].get(slug); parent && parent !== 'contents'; parent = parents[language].get(parent)) {
+  for (let parent = parents.get(slug); parent && parent !== 'contents'; parent = parents.get(parent)) {
     chain.unshift(parent);
   }
   return chain;
@@ -174,6 +168,23 @@ const sectionAdditions: Record<string, ManualTopic[]> = {
   protocols: [{
     slug: 'xcontrol', name: 'XCONTROL', href: '/conventions/protocols/xcontrol/', historicalSlug: 'about-xcontrol',
   }],
+  'programming-guidelines': [
+    {
+      slug: 'type-definitions', name: 'Type definitions', href: '/conventions/programming-guidelines/type-definitions/',
+      historicalSlug: 'type-definitions', standalone: true,
+    },
+    {
+      slug: 'literature-for-the-tos-operating-system', name: 'Literature for the TOS operating system',
+      href: '/conventions/programming-guidelines/literature-for-the-tos-operating-system/',
+      historicalSlug: 'literature-for-the-tos-operating-system', standalone: true,
+    },
+  ],
+  'tos-list': [
+    {
+      slug: 'gem-versions', name: 'GEM versions', href: '/os-variants/tos-list/gem-versions/',
+      historicalSlug: 'the-various-gem-versions', standalone: true,
+    },
+  ],
   ptos: [
     { slug: 'ptos-ini', name: 'PTOS.INI', href: '/os-variants/ptos/ptos-ini/', standalone: true },
     { slug: 'desktop-and-console', name: 'External desktop and console', href: '/os-variants/ptos/desktop-and-console/', standalone: true },
@@ -195,7 +206,7 @@ export const manualAreas = areas.map(({ chapters: slugs, ...metadata }) => {
     const sections: ManualTopic[] = historicalSections.map(section => ({
       slug: section.slug,
       name: slug === 'gemdos' ? gemdosSectionNames[section.slug] ?? section.title : section.title,
-      href: section.function ? section.href : `${href}${section.slug}/`,
+      href: `${href}${section.slug}/`,
       historicalSlug: section.slug,
       standalone: section.function,
     }));
@@ -213,36 +224,11 @@ export const manualAreas = areas.map(({ chapters: slugs, ...metadata }) => {
 
 export const chapters = manualAreas.flatMap(area => area.chapters);
 
-const germanChapterSlugs: Record<string, string> = {
-  protokolle: 'protocols',
-};
-
-export function location(slug: string, language: Edition = 'en'): ReturnType<typeof chapterLocation> {
-  const [root, sectionSlug] = [...ancestors(language, slug), slug];
+export function location(slug: string) {
+  const [root, sectionSlug] = [...ancestors(slug), slug];
   if (root === 'xcontrol') return chapterLocation('protocols', 'xcontrol');
-  if (root === 'gemdos' && (sectionSlug === 'argv-procedure' || sectionSlug === 'argv-verfahren')) {
-    return chapterLocation('protocols', 'argv-procedure');
-  }
-
-  const chapterSlug = language === 'de' ? germanChapterSlugs[root] ?? root : root;
-  const result = chapterLocation(chapterSlug, sectionSlug);
-  if (language === 'en' || !result.chapter || result.section || !sectionSlug) return result;
-
-  const sectionSource = germanBySlug.get(sectionSlug)?.path;
-  const matchingSections = result.chapter.sections.filter(section =>
-    section.historicalSlug && englishBySlug.get(section.historicalSlug)?.path === sectionSource);
-  if (matchingSections.length === 1) return { ...result, section: matchingSections[0] };
-
-  // Translated headings may have different source files. A shared anchor
-  // or symbol from the same source file can identify the English subsection.
-  const germanPage = germanBySlug.get(slug);
-  const englishPage = englishBySlug.get(slug);
-  if (germanPage && englishPage &&
-      (germanPage.path === englishPage.path || germanPage.id && germanPage.id === englishPage.id)) {
-    const matchingEntry = location(slug);
-    if (matchingEntry.chapter === result.chapter) return matchingEntry;
-  }
-  return result;
+  if (root === 'gemdos' && sectionSlug === 'argv-procedure') return chapterLocation('protocols', 'argv-procedure');
+  return chapterLocation(root, sectionSlug);
 }
 
 export function chapterLocation(chapterSlug: string, sectionSlug?: string) {
@@ -264,28 +250,4 @@ export function nativeSection(name: string) {
   if (['Mmap', 'Mprot', 'Munmap', 'S_MEMINFO', 'S_MMUPROBE'].includes(name)) return 'memory-management';
   if (['Ssystem', 'Syield'].includes(name)) return 'system-functions';
   return 'process-functions';
-}
-
-export function importedNavigation({ language, slug }: Pick<HistoricalPage, 'language' | 'slug'>) {
-  const trail = ancestors(language, slug);
-  const { chapter, section } = location(slug, language);
-  if (chapter) {
-    const breadcrumbs = breadcrumbLinks([
-      chapter.area,
-      trail.length > 0 || section ? chapter : undefined,
-      trail.length > 1 ? section : undefined,
-    ]);
-    return { chapter, breadcrumbs };
-  }
-  const titles = language === 'en' ? englishBySlug : germanBySlug;
-  const breadcrumbs = [
-    ...(slug === 'contents' ? [] : [{
-      label: language === 'en' ? 'English contents' : 'Deutsche Ausgabe', href: historicalPath(language, 'contents'),
-    }]),
-    ...trail.map(parent => ({
-      label: titles.get(parent)?.title ?? parent,
-      href: historicalPath(language, parent),
-    })),
-  ];
-  return { chapter, breadcrumbs };
 }

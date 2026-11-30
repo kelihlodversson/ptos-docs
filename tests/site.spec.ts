@@ -170,7 +170,7 @@ for (const path of ['/', '/reference/fclose/', '/reference/pexec/', '/reference/
 
 test('imported entries retain their availability and switchable bindings', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/historical/en/fopen/');
+  await page.goto('/subsystems/gemdos/file-functions/fopen/');
   await expect(page.getByRole('heading', { name: 'Fopen', exact: true })).toBeVisible();
   await expect(page.locator('.prm-prototype')).toContainText('Fopen');
   await expect(page.getByText('All GEMDOS versions.')).toBeVisible();
@@ -192,7 +192,7 @@ test('imported entries retain their availability and switchable bindings', async
 
 test('historical availability reports pTOS exceptions and build requirements across targets', async ({ page }) => {
   const availability = page.locator('.prm-fact-row').filter({ has: page.locator('dt').getByText(/^(Availability|Verfügbar)$/) });
-  await page.goto('/historical/en/supexec/');
+  await page.goto('/subsystems/xbios/special-commands/supexec/');
   await expect(availability).toContainText('All TOS versions.');
   await expect(availability.getByRole('listitem').filter({ hasText: '68k' })).toContainText('Requires a single address space.');
   await expect(availability.getByRole('listitem').filter({ hasText: 'ARM, x32' })).toContainText('Not implemented');
@@ -201,14 +201,13 @@ test('historical availability reports pTOS exceptions and build requirements acr
   await expect(availability.getByRole('link', { name: 'master snapshot' })).toHaveAttribute('href', ptosSourceTree);
 
   const expected = [
-    ['/historical/en/dgetcwd/', '68k, ARM, x32', 'Implemented', 'CONF_WITH_KPROC'],
-    ['/historical/en/fpipe/', '68k, ARM, x32', 'Not implemented'],
-    ['/historical/de/getbpb/', '68k, ARM', 'Implementiert', 'Nur ohne getrennte Adressräume'],
-    ['/historical/en/graf-mouse/', 'x32', 'Experimental', 'CONF_WITH_LIBAES'],
-    ['/historical/en/v-opnvwk/', 'x32', 'Implemented', 'CONF_WITH_X32_VDI'],
-    ['/historical/en/seedfill/', '68k', 'Implemented', 'CONF_WITH_LINEA'],
-    ['/historical/en/xhreserve/', '68k', 'Not implemented', 'A chained XHDI driver'],
-    ['/historical/de/pmem-size/', '68k', 'Ungeprüft', 'externen PMMU-Funktionshandler'],
+    ['/subsystems/gemdos/directory-functions/dgetcwd/', '68k, ARM, x32', 'Implemented', 'CONF_WITH_KPROC'],
+    ['/subsystems/gemdos/file-functions/fpipe/', '68k, ARM, x32', 'Not implemented'],
+    ['/subsystems/bios/getbpb/', '68k, ARM', 'Implemented', 'Requires a single address space'],
+    ['/subsystems/aes/graphics-library/graf-mouse/', 'x32', 'Experimental', 'CONF_WITH_LIBAES'],
+    ['/subsystems/vdi/control-functions/v-opnvwk/', 'x32', 'Implemented', 'CONF_WITH_X32_VDI'],
+    ['/subsystems/line-a/seedfill/', '68k', 'Implemented', 'CONF_WITH_LINEA'],
+    ['/subsystems/xhdi/xhdi-functions/xhreserve/', '68k', 'Not implemented', 'A chained XHDI driver'],
   ] as const;
   for (const [path, targets, status, limitation] of expected) {
     await page.goto(path);
@@ -318,8 +317,8 @@ test('Syield combines pTOS and historical documentation under GEMDOS system func
   await expect(page.locator('[data-target-panel="x32"] .prm-bit-fields code')).toHaveText(['0x1', '0xFF']);
   await page.getByRole('tab', { name: 'GFA BASIC' }).click();
   await expect(page.locator('[data-target-panel="gfa"]')).toContainText('Result%=GEMDOS(&HFF)');
-  await expect(page.getByRole('link', { name: 'Pause', exact: true })).toHaveAttribute('href', '/historical/en/pause/');
-  await expect(page.getByRole('link', { name: 'Fselect', exact: true })).toHaveAttribute('href', '/historical/en/fselect/');
+  await expect(page.getByRole('link', { name: 'Pause', exact: true })).toHaveAttribute('href', '/subsystems/gemdos/process-functions/pause/');
+  await expect(page.getByRole('link', { name: 'Fselect', exact: true })).toHaveAttribute('href', '/subsystems/gemdos/file-functions/fselect/');
   await expect(page.getByRole('link', { name: 'Native yield implementation' })).toHaveAttribute('href', /bdos\/native_sched\.c$/);
 
   await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'System functions' }).click();
@@ -403,7 +402,7 @@ test('BIOS system variables show separate types and link the six Ssystem access 
   await expect(boot.locator(':scope > td').first()).toHaveText('0x446');
   await expect(boot.locator(':scope > td').nth(1)).toHaveText('WORD');
   const themd = table.locator(':scope > tbody > tr').filter({ has: page.locator('#themd') });
-  await expect(themd.locator(':scope > td').nth(1).getByRole('link', { name: 'MD' })).toHaveAttribute('href', '/historical/en/md/');
+  await expect(themd.locator(':scope > td').nth(1).getByRole('link', { name: 'MD' })).toHaveAttribute('href', '/subsystems/bios/bios-structures/md/');
   await expect(page.locator('#ssystem-access')).toBeVisible();
   await expect(page.locator('pre.prm-code')).toContainText('Ssystem(S_GETWVAL, 0x0446L, 0L)');
   await expect(page.getByText('Ssystem(S_INQUIRE, 0L, 0L)', { exact: true })).toBeVisible();
@@ -426,7 +425,7 @@ test('BIOS system variables show separate types and link the six Ssystem access 
 
 test('Cookie jar documents Ssystem lookup and links the known cookie keys from both pages', async ({ page }) => {
   const cookieJar = '/subsystems/bios/cookie-jar/';
-  const keyList = '/historical/en/cookie-and-xbra-list/';
+  const keyList = '/subsystems/bios/cookie-jar/cookie-and-xbra-list/';
   const keyListLabel = 'Known cookie keys (Cookie and XBRA list)';
   await page.goto(cookieJar);
   const guide = page.getByRole('region', { name: 'Access with Ssystem' });
@@ -576,16 +575,12 @@ test('imported function breadcrumbs return to the manual chapters', async ({ pag
   await expect(breadcrumb.getByRole('listitem')).toHaveText(['Subsystems', 'BIOS', 'Bconin']);
   await breadcrumb.getByRole('link', { name: 'BIOS', exact: true }).click();
   await expect(page).toHaveURL('/subsystems/bios/');
-  await page.goto('/historical/de/bconin/');
-  await expect(breadcrumb.getByRole('listitem')).toHaveText(['Subsystems', 'BIOS', 'Bconin']);
 
   for (const [path, chapter, section] of [
-    ['/historical/en/dmawrite/', 'XBIOS', 'Drive functions'],
-    ['/historical/de/dmawrite/', 'XBIOS', 'Drive functions'],
-    ['/historical/en/fopen/', 'GEMDOS', 'File functions'],
-    ['/historical/de/fopen/', 'GEMDOS', 'File functions'],
-    ['/historical/en/v-opnwk/', 'VDI', 'Control functions'],
-    ['/historical/en/xhgetversion/', 'XHDI', 'XHDI functions'],
+    ['/subsystems/xbios/drive-functions/dmawrite/', 'XBIOS', 'Drive functions'],
+    ['/subsystems/gemdos/file-functions/fopen/', 'GEMDOS', 'File functions'],
+    ['/subsystems/vdi/control-functions/v-opnwk/', 'VDI', 'Control functions'],
+    ['/subsystems/xhdi/xhdi-functions/xhgetversion/', 'XHDI', 'XHDI functions'],
   ]) {
     await page.goto(path);
     await expect(breadcrumb.getByRole('link').nth(0)).toHaveText('Subsystems');
@@ -778,7 +773,7 @@ test('the alternative filesystems chapter documents native XFS and links its fil
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(results.violations).toEqual([]);
   await main.getByRole('link', { name: 'Fcntl file controls' }).click();
-  await expect(page).toHaveURL('/historical/en/fcntl/#ptos-xfs-controls');
+  await expect(page).toHaveURL('/subsystems/gemdos/file-functions/fcntl/#ptos-xfs-controls');
   await expect(main.getByRole('table', { name: 'XFS file control argument kinds' }).getByRole('rowheader')).toHaveText([
     'XFS_IOCTL_NONE', 'XFS_IOCTL_SCALAR', 'XFS_IOCTL_IN', 'XFS_IOCTL_OUT', 'XFS_IOCTL_INOUT',
   ]);
@@ -871,11 +866,11 @@ test('imported tables use separate reference fields and keep links and anchors',
 
   await page.goto('/subsystems/bios/bios-error-messages/');
   await expect(page.getByRole('rowheader', { name: 'E_OK', exact: true }).getByRole('link'))
-    .toHaveAttribute('href', '/historical/en/gemdos-error-messages/#E_OK');
+    .toHaveAttribute('href', '/subsystems/gemdos/gemdos-error-messages/#E_OK');
 
-  await page.goto('/historical/de/die-systemvariablen/');
-  const vars = page.locator('main table').first();
-  await expect(vars.locator(':scope > thead').getByRole('columnheader')).toHaveText(['Variable', 'Adresse', 'Typ', 'Beschreibung']);
+  await page.goto('/subsystems/bios/the-system-variables/');
+  const vars = page.locator('.system-variables');
+  await expect(vars.locator(':scope > thead').getByRole('columnheader')).toHaveText(['Variable', 'Address', 'Type', 'Description']);
   const md = vars.locator(':scope > tbody > tr').filter({ has: page.locator('#themd') });
   await expect(md.locator(':scope > td').nth(1).getByRole('link', { name: 'MD', exact: true })).toBeVisible();
 });
@@ -918,15 +913,15 @@ test('pTOS setup links document the boot files and moved ELF convention', async 
 test('historical target notes distinguish traps, library bindings, and unavailable native calls', async ({ page }) => {
   const select = selectTarget(page);
   for (const [path, target, binding] of [
-    ['/historical/en/fpipe/', 'arm', 'This call is not implemented for native ARM programs'],
-    ['/historical/de/fpipe/', 'x32', 'für native x32-Programme in pTOS nicht implementiert'],
-    ['/historical/en/rwabs/', 'x32', 'struct x32_bios_lrwabs_args'],
-    ['/historical/en/supexec/', 'arm', 'This call is not implemented for native ARM programs'],
-    ['/historical/en/graf-mouse/', 'x32', 'mt_graf_mouse()'],
-    ['/historical/en/graf-mouse/', 'arm', 'SVC #2'],
-    ['/historical/en/appl-tplay/', 'x32', 'has no x32 libaes export'],
-    ['/historical/en/v-opnvwk/', 'x32', 'libptos-vdi.a'],
-    ['/historical/en/v-opnwk/', 'x32', 'This call is not implemented for native x32 programs'],
+    ['/subsystems/gemdos/file-functions/fpipe/', 'arm', 'This call is not implemented for native ARM programs'],
+    ['/subsystems/gemdos/file-functions/fpipe/', 'x32', 'This call is not implemented for native x32 programs'],
+    ['/subsystems/bios/rwabs/', 'x32', 'struct x32_bios_lrwabs_args'],
+    ['/subsystems/xbios/special-commands/supexec/', 'arm', 'This call is not implemented for native ARM programs'],
+    ['/subsystems/aes/graphics-library/graf-mouse/', 'x32', 'mt_graf_mouse()'],
+    ['/subsystems/aes/graphics-library/graf-mouse/', 'arm', 'SVC #2'],
+    ['/subsystems/aes/application-library/appl-tplay/', 'x32', 'has no x32 libaes export'],
+    ['/subsystems/vdi/control-functions/v-opnvwk/', 'x32', 'libptos-vdi.a'],
+    ['/subsystems/vdi/control-functions/v-opnwk/', 'x32', 'This call is not implemented for native x32 programs'],
   ]) {
     await page.goto(path);
     await select.selectOption(target);
@@ -935,13 +930,52 @@ test('historical target notes distinguish traps, library bindings, and unavailab
   }
 });
 
-test('original German content and historical anchors remain navigable', async ({ page }) => {
-  await page.goto('/historical/de/beispiel-binding-fur-aes-funktionen/#Beispiel-Binding_20AES');
-  await expect(page.locator('[id="Beispiel-Binding_20AES"]')).toBeAttached();
-  await expect(page.locator('article')).toHaveAttribute('lang', 'de');
-  await page.goto('/historical/de/fopen/');
-  await expect(page.getByRole('heading', { name: 'C-Deklaration' })).toBeVisible();
-  await expect(page.getByText('Verfügbar', { exact: true })).toBeVisible();
+test('relocated articles keep their old deep links and retired editions are absent', async ({ page, request }) => {
+  await page.goto('/historical/en/fopen/#Fopen', { waitUntil: 'commit' });
+  await expect(page).toHaveURL('/subsystems/gemdos/file-functions/fopen/#Fopen');
+  await expect(page.locator('#Fopen')).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',
+    'https://docs.ptos.dev/subsystems/gemdos/file-functions/fopen/');
+  await page.getByRole('link', { name: 'Binding details', exact: true }).click();
+  await expect(page).toHaveURL('/subsystems/gemdos/file-functions/fopen/bindings-for-fopen/');
+
+  await page.goto('/historical/en/xhdi-functions/#XHDI_20error-codes', { waitUntil: 'commit' });
+  await expect(page).toHaveURL('/subsystems/xhdi/xhdi-functions/#XHDI_20error-codes');
+  await expect(page.locator('[id="XHDI_20error-codes"]')).toBeAttached();
+
+  for (const path of ['/historical/en/contents/', '/historical/de/contents/', '/historical/de/fopen/']) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
+  await page.goto('/sources/');
+  await expect(page.getByRole('link', { name: 'Read tos.hyp on FreeMiNT' })).toBeVisible();
+  await expect(page.locator('a[href^="/historical/"]')).toHaveCount(0);
+});
+
+test('variant, protocol and GFA BASIC links lead to the relocated material', async ({ page }) => {
+  const main = page.getByRole('main');
+  await page.goto('/os-variants/');
+  await main.getByRole('link', { name: 'Emulators', exact: true }).click();
+  await main.getByRole('link', { name: 'MagiC Mac specifics', exact: true }).click();
+  await expect(page).toHaveURL('/os-variants/emulators/magic-mac-specifics/');
+
+  await page.goto('/conventions/');
+  await main.getByRole('link', { name: 'Protocols', exact: true }).click();
+  await main.getByRole('link', { name: 'AV protocol', exact: true }).click();
+  await main.getByRole('link', { name: 'AV functions', exact: true }).click();
+  await main.getByRole('link', { name: 'AV_STARTPROG', exact: true }).first().click();
+  await expect(page).toHaveURL('/conventions/protocols/av-protocol/av-functions/av-startprog/');
+  await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('listitem'))
+    .toHaveText(['Conventions and misc.', 'Protocols', 'AV protocol', 'AV functions', 'AV_STARTPROG']);
+
+  await page.goto('/gfa-basic/');
+  await main.getByRole('link', { name: /^WIND_GET\(/ }).click();
+  await expect(page).toHaveURL('/subsystems/aes/window-library/wind-get/');
+
+  await page.goto('/search/');
+  await page.getByRole('searchbox').fill('Fopen');
+  await expect(main.getByRole('link', { name: 'Fopen', exact: true }))
+    .toHaveAttribute('href', '/subsystems/gemdos/file-functions/fopen/');
+  await expect(main.locator('a[href^="/historical/"]')).toHaveCount(0);
 });
 
 test('the pTOS master notes distinguish native staged execution, fork and PROCESS services', async ({ page }) => {
@@ -1054,7 +1088,7 @@ test('legacy polling and Fcntl describe native pTOS support alongside historical
     { name: 'fpoll', text: 'Every negative value means an indefinite wait', legacy: 'FreeMiNT 1.15.12' },
     { name: 'fselect', text: 'An invalid selected descriptor clears the masks', legacy: 'MiNT version 1.04' },
   ]) {
-    await page.goto(`/historical/en/${name}/`);
+    await page.goto(`/subsystems/gemdos/file-functions/${name}/`);
     await expect(page.locator('.prm-facts')).toContainText(legacy);
     const notes = page.getByRole('region', { name: 'pTOS behavior' });
     await expect(notes).toContainText(text);
@@ -1067,7 +1101,7 @@ test('legacy polling and Fcntl describe native pTOS support alongside historical
     await selectTarget(page).selectOption('68k');
     await expect(page.getByRole('tabpanel', { name: '68k' })).toBeVisible();
   }
-  await page.goto('/historical/en/fcntl/');
+  await page.goto('/subsystems/gemdos/file-functions/fcntl/');
   await expect(page.getByRole('region', { name: 'pTOS behavior' })).toContainText('0 for read-only, 1 for write-only or 2 for read/write');
   await selectTarget(page).selectOption('x32');
   const fcntl = page.getByRole('tabpanel', { name: 'x32' });
@@ -1076,7 +1110,7 @@ test('legacy polling and Fcntl describe native pTOS support alongside historical
   await expect(fcntl.locator('.prm-bit-fields code')).toHaveText(['0x1', '0x104']);
 });
 
-test('search covers historical sections outside the function index', async ({ page }) => {
+test('search covers current sections outside the function index', async ({ page }) => {
   await page.goto('/search/');
   const search = page.getByRole('searchbox');
   await search.fill('argv procedure');
@@ -1103,11 +1137,11 @@ test('GFA BASIC shows compendium provenance, direct traps and runtime wrappers',
   await expect(page.getByText('EXEC(mode,name$,command$,environment$)')).toBeVisible();
   await expect(page.getByText('Result%=GEMDOS(&H4B,W:Arg1%,L:Arg2%,L:Arg3%,L:Arg4%)')).toBeVisible();
   await expect(page.locator('.prm-prototype')).toBeVisible();
-  await page.goto('/historical/en/wind-get/');
+  await page.goto('/subsystems/aes/window-library/wind-get/');
   await expect(page.getByText('WIND_GET(handle,code[,w1,w2,w3,w4])')).toBeVisible();
   await expect(page.getByText('GFA-Basic Compendium · PDF page 34')).toBeVisible();
-  await page.goto('/historical/en/bconin/');
+  await page.goto('/subsystems/bios/bconin/');
   await expect(page.getByText('Result%=BIOS(&H2,W:Arg1%)')).toBeVisible();
-  await page.goto('/historical/en/appl-getinfo/');
+  await page.goto('/subsystems/aes/application-library/appl-getinfo/');
   await expect(page.getByText('The Compendium documents a custom GFA BASIC helper', { exact: false })).toBeVisible();
 });

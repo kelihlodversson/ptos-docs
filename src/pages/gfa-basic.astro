@@ -1,7 +1,7 @@
 ---
 import TableScroll from '../components/TableScroll.astro';
 import Layout from '../components/Layout.astro';
-import { historicalReference } from '../data/catalog';
+import { functionLink } from '../data/catalog';
 import { gfaBuiltins, gfaCustomExamples, gfaSource } from '../data/gfa-reference';
 import { argvProcedurePath } from '../data/manual-structure';
 
@@ -9,9 +9,7 @@ const groups = ['AES', 'VDI'].map(name => ({
   name,
   rows: Object.entries(gfaBuiltins).filter(([, binding]) => binding.subsystem === name),
 }));
-const historicalHref = (name: string) => name === 'APPL_INIT'
-  ? '/reference/appl_init/'
-  : historicalReference(name.toLowerCase(), '');
+const bindingHref = (name: string) => functionLink(name.toLowerCase());
 ---
 <Layout title="GFA BASIC" description="GFA BASIC 3 system traps, AES and VDI bindings, with citations to the GFA-Basic Compendium." running="GFA BASIC">
   <header class="directory-head"><h1>GFA BASIC Reference</h1>
@@ -95,7 +93,7 @@ const historicalHref = (name: string) => name === 'APPL_INIT'
         <thead><tr><th scope="col">GFA BASIC syntax</th><th scope="col">Compendium page</th></tr></thead>
         <tbody>
           {rows.map(([symbol, binding]) => {
-            const href = historicalHref(symbol);
+            const href = bindingHref(symbol);
             return <tr>
               <th scope="row">{href ? <a href={href}><code>{binding.signature}</code></a> : <code>{binding.signature}</code>}
                 {binding.note && <p class="revision-note">{binding.note}</p>}</th>
@@ -114,8 +112,8 @@ const historicalHref = (name: string) => name === 'APPL_INIT'
       <table class="prm-rule-table">
         <thead><tr><th scope="col">Operation</th><th scope="col">Compendium page</th></tr></thead>
         <tbody>{Object.entries(gfaCustomExamples).map(([name, page]) => <tr>
-          <th scope="row">{historicalHref(name)
-            ? <a href={historicalHref(name)}><code>{name.toLowerCase()}</code></a>
+          <th scope="row">{bindingHref(name)
+            ? <a href={bindingHref(name)}><code>{name.toLowerCase()}</code></a>
             : <code>{name.toLowerCase()}</code>}</th><td>{page}</td>
         </tr>)}</tbody>
       </table>

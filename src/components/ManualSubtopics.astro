@@ -1,0 +1,13 @@
+---
+import { relatedArticles } from '../data/manual-routes';
+
+interface Props { href: string; excerpts: (string | undefined)[] }
+const { href, excerpts } = Astro.props;
+const topics = relatedArticles(href, excerpts);
+---
+{topics.length > 0 && <section aria-labelledby="subtopics-heading">
+  <h2 id="subtopics-heading" class="prm-section-heading ruled">Related topics</h2>
+  <ul class="manual-index">
+    {topics.map(({ page, href }) => <li><a class="manual-index-symbol" {href}>{page.title}</a></li>)}
+  </ul>
+</section>}

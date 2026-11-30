@@ -3,7 +3,7 @@ import { formatHistoricalTables } from '../../data/format-historical-tables';
 import Layout from '../../components/Layout.astro';
 import ManualIntroduction from '../../components/ManualIntroduction.astro';
 import { catalog } from '../../data/catalog';
-import { chapterOverviewGroups, chapters, historicalSectionBody } from '../../data/manual-structure';
+import { chapterOverviewGroups, chapters, englishPage, historicalSectionBody } from '../../data/manual-structure';
 
 export function getStaticPaths() {
   return chapters.filter(chapter => !chapter.standalone)
@@ -23,9 +23,9 @@ const groups: { name?: string; links: { name: string; href: string; description?
 ---
 <Layout title={chapter.name} description={`Chapters and reference entries for ${chapter.name}.`} running={chapter.name}
   breadcrumbs={[{ label: chapter.area.name, href: chapter.area.href }]}>
-  <header class="directory-head"><h1>{chapter.name}</h1></header>
+  <header class="directory-head"><h1 id={chapter.historicalSlug && englishPage(chapter.historicalSlug)?.id}>{chapter.name}</h1></header>
   <ManualIntroduction subject={chapter.slug} />
-  {chapter.historicalSlug && (chapter.slug === 'xhdi' ||
+  {chapter.historicalSlug && (['tos-list', 'xhdi'].includes(chapter.slug) ||
     chapter.sections.length === 0 && entries.length === 0) &&
     <div class="historical-body" set:html={formatHistoricalTables(historicalSectionBody(chapter.historicalSlug))} />}
   {groups.map(({ name, links }) => links.length > 0 && <>

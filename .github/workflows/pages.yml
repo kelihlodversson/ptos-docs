@@ -91,15 +91,16 @@ jobs:
             /os-variants/ /os-variants/ptos/ /os-variants/ptos/ptos-ini/ /os-variants/ptos/desktop-and-console/ \
             /os-variants/ptos/fonts/ /os-variants/ptos/elf-entry/ /conventions/ /conventions/protocols/xcontrol/ \
             /reference/fclose/ /reference/pexec/ /reference/pexecve/ /reference/appl_init/ /reference/ssystem/ \
-            /reference/fpoll-time64/ /historical/en/fpoll/ /historical/en/fselect/ /historical/en/fcntl/ \
+            /reference/fpoll-time64/ /subsystems/gemdos/file-functions/fpoll/ /subsystems/gemdos/file-functions/fselect/ /subsystems/gemdos/file-functions/fcntl/ \
             /subsystems/gemdos/support-for-alternative-file-systems/ \
             /reference/shel-writeve/ /reference/shel-readve/ /reference/pexecve-guest-ssystem/ \
             /subsystems/cuis/ /subsystems/cuis/sessions/ /reference/cuis-session-query/ \
             /abi/cuis/ /subsystems/aes/cuis/ /subsystems/aes/cuis/sessions/ \
-            /historical/en/fopen/ /historical/de/contents/ /reference/pclone/ /gfa-basic/; do
+            /historical/en/fopen/ /subsystems/gemdos/file-functions/fopen/ /conventions/protocols/av-protocol/ /reference/pclone/ /gfa-basic/; do
             url="https://docs.ptos.dev${path}"
             canonical="$url"
             case "$path" in
+              /historical/en/fopen/) canonical="https://docs.ptos.dev/subsystems/gemdos/file-functions/fopen/" ;;
               /abi/cuis/) canonical="https://docs.ptos.dev/subsystems/cuis/" ;;
               /subsystems/aes/cuis/*) canonical="https://docs.ptos.dev/subsystems/${path#/subsystems/aes/}" ;;
               /reference/pexecve-guest-ssystem/) canonical="https://docs.ptos.dev/reference/pexecve/#paratos" ;;

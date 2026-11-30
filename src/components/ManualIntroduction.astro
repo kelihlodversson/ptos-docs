@@ -1,7 +1,8 @@
 ---
+import { manualHtml } from '../data/manual-routes';
 import { manualIntroduction } from '../data/manual-structure';
 
 interface Props { subject: string }
 const { subject } = Astro.props;
 ---
-<Fragment set:html={manualIntroduction(subject)} />
+<Fragment set:html={manualHtml(manualIntroduction(subject))} />

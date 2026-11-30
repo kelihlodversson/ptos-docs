@@ -8,7 +8,8 @@ from this repository with Astro. There is no historical import step.
 
 | Location | Content |
 | --- | --- |
-| `content/en/` and `content/de/` | English and German articles, including pTOS introductions, notes and historical bindings |
+| `content/en/` | Articles, including pTOS introductions, notes and historical bindings |
+| `content/de/` | German source retained for attribution and editorial review |
 | `content/reference/` | Fclose, Pexec, appl_init and Ssystem, with their historical text and pTOS parameters, targets and sources |
 | `content/native/` | Native GEMDOS calls, their ABI data and any historical material included on the same page |
 | `content/introductions/` | Introductions without a corresponding article |
@@ -19,7 +20,11 @@ the main Pexec reference, including its pTOS availability and mode table. Each
 file begins with a JSON metadata comment. Its HTML templates hold the body,
 facts, notes and calling convention excerpts. Annotate facts with `data-label`
 and keep their order in the file. The file name provides the article slug.
-Keep slugs, heading IDs and anchors stable so existing links continue to work.
+The `parent` field places an article in its section and controls its public URL.
+`src/data/manual-structure.ts` defines the chapter indexes and
+`src/data/manual-routes.ts` resolves relocated articles and old bookmarks.
+Use canonical section links in new text. Keep slugs, heading IDs and anchors
+stable so existing links continue to work.
 
 Adapted historical passages are marked with
 `<!-- BEGIN_TOS.HYP <commit> <source-path> -->` and `<!-- END_TOS.HYP -->`.

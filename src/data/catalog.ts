@@ -5,8 +5,8 @@ import { nativeCalls, nativePath } from './native-calls';
 import { cuisCallPath, cuisGroups, cuisPath } from './cuis-calls';
 import { ssystemDescription } from './ssystem-modes';
 import { pages } from './historical';
-import historicalMerges from './historical-merges.json';
-import { argvProcedurePath, chapterLocation, elfEntryPath, location, nativeSection } from './manual-structure';
+import { manualLink } from './manual-routes';
+import { chapterLocation, elfEntryPath, location, nativeSection } from './manual-structure';
 
 export { targets } from './targets';
 export type { Target, CPU } from './targets';
@@ -33,16 +33,14 @@ export const referencePath = (name: string) => `/reference/${name.toLowerCase()}
 
 const legacyFunctions = pages('en').filter(page => page.function).map(page => ({
   name: page.title, group: page.group, description: page.description, subsystem: page.subsystem,
-  href: page.native ?? page.href, historicalHref: page.href,
+  href: manualLink(page.href), ...location(page.slug),
 }));
 const migratedFunctions = new Set([...referencePages.map(page => page.name), 'Ssystem', ...nativeCalls.map(call => call.name)]);
 const functionByName = new Map(legacyFunctions.map(entry => [entry.name, entry]));
-const historicalLocation = (href: string) => location(href.split('/')[3]);
 const nativeLocation = (name: string) => chapterLocation('gemdos', nativeSection(name));
 
 export const catalog = [
-  ...legacyFunctions.filter(entry => !migratedFunctions.has(entry.name))
-    .map(entry => ({ ...entry, ...historicalLocation(entry.historicalHref) })),
+  ...legacyFunctions.flatMap(entry => entry.href && !migratedFunctions.has(entry.name) ? [{ ...entry, href: entry.href }] : []),
   ...nativeCalls.filter(call => !call.embeddedInSsystem).map(call => ({
     name: call.name, description: call.title, subsystem: 'GEMDOS', ...nativeLocation(call.name), href: nativePath(call.name),
   })),
@@ -51,7 +49,7 @@ export const catalog = [
   })),
   ...referencePages.map(record => ({
     name: record.name, description: record.operation, subsystem: record.subsystem,
-    ...historicalLocation(functionByName.get(record.name)!.historicalHref), href: referencePath(record.name),
+    ...location(record.name.toLowerCase().replaceAll('_', '-')), href: referencePath(record.name),
   })),
   { name: 'Ssystem', description: ssystemDescription, subsystem: 'GEMDOS',
     ...nativeLocation('Ssystem'), href: referencePath('Ssystem') },
@@ -68,10 +66,6 @@ export const catalog = [
 
 export const referenceLocation = (name: string) => catalog.find(entry => entry.name === name && entry.href.startsWith('/reference/'));
 
-export function historicalReference(label: string, href: string) {
-  if (label === 'ARGV procedure') return argvProcedurePath;
-  if (label === 'Program flags') return '/historical/en/the-program-flags/';
-  const merged = (historicalMerges as Record<string, string>)[label.toLowerCase()];
-  if (merged) return merged;
-  return functionByName.get(label)?.historicalHref ?? href;
+export function functionLink(name: string) {
+  return functionByName.get(name)?.href;
 }

@@ -1,0 +1,60 @@
+---
+import { formatHistoricalTables } from '../data/format-historical-tables';
+import Layout from './Layout.astro';
+import Masthead from './Masthead.astro';
+import ManualSubtopics from './ManualSubtopics.astro';
+import Fact from './Fact.astro';
+import TargetPanels from './TargetPanels.astro';
+import GfaBinding from './GfaBinding.astro';
+import HistoricalNativeTarget from './HistoricalNativeTarget.astro';
+import HistoricalPtosAvailability from './HistoricalPtosAvailability.astro';
+import SourceList from './SourceList.astro';
+import { articleBreadcrumbs, manualHtml, manualLink } from '../data/manual-routes';
+import type { ManualArticle as Article } from '../data/manual-routes';
+
+interface Props { article: Article }
+const { article } = Astro.props;
+const { page } = article;
+const description = page.description || page.title;
+const breadcrumbs = articleBreadcrumbs(article);
+const binding = page.bindings && manualLink(page.bindings.href);
+const subsystem = breadcrumbs[1]?.label ?? page.subsystem;
+const excerpts = [page.body, page.noteBody, page.bindings?.assembly, binding, ...page.facts.map(fact => fact.value)];
+const availability = page.function ? page.facts.findIndex(({ label }) => /^Availability:?$/.test(label)) : -1;
+---
+<Layout title={page.title} {description} running={subsystem} {breadcrumbs}>
+  <article class="historical-entry" lang={page.language}>
+    {page.function ? <div id={page.id}><Masthead name={page.title} title={page.operation} {subsystem} /></div>
+      : <header class="directory-head"><h1 id={page.id}>{page.title}</h1></header>}
+    {page.prototype && <section aria-labelledby="prm-prototype-heading">
+      <h2 id="prm-prototype-heading" class="prm-section-heading">C Prototype</h2>
+      <pre class="prm-prototype"><code>{page.prototype}</code></pre>
+    </section>}
+    {(page.facts.length > 0 || page.function) && <dl class="prm-facts">
+      {page.facts.map(({ label, value }, index) => <Fact label={label.replace(/:$/, '')}>
+        <div set:html={formatHistoricalTables(value, page.language)} />
+        {index === availability && <HistoricalPtosAvailability {page} history={value} />}
+      </Fact>)}
+      {page.function && availability < 0 && <Fact label="Availability">
+        <HistoricalPtosAvailability {page} />
+      </Fact>}
+    </dl>}
+    {page.notes ? <section aria-labelledby={page.notes.id}>
+      <h2 id={page.notes.id} class="prm-section-heading ruled">{page.notes.title}</h2>
+      <Fragment set:html={manualHtml(page.noteBody)} />
+      {page.notes.sources && <SourceList sources={page.notes.sources} />}
+    </section> : <Fragment set:html={manualHtml(page.noteBody)} />}
+    {page.body && <div class="historical-body" set:html={formatHistoricalTables(page.body, page.language)} />}
+    {page.function && <TargetPanels>
+      <div slot="68k">
+        {page.bindings?.assembly ? <div set:html={formatHistoricalTables(page.bindings.assembly)} /> : <p>{binding ? 'See the binding details for the 68k calling information.' : 'A 68k binding is undocumented for this entry.'}</p>}
+        {binding && <a href={binding}>Binding details</a>}
+      </div>
+      <HistoricalNativeTarget slot="arm" {page} cpu="arm" />
+      <HistoricalNativeTarget slot="x32" {page} cpu="x32" />
+      <GfaBinding slot="gfa" code={page.bindings?.gfa} raw={page.bindings?.raw} symbol={page.title}
+        subsystem={page.subsystem} discardResult={/^void\s/.test(page.prototype)} language={page.language} />
+    </TargetPanels>}
+    <ManualSubtopics href={article.href} {excerpts} />
+  </article>
+</Layout>

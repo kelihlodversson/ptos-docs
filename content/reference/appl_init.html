@@ -140,7 +140,42 @@
 
 <template data-part="description">
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
-<p>The call appl_init registers the program with the AES, and initializes the internal parameter passing fields. It should be the first function called by any application that wants to use GEM calls. As first prototyped, the function accepted no parameters; however all 'C' compilers use this call to set up internal information as well as to update the application's global array.</p><p>The extra parameter to an X_BUF_V2 is an extension in the FreeGEM AES. If addr_in[0] is set to 1 and an initialized X_BUF_V2 structure is passed in, then on return its <em>arch</em> member will be 0 for DRI GEM or ViewMAX, and 16 or 32 for FreeGEM.</p><p><strong>Note:</strong> The version number of the AES can be inquired after this call via the global field (global[0]).</p><span id="auto-folder-start-from-the"></span><p>To test whether a program has been started from the AUTO folder, the following procedure is suggested:</p><ul class="udo-list"><li><p>Write the value 0 in global[0]</p></li><li><p>Call function appl_init</p></li><li><p>Inspect global field (global[0]): If there is still a zero there, then the AES is not yet ready for operation and the program was started from the AUTO folder.</p></li></ul><p>Although this procedure is not documented officially, it is used by the mouse accelerator MACCEL by Atari in this way.</p><p>KAOS-GEM 1.4.2 returns 'KA' in int_in[0] and 'OS' in int_in[1].</p>
+The call appl_init registers the program with the AES, and
+initializes the internal parameter passing fields. It should be the
+first function called by any application that wants to use <a href="/historical/en/gem/">GEM</a> calls.
+As first prototyped, the function accepted no parameters; however all
+'C' compilers use this call to set up internal information as well as
+to update the application's global array.
+<br>&nbsp;
+<br>The extra parameter to an <a href="/historical/en/x-buf-v2/">X_BUF_V2</a> is an extension in the
+FreeGEM AES. If addr_in[0] is set to 1 and an initialized <a href="/historical/en/x-buf-v2/">X_BUF_V2</a>
+structure is passed in, then on return its <i>arch</i> member will be
+0 for DRI GEM or <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a>, and 16 or 32 for FreeGEM.
+<br>&nbsp;
+<br><b>Note:</b> The version number of the AES can be inquired
+after this call via the global field (global[0]).
+<br>&nbsp;
+<a id="AUTO_20folder_2C_20Start_20from_20the"></a>
+<br>To test whether a program has been started from the AUTO folder,
+the following procedure is suggested:
+<br>&nbsp;
+<ul>
+<li> Write the value 0 in global[0]
+</li>
+<li> Call function appl_init
+</li>
+<li> Inspect global field (global[0]): If there is still a zero there, then the
+AES is not yet ready for operation and the program was started from
+the AUTO folder.
+</li>
+</ul>
+
+<br>Although this procedure is not documented officially, it is used
+by the mouse accelerator MACCEL by Atari in this way.
+<br>&nbsp;
+<br>KAOS-GEM 1.4.2 returns 'KA' in int_in[0] and 'OS' in
+int_in[1].
+<br>&nbsp;
 <!-- END_TOS.HYP -->
 </template>
 

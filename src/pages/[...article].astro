@@ -1,0 +1,14 @@
+---
+import ManualArticle from '../components/ManualArticle.astro';
+import { manualArticles } from '../data/manual-routes';
+import type { ManualArticle as Article } from '../data/manual-routes';
+
+export function getStaticPaths() {
+  return manualArticles.map(article => ({
+    params: { article: article.href.slice(1, -1) }, props: { article },
+  }));
+}
+
+interface Props { article: Article }
+---
+<ManualArticle article={Astro.props.article} />
