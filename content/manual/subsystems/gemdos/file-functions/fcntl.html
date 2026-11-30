@@ -853,14 +853,14 @@ before the kernel accesses caller memory. Unsupported commands return <code>EINV
 <p>The <a href="/subsystems/gemdos/file-functions/fpipe/"><code>Fpipe</code></a> driver implements these commands. The status flags belong to the open description and are shared
   by duplicated and inherited descriptors.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="GEMDOS pipe controls">
-<table class="prm-rule-table"><caption>GEMDOS pipe controls</caption>
-  <thead><tr><th scope="col">Command</th><th scope="col">Value</th><th scope="col">Argument and result</th></tr></thead>
+<table class="prm-rule-table control-table"><caption>GEMDOS pipe controls</caption>
+  <thead><tr><th scope="col" class="table-token">Command</th><th scope="col" class="table-token">Value</th><th scope="col">Argument and result</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><a href="#F_GETFL"><code>F_GETFL</code></a></th><td>3</td><td>Returns the endpoint access mode and <code>O_NDELAY</code> (0x0100) if set.</td></tr>
-    <tr><th scope="row"><a href="#F_SETFL"><code>F_SETFL</code></a></th><td>4</td><td>Replace <code>O_NDELAY</code> from the scalar <code>arg</code>. Other bits do not change the pipe’s flags.</td></tr>
-    <tr><th scope="row"><a href="#FIONREAD"><code>FIONREAD</code></a></th><td>0x4601</td><td>Write readable bytes to a 32-bit output. At terminal EOF, returns <code>UNLIMITED</code> (0x7FFFFFFF) in that output.</td></tr>
-    <tr><th scope="row"><a href="#FIONWRITE"><code>FIONWRITE</code></a></th><td>0x4602</td><td>Write free space to a 32-bit output, or <code>UNLIMITED</code> after the last reader closes.</td></tr>
-    <tr><th scope="row"><code>FIOEXCEPT</code></th><td>0x4605</td><td>Write 32-bit zero. The pipe has no out-of-band data.</td></tr>
+    <tr><th scope="row" class="table-token"><a href="#F_GETFL"><code>F_GETFL</code></a></th><td class="table-token">3</td><td>Returns the endpoint access mode and <code>O_NDELAY</code> (0x0100) if set.</td></tr>
+    <tr><th scope="row" class="table-token"><a href="#F_SETFL"><code>F_SETFL</code></a></th><td class="table-token">4</td><td>Replace <code>O_NDELAY</code> from the scalar <code>arg</code>. Other bits do not change the pipe’s flags.</td></tr>
+    <tr><th scope="row" class="table-token"><a href="#FIONREAD"><code>FIONREAD</code></a></th><td class="table-token">0x4601</td><td>Write readable bytes to a 32-bit output. At terminal EOF, returns <code>UNLIMITED</code> (0x7FFFFFFF) in that output.</td></tr>
+    <tr><th scope="row" class="table-token"><a href="#FIONWRITE"><code>FIONWRITE</code></a></th><td class="table-token">0x4602</td><td>Write free space to a 32-bit output, or <code>UNLIMITED</code> after the last reader closes.</td></tr>
+    <tr><th scope="row" class="table-token"><code>FIOEXCEPT</code></th><td class="table-token">0x4605</td><td>Write 32-bit zero. The pipe has no out-of-band data.</td></tr>
   </tbody>
 </table>
 </div>
