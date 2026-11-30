@@ -389,7 +389,7 @@ function normalizeTable(table: Element, german: boolean) {
   wrapTable(table, german);
 }
 
-// Format the rendered excerpt. The imported UDO records remain the source for reproduction and cross-references.
+// Format excerpts from the local manual files without changing their markup on disk.
 export function formatHistoricalTables(html: string | null | undefined, language: Edition = 'en') {
   if (!html?.includes('<table')) return html;
   const fragment = parseFragment(html);

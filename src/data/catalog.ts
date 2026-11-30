@@ -1,11 +1,10 @@
-import imported from './toshyp.generated.json';
+import { referencePages } from './reference-content';
 import revisions from './sources.json';
 import { aesVectorCalls } from './aes-vector-calls';
 import { nativeCalls, nativePath } from './native-calls';
 import { cuisCallPath, cuisGroups, cuisPath } from './cuis-calls';
 import { ssystemDescription } from './ssystem-modes';
-import { records } from './historical';
-import type { HistoricalFunction } from './historical';
+import { pages } from './historical';
 import historicalMerges from './historical-merges.json';
 import { argvProcedurePath, chapterLocation, elfEntryPath, location, nativeSection } from './manual-structure';
 
@@ -30,18 +29,19 @@ export function sourceLink([key, path, label]: Source) {
   return { href: `https://github.com/${repo}/blob/${revision}/${path}`, label, revision, path };
 }
 
-export const historical = imported;
-export type Historical = typeof imported[keyof typeof imported];
 export const referencePath = (name: string) => `/reference/${name.toLowerCase()}/`;
 
-const importedFunctions = records<HistoricalFunction[]>('functions.json');
-const migratedFunctions = new Set([...Object.keys(imported), 'Ssystem', ...nativeCalls.map(call => call.name)]);
-const functionByName = new Map(importedFunctions.map(entry => [entry.name, entry]));
+const legacyFunctions = pages('en').filter(page => page.function).map(page => ({
+  name: page.title, group: page.group, description: page.description, subsystem: page.subsystem,
+  href: page.native ?? page.href, historicalHref: page.href,
+}));
+const migratedFunctions = new Set([...referencePages.map(page => page.name), 'Ssystem', ...nativeCalls.map(call => call.name)]);
+const functionByName = new Map(legacyFunctions.map(entry => [entry.name, entry]));
 const historicalLocation = (href: string) => location(href.split('/')[3]);
 const nativeLocation = (name: string) => chapterLocation('gemdos', nativeSection(name));
 
 export const catalog = [
-  ...importedFunctions.filter(entry => !migratedFunctions.has(entry.name))
+  ...legacyFunctions.filter(entry => !migratedFunctions.has(entry.name))
     .map(entry => ({ ...entry, ...historicalLocation(entry.historicalHref) })),
   ...nativeCalls.filter(call => !call.embeddedInSsystem).map(call => ({
     name: call.name, description: call.title, subsystem: 'GEMDOS', ...nativeLocation(call.name), href: nativePath(call.name),
@@ -49,7 +49,7 @@ export const catalog = [
   ...aesVectorCalls.map(call => ({
     name: call.name, description: call.title, subsystem: 'AES', ...chapterLocation('aes', 'shell-library'), href: nativePath(call.name),
   })),
-  ...Object.values(imported).map(record => ({
+  ...referencePages.map(record => ({
     name: record.name, description: record.operation, subsystem: record.subsystem,
     ...historicalLocation(functionByName.get(record.name)!.historicalHref), href: referencePath(record.name),
   })),
@@ -73,5 +73,5 @@ export function historicalReference(label: string, href: string) {
   if (label === 'Program flags') return '/historical/en/the-program-flags/';
   const merged = (historicalMerges as Record<string, string>)[label.toLowerCase()];
   if (merged) return merged;
-  return importedFunctions.find(entry => entry.name === label)?.historicalHref ?? href;
+  return functionByName.get(label)?.historicalHref ?? href;
 }

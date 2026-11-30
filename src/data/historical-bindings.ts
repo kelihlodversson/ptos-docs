@@ -1,7 +1,7 @@
 import inventory from './native-inventory.json';
 import abi from './abi.json';
 import type { HistoricalPage } from './historical';
-import type { Binding, Register } from './overlays';
+import type { Binding, Register } from './reference-content';
 import type { CPU } from './targets';
 import { pollConfig } from './polling';
 

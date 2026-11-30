@@ -4,13 +4,13 @@ import type { Status } from '../data/catalog';
 import type { HistoricalPage } from '../data/historical';
 import { historicalBinding } from '../data/historical-bindings';
 import { nativeCalls, nativePath } from '../data/native-calls';
-import { overlays } from '../data/overlays';
+import { referenceDetails } from '../data/reference-content';
 import { targets } from '../data/targets';
 
 interface Props { page: HistoricalPage; history?: string }
 const { page, history } = Astro.props;
 const english = page.language === 'en';
-const overlay = page.native ? overlays[page.title] : undefined;
+const overlay = page.native ? referenceDetails(page.title) : undefined;
 const native = page.native ? nativeCalls.find(call => nativePath(call.name) === page.native) : undefined;
 const nativeSource = page.native && page.native + '#calling-convention';
 const labels: Record<Status, string> = english ? { ...statusLabels, unsupported: 'Not implemented' } : {

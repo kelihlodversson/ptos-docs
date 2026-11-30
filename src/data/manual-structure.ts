@@ -1,4 +1,5 @@
-import { pages, records } from './historical';
+import { pages } from './historical';
+import { documentSlugs, readDocument } from './manual-content';
 import type { Edition, HistoricalPage } from './historical';
 import { cuisGroupPath, cuisGroups } from './cuis-calls';
 
@@ -121,15 +122,19 @@ const gemdosSectionNames: Record<string, string> = {
 const english = pages('en');
 const englishBySlug = new Map(english.map(page => [page.slug, page]));
 const germanBySlug = new Map(pages('de').map(({ slug, title, path, id }) => [slug, { title, path, id }]));
-export const historicalSectionBody = (slug: string) => englishBySlug.get(slug)?.body;
+export const englishPage = (slug: string) => englishBySlug.get(slug);
+export const historicalSectionBody = (slug: string) => englishPage(slug)?.body;
 const parents = {
-  en: records<Record<string, string>>('en-parents.json'),
-  de: records<Record<string, string>>('de-parents.json'),
+  en: new Map(english.map(({ slug, parent }) => [slug, parent])),
+  de: new Map(pages('de').map(({ slug, parent }) => [slug, parent])),
 };
+const standaloneIntroductions = new Map(documentSlugs('introductions').map(slug =>
+  [slug, readDocument('introductions', slug).parts.introduction]));
+export const manualIntroduction = (slug: string) => englishPage(slug)?.introduction ?? standaloneIntroductions.get(slug);
 
 export function ancestors(language: Edition, slug: string) {
   const chain: string[] = [];
-  for (let parent = parents[language][slug]; parent && parent !== 'contents'; parent = parents[language][parent]) {
+  for (let parent = parents[language].get(slug); parent && parent !== 'contents'; parent = parents[language].get(parent)) {
     chain.unshift(parent);
   }
   return chain;
@@ -138,7 +143,7 @@ export function ancestors(language: Edition, slug: string) {
 function children(slug: string) {
   const order = [...(englishBySlug.get(slug)?.body ?? '').matchAll(/href="\/historical\/en\/([^/"#]+)\//g)];
   const rank = new Map(order.map((match, index) => [match[1], index]));
-  return english.filter(page => parents.en[page.slug] === slug)
+  return english.filter(page => page.parent === slug)
     .sort((a, b) => (rank.get(a.slug) ?? Infinity) - (rank.get(b.slug) ?? Infinity) || a.title.localeCompare(b.title, 'en'));
 }
 
@@ -184,7 +189,7 @@ export const manualAreas = areas.map(({ chapters: slugs, ...metadata }) => {
     const native = nativeChapters[slug];
     const historicalSlug = native ? undefined : renamedChapters[slug]?.historicalSlug ?? slug;
     const original = historicalSlug ? englishBySlug.get(historicalSlug) : undefined;
-    if (historicalSlug && !original) throw new Error(`Missing tos.hyp chapter: ${historicalSlug}`);
+    if (historicalSlug && !original) throw new Error(`Missing manual chapter: ${historicalSlug}`);
     const historicalSections = historicalSlug ? children(historicalSlug).filter(section =>
       section.slug !== chapterIntroductions[slug] && (slug !== 'gemdos' || section.slug !== 'argv-procedure')) : [];
     const sections: ManualTopic[] = historicalSections.map(section => ({
@@ -228,7 +233,7 @@ export function location(slug: string, language: Edition = 'en'): ReturnType<typ
     section.historicalSlug && englishBySlug.get(section.historicalSlug)?.path === sectionSource);
   if (matchingSections.length === 1) return { ...result, section: matchingSections[0] };
 
-  // Translated headings may have different source files. A shared UDO node
+  // Translated headings may have different source files. A shared anchor
   // or symbol from the same source file can identify the English subsection.
   const germanPage = germanBySlug.get(slug);
   const englishPage = englishBySlug.get(slug);

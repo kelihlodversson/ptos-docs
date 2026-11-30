@@ -609,8 +609,8 @@ test('the homepage introduces the pTOS manual and directs readers to its attribu
   ]);
   await main.getByRole('link', { name: 'Sources and licensing', exact: true }).click();
   await expect(page).toHaveURL('/sources/');
-  await expect(main.getByRole('link', { name: 'Upstream foreword and licensing notice' })).toHaveAttribute('href', '/source/tos.hyp/anhang/hilfe.u');
-  await expect(main.getByRole('link', { name: 'Download the complete pinned UDO source' })).toHaveAttribute('href', /freemint\/tos\.hyp\/archive\//);
+  await expect(main.getByRole('link', { name: 'Upstream foreword and licensing notice' })).toHaveAttribute('href', /freemint\/tos\.hyp\/blob\/.*\/anhang\/hilfe\.u$/);
+  await expect(main.getByRole('link', { name: 'Download the pinned tos.hyp source archive' })).toHaveAttribute('href', /freemint\/tos\.hyp\/archive\//);
 });
 
 test('the main sections contain only the assigned chapters', async ({ page }) => {
@@ -935,7 +935,7 @@ test('historical target notes distinguish traps, library bindings, and unavailab
   }
 });
 
-test('original German content and UDO aliases remain navigable', async ({ page }) => {
+test('original German content and historical anchors remain navigable', async ({ page }) => {
   await page.goto('/historical/de/beispiel-binding-fur-aes-funktionen/#Beispiel-Binding_20AES');
   await expect(page.locator('[id="Beispiel-Binding_20AES"]')).toBeAttached();
   await expect(page.locator('article')).toHaveAttribute('lang', 'de');

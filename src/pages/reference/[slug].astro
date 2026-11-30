@@ -4,8 +4,8 @@ import NativeReference from '../../components/NativeReference.astro';
 import CuisReference from '../../components/CuisReference.astro';
 import AesVectorReference from '../../components/AesVectorReference.astro';
 import HistoricalRedirect from '../../components/HistoricalRedirect.astro';
-import { historical } from '../../data/catalog';
-import type { Historical } from '../../data/catalog';
+import { referencePages } from '../../data/reference-content';
+import type { ReferencePage } from '../../data/reference-content';
 import { nativeCalls, nativePath } from '../../data/native-calls';
 import type { NativeCall } from '../../data/native-calls';
 import { cuisCallPath, cuisGroups } from '../../data/cuis-calls';
@@ -16,7 +16,7 @@ import { ssystemModePath } from '../../data/ssystem-modes';
 
 export function getStaticPaths() {
   return [
-    ...Object.values(historical).map(record => ({
+    ...referencePages.map(record => ({
       params: { slug: record.name.toLowerCase() }, props: { record },
     })),
     ...nativeCalls.map(native => ({
@@ -31,7 +31,7 @@ export function getStaticPaths() {
   ];
 }
 
-type Props = { record: Historical; native?: never; cuis?: never; aes?: never }
+type Props = { record: ReferencePage; native?: never; cuis?: never; aes?: never }
   | { native: NativeCall; record?: never; cuis?: never; aes?: never }
   | { cuis: { call: CuisCall; group: Pick<CuisGroup, 'slug' | 'title'> }; native?: never; record?: never; aes?: never }
   | { aes: AesVectorCall; record?: never; native?: never; cuis?: never };

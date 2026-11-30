@@ -1,11 +1,27 @@
 import { defineConfig } from 'astro/config';
+import { fileURLToPath } from 'node:url';
 import { cuisGroupPath, cuisGroups, cuisPath } from './src/data/cuis-calls.ts';
+
+const contentDirectory = fileURLToPath(new URL('./content/', import.meta.url));
 
 export default defineConfig({
   site: 'https://docs.ptos.dev',
   base: '/',
   output: 'static',
   trailingSlash: 'always',
+  integrations: [{
+    name: 'local-manual-content',
+    hooks: {
+      'astro:server:setup': ({ server }) => {
+        server.watcher.add(contentDirectory);
+        server.watcher.on('all', (event, file) => {
+          if (['add', 'change', 'unlink'].includes(event) && file.startsWith(contentDirectory) && file.endsWith('.html')) {
+            void server.restart();
+          }
+        });
+      },
+    },
+  }],
   redirects: {
     '/abi/cuis/': cuisPath,
     '/subsystems/aes/cuis/': cuisPath,

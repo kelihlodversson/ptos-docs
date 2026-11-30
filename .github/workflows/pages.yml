@@ -31,18 +31,12 @@ jobs:
           node --input-type=module <<'JS' >> "$GITHUB_OUTPUT"
           import { readFileSync } from 'node:fs';
           const sources = JSON.parse(readFileSync('src/data/sources.json', 'utf8'));
-          for (const key of ['tos', 'ptos', 'paratos', 'libcmini', 'udo']) {
+          for (const key of ['ptos', 'paratos', 'libcmini']) {
             const { repo, revision } = sources[key];
             if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !/^[a-f0-9]{40}$/.test(revision)) throw new Error(key);
             console.log(`${key}_repo=${repo}\n${key}_revision=${revision}`);
           }
           JS
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          repository: ${{ steps.sources.outputs.tos_repo }}
-          ref: ${{ steps.sources.outputs.tos_revision }}
-          path: .upstream/tos.hyp
-          persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: ${{ steps.sources.outputs.ptos_repo }}
@@ -61,16 +55,7 @@ jobs:
           ref: ${{ steps.sources.outputs.paratos_revision }}
           path: .upstream/ParaTos
           persist-credentials: false
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          repository: ${{ steps.sources.outputs.udo_repo }}
-          ref: ${{ steps.sources.outputs.udo_revision }}
-          path: .upstream/udo
-          persist-credentials: false
       - run: npm ci
-      - run: npm run import -- .upstream/tos.hyp --check
-      - run: scripts/build-udo.sh .upstream/udo .upstream/bin/udo
-      - run: npm run import:historical -- .upstream/tos.hyp .upstream/bin/udo --check
       - run: node scripts/import-native-bindings.mjs .upstream/pTOS --check
       - run: node scripts/validate-upstream.mjs .upstream/pTOS .upstream/libcmini .upstream/ParaTos
       - run: npx playwright install --with-deps chromium

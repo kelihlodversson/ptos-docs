@@ -9,7 +9,6 @@ import HistoricalNativeTarget from '../../../components/HistoricalNativeTarget.a
 import HistoricalPtosAvailability from '../../../components/HistoricalPtosAvailability.astro';
 import HistoricalRedirect from '../../../components/HistoricalRedirect.astro';
 import SourceList from '../../../components/SourceList.astro';
-import PtosFileNotes from '../../../components/PtosFileNotes.astro';
 import { pages } from '../../../data/historical';
 import { importedNavigation } from '../../../data/manual-structure';
 import type { HistoricalPage } from '../../../data/historical';
@@ -29,7 +28,6 @@ const description = page.description || page.title;
 const { chapter, breadcrumbs } = importedNavigation(page);
 const availability = page.function ? page.facts.findIndex(({ label }) => /^(Availability|Verfügbar):?$/.test(label)) : -1;
 const destination = (historicalMerges as Record<string, string>)[page.slug];
-const fcntlGetflNote = '<p><strong>pTOS</strong> · Returns the open access mode. <a href="#ptos-file-notes">pTOS return values and XFS commands</a></p>';
 ---
 {destination ? <HistoricalRedirect name={page.title} {destination} /> :
 <Layout title={page.title} {description} running={chapter?.name ?? page.subsystem} {breadcrumbs}>
@@ -43,35 +41,18 @@ const fcntlGetflNote = '<p><strong>pTOS</strong> · Returns the open access mode
     {page.native && <p class="revision-note"><a href={page.native}>{english ? 'pTOS and ParaTOS implementation notes' : 'Hinweise zur pTOS- und ParaTOS-Implementierung'}</a></p>}
     {(page.facts.length > 0 || page.function) && <dl class="prm-facts">
       {page.facts.map(({ label, value }, index) => <Fact label={label.replace(/:$/, '')}>
-        <div set:html={formatHistoricalTables(english && page.slug === 'fcntl' && label === 'Description:'
-          ? value.replace('<a id="F_SETFL"></a>', fcntlGetflNote + '<a id="F_SETFL"></a>') : value, page.language)} />
+        <div set:html={formatHistoricalTables(value, page.language)} />
         {index === availability && <HistoricalPtosAvailability {page} history={value} />}
       </Fact>)}
       {page.function && availability < 0 && <Fact label={english ? 'Availability' : 'Verfügbar'}>
         <HistoricalPtosAvailability {page} />
       </Fact>}
     </dl>}
-    {english && (page.slug === 'fpoll' || page.slug === 'fselect' || page.slug === 'fcntl') && <PtosFileNotes slug={page.slug} />}
-    {english && page.slug === 'shel-write' && <section aria-labelledby="ptos-launch">
-      <h2 id="ptos-launch" class="prm-section-heading ruled">Launching from x32 libaes</h2>
-      <p><code>SWM_LAUNCHACC</code> (3) starts an ELF accessory with any filename. <code>SWM_LAUNCH</code> (0)
-        infers the role from the extension, so a <code>.ACC</code> file starts as an accessory.
-        <code>SWM_LAUNCHNOW</code> (1) selects program startup even for a <code>.ACC</code> file.
-        See <a href="/os-variants/ptos/elf-entry/#startup-role">ELF program and accessory startup</a> for the CRT contract.</p>
-      <p>Modes 0 and 3 default to the executable directory and send one <code>CH_EXIT</code> on child exit.
-        Both accept <code>SW_DEFDIR</code> and <code>SW_ENVIRON</code> with a <code>SHELW</code> request.
-        Use <code>CL_NORMAL</code> for a classic counted tail. <code>CL_PARSE</code> also accepts byte 127 followed by
-        a NUL-terminated command string. Tail marker 127 with <code>CL_NORMAL</code> and the MagiC byte-255 shortcut
-        return zero. Use <a href="/reference/shel-writeve/">shel_writeve</a> for explicit vectors.</p>
-      <SourceList sources={[
-        ['ptos', 'lib/aes/shell.c', 'x32 shell mode handling'],
-        ['ptos', 'doc/libaes-shell-compatibility.md', 'Compatibility and launch mode details'],
-        ['ptos', 'tests/cuis/shell.c', 'Shell launch role coverage'],
-      ]} />
-    </section>}
-    {english && page.slug === 'shel-read' && <p>On pTOS x32, libaes returns a classic view of a vector launch when the
-      operands can be quoted into a tail of at most 126 bytes. Otherwise it returns zero and preserves the buffers.
-      Use <a href="/reference/shel-readve/">shel_readve</a> to read the original vectors.</p>}
+    {page.notes ? <section aria-labelledby={page.notes.id}>
+      <h2 id={page.notes.id} class="prm-section-heading ruled">{page.notes.title}</h2>
+      <Fragment set:html={page.noteBody} />
+      {page.notes.sources && <SourceList sources={page.notes.sources} />}
+    </section> : <Fragment set:html={page.noteBody} />}
     {page.body && <div class="historical-body" set:html={formatHistoricalTables(page.body, page.language)} />}
     {page.function && <TargetPanels heading={english ? 'Calling Convention' : 'Aufrufkonvention'}>
       <div slot="68k">

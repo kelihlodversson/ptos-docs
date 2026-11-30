@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { documentSlugs, readDocument } from './manual-content.ts';
 import type { GfaTrap } from './gfa-reference';
+import type { Source } from './catalog';
 
 export type Edition = 'en' | 'de';
 export interface HistoricalPage {
@@ -20,24 +20,31 @@ export interface HistoricalPage {
   body: string;
   function: boolean;
   native?: string;
-  findings: number;
+  parent?: string;
+  order: number;
+  introduction?: string;
+  notes?: { id: string; title: string; sources?: Source[] };
+  noteBody?: string;
+  section?: string;
+  sectionSources?: Source[];
+  sectionReplacesBody?: boolean;
   bindings?: { href: string; assembly?: string; gfa?: string; raw?: GfaTrap };
 }
 
-export interface HistoricalFunction {
-  name: string;
-  group: string;
-  description: string;
-  subsystem: string;
-  href: string;
-  historicalHref: string;
-}
-
-export function records<T>(file: string): T {
-  return JSON.parse(readFileSync(join(process.cwd(), 'src/data/historical', file), 'utf8')) as T;
-}
+type PageMetadata = Omit<HistoricalPage, 'slug' | 'language' | 'href' | 'facts' | 'body' | 'introduction' | 'noteBody' | 'section'>;
+const editions = new Map<Edition, HistoricalPage[]>();
 
 export function pages(language: Edition): HistoricalPage[] {
-  const data = readFileSync(join(process.cwd(), 'src/data/historical', `${language}.ndjson`), 'utf8');
-  return data.trimEnd().split('\n').map(line => JSON.parse(line));
+  const cached = editions.get(language);
+  if (cached) return cached;
+  const entries = documentSlugs(language).map((slug): HistoricalPage => {
+    const { metadata, facts, parts } = readDocument<PageMetadata>(language, slug);
+    return {
+      ...metadata, facts, slug, language, href: `/historical/${language}/${slug}/`, body: parts.body ?? '',
+      introduction: parts.introduction, noteBody: parts.notes, section: parts.section,
+      bindings: metadata.bindings && { ...metadata.bindings, assembly: parts.assembly, gfa: parts.gfa },
+    };
+  }).sort((a, b) => a.order - b.order);
+  editions.set(language, entries);
+  return entries;
 }
