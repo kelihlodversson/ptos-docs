@@ -1,0 +1,133 @@
+<!--
+{
+  "title": "appl_write",
+  "path": "gem/aes/appl_/appl_write.ui",
+  "id": "appl_write",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/applikationsfunktionen/",
+      "label": "Applikationsfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-appl-trecord/",
+      "label": "Bindings für appl_trecord"
+    },
+    {
+      "href": "/historical/de/bindings-fur-appl-write/",
+      "label": "Bindings für appl_write"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Applikationsfunktionen",
+  "description": "sendet eine Mitteilung an eine andere Applikation.",
+  "prototype": "int16_t appl_write ( int16_t ap_wid, int16_t ap_wlength, void\n*ap_wpbuff );",
+  "operation": "sendet eine Mitteilung an eine andere\nApplikation.",
+  "function": true,
+  "order": 2589,
+  "parent": "applikationsfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-appl-write/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_write.ui -->
+»Application write« - sendet eine Mitteilung an eine andere
+Applikation.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_write.ui -->
+12
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_write.ui -->
+Die Funktion schreibt eine Anzahl von Bytes in eine
+<a href="/historical/de/glossary/#Message">Message</a>-Pipe. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_wid</td>
+<td> ID der Applikation, zu der die Nachricht geschickt werden soll
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_wlength</td>
+<td> Anzahl der zu sendenden Bytes
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_wpbuff</td>
+<td> Adresse des Puffers mit der zu übertragenden Nachricht
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Durch diese Funktion besitzt eine Applikation
+auch die Möglichkeit, sich selbst eine Redraw-Nachricht zukommen zu
+lassen. Ab <a href="/historical/de/magic/">MagiC</a> Version 4.0 gilt: besitzt der Parameter
+<i>ap_wid</i> den Wert -2, so zeigt <i>ap_wpbuff</i> auf eine
+<a href="/historical/de/xaesmsg/">XAESMSG</a>-Struktur.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_write.ui -->
+Wird eine Null zurückgegeben, so ist ein Fehler aufgetreten,
+sonst wird eine positive Zahl als Ergebnis zurückgegeben.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_write.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_write.ui -->
+<a href="/historical/de/applikationsfunktionen/">Applikationen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_write.ui -->
+<a href="/historical/de/bindings-fur-appl-write/">Binding</a> &nbsp; <a href="/historical/de/appl-init/">appl_init</a> &nbsp; <a href="/historical/de/appl-read/">appl_read</a> &nbsp; <a href="/historical/de/appl-find/">appl_find</a> &nbsp; <a href="/historical/de/nachrichten/">Nachrichten</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_write.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/appl-write/">appl_write</a> (int16_t ap_wid, int16_t ap_wlength,
+                    void *ap_wpbuff)
+{
+   int_in[0]  = ap_wid;
+   int_in[1]  = ap_wlength;
+   addr_in[0] = ap_wpbuff;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(12) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

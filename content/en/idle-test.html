@@ -1,0 +1,135 @@
+<!--
+{
+  "title": "Idle-test",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "Idle-test",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/olga-protocol/",
+      "label": "OLGA protocol"
+    },
+    {
+      "href": "/historical/en/olga-notify/",
+      "label": "OLGA_NOTIFY"
+    },
+    {
+      "href": "/historical/en/configuration-inquiry/",
+      "label": "Configuration inquiry"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "OLGA protocol",
+  "description": "Idle-test",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3623,
+  "parent": "olga-protocol"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<p>Using the Idle-test, Server or Clients and the Manager can
+mutually ascertain whether all preceding OLGA-messages have been
+processed. For this the following OLGA_IDLE message is sent (Manager
+-&gt; App or App -&gt; Manager):
+</p>
+<a id="OLGA_IDLE"></a>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>WORD 0</td>
+  <td>Message number (0x1249)</td>
+</tr>
+<tr>
+  <td>WORD 1</td>
+  <td>Manager ID (manID)</td>
+</tr>
+<tr>
+  <td>WORD 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 3</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td>WORD 4</td>
+  <td>Reserved</td>
+</tr>
+<tr>
+  <td>WORD 5</td>
+  <td>Reserved</td>
+</tr>
+<tr>
+  <td>WORD 6</td>
+  <td>Reserved</td>
+</tr>
+<tr>
+  <td>WORD 7</td>
+  <td>Reserved</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>As a reply one receives (or the Client/Server has to send to the
+Manager) the following OLGA_IDLE message:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>WORD 0</td>
+  <td>Message number (0x1249)</td>
+</tr>
+<tr>
+  <td>WORD 1</td>
+  <td>AES ID of own program (apID)</td>
+</tr>
+<tr>
+  <td>WORD 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 3</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 4</td>
+  <td>Same value as in the received OLGA_IDLE</td>
+</tr>
+<tr>
+  <td>WORD 5</td>
+  <td>Same value as in the received OLGA_IDLE</td>
+</tr>
+<tr>
+  <td>WORD 6</td>
+  <td>Same value as in the received OLGA_IDLE</td>
+</tr>
+<tr>
+  <td>WORD 7</td>
+  <td>Same value as in the received OLGA_IDLE</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>An application supporting the Idle-test must set the
+corresponding bit (OLE-IDLE) when it receives <a href="/historical/en/ole-init/">OLE_INIT</a>. Conversely the
+OLGA-Manager displays these abilities with <a href="/historical/en/olga-init/">OLGA_INIT</a> and <a href="/historical/en/ole-new/">OLE_NEW</a>.
+</p>
+<p>This function was added to OLGA in Rev 1.2 (1996-11-20).
+</p>
+<p>See also: <a href="/historical/en/olga-protocol/">OLGA protocol</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Pgetegid",
+  "path": "gemdos/prozess/pgetegid.ui",
+  "id": "Pgetegid",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-pgetauid/",
+      "label": "Bindings für Pgetauid"
+    },
+    {
+      "href": "/historical/de/bindings-fur-pgetegid/",
+      "label": "Bindings für Pgetegid"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "effektive Gruppen-ID eines Prozesses ermitteln.",
+  "prototype": "int32_t Pgetegid ( void );",
+  "operation": "effektive Gruppen-ID eines Prozesses ermitteln.",
+  "function": true,
+  "order": 1545,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-pgetegid/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 313,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+»Pgetegid« - effektive Gruppen-ID eines Prozesses ermitteln.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+313
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+Die Funktion liefert die effektive Gruppen-ID des aktuellen
+Prozesses und ähnelt dem Systemaufruf <a href="/historical/de/pgetgid/">Pgetgid</a>. Der Unterschied
+besteht darin, daß hier die effektive Gruppen-ID zurückgegeben wird.
+<br>&nbsp;
+<br>Diese ist normalerweise mit der wirklichen Gruppen-ID identisch;
+falls aber ein Programm läuft, welches das setgid Bit gesetzt hat,
+ist seine effektive Gruppen-ID gleich der (wirklichen) ID des
+Besitzers dieser Programmdatei.
+<br>&nbsp;
+<br>Dateizugriff basiert u.a. auf der effektiven Gruppen-ID, so daß
+der setgid-Mechanismus es Benutzern (vor allem dem <a href="/historical/de/super/">Super</a>-User)
+erlaubt, anderen Usern Zugriff zu erlauben.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+Der Rückgabewert ist die effektive Gruppen-ID des Prozesses.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+Verfügbar, wenn ein 'MiNT' Cookie mit einer Versionsnummer von
+mindestens 0.95 existiert.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+<a href="/historical/de/bindings-fur-pgetegid/">Binding</a> &nbsp; <a href="/historical/de/pgetuid/">Pgetuid</a> &nbsp; <a href="/historical/de/pgetgid/">Pgetgid</a> &nbsp; <a href="/historical/de/pgeteuid/">Pgeteuid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+<br>&nbsp;
+<pre>move.w    #313,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

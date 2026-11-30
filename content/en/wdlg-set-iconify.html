@@ -1,0 +1,155 @@
+<!--
+{
+  "title": "wdlg_set_iconify",
+  "path": "gem/aes/wdlg_/wdlg_set_iconify.ui",
+  "id": "wdlg_set_iconify",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/window-dialogs/",
+      "label": "Window-dialogs"
+    },
+    {
+      "href": "/historical/en/bindings-for-wdlg-set-edit/",
+      "label": "Bindings for wdlg_set_edit"
+    },
+    {
+      "href": "/historical/en/bindings-for-wdlg-set-iconify/",
+      "label": "Bindings for wdlg_set_iconify"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Window-dialogs",
+  "description": "Iconify a window-dialog",
+  "prototype": "int16_t wdlg_set_iconify ( DIALOG *dialog, GRECT *g, int8_t\n*title, OBJECT *tree, int16_t obj );",
+  "operation": "Iconify a window-dialog",
+  "function": true,
+  "order": 2745,
+  "parent": "window-dialogs",
+  "bindings": {
+    "href": "/historical/en/bindings-for-wdlg-set-iconify/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_iconify.ui -->
+»Window-dialog iconify« - Iconify a window-dialog
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_iconify.ui -->
+165 (sub-opcode 3)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_iconify.ui -->
+The call wdlg_set_iconify permits the iconifying of a
+window-dialog. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>dialog</i></td>
+  <td>Pointer to the dialog structure</td>
+</tr>
+<tr>
+  <td><i>g</i></td>
+  <td>Pointer to <a href="/historical/en/grect/">GRECT</a></td>
+</tr>
+<tr>
+  <td><i>title</i></td>
+  <td>New window title, or NULL</td>
+</tr>
+<tr>
+  <td><i>tree</i></td>
+  <td>New window tree, or NULL</td>
+</tr>
+<tr>
+  <td><i>obj</i></td>
+  <td>Object to be centred or -1</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> The new position of the window will be adopted
+normally from the message <a href="/historical/en/messages/#WM_ICONIFY">WM_ICONIFY</a>; but it is also possible to let
+<a href="/historical/en/magic/">MagiC</a> obtain this directly by passing coordinates of -1,-1,-1,-1.
+<br>&nbsp;
+<br>The function alters the position and size of the root object.
+As, in general, one would like to display a different object tree for
+an iconified window, this can be specified in the parameter
+<i>tree.</i> The object tree normally consists of a root object
+(<a href="/historical/en/aes-object-types/#G_BOX">G_BOX</a>) and an icon to be displayed of the type <a href="/historical/en/aes-object-types/#G_ICON">G_ICON</a> or <a href="/historical/en/aes-object-types/#G_CICON">G_CICON</a>. If
+the icon is to be displayed centred in the window, then one passes its
+object index in parameter <i>obj.</i>
+<br>&nbsp;
+<br>When setting a new window title, one must bear in mind that at a
+later uniconify the user must restore the old title himself.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_iconify.ui -->
+The function always returns the value 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_iconify.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7). This function is only present from <a href="/historical/en/additional-programs-for-magic/#WDIALOG">WDIALOG</a> 1.05 onwards.
+If it is not present, intout[0] contains a 0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_iconify.ui -->
+<a href="/historical/en/window-dialogs/">Window-dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_iconify.ui -->
+<a href="/historical/en/bindings-for-wdlg-set-iconify/">Binding</a> &nbsp; <a href="/historical/en/wdlg-set-uniconify/">wdlg_set_uniconify</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_iconify.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/wdlg-set-iconify/">wdlg_set_iconify</a> ( <a href="/historical/en/dialog/">DIALOG</a> *dialog, <a href="/historical/en/grect/">GRECT</a> *g,
+                           int8_t *title,
+                           <a href="/historical/en/object/">OBJECT</a> *tree, int16_t obj )
+{
+   addr_in[0] = dialog;
+   addr_in[1] = g;
+   addr_in[2] = title;
+   addr_in[3] = tree;
+
+   int_in[0] = 3;
+   int_in[1] = obj;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (165);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

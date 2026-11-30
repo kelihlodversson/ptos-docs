@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "digmode",
+  "path": "xbios/startrac/digmode.ui",
+  "id": "digmode",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-mode24/",
+      "label": "Bindings für mode24"
+    },
+    {
+      "href": "/historical/de/bindings-fur-digmode/",
+      "label": "Bindings für digmode"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "digitaloutput consumer/professional",
+  "prototype": "int32_t xbios ( 500, 30, int16_t digmode );",
+  "operation": "digitaloutput consumer/professional",
+  "function": true,
+  "order": 1165,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-digmode/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#30"
+        },
+        {
+          "width": "W",
+          "operand": "digmode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+»digmode« - digitaloutput consumer/professional
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+500, 30
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+<i>digmode</i>: Wahl des SP/DIF-Outputformat
+<br>0 - consumer - Ausgabe im Consumer-Format (HIFI-Geräte)
+<br>1 - professional - Ausgabe im Professional-Format (Studiogeräte)
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+0 - kein Fehler
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+<a href="/historical/de/bindings-fur-digmode/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+<br>&nbsp;
+<pre>move.w    <a href="/historical/de/digmode/">digmode</a>,-(sp) ; Offset 4
+move.w    #30,-(sp)     ; Offset 2
+move.w    #500,-(sp)    ; Offset 0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp         ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

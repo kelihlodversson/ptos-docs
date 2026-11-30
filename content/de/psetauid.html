@@ -1,0 +1,114 @@
+<!--
+{
+  "title": "Psetauid",
+  "path": "gemdos/prozess/psetauid.ui",
+  "id": "Psetauid",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psemaphore/",
+      "label": "Bindings für Psemaphore"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psetauid/",
+      "label": "Bindings für Psetauid"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "User ID eines Prozesses zu Beginn setzen.",
+  "prototype": "int16_t Psetauid ( int16_t id );",
+  "operation": "User ID eines Prozesses zu Beginn setzen.",
+  "function": true,
+  "order": 1575,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-psetauid/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 326,
+      "args": [
+        {
+          "width": "W",
+          "operand": "id"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+»Psetauid« - User ID eines Prozesses zu Beginn setzen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+326 (0x0146)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+Die Funktion setzt die Anfangs-User-ID des aktuellen Prozesses.
+Dies kann nur einmal geschehen. Zusammen mit <a href="/historical/de/pgetauid/">Pgetauid</a> kann damit in
+einer Multiuser-Umgebung festgestellt werden, wer der zuerst
+eingeloggte Benutzer war. Der Parameter <i>id</i> ist die gewünschte
+Anfangs-ID.
+<br>&nbsp;
+<br><b>Achtung:</b> Diese Funktion ist optional, daher darf ein
+Aufruf mit <a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> beantwortet werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+z.Zt. unbekannt
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+Verfügbar, wenn ein 'MiNT' Cookie mit einer Versionsnummer von
+mindestens 0.92 existiert.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+<a href="/historical/de/bindings-fur-psetauid/">Binding</a> &nbsp; <a href="/historical/de/pgetauid/">Pgetauid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+<br>&nbsp;
+<pre>move.w    id,-(sp)     ; Offset 2
+move.w    #326,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

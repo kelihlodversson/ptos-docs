@@ -1,0 +1,70 @@
+<!--
+{
+  "title": "SE_ERROR",
+  "path": "protokol/seproto/seproto_de.ui",
+  "id": "SE_ERROR",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/nachrichten-der-shell-an-den-editor/",
+      "label": "Nachrichten der Shell an den Editor"
+    },
+    {
+      "href": "/historical/de/se-open/",
+      "label": "SE_OPEN"
+    },
+    {
+      "href": "/historical/de/se-errfile/",
+      "label": "SE_ERRFILE"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Nachrichten der Shell an den Editor",
+  "description": "SE_ERROR",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3621,
+  "parent": "nachrichten-der-shell-an-den-editor"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/seproto/seproto_de.ui -->
+<p>Es ist ein Fehler beim Compilieren aufgetreten.
+</p>
+<br>
+<p><u>Aufbau der Nachricht</u>
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Wort 3+4:</td>
+<td> Ein Zeiger auf eine Infostruktur, die wie folgt aufgebaut ist:
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<a id="ERRINFO"></a>
+<pre>    typedef struct
+    {
+      char *errFile; /* Zeiger auf den Namen der compilierten Datei */
+      char *errMess; /* Zeiger auf die Fehlermeldung                */
+      int errNum;    /* Die Fehlernummer                            */
+      long errLine;  /* Die fehlerhafte Zeile                       */
+      int errRow;    /* Die Spalte mit dem Fehler (oder 0)          */
+    } ERRINFO;
+</pre>
+<br>
+<p><u>Antwort</u>
+</p>
+<p>Mit <code><a href="/historical/de/es-ack/">ES_ACK</a></code> bestätigt der Editor die Meldung.
+</p>
+<br>
+<p><b>Hinweis:</b> Wenn die Shell keine Positionsangabe machen
+kann oder will, sollte sie Zeile und Spalte auf Null setzen.
+</p>
+<!-- END_TOS.HYP -->
+</template>

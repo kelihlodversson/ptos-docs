@@ -1,0 +1,60 @@
+<!--
+{
+  "title": "Bindings für Dsp_LoadProg",
+  "path": "xbios/dsp56001/loadprog.ui",
+  "id": "Bindings_20f_C3_BCr_20Dsp_LoadProg",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-loadprog/",
+      "label": "Dsp_LoadProg"
+    },
+    {
+      "href": "/historical/de/dsp-loadprog/",
+      "label": "Dsp_LoadProg"
+    },
+    {
+      "href": "/historical/de/dsp-loadsubroutine/",
+      "label": "Dsp_LoadSubroutine"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Dsp_LoadProg",
+  "description": "Bindings für Dsp_LoadProg",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 897,
+  "parent": "dsp-loadprog"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/loadprog.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>int16_t <a href="/historical/de/dsp-loadprog/">Dsp_LoadProg</a>( int8_t *file, int16_t ability, int8_t
+*buffer );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       buffer         ; Offset 8
+move.w    ability,-(sp)  ; Offset 6
+pea       file           ; Offset 2
+move.w    #108,-(sp)     ; Offset 0
+trap      #14            ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $C(sp),sp      ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

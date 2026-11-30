@@ -1,0 +1,171 @@
+<!--
+{
+  "title": "Changes in PC-GEM",
+  "path": "gem/vdi/control/v_opnwk_pc_gem.ui",
+  "id": "Changes_20in_20PC-GEM",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/control-functions/",
+      "label": "Control functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-opnwk/",
+      "label": "Bindings for v_opnwk"
+    },
+    {
+      "href": "/historical/en/v-pat-rotate/",
+      "label": "v_pat_rotate"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Control functions",
+  "description": "Changes in PC-GEM",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2443,
+  "parent": "control-functions"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnwk_pc_gem.ui -->
+<p>From PC-GEM/3 onwards the work_in field of <a href="/historical/en/v-opnwk/">v_opnwk</a> was
+extended, so that one could still undertake some driver settings at
+runtime. The following information however is <i>not</i> compatible
+to Atari GEM or to <a href="/historical/en/nvdi/">NVDI</a>. The following apply:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Element</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[11]</td>
+<td> In the lower value byte the output is specified more exactly.
+Output is to:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> File
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Serial port
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Parallel port
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> Device-specific (direct)
+</td></tr>
+
+<tr><td class="historical-nowrap">255 =</td>
+<td> Default port
+
+</td></tr>
+</tbody></table></div>
+
+<br>In the higher value byte the page size is specified:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Letter size ( 8.50 * 11.00 inch)
+</td></tr>
+
+<tr><td class="historical-nowrap">5 =</td>
+<td> Half size ( 8.50 * 5.50 inch)
+</td></tr>
+
+<tr><td class="historical-nowrap">10 =</td>
+<td> B5 size (18.20 * 25.00 cm)
+</td></tr>
+
+<tr><td class="historical-nowrap">20 =</td>
+<td> Letter size ( 8.50 * 11.00 inch)
+</td></tr>
+
+<tr><td class="historical-nowrap">30 =</td>
+<td> A4 size (21.00 * 29.70 cm)
+</td></tr>
+
+<tr><td class="historical-nowrap">40 =</td>
+<td> Legal size ( 8.50 * 14.00 inch)
+</td></tr>
+
+<tr><td class="historical-nowrap">50 =</td>
+<td> Double size (11.00 * 17.00 inch)
+</td></tr>
+
+<tr><td class="historical-nowrap">55 =</td>
+<td> Broadsheet (14.00 * 11.00 inch)
+</td></tr>
+
+<tr><td class="historical-nowrap">255 =</td>
+<td> Benutzerspezifiziert (<i>work_in[101,102]</i>)
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[12]</td>
+<td> Output port or filename
+</td></tr>
+
+<tr><td class="historical-nowrap">...</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">...</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[100]</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[101]</td>
+<td> Page width in 1/100 inch
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[102]</td>
+<td> Page height in 1/100 inch
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[14]</td>
+<td> Has the value 11 if escapement text is available
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[24]</td>
+<td> Has the value 1 if escapement text is the only available text
+on the output device, or otherwise the value 10
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[44]</td>
+<td> A value of -1 means that the output device can output in
+landscape format without the application having to rotate the graphic
+itself. The OUTPUT program of PC-GEM however takes on the rotation
+itself, as this option was not yet available in older GEM versions.
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Note:</b> If <i>work_in[11]</i> has the value 1 or 2, then
+<i>work_in[12]</i> must be set to the port number (LPT1 = 0, LPT2 =
+1, COM1 = 0, etc.). On the other hand if <i>work_in[11]</i> has the
+value 0, then the name of the file which is to be written must be
+contained in <i>work_in[12]</i> onwards; this will be written
+character by character (16-bit WORDS) and must be NULL-terminated.
+</p>
+<p>See also: <a href="/historical/en/control-functions/">Control functions</a> &nbsp; <a href="/historical/en/v-opnwk/">v_opnwk</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

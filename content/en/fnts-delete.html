@@ -1,0 +1,127 @@
+<!--
+{
+  "title": "fnts_delete",
+  "path": "gem/aes/fnts_/fnts_delete.ui",
+  "id": "fnts_delete",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/font-selection-fnts/",
+      "label": "Font selection"
+    },
+    {
+      "href": "/historical/en/bindings-for-fnts-create/",
+      "label": "Bindings for fnts_create"
+    },
+    {
+      "href": "/historical/en/bindings-for-fnts-delete/",
+      "label": "Bindings for fnts_delete"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Font selection",
+  "description": "Release memory used by font selector.",
+  "prototype": "int16_t fnts_delete ( FNT_DIALOG *fnt_dialog, int16_t\nvdi_handle );",
+  "operation": "Release memory used by font\nselector.",
+  "function": true,
+  "order": 3102,
+  "parent": "font-selection-fnts",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fnts-delete/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_delete.ui -->
+»Font selector delete« - Release memory used by font
+selector.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_delete.ui -->
+181
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_delete.ui -->
+The call fnts_delete releases the memory that was used by the
+font selector. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fnt_dialog</td>
+<td> Pointer to management structure
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/vdi-bindings/#vdi">vdi</a>_handle</td>
+<td> Handle of the Workstation, or 0 if <a href="/historical/en/vst-unload-fonts/">vst_unload_fonts</a>() is not to
+be called
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hint:</b> If <i><a href="/historical/en/vdi-bindings/#vdi">vdi</a>_handle</i> is not 0, then
+<a href="/historical/en/vst-unload-fonts/">vst_unload_fonts</a>() will be called.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_delete.ui -->
+This function returns always one.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_delete.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_delete.ui -->
+<a href="/historical/en/font-selection-fnts/">Font selection</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_delete.ui -->
+<a href="/historical/en/bindings-for-fnts-delete/">Binding</a> &nbsp; <a href="/historical/en/fnts-close/">fnts_close</a> &nbsp; <a href="/historical/en/fnts-remove/">fnts_remove</a> &nbsp; <a href="/historical/en/about-the-xfsl-interface/">xFSL interface</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_delete.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/fnts-delete/">fnts_delete</a> ( <a href="/historical/en/fnt-dialog/">FNT_DIALOG</a> *fnt_dialog,
+                      int16_t <a href="/historical/en/vdi-bindings/#vdi">vdi</a>_handle )
+{
+   addr_in[0] = fnt_dialog;
+   int_in[0]  = <a href="/historical/en/vdi-bindings/#vdi">vdi</a>_handle;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (181);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

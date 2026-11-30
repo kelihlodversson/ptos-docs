@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Srealloc",
+  "path": "gemdos/system/srealloc.ui",
+  "id": "Srealloc",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/systemfunktionen/",
+      "label": "Systemfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-slbopen/",
+      "label": "Bindings für Slbopen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-srealloc/",
+      "label": "Bindings für Srealloc"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Systemfunktionen",
+  "description": "Bildschirmspeicher allozieren.",
+  "prototype": "int32_t Srealloc ( int32_t len );",
+  "operation": "Bildschirmspeicher allozieren.",
+  "function": true,
+  "order": 1674,
+  "parent": "systemfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-srealloc/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 21,
+      "args": [
+        {
+          "width": "L",
+          "operand": "len"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/srealloc.ui -->
+»Srealloc« - Bildschirmspeicher allozieren.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/srealloc.ui -->
+21
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/srealloc.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Srealloc alloziert für den
+Bildschirmspeicher einen Bereich der Länge <i>len</i> Bytes.
+<br>&nbsp;
+<br>Der Bildschirmspeicher ist ein Block des ST-RAM, dessen Eigner
+der Bootprozeß ist. Die Adresse des Bildschirmspeichers (logbase oder
+physbase) wird von dieser Funktion nicht beeinflußt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/srealloc.ui -->
+Die Funktion liefert (falls <i>len</i> den Wert -1 besitzt)
+die maximal mögliche Größe des Bildschirmspeichers zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/srealloc.ui -->
+ab <a href="/historical/de/gemdos/">GEMDOS</a> 0.30 (<a href="/historical/de/tos/">TOS</a> 4).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/srealloc.ui -->
+<a href="/historical/de/systemfunktionen/">Systemfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/srealloc.ui -->
+<a href="/historical/de/bindings-fur-srealloc/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/srealloc.ui -->
+<br>&nbsp;
+<pre>move.l    len,-(sp)    ; Offset 2
+move.w    #21,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

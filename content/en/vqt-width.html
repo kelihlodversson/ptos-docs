@@ -1,0 +1,137 @@
+<!--
+{
+  "title": "vqt_width",
+  "path": "gem/vdi/inquire/vqt_width.ui",
+  "id": "vqt_width",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/inquire-functions/",
+      "label": "Inquire functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-vqt-trackkern/",
+      "label": "Bindings for vqt_trackkern"
+    },
+    {
+      "href": "/historical/en/bindings-for-vqt-width/",
+      "label": "Bindings for vqt_width"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Inquire functions",
+  "description": "Obtain the width of a character cell.",
+  "prototype": "int16_t vqt_width ( int16_t handle, int8_t character, int16_t\n*cell_width, int16_t *left_delta, int16_t *right_delta );",
+  "operation": "Obtain the width of a\ncharacter cell.",
+  "function": true,
+  "order": 2115,
+  "parent": "inquire-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+»Inquire character cell width« - Obtain the width of a
+character cell.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+117
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+The call vqt_width obtains the horizontal extent of a specified
+character in the current font as well as of the character cell, in
+pixels. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">character</td>
+<td> <a href="/historical/en/index/">Index</a> of specified character
+</td></tr>
+
+<tr><td class="historical-nowrap">cell_width</td>
+<td> Cell width of the character
+</td></tr>
+
+<tr><td class="historical-nowrap">left_delta</td>
+<td> Left character alignment delta
+</td></tr>
+
+<tr><td class="historical-nowrap">right_delta</td>
+<td> Right character alignment delta
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> <a href="/historical/en/special-effects/">Special effects</a> and rotation do <i>not</i> apply.
+<br>&nbsp;
+<br>If one applies this function to a vector font, one only obtains
+the rounded-off step-size for the specified <i>character</i> as
+remainders are not taken into account. This step-size can be used
+<i>only</i> in connection with <a href="/historical/en/v-gtext/">v_gtext</a>. If one tries to apply these
+step-sizes to <a href="/historical/en/v-ftext/">v_ftext</a>, then wrong character positions will be
+calculated. It is recommended you use <a href="/historical/en/vqt-advance/">vqt_advance</a> instead when
+inquiring about outline fonts.
+<br>&nbsp;
+<p><img src="/source/tos.hyp/bilder/gif/cl_width_en.gif" alt="cl width en" loading="lazy" width="352" height="301"></p>
+<br>To check whether a font is monospaced or proportional, you
+should use <a href="/historical/en/vqt-ext-name/">vqt_ext_name</a> which returns extended font information (under
+<a href="/historical/en/nvdi/">NVDI</a> only).
+<br>&nbsp;
+<br>The values in <i>left_delta</i> and <i>right_delta</i>
+correspond exactly to the positions in the <a href="/historical/en/font-hdr/#Horizontal_20offset_20table">Horizontal offset table</a>. If
+this specification is missing in the font header (which is the case
+for most bitmap fonts), then the return will be 0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+The function returns the index of <i>character</i>, or -1 if
+an error has occurred.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+Supported by all drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+<a href="/historical/en/inquire-functions/">Inquire functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+<a href="/historical/en/bindings-for-vqt-width/">Binding</a> &nbsp; <a href="/historical/en/vst-effects/">vst_effects</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

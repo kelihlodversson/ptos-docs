@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "Psigreturn",
+  "path": "gemdos/prozess/psigretu.ui",
+  "id": "Psigreturn",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psigpending/",
+      "label": "Bindings für Psigpending"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psigreturn/",
+      "label": "Bindings für Psigreturn"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "Verlassen eines Signal Handlers.",
+  "prototype": "void Psigreturn ( void );",
+  "operation": "Verlassen eines Signal Handlers.",
+  "function": true,
+  "order": 1609,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-psigreturn/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 282,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigretu.ui -->
+»Psigreturn« - Verlassen eines Signal Handlers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigretu.ui -->
+282
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigretu.ui -->
+Die Funktion bereitet das Verlassen eines Signal-Handlers vor.
+Da dies automatisch geschieht wenn der Handler zurückkehrt, ist ein
+Aufruf von Psigreturn nur notwendig, falls der Handler einen
+nicht-lokalen Sprung durchführt (etwa per longjump).
+<br>&nbsp;
+<br>Der Aufruf hat keine Wirkung, wenn z.Zt. kein Signal bearbeitet
+wird.
+<br>&nbsp;
+<br>In MagiC wird der Thread der aktiven Signalbehandlung zum
+Haupt-Thread des Prozesses und anschließend entfernt. Alle anderen
+Signalbehandlungen werden ebenfalls entfernt (Verschachtelung). Die
+gesperrten Semaphoren des Haupt-Thread werden freigegeben, der
+Supervisor-Stack wird auf den Wert bei Prozeßstart zurückgesetzt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigretu.ui -->
+Die Funktion besitzt unter MiNT/MultiTOS <i>kein</i> direktes
+Ergebnis; in MagiC wird der Wert <a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a> zurückgeliefert falls der
+Aufrufer <i>keine</i> Signalbehandlungsroutine ist, und anderenfalls
+der Wert <a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigretu.ui -->
+Seit der ersten in MultiTOS integrierten MiNT Version 1.04 und
+<a href="/historical/de/magic/">MagiC</a> ab der Version 4.50.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigretu.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigretu.ui -->
+<a href="/historical/de/bindings-fur-psigreturn/">Binding</a> &nbsp; <a href="/historical/de/psignal/">Psignal</a> &nbsp; <a href="/historical/de/signale/">Signale</a> &nbsp; <a href="/historical/de/signalhandler-in-magic/">Signalhandler in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigretu.ui -->
+<br>&nbsp;
+<pre>move.w    #282,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

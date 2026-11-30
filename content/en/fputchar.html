@@ -1,0 +1,169 @@
+<!--
+{
+  "title": "Fputchar",
+  "path": "gemdos/file/fputchar.ui",
+  "id": "Fputchar",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-fpoll/",
+      "label": "Bindings for Fpoll"
+    },
+    {
+      "href": "/historical/en/bindings-for-fputchar/",
+      "label": "Bindings for Fputchar"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Write a character to a given file.",
+  "prototype": "int32_t Fputchar ( int16_t fh, int32_t ch, int16_t mode );",
+  "operation": "Write a character to a given file.",
+  "function": true,
+  "order": 1485,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fputchar/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 264,
+      "args": [
+        {
+          "width": "W",
+          "operand": "fh"
+        },
+        {
+          "width": "L",
+          "operand": "ch"
+        },
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fputchar.ui -->
+»Fputchar« - Write a character to a given file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fputchar.ui -->
+264
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fputchar.ui -->
+The function Fputchar writes a character to the file with the
+handle <i>fh</i>. The parameter <i>mode</i> is only significant if
+the file is a (pseudo-)terminal:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">mode</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> <b>Raw mode</b>
+<br>No evaluation of control characters
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> <b>Cooked mode</b>
+<br>Special control characters (Control-C, Control-Z) will be looked
+for and interpreted if appropriate; the same applies for flow control
+(Control-S, Control-Q)
+
+</td></tr>
+</tbody></table></div>
+
+<br>If the file is a (pseudo-)terminal, then all 4 bytes can be
+tranmitted. In this way it is possible to transmit simulated BIOS
+scancodes and Shift-status messages. Otherwise only the low byte of
+<i>ch</i> will be transmitted.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fputchar.ui -->
+The function can return the following values:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">4 :</td>
+<td> Number of written bytes, if the file is a terminal
+</td></tr>
+
+<tr><td class="historical-nowrap">1 :</td>
+<td> Output successful, but file is not a terminal
+</td></tr>
+
+<tr><td class="historical-nowrap">0 :</td>
+<td> Bytes could not be written (perhaps due to flow control)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EBADF">EBADF</a> :</td>
+<td> Invalid file handle
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> A negative BIOS error-code if an error occurred during I/O.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fputchar.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fputchar.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fputchar.ui -->
+<a href="/historical/en/bindings-for-fputchar/">Binding</a> &nbsp; <a href="/historical/en/bconout/">Bconout</a> &nbsp; <a href="/historical/en/cauxout/">Cauxout</a> &nbsp; <a href="/historical/en/cconout/">Cconout</a> &nbsp; <a href="/historical/en/crawio/">Crawio</a> &nbsp; <a href="/historical/en/fgetchar/">Fgetchar</a> &nbsp;
+<a href="/historical/en/fwrite/">Fwrite</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fputchar.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)   ; Offset 8
+move.l    ch,-(sp)     ; Offset 4
+move.w    fh,-(sp)     ; Offset 2
+move.w    #264,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+lea       $A(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

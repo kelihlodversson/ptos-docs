@@ -1,0 +1,62 @@
+<!--
+{
+  "title": "callMacContext",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "callMacContext",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-magic-mac-cookie/",
+      "label": "The MagiC Mac cookie"
+    },
+    {
+      "href": "/historical/en/auxcontrol/",
+      "label": "auxControl"
+    },
+    {
+      "href": "/historical/en/configkernel/",
+      "label": "configKernel"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The MagiC Mac cookie",
+  "description": "callMacContext",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3462,
+  "parent": "the-magic-mac-cookie"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>This serves to produce the required Macintosh environment for
+calling any MacOS routines. <b>The routine must be called in Mac-mode
+and in supervisor-mode and not from an interrupt.</b>
+</p>
+<p>For this one should pass on the stack the address of the routine
+that is to be called as a subroutine in the Mac context. The normal
+user stack of MagiC Mac is used for the called routine; in addition
+the register a5 is loaded with macA5 and if virtual memory is active,
+a switch is made to user-mode. As this function alters the stack, it
+is <i>not</i> possible to pass parameters via the stack. The
+registers d0-d2/a0/a1/a5/a7 are altered both at the call and also at
+the return of the subroutine (although a5/a7 after return from
+'callMacContext' have the same values as before the call). The other
+registers are <i>not</i> altered and can be used for parameter
+passing and returns.
+</p>
+<p>The execution of this subroutine implicitly brings calls of
+<a href="/historical/en/intrlock/">intrLock</a> and intrUnlock with it, meaning that during this no Mac-tasks
+will be processed, even if one switches into Atari-mode occasionally.
+To allow processing of Mac-tasks despite of this, one can call the
+function '<a href="/historical/en/givetimetomac/">giveTimeToMac</a>'.
+</p>
+<p>See also: <a href="/historical/en/cookie-mgmc/">The MagiC Mac cookie</a> &nbsp; <a href="/historical/en/cookie-and-xbra-list/">Cookie and XBRA list</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

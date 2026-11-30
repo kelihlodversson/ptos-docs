@@ -1,0 +1,190 @@
+<!--
+{
+  "title": "form_dial",
+  "path": "gem/aes/form_/form_dial.ui",
+  "id": "form_dial",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/formularfunktionen/",
+      "label": "Formularfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-form-center/",
+      "label": "Bindings für form_center"
+    },
+    {
+      "href": "/historical/de/bindings-fur-form-dial/",
+      "label": "Bindings für form_dial"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Formularfunktionen",
+  "description": "reserviert oder gibt Speicherplatz frei für ein Dialogobjekt.",
+  "prototype": "int16_t form_dial ( int16_t fo_diflag, int16_t fo_dilittlx,\nint16_t fo_dilittly, int16_t fo_dilittlw, int16_t fo_dilittlh, int16_t\nfo_dibigx, int16_t fo_dibigy, int16_t fo_dibigw, int16_t fo_dibigh );",
+  "operation": "reserviert oder gibt Speicherplatz frei\nfür ein Dialogobjekt.",
+  "function": true,
+  "order": 2817,
+  "parent": "formularfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-form-dial/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_dial.ui -->
+»Form Dialog Space« - reserviert oder gibt Speicherplatz frei
+für ein Dialogobjekt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_dial.ui -->
+51
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_dial.ui -->
+Die Funktion übernimmt abhängig von den übergebenen
+Parametern verschiedene Aufgaben. Es gilt:
+<br>&nbsp;
+<a id="FMD_START"></a>
+<a id="FMD_GROW"></a>
+<a id="FMD_SHRINK"></a>
+<a id="FMD_FINISH"></a>
+<a id="X_FMD_START"></a>
+<a id="X_FMD_FINISH"></a>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_diflag</td>
+<td> Auszuführende Aktion:
+<br><b>0 = FMD_START</b> Bildschirmausschnitt reservieren.
+<br><b>1 = FMD_GROW</b> zeichnet mehrere sich ausdehnende Rechtecke
+<br><b>2 = FMD_SHRINK</b> zeichnet mehrere schrumpfende Rechtecke
+<br><b>3 = FMD_FINISH</b> gibt den reservierten Bildschirmausschnitt
+wieder frei
+<br><b>1000 = X_FMD_START</b> (Geneva)
+<br>Store the information in the rectangular screen area described by
+the "fo_dibig" parameters for restoration later. If there is
+insufficient free memory for the area to be saved, then form_dial will
+return a 0 (error) condition.
+<br><b>1003 = X_FMD_FINISH</b> (Geneva)
+<br>Copy back the information previously saved with X_FMD_START. This
+MUST be done whenever X_FMD_START is used, but not if an error
+occurred during the X_FMD_START.
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dilittlx</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dilittly</td>
+<td> y-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dilittlw</td>
+<td> Breite
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dilittlh</td>
+<td> Höhe des kleinsten Rechteckes
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dibigx</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dibigy</td>
+<td> y-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dibigw</td>
+<td> Breite
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dibigh</td>
+<td> Höhe des größten Rechteckes
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Durch den Opcode FMD_FINISH erhalten alle
+betroffenen Fenster vom <a href="/historical/de/aes/">AES</a> eine <a href="/historical/de/nachrichten/#WM_REDRAW">WM_REDRAW</a> Nachricht. Die Menüzeile
+kann auf diese Art jedoch <i>nicht</i> restauriert werden, da sie
+außerhalb des Arbeitsbereichs des Desktop-Fensters liegt.
+<br>&nbsp;
+<br>Die Opcodes FMD_GROW und FMD_SHRINK sind in PC-<a href="/historical/de/gem/">GEM</a> Version 2.0
+den Rechtsstreitigkeiten zwischen <i>Apple</i> und <i>Digital
+Research</i> zum Opfer gefallen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_dial.ui -->
+Ein Fehler ist nur dann aufgetreten, wenn als Ergebnis 0
+zurückgegeben wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_dial.ui -->
+In allen AES Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_dial.ui -->
+<a href="/historical/de/formularfunktionen/">Formulare</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_dial.ui -->
+<a href="/historical/de/bindings-fur-form-dial/">Binding</a> &nbsp; <a href="/historical/de/evnt-mesag/">evnt_mesag</a> &nbsp; <a href="/historical/de/form-xdial/">form_xdial</a> &nbsp; <a href="/historical/de/graf-growbox/">graf_growbox</a> &nbsp;
+<a href="/historical/de/graf-shrinkbox/">graf_shrinkbox</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_dial.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/form-dial/">form_dial</a> (int16_t fo_diflag, int16_t fo_dilittlx,
+                   int16_t fo_dilittly, int16_t fo_dilittlw,
+                   int16_t fo_dilittlh, int16_t fo_dibigx,
+                   int16_t fo_dibigy, int16_t fo_dibigw,
+                   int16_t fo_dibigh)
+{
+   int_in[0]  = fo_diflag;
+   int_in[1]  = fo_dilittlx;
+   int_in[2]  = fo_dilittly;
+   int_in[3]  = fo_dilittlw;
+   int_in[4]  = fo_dilittlh;
+   int_in[5]  = fo_dibigx;
+   int_in[6]  = fo_dibigy;
+   int_in[7]  = fo_dibigw;
+   int_in[8]  = fo_dibigh;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(51) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

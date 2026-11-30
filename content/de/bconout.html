@@ -1,0 +1,166 @@
+<!--
+{
+  "title": "Bconout",
+  "path": "bios/function/bconout.u",
+  "id": "Bconout",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/das-bios/",
+      "label": "Das BIOS"
+    },
+    {
+      "href": "/historical/de/bindings-fur-bconin/",
+      "label": "Bindings für Bconin"
+    },
+    {
+      "href": "/historical/de/bindings-fur-bconout/",
+      "label": "Bindings für Bconout"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Das BIOS",
+  "description": "Zeichen ausgeben.",
+  "prototype": "VOID Bconout ( int16_t dev, int16_t c );",
+  "operation": "Zeichen ausgeben.",
+  "function": true,
+  "order": 17,
+  "parent": "das-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-bconout/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 3,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dev"
+        },
+        {
+          "width": "W",
+          "operand": "c"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+»Bios console output« - Zeichen ausgeben.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Biosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+3
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+Die <a href="/historical/de/bios/">BIOS</a>-Routine Bconout schreibt das Zeichen <i>c</i> auf das
+Peripheriegerät dev. Als <i>dev</i> können folgende Geräte
+angegeben werden:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center"><i>dev</i></td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>prn: (Drucker)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>aux: (serielle Schnittstelle)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>con: (Console, <a href="/historical/de/vt-52-terminal/">VT-52-Terminal</a>)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>MIDI-Schnittstelle</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>intelligente Tastatur</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td>Bildschirm</td>
+</tr>
+<tr>
+  <td class="historical-align-center">6</td>
+  <td>ST kompatible RS232-Port (Modem 1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">7</td>
+  <td>SCC Kanal B (Modem 2)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">8</td>
+  <td>TTMFP serial Port (Modem 3)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">9</td>
+  <td>SCC Kanal A (Modem 4)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Dabei sind Gerätenummern ab 6 erst ab dem TOS030 des Atari-TT
+verfügbar.
+<br>&nbsp;
+<br><b>Hinweis:</b> Die Funktion kehrt erst dann zurück, wenn das
+Zeichen tatsächlich auf dem jeweiligen Gerät ausgegeben wurde. Eine
+falsche Angabe für <i>dev</i> kann zum Absturz des Systems führen.
+Sämtliche Codes von 0x00 bis 0xFF werden beim Zeichen <i>c</i> als
+druckbare Zeichen interpretiert. Die Ausgabe über (5) ist übrigens
+schneller als die über (2), da die VT-52 Sequenzen nicht ausgewertet
+werden müssen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+In allen <a href="/historical/de/tos/">TOS</a> Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+<a href="/historical/de/bindings-fur-bconout/">Binding</a> &nbsp; <a href="/historical/de/bconin/">Bconin</a> &nbsp; <a href="/historical/de/bconstat/">Bconstat</a> &nbsp; <a href="/historical/de/bconmap/">Bconmap</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+<br>&nbsp;
+<pre>move.w    c,-(sp)      ; Offset 4
+move.w    dev,-(sp)    ; Offset 2
+move.w    #3,-(sp)     ; Offset 0
+trap      #13          ; <a href="/historical/de/bios/">BIOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

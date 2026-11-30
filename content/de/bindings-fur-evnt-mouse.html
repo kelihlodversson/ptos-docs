@@ -1,0 +1,165 @@
+<!--
+{
+  "title": "Bindings für evnt_mouse",
+  "path": "gem/aes/evnt_/evnt_mouse.ui",
+  "id": "Bindings_20f_C3_BCr_20evnt_mouse",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/evnt-mouse/",
+      "label": "evnt_mouse"
+    },
+    {
+      "href": "/historical/de/evnt-mouse/",
+      "label": "evnt_mouse"
+    },
+    {
+      "href": "/historical/de/evnt-multi/",
+      "label": "evnt_multi"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "evnt_mouse",
+  "description": "Bindings für evnt_mouse",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2713,
+  "parent": "evnt-mouse"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_mouse.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/historical/de/evnt-mouse/">evnt_mouse</a> ( int16_t ev_moflags, int16_t ev_mox,
+int16_t ev_moy, int16_t ev_mowidth, int16_t ev_moheight, int16_t
+*ev_momx, int16_t *ev_momy, int16_t *ev_mobutton, int16_t *ev_mokstate
+);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Umsetzung:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/evnt-mouse/">evnt_mouse</a> (int16_t ev_moflags, int16_t ev_mox,
+                    int16_t ev_moy, int16_t ev_mowidth,
+                    int16_t ev_moheight, int16_t *ev_momx,
+                    int16_t *ev_momy, int16_t *ev_mobutton,
+                    int16_t *ev_mokstate)
+{
+   int_in[0] = ev_moflags;
+   int_in[1] = ev_mox;
+   int_in[2] = ev_moy;
+   int_in[3] = ev_mowidth;
+   int_in[4] = ev_moheight;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (22);
+
+   *ev_momx     = int_out[1];
+   *ev_momy     = int_out[2];
+   *ev_mobutton = int_out[3];
+   *ev_mokstate = int_out[4];
+
+   return (int_out[0]);
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Adresse</td>
+  <td>Feldelement</td>
+  <td>Belegung</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>22    # Opcode der Funktion</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>5     # Einträge in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>5     # Einträge in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>0     # Einträge in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>0     # Einträge in addr_out</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>ev_moflags</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1]</td>
+  <td>ev_mox</td>
+</tr>
+<tr>
+  <td>int_in+4</td>
+  <td>int_in[2]</td>
+  <td>ev_moy</td>
+</tr>
+<tr>
+  <td>int_in+6</td>
+  <td>int_in[3]</td>
+  <td>ev_mowidth</td>
+</tr>
+<tr>
+  <td>int_in+8</td>
+  <td>int_in[4]</td>
+  <td>ev_moheight</td>
+</tr>
+<tr>
+  <td>int_out</td>
+  <td>int_out[0]</td>
+  <td><a href="/historical/de/return/">Return</a>-Wert</td>
+</tr>
+<tr>
+  <td>int_out+2</td>
+  <td>int_out[1]</td>
+  <td>ev_momx</td>
+</tr>
+<tr>
+  <td>int_out+4</td>
+  <td>int_out[2]</td>
+  <td>ev_momy</td>
+</tr>
+<tr>
+  <td>int_out+6</td>
+  <td>int_out[3]</td>
+  <td>ev_mobutton</td>
+</tr>
+<tr>
+  <td>int_out+8</td>
+  <td>int_out[4]</td>
+  <td>ev_mokstate</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

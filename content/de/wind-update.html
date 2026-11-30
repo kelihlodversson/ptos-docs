@@ -1,0 +1,147 @@
+<!--
+{
+  "title": "wind_update",
+  "path": "gem/aes/wind_/wind_update.ui",
+  "id": "wind_update",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fensterverwaltung/",
+      "label": "Fensterverwaltung"
+    },
+    {
+      "href": "/historical/de/wf-topmost-wind-set/",
+      "label": "WF_TOPMOST, wind_set"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wind-update/",
+      "label": "Bindings für wind_update"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Fensterverwaltung",
+  "description": "bestimmt das Neuzeichnen eines Fensters.",
+  "prototype": "int16_t wind_update ( int16_t wi_ubegend );",
+  "operation": "bestimmt das Neuzeichnen eines Fensters.",
+  "function": true,
+  "order": 2777,
+  "parent": "fensterverwaltung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-wind-update/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+»Update Window« - bestimmt das Neuzeichnen eines Fensters.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+107
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+Die Funktion signalisiert dem <a href="/historical/de/aes/">AES</a>, daß die Benutzerapplikation
+gerade den Bildschirm neu aufbaut. <a href="/historical/de/das-aes/">Das AES</a> schränkt daraufhin seine
+eigenen grafischen "Tätigkeiten", wie z. B. das
+Herunterklappen von Dropdownmenüs, ein.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">wi_ubegend</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">END_UPDATE (0)</td>
+<td> Bildschirmaufbau ist abgeschlossen.
+</td></tr>
+
+<tr><td class="historical-nowrap">BEG_UPDATE (1)</td>
+<td> Aufbau beginnt, Rechtecklisten werden eingefroren.
+</td></tr>
+
+<tr><td class="historical-nowrap">END_MCTRL (2)</td>
+<td> Applikation gibt Mauskontrolle ab
+</td></tr>
+
+<tr><td class="historical-nowrap">BEG_MCTRL (3)</td>
+<td> die Applikation möchte die alleinige Kontrolle über die Maus
+haben.
+
+</td></tr>
+</tbody></table></div>
+
+<br><a href="/historical/de/magic/">MagiC</a> implementiert den <b>'check and set mode'</b> von <a href="/historical/de/aes/">AES</a>
+4.00 Der Aufruf erfolgt in diesem Fall per wind_update
+(BEG_UPDATE|0x100) bzw. wind_update (BEG_MCTRL|0x100). Dabei wird die
+Update-Kontrolle nur noch übernommen, falls keine andere Applikation
+die Kontrolle hat bzw. die eigene Applikation besitzt.
+<br>&nbsp;
+<br>Das Vorhandensein dieses Features kann per <a href="/historical/de/appl-getinfo/#UDO__25apgi_11">appl_getinfo</a> (Opcode 11)
+abgefragt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+Ein Fehler ist nur dann aufgetreten, wenn als Ergebnis 0
+zurückgegeben wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+<a href="/historical/de/fensterverwaltung/">Fensterverwaltung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+<a href="/historical/de/bindings-fur-wind-update/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+<a id="BEG_MCTRL"></a>
+<a id="BEG_UPDATE"></a>
+<a id="END_MCTRL"></a>
+<a id="END_UPDATE"></a>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/wind-update/">wind_update</a> (int16_t wi_ubegend)
+{
+   int_in[0] = wi_ubegend;
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(107) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

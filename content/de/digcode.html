@@ -1,0 +1,127 @@
+<!--
+{
+  "title": "digcode",
+  "path": "xbios/startrac/digcode.ui",
+  "id": "digcode",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-digsrate/",
+      "label": "Bindings für digsrate"
+    },
+    {
+      "href": "/historical/de/bindings-fur-digcode/",
+      "label": "Bindings für digcode"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "Digitalinput-Aufnahmeart-Code",
+  "prototype": "int32_t xbios ( 500, 41 );",
+  "operation": "Digitalinput-Aufnahmeart-Code",
+  "function": true,
+  "order": 1175,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-digcode/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#41"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digcode.ui -->
+»digcode« - Digitalinput-Aufnahmeart-Code
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digcode.ui -->
+500, 41
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digcode.ui -->
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digcode.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">bit 0</td>
+<td> 0 = professional
+<br>1 = consumer
+</td></tr>
+
+<tr><td class="historical-nowrap">bit 1</td>
+<td> 0 = data
+<br>1 = audio
+</td></tr>
+
+<tr><td class="historical-nowrap">bit 2</td>
+<td> 0 = no copy-prohibit = SCMS not active
+<br>1 = copy prohibit=SCMS active
+</td></tr>
+
+<tr><td class="historical-nowrap">bit 3</td>
+<td> 0 = no emphasis
+<br>1 = emphasis active
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digcode.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digcode.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digcode.ui -->
+<a href="/historical/de/bindings-fur-digcode/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digcode.ui -->
+<br>&nbsp;
+<pre>move.w    #41,-(sp)    ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,176 @@
+<!--
+{
+  "title": "VDI workstations",
+  "path": "gem/vdi/vdi_en.u",
+  "id": "VDI_20workstations",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/vdi-fundamentals/",
+      "label": "VDI fundamentals"
+    },
+    {
+      "href": "/historical/en/vector-or-bitmap-font/",
+      "label": "Vector or bitmap font?"
+    },
+    {
+      "href": "/historical/en/the-ximg-format-for-pixel-images/",
+      "label": "The XIMG format for pixel images"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "VDI fundamentals",
+  "description": "VDI workstations",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1887,
+  "parent": "vdi-fundamentals"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<p>A <i>workstation</i> is a general term for an input or output
+device; this can be a screen, a printer, a plotter, a camera, a
+graphics tablet or one of many other devices.
+</p>
+<p>In order to be able to access a given VDI device one must
+therefore first <i>open</i> the workstation. Depending on the state
+of affairs, one will have returned either an error-message or the
+workstation ID (handle) of the relevant device.
+</p>
+<p>A set of <i>features</i> belong to each workstation, which are
+unalterable and give information about the capabilities of the device.
+These include, amongst others, device type, coordinate system and
+colour capability. Besides the data returned on opening the
+workstation, an extended inquiry function permits obtaining further
+data about a device. This allows applications to take optimum
+advantage of the device capabilities (for instance by adapting their
+screen structure to the number of displayable screen pixels).
+</p>
+<p>In addition to the unalterable features of a workstation, there
+also some that can be changed; one speaks here about
+<i>attributes</i>, which describe the <i>current state</i> of the
+device. A good example is the line colour, which only has to be set
+once (and not perhaps for each individual call of drawing functions).
+The current attributes are saved by the VDI in internal structures
+separately for each individual workstation; thus an application can
+easily set different line colours for the screen and the printer, for
+instance. The VDI recognizes from the workstation handle which output
+device is meant.
+</p>
+<p><b>The following table shows some attributes with their
+standard values:</b>
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Attribute</td>
+  <td>Standard value</td>
+  <td>Set by</td>
+</tr>
+<tr>
+  <td>Baseline angle</td>
+  <td>0 degrees</td>
+  <td><a href="/historical/en/vst-rotation/">vst_rotation</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/clipping/">Clipping</a></td>
+  <td>Switched off</td>
+  <td><a href="/historical/en/vs-clip/">vs_clip</a></td>
+</tr>
+<tr>
+  <td>Cursor</td>
+  <td>Hidden</td>
+  <td><a href="/historical/en/v-show-c/">v_show_c</a>, <a href="/historical/en/v-hide-c/">v_hide_c</a></td>
+</tr>
+<tr>
+  <td>Input mode</td>
+  <td>Request</td>
+  <td><a href="/historical/en/vsin-mode/">vsin_mode</a></td>
+</tr>
+<tr>
+  <td>Fill pattern, free</td>
+  <td>Manufacturer's logo</td>
+  <td><a href="/historical/en/vsf-udpat/">vsf_udpat</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/kerning/">Kerning</a></td>
+  <td>Switched off</td>
+  <td><a href="/historical/en/vst-kern/">vst_kern</a></td>
+</tr>
+<tr>
+  <td>Line ends</td>
+  <td>Rectangular</td>
+  <td><a href="/historical/en/vsl-ends/">vsl_ends</a></td>
+</tr>
+<tr>
+  <td>Line pattern, free</td>
+  <td>Continuous</td>
+  <td><a href="/historical/en/vsl-udsty/">vsl_udsty</a></td>
+</tr>
+<tr>
+  <td>Line width</td>
+  <td>Nominal line width</td>
+  <td><a href="/historical/en/vst-width/">vst_width</a></td>
+</tr>
+<tr>
+  <td>Marker size</td>
+  <td>Nominal marker size</td>
+  <td><a href="/historical/en/vsm-height/">vsm_height</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vswr-mode/#Write_20mode">Writing mode</a></td>
+  <td>Replace</td>
+  <td><a href="/historical/en/vswr-mode/">vswr_mode</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/the-pfontinfo-structure/#Text_20alignment">Text alignment</a></td>
+  <td>Left, baseline</td>
+  <td><a href="/historical/en/vst-alignment/">vst_alignment</a></td>
+</tr>
+<tr>
+  <td>Text effect</td>
+  <td>Normal</td>
+  <td><a href="/historical/en/vst-effects/">vst_effects</a></td>
+</tr>
+<tr>
+  <td>Perimeter</td>
+  <td>Visible</td>
+  <td><a href="/historical/en/vsf-perimeter/">vsf_perimeter</a></td>
+</tr>
+<tr>
+  <td>Character height</td>
+  <td>Nominal character height</td>
+  <td><a href="/historical/en/vst-height/">vst_height</a></td>
+</tr>
+</tbody></table></div>
+</div>
+
+<a id="Workstations_2C_20Virtual"></a>
+<a id="Virtual_20workstations"></a>
+<p>An exception applies to the screen, since this must be available
+for several processes simultaneously. For this reason the VDI
+offers so-called virtual workstations, which can only ever be used
+together with an already opened <i>physical</i> screen workstation.
+Each virtual workstation naturally has its own set of attributes, so
+that the programs do not get in the way of each other during screen
+output.
+</p>
+<p><b>Warning:</b> Not all features of the physical screen
+workstation are transferable to the virtual workstations. Keyboard and
+mouse still can be used only by one program at a time. The input
+functions may therefore be used <i>only</i> by the program that
+opened the physical screen workstation (this is normally the AES).
+</p>
+<p>A final note: As the management of workstation attributes
+requires memory space, which is requested dynamically as a rule, one
+should never assume that the opening of a workstation will work!
+</p>
+<p>See also: <a href="/historical/en/gdos-drivers/">GDOS drivers</a> &nbsp; <a href="/historical/en/v-opnwk/">v_opnwk</a> &nbsp; <a href="/historical/en/v-opnvwk/">v_opnvwk</a> &nbsp; <a href="/historical/en/vq-extnd/">vq_extnd</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

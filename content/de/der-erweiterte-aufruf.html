@@ -1,0 +1,90 @@
+<!--
+{
+  "title": "Der erweiterte Aufruf",
+  "path": "protokol/xfsl.u",
+  "id": "Der_20erweiterte_20Aufruf",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/die-xfsl-schnittstelle/",
+      "label": "Die xFSL–Schnittstelle"
+    },
+    {
+      "href": "/historical/de/der-vereinfachte-aufruf-xfsl-input/",
+      "label": "Der vereinfachte Aufruf (xfsl_input)"
+    },
+    {
+      "href": "/historical/de/xfsl-init/",
+      "label": "xfsl_init"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Die xFSL–Schnittstelle",
+  "description": "Der erweiterte Aufruf",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3689,
+  "parent": "die-xfsl-schnittstelle"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>Der erweiterte xFSL–Aufruf besteht aus drei einzelnen
+Funktionsaufrufen:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><code><a href="/historical/de/xfsl-init/">xfsl_init</a></code></td>
+<td> Stellt den Fontselektor auf dem Bildschirm dar. Außerdem
+werden hier die Parameter übergeben.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code><a href="/historical/de/xfsl-event/">xfsl_event</a></code></td>
+<td> Diese Funktion wird solange immer wieder aufgerufen, bis im
+Fontselektor ein Font ausgewählt, oder <q>Abbruch</q> angewählt
+wurde.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code><a href="/historical/de/xfsl-exit/">xfsl_exit</a></code></td>
+<td> Entfernt den Fontselektor wieder vom Bildschirm.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br>
+<p>In C kann das dann beispielsweise so ausssehen:
+</p>
+<blockquote>
+<pre>xhandle = xfsl-&gt;<a href="/historical/de/xfsl-init/">xfsl_init</a> (vdihandle, &amp;xpar);
+if (xhandle &gt;= 0)
+{
+  do
+  {
+    ret = xfsl-&gt;<a href="/historical/de/xfsl-event/">xfsl_event</a> (xhandle, 0L);
+    if (ret == xFS_HELP)
+      ...;  /* Hilfefunktion aufrufen */
+    else if (ret == xFS_POPUP)
+      ...;  /* <a href="/historical/de/popup/">Popup</a> behandeln        */
+    else if (ret == xFS_<a href="/historical/de/die-pure-c-event-struktur/#EVENT">EVENT</a>)
+      ...;  /* <a href="/historical/de/aes/">AES</a>-Event bearbeiten   */
+  } while ((ret != xFS_OK) &amp;&amp; (ret != xFS_STOP));
+  xfsl-&gt;<a href="/historical/de/xfsl-exit/">xfsl_exit</a> (xhandle);
+}
+</pre>
+</blockquote>
+<p>Diese <q>Dreiteilung</q> hat u.a. den Vorteil, daß zur
+Bearbeitung der Ereignisse (Hilfe–Button, Popup,
+AES–Events) keine Zeiger auf Funktionen übergeben werden
+müssen (was in einigen Programmiersprachen nur schwer zu realisieren
+ist). Auch läßt sich die Schnittstelle so leicht um weitere
+Ereignisse erweitern, falls dies einmal nötig sein sollte.
+</p>
+<!-- END_TOS.HYP -->
+</template>

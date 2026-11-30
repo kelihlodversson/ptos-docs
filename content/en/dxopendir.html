@@ -1,0 +1,168 @@
+<!--
+{
+  "title": "Dxopendir",
+  "path": "gemdos/dir/dxopendir.ui",
+  "id": "Dxopendir",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/directory-functions/",
+      "label": "Directory functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-dwritelabel/",
+      "label": "Bindings for Dwritelabel"
+    },
+    {
+      "href": "/historical/en/bindings-for-dxopendir/",
+      "label": "Bindings for Dxopendir"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Directory functions",
+  "description": "Open directory for reading.",
+  "prototype": "int32_t Dxopendir ( int8_t *name, int16_t flag );",
+  "operation": "Open directory for reading.",
+  "function": true,
+  "order": 1731,
+  "parent": "directory-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dxopendir/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 1296,
+      "args": [
+        {
+          "width": "L",
+          "operand": "name"
+        },
+        {
+          "width": "W",
+          "operand": "flag"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dxopendir.ui -->
+»Dxopendir« - Open directory for reading.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dxopendir.ui -->
+1296
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dxopendir.ui -->
+Dxopendir calls the normal <a href="/historical/en/dopendir/">Dopendir</a>, but then saves the
+returned handle and flag in a chained list, so that <a href="/historical/en/dreaddir/">Dreaddir</a> and
+<a href="/historical/en/dxreaddir/">Dxreaddir</a> know what they have to convert for this directory.
+Dcloseddir deletes the handle again from the list.
+<br>&nbsp;
+<br>Dreaddir and Dxreaddir convert the returned name to lower case.
+<br>&nbsp;
+<br>The function opens the directory <i>name</i> for reading. The
+parameter <i>flag</i> describes the manner how the directory is to be
+opened:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">flag</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> <b>Normal mode</b>
+<br>In this mode an attempt is made not to restrict the length of the
+filename. Also, <a href="/historical/en/dreaddir/">Dreaddir</a> in this mode return an index number (similar
+to the UNIX inode's) in the first 4 bytes of the filename.
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> <b>Compatibility mode</b>
+<br>In this mode file-systems behave as if <a href="/historical/en/fsfirst/">Fsfirst</a> or <a href="/historical/en/fsnext/">Fsnext</a> calls
+were being used. In particular, filenames will be truncated according
+to the DOS-convention to 8+3 characters, if that is possible.
+
+</td></tr>
+</tbody></table></div>
+
+<br>Newer programs should always use the normal mode if possible, in
+order to exploit the full functionaity.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dxopendir.ui -->
+The function returns a 32-bit directory handle if successful;
+this may also be negative, but in no case may contain the value 0xff
+in the higher byte, through which it can be differentiated from
+errors.
+<br>&nbsp;
+<br>In case of error, the following returns are possible:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EPTHNF">EPTHNF</a> :</td>
+<td> <i>name</i> is not a valid directory
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a> :</td>
+<td> The directory is not addressable by this program
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#ENSMEM">ENSMEM</a> :</td>
+<td> The kernel cannot allocate memory for this operation
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dxopendir.ui -->
+When the system extension Dir_Lwr (supplied with Égale 4.2) is
+<a href="/historical/en/installed/">installed</a>. Creates the cookie 'DYDL'.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dxopendir.ui -->
+<a href="/historical/en/directory-functions/">Directory functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dxopendir.ui -->
+<a href="/historical/en/bindings-for-dxopendir/">Binding</a> &nbsp; <a href="/historical/en/dclosedir/">Dclosedir</a> &nbsp; <a href="/historical/en/dreaddir/">Dreaddir</a> &nbsp; <a href="/historical/en/drewinddir/">Drewinddir</a> &nbsp; <a href="/historical/en/pdomain/">Pdomain</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dxopendir.ui -->
+<br>&nbsp;
+<pre>move.w    flag,-(sp)   ; Offset 6
+pea       name         ; Offset 2
+move.w    #1296,-(sp)  ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

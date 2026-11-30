@@ -1,0 +1,123 @@
+<!--
+{
+  "title": "VsetMask",
+  "path": "xbios/bildscrm/vsetmask.ui",
+  "id": "VsetMask",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/screen-functions/",
+      "label": "Screen functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-vgetsize/",
+      "label": "Bindings for VgetSize"
+    },
+    {
+      "href": "/historical/en/bindings-for-vsetmask/",
+      "label": "Bindings for VsetMask"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Screen functions",
+  "description": "Set transparency for TrueColor.",
+  "prototype": "void VsetMask( int32_t ormask, int32_t andmask, int16_t overlay\n);",
+  "operation": "Set transparency for TrueColor.",
+  "function": true,
+  "order": 760,
+  "parent": "screen-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-vsetmask/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 150,
+      "args": [
+        {
+          "width": "L",
+          "operand": "ormask"
+        },
+        {
+          "width": "L",
+          "operand": "andmask"
+        },
+        {
+          "width": "W",
+          "operand": "overlay"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetmask.ui -->
+»VsetMask« - Set transparency for TrueColor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetmask.ui -->
+150
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetmask.ui -->
+The XBIOS function VsetMask sets masks that are used to modify
+the colours set by the <a href="/historical/en/about-the-vdi/">VDI</a> function <a href="/historical/en/vs-color/">vs_color</a>. <a href="/historical/en/vs-color/">vs_color</a> obtains for
+its parameter an RGB value. This is ORd bitwise with <i>ormask</i>
+and ANDed with <i>andmask</i>. Thus colours may appear as transparent
+in TrueColor mode. If <i>overlay</i> is non-zero a switch is made
+into the overlay mode, or if zero switched back out of it.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetmask.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetmask.ui -->
+The function is only available on computers of the Falcon
+series.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetmask.ui -->
+<a href="/historical/en/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetmask.ui -->
+<a href="/historical/en/bindings-for-vsetmask/">Binding</a> &nbsp; <a href="/historical/en/mon-type/">mon_type</a> &nbsp; <a href="/historical/en/vsetmode/">VsetMode</a> &nbsp; <a href="/historical/en/vsetsync/">VsetSync</a> &nbsp; <a href="/historical/en/vgetsize/">VgetSize</a> &nbsp; <a href="/historical/en/vgetrgb/">VgetRGB</a> &nbsp;
+<a href="/historical/en/vsetrgb/">VsetRGB</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetmask.ui -->
+<br>&nbsp;
+<pre>move.w    overlay,-(sp) ; Offset 10
+move.l    andmask,-(sp) ; Offset 6
+move.l    ormask,-(sp)  ; Offset 2
+move.w    #150,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       12(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

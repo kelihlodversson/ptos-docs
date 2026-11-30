@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "Document History protocol",
+  "path": "protokol/dhst.u",
+  "id": "Document_20History_20protocol",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/protocols/",
+      "label": "Protocols"
+    },
+    {
+      "href": "/historical/en/drag-drop-status-bytes-for/",
+      "label": "Drag&Drop, Status bytes for"
+    },
+    {
+      "href": "/historical/en/font-protocol/",
+      "label": "Font protocol"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Protocols",
+  "description": "Document History protocol",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3926,
+  "parent": "protocols"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/dhst.u -->
+<a id="Protocol_2C_20Document_20History"></a>
+<a id="Protocol_2C_20DHST"></a>
+<a id="DHST"></a>
+<p>The Document History protocol (DHST) serves to provide a global
+list of the last-used documents, similar to the Recall menu in Texel.
+<i>Start-Me-Up</i> makes use of this by enabling files to be
+retrieved from just one place.
+</p>
+<p>Here is a short version of the structure in C-notation:
+</p>
+<a id="DHST_ADD"></a>
+<a id="DHST_ACK"></a>
+<pre> #define DHST_ADD 0xdadd
+ #define DHST_ACK 0xdade
+
+typedef struct
+{
+   int8_t *appname,
+          *apppath,
+          *docname,
+          *docpath;
+} DHSTINFO;
+</pre>
+<p>Every time the user opens a file, it searches the application
+for the cookie 'DHST'. The AES ID of the DHST-Server informs other
+programs where they should send DHST messages using the DHST_ADD
+message. The application then sends the information down to the
+<b>global</b> DHSTINFO- structure and adds the corresponding
+information depending upon:
+</p>
+<pre> appname:     Name of the application
+              (e.g. "Texel")
+
+ apppath:     Absolute path of the application
+              (e.g. "c:\program\texel.app")
+
+ docname:     Name of the document
+              (e.g. "balmer.txl")
+
+ docpath:     Absolute path of the document
+              (e.g. "d:\Data\balmer.txl")
+</pre>
+<p>Then the DHST-Server sends the following message:
+</p>
+<pre> msg[0]    DHST_ADD (0xdadd)
+ msg[1]    ap_id
+ msg[2]    0
+ msg[3]    and
+ msg[4]    Pointer to DHSTINFO-structure (how DHST_ADD passed)
+ msg[5]    0
+ msg[6]    0
+ msg[7]    0
+</pre>
+<p>When an answer is received, the application sends the following
+message:
+</p>
+<pre> msg[0]    DHST_ACK (0xdade)
+ msg[1]    ap_id
+ msg[2]    0
+ msg[3]    and
+ msg[4]    Pointer to DHSTINFO structure (how passed with DHST_ADD)
+ msg[5]    0
+ msg[6]    0
+ msg[7]    0=error(s), else: OK
+</pre>
+<!-- END_TOS.HYP -->
+</template>

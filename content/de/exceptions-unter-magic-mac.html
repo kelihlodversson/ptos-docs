@@ -1,0 +1,156 @@
+<!--
+{
+  "title": "Exceptions unter MagiC Mac",
+  "path": "magic/MagiC_Mac/magicmac_de.ui",
+  "id": "Exceptions_20unter_20MagiC_20Mac",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/magic-mac-spezifika/",
+      "label": "MagiC Mac-Spezifika"
+    },
+    {
+      "href": "/historical/de/einschrankungen-von-magic-mac/",
+      "label": "Einschränkungen von MagiC Mac"
+    },
+    {
+      "href": "/historical/de/sauberes-programmieren/",
+      "label": "Sauberes Programmieren"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC Mac-Spezifika",
+  "description": "Exceptions unter MagiC Mac",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3452,
+  "parent": "magic-mac-spezifika"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_de.ui -->
+<p>Ein Atari-Programm kann, wie auf einem echten Atari, die <a href="/historical/de/die-systemvektoren/">Exceptionvektoren</a>
+benutzen, sprich: umlenken. Allerdings darf das Programm dabei nur die
+Exception-Vektoren im Adreßbereich zw. $0 und $400 benutzen, nicht
+etwa die, auf die das VBR zeigt (denn es zeigt woanders hin!). Wer
+sich daran nicht hält, kann Schwierigkeiten mit späteren Versionen
+von <a href="/historical/de/magic/">MagiC</a> Mac bekommen. Programme, die die <a href="/historical/de/cookie-pmmu/">PMMU</a> benutzen, z.B.
+<i>OUTSIDE</i>, können unter <a href="/historical/de/magic/">MagiC</a> Mac <i>nicht</i> laufen.
+</p>
+<p><b>Folgende Atari-Interrupts werden z.Zt. vom Kernel
+simuliert:</b>
+</p>
+<ul>
+<li><p> $070: Autovektor-Interupt Level 4 (VBL).
+<br>&nbsp;
+</p></li>
+<li><p> $114: MFP-Interrupt 5 (200 Hz System-Timer).
+<br>&nbsp;
+</p></li>
+<li><p> $118: MFP-Interrupt 6 (IKBD). Allerdings wird hier nur das
+Ereignis von Tastendrücken und Mausbewegungen simuliert, d.h., der
+Interrupt-Handler erfährt die spezifische Art des Ereignisses auf
+eine andere Art als beim Atari.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Die Interrupts treten bedingt durch die Mac-Hardware jedoch
+evtl. mit <i>anderen Prioritäten</i> auf; die Interrupt-Maske des SR
+hat somit u.U. andere Werte als beim Atari. Der Vektor bei $400
+(<a href="/historical/de/die-systemvariablen/#etv_timer">etv_timer</a>) wird natürlich vom <a href="/historical/de/magic/">MagiC</a> OS auch angesprungen, als
+Unterroutine vom Interrupt-Handler für MFP Intr. 5, ganz wie beim
+Original-Atari auch. Ebenso kann sich ein Programm, das Maus- oder
+Tastenereignisse erfahren möchte, über die <a href="/historical/de/xbios/">XBIOS</a>-Funktion <a href="/historical/de/kbdvbase/">Kbdvbase</a>()
+in die Ereignisvektoren ganz wie beim Atari einhängen.
+</p>
+<p><b>Noch ein wichtiger Hinweis zu Interrupts:</b> Beim Mac muß,
+damit Tastatur, Maus und Timer funktionieren, die Interrupt-Maske (im
+CPU-Register SR) stets auf Null stehen. Beim Atari dagegen steht sie
+normalerweise auf drei. Programme, die nun Code, wie z.B. MOVE
+#$2300,SR enthalten, werden einen Macintosh in einen
+<i>Schlafzustand</i> versetzen, bei dem nur noch ein Reset hilft. Wer
+also die Interrupt-Maske nur zeitweise verändert sollte dies so
+machen (funktioniert auf Atari und Mac gleichermaßen):
+</p>
+<pre>  MOVE SR,-(A7)    ; altes SR merken
+  ORI  #$0700,SR   ; alle Interrupts für einen kritischen Zugriff sperren
+  ...
+  MOVE (A7)+,SR    ; am Ende altes SR wiederherstellen
+</pre>
+<p>Wer unbedingt den Rechner wieder in einen Grundzustand bringen
+will, sollte <i>nicht</i> MOVE #$2300,SR sondern besser MOVE
+#$2000,SR benutzen. Auf dem Atari wird dann in kürzester Zeit von der
+HBL-Interrupt-Routine das SR auf $2300 hochgesetzt. So kommt man auf
+beiden Maschinen mit dem selben Code zum Ziel.
+</p>
+<p>Werden Interrupt- oder andere asynchrone Routinen mittels
+MacOS-Funktionen installiert und sollen dann diese Funktionen vom Mac-
+in den Atari-Modus schalten, sind einige Dinge zu beachten, die weiter
+unten genauer beschrieben sind:
+</p>
+<ul>
+<li><p> Setzen eines Semaphores (s. intrLock/intrUnlock).
+<br>&nbsp;
+</p></li>
+<li><p> Abfrage, ob zu dem Zeitpunkt eine Atari-Modusumschaltung
+überhaupt möglich ist (s. atariModePossible).
+<br>&nbsp;
+</p></li>
+<li><p> Deinstallation der Routine beim Beenden von <a href="/historical/de/magic/">MagiC</a> Mac (s.
+macAppSwitch).
+<br>&nbsp;
+</p></li>
+<li><p> Vor der Umschaltung in den Atari-Modus muß sichergestellt
+sein, daß der Stack Pointer (SP) innerhalb des Atari-Adreßraums
+befindet, weil es sonst zum doppelten Bus-Error kommt und die CPU
+stehen bleibt.
+<br>&nbsp;
+<br><b>Merke:</b> 1. Es kann sein, daß der Aufruf der Routine
+durch das MacOS dann erfolgt, wenn eine andere Mac-Applikation läuft
+und dann ist der aktuelle Stack <i>nicht</i> der von <a href="/historical/de/magic/">MagiC</a> Mac. 2.
+Bei den 68K-Maschinen ist im Atari-Modus nur der Adreßraum der 2
+TPAs, den untersten 32KB, ggf. der I/O-Bereich sowie der Bereich der
+<a href="/historical/de/magic/">MagiC</a> Mac-Applikation sichtbar, anderer Speicher vom MacOS und anderen
+Mac-Applikationen wird ausgeblendet, dort gibt's dann nur Bus-Errors.
+<b>Fazit:</b> Um sicherzustellen, daß beim Schalten in den Atari
+MMU-Modus der SP im Atari-Adreßraum liegt, muß vorher ein
+Stack-Bereich dafür reserviert werden und dieser dann benutzt werden.
+Um sicherzustellen, daß der Stack groß genug ist (1-2 KB sind
+<i>deutlich zu wenig!</i>), ist der Cookie-Wert <a href="/historical/de/minstacksize/">minStackSize</a> zu
+beachten!
+<br>&nbsp;
+</p></li>
+<li><p> Immer in den Supervisor-Modus wechseln, bevor 'modeAtari'
+aufgerufen wird (sonst läuft's nicht unter Virtual Memory). Dazu wird
+folgender Code vorgeschlagen:
+<br>&nbsp;
+</p><pre>        clr     d0
+        move    sr,d0
+        btst    #13,d0
+        bne     ok1
+        moveq   #8,D0        ;   EnterSupervisorMode
+        dc.w    $A08D        ;   _DebugUtil
+  ok1:
+        move    d0,-(a7)     ; Sichern des alten Modus
+
+        ; hier nun <a href="/historical/de/modeatari/">modeAtari</a> ... <a href="/historical/de/modemac/">modeMac</a> usw. aufrufen.
+
+        move.w  (a7)+,sr     ; alten Modus wiederherstellen
+</pre>
+<p></p></li>
+<li><p> Mac-Subroutinen dürfen in der Regel nur die Register
+D0-D2/A0/A1 verändern, jedoch nicht, wie beim Atari oft üblich, A2!
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Querverweis: <a href="/historical/de/programmstart-und-tpa/">Programmstart und TPA</a> &nbsp; <a href="/historical/de/einklinken-in-den-reset-vektor/">Reset-Vektor</a> &nbsp; <a href="/historical/de/die-systemvariablen/">Systemvariablen</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "Dsp_LodToBinary",
+  "path": "xbios/dsp56001/lodtobin.ui",
+  "id": "Dsp_LodToBinary",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-lock/",
+      "label": "Bindings für Dsp_Lock"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-lodtobinary/",
+      "label": "Bindings für Dsp_LodToBinary"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP-Programmierung",
+  "description": "Konvertierung einer Datei vom LOD in das Binärformat",
+  "prototype": "int32_t Dsp_LodToBinary( int8_t *file, int8_t *codeptr );",
+  "operation": "Konvertierung einer Datei vom LOD in das\nBinärformat",
+  "function": true,
+  "order": 902,
+  "parent": "dsp-programmierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsp-lodtobinary/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 111,
+      "args": [
+        {
+          "width": "L",
+          "operand": "file"
+        },
+        {
+          "width": "L",
+          "operand": "codeptr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+»Dsp_LodToBinary« - Konvertierung einer Datei vom LOD in das
+Binärformat
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+111
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+Die Funktion Dsp_LodToBinary konvertiert den Inhalt der
+.LOD-Datei mit dem Namen <i>file</i> ins Binärformat. Das so
+erzeugte DSP-Programm wird an der Adresse codeptr abgelegt. Dieser
+Speicherbereich muß ausreichend groß dimensioniert sein. Danach kann
+das Programm mit Dsp_ExecProg oder <a href="/historical/de/dsp-execboot/">Dsp_ExecBoot</a> ausgeführt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+Die Funktion liefert im positiven Fall die Länge des Programms
+in DSP-Worten, oder im Fehlerfall einen negativen Wert zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+Die Funktion ist nur auf Computern mit dem Signalprozessor
+DSP56001 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+<a href="/historical/de/dsp-programmierung/">DSP-Programmierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+<a href="/historical/de/bindings-fur-dsp-lodtobinary/">Binding</a> &nbsp; <a href="/historical/de/dsp-lock/">Dsp_Lock</a> &nbsp; <a href="/historical/de/dsp-unlock/">Dsp_Unlock</a> &nbsp; <a href="/historical/de/dsp-available/">Dsp_Available</a> &nbsp; <a href="/historical/de/dsp-reserve/">Dsp_Reserve</a> &nbsp;
+<a href="/historical/de/dsp-loadprog/">Dsp_LoadProg</a> &nbsp; <a href="/historical/de/dsp-execboot/">Dsp_ExecBoot</a> &nbsp; <a href="/historical/de/dsp-execprog/">Dsp_ExecProg</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+<br>&nbsp;
+<pre>pea       codeptr      ; Offset 6
+pea       file         ; Offset 2
+move.w    #111,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $A(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

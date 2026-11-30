@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "Bindings for vex_curv",
+  "path": "gem/vdi/input/vex_curv.ui",
+  "id": "Bindings_20for_20vex_curv",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/input-functions/",
+      "label": "Input functions"
+    },
+    {
+      "href": "/historical/en/vex-curv/",
+      "label": "vex_curv"
+    },
+    {
+      "href": "/historical/en/vex-motv/",
+      "label": "vex_motv"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Input functions",
+  "description": "Bindings for vex_curv",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2152,
+  "parent": "input-functions"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vex_curv.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/historical/en/vex-curv/">vex_curv</a> ( int16_t handle, int16_t (*pusrcode)(), int16_t
+(**psavcode)() );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>void <a href="/historical/en/vex-curv/">vex_curv</a> (int16_t handle, int16_t (*pusrcode)(),
+               int16_t (**psavcode)())
+{
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0] = 127;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6] = handle;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[7..8] = pusrcode;
+
+   <a href="/historical/en/vdi-bindings/#vdi">vdi</a> ();
+
+   *psavcode = <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[9..10];
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>127   # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+14</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[7..8]</td>
+  <td>pusrcode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+18</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[9..10]</td>
+  <td>psavcode</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

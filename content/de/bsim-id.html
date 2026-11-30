@@ -1,0 +1,100 @@
+<!--
+{
+  "title": "bsim_id",
+  "path": "bios/bsim/bsim_id.ui",
+  "id": "bsim_id",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bsim-bios-erweiterungen/",
+      "label": "BSIM-BIOS-Erweiterungen"
+    },
+    {
+      "href": "/historical/de/bsim-bios-erweiterungen/",
+      "label": "BSIM-BIOS-Erweiterungen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-bsim-id/",
+      "label": "Bindings für bsim_id"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "BSIM-BIOS-Erweiterungen",
+  "description": "ermittelt, ob BSIM verfügbar ist.",
+  "prototype": "Bindings für bsim_id",
+  "operation": "ermittelt, ob BSIM verfügbar ist.",
+  "function": true,
+  "order": 696,
+  "parent": "bsim-bios-erweiterungen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-bsim-id/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 300,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/bsim_id.ui -->
+»BSIM id« - ermittelt, ob <a href="/historical/de/bsim-bios-erweiterungen/#BSIM">BSIM</a> verfügbar ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Biosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/bsim_id.ui -->
+300 (0x012c)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/bsim_id.ui -->
+Die Funktion ermittelt die <a href="/historical/de/bsim-bios-erweiterungen/#BSIM">BSIM</a> id.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/bsim_id.ui -->
+Wenn <a href="/historical/de/bsim-bios-erweiterungen/#BSIM">BSIM</a> installiert ist, gibt die Funktion 0x4253494D
+('BSIM') zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/bsim_id.ui -->
+Drive-B-Simulator.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/bsim_id.ui -->
+<a href="/historical/de/bindings-fur-bsim-id/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/bsim_id.ui -->
+<br>&nbsp;
+<pre>move.w    #$12C,-(sp)   ; Offset 0
+trap      #13           ; <a href="/historical/de/bios/">BIOS</a> aufrufen
+addq.l    #2,sp         ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/bsim_id.ui -->
+Fehler%=Bios(300)
+<!-- END_TOS.HYP -->
+</template>

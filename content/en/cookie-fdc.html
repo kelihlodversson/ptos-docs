@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "Cookie, _FDC",
+  "path": "bios/cookie/description/_FDC.ui",
+  "id": "Cookie_2C_20_FDC",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/cookie-and-xbra-list/",
+      "label": "Cookie and XBRA list"
+    },
+    {
+      "href": "/historical/en/cookie-dos/",
+      "label": "Cookie, _DOS"
+    },
+    {
+      "href": "/historical/en/cookie-flk/",
+      "label": "Cookie, _FLK"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Cookie and XBRA list",
+  "description": "Cookie, _FDC",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 633,
+  "parent": "cookie-and-xbra-list"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/_FDC.ui -->
+<a id="Floppy_20disk_20controller"></a>
+<a id="Write-density_20of_20the_20FDC"></a>
+<a id="FDC_2C_20Write-density_20of_20the"></a>
+<p><b>Floppy disk controller</b>
+</p>
+<p>The cookie is normally installed by the driver software for floppy
+disk controllers of higher write-densities. The upper byte provides
+information about the type of highest write-density in the system.
+This can be:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">0</td>
+  <td>=</td>
+  <td>Normal floppy interface</td>
+  <td>(e.g. 720 kbyte disk)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">1</td>
+  <td>=</td>
+  <td>High Density</td>
+  <td>(HD - 1,44 MByte)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">2</td>
+  <td>=</td>
+  <td>Extra High Density</td>
+  <td>(ED - 2,88 MByte)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&gt;2</td>
+  <td>=</td>
+  <td>Reserved</td>
+  <td>&nbsp;</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>The remaining three bytes provide information about who has set
+the cookie.
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>$000000</td>
+  <td>No information</td>
+</tr>
+<tr>
+  <td>$415443</td>
+  <td>»ATC«, Atari Corporation</td>
+</tr>
+<tr>
+  <td>$445031</td>
+  <td>»DP1«, Dreampark Development, apparently an American</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>manufacturer of HD add-ons</td>
+</tr>
+<tr>
+  <td>$4D6163</td>
+  <td>»Mac«, <a href="/historical/en/magic/">MagiC</a> Mac or <a href="/historical/en/magic/">MagiC</a> Mac X</td>
+</tr>
+<tr>
+  <td>$4D494C</td>
+  <td>»MIL«, MilanTOS</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>This assignment does not apply on the Hades. Here the int32_t
+value contains »hade«.
+</p>
+<!-- END_TOS.HYP -->
+</template>

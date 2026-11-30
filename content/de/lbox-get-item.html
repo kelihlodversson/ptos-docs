@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "lbox_get_item",
+  "path": "gem/aes/lbox_/lbox_get_item.ui",
+  "id": "lbox_get_item",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/listboxen/",
+      "label": "Listboxen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-lbox-get-idx/",
+      "label": "Bindings für lbox_get_idx"
+    },
+    {
+      "href": "/historical/de/bindings-fur-lbox-get-item/",
+      "label": "Bindings für lbox_get_item"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Listboxen",
+  "description": "Zeiger auf n-tes Element der Listbox ermitteln.",
+  "prototype": "LBOX_ITEM *lbox_get_item ( LIST_BOX *box, int16_t n );",
+  "operation": "Zeiger auf n-tes Element der Listbox\nermitteln.",
+  "function": true,
+  "order": 2932,
+  "parent": "listboxen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-lbox-get-item/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+»List Box Get Item« - Zeiger auf n-tes Element der Listbox
+ermitteln.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+174 (Unterfunktion 7)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+Die Funktion liefert einen Zeiger auf das <i>n-te</i> Element
+der Listbox zurück. Es gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>Zeiger auf Listbox-Struktur</td>
+</tr>
+<tr>
+  <td><i>n</i></td>
+  <td><a href="/historical/de/index/">Index</a> des gewünschten Elements</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+Die Funktion liefert einen Zeiger auf das <i>n-te</i> Element
+der Liste (oder im Fehlerfall den Wert NULL) zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+Das Vorhandensein dieser Funktion kann per <a href="/historical/de/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a> (Opcode 7)
+festgestellt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+<a href="/historical/de/listboxen/">Listboxen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+<a href="/historical/de/bindings-fur-lbox-get-item/">Binding</a> &nbsp; <a href="/historical/de/lbox-get-afirst/#lbox_get_first">lbox_get_first</a> &nbsp; <a href="/historical/de/lbox-get-idx/">lbox_get_idx</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+<br>&nbsp;
+<pre><a href="/historical/de/lbox-item/">LBOX_ITEM</a> *<a href="/historical/de/lbox-get-item/">lbox_get_item</a> ( <a href="/historical/de/list-box/">LIST_BOX</a> *box, int16_t n )
+{
+   addr_in[0] = box;
+   int_in[0]  = 7;
+   int_in[1]  = n;
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (174);
+
+   return ( addr_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "read_rhi",
+  "path": "xbios/startrac/read_rhi.ui",
+  "id": "read_rhi",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sound-routines/",
+      "label": "Sound routines"
+    },
+    {
+      "href": "/historical/en/bindings-for-read-rlow/",
+      "label": "Bindings for read_rlow"
+    },
+    {
+      "href": "/historical/en/bindings-for-read-rhi/",
+      "label": "Bindings for read_rhi"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Sound routines",
+  "description": "Read high register",
+  "prototype": "int32_t xbios ( 500, 201 );",
+  "operation": "Read high register",
+  "function": true,
+  "order": 1273,
+  "parent": "sound-routines",
+  "bindings": {
+    "href": "/historical/en/bindings-for-read-rhi/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#201"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rhi.ui -->
+»read_rhi« - Read high register
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rhi.ui -->
+500, 201
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rhi.ui -->
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rhi.ui -->
+bit 0 -&gt; SWPROT
+<br>bit 1 -&gt; SWRES-FIFO
+<br>bit 2 -&gt; MATRIX-OUT
+<br>bit 3 -&gt; PREEMPH
+<br>bit 4 -&gt; SWSUBFR
+<br>bit 5 -&gt; GENERA
+<br>bit 6 -&gt; CATEG0
+<br>bit 7 -&gt; CATEG1
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rhi.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rhi.ui -->
+<a href="/historical/en/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rhi.ui -->
+<a href="/historical/en/bindings-for-read-rhi/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rhi.ui -->
+<br>&nbsp;
+<pre>move.w    #201,-(sp)   ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

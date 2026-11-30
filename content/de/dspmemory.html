@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "dspmemory",
+  "path": "xbios/startrac/dspmemor.ui",
+  "id": "dspmemory",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dspreset/",
+      "label": "Bindings für dspreset"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dspmemory/",
+      "label": "Bindings für dspmemory"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "DSP-Memorymodus",
+  "prototype": "int32_t xbios ( 500, 70, int16_t dspmem );",
+  "operation": "DSP-Memorymodus",
+  "function": true,
+  "order": 1203,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dspmemory/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#70"
+        },
+        {
+          "width": "W",
+          "operand": "dspmem"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmemor.ui -->
+»dspmemory« - DSP-Memorymodus
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmemor.ui -->
+500, 70
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmemor.ui -->
+<i>dspmem</i>: DSP-Memorymodus
+<br>0 - normal - 32Kx24Bit Falconkompatibler Modus
+<br>1 - big - 128Kx24Bit erweiterter Modus
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmemor.ui -->
+0 - kein Fehler
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmemor.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmemor.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmemor.ui -->
+<a href="/historical/de/bindings-fur-dspmemory/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmemor.ui -->
+<br>&nbsp;
+<pre>move.w    dspmem,-(sp) ; Offset 4
+move.w    #70,-(sp)    ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,140 @@
+<!--
+{
+  "title": "read_mem_longword",
+  "path": "xbios/pci_bios/read_mem_longword.ui",
+  "id": "read_mem_longword",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/pci-bios/",
+      "label": "PCI-BIOS"
+    },
+    {
+      "href": "/historical/de/bindings-fur-read-mem-byte/",
+      "label": "Bindings für read_mem_byte"
+    },
+    {
+      "href": "/historical/de/bindings-fur-read-mem-longword/",
+      "label": "Bindings für read_mem_longword"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "PCI-BIOS",
+  "description": "»Read memory longword«",
+  "prototype": "int32_t read_mem_longword (int32_t handle, uint32_t offset,\nuint32_t *address);",
+  "operation": "»Read memory longword«",
+  "function": true,
+  "order": 1051,
+  "parent": "pci-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-read-mem-longword/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 321,
+      "args": [
+        {
+          "width": "L",
+          "operand": "handle"
+        },
+        {
+          "width": "L",
+          "operand": "offset"
+        },
+        {
+          "width": "L",
+          "operand": "address"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_longword.ui -->
+»Read memory longword«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_longword.ui -->
+321
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_longword.ui -->
+This function reads 32-bit values from a memory region and take
+care of the byte ordering - ie. the data and address are converted as
+if Motorola byte ordering was in use. A driver can use this function
+for access to registers and small buffers. For larger amounts of data,
+the driver can choose to use his own copy routines, provided it knows
+the byte order in use.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>handle</i></td>
+<td> Device handle
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>offset</i></td>
+<td> Address to access (in PCI memory address space)
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>address</i></td>
+<td> Pointer to data in memory
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_longword.ui -->
+<a href="/historical/de/pci-bios-fehlercodes/">PCI-BIOS Fehlercodes</a>. If successful, read data at buffer
+pointed to by <i>address</i>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_longword.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_longword.ui -->
+<a href="/historical/de/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_longword.ui -->
+<a href="/historical/de/bindings-fur-read-mem-longword/">Binding</a> &nbsp; <a href="/historical/de/read-mem-byte/">read_mem_byte</a> &nbsp; <a href="/historical/de/fast-read-mem-byte/">fast_read_mem_byte</a> &nbsp; <a href="/historical/de/read-mem-word/">read_mem_word</a> &nbsp;
+<a href="/historical/de/fast-read-mem-word/">fast_read_mem_word</a> &nbsp; <a href="/historical/de/fast-read-mem-longword/">fast_read_mem_longword</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_longword.ui -->
+<br>&nbsp;
+<pre>pea       address       ; Offset 10
+move.l    offset,-(sp)  ; Offset 6
+move.l    handle,-(sp)  ; Offset 2
+move.w    #321,-(sp)    ; Offset 0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       14(sp),sp     ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

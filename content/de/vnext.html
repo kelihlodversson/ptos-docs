@@ -1,0 +1,98 @@
+<!--
+{
+  "title": "Vnext",
+  "path": "xbios/centscrn/vnext.ui",
+  "id": "Vnext",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/centscreen-xbios-erweiterung/",
+      "label": "CENTScreen-XBIOS-Erweiterung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vlock/",
+      "label": "Bindings für Vlock"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vnext/",
+      "label": "Bindings für Vnext"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "CENTScreen-XBIOS-Erweiterung",
+  "description": "Nächster Videomode",
+  "prototype": "int16_t Vnext( VDO_PARAM *Mask, VDO_PARAM *Mode );",
+  "operation": "Nächster Videomode",
+  "function": true,
+  "order": 791,
+  "parent": "centscreen-xbios-erweiterung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-vnext/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vnext.ui -->
+»Vnext« - Nächster Videomode
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vnext.ui -->
+71
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vnext.ui -->
+Nächster Videomode
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vnext.ui -->
+&nbsp;0: das out-array ist voll
+<br>-1: kein Mode gefunden
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vnext.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vnext.ui -->
+<a href="/historical/de/centscreen-xbios-erweiterung/">CENTScreen-XBIOS-Erweiterung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vnext.ui -->
+<a href="/historical/de/bindings-fur-vnext/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vnext.ui -->
+<br>&nbsp;
+<pre>move.l    #Mode,-(sp)    ; Offset 6
+move.l    #Mask,-(sp)    ; Offset 2
+move.w    #71,-(sp)      ; Offset 0
+trap      #14            ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       10(sp),sp      ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "Midiws",
+  "path": "xbios/intrface/midiws.ui",
+  "id": "Midiws",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/interface-programming/",
+      "label": "Interface programming"
+    },
+    {
+      "href": "/historical/en/bindings-for-mfpint/",
+      "label": "Bindings for Mfpint"
+    },
+    {
+      "href": "/historical/en/bindings-for-midiws/",
+      "label": "Bindings for Midiws"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Interface programming",
+  "description": "Write string of characters to the MIDI port.",
+  "prototype": "void Midiws( int16_t cnt, void *ptr );",
+  "operation": "Write string of characters to the MIDI\nport.",
+  "function": true,
+  "order": 1102,
+  "parent": "interface-programming",
+  "bindings": {
+    "href": "/historical/en/bindings-for-midiws/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 12,
+      "args": [
+        {
+          "width": "W",
+          "operand": "cnt"
+        },
+        {
+          "width": "L",
+          "operand": "ptr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/midiws.ui -->
+»Midi write string« - Write string of characters to the MIDI
+port.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/midiws.ui -->
+12
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/midiws.ui -->
+The XBIOS routine Midiws outputs a string from a data buffer
+via the MIDI port. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">cnt</td>
+<td> Number of bytes to be output - 1
+</td></tr>
+
+<tr><td class="historical-nowrap">ptr</td>
+<td> Pointer to byte string
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/midiws.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/midiws.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/midiws.ui -->
+<a href="/historical/en/interface-programming/">Interface programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/midiws.ui -->
+<a href="/historical/en/bindings-for-midiws/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/midiws.ui -->
+<br>&nbsp;
+<pre>pea       ptr          ; Offset 4
+move.w    cnt,-(sp)    ; Offset 2
+move.w    #12,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/en/xbios/">XBIOS</a> aufrufen
+addq.l    #8,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

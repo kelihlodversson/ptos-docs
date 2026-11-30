@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "pdlg_add_printers",
+  "path": "gem/aes/pdlg_/pdlg_add_printers.ui",
+  "id": "pdlg_add_printers",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/print-dialogs/",
+      "label": "Print dialogs"
+    },
+    {
+      "href": "/historical/en/print-dialogs/",
+      "label": "Print dialogs"
+    },
+    {
+      "href": "/historical/en/bindings-for-pdlg-add-printers/",
+      "label": "Bindings for pdlg_add_printers"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Print dialogs",
+  "description": "Add application's own printer descriptions.",
+  "prototype": "int16_t pdlg_add_printers ( PRN_DIALOG *prn_dialog, DRV_INFO\n*drv_info );",
+  "operation": "Add application's own\nprinter descriptions.",
+  "function": true,
+  "order": 2616,
+  "parent": "print-dialogs",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pdlg-add-printers/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_add_printers.ui -->
+»Print dialog - Add private printers« - Add application's own
+printer descriptions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_add_printers.ui -->
+205 (sub-opcode 0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_add_printers.ui -->
+The call pdlg_add_printer permits adding an application's own
+printer descriptions to the print dialog. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">prn_dialog</td>
+<td> Pointer to management structure
+</td></tr>
+
+<tr><td class="historical-nowrap">drv_info</td>
+<td> Pointer to the list of available printers and rastering
+processes
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The driver's index should be set to 0x7fff, so as
+to differentiate the custom driver from that of the operating system.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_add_printers.ui -->
+The function returns the value 1 if all went well, else the
+value 0 in case of error.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_add_printers.ui -->
+The presence of this function can be checked with <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_add_printers.ui -->
+<a href="/historical/en/print-dialogs/">Print dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_add_printers.ui -->
+<a href="/historical/en/bindings-for-pdlg-add-printers/">Binding</a> &nbsp; <a href="/historical/en/additional-programs-for-magic/#WDIALOG">WDIALOG</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_add_printers.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/pdlg-add-printers/">pdlg_add_printers</a> ( <a href="/historical/en/prn-dialog/">PRN_DIALOG</a> *prn_dialog,
+                            <a href="/historical/en/drv-info/">DRV_INFO</a> *drv_info )
+{
+   addr_in[0] = prn_dialog;
+   addr_in[1] = drv_info;
+   int_in[0] = 0;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (205);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

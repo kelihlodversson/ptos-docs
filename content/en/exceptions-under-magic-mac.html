@@ -1,0 +1,157 @@
+<!--
+{
+  "title": "Exceptions under MagiC Mac",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "Exceptions_20under_20MagiC_20Mac",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/magic-mac-specifics/",
+      "label": "MagiC Mac specifics"
+    },
+    {
+      "href": "/historical/en/restrictions-of-magic-mac/",
+      "label": "Restrictions of MagiC Mac"
+    },
+    {
+      "href": "/historical/en/clean-programming/",
+      "label": "Clean programming"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC Mac specifics",
+  "description": "Exceptions under MagiC Mac",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3452,
+  "parent": "magic-mac-specifics"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>As on a real Atari, an Atari program running under MagiC Mac
+can use the exception vectors, namely divert them. Actually the
+program may use only the exception vectors between $0 and $400 for
+this, not those to which the VBR points (because that points
+elsewhere!). Those who do not adhere to this may run into difficulties
+with later versions of MagiC Mac. Programs that use the <a href="/historical/en/cookie-pmmu/">PMMU</a>, e.g.
+<i>OUTSIDE</i> can <i>not</i> run under MagiC Mac.
+</p>
+<p><b>The following Atari interrupts are simulated by the kernel
+at present:</b>
+</p>
+<ul>
+<li><p> $070: Autovector interupt Level 4 (VBL)
+<br>&nbsp;
+</p></li>
+<li><p> $114: MFP interrupt 5 (200 Hz system timer)
+<br>&nbsp;
+</p></li>
+<li><p> $118: MFP interrupt 6 (IKBD). Actually only the event of key
+presses and mouse movements is simulated here, i.e. the interrupt
+handler obtains the specific type of the event in some other way than
+on the Atari.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Due to the Mac hardware, however, the interrupts may appear with
+<i>different priorities</i>; consequently the interrupt mask of the
+SR has other values to that on an Atari in some circumstances. The
+vector at $400 (<a href="/historical/en/the-system-variables/#etv_timer">etv_timer</a>) will also be jumped to by the MagiC OS, of
+course, as a subroutine of the interrupt handler for MFP interrupt 5,
+in just the same way as on an original Atari.
+</p>
+<p>Likewise a program that would like to experience mouse or
+keyboard events can use the BIOS function <a href="/historical/en/kbdvbase/">Kbdvbase</a> to hook itself
+into the event vectors in exactly the same way as on the Atari.
+</p>
+<p><b>Another important note about interrupts:</b> So that the
+keyboard, mouse and timer work properly on a Mac, the interrupt mask
+(in CPU register SR) must always be zero. On an Atari, on the other
+hand, it normally stands at three. Programs containing code such as
+MOVE #$2300,SR for instance, would put a Macintosh into a <i>sleep
+state</i>, which only a reset can remedy. Those who want to alter the
+interrupt mask only occasionally should do it this way (works equally
+well on an Atari and Mac):
+</p>
+<pre>  MOVE SR,-(a7)    ; Store old SR
+  ORI  #$0700,SR   ; Block all interrupts for a critical access
+  ...
+  MOVE (a7)+,SR    ; At end, restore old SR
+</pre>
+<p>Those who definitely want to return the computer to its basic
+state should <i>not</i> use MOVE #$2300,SR but better MOVE #$2000,SR.
+On the Atari the SR will then be increased to $2300 just before the
+HBL interrupt routine. In this way the same code achieves te same
+result on both machines.
+</p>
+<p>If interrupt or other asynchronous routines are <a href="/historical/en/installed/">installed</a> by
+means of MacOS functions and then these functions are to switch from
+the Mac- mode to the Atari-mode, then several things need to be
+heeded, which are described in greater detail below:
+</p>
+<ul>
+<li><p> Setting of a semaphore (see <a href="/historical/en/intrlock/">intrLock</a>/intrUnlock)
+<br>&nbsp;
+</p></li>
+<li><p> Query whether an Atari-mode switch is even possible at the time
+(see <a href="/historical/en/atarimodepossible/">atariModePossible</a>)
+<br>&nbsp;
+</p></li>
+<li><p> Deinstallation of the routine at the termination of MagiC Mac
+(see <a href="/historical/en/macappswitch/">macAppSwitch</a>)
+<br>&nbsp;
+</p></li>
+<li><p> Before switching into the Atari-mode one must ensure that the
+stack pointer (SP) lies within the Atari address space, since
+otherwise a double bus error arises and the CPU will come to a
+standstill
+<br>&nbsp;
+<br><b>Note:</b> First: It may be that the call of the routine by
+the MacOS occurs at a time when another Mac application is running, in
+which case the current stack is <i>not</i> that of MagiC Mac.
+Second: With the 68k machines, in Atari-mode only the address space of
+the 2 TPAs, the lowest 32 kB, if necessary the I/O area as well as the
+area of the MagiC Mac application is visible; other memory of MacOS
+and other Mac applications is blanked out, and only bus errors will
+arise if access is attempted. <b>To sum up:</b> To make sure that the
+SP lies in the Atari address space when switching into the Atari MMU
+mode, one must previously reserve a stack area for this and then use
+that. To ensure that the stack is large enough (1-2 kB are <i>clearly
+not enough!</i>) one should heed the cookie value <a href="/historical/en/minstacksize/">minStackSize</a>!
+<br>&nbsp;
+</p></li>
+<li><p> Always switch to supervisor-mode before '<a href="/historical/en/modeatari/">modeAtari</a>' is called
+(else it won't run under virtual memory). The following code is
+suggested for this:
+<br>&nbsp;
+</p><pre>             clr     d0
+             move    sr,d0
+             btst    #13,d0
+             bne     ok1
+             moveq   #8,d0        ;   Enter supervisor-mode
+             dc.w    $A08D        ;   _DebugUtil
+       ok1:
+             move    d0,-(a7)     ;   Save the old mode
+
+             ; Here now <a href="/historical/en/modeatari/">modeAtari</a> ... Call <a href="/historical/en/modemac/">modeMac</a> etc.
+
+             move.w  (a7)+,sr     ;   Restore old mode
+</pre>
+<p></p></li>
+<li><p> Mac subroutines may only alter the registers d0-d2/a0/a1 as a
+rule, though not (as often usual on the Atari), a2!
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>See also: <a href="/historical/en/program-launch-and-tpa/">Program launch and TPA</a> &nbsp; <a href="/historical/en/hooking-into-the-reset-vector/">Reset-vector</a> &nbsp; <a href="/historical/en/the-system-variables/">System variables</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

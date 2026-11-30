@@ -1,0 +1,148 @@
+<!--
+{
+  "title": "WavePlay",
+  "path": "xbios/sound/waveplay.ui",
+  "id": "WavePlay",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-unlocksnd/",
+      "label": "Bindings für unlocksnd"
+    },
+    {
+      "href": "/historical/de/bindings-fur-waveplay/",
+      "label": "Bindings für WavePlay"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "Abspielen eines Samples",
+  "prototype": "int32_t WavePlay( int16_t flags, int32_t rate, int32_t sptr,\nint32_t slen );",
+  "operation": "Abspielen eines Samples",
+  "function": true,
+  "order": 1325,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-waveplay/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 165,
+      "args": [
+        {
+          "width": "W",
+          "operand": "flags"
+        },
+        {
+          "width": "L",
+          "operand": "rate"
+        },
+        {
+          "width": "L",
+          "operand": "sptr"
+        },
+        {
+          "width": "L",
+          "operand": "slen"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+»WavePlay« - Abspielen eines Samples
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+165
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine WavePlay startet das abspielen eines Samples.
+<br>&nbsp;
+<br><i>flags</i> ist ein Bitvektor für die Beschreibung des
+Samples bzw. auszuführenden Funktion:
+<br>&nbsp;
+<br>Bit 0 gesetzt: Sample ist Mono.
+<br>Bit 1 gesetzt: Sample ist 16Bit.
+<br>&nbsp;
+<br>Ist Bit 5 im '_SND' Cookie gesetzt.
+<br>&nbsp;
+<br>Bit 4 gesetzt: Sample ist, wenn 16Bit, Intelformat.
+<br>Bit 5 gesetzt: Sample ist ohne Vorzeichen.
+<br>Bit 6 gesetzt: Sampleformat ist so wie es von MilanBlaster
+aufgenommen wurde.
+<br>&nbsp;
+<br>Bit 8 gesetzt: siehe Beschreibung im Atari Compendium Band I,
+XBIOS 4.110-4.112. Wird vom MilanBlaster-XBios nicht unterstützt.
+<br>&nbsp;
+<br><i>rate</i> ist die Samplefrequenz in Hz.
+<br>&nbsp;
+<br><i>sptr</i> ist die Startadresse des Samples. (kann bei
+MilanBlaster auch im TT-Ram liegen)
+<br>&nbsp;
+<br><i>slen</i> ist die länge des Samples in Byte.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+Im Erfolgsfall liefert die Funktion den Wert 0, die Wiedergabe
+wurde dann gestartet und kann durch <a href="/historical/de/buffoper/">buffoper</a>(0) jederzeit unterbrochen
+werden. Das Ende des Samples wurde erreicht wenn buffoper(-1) Bit 0
+gelöscht ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+Die Funktion ist verfügbar wenn Bit 5 im '<a href="/historical/de/cookie-snd/">_SND</a>' Cookie
+gesetzt oder der 'SAM\0' Cookie vorhanden ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+<a href="/historical/de/bindings-fur-waveplay/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+<br>&nbsp;
+<pre>move.l    slen,-(sp)   ; Offset 12
+pea       sptr         ; Offset 8
+move.l    rate,-(sp)   ; Offset 4
+move.w    flags,-(sp)  ; Offset 2
+move.w    #165,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       16(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

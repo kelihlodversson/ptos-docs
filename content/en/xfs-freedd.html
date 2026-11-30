@@ -1,0 +1,85 @@
+<!--
+{
+  "title": "xfs_freeDD",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "xfs_freeDD",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-make-up-of-an-xfs/",
+      "label": "The make-up of an XFS"
+    },
+    {
+      "href": "/historical/en/xfs-fopen/",
+      "label": "xfs_fopen"
+    },
+    {
+      "href": "/historical/en/xfs-garbcoll/",
+      "label": "xfs_garbcoll"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The make-up of an XFS",
+  "description": "Release a DD.",
+  "prototype": "",
+  "operation": "Release a DD.",
+  "function": false,
+  "order": 3315,
+  "parent": "the-make-up-of-an-xfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »xfs_freeDD« - Release a <a href="/historical/en/the-directory-descriptor-dd/">DD</a>.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/historical/en/the-directory-descriptor-dd/">DD</a> *
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt;</td>
+<td> void
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> The kernel has decremeted the reference counter of a <a href="/historical/en/the-directory-descriptor-dd/">DD</a> to
+0, so that the DD is no longer referenced by the kernel. The function
+xfs_freeDD is called, say, when the kernel after the <a href="/historical/en/fopen/">Fopen</a> no longer
+requires the path in which the opened file lies and which was passed
+to <a href="/historical/en/xfs-fopen/">xfs_fopen</a>. XFSs that do not perform garbage collection can release
+their DDs via this function.
+<br>&nbsp;
+<br>One must ensure that the root is never released. Either one
+builds in a special inquiry here, or (more elegant) already sets the
+reference counter of the root with <a href="/historical/en/xfs-drv-open/">xfs_drv_open</a> to 1.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/the-make-up-of-an-xfs/">Make-up of an XFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/historical/en/magic-s-xfs-concept/">MagiC's XFS-concept</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

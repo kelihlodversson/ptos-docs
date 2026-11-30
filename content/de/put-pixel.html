@@ -1,0 +1,102 @@
+<!--
+{
+  "title": "Put pixel",
+  "path": "linea/putpixel.ui",
+  "id": "Put_20pixel",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/de/bindings-fur-linea-init/",
+      "label": "Bindings für linea_init"
+    },
+    {
+      "href": "/historical/de/bindings-fur-put-pixel/",
+      "label": "Bindings für put_pixel"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Line-A",
+  "description": "»Put pixel«",
+  "prototype": "",
+  "operation": "»Put pixel«",
+  "function": true,
+  "order": 3840,
+  "parent": "line-a",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-put-pixel/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/putpixel.ui -->
+»Put pixel«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/putpixel.ui -->
+$A001
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Binding:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/putpixel.ui -->
+<a href="/historical/de/bindings-fur-put-pixel/">Bindings für put_pixel</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/putpixel.ui -->
+Diese <a href="/historical/de/line-a/">Line-A</a> Funktion setzt einen Punkt in der angegebenen
+Farbe an die angegebenen Koordinaten.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/putpixel.ui -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/putpixel.ui -->
+Alle <a href="/historical/de/tos/">TOS</a>-Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/putpixel.ui -->
+<a href="/historical/de/bindings-fur-put-pixel/">Binding</a> &nbsp; <a href="/historical/de/linea/">LINEA</a> &nbsp; <a href="/historical/de/get-pixel/">Get Pixel</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/putpixel.ui -->
+<br>&nbsp;
+<pre>movem.l   D0-D2/A0-A2,-(A7)  ; Register retten
+move.l    pParamblk,A0       ; Zeiger Parameterblock <a href="/historical/de/linea/">LINEA</a>
+move.l    (8,A0),A1          ; Adresse <a href="/historical/de/vdi-bindings/#intin">intin</a>
+move.w    color,(A1)         ; Farbe in <a href="/historical/de/vdi-bindings/#intin">intin</a>[0]
+move.l    (12,A0),A1         ; Adresse <a href="/historical/de/vdi-bindings/#ptsin">ptsin</a>
+move.w    x,(A1)             ; X-Koordinate in <a href="/historical/de/vdi-bindings/#ptsin">ptsin</a>[0]
+move.w    y,(2,A1)           ; Y-Koordinate in <a href="/historical/de/vdi-bindings/#ptsin">ptsin</a>[1]
+dc.w      $A001              ; <a href="/historical/de/line-a/">Line-A</a> Opcode
+movem.l   (A7)+,D0-D2/A0-A2  ; Register reataurieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

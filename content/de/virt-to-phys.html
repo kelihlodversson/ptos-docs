@@ -1,0 +1,149 @@
+<!--
+{
+  "title": "virt_to_phys",
+  "path": "xbios/pci_bios/virt_to_phys.ui",
+  "id": "virt_to_phys",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/pci-bios/",
+      "label": "PCI-BIOS"
+    },
+    {
+      "href": "/historical/de/bindings-fur-virt-to-bus/",
+      "label": "Bindings für virt_to_bus"
+    },
+    {
+      "href": "/historical/de/bindings-fur-virt-to-phys/",
+      "label": "Bindings für virt_to_phys"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "PCI-BIOS",
+  "description": "Convert virtual to physical CPU address",
+  "prototype": "int32_t virt_to_phys (uint32_t address, uint32_t *pointer);",
+  "operation": "Convert virtual to physical CPU\naddress",
+  "function": true,
+  "order": 1065,
+  "parent": "pci-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-virt-to-phys/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 341,
+      "args": [
+        {
+          "width": "L",
+          "operand": "address"
+        },
+        {
+          "width": "L",
+          "operand": "pointer"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_phys.ui -->
+»Virtual To Physical« - Convert virtual to physical CPU
+address
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_phys.ui -->
+341
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_phys.ui -->
+This function converts from virtual addresses to physical CPU
+addresses. This is necessary since the memory may be mapped non-linear
+by the PMMU even when not using virtual memory (it is on the MILAN).
+<br>&nbsp;
+<br>It does not depend on a special device, thus it does not get a
+device handle.
+<br>&nbsp;
+<br>This function might be limited to TOS or TOS-like
+operating systems. If an operating system uses a different memory
+layout, it may need to provide its own functions which drivers can
+use.
+<br>&nbsp;
+<br>When using this function, the driver does not need to care about
+DMA offsets at all.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">address</td>
+<td> Address in virtual CPU space
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">pointer</td>
+<td> Pointer to mem-struct for results
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_phys.ui -->
+<a href="/historical/de/pci-bios-fehlercodes/">PCI-BIOS Fehlercodes</a>. If successful, mem-struct is filled as
+follows:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">uint32_t</td>
+<td> physical CPU address
+</td></tr>
+
+<tr><td class="historical-nowrap">uint32_t</td>
+<td> length of contiguous mapped area, 0 if not mapped
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_phys.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_phys.ui -->
+<a href="/historical/de/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_phys.ui -->
+<a href="/historical/de/bindings-fur-virt-to-phys/">Binding</a> &nbsp; <a href="/historical/de/bus-to-virt/">bus_to_virt</a> &nbsp; <a href="/historical/de/get-pagesize/">get_pagesize</a> &nbsp; <a href="/historical/de/phys-to-virt/">phys_to_virt</a> &nbsp;
+<a href="/historical/de/virt-to-bus/">virt_to_bus</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_phys.ui -->
+<br>&nbsp;
+<pre>pea       pointer       ; Offset 6
+move.l    address,-(sp) ; Offset 2
+move.w    #341,-(sp)    ; Offset 0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       10(sp),sp     ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

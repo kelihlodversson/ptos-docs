@@ -1,0 +1,166 @@
+<!--
+{
+  "title": "Xbtimer",
+  "path": "xbios/datetime/xbtimer.ui",
+  "id": "Xbtimer",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/datum-uhrzeit-und-zeitgeber/",
+      "label": "Datum, Uhrzeit und Zeitgeber"
+    },
+    {
+      "href": "/historical/de/bindings-fur-settime/",
+      "label": "Bindings für Settime"
+    },
+    {
+      "href": "/historical/de/bindings-fur-xbtimer/",
+      "label": "Bindings für Xbtimer"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Datum, Uhrzeit und Zeitgeber",
+  "description": "initialisiert die Zeitgeber im MFP-Chip.",
+  "prototype": "void Xbtimer( int16_t timer, int16_t control, int16_t data,\nvoid(*vector)( ) );",
+  "operation": "initialisiert die Zeitgeber im MFP-Chip.",
+  "function": true,
+  "order": 849,
+  "parent": "datum-uhrzeit-und-zeitgeber",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-xbtimer/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 31,
+      "args": [
+        {
+          "width": "W",
+          "operand": "timer"
+        },
+        {
+          "width": "W",
+          "operand": "control"
+        },
+        {
+          "width": "W",
+          "operand": "data"
+        },
+        {
+          "width": "L",
+          "operand": "vector"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/xbtimer.ui -->
+»timer init« - initialisiert die Zeitgeber im MFP-Chip.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/xbtimer.ui -->
+31
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/xbtimer.ui -->
+Die XBIOS-Routine Xbtimer initialisiert einen von vier
+Zeitgebern (A-D) im Multifunktionsperipheriechip 68901. Es gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>timer</td>
+  <td>Nummer des Timers:</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0 = A (für eigene Programme nutzbar)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>1 = B (Horizontal Blank Interrupt)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>2 = C (Systemtimer (200 Hz))</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>3 = D (Generator für die Baudraten)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>Wert für entsprechende Timer-Register</td>
+</tr>
+<tr>
+  <td>data</td>
+  <td>Wert für entsprechende Timer-Register</td>
+</tr>
+<tr>
+  <td>vector</td>
+  <td>Zeiger auf Interrupt-Routine</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/xbtimer.ui -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/xbtimer.ui -->
+Alle TOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/xbtimer.ui -->
+<a href="/historical/de/datum-uhrzeit-und-zeitgeber/">Datum, Uhrzeit und Zeitgeber</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/xbtimer.ui -->
+<a href="/historical/de/bindings-fur-xbtimer/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/xbtimer.ui -->
+<br>&nbsp;
+<pre>pea       vector        ; Offset 8
+move.w    data,-(sp)    ; Offset 6
+move.w    control,-(sp) ; Offset 4
+move.w    timer,-(sp)   ; Offset 2
+move.w    #31,-(sp)     ; Offset 0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $C(sp),sp     ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,66 @@
+<!--
+{
+  "title": "struct sigaction",
+  "path": "gemdos/structures/sigaction.ui",
+  "id": "struct_20sigaction",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/gemdos-strukturen/",
+      "label": "GEMDOS-Strukturen"
+    },
+    {
+      "href": "/historical/de/sgttyb/",
+      "label": "sgttyb"
+    },
+    {
+      "href": "/historical/de/sockaddr/",
+      "label": "sockaddr"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "GEMDOS-Strukturen",
+  "description": "struct sigaction",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1810,
+  "parent": "gemdos-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/structures/sigaction.ui -->
+<a id="sigaction"></a>
+<p>Diese Struktur ist wie folgt definiert:
+</p>
+<pre>struct sigaction
+{
+   void <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*sa_handler)(int32_t sig);
+   int32_t    sa_mask;
+   int16_t    sa_flags;
+};
+</pre>
+<p><b>Hinweis:</b> Die Komponente <i>sa_handler</i> kann dabei
+verschiedene Werte annehmen. Ein Wert von 0 bedeutet eine
+Default-Signal-Behandlung durch das System, bei einem Wert von 1 wird
+das Signal ignoriert; jeder andere Werte wird als die Adresse einer
+Signalbehandlungsroutine interpretiert, die dann aufgerufen wird.
+</p>
+<p>Die Komponente <i>sa_mask</i> enthält die zusätzlich (zu dem
+gerade in Bearbeitung befindlichen Signal) während der
+Signalbehandlung zu maskierenden <a href="/historical/de/signale/">Signale</a>. Es gilt dann also mask =
+oldmask+(1&lt;&lt;sig)+sa_mask). Über <i>sa_flags</i> kann das
+Verhalten eines Signals weiter beeinflußt werden. Ein Wert von 1 für
+<i>sa_flags</i> bedeutet in MiNT, daß das Signal <a href="/historical/de/signale/#SIGCHLD">SIGCHLD</a> nur beim
+Terminieren, und nicht beim Anhalten eines Childs ausgelöst wird;
+andere Werte für <i>sa_flags</i> sind z.Zt. noch nicht definiert.
+</p>
+<p>Querverweis: <a href="/historical/de/signale/">Signale</a> &nbsp; <a href="/historical/de/signalhandler-in-magic/">Signalhandler in MagiC</a> &nbsp; <a href="/historical/de/gemdos/">GEMDOS</a> &nbsp;
+<a href="/historical/de/psigaction/">Psigaction</a> &nbsp; <a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,62 @@
+<!--
+{
+  "name": "Munmap",
+  "title": "Remove private mappings within a range",
+  "opcode": 383,
+  "prototype": "long Munmap(uint32_t address, uint32_t length);",
+  "args": [
+    [
+      "address",
+      4,
+      "User virtual address. Exact ranges for Mprot and Munmap are page-aligned."
+    ],
+    [
+      "length",
+      4,
+      "Nonzero byte count, rounded up to the page size."
+    ]
+  ],
+  "description": [
+    "Removes owned mapping reservations and releases backing references over the specified page-aligned range. Holes are allowed. Kernel-loaded image pages, ordinary allocation and stack reservations are excluded."
+  ],
+  "result": "Zero on success. Invalid alignment or length returns EINVAL. Out-of-range or reserved non-mapping memory can return EIMBA.",
+  "config": "Requires CONF_WITH_MMAP and isolated, demand-paged user address spaces. Verified configurations include x32, ARM MMU and 68040 MMU. Flat-address-space builds return EINVFN.",
+  "paraTos": "Neither the POSIX nor the pTOS-hosted 68k guest dispatcher exposes this opcode. The pTOS-hosted emulator uses native mappings internally.",
+  "sources": [
+    [
+      "ptos",
+      "include/mman.h",
+      "Mapping opcodes and flags"
+    ],
+    [
+      "ptos",
+      "doc/mmap.txt",
+      "Private mapping, byte widths and error rules"
+    ],
+    [
+      "ptos",
+      "bdos/bdosmain.c",
+      "GEMDOS mapping dispatch"
+    ],
+    [
+      "ptos",
+      "tests/mmap/mmap.c",
+      "Native mapping and protection regression"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "gemdos/gemdos_dispatch.c",
+      "POSIX guest GEMDOS dispatcher"
+    ]
+  ],
+  "related": [
+    "Mmap",
+    "Mprot"
+  ]
+}
+-->

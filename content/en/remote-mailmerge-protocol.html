@@ -1,0 +1,97 @@
+<!--
+{
+  "title": "Remote-Mailmerge protocol",
+  "path": "protokol/xacc/xacc_en.ui",
+  "id": "Remote-Mailmerge_20protocol",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/extended-xacc/",
+      "label": "Extended XAcc"
+    },
+    {
+      "href": "/historical/en/mailmerge-protocol/",
+      "label": "MailMerge protocol"
+    },
+    {
+      "href": "/historical/en/inquiry-protocol/",
+      "label": "Inquiry protocol"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Extended XAcc",
+  "description": "Remote-Mailmerge protocol",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3708,
+  "parent": "extended-xacc"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xacc/xacc_en.ui -->
+<p>For this protocol there are two new XAcc message types,
+namely:
+</p>
+<a id="ACC_FORCESDF"></a>
+<a id="ACC_GETSDF"></a>
+<pre>#define ACC_FORCESDF        0x520
+#define ACC_GETSDF          0x521
+</pre>
+<p>TA sends to TW an ACC_FORCESDF when an address or an
+address-list is to be sent to TW. If it is dealing only with an
+address, msg[4]+[5] contains a pointer to the keyword of the address;
+for an address-list msg[4]+[5] contains a pointer to '#L'. The
+ACC_FORCESDF message must be conirmed with an <a href="/historical/en/message-group-1/#ACC_ACK">ACC_ACK</a> (msg[3]==1 -&gt;
+OK and msg[3]==0 -&gt; <a href="/historical/en/bios-error-messages/#ERROR">ERROR</a>).
+</p>
+<p>When TW receves a '#L', then TW runs a normal MailMerge
+protocol. If TW receives a keyword (max. 20 characters long), then TW
+requests this address from TA with ACC_GETSDF. The ACC_GETSDF message
+must have a pointer in msg[4]+[5] to a buffer that first contains the
+keyword with a terminating '\0' followed by the XDF format string
+(e.g.: 'JÖRG\0A1,A2,A3\0').
+</p>
+<p>If TA can understand the ACC_GETSDF message, then it sends an
+<a href="/historical/en/message-group-1/#ACC_ACK">ACC_ACK</a> with msg[3]==1, else an <a href="/historical/en/message-group-1/#ACC_ACK">ACC_ACK</a> with msg[3]==0. Subsequently
+TW will receive the data of this single address as with the normal
+<a href="/historical/en/mailmerge-protocol/">MailMerge protocol</a>.
+</p>
+<p>TW must have in its XDSC string an 'XRM', so that TA itself will
+start a Remote-Mailmerge protocol.
+</p>
+<p>TA now has the following XDSC features (e.g. ACC):
+</p>
+<pre>const char ta2Ident[] = "That's Address ACC\0XDSC\0"
+                        "1Adressverwaltung\0"
+                        "2DB\0"
+                        "XMM\0XSU\0XDI\0XRM\0NnoAddress ACC\0";
+</pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>XMM</i></td>
+<td> MailMerge
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>XSU</i></td>
+<td> Keyword passing (optional with following '?')
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>XDI</i></td>
+<td> <a href="/historical/en/inquiry-protocol/">Inquiry protocol</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>XRM</i></td>
+<td> Remote-MailMerge
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

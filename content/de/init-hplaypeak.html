@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "init_hplaypeak",
+  "path": "xbios/startrac/init_hpp.ui",
+  "id": "init_hplaypeak",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-init-hrecpeak/",
+      "label": "Bindings für init_hrecpeak"
+    },
+    {
+      "href": "/historical/de/bindings-fur-init-hplaypeak/",
+      "label": "Bindings für init_hplaypeak"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "HD-play & peakausgabe im Interrupt",
+  "prototype": "",
+  "operation": "HD-play & peakausgabe im Interrupt",
+  "function": true,
+  "order": 1255,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-init-hplaypeak/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#134"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpp.ui -->
+»init_hplaypeak« - HD-play &amp; peakausgabe im Interrupt
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpp.ui -->
+500, 134
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Binding:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpp.ui -->
+<a href="/historical/de/bindings-fur-init-hplaypeak/">Bindings für init_hplaypeak</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpp.ui -->
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpp.ui -->
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpp.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpp.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpp.ui -->
+<a href="/historical/de/bindings-fur-init-hplaypeak/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpp.ui -->
+<br>&nbsp;
+<pre>move.w    #134,-(sp)   ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

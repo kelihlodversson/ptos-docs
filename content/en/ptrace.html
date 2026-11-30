@@ -1,0 +1,328 @@
+<!--
+{
+  "title": "Ptrace",
+  "path": "gemdos/prozess/ptrace.ui",
+  "id": "Ptrace",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-ptermres/",
+      "label": "Bindings for Ptermres"
+    },
+    {
+      "href": "/historical/en/bindings-for-ptrace/",
+      "label": "Bindings for Ptrace"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Process tracing and debugging",
+  "prototype": "int16_t Ptrace(int16_t request, int16_t pid, void * addr,\nint32_t data)",
+  "operation": "Process tracing and debugging",
+  "function": true,
+  "order": 1621,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-ptrace/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 320,
+      "args": [
+        {
+          "width": "W",
+          "operand": "request"
+        },
+        {
+          "width": "W",
+          "operand": "pid"
+        },
+        {
+          "width": "L",
+          "operand": "addr"
+        },
+        {
+          "width": "L",
+          "operand": "data"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptrace.ui -->
+»Ptrace« - Process tracing and debugging
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptrace.ui -->
+320
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptrace.ui -->
+Ptrace provides tracing and debugging facilities. It allows one
+process (the tracing process) to control another (the traced process).
+Most of the time, the traced process runs normally, but when it
+receives a signal (see <a href="/historical/en/struct-sigaction/#sigaction">sigaction</a>(2)), it stops. The tracing process is
+expected to notice this via wait(2) or the delivery of a <a href="/historical/en/signals/#SIGCHLD">SIGCHLD</a>
+signal, examine the state of the stopped process, and cause it to
+terminate or continue as appropriate. Ptrace is the mechanism by which
+all this happens.
+<br>&nbsp;
+<br>The <i>request</i> argument specifies what operation is being
+performed; the meaning of the rest of the arguments depends on the
+operation, but except for one special case noted below, all ptrace
+calls are made by the tracing process, and the <i>pid</i> argument
+specifies the process ID of the traced process. <i>request</i> can
+be:
+<br>&nbsp;
+<a id="PT_TRACE_ME"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+
+<tbody><tr><td class="historical-nowrap">PT_TRACE_ME (0)</td>
+<td> This request is the only one used by the traced process; it
+declares that the process expects to be traced by its parent. All the
+other arguments are ignored. (If the parent process does not expect to
+trace the child, it will probably be rather confused by the results;
+once the traced process stops, it cannot be made to continue except
+via ptrace.) When a process has used this request and calls execve(2)
+or any of the routines built on it (such as execv(3)), it will stop
+before executing the first instruction of the new image. Also, any
+setuid or setgid bits on the executable being executed will be
+ignored.
+<br>&nbsp;
+<a id="PT_READ_I"></a>
+<a id="PT_READ_D"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">PT_READ_I (1), PT_READ_D (2)</td>
+<td>
+<br>These requests read a single int of data from the traced process'
+address space. Traditionally, ptrace has allowed for machines with
+distinct address spaces for instruction and data, which is why there
+are two requests: conceptually, PT_READ_I reads from the instruction
+space and PT_READ_D reads from the data space. In the current NetBSD
+implementation, these two requests are completely identical. The addr
+argument specifies the address (in the traced process' virtual address
+space) at which the read is to be done. This address does not have to
+meet any alignment constraints. The value read is returned as the
+return value from ptrace.
+<br>&nbsp;
+<a id="PT_WRITE_I"></a>
+<a id="PT_WRITE_D"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">PT_WRITE_I (4), PT_WRITE_D (5)</td>
+<td>
+<br>These requests parallel PT_READ_I and PT_READ_D, except that they
+write rather than read. The data argument supplies the value to be
+written.
+<br>&nbsp;
+<a id="PT_CONTINUE"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">PT_CONTINUE (7)</td>
+<td> The traced process continues execution. <i>addr</i> is an
+address specifying the place where execution is to be resumed (a new
+value for the program counter), or (caddr_t)1 to indicate that
+execution is to pick up where it left off. <i>data</i> provides a
+signal number to be delivered to the traced process as it resumes
+execution, or 0 if no signal is to be sent.
+<br>&nbsp;
+<a id="PT_KILL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">PT_KILL (8)</td>
+<td> The traced process terminates, as if PT_CONTINUE had been used
+with <a href="/historical/en/signals/#SIGKILL">SIGKILL</a> given as the signal to be delivered.
+<br>&nbsp;
+<a id="PT_ATTACH"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">PT_ATTACH (9)</td>
+<td> This request allows a process to gain control of an otherwise
+unrelated process and begin tracing it. It does not need any
+cooperation from the to-be-traced process. In this case, <i>pid</i>
+specifies the process ID of the to-be-traced process, and the other
+two arguments are ignored. This request requires that the target
+process must have the same real UID as the tracing process, and that
+it must not be executing a setuid or setgid executable. (If the
+tracing process is running as root, these restrictions do not apply.)
+The tracing process will see the newly-traced process stop and may
+then control it as if it had been traced all along.
+<br>&nbsp;
+<br>Two other restrictions apply to all tracing processes, even
+those running as root. First, no process may trace the process running
+init(8). Second, if a process has its root directory set with
+chroot(2), it may not trace another process unless that process' root
+directory is at or below the tracing process' root.
+<br>&nbsp;
+<a id="PT_DETACH"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">PT_DETACH (10)</td>
+<td> This request is like PT_CONTINUE, except that it does not allow
+specifying an alternative place to continue execution, and after it
+succeeds, the traced process is no longer traced and continues
+execution normally.
+<br>&nbsp;
+<a id="PT_SYSCALL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">PT_SYSCALL (11)</td>
+<td> Continue and stop at next return from syscall.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br>Additionally, machine-specific requests can exist. On the SPARC,
+these are:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">PT_GETREGS</td>
+<td> This request reads the traced process' machine registers into
+the struct reg (defined in &lt;machine/reg.h&gt;) pointed to by
+<i>addr</i>.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">PT_SETREGS</td>
+<td> This request is the converse of PT_GETREGS; it loads the traced
+process' machine registers from the struct reg (defined in
+&lt;machine/reg.h&gt;) pointed to by <i>addr</i>.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">PT_GETFPREGS</td>
+<td> This request reads the traced process' floating-point registers
+into the struct fpreg (defined in &lt;machine/reg.h&gt;) pointed to by
+<i>addr</i>.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">PT_SETFPREGS</td>
+<td> This request is the converse of PT_GETFPREGS; it loads the
+traced process' floating-point registers from the struct fpreg
+(defined in &lt;machine/reg.h&gt;) pointed to by <i>addr</i>.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return alue:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptrace.ui -->
+Some requests can cause ptrace to return -1 as a non-error
+value; to disambiguate, errno can be set to 0 before the call and
+checked afterwards. The possible errors are:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">ww</td>
+<td> No process having the specified process ID exists.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EINVAL">EINVAL</a></td>
+<td>
+<br>&nbsp;
+<ul>
+<li> A process attempted to use PT_ATTACH on itself.
+</li>
+<li> The request was not one of the legal requests.
+</li>
+<li> The signal number (in <i>data</i>) to PT_CONTINUE was neither
+0 nor a legal signal number.
+</li>
+<li> PT_GETREGS, PT_SETREGS, PT_GETFPREGS, or PT_SETFPREGS was
+attempted on a process with no valid register set. (This is normally
+true only of system processes.)
+</li>
+</ul>
+
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EBUSY">EBUSY</a></td>
+<td>
+<br>&nbsp;
+<ul>
+<li> PT_ATTACH was attempted on a process that was already being
+traced.
+</li>
+<li> A request attempted to manipulate a process that was being
+traced by some process other than the one making the request.
+</li>
+<li> A request (other than PT_ATTACH) specified a process that
+wasn't stopped.
+</li>
+</ul>
+
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EPERM">EPERM</a></td>
+<td>
+<br>&nbsp;
+<ul>
+<li> A request (other than PT_ATTACH) attempted to manipulate a
+process that wasn't being traced at all.
+</li>
+<li> An attempt was made to use PT_ATTACH on a process in violation
+of the requirements listed under PT_ATTACH above.
+</li>
+</ul>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptrace.ui -->
+This function is available as of FreeMiNT 1.15.11.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptrace.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptrace.ui -->
+<a href="/historical/en/bindings-for-ptrace/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptrace.ui -->
+<br>&nbsp;
+<pre><pre>move.l    data,-(sp)    ; Offset 10
+pea       addr          ; Offset 6
+move.w    pid,-(sp)     ; Offset 4
+move.w    request,-(sp) ; Offset 2
+move.w    #320,-(sp)    ; Offset 0
+trap      #1            ; <a href="/historical/en/gemdos/">GEMDOS</a>
+lea       14(sp),sp     ; Correct stack
+</pre>
+
+</pre>
+<!-- END_TOS.HYP -->
+</template>

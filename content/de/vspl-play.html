@@ -1,0 +1,111 @@
+<!--
+{
+  "title": "vspl_play",
+  "path": "gem/vdi/escape/sound/vspl_play.ui",
+  "id": "vspl_play",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/sound-funktionen/",
+      "label": "Sound-Funktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vspl-pause-dma/",
+      "label": "Bindings für vspl_pause_dma"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vspl-play/",
+      "label": "Bindings für vspl_play"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Sound-Funktionen",
+  "description": "Plays an audio file",
+  "prototype": "void vspl_play( int16_t handle, int8_t *fname, uint32_t\nposition );",
+  "operation": "Plays an audio file",
+  "function": true,
+  "order": 2310,
+  "parent": "sound-funktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-vspl-play/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play.ui -->
+»Play sample« - Plays an audio file
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="VDI-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play.ui -->
+5 (3000)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play.ui -->
+The call vspl_play starts the playback of the file
+<i>fname</i> from the position <i>position</i>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play.ui -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play.ui -->
+<a href="/historical/de/speedogdos/">SpeedoGDOS</a> mit Sound-Treiber.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play.ui -->
+<a href="/historical/de/sound-funktionen/">Sound-Funktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play.ui -->
+<a href="/historical/de/bindings-fur-vspl-play/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play.ui -->
+<br>&nbsp;
+<pre>void <a href="/historical/de/vspl-play/">vspl_play</a>(int16_t handle, int8_t *fname, uint32_t position)
+{
+   int16_t tmp;
+
+   <a href="/historical/de/vdi-bindings/#intin">intin</a>[0..1] = position;
+
+   tmp = 2;
+   while (<a href="/historical/de/vdi-bindings/#intin">intin</a>[tmp++] = *fname++)
+      ;
+
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[0] = 5;
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[3] = --tmp;
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[5] = 3000;
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/historical/de/vdi-bindings/#vdi">vdi</a>();
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

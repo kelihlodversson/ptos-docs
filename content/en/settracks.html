@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "settracks",
+  "path": "xbios/sound/settrack.ui",
+  "id": "settracks",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sound-routines/",
+      "label": "Sound routines"
+    },
+    {
+      "href": "/historical/en/bindings-for-setmontracks/",
+      "label": "Bindings for setmontracks"
+    },
+    {
+      "href": "/historical/en/bindings-for-settracks/",
+      "label": "Bindings for settracks"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Sound routines",
+  "description": "Set number of record and playback tracks",
+  "prototype": "int32_t settracks( int16_t playtracks, int16_t rectracks );",
+  "operation": "Set number of record and playback tracks",
+  "function": true,
+  "order": 1130,
+  "parent": "sound-routines",
+  "bindings": {
+    "href": "/historical/en/bindings-for-settracks/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 133,
+      "args": [
+        {
+          "width": "W",
+          "operand": "playtracks"
+        },
+        {
+          "width": "W",
+          "operand": "rectracks"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/settrack.ui -->
+»settracks« - Set number of record and playback tracks
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/settrack.ui -->
+133
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/settrack.ui -->
+The XBIOS routine settracks sets the number of the recording
+(<i>rectracks</i>) and playback tracks (<i>playtracks</i>). A
+maximum of 4 stereo tracks is available at a time. The value -1 is
+passed as the argument!
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/settrack.ui -->
+If successful the function returns the value 0, or non-zero
+otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/settrack.ui -->
+The function is only available on computers of the Falcon
+series.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/settrack.ui -->
+<a href="/historical/en/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/settrack.ui -->
+<a href="/historical/en/bindings-for-settracks/">Binding</a> &nbsp; <a href="/historical/en/buffoper/">buffoper</a> &nbsp; <a href="/historical/en/buffptr/">buffptr</a> &nbsp; <a href="/historical/en/devconnect/">devconnect</a> &nbsp; <a href="/historical/en/dsptristate/">dsptristate</a> &nbsp; <a href="/historical/en/gpio/">gpio</a> &nbsp;
+<a href="/historical/en/locksnd/">locksnd</a> &nbsp; <a href="/historical/en/setbuffer/">setbuffer</a> &nbsp; <a href="/historical/en/setinterrupt/">setinterrupt</a> &nbsp; <a href="/historical/en/setmontracks/">setmontracks</a> &nbsp; <a href="/historical/en/setmode/">setmode</a> &nbsp;
+<a href="/historical/en/sndstatus/">sndstatus</a> &nbsp; <a href="/historical/en/soundcmd/">soundcmd</a> &nbsp; <a href="/historical/en/unlocksnd/">unlocksnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/settrack.ui -->
+<br>&nbsp;
+<pre>move.w    rectracks,-(sp)   ; Offset 4
+move.w    playtracks,-(sp)  ; Offset 2
+move.w    #133,-(sp)        ; Offset 0
+trap      #14               ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #6,sp             ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,146 @@
+<!--
+{
+  "title": "Dsp_IOStream",
+  "path": "xbios/dsp56001/iostream.ui",
+  "id": "Dsp_IOStream",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-instream/",
+      "label": "Bindings für Dsp_InStream"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-iostream/",
+      "label": "Bindings für Dsp_IOStream"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP-Programmierung",
+  "description": "Datentransfer vom und zum DSP via Interrupt",
+  "prototype": "void Dsp_IOStream( int8_t *data_in, int8_t *data_out, int32_t\nblock_insize, int32_t block_outsize, int32_t num_blocks, int32_t\n*blocks_done );",
+  "operation": "Datentransfer vom und zum DSP via Interrupt",
+  "function": true,
+  "order": 894,
+  "parent": "dsp-programmierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsp-iostream/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 101,
+      "args": [
+        {
+          "width": "L",
+          "operand": "data_in"
+        },
+        {
+          "width": "L",
+          "operand": "data_out"
+        },
+        {
+          "width": "L",
+          "operand": "block_insize"
+        },
+        {
+          "width": "L",
+          "operand": "block_outsize"
+        },
+        {
+          "width": "L",
+          "operand": "num_blocks"
+        },
+        {
+          "width": "L",
+          "operand": "blocks_done"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/iostream.ui -->
+»Dsp_IOStream« - Datentransfer vom und zum DSP via Interrupt
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/iostream.ui -->
+101
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/iostream.ui -->
+Die Funktion sendet und empfängt gleichzeitig mittels
+DSP-Interruptbehandlung <i>num_blocks</i> Datenblöcke mit einer
+Größe von <i>block_insize</i> bzw. <i>block_outsize</i> DSP-Worten
+vom DSP. Die gesendeten Daten werden dem Puffer <i>data_in</i>
+entnommen, die empfangenen Daten werden im Puffer <i>data_out</i>
+abgelegt. Bei jedem Interrupt wird ein Block gesendet und einer
+empfangen (eine Ausnahme bilden der erste und der letzte Interrupt).
+Gleichzeitig wird der Zähler <i>blocks_done</i>, der die Anzahl der
+übertragenen Blöcke wiedergibt, inkrementiert. Da die Daten per
+Interrupt übertragen werden, muß die Funktion nicht warten. Über
+<i>blocks_done</i> kann das Programm im weiteren Verlauf feststellen,
+ob die Übertragung beendet ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/iostream.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/iostream.ui -->
+Die Funktion ist nur auf Computern mit dem Signalprozessor
+DSP56001 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/iostream.ui -->
+<a href="/historical/de/dsp-programmierung/">DSP-Programmierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/iostream.ui -->
+<a href="/historical/de/bindings-fur-dsp-iostream/">Binding</a> &nbsp; <a href="/historical/de/dsp-doblock/">Dsp_DoBlock</a> &nbsp; <a href="/historical/de/dsp-blkunpacked/">Dsp_BlkUnpacked</a> &nbsp; <a href="/historical/de/dsp-blkhandshake/">Dsp_BlkHandShake</a> &nbsp;
+<a href="/historical/de/dsp-blkwords/">Dsp_BlkWords</a> &nbsp; <a href="/historical/de/dsp-blkbytes/">Dsp_BlkBytes</a> &nbsp; <a href="/historical/de/dsp-instream/">Dsp_InStream</a> &nbsp; <a href="/historical/de/dsp-outstream/">Dsp_OutStream</a> &nbsp;
+<a href="/historical/de/dsp-getwordsize/">Dsp_GetWordSize</a> &nbsp; <a href="/historical/de/dsp-setvectors/">Dsp_SetVectors</a> &nbsp; <a href="/historical/de/dsp-removeinterrupts/">Dsp_RemoveInterrupts</a> &nbsp;
+<a href="/historical/de/dsp-multblocks/">Dsp_MultBlocks</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/iostream.ui -->
+<br>&nbsp;
+<pre>pea       blocks_done          ; Offset 22
+move.l    num_blocks,-(sp)     ; Offset 18
+move.l    block_outsize,-(sp)  ; Offset 14
+move.l    block_insize,-(sp)   ; Offset 10
+pea       data_out             ; Offset  6
+pea       data_in              ; Offset  2
+move.w    #101,-(sp)           ; Offset  0
+trap      #14                  ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $1A(sp),sp           ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

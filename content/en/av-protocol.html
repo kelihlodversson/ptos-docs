@@ -1,0 +1,100 @@
+<!--
+{
+  "title": "AV protocol",
+  "path": "protokol/AV/av_en.ui",
+  "id": "AV_20protocol",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/protocols/",
+      "label": "Protocols"
+    },
+    {
+      "href": "/historical/en/protocols/",
+      "label": "Protocols"
+    },
+    {
+      "href": "/historical/en/quoting-in-av-protocol/",
+      "label": "Quoting in AV protocol"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Protocols",
+  "description": "AV protocol",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3923,
+  "parent": "protocols"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/AV/av_en.ui -->
+<a id="Protocol_2C_20AV"></a>
+<a id="VA_20protocol"></a>
+<p>The AV protocol (<b>A</b>ccessory-<b>V</b>enus) was developed
+by <i>Stefan Eissing</i> and used for the first time in the
+alternative desktop <i>Gemini.</i> Since then however this protocol
+has been supported in many further shells (Ease, Jinnee, MagXDesk,
+Thing, ...).
+</p>
+<p>This section describes the version of the protocol from the
+Gemini distribution of 29th January 1995 (Gemini 1.a). All references
+to 'Venus' in the following can be substituted with 'Client' or
+'Server' as appropriate when using other shells.
+</p>
+<p>The communication between two processes takes place with AV
+protocol via the exchange of (extended) AES messages, which can be allocated
+to one of the following categories:
+</p>
+<ul>
+<li> <a href="/historical/en/av-functions/">AV functions</a> (Client -&gt; Server)
+</li>
+<li> <a href="/historical/en/va-functions/">VA functions</a> (Server -&gt; Client)
+</li>
+</ul>
+
+<p><b>Warning:</b> Here one must point out that with a view to
+future operating system versions, memory blocks used for communication
+between various programs, or allocated via pointers, have to be global
+(<a href="/historical/en/mxalloc/">Mxalloc</a> function with Global flag set). Otherwise memory protection
+violations would arise on computers with PMMU (e.g. Atari TT030 or
+Falcon030).
+</p>
+<p>If paths or filenames are to be included in messages, then one
+must always quote the <i>absolute</i> path (i.e. including the drive)
+and the drive letters <i>must</i> be in upper case. Paths should
+always end with a backslash!
+</p>
+<p>With an <a href="/historical/en/av-protokoll/">AV_PROTOKOLL</a> call, each application can inquire which
+messages are unnderstood (not all shells support the complete
+protocol). It would be nice if other programs too would react to this
+protocol. At least AV_SENDKEY is certainly easy to implement and is the
+only method by which keypresses can be simulated via messages.
+</p>
+<p>Under normal TOS, a desk accessory that has received an
+<a href="/historical/en/messages/#AC_CLOSE">AC_CLOSE</a> message from the AES inquires of the application (with ID)
+0 via AV_PROTOKOLL whether it has understood this. In a multitasking
+environment (MultiTOS, MiNT/N.AES or <a href="/historical/en/magic/">MagiC</a>) the program need no
+longer have the ID 0; besides, there will be (hardly) any AC_CLOSE
+messages any more. In addition, not just desk accessories but also
+normal programs will want to communicate with the AV-Server. So what
+do we do?
+</p>
+<p>If more than one main application can exist, then the program or
+the desk accessory should try to extablish contact with GEMINI. After
+all, the ID can be obtained with <a href="/historical/en/appl-find/">appl_find</a>. If this fails, then one
+can still search for AVSERVER or the contents of the (AES)
+nnvironmental variable AVSERVER. The latter possibility in particular
+permits easy configuration from the outside. The new versions of the
+library VAFUNC by <i>Stephan Gerle</i> (available in well-sorted
+mailboxes) proceed in almost the same way.
+</p>
+<p>See also: <a href="/historical/en/messages/">Messages</a> &nbsp; <a href="/historical/en/drag-drop-protocol/">Drag&amp;Drop protocol</a> &nbsp; <a href="/historical/en/olga-protocol/">OLGA protocol</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

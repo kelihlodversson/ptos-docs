@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "vspl_stop_dma",
+  "path": "gem/vdi/escape/sound/vspl_stop_dma.ui",
+  "id": "vspl_stop_dma",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sound-functions/",
+      "label": "Sound functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-vspl-stop-d2d/",
+      "label": "Bindings for vspl_stop_d2d"
+    },
+    {
+      "href": "/historical/en/bindings-for-vspl-stop-dma/",
+      "label": "Bindings for vspl_stop_dma"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Sound functions",
+  "description": "Stops the DMA playback of a sample",
+  "prototype": "void vspl_stop_dma( int16_t handle, int16_t id );",
+  "operation": "Stops the DMA playback of a sample",
+  "function": true,
+  "order": 2318,
+  "parent": "sound-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-vspl-stop-dma/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_stop_dma.ui -->
+»Stop DMA playback« - Stops the DMA playback of a sample
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_stop_dma.ui -->
+5 (Escape 3004)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_stop_dma.ui -->
+The call vspl_stop_dma stops the DMA playback of the sample
+identified by <i>id</i>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_stop_dma.ui -->
+This function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_stop_dma.ui -->
+<a href="/historical/en/speedogdos/">SpeedoGDOS</a> with sound driver.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_stop_dma.ui -->
+<a href="/historical/en/sound-functions/">Sound functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_stop_dma.ui -->
+<a href="/historical/en/bindings-for-vspl-stop-dma/">Binding</a> &nbsp; <a href="/historical/en/vqspl-position-dma/">vqspl_position_dma</a> &nbsp; <a href="/historical/en/vqspl-status-dma/">vqspl_status_dma</a> &nbsp;
+<a href="/historical/en/vspl-load-sample/">vspl_load_sample</a> &nbsp; <a href="/historical/en/vspl-pause-dma/">vspl_pause_dma</a> &nbsp; <a href="/historical/en/vspl-play-dma/">vspl_play_dma</a> &nbsp; <a href="/historical/en/vspl-unload-sample/">vspl_unload_sample</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_stop_dma.ui -->
+<br>&nbsp;
+<pre>void <a href="/historical/en/vspl-stop-dma/">vspl_stop_dma</a> (int16_t handle, int16_t id)
+{
+   <a href="/historical/en/vdi-bindings/#intin">intin</a>[0] = id;
+
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0] = 5;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3] = 1;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[5] = 3004;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/historical/en/vdi-bindings/#vdi">vdi</a>();
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

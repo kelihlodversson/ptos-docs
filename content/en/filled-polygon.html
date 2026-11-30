@@ -1,0 +1,245 @@
+<!--
+{
+  "title": "Filled polygon",
+  "path": "linea/fillpoly.ui",
+  "id": "Filled_20polygon",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/en/bindings-for-filled-rect/",
+      "label": "Bindings for filled_rect"
+    },
+    {
+      "href": "/historical/en/bindings-for-filled-polygon/",
+      "label": "Bindings for filled_polygon"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Line-A",
+  "description": "»Filled polygon«",
+  "prototype": "See 'Bindings for filled_polygon'",
+  "operation": "»Filled polygon«",
+  "function": true,
+  "order": 3859,
+  "parent": "line-a",
+  "bindings": {
+    "href": "/historical/en/bindings-for-filled-polygon/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/fillpoly.ui -->
+»Filled polygon«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A number:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/fillpoly.ui -->
+$A006
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/fillpoly.ui -->
+This Line-A function draws one line of a filled polygon through
+calls of the <a href="/historical/en/horizontal-line/">horizontal line</a> function. For drawing the whole polygon this
+function must be called for any possible Y-coordinate. In addition, as
+for <a href="/historical/en/filled-rectangle/">filled rectangle</a>, there is the option to permit drawing of the polygon only
+within a passed <a href="/historical/en/clipping/">clipping</a> rectangle.
+<br>&nbsp;
+<br>All vertices of the polygon are passed in the field <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a>, the
+number of vertices is contained in the second element of the <a href="/historical/en/vdi-bindings/#contrl">contrl</a>
+field. In C this means that <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1] will hold the number of
+vertices, <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a>[0] the X-coordinate of the first vertex, <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a>[1] the
+Y-coordinate of the first vertex, <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a>[2] the X-coordinate of the
+second vertex, ... The last vertex in <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a> must be the first one
+again, so that the polygon is closed! The Y-coordinate of the line to
+be drawn is passed in the Line-A parameter block in y1.
+<br>&nbsp;
+<br>The following Line-A variables are used:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Variable</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">y1</td>
+<td> Y-coordinate of the line to be drawn
+</td></tr>
+
+<tr><td class="historical-nowrap">fg_bp_1</td>
+<td> Bit value of the first plane for the colour to be used for the
+fill
+</td></tr>
+
+<tr><td class="historical-nowrap">fg_bp_2</td>
+<td> Bit value of the second plane (only low or medium resolution)
+</td></tr>
+
+<tr><td class="historical-nowrap">fg_bp_3</td>
+<td> Bit value of the third plane (only low resolution)
+</td></tr>
+
+<tr><td class="historical-nowrap">fg_bp_4</td>
+<td> Bit value of the fourth plane (only low resolution)
+</td></tr>
+
+<tr><td class="historical-nowrap">patptr</td>
+<td> Pointer to a field with 16-bit line patterns
+</td></tr>
+
+<tr><td class="historical-nowrap">patmsk</td>
+<td> Number of line patterns - 1. Depending on the Y-coordinate one
+pattern will be selected now from the field of line patterns. The
+index of the line pattern used can be calculated with (y mod (patmsk +
+1)). By specifying several line patterns and using multiple calls of
+this function for consecutive lines, it is easy to draw complex
+patterns as well.
+</td></tr>
+
+<tr><td class="historical-nowrap">wrt_mode</td>
+<td> Writing mode; the following modes are possible:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">REPLACE 0</td>
+<td> Replace
+</td></tr>
+
+<tr><td class="historical-nowrap">TRANS 1</td>
+<td> Transparent (OR)
+</td></tr>
+
+<tr><td class="historical-nowrap">XOR 2</td>
+<td> Inverse (XOR)
+</td></tr>
+
+<tr><td class="historical-nowrap">INVERS 3</td>
+<td> Inverse Transparent (XOR with not(LN_MASK))
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">clip</td>
+<td> 1 if <a href="/historical/en/clipping/">clipping</a> is desired, else 0
+</td></tr>
+
+<tr><td class="historical-nowrap">xmn_clip</td>
+<td> X-coordinate of the top left corner of the clipping region, if
+clipping is switched on
+</td></tr>
+
+<tr><td class="historical-nowrap">ymn_clip</td>
+<td> y-coordinate of the top left corner of the clipping region, if
+clipping is switched on
+</td></tr>
+
+<tr><td class="historical-nowrap">xmx_clip</td>
+<td> X-coordinate of the bottom right corner of the clipping region,
+if clipping is switched on
+</td></tr>
+
+<tr><td class="historical-nowrap">ymx_clip</td>
+<td> Y-coordinate of the bottom right corner of the clipping region,
+if clipping is switched on
+
+</td></tr>
+</tbody></table></div>
+
+<br>The binding from TC passes the line pattern, the <a href="/historical/en/vswr-mode/#Write_20mode">writing mode</a> and
+colour not to the filled_polygon function, but uses separate functions
+set_fg_bp, set_wrt_mode, set_pattern and set_clipping for setting the
+parameters in the Line-A parameter block.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/fillpoly.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/fillpoly.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/fillpoly.ui -->
+<a href="/historical/en/bindings-for-filled-polygon/">Binding</a> &nbsp; <a href="/historical/en/horizontal-line/">Horizontal line</a> &nbsp; <a href="/historical/en/filled-rectangle/">Filled rectangle</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/fillpoly.ui -->
+It is assumed that the <a href="/historical/en/vdi-bindings/#contrl">contrl</a> field has already been entered in
+the Line-A parameter block.
+<br>&nbsp;
+<pre>; Save registers
+movem.l   D0-D2/A0-A2,-(A7)
+; Pointer parameter block <a href="/historical/en/linea/">LINEA</a>
+move.l    pParamblk,A0
+; <a href="/historical/en/vdi-bindings/#contrl">contrl</a> to a1
+move.w    (4,A0),A1
+; No. or vertexes to <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1]
+move.w    count,(2,A1)
+; Save old value of the <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a> field
+move.l    (12,A0),-(A7)
+; Field with coordinates of vertexes in <a href="/historical/en/linea/">LINEA</a>.<a href="/historical/en/vdi-bindings/#ptsin">ptsin</a>
+move.l    xy,(12,A0)
+; Line to be drawn, Y-coordinate in <a href="/historical/en/linea/">LINEA</a>.y1
+move.w    y1,(40,A0)
+; Bit for first plane in <a href="/historical/en/linea/">LINEA</a>.fg_bp_1
+move.w    colbit0,(24,A0)
+; Bit for first plane in <a href="/historical/en/linea/">LINEA</a>.fg_bp_2
+move.w    colbit1,(26,A0)
+; Bit for first plane in <a href="/historical/en/linea/">LINEA</a>.fg_bp_3
+move.w    colbit2,(28,A0)
+; Bit for first plane in <a href="/historical/en/linea/">LINEA</a>.fg_bp_4
+move.w    colbit3,(30,A0)
+; Writing mode in <a href="/historical/en/linea/">LINEA</a>.wrt_mode
+move.w    wmode,(36,A0)
+; Line pattern in <a href="/historical/en/linea/">LINEA</a>.patptr
+move.w    patptr,(46,A0)
+; No. of patterns in <a href="/historical/en/linea/">LINEA</a>.patmsk
+move.w    patmsk,(50,A0)
+; Clipmode in <a href="/historical/en/linea/">LINEA</a>.clip
+move.w    mode,(54,A0)
+; Top left clip corner, X-coordinate in <a href="/historical/en/linea/">LINEA</a>.xmn_clip
+move.w    cx1,(56,A0)
+; Top left clip corner, Y-coordinate in <a href="/historical/en/linea/">LINEA</a>.ymn_clip
+move.w    cy1,(58,A0)
+; Bottom right clip corner, X-coordinate in <a href="/historical/en/linea/">LINEA</a>.xmx_clip
+move.w    cx2,(60,A0)
+; Bottom right clip corner, Y-coordinate in <a href="/historical/en/linea/">LINEA</a>.ymx_clip
+move.w    cy2,(62,A0)
+; <a href="/historical/en/line-a/">Line-A</a> opcode
+dc.w      $A006
+; Pointer parameter block <a href="/historical/en/linea/">LINEA</a>
+move.l    pParamblk,A0
+; Restore old value of the <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a> field
+move.l    (A7)+,(12,A0)
+; Restore registers
+movem.l   (A7)+,D0-D2/A0-A2
+</pre>
+<!-- END_TOS.HYP -->
+</template>

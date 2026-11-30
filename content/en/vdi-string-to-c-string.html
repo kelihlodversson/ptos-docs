@@ -1,0 +1,48 @@
+<!--
+{
+  "title": "VDI-string to C-string",
+  "path": "gem/vdi/vdi_en.u",
+  "id": "VDI-string_20to_20C-string",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/vdi-bindings/",
+      "label": "VDI bindings"
+    },
+    {
+      "href": "/historical/en/vdi-bindings/",
+      "label": "VDI bindings"
+    },
+    {
+      "href": "/historical/en/c-string-to-vdi-string/",
+      "label": "C-string to VDI-string"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "VDI bindings",
+  "description": "VDI-string to C-string",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1889,
+  "parent": "vdi-bindings"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<pre>VOID <a href="/historical/en/vdi-bindings/#vdi">vdi</a>_str_to_c( UWORD *src, UBYTE *des, int16_t len )
+{
+   while ( len &gt; 0 )
+   {
+      *des++ = (UBYTE)*src++;  /* Only low byte */
+      len--;
+   }
+   *des++ = 0;  /* End of string */
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

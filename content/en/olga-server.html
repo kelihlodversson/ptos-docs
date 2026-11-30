@@ -1,0 +1,78 @@
+<!--
+{
+  "title": "OLGA-Server",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA-Server",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/olga-protocol/",
+      "label": "OLGA protocol"
+    },
+    {
+      "href": "/historical/en/olga-client/",
+      "label": "OLGA-Client"
+    },
+    {
+      "href": "/historical/en/olga-breaklink/",
+      "label": "OLGA_BREAKLINK"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "OLGA protocol",
+  "description": "OLGA-Server",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3570,
+  "parent": "olga-protocol"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<p>An OLGA-Server is an application capable of creating and editing
+objects. Note that applications can be both <a href="/historical/en/olga-client/">Client</a> and Server at the
+same time; this doesn't cause problems and is highly desireable in
+most cases.
+</p>
+<p>The following messages can be sent to or received from an
+OLGA-Server:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">• <a href="/historical/en/olga-breaklink/">OLGA_BREAKLINK</a></td>
+<td> Breaks link to an object
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/olga-info/">OLGA_INFO</a></td>
+<td> Reply to an <a href="/historical/en/olga-getinfo/">OLGA_GETINFO</a> message
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/olga-rename/">OLGA_RENAME</a></td>
+<td> Reports name change of an object
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/olga-update/">OLGA_UPDATE</a></td>
+<td> Reports change to an object
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/olga-clientterminated/">OLGA_CLIENTTERMINATED</a></td>
+<td> Reports Client terminated
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Warning:</b> One has to point out here that in view of
+future operating system versions, memory regions used for
+communication between various programs or assigned via pointers have
+to be global (<a href="/historical/en/mxalloc/">Mxalloc</a> function with Global flag set). Otherwise,
+memory protection violation would occur if used on computers with
+PMMUs (e.g. Atari-TT030 or Falcon030).
+</p>
+<p>See also: <a href="/historical/en/server-minimum-requirement/">Minimum requirements</a> &nbsp; <a href="/historical/en/olga-protocol/">OLGA protocol</a> &nbsp; <a href="/historical/en/olga-client/">OLGA-Client</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

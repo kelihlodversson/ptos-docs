@@ -1,0 +1,55 @@
+<!--
+{
+  "title": "disable_nvdi_errors",
+  "path": "gem/vdi/inquire/disable_nvdi.ui",
+  "id": "disable_nvdi_errors",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/auskunftsfunktionen/",
+      "label": "Auskunftsfunktionen"
+    },
+    {
+      "href": "/historical/de/aufbau-des-fontheaders/",
+      "label": "Aufbau des Fontheaders"
+    },
+    {
+      "href": "/historical/de/enable-nvdi-errors/",
+      "label": "enable_nvdi_errors"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Auskunftsfunktionen",
+  "description": "disable_nvdi_errors",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2147,
+  "parent": "auskunftsfunktionen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/disable_nvdi.ui -->
+<pre>int16_t disable_nvdi_errors ( void )
+{
+  int16_t save_conf;
+  <a href="/historical/de/cookie-nvdi/#NVDI_STRUC">NVDI_STRUC</a> *p;
+
+  if ( get_cookie( '<a href="/historical/de/nvdi/">NVDI</a>', p ) )
+  {
+    save_conf = p-&gt;nvdi_config;
+    p-&gt;nvdi_config |= 2;
+    p-&gt;nvdi_config &amp;= 0xFFBF;
+
+    return save_conf;
+  }
+
+  return 0;
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

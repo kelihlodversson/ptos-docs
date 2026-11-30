@@ -1,0 +1,155 @@
+<!--
+{
+  "title": "Bindings for vq_driver_info",
+  "path": "gem/vdi/escape/graphic/vq_driver_info.ui",
+  "id": "Bindings_20for_20vq_driver_info",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/special-graphic-functions/",
+      "label": "Special graphic functions"
+    },
+    {
+      "href": "/historical/en/vq-driver-info/",
+      "label": "vq_driver_info"
+    },
+    {
+      "href": "/historical/en/vq-driver-name/",
+      "label": "vq_driver_name"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Special graphic functions",
+  "description": "Bindings for vq_driver_info",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2193,
+  "parent": "special-graphic-functions"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_driver_info.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/historical/en/vq-driver-info/">vq_driver_info</a> ( int16_t handle, int16_t *lib, int16_t
+*drv, int16_t *plane, int16_t *attr, int8_t *name );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/vq-driver-info/">vq_driver_info</a> (int16_t handle, int16_t *lib, int16_t *drv,
+                  int16_t *plane, int16_t *attr, int8_t *name )
+{
+   int16_t tmp;
+
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0] = 5;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[5] = 2101;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/historical/en/vdi-bindings/#vdi">vdi</a> ();
+
+   *lib   = <a href="/historical/en/vdi-bindings/#intout">intout</a>[1];
+   *drv   = <a href="/historical/en/vdi-bindings/#intout">intout</a>[2];
+   *plane = <a href="/historical/en/vdi-bindings/#intout">intout</a>[3];
+   *attr  = <a href="/historical/en/vdi-bindings/#intout">intout</a>[4];
+   for (tmp = 0; tmp &lt; 26; tmp++)
+     name[tmp] = <a href="/historical/en/vdi-bindings/#intout">intout</a>[tmp+5];
+   name[26] = 0;
+
+   return ( <a href="/historical/en/vdi-bindings/#intout">intout</a>[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>5     # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>32    # Entry in <a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+10</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[5]</td>
+  <td>2101  # Escape/Sub-opcode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[0]</td>
+  <td>Return Value</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>+2</td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[1]</td>
+  <td>lib</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>+4</td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[2]</td>
+  <td>drv</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>+6</td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[3]</td>
+  <td>plane</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>+8</td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[4]</td>
+  <td>attr</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>+10</td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[5..31]</td>
+  <td>name[0..26]</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

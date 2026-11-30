@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "rsrc_load",
+  "path": "gem/aes/rsrc_/rsrc_load.ui",
+  "id": "rsrc_load",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/resourcefunktionen/",
+      "label": "Resourcefunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-rsrc-gaddr/",
+      "label": "Bindings für rsrc_gaddr"
+    },
+    {
+      "href": "/historical/de/bindings-fur-rsrc-load/",
+      "label": "Bindings für rsrc_load"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Resourcefunktionen",
+  "description": "lädt eine Resourcedatei in den Speicher.",
+  "prototype": "int16_t rsrc_load ( CONST int8_t *re_lpfname );",
+  "operation": "lädt eine Resourcedatei in den Speicher.",
+  "function": true,
+  "order": 3056,
+  "parent": "resourcefunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-rsrc-load/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_load.ui -->
+»Resource load« - lädt eine Resourcedatei in den Speicher.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_load.ui -->
+110
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_load.ui -->
+Die Funktion dient zum Laden und Initialisieren einer
+Resource-Datei. Der Parameter <i>re_lpfname</i> enthält dabei den
+Dateinamen der Resourcedatei.
+<br>&nbsp;
+<br><b>Hinweis:</b> Die Datei wird in allen Verzeichnissen gesucht,
+die dem <a href="/historical/de/aes/">AES</a> bekannt sind.
+<br>&nbsp;
+<br>Ab PC-<a href="/historical/de/gem/">GEM</a> Version 2.0 wird übrigens bei Objektbäumen, die als
+Wurzel eine Box besitzen (z.B. bei allen Dialogboxen) das Flag <a href="/historical/de/objektstati-des-aes/#SHADOWED">SHADOWED</a> im
+Objektstatus gesetzt. Das bedeutet, daß alle Dialogboxen statt umrahmt mit
+einem Schatten gezeichnet werden. Dies liegt in den
+Rechtsstreitigkeiten zwischen <i>Apple</i> und <i>Digital
+Research</i> begründet. Allerdings kann das <a href="/historical/de/objektstati-des-aes/#SHADOWED">SHADOWED</a> Bit (nach dem
+rsrc_load) zur Laufzeit zurückgesetzt und das normale <a href="/historical/de/objektstati-des-aes/#OUTLINED">OUTLINED</a> Bit
+gesetzt werden.
+<br>&nbsp;
+<br><b>Achtung:</b> Eine Umwandlung von Bit-Images und Icons vom
+Standardformat in das geräteabhängige Format geschieht an dieser
+Stelle <i>nicht</i>. Dies muss ggfs. vom Programmierer selbst
+übernommen werden.
+<br>&nbsp;
+<br><a href="/historical/de/magic/">MagiC</a> seit Version 3 und Geneva können Resourcen im sogenannten
+<a href="/historical/de/rsxhdr/">Interface-Format</a> laden. Bei anderen AESen wird diese Möglichkeit durch <a href="/historical/de/appl-getinfo/#UDO__25apgi_2">appl_getinfo</a>
+(Opcode 2) angezeigt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_load.ui -->
+Ein Fehler ist nur dann aufgetreten, wenn als Ergebnis 0
+zurückgegeben wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_load.ui -->
+In allen AES Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_load.ui -->
+<a href="/historical/de/resourcefunktionen/">Resourceorganisation</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_load.ui -->
+<a href="/historical/de/bindings-fur-rsrc-load/">Binding</a> &nbsp; <a href="/historical/de/rsrc-free/">rsrc_free</a> &nbsp; <a href="/historical/de/shel-find/">shel_find</a> &nbsp; <a href="/historical/de/vr-trnfm/">vr_trnfm</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_load.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/rsrc-load/">rsrc_load</a> (CONST int8_t *re_lpfname)
+{
+   addr_in[0] = re_lpfname;
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(110) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

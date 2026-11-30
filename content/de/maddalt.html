@@ -1,0 +1,142 @@
+<!--
+{
+  "title": "Maddalt",
+  "path": "gemdos/memory/maddalt.ui",
+  "id": "Maddalt",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/speicherverwaltung/",
+      "label": "Speicherverwaltung"
+    },
+    {
+      "href": "/historical/de/bindings-for-maccess/",
+      "label": "Bindings for Maccess"
+    },
+    {
+      "href": "/historical/de/bindings-fur-maddalt/",
+      "label": "Bindings für Maddalt"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Speicherverwaltung",
+  "description": "Alternativen Speicher anmelden.",
+  "prototype": "int32_t Maddalt ( void *start, int32_t size );",
+  "operation": "Alternativen Speicher\nanmelden.",
+  "function": true,
+  "order": 1637,
+  "parent": "speicherverwaltung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-maddalt/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 20,
+      "args": [
+        {
+          "width": "L",
+          "operand": "start"
+        },
+        {
+          "width": "L",
+          "operand": "size"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/maddalt.ui -->
+»Inform Gemdos of alternative memory« - Alternativen Speicher
+anmelden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/maddalt.ui -->
+20
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/maddalt.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Maddalt erlaubt es, einen Block von
+Alternate-RAM in die Speicherliste des GEMDOS aufzunehmen. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">start</td>
+<td> Anfangsadresse des Speichers
+</td></tr>
+
+<tr><td class="historical-nowrap">size</td>
+<td> Länge des Speicherbereichs
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Der Block bleibt Eigentum von DOS und darf
+nicht zurückgefordert werden. Wenn hinzugefügte Blöcke nicht
+hintereinander liegen, ist die Anzahl der hinzufügbaren Blöcke auf
+ca. 12 beschränkt.
+<br>&nbsp;
+<br>Nützlich könnte diese Funktion etwa beim Einsatz von
+VME-Bus-Karten im Atari-TT sein, wenn deren Speicher für GEMDOS
+zugänglich gemacht werden soll.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/maddalt.ui -->
+Die Funktion liefert den Wert 0, oder eine negative
+Fehlermeldung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/maddalt.ui -->
+Die Funktion ist erst ab GEMDOS 0.19 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/maddalt.ui -->
+<a href="/historical/de/speicherverwaltung/">Speicherverwaltung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/maddalt.ui -->
+<a href="/historical/de/bindings-fur-maddalt/">Binding</a> &nbsp; <a href="/historical/de/mfree/">Mfree</a> &nbsp; <a href="/historical/de/malloc/">Malloc</a> &nbsp; <a href="/historical/de/mxalloc/">Mxalloc</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/maddalt.ui -->
+<br>&nbsp;
+<pre>move.l    size,-(sp)   ; Offset 6
+pea       start        ; Offset 2
+move.w    #20,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $A(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,102 @@
+<!--
+{
+  "title": "scrp_write",
+  "path": "gem/aes/scrp_/scrp_write.ui",
+  "id": "scrp_write",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/scrap-library/",
+      "label": "Scrap library"
+    },
+    {
+      "href": "/historical/en/bindings-for-scrp-read/",
+      "label": "Bindings for scrp_read"
+    },
+    {
+      "href": "/historical/en/bindings-for-scrp-write/",
+      "label": "Bindings for scrp_write"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Scrap library",
+  "description": "Set path of the clipboard.",
+  "prototype": "int16_t scrp_write ( int8_t *sc_wpscrap );",
+  "operation": "Set path of the clipboard.",
+  "function": true,
+  "order": 2900,
+  "parent": "scrap-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-scrp-write/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_write.ui -->
+»Scrap write« - Set path of the clipboard.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_write.ui -->
+81
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_write.ui -->
+The call scrp_write sets the directory that is to be used for
+temorary storage (the clipboard).
+<br>&nbsp;
+<br><b>Note:</b> The name of the new path is passed in the
+parameter <i>sc_wpscrap.</i> The clipboard should carry the name
+CLIPBRD, and should lie on the boot drive in each case.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_write.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_write.ui -->
+All AES versions, not present in <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_write.ui -->
+<a href="/historical/en/scrap-library/">Scrap library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_write.ui -->
+<a href="/historical/en/bindings-for-scrp-write/">Binding</a> &nbsp; <a href="/historical/en/scrp-read/">scrp_read</a> &nbsp; <a href="/historical/en/data-exchange-via-the-gem-clipboard/">Data exchange via the GEM clipboard</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_write.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/scrp-write/">scrp_write</a> (int8_t *sc_wpscrap)
+{
+   addr_in[0] = sc_wpscrap;
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(81) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

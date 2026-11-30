@@ -1,0 +1,124 @@
+<!--
+{
+  "title": "SetMon",
+  "path": "xbios/centscrn/setmon.ui",
+  "id": "SetMon",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/centscreen-xbios-erweiterung/",
+      "label": "CENTScreen-XBIOS-Erweiterung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-multimon/",
+      "label": "Bindings für MultiMon"
+    },
+    {
+      "href": "/historical/de/bindings-fur-setmon/",
+      "label": "Bindings für SetMon"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "CENTScreen-XBIOS-Erweiterung",
+  "description": "Monitortyp setzen",
+  "prototype": "int16_t SetMon( int16_t MontType );",
+  "operation": "Monitortyp setzen",
+  "function": true,
+  "order": 773,
+  "parent": "centscreen-xbios-erweiterung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-setmon/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+»SetMon« - Monitortyp setzen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+81
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+Setzt dem Monitortyp
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">MontType</td>
+  <td>neuer Monitortyp</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>SM124 (prähistorischer Bildschirm des ST)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>RGB (TV ähnlicher Bildschirm, ideal um blind zu</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;machen... )</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>VGA (ein richtiger Monitor zum Arbeiten!)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>TV (schlechtes RGB, alle user sind blind...)</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+Der Monitortyp.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+<a href="/historical/de/centscreen-xbios-erweiterung/">CENTScreen-XBIOS-Erweiterung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+<a href="/historical/de/bindings-fur-setmon/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+<br>&nbsp;
+<pre>move.w    #MontType,-(sp) ; Offset 2
+move.w    #81,-(sp)       ; Offset 0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp           ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,132 @@
+<!--
+{
+  "name": "Pexecve",
+  "title": "Launch or replace an executable with explicit argument and environment vectors",
+  "opcode": 403,
+  "prototype": "long Pexecve(short mode,\n    const char *path,\n    char *const argv[],\n    char *const envp[]);",
+  "args": [
+    [
+      "mode",
+      2,
+      "Signed mode word. Pass 0, 100 or 200."
+    ],
+    [
+      "path",
+      4,
+      "Readable NUL-terminated executable pathname. The path controls loading independently of argv[0]."
+    ],
+    [
+      "argv",
+      4,
+      "Readable NULL-terminated array of argument string pointers. A first NULL slot means an empty vector. Empty strings are valid entries."
+    ],
+    [
+      "envp",
+      4,
+      "Readable NULL-terminated array of environment string pointers. To inherit the environment, pass the inherited vector explicitly. A vector of just NULL selects an empty environment."
+    ]
+  ],
+  "description": [
+    "Both vectors contain native-endian 32-bit user pointers, including on x32. The kernel copies the path, vectors and strings before publishing a launch. The path is limited to 1,024 bytes including NUL. The combined vector limit is 1,024 non-NULL entries and 65,536 bytes, counting four bytes per slot, both NULL slots and all string terminators. Loader and stack limits also apply.",
+    "Native ELF programs receive argc, argv, envp and auxv on the initial stack. A binfmt redirect prepends the interpreter name, its options and the program path to the original operands after argv[0]. The requested path remains the executable identity.",
+    "Pexecve selects ordinary program startup. To request the accessory role from GEM on x32, use shel_write or shel_writeve with SWM_LAUNCHACC.",
+    "A 68k PRG receives a basepage. An empty argv[0] and operands without spaces, quote characters or empty strings can use a classic counted tail of at most 126 bytes. Other representable vectors use tail marker 127 and an extended ARGV block. An empty argv vector, an empty envp entry, a variable starting with ARGV= or a compatibility block exceeding 32,766 bytes returns ERANGE for PRG startup. A zero-entry environment vector is valid.",
+    "The libcmini Pexecve wrapper on m68k falls back to the same Pexec mode using extended ARGV when the trap returns EINVFN. libcmini also exposes POSIX execve(), which uses mode 200 and returns −1 with errno on failure."
+  ],
+  "modes": [
+    [
+      "0",
+      "Load and run synchronously. Where the scheduler admits a managed child, wait for that exact child. ARM and x32 also have a synchronous path without scheduling. Classic 68k with a shared address space enters synchronously using its enabled ELF or PRG loader. On 68k with private address spaces, mode 0 requires managed child admission."
+    ],
+    [
+      "100",
+      "Load and start asynchronously. Requires CONF_WITH_MULTITHREADING and an admitted caller. Returns the child PID."
+    ],
+    [
+      "200",
+      "Replace the caller’s program image with CONF_WITH_EXEC_REPLACE. Success keeps the PROCESS, PID, THREAD, open files, current directories, parent and children. The new program enters through its own startup ABI."
+    ]
+  ],
+  "result": "Mode 0 returns the child’s termination status on success. Mode 100 returns a positive PID. Mode 200 transfers control to the new image on success and returns an error to the original image on failure. EINVFN means an unsupported mode or build, EACCDN means admission was refused, EIMBA covers null or unreadable user pointers, EFILNF covers an empty path, ERANGE covers limits, and ENSMEM covers allocation failure. Loader and copy errors can also propagate.",
+  "config": "ARM and x32 provide the native entry with user address spaces. With a shared address space, ARM enables mode 0 through CONF_WITH_ARM_SHARED_EXEC, which requires the ELF loader. On classic 68k, CONF_WITH_M68K_SHARED_EXEC defaults on when either the PRG or ELF loader is enabled, including PRG-only Atari and Amiga ROMs. Custom ROMs can disable it. Both shared-address-space paths return EINVFN for modes 100 and 200. The private-address-space 68k path requires multithreading and the target format loader.",
+  "paraTos": "Guest programs use classic Pexec. On a pTOS host, ParaTOS translates guest modes 0, 100 and 200 to native Pexecve. For a 68k PRG, ParaTOS launches a fresh copy of its native executable. Its command-line options carry the guest path, all 128 bytes of the original command tail and any explicit guest environment, followed by -- and the guest arguments. The new emulator restores the guest basepage from these inputs. Native executables and scripts use the normal kernel loader with the decoded vectors.",
+  "sources": [
+    [
+      "libcmini",
+      "include/mint/osbind.h",
+      "Public C declaration"
+    ],
+    [
+      "libcmini",
+      "sources/pexecve.c",
+      "SDK trap and m68k fallback"
+    ],
+    [
+      "ptos",
+      "include/pexecve.h",
+      "Opcode and vector limits"
+    ],
+    [
+      "ptos",
+      "bdos/bdosmain.c",
+      "Native dispatch and mode word"
+    ],
+    [
+      "ptos",
+      "bdos/proc.c",
+      "Mode dispatch and child admission"
+    ],
+    [
+      "ptos",
+      "bdos/launch_args.c",
+      "User vector validation and copy"
+    ],
+    [
+      "ptos",
+      "doc/pexecve-migration.txt",
+      "Launch and backward compatibility contract"
+    ],
+    [
+      "ptos",
+      "tests/pexecve_args.c",
+      "Argument capture regressions"
+    ],
+    [
+      "ptos",
+      "tests/ldso_runtime/pexecve_prg.c",
+      "Vector-to-PRG fixture"
+    ],
+    [
+      "ptos",
+      "tests/binfmt/fixtures/driver.c",
+      "Shared 68k trap and PRG regression"
+    ],
+    [
+      "paratos",
+      "host/ptos/process.c",
+      "Guest pathname dispatch and PRG relaunch"
+    ],
+    [
+      "paratos",
+      "host/ptos/runtime.c",
+      "Guest-to-native Pexecve call"
+    ],
+    [
+      "paratos",
+      "host/ptos/README.txt",
+      "PRG options and vector limits"
+    ],
+    [
+      "ptos",
+      "bdos/Kconfig",
+      "Configuration gates"
+    ]
+  ],
+  "related": [
+    "Pexec",
+    "Pwaitpid",
+    "shel_writeve",
+    "ELF32 process entry"
+  ]
+}
+-->

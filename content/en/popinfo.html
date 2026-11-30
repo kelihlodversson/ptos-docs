@@ -1,0 +1,63 @@
+<!--
+{
+  "title": "POPINFO",
+  "path": "gem/aes/structures/popinfo.ui",
+  "id": "POPINFO",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/aes-structures/",
+      "label": "AES structures"
+    },
+    {
+      "href": "/historical/en/pdlg-sub/",
+      "label": "PDLG_SUB"
+    },
+    {
+      "href": "/historical/en/prn-dialog/",
+      "label": "PRN_DIALOG"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES structures",
+  "description": "POPINFO",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3169,
+  "parent": "aes-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/popinfo.ui -->
+<pre>typedef struct
+{
+    <a href="/historical/en/object/">OBJECT</a>  *tree;     /* <a href="/historical/en/popup/">Popup</a> menu               */
+    int16_t  obnum;    /* Current object of &lt;tree&gt; */
+} POPINFO;
+</pre>
+<p><b>Note:</b> The component <i>tree</i> points to an object
+tree which might serve as input for <a href="/historical/en/form-popup/">form_popup</a>, for instance. This
+means that the box should contain as object 0 a <a href="/historical/en/aes-object-types/#G_BOX">G_BOX</a> or <a href="/historical/en/aes-object-types/#G_IBOX">G_IBOX</a> which
+is covered completely by the other objects. Objects that are not
+selectable should be assigned a <a href="/historical/en/aes-object-stati/#DISABLED">DISABLED</a> state, as in a dropdown menu.
+</p>
+<p>All selectable objects must have the state <a href="/historical/en/aes-object-flags/#SELECTABLE">SELECTABLE</a>. In
+addition, for using with G_POPUP, all selectable objects must be of the
+type <a href="/historical/en/aes-object-types/#G_STRING">G_STRING</a> (or <a href="/historical/en/aes-object-types/#G_SHORTCUT">G_SHORTCUT</a>) or <a href="/historical/en/aes-object-types/#G_BUTTON">G_BUTTON</a>, and start with two spaces,
+the latter due to the tick that is set automatically by <a href="/historical/en/form-button/">form_button</a> or
+<a href="/historical/en/form-do/">form_do</a>!
+</p>
+<p>It is important that <i>ob_x</i> and <i>ob_y</i> of object 0
+of the menu is specified relative to the G_POPUP object, i.e. usually
+they will both be 0. It is recommended that a shadow or a frame of
+width -1 is specified.
+</p>
+<p>See also: <a href="/historical/en/magic/">MagiC</a> &nbsp; <a href="/historical/en/aes-object-types/#G_POPUP">G_POPUP</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

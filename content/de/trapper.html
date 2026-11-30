@@ -1,0 +1,107 @@
+<!--
+{
+  "title": "Trapper",
+  "path": "xbios/spezial/trapper.ui",
+  "id": "Trapper",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/spezialbefehle/",
+      "label": "Spezialbefehle"
+    },
+    {
+      "href": "/historical/de/bindings-fur-supexec/",
+      "label": "Bindings für Supexec"
+    },
+    {
+      "href": "/historical/de/bindings-fur-trapper/",
+      "label": "Bindings für Trapper"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Spezialbefehle",
+  "description": "Hook into system functions.",
+  "prototype": "int32_t xbios( 555, int16_t layer, int16_t install, int16_t\nopcode, void *function );",
+  "operation": "Hook into system functions.",
+  "function": true,
+  "order": 1345,
+  "parent": "spezialbefehle",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-trapper/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+»Trapper« - Hook into system functions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+555
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+Mit Hilfe von Trapper können sich andere Programme effektiv
+und einfach vor und hinter Systemaufrufe hängen, diese sogar ganz
+ersetzen, oder dem System neue Systemaufrufe hinzufügen.
+<br>&nbsp;
+<br>Bei Trapper handelt sich es um ein externes Programm!
+<br>&nbsp;
+<br>Mehr Information in der dortigen Anleitung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+<a href="/historical/de/spezialbefehle/">Spezialbefehle</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+Die Funktion ist nur auf Computern vorhanden bei denen das
+Programm Trapper installiert ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+<a href="/historical/de/bindings-fur-trapper/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+<br>&nbsp;
+<pre>pea (a2)                  ; <a href="/historical/de/tos/">TOS</a> does not save A2 in traps
+move.l    function,-(sp)  ; Offset 8
+move.w    opcode,-(sp)    ; Offset 6
+move.w    install,-(sp)   ; Offset 4
+move.w    layer,-(sp)     ; Offset 2
+move.w    #555,-(sp)      ; Offset 0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       12(sp),sp       ; Stack korrigieren
+move.l    (sp)+,a2        ; restore A2
+</pre>
+<!-- END_TOS.HYP -->
+</template>

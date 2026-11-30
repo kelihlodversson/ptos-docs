@@ -1,0 +1,102 @@
+<!--
+{
+  "title": "Vseek",
+  "path": "xbios/centscrn/vseek.ui",
+  "id": "Vseek",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/centscreen-xbios-erweiterung/",
+      "label": "CENTScreen-XBIOS-Erweiterung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vscroll/",
+      "label": "Bindings für Vscroll"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vseek/",
+      "label": "Bindings für Vseek"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "CENTScreen-XBIOS-Erweiterung",
+  "description": "setzen der Position des virtuellen Bildschirms",
+  "prototype": "VPOS Vseek( int16_t x, int16_t y );",
+  "operation": "setzen der Position des virtuellen Bildschirms",
+  "function": true,
+  "order": 803,
+  "parent": "centscreen-xbios-erweiterung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-vseek/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 78,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vseek.ui -->
+»Vseek« - setzen der Position des virtuellen Bildschirms
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vseek.ui -->
+78
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vseek.ui -->
+Die Funktion setzt die Position der linken oberen Ecke des
+realen Bildschirms innerhalb des virtuellen Bildschirms.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vseek.ui -->
+Liefert die aktuelle Position mit x im oberen Word und y im
+unteren Word.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vseek.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vseek.ui -->
+<a href="/historical/de/centscreen-xbios-erweiterung/">CENTScreen-XBIOS-Erweiterung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vseek.ui -->
+<a href="/historical/de/bindings-fur-vseek/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vseek.ui -->
+<br>&nbsp;
+<pre>move.w    #78,-(sp)   ; Offset 0
+trap      #14         ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #2,sp       ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

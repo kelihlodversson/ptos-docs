@@ -1,0 +1,226 @@
+<!--
+{
+  "title": "Cconrs",
+  "path": "gemdos/chrinout/cconrs.ui",
+  "id": "Cconrs",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/zeichenweise-ein-ausgabe/",
+      "label": "Zeichenweise Ein-/Ausgabe"
+    },
+    {
+      "href": "/historical/de/bindings-fur-cconout/",
+      "label": "Bindings für Cconout"
+    },
+    {
+      "href": "/historical/de/bindings-fur-cconrs/",
+      "label": "Bindings für Cconrs"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Zeichenweise Ein-/Ausgabe",
+  "description": "liest einen String von der Standardeingabe.",
+  "prototype": "int32_t Cconrs ( LINE *buf );",
+  "operation": "liest einen String von der\nStandardeingabe.",
+  "function": true,
+  "order": 1751,
+  "parent": "zeichenweise-ein-ausgabe",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-cconrs/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 10,
+      "args": [
+        {
+          "width": "L",
+          "operand": "buf"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+»character console read string« - liest einen String von der
+Standardeingabe.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+10
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+Die GEMDOS-Routine Cconrs liest einen String von der
+Standardeingabe (GEMDOS Handle 0) - normalerweise die Tastatur, und
+schreibt die Zeichen gleichzeitig auf die Standardausgabe (GEMDOS
+Handle 1) - normalerweise der Bildschirm.
+<br>&nbsp;
+<br>Dazu schreibt man in die Komponente <i>maxlen</i> die Anzahl
+der einzulesenden Zeichen - 1. Die Eingabe wird von der Funktion
+abgebrochen, wenn die <a href="/historical/de/return/">Return</a>-Taste betätigt wird, oder die maximale
+Eingabelänge überschritten wurde.
+<br>&nbsp;
+<br>Spezielle Tastenkombinationen bewirken unterschiedliche
+Funktionen. Im einzelnen:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Eingabe</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/return/">Return</a></td>
+<td> Ende der Eingabe
+</td></tr>
+
+<tr><td class="historical-nowrap">Control-J</td>
+<td> End of line; don't place Ctrl-J in buffer
+</td></tr>
+
+<tr><td class="historical-nowrap">Control-H</td>
+<td> Kill last character (= Delete)
+</td></tr>
+
+<tr><td class="historical-nowrap">Backspace</td>
+<td> letztes Zeichen löschen
+</td></tr>
+
+<tr><td class="historical-nowrap">Control-U/X</td>
+<td> ganze Zeile löschen
+</td></tr>
+
+<tr><td class="historical-nowrap">Control-R</td>
+<td> Zeile neu eingeben
+</td></tr>
+
+<tr><td class="historical-nowrap">Control-C</td>
+<td> Programm (!) abbrechen
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Umlaute werden von der Funktion erst ab <a href="/historical/de/gemdos/">GEMDOS</a>
+Version 0.15 korrekt behandelt, ein evtl. Dateiende wird nicht
+erkannt. Gelesene Zeichen werden sogar dann auf dem Bildschirm
+ausgegeben, wenn die Standardausgabe umgelenkt worden ist.
+<br>&nbsp;
+<br><b>In <a href="/historical/de/magic/">MagiC</a> ist die Funktion stark erweitert worden; hier
+gilt:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Eingabe</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Cursor hoch/runter</td>
+<td> letzte Eingaben zurückholen
+</td></tr>
+
+<tr><td class="historical-nowrap">Cursor links/rechts</td>
+<td> Cursor ein Zeichen bewegen
+</td></tr>
+
+<tr><td class="historical-nowrap">dto. mit Shift</td>
+<td> Cursor an Zeilenanfang/-ende
+</td></tr>
+
+<tr><td class="historical-nowrap">Home</td>
+<td> Cursor an Zeilenanfang
+</td></tr>
+
+<tr><td class="historical-nowrap">Insert</td>
+<td> Einfügemodus
+</td></tr>
+
+<tr><td class="historical-nowrap">Shift-Insert</td>
+<td> Überschreibmodus
+</td></tr>
+
+<tr><td class="historical-nowrap">Shift-Clear</td>
+<td> Eingabe löschen
+</td></tr>
+
+<tr><td class="historical-nowrap">Tabulator</td>
+<td> wechselseitig Zeilenanfang/ende
+</td></tr>
+
+<tr><td class="historical-nowrap">Undo</td>
+<td> letzte Eingabe
+</td></tr>
+
+<tr><td class="historical-nowrap">Delete/Backspace</td>
+<td> Zeichen unter/vor Cursor löschen
+</td></tr>
+
+<tr><td class="historical-nowrap">F1..F10</td>
+<td> Environmentvariablen F1..F10 abrufen
+
+</td></tr>
+</tbody></table></div>
+
+<br>Bei normalen Dateien wird in MagiC bis zum ersten LF gelesen,
+wobei CR überlesen wird. Die Environmentvariablen können dabei mit
+jedem beliebigen Kommandointerpreter (z.B. der <i>Mupfel</i>) belegt
+werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+Die Funktion liefert bei fehlerfreier Ausführung den Wert 0L
+zurück und im Fehlerfall eine negative Zahl.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+Alle <a href="/historical/de/gemdos/">GEMDOS</a> Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+<a href="/historical/de/zeichenweise-ein-ausgabe/">Zeichenweise Ein-/Ausgabe</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+<a href="/historical/de/bindings-fur-cconrs/">Binding</a> &nbsp; <a href="/historical/de/cconws/">Cconws</a> &nbsp; <a href="/historical/de/magic/">MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+<br>&nbsp;
+<pre>pea       buf          ; Offset 2
+move.w    #10,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,369 @@
+<!--
+{
+  "title": "Die Zusatzprogramme für MagiC",
+  "path": "magic/magic.u",
+  "id": "Die_20Zusatzprogramme_20f_C3_BCr_20MagiC",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/magic/",
+      "label": "MagiC"
+    },
+    {
+      "href": "/historical/de/threads-beispiel-code-zu/",
+      "label": "Threads, Beispiel-Code zu"
+    },
+    {
+      "href": "/historical/de/das-dfs-konzept-von-magic/",
+      "label": "Das DFS-Konzept von MagiC"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC",
+  "description": "Die Zusatzprogramme für MagiC",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3864,
+  "parent": "magic"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/magic.u -->
+<p>Auf der <a href="/historical/de/magic/">MagiC</a>-Diskette befinden sich eine Reihe von Programmen
+für unterschiedliche Zwecke; im einzelnen:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Programm</td>
+<td> Bedeutung
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+<br>&nbsp;
+<a id="ADDMEM"></a>
+<a id="Speicher_20erweitern_2C_20internen"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">ADDMEM</td>
+<td> entspricht dem für <a href="/historical/de/tos/">TOS</a> notwendigen foldr100 und stellt dem
+System zusätzlichen Speicher für die interne Verwaltung der Daten
+zur Verfügung. Die Installation dieses Programmes ist <i>nicht</i>
+zwingend erforderlich, sollte aber erfolgen, wenn die Meldung 'Kein
+interner Speicher mehr' erscheint.
+<br>&nbsp;
+<a id="APPLICAT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APPLICAT</td>
+<td> Dieses Programm ist gewissermaßen eine ausgelagerte Funktion
+des MagXDesk, sollte also nur von letzterem aufgerufen werden, und ist
+insbesondere nicht geeignet zum direkten Start per Doppelklick auf das
+Programm-Icon. Es ermöglicht die Zuordnung von Icons an Dateien sowie
+das Anmelden von Applikationen für bestimmte Dateitypen.
+<br>&nbsp;
+<a id="FLP_PAR"></a>
+<a id="Floppy-Parallelbetrieb"></a>
+<a id="Parallelbetrieb_20der_20Floppy"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">FLP_PAR</td>
+<td> Mit diesem Programm-Paar kann der Floppy-Parallelbetrieb
+konfiguriert werden; es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">FLP_PAR0 =</td>
+<td> Parallelbetrieb ausschalten
+</td></tr>
+
+<tr><td class="historical-nowrap">FLP_PAR1 =</td>
+<td> Parallelbetrieb einschalten
+
+</td></tr>
+</tbody></table></div>
+
+<a id="HARDCOPY"></a>
+<a id="Hardcopy-Routinen_20installieren"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">HARDCOPY</td>
+<td> Die interne Hardcopyroutine für 9-Nadel-Epsondrucker ist aus
+dem <a href="/historical/de/bios/">BIOS</a> rausgeflogen. Statt der ALT-Help-Routine, <a href="/historical/de/scrdmp/">Scrdmp</a> und <a href="/historical/de/prtblk/">Prtblk</a>
+sind nur noch Dummy-Routinen vorhanden.
+<br>&nbsp;
+<br>Das beiliegende Programm HARDCOPY.PRG installiert die bisher im
+<a href="/historical/de/bios/">BIOS</a> integrierten Hardcopy-Funktionen. Das Programm läßt sich nur
+unter MagiC starten. <b>Achtung:</b> Es hat keine Abfrage auf die
+<a href="/historical/de/magic/">MagiC</a>-Version und darf unter MagiC Version 2.0 oder älteren
+3.0-Versionen <i>nicht</i> gestartet werden.
+<br>&nbsp;
+<a id="MAGXBOOT"></a>
+<a id="MagiC_2C_20Bootprogramme_20f_C3_BCr"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">MAGXBOOT</td>
+<td> Das Programm liegt in zwei Versionen vor (magxboot.prg und
+magxboot32.prg). Die für ihr System geeignete Version dieses
+Programmes wird in den Autoordner kopiert und startet bzw. installiert
+MagiC beim Booten; daher sollte es möglichst weit vorne im
+Autoordner stehen, damit alle anderen Programme auch mitbekommen, daß
+<a href="/historical/de/magic/">MagiC</a> läuft. Außerdem geht das Booten dann schneller, weil Magxboot
+nach einem Kaltstart zusätzlich noch einen Warmstart auslöst. Der
+Unterschied zwischen den beiden Startprogrammen ist der, daß
+magxboot32 die Datei 'magic.ram' so in den Speicher lädt, daß es per
+Outside (einer virtuellen <a href="/historical/de/speicherverwaltung/">Speicherverwaltung</a>), Magx2rom etc. vor dem
+Überschreiben durch amoklaufende Programme geschützt werden kann.
+Dies funktioniert jedoch nur auf Rechnern ab 68030-Prozessor und PMMU,
+also beispielsweise auf Computern der TT- und Falcon-Serie.
+<br>&nbsp;
+<a id="MAGXCONF"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">MAGXCONF</td>
+<td> Das CPX-Modul bzw. Accessorie erlaubt die Konfiguration von
+<a href="/historical/de/magic/">MagiC</a> in einigen Punkten. Es bedeuten:
+<br>&nbsp;
+<a id="Fastload"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+
+<tbody><tr><td class="historical-nowrap"><b>Fastload</b></td>
+<td>
+<br>Hiermit wird das schnelle Lesen von Disketten eingeschaltet; da es
+das Schreiben nicht beeinflußt, kann es eigentlich immer
+eingeschaltet werden.
+<a id="TOS-Kompatibilit_C3_A4t"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>TOS-Kompatibilität</b></td>
+<td>
+<br>Aufgrund der Tatsache, daß MagiC mehrere Programme gleichzeitig
+laufen lassen kann, müssen strengere Sicherheitsvorkehrungen
+getroffen werden. Leider gibt es immer noch Programme, die fehlerhafte
+Systemaufrufe machen, was unter Umständen zu Problemen im
+Multitasking führen kann. Andererseits verlassen sich einige
+Programme auf Fehler im <a href="/historical/de/tos/">TOS</a> und laufen daher nicht mehr korrekt, wenn
+sie unter MagiC gestartet werden. Daher können ein paar der
+Sicherheitsvorkehrungen abgeschaltet werden, um solche Programme zur
+Mitarbeit zu überreden - da dann natürlich die Betriebssicherheit
+beeinträchtigt wird, sollten solche Programme schnellstmöglich gegen
+neuere Versionen oder Alternativen ausgetauscht werden.
+<a id="Smart-Redraw_20ausschalten"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>Smart Redraw</b></td>
+<td>
+<br>(De-)Aktiviert den schnelleren Bildschirmaufbau unter MagiC.
+Manche (meist ältere) Programme verlassen sich auf bestimmte
+Eigenschaften des <a href="/historical/de/tos/">TOS</a> beim Fenster-Redraw, die (weil unnötig oder
+fehlerhaft) unter MagiC nicht mehr existieren. Um solche Programme
+zur Mitarbeit zu überreden, kann der elegantere <a href="/historical/de/der-smart-redraw-in-magic/#Smart-Redraw">Smart-Redraw</a>
+Mechanismus von <a href="/historical/de/magic/">MagiC</a> abgeschaltet werden.
+<a id="Growboxen_20ausschalten"></a>
+<a id="Shrinkboxen_20ausschalten"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>Grow- und Shrinkboxen</b></td>
+<td>
+<br>Hiermit werden die wachsenden und schrumpfenden Rechtecke
+ein/ausgeschaltet, die in manchen Programmen vor dem
+Öffnen/Schließen von Fenstern/Dialogen erscheinen. Das Abschalten
+bringt auf manchen Rechnern einen kleinen Geschwindigkeitsvorteil, hat
+aber sonst keine Auswirkungen.
+<a id="Hintergrund-DMA_20ausschalten"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>Hintergrund-DMA</b></td>
+<td>
+<br>Über diesen Schalter kann der Hintergrundbetrieb der Floppy ein-
+bzw. ausgeschaltet werden.
+<a id="Pull-Down-Men_C3_BCs_20einschalten"></a>
+<a id="Drop-Down-Men_C3_BCs_20ausschalten"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>Pull-Down-Menues</b></td>
+<td>
+<br>Ist dieser Schalter aktiviert, so fallen die Menues erst bei einem
+Mausklick herunter, öffnen sich also nicht mehr unerwünschterweise,
+z.B. beim Verschieben eines Fensters. Dieses Verhalten ist z.B. vom
+Apple Macintosh bekannt.
+
+</td></tr>
+</tbody></table></div>
+
+<a id="MGCOPY"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">MGCOPY</td>
+<td> Dieses Programm ist gewissermaßen eine ausgelagerte Funktion
+des MagXDesk, sollte also nur von letzterem aufgerufen werden, und ist
+insbesondere nicht geeignet zum direkten Start per Doppelklick auf das
+Programm-Icon. Das Programm übernimmt das Kopieren und Verschieben
+von Dateien und Ordnern; der Aufbau der Kommandozeile bzw. das Format
+der verschickten <a href="/historical/de/nachrichten/">Nachrichten</a> ist nicht dokumentiert und kann sich
+daher jederzeit ändern.
+<br>&nbsp;
+<a id="MGFORMAT"></a>
+<a id="Formatieren_20im_20Hintergrund"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">MGFORMAT</td>
+<td> Mit diesem Programm können Disketten formatiert werden, und
+zwar <i>ohne</i> das dabei der Rechner blockiert wird. Zum Erstellen
+des Bootsektors wird übrigens nicht mehr <a href="/historical/de/protobt/">Protobt</a> benutzt; bei
+720k-Disketten wird jetzt ein MSDOS-Format mit 730.112 freien Bytes
+erzeugt.
+<br>&nbsp;
+<a id="MGSEARCH"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">MGSEARCH</td>
+<td> Dieses Programm ist gewissermaßen eine ausgelagerte Funktion
+des MagXDesk, sollte also nur von letzterem aufgerufen werden, und ist
+insbesondere nicht geeignet zum direkten Start per Doppelklick auf das
+Programm-Icon. Das Tool stellt einen Dateisucher dar, wie er etwa im
+<a href="/historical/de/tos/">TOS</a> 2.06 Desktop eingebaut ist. Auch dieses Modul ist nicht oder nur
+bedingt geeignet zum direkten Start per Doppelklick auf das Programmicon,
+denn die zu durchsuchenden Laufwerke werden im Desktop eingestellt und
+beim Direktstart wird nur das aktuelle Laufwerk durchsucht.
+<br>&nbsp;
+<a id="SHUTDOWN"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">SHUTDOWN</td>
+<td> Dies ist dasjenige Programm, welches normalerweise vom Desktop
+bei der Auswahl von <i>Ausschalten</i> (oder Betätigen der
+Tastenkombination Alternate-Control-Delete) aufgerufen wird, und
+dafür sorgt, daß alle noch
+<br>&nbsp;
+<a id="SHUTDOWN.INF"></a>
+<br>laufenden Applikationen ihre Daten sichern und terminieren. Die
+Datei <i>SHUTDOWN.INF</i> dient als Konfigurationsdatei für dieses
+Programm, und kann neben Kommentaren (eingeleitet durch das Zeichen
+'#') die folgenden Kommandos enthalten:
+<br>&nbsp;
+<ul>
+<li> <b>ignore &lt;prg&gt;:</b> für unkritische alte Programme.
+Diese werden <i>nicht</i> von SHUTDOWN angemahnt, so daß ein
+Herunterfahren des Systems trotzdem möglich ist. <b>Vorsicht:</b>
+Solche Programme sichern ihre Daten nicht, so daß es im Einzelfall
+sinnvoll sein kann, sie von Hand zu beenden (bevor das System
+heruntergefahren wird).
+</li>
+<li> <b>terminate &lt;prg&gt;:</b> Sonderfall für <a href="/historical/de/xcontrol/">XCONTROL</a>. Auf
+diese Art aufgeführte Programme werden 'zwangsterminiert'; für die
+Datensicherheit gilt das unter <i>ignore</i> gesagte.
+</li>
+<li> <b>timeout &lt;zeit&gt;:</b> maximale Reaktionszeit für
+moderne Programme. Ein Wert von 0 steht für 'beliebig lange warten'.
+</li>
+</ul>
+
+<a id="TSLICE"></a>
+<a id="Zeitscheiben_20f_C3_BCr_20Multitasking"></a>
+<a id="Multitasking_2C_20Zeitscheiben_20f_C3_BCr"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">TSLICE</td>
+<td> Mit diesem CPX-Modul kann zum einen das preemptive Multitasking
+abgeschaltet werden, wonach das System im kooperativen Multitasking
+läuft. Zum anderen kann hier die Zeitscheibenlänge sowie die
+Hintergrundpriorität eingestellt werden. Preemptives Multitasking
+kann man sich so vorstellen, daß es eine Uhr gibt, deren Ziffernblatt
+in lauter gleichgroße Tortenstücke unterteilt wird, die dann an die
+laufenden Programme verteilt werden.
+<br>&nbsp;
+<br>Der <b>Parameter Zeitscheibendauer</b> bestimmt dann die
+Größe der Tortenstücke, wählt man sie klein, so finden mehr
+Wechsel statt, die natürlich auch Zeit kosten, dafür wird die
+Rechenzeit gleichmäßiger verteilt; wählt man sie groß, so wird der
+rechnende Prozeß seltener unterbrochen, die einzelnen Programme
+müssen aber auch länger warten, bis sie wieder ein Tortenstück
+bekommen, was sich im Extremfall z.B. in ruckelndem Scrolling zeigen
+kann.
+<br>&nbsp;
+<br>Der <b>Parameter Hintergrundpriorität</b> legt fest, wieviel
+mehr Tortenstücke das Programm mit dem obersten Fenster erhält, denn
+dieses wird offenbar aktuell benutzt und soll daher schneller
+reagieren, als die im Hintergrund laufenden Programme.
+<br>&nbsp;
+<br>In der Praxis hat sich eine Zeitscheibendauer von 5-10ms
+(Millisekunden) und eine Hintergrundpriorität von 1:20 bis 1:32
+bewährt. Diese Werte können übrigens per _TSL auch direkt in der
+MAGX.INF-Datei eingestellt werden.
+<br>&nbsp;
+<a id="VFATCONF"></a>
+<a id="VFAT_2C_20Konfigurieren_20bei"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">VFATCONF</td>
+<td> Mit diesem Programm kann festgelegt werden, auf welchen
+Festplattenpartitionen lange Dateinamen im VFAT-Format von Windows95
+unterstützt werden sollen. Das Programm läuft ab der <a href="/historical/de/magic/">MagiC</a>-Version
+4.02 vom 16.02.96. Weitere Einzelheiten zu VFATCONF können der
+Originaldokumentation von MagiC entnommen werden.
+<br>&nbsp;
+<a id="WBDAEMON"></a>
+<a id="Writeback-Daemon"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">WBDAEMON</td>
+<td> Der Writeback-Daemon ist ein Programm, daß die Schreibzugriffe
+aller laufenden Applikationen verzögert und damit das System spürbar
+beschleunigt.
+<br>&nbsp;
+<br>Der Betrieb mit dem Writeback-Daemon ist jetzt prinzipiell
+sicher, weil er nicht mehr eingefroren werden kann. Bisher führte der
+Start einer Single-Tasking-Applikation immer dazu, daß der WBDAEMON
+eingefroren wurde und bis zum Wiederauftauen der Cache nicht
+zurückgeschrieben wurde. Im Gegensatz zum Atari, wo dieses Programm
+nur optional ist, empfiehlt sich der Einsatz auf einem
+<b>Macintosh</b> ausdrücklich: auf dieser Plattform steigert es
+nämlich Geschwindigkeit <i>und</i> Datensicherheit des Dateisystems.
+<br>&nbsp;
+<a id="WDIALOG"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">WDIALOG</td>
+<td> Bei diesem Programm handelt es sich um eine Systemerweiterung,
+die MagiC kompatible <a href="/historical/de/aes/">AES</a>-Erweiterungen (z.B. Fenster- und
+<a href="/historical/de/druckdialoge/">Druckdialoge</a>, <a href="/historical/de/listboxen/">Listboxen</a>, <a href="/historical/de/zeichensatzauswahl/">Zeichensatzauswahl</a>) auch unter älteren
+Betriebssystemen zur Verfügung stellt. Die Installation erfolgt durch
+Kopieren des Programms in den AUTO-Ordner, und anschließenden
+Neustart des Systems. Nach gängigen Erfahrungen empfiehlt sich eine
+Reihenfolge im AUTO-Ordner, bei der WDIALOG <i>vor</i> <a href="/historical/de/nvdi/">NVDI</a> liegt.
+<br>&nbsp;
+<a id="XMEN_MGR"></a>
+<a id="Men_C3_BCfunktionen_2C_20erweiterte"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">XMEN_MGR</td>
+<td> Das Programm ist für die Kompatibilität zu den erweiterten
+Menü-Funktionen von MultiTOS entstanden und muß darum nur bei Bedarf
+eingesetzt werden. Es installiert die folgenden Funktionen:
+<br>&nbsp;
+<ul>
+<li> <a href="/historical/de/menu-attach/">menu_attach</a>
+</li>
+<li> <a href="/historical/de/menu-istart/">menu_istart</a>
+</li>
+<li> <a href="/historical/de/menu-popup/">menu_popup</a>
+</li>
+<li> <a href="/historical/de/menu-settings/">menu_settings</a>
+</li>
+</ul>
+
+<br>Die Funktion <a href="/historical/de/appl-getinfo/">appl_getinfo</a> liefert bei den entsprechenden
+Unterfunktionen den Wert TRUE, wenn dieses Programm installiert ist.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>Querverweis: <a href="/historical/de/magic/">MagiC</a> &nbsp; <a href="/historical/de/gem/">GEM</a> &nbsp; <a href="/historical/de/style-guidelines/">Style-Guidelines</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

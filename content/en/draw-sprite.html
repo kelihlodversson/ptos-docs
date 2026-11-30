@@ -1,0 +1,192 @@
+<!--
+{
+  "title": "Draw sprite",
+  "path": "linea/drsprite.ui",
+  "id": "Draw_20sprite",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/en/bindings-for-undraw-sprite/",
+      "label": "Bindings for undraw_sprite"
+    },
+    {
+      "href": "/historical/en/bindings-for-draw-sprite/",
+      "label": "Bindings for draw_sprite"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Line-A",
+  "description": "»Draw sprite«",
+  "prototype": "See 'Bindings for draw_sprite'",
+  "operation": "»Draw sprite«",
+  "function": true,
+  "order": 3857,
+  "parent": "line-a",
+  "bindings": {
+    "href": "/historical/en/bindings-for-draw-sprite/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/drsprite.ui -->
+»Draw sprite«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A number:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/drsprite.ui -->
+$A00D
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/drsprite.ui -->
+This Line-A function draws a sprite on the screen. The
+X-position is passed in D0, the Y-position in d1. A0 points to a
+structure of the type SDB that describes the construction of the
+sprite. A2 points to the sprite-save buffer which stores the saved
+background and has to have a minimum size of 10 + 64 * number of
+colour planes. The register A6 will be destroyed.
+<br>&nbsp;
+<pre>typedef struct
+{
+  int16_t xhot,       /* X-offset                   */
+          yhot,       /* Y-offset                   */
+          form,       /* Format (1 = <a href="/historical/en/vdi/">VDI</a>, -1 = XOR) */
+          bgcol,      /* Background colour          */
+          fgcol,      /* Foreground colour          */
+          image[32];  /* Sprite image               */
+} SDB;
+</pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Variable</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">xhot</td>
+<td> X-coordinate of the <a href="/historical/en/vsc-form/#hot-spot">hot-spot</a> of the sprite, as for Transform
+mouse
+</td></tr>
+
+<tr><td class="historical-nowrap">yhot</td>
+<td> Y-coordinate of the <a href="/historical/en/vsc-form/#hot-spot">hot-spot</a> of the sprite, as for Transform
+mouse
+</td></tr>
+
+<tr><td class="historical-nowrap">form</td>
+<td> 1 for the VDI format and -1 for the XOR format
+</td></tr>
+
+<tr><td class="historical-nowrap">bgcol</td>
+<td> The colour of the background
+</td></tr>
+
+<tr><td class="historical-nowrap">fgcol</td>
+<td> The colour of the foreground
+</td></tr>
+
+<tr><td class="historical-nowrap">image</td>
+<td> The data for the foreground and the background of the 16*16
+pixel-sized sprite. The data is stored interleaved - first a WORD of
+the background and then a WORD of the foreground.
+
+</td></tr>
+</tbody></table></div>
+
+<br>The result on the screen depends on the format set in form and
+can be gathered for each 1 bit from the foreground and background data
+from the following table. Old is the existing image point, new the new
+one after drawing the sprite:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Foregrnd.</td>
+  <td class="historical-align-center">Backgrnd.</td>
+  <td>VDI format</td>
+  <td>XOR format</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td class="historical-align-center">0</td>
+  <td>new = old</td>
+  <td>new = old</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td class="historical-align-center">1</td>
+  <td>new = bgcol</td>
+  <td>new = bgcol</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td class="historical-align-center">0</td>
+  <td>new = fgcol</td>
+  <td>new = fgcol xor old</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td class="historical-align-center">1</td>
+  <td>new = fgcol</td>
+  <td>new = fgcol</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/drsprite.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/drsprite.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/drsprite.ui -->
+<a href="/historical/en/bindings-for-draw-sprite/">Binding</a> &nbsp; <a href="/historical/en/transform-mouse/">Transform mouse</a> &nbsp; <a href="/historical/en/undraw-sprite/">Undraw sprite</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/drsprite.ui -->
+<br>&nbsp;
+<pre>; Save registers
+movem.l   D0-D2/A0-A2/A6,-(A7)
+; X-position to D0
+move.w    x,D0
+; Y-position to D1
+move.w    y,D1
+; Pointer sprite-definition block to A0
+move.l    pSdb,A0
+; Pointer sprite-save block to A2
+move.l    pSsb,A2
+; <a href="/historical/en/line-a/">Line-A</a> opcode
+dc.w      $A00D
+; Restore registers
+movem.l   (A7)+,D0-D2/A0-A2/A6
+</pre>
+<!-- END_TOS.HYP -->
+</template>

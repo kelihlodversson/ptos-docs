@@ -1,0 +1,291 @@
+<!--
+{
+  "title": "appl_search",
+  "path": "gem/aes/appl_/appl_search.ui",
+  "id": "appl_search",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/applikationsfunktionen/",
+      "label": "Applikationsfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-appl-read/",
+      "label": "Bindings für appl_read"
+    },
+    {
+      "href": "/historical/de/bindings-fur-appl-search/",
+      "label": "Bindings für appl_search"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Applikationsfunktionen",
+  "description": "im System vorhandene Applikationen suchen.",
+  "prototype": "int16_t appl_search ( int16_t ap_smode, int8_t *ap_sname,\nint16_t *ap_stype, int16_t *ap_sid );",
+  "operation": "im System vorhandene Applikationen\nsuchen.",
+  "function": true,
+  "order": 2583,
+  "parent": "applikationsfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-appl-search/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_search.ui -->
+»Application search« - im System vorhandene Applikationen
+suchen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_search.ui -->
+18
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_search.ui -->
+Je nach Parameter sucht die Funktion verschiedene im System
+vorhandene Applikationen. Es bedeuten:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+<a id="APP_FIRST"></a>
+<a id="APP_NEXT"></a>
+<a id="APP_DESK"></a>
+<a id="APP_TASKINFO"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_smode</td>
+<td> <b>Suche</b>
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>APP_FIRST</td>
+  <td>0</td>
+  <td>erste Applikation</td>
+</tr>
+<tr>
+  <td>APP_NEXT</td>
+  <td>1</td>
+  <td>nächste Applikation</td>
+</tr>
+<tr>
+  <td>APP_DESK</td>
+  <td>2</td>
+  <td>System Shell</td>
+</tr>
+<tr>
+  <td>APP_TASKINFO</td>
+  <td>0x100</td>
+  <td>Taskinformation anfordern, <a href="/historical/de/xaaes/">XaAES</a></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>Bit das hinzugefügt werden kann.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_sname</td>
+<td> Puffer der den Namen der gefundenen Applikation aufnimmt
+(mindestens 9 Bytes).
+<a id="APP_SYSTEM"></a>
+<a id="APP_APPLICATION"></a>
+<a id="APP_ACCESSORY"></a>
+<a id="APP_SHELL"></a>
+<a id="APP_AESSYS"></a>
+<a id="APP_AESTHREAD"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_stype</td>
+<td> <b>Typ des Prozesses als Bitvektor</b>
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>APP_SYSTEM</td>
+  <td>0x001</td>
+  <td>System-Prozeß</td>
+</tr>
+<tr>
+  <td>APP_APPLICATION</td>
+  <td>0x002</td>
+  <td>Applikation</td>
+</tr>
+<tr>
+  <td>APP_ACCESSORY</td>
+  <td>0x004</td>
+  <td>Accessory</td>
+</tr>
+<tr>
+  <td>APP_SHELL</td>
+  <td>0x008</td>
+  <td>System Shell</td>
+</tr>
+<tr>
+  <td>APP_AESSYS</td>
+  <td>0x010</td>
+  <td><a href="/historical/de/aes/">AES</a> System-Prozeß, <a href="/historical/de/xaaes/">XaAES</a></td>
+</tr>
+<tr>
+  <td>APP_AESTHREAD</td>
+  <td>0x020</td>
+  <td><a href="/historical/de/aes/">AES</a> System-Thread, <a href="/historical/de/xaaes/">XaAES</a></td>
+</tr>
+<tr>
+  <td>APP_<a href="/historical/de/objektflags-des-aes/#HIDDEN">HIDDEN</a></td>
+  <td>0x100</td>
+  <td>Task ist ausgeblendet, <a href="/historical/de/xaaes/">XaAES</a></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>nur bei APP_TASKINFO</td>
+</tr>
+<tr>
+  <td>APP_FOCUS</td>
+  <td>0x200</td>
+  <td>Aktive Applikation, <a href="/historical/de/xaaes/">XaAES</a></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>nur bei APP_TASKINFO</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_sid</td>
+<td> ID der gefundenen Applikation
+
+</td></tr>
+</tbody></table></div>
+
+<br>Es ist möglich der Langname einer Applikation zu ermittelt,
+wenn man ihre Applikations-ID kennt.
+<br>&nbsp;
+<br>Der Langname ist derjenige, der von der Applikation bei einem
+<a href="/historical/de/menu-register/">menu_register</a>()- Aufruf übergeben wurde und auch in der Menüleiste
+dargestellt wird.
+<br>&nbsp;
+<br>Kennt man die Applikations-ID apid einer Anwendung, so wird ihr
+Langname durch folgenden Aufruf von appl_search in den Buffer langname
+übertragen:
+<br>&nbsp;
+<br>appl_search(-apid, &amp;langname[0], &amp;typ, &amp;pid)
+<br>&nbsp;
+<br><i>type</i> ist hierbei die auch normalerweise gelieferte
+Bitmaske des Applikationstyps, pid die MiNT-pid (nicht: apid) der
+Applikation.
+<br>&nbsp;
+<br>Als erster Parameter ist also der negative Wert der
+Applikations-ID zu übergeben, um den Langnamen eben dieser
+Applikation zu ermitteln. Dieser Name kann maximal 32 Zeichen lang
+sein (31 Zeichen plus ein Nullbyte), man sollte also einen
+entsprechend großen Buffer für langname reservieren.
+<br>&nbsp;
+<br>APP_TASKINFO liefert automatisch den Langnamen einer Applikation
+und steht nur unter <a href="/historical/de/xaaes/">XaAES</a> zur Verfügung.
+<br>&nbsp;
+<br>Mit dieser Routine können <i>keine</i> Threads gefunden
+werden.
+<br>&nbsp;
+<a id="X_APS_CHEXIT"></a>
+<a id="X_APS_CHILD0"></a>
+<a id="X_APS_CHILD"></a>
+<br>Geneva have three extra modes:
+<br>&nbsp;
+<ul>
+<li><p> X_APS_CHEXIT (-1)
+<br>Retrieves the name, ID, and type of the last application to exit.
+This makes it possible for a program which receives a <a href="/historical/de/nachrichten/#CH_EXIT">CH_EXIT</a> notice
+to determine the name of the program which exited. Note that this
+information is not buffered; this means that if one process terminates
+and its parent does not make the appl_search() call before a second
+one does, the information will no longer reflect the first process
+which terminated.
+<br>&nbsp;
+</p></li>
+<li><p> X_APS_CHILD0 (0x7100)
+<br>Retrieve the data concerning the child of the current application
+which has the lowest application ID. (This is not necessarily the
+first child application the parent ran.)
+<br>&nbsp;
+</p></li>
+<li><p> X_APS_CHILD (0x7101)
+<br>Retrieve the data for each additional child of the current
+application.
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_search.ui -->
+Die Funktion liefert den Wert 1, wenn kein Fehler aufgetreten
+ist, bzw. den Wert 0, wenn keine weiteren Applikationen vorhanden
+sind.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_search.ui -->
+Das Vorhandensein dieser Funktion kann per <a href="/historical/de/appl-getinfo/#UDO__25apgi_4">appl_getinfo</a> (Opcode 4)
+festgestellt werden. Die Ermittlung des Langname und Taskinformationen
+erkennt man an <a href="/historical/de/appl-getinfo/#UDO__25apgi_64">appl_getinfo</a> (Opcode 64).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_search.ui -->
+<a href="/historical/de/applikationsfunktionen/">Applikationen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_search.ui -->
+<a href="/historical/de/bindings-fur-appl-search/">Binding</a> &nbsp; <a href="/historical/de/appl-find/">appl_find</a> &nbsp; <a href="/historical/de/shel-write/#AES-Broadcasting">Broadcasting</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_search.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/appl-search/">appl_search</a> (int16_t ap_smode, int8_t *ap_sname,
+                     int16_t *ap_stype, int16_t *ap_sid)
+{
+   int_in[0]  = ap_smode;
+   addr_in[0] = ap_sname;
+
+  <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(18);
+
+  *ap_stype = int_out[1];
+  *ap_sid   = int_out[2];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

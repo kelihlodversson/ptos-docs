@@ -1,0 +1,159 @@
+<!--
+{
+  "title": "form_keybd",
+  "path": "gem/aes/form_/form_keybd.ui",
+  "id": "form_keybd",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/form-library/",
+      "label": "Form library"
+    },
+    {
+      "href": "/historical/en/bindings-for-form-error/",
+      "label": "Bindings for form_error"
+    },
+    {
+      "href": "/historical/en/bindings-for-form-keybd/",
+      "label": "Bindings for form_keybd"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Form library",
+  "description": "Process keyboard input in a dialog box form.",
+  "prototype": "int16_t form_keybd ( OBJECT *fo_ktree, int16_t fo_kobject,\nint16_t fo_kobnext, int16_t fo_kchar, int16_t *fo_knxtobject, int16_t\n*fo_knxtchar );",
+  "operation": "Process keyboard input in a dialog box\nform.",
+  "function": true,
+  "order": 2823,
+  "parent": "form-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-form-keybd/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_keybd.ui -->
+»Form keyboard« - Process keyboard input in a dialog box
+form.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_keybd.ui -->
+55
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_keybd.ui -->
+The call form_keybd processes keyboard input for the control of
+forms in dialog boxes. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_ktree</td>
+<td> Address of the object tree
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_kobject</td>
+<td> <a href="/historical/en/index/">Index</a> of the editable object
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_kobnext</td>
+<td> Unused, should be 0
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_kchar</td>
+<td> Pressed key's <a href="/historical/en/the-scancode/">scancode</a> and ASCII value (as from <a href="/historical/en/evnt-keybd/">evnt_keybd</a> or
+<a href="/historical/en/evnt-multi/">evnt_multi</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_knxtobject</td>
+<td> Editable object for next call
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_knxtchar</td>
+<td> 0 = Pressed key was a cursor key, [Tab] or [Return],
+processed and handled by the call
+<br>&gt;0 = Character passed to obj_edit without processing
+
+</td></tr>
+</tbody></table></div>
+
+<br>User input may change the editable object (cursor or [Tab]
+keys), or select the default object ([Return]).
+<br>&nbsp;
+<br><b>Note about <a href="/historical/en/magic/">MagiC</a>, N.AES:</b> If the value 0x8765 is
+specified as the object index, then keys will be processed that are
+pressed together with the [Alternate] key. If a matching object is
+found then the value 1 will be returned, the character deleted and the
+appertaining object index passed in <i>fo_knxtobject.</i>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_keybd.ui -->
+The function returns 0 if an <a href="/historical/en/aes-object-flags/#EXIT">EXIT</a> object was selected, else a
+positive number if the dialog should continue to be processed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_keybd.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_keybd.ui -->
+<a href="/historical/en/form-library/">Form library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_keybd.ui -->
+<a href="/historical/en/bindings-for-form-keybd/">Binding</a> &nbsp; <a href="/historical/en/object/">OBJECT</a> &nbsp; <a href="/historical/en/objc-edit/">objc_edit</a> &nbsp; <a href="/historical/en/form-button/">form_button</a> &nbsp; <a href="/historical/en/form-wkeybd/">form_wkeybd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_keybd.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/form-keybd/">form_keybd</a> (<a href="/historical/en/object/">OBJECT</a> *fo_ktree, int16_t fo_kobject,
+                    int16_t fo_kobnext, int16_t fo_kchar,
+                    int16_t *fo_knxtobject,
+                    int16_t *fo_knxtchar)
+{
+   int_in[0]  = fo_kobject;
+   int_in[1]  = fo_kchar;
+   int_in[2]  = fo_kobnext;
+   addr_in[0] = fo_ktree;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (55);
+
+   *fo_knxtobject = int_out[1];
+   *fo_knxtchar   = int_out[2];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

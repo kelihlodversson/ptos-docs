@@ -1,0 +1,107 @@
+<!--
+{
+  "title": "Who is the viewer?",
+  "path": "protokol/view.u",
+  "id": "Who_20is_20the_20viewer_3F",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/implementing-the-view-protocol/",
+      "label": "Implementing the View protocol"
+    },
+    {
+      "href": "/historical/en/implementing-the-view-protocol/",
+      "label": "Implementing the View protocol"
+    },
+    {
+      "href": "/historical/en/what-kinds-of-files-can-be-displayed/",
+      "label": "What kinds of files can be displayed?"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Implementing the View protocol",
+  "description": "Who is the viewer?",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3686,
+  "parent": "implementing-the-view-protocol"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/view.u -->
+<p>First, an application should determine if there is a viewer that
+the user prefers. It does this by (in this order) looking for an
+environmental variable called 'View', looking for a cookie in the
+cookie jar called 'View', and then looking for an environmental
+variable called 'SHSHOW' (which is used by the MultiTOS desktop, too).
+All these names are case-sensitive.
+</p>
+<p>The value of each one of these variables is the full pathname of
+the viewer.
+</p>
+<p>The programmer can determine if one of the viewers is in memory
+(as a desk accessory, usually, but it is possible for the viewer to be
+an application under a multitasking operating system) using the
+<a href="/historical/en/appl-find/">appl_find</a> system call.
+</p>
+<p>To use the <a href="/historical/en/appl-find/">appl_find</a> system call, the path and the extension
+have to be removed from the name of the viewer and must be padded with
+spaces to a length of eight characters. If this is not done, the
+appl_find call will fail. It should be noted that appl_find is
+case-sensitive, so normally the value MUST be all upper case. It would
+not be wise to convert the name to upper case, however, as
+case-sensitive file systems may be used under MiNT or <a href="/historical/en/magic/">MagiC</a>.
+</p>
+<p>If the viewer has not yet sent its <a href="/historical/en/xacc/">XAcc</a>-identification (the
+<a href="/historical/en/basic-xacc-messages/#ACC_ID">ACC_ID</a> message), the application does this now. This may be the case
+if the main application does not support the <a href="/historical/en/xacc/">XAcc</a> protocol.
+</p>
+<p>If no viewer is found, the application should check the extended
+name (introduced in version two of the <a href="/historical/en/xacc/">XAcc</a> protocol) of all
+applications and accessories that have sent <a href="/historical/en/xacc/">XAcc</a>-identification
+messages for the string '2View' (this is the application type
+'viewer') or the string 'NView' (this is the generic type 'viewer').
+If either of these strings is found, then the application/accessory in
+question supports the <a href="/historical/en/view-protocol/">View protocol</a> and may be used as a viewer. As in
+the case of the environment variables, the case of '2View' and 'NView'
+is significant.
+</p>
+<p>If there is no viewer in memory but one of these environmental
+variables (or the cookie) was found, the application can try to load
+the viewer itself (using the pathname given in the variable). Please
+note that wildcards may be used in the extension of the viewer (a
+view-accessory could be named 'XXX.ACC' or 'XXX.ACX'). If the 'View'
+environmental variable was found, the viewer may be started as an
+accessory as well using Chameleon or MultiTOS. As a consequence of
+this, the viewer specified in the 'View' environmental variable must
+be able to run as both an application or an accessory. If the viewer
+cannot run as an accessory, it should be specified using the 'SHSHOW'
+environmental variable.
+</p>
+<p>Normally the user should use one of the enironmental variables
+('View' or 'SHSHOW'). These should be placed in the desktop
+environment, as all applications started by the desktop will inherit
+its environment. This can be done with special programs (ENVIRON.PRG,
+JCNBOOT.PRG) or, if MiNT is installed, by placing the following line in
+MINT.CNF:
+</p>
+<p>setenv View C:\<a href="/historical/en/gem/">GEM</a>_VIEW\GEMVIEW.APP
+</p>
+<p>and/or
+</p>
+<p>setenv SHSHOW C:\<a href="/historical/en/gem/">GEM</a>_VIEW\GEMSHOW.PRG
+</p>
+<p>Using <a href="/historical/en/magic/">MagiC</a> the environment can be set by putting a '<a href="/historical/en/make-up-of-the-magx-inf-file/#UDO__23_ENV">#_ENV</a>' -
+line in the MAGX.INF file, like the following:
+</p>
+<p>#_ENV View=F:\<a href="/historical/en/message-list/#SHOW">SHOW</a>_IMG\<a href="/historical/en/message-list/#SHOW">SHOW</a>_IMG.PRG
+</p>
+<p>The cookie should no longer be used.
+</p>
+<!-- END_TOS.HYP -->
+</template>

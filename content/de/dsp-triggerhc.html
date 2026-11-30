@@ -1,0 +1,109 @@
+<!--
+{
+  "title": "Dsp_TriggerHC",
+  "path": "xbios/dsp56001/triggerh.ui",
+  "id": "Dsp_TriggerHC",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-setvectors/",
+      "label": "Bindings für Dsp_SetVectors"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-triggerhc/",
+      "label": "Bindings für Dsp_TriggerHC"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP-Programmierung",
+  "description": "Host Kommando ausführen",
+  "prototype": "void Dsp_TriggerHC( int16_t vector );",
+  "operation": "Host Kommando ausführen",
+  "function": true,
+  "order": 918,
+  "parent": "dsp-programmierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsp-triggerhc/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 112,
+      "args": [
+        {
+          "width": "W",
+          "operand": "vector"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+»Dsp_TriggerHC« - Host Kommando ausführen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+112
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+Die Funktion Dsp_TriggerHC führt Vector <i>vector</i> aus.
+Nur die zwei Vektoren $13 und $14 stehen DSP-Programmen zur freien
+Verfügung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+Die Funktion ist nur auf Computern mit dem Signalprozessor
+DSP56001 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+<a href="/historical/de/dsp-programmierung/">DSP-Programmierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+<a href="/historical/de/bindings-fur-dsp-triggerhc/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+<br>&nbsp;
+<pre>move.w    vector,-(sp)  ; Offset 2
+move.w    #112,-(sp)    ; Offset 0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp         ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

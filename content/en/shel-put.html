@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "shel_put",
+  "path": "gem/aes/shel_/shel_put.ui",
+  "id": "shel_put",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/shell-library/",
+      "label": "Shell library"
+    },
+    {
+      "href": "/historical/en/bindings-for-shel-help/",
+      "label": "Bindings for shel_help"
+    },
+    {
+      "href": "/historical/en/bindings-for-shel-put/",
+      "label": "Bindings for shel_put"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Shell library",
+  "description": "Writes to the GEM environment buffer.",
+  "prototype": "int16_t shel_put ( int8_t *sh_paddr, uint16_t sh_plen );",
+  "operation": "Writes to the GEM environment buffer.",
+  "function": true,
+  "order": 3072,
+  "parent": "shell-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-shel-put/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_put.ui -->
+»Shell put« - Writes to the GEM environment buffer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_put.ui -->
+123
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_put.ui -->
+The call shel_put copies information to the environment shell
+buffer of the AES. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>sh_paddr</i></td>
+  <td>Address of source buffer (in user memory)</td>
+</tr>
+<tr>
+  <td><i>sh_plen</i></td>
+  <td>Number of characters to be written</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> The desktop uses this buffer to store the
+DESKTOP.INF or NEWDESK.INF file. Although the format of these files is
+<i>not</i> officially documented, a current description can be found
+in newdesk.hyp.
+<br>&nbsp;
+<br>The permissible length of the buffer lies since <a href="/historical/en/magic/">MagiC</a> 3 between
+4192 and 65534 bytes, while in very old TOS versions it was
+restricted to 1024 bytes.
+<br>&nbsp;
+<br>Prior to AES version 4.0 this function would only copy as
+many bytes as would fit into the current buffer. As of version 4.0,
+the AES will dynamically allocate more memory as needed (up to
+32767 bytes) for the shell buffer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_put.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_put.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_put.ui -->
+<a href="/historical/en/shell-library/">Shell library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_put.ui -->
+<a href="/historical/en/bindings-for-shel-put/">Binding</a> &nbsp; <a href="/historical/en/shel-get/">shel_get</a> &nbsp; <a href="/historical/en/shel-envrn/">shel_envrn</a> &nbsp; <a href="/historical/en/shel-find/">shel_find</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_put.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/shel-put/">shel_put</a> (int8_t *sh_paddr, uint16_t sh_plen)
+{
+   int_in[0]  = sh_plen;
+   addr_in[0] = sh_paddr;
+
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(123) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

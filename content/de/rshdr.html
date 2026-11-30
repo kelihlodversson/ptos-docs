@@ -1,0 +1,87 @@
+<!--
+{
+  "title": "RSHDR",
+  "path": "gem/aes/structures/rshdr.ui",
+  "id": "RSHDR",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/aes-strukturen/",
+      "label": "AES-Strukturen"
+    },
+    {
+      "href": "/historical/de/prn-tray/",
+      "label": "PRN_TRAY"
+    },
+    {
+      "href": "/historical/de/rsxhdr/",
+      "label": "RSXHDR"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES-Strukturen",
+  "description": "RSHDR",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3176,
+  "parent": "aes-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/rshdr.ui -->
+<a id="Resource-Header"></a>
+<a id="Resource-Kopf"></a>
+<a id="Header_20einer_20Resource-Datei"></a>
+<a id="Kopf_20einer_20Resource-Datei"></a>
+<pre>typedef struct
+{
+   uint16_t rsh_vrsn;      /* Null                              */
+   uint16_t rsh_object;    /* Position des Objekt-Feldes        */
+   uint16_t rsh_tedinfo;   /* Position der <a href="/historical/de/tedinfo/">TEDINFO</a>-Strukturen   */
+   uint16_t rsh_iconblk;   /* Position der <a href="/historical/de/iconblk/">ICONBLK</a>-Strukturen   */
+   uint16_t rsh_bitblk;    /* Position der <a href="/historical/de/die-bit-block-struktur/#BITBLK">BITBLK</a>-Strukturen    */
+   uint16_t rsh_frstr;     /* Position der freien Strings       */
+   uint16_t rsh_string;    /* unbenutzt                         */
+   uint16_t rsh_imdata;    /* Position der Image-Daten          */
+   uint16_t rsh_frimg;     /* Position der freien Images        */
+   uint16_t rsh_trindex;   /* Position der Objektbaumtabelle    */
+   uint16_t rsh_nobs;      /* Gesamtzahl der Objekte            */
+   uint16_t rsh_ntree;     /* Gesamtzahl der Objektbäume        */
+   uint16_t rsh_nted;      /* Gesamtzahl der <a href="/historical/de/tedinfo/">TEDINFO</a>-Strukturen */
+   uint16_t rsh_nib;       /* Gesamtzahl der <a href="/historical/de/iconblk/">ICONBLK</a>-Strukturen */
+   uint16_t rsh_nbb;       /* Gesamtzahl der <a href="/historical/de/die-bit-block-struktur/#BITBLK">BITBLK</a>-Strukturen  */
+   uint16_t rsh_nstring;   /* Gesamtzahl der Strings            */
+   uint16_t rsh_nimages;   /* Gesamtzahl der Images             */
+   uint16_t rsh_rssize;    /* Gesamtlänge der RSC-Datei         */
+} RSHDR;
+</pre>
+<p><b>Hinweis:</b> Alle Positionsangaben sind relativ zum
+Dateianfang zu verstehen. Noch ein Wort zu den 'freien Strings': zu
+diesen gehören nicht nur die Zeichenketten, in denen sich die Daten
+für die Alarmboxen befinden, sondern auch alle anderen Strings, die
+ein Programm zu seiner Arbeit benutzt. Ein Beispiel dafür wäre der
+Dateiname einer einzulesenden Datei oder ein Eintrag, der mit
+<a href="/historical/de/menu-text/">menu_text</a> in einem Menü vorgenommen wird.
+</p>
+<a id="Resourcedateien_2C_20Gr_C3_B6_C3_9Fe_20von"></a>
+<p>Diesem Kopf folgen die eigentlichen Resource-Daten. Man beachte
+dabei, daß eine Resource-Datei aufgrund der Verwendung von
+16-Bit-Werten als Zeiger nur eine Gesamtgröße von <i>maximal 64
+Kbyte</i> erreichen kann. Dateien dieses Formats werden von allen
+RCS-Programmen abgespeichert.
+</p>
+<p>Anwender des Programms Interface und RSM (Resource Master)
+können auch mit Resource-Dateien &gt; 64 Kbyte arbeiten. Auch das
+Betriebssystem <a href="/historical/de/magic/">MagiC</a> unterstützt ab Version 3 Resourcedateien von
+mehr als 64 Kbyte; das Laden der Resource erfolgt wie üblich per
+<a href="/historical/de/rsrc-load/">rsrc_load</a>, der Rest wird völlig transparent vom System übernommen.
+</p>
+<p>Querverweis: <a href="/historical/de/rsrc-rcfix/">rsrc_rcfix</a> &nbsp; <a href="/historical/de/rsxhdr/">RSXHDR</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

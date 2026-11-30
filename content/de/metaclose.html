@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "Metaclose",
+  "path": "xbios/laufwerk/metaclos.ui",
+  "id": "Metaclose",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/laufwerksfunktionen/",
+      "label": "Laufwerksfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-flopwr/",
+      "label": "Bindings für Flopwr"
+    },
+    {
+      "href": "/historical/de/bindings-fur-metaclose/",
+      "label": "Bindings für Metaclose"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Laufwerksfunktionen",
+  "description": "gibt ein MetaDOS-Gerät wieder frei.",
+  "prototype": "int32_t Metaclose( int16_t drive );",
+  "operation": "gibt ein MetaDOS-Gerät wieder frei.",
+  "function": true,
+  "order": 955,
+  "parent": "laufwerksfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-metaclose/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 50,
+      "args": [
+        {
+          "width": "W",
+          "operand": "drive"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+»Metaclose« - gibt ein MetaDOS-Gerät wieder frei.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+50
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+Die Funktion gibt das Laufwerk <i>drive</i> wieder frei.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+Die Funktion liefert als Ergebnis einen Wert vom Typ int32_t
+zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+Diese Funktion steht nur bei installiertem <a href="/historical/de/metados/">MetaDOS</a> zur
+Verfügung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+<a href="/historical/de/laufwerksfunktionen/">Laufwerksfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+<a href="/historical/de/bindings-fur-metaclose/">Binding</a> &nbsp; <a href="/historical/de/metaopen/">Metaopen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+<br>&nbsp;
+<pre>move.w    drive,-(sp)  ; Offset 2
+move.w    #50,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,61 @@
+<!--
+{
+  "title": "Bindings für Psysctl",
+  "path": "gemdos/prozess/psysctl.ui",
+  "id": "Bindings_20f_C3_BCr_20Psysctl",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/psysctl/",
+      "label": "Psysctl"
+    },
+    {
+      "href": "/historical/de/psysctl/",
+      "label": "Psysctl"
+    },
+    {
+      "href": "/historical/de/pterm/",
+      "label": "Pterm"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Psysctl",
+  "description": "Bindings für Psysctl",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1614,
+  "parent": "psysctl"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psysctl.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/de/psysctl/">Psysctl</a> ( int32_t *name, uint32_t namelen, void *old,
+uint32_ *oldlenp, void *new, uint32_t newlen );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    newlen,-(sp)   ; Offset 22
+pea       new,-(sp)      ; Offset 18
+pea       oldlenp,-(sp)  ; Offset 14
+pea       old,-(sp)      ; Offset 10
+move.l    namelen,-(sp)  ; Offset 6
+pea       name,-(sp)     ; Offset 2
+move.w    #350,-(sp)     ; Offset 0
+trap      #1             ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $1A(sp),sp     ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

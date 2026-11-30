@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "Cookie, BScn",
+  "path": "bios/cookie/description/BScn.ui",
+  "id": "Cookie_2C_20BScn",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/cookie-and-xbra-list/",
+      "label": "Cookie and XBRA list"
+    },
+    {
+      "href": "/historical/en/cookie-blow/",
+      "label": "Cookie, BLOW"
+    },
+    {
+      "href": "/historical/en/cookie-bsim/",
+      "label": "Cookie, BSIM"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Cookie and XBRA list",
+  "description": "Cookie, BScn",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 79,
+  "parent": "cookie-and-xbra-list"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/BScn.ui -->
+<p><b>BACKSCAN - ST-Low-Screen-Copy</b>
+</p>
+<p>BACKSCAN installiert sich in diversen Systemvektoren uns setzt
+einen Cookie.
+</p>
+<p>Der Cookie 'BScn' enthält als Wert einen Zeiger auf folgende
+Struktur:
+</p>
+<pre>Offset    <a href="/historical/en/cbdraw/#Size">Size</a>      Inhalt
+ +0       int8_t    Versionsnummer (current: 2)
+ +1       int8_t    Releasenummer  (current: 3)
+ +2       int8_t    Backscan-Switch; =0 Routine aktiv, !=0 disabled
+ +3       int8_t    Reserviert, NICHT VERÄNDERN!!!
+ +4       int16_t   Anzahl der Zeilen pro 5ms, Obergrenzwert aus dem ACC
+                    nicht überschreiten! max. 200, aber wohl nur auf einem
+                    060er
+ +6       int32_t   Adresse einer Testroutine, die einen relativen
+                    Testwert in D0.l zurückliefert; der Wert gibt an,
+                    wieviel 'Zeit' der CPU zwischen zwei Kopiervorgängen
+                    verbleibt. ACHTUNG! Der Wert schwankt
+</pre>
+<!-- END_TOS.HYP -->
+</template>

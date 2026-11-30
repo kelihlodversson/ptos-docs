@@ -1,0 +1,306 @@
+<!--
+{
+  "title": "Fopen",
+  "path": "gemdos/file/fopen.ui",
+  "id": "Fopen",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-fmidipipe/",
+      "label": "Bindings for Fmidipipe"
+    },
+    {
+      "href": "/historical/en/bindings-for-fopen/",
+      "label": "Bindings for Fopen"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Open a given file.",
+  "prototype": "int32_t Fopen ( const int8_t *fname, int16_t mode );",
+  "operation": "Open a given file.",
+  "function": true,
+  "order": 1477,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fopen/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 61,
+      "args": [
+        {
+          "width": "L",
+          "operand": "fname"
+        },
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fopen.ui -->
+»File open« - Open a given file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fopen.ui -->
+61
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fopen.ui -->
+The GEMDOS routine Fopen serves for opening specified files.
+The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fname</td>
+<td> Name of file to be opened
+</td></tr>
+
+<tr><td class="historical-nowrap">mode</td>
+<td> Mode, as bit-vector:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0..2</td>
+<td> = <b>Access mode</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Read only
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Write only
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Read and write
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-3</td>
+<td> = Reserved (to be set to 0)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-4..6</td>
+<td> = Sharing-Modus
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-7</td>
+<td> = Inheritance flag
+
+</td></tr>
+</tbody></table></div>
+
+<br>The bits 3..7 are only available with a GEMDOS that offers file
+locking extensions (test for _FLK cookie). The inheritance flag
+determines whether a child started by a process inherits any open file
+handles and has the same access as the parent. If this flag is set
+then a child has to reopen any files it wishes to use and must face
+the same sharing restrictions that other processes must share. The
+sharing mode determines the way other processes may access the file
+once it has been opened. The following apply:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Sharing</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Compatibility mode (will be used by those programs that do not
+know about network extensions). If the file's read-only bit is set
+then this is the same as deny writing; otherwise it is the same as
+deny reading/writing.
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Reading and writing denied (the file may not be opened a second
+time)
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> Writing denied (the file may only be reopened for reading)
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> Reading denied (the file may only be reopened for writing)
+</td></tr>
+
+<tr><td class="historical-nowrap">4</td>
+<td> Everything is allowed
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Warning:</b> The file locking may be implemented in an
+advisory manner, i.e. it may be possible to access segments despite
+the presence of a lock. Programs that support file locking should
+therefore set their own lock <i>before</i> making an access and
+release it again immediately <i>after</i> the access. In this way one
+can guarantee that possible locks set by others will be respected.
+<br>&nbsp;
+<br>In MiNT and <a href="/historical/en/magic/">MagiC</a> there are in addition the following modes
+available:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">mode</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0x080</td>
+<td> Reserved for MiNT
+</td></tr>
+
+<tr><td class="historical-nowrap">0x100</td>
+<td> Do not block file for I/O
+</td></tr>
+
+<tr><td class="historical-nowrap">0x200</td>
+<td> Create file, if this does not exist
+</td></tr>
+
+<tr><td class="historical-nowrap">0x400</td>
+<td> Set existing file to zero length
+</td></tr>
+
+<tr><td class="historical-nowrap">0x800</td>
+<td> Do not open existing file
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> For some devices, standard channel numbers already
+exist, so that it is not necessary to call Fopen. In detail:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Channel</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Keyboard (stdin:)
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Screen (stdout:)
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> Serial port (stdaux:)
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> Parallel port (stdprn:)
+
+</td></tr>
+</tbody></table></div>
+
+<br>According to Atari the standard channel numbers 4 and 5 are
+reserved, so that normal channel numbers for files only start at 6.
+<br>&nbsp;
+<br>In addition it is also possible to open the following
+character-oriented devices:
+<br>&nbsp;
+<ul>
+<li> PRN: (parallel port, -3)
+</li>
+<li> AUX: (serial port, -2)
+</li>
+<li> CON: (console, -1)
+</li>
+</ul>
+
+<br>Symbolic links are automatically dereferenced by this function,
+i.e. if the file already exists as a symbolic link, the file
+referenced from it will be opened or, depending on the mode, truncated
+to zero length.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fopen.ui -->
+The function returns the corresponding file handle in the lower
+WORD of the positive LONG, or a negative error-message.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fopen.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fopen.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fopen.ui -->
+<a href="/historical/en/bindings-for-fopen/">Binding</a> &nbsp; <a href="/historical/en/fcreate/">Fcreate</a> &nbsp; <a href="/historical/en/the-input-output-channels-of-the-bios/">The BIOS input/output channels</a> &nbsp; <a href="/historical/en/fcntl/#F_SETLK">F_SETLK</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fopen.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)   ; Offset 6
+pea       fname        ; Offset 2
+move.w    #61,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fopen.ui -->
+Handle%=Gemdos(&H3D,L:fname%,W:mode%)
+<!-- END_TOS.HYP -->
+</template>

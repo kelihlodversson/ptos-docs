@@ -1,0 +1,167 @@
+<!--
+{
+  "title": "Fgetchar",
+  "path": "gemdos/file/fgetchar.ui",
+  "id": "Fgetchar",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dateifunktionen/",
+      "label": "Dateifunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-ffstat64/",
+      "label": "Bindings für Ffstat64"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fgetchar/",
+      "label": "Bindings für Fgetchar"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Dateifunktionen",
+  "description": "Zeichen aus einer Datei lesen.",
+  "prototype": "int32_t Fgetchar ( int16_t fh, int16_t mode );",
+  "operation": "Zeichen aus einer Datei lesen.",
+  "function": true,
+  "order": 1465,
+  "parent": "dateifunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-fgetchar/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 263,
+      "args": [
+        {
+          "width": "W",
+          "operand": "fh"
+        },
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetchar.ui -->
+»Fgetchar« - Zeichen aus einer Datei lesen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetchar.ui -->
+263
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetchar.ui -->
+Die Funktion liest ein Zeichen aus der Datei mit der Handle
+<i>fh</i>. Der Parameter <i>mode</i> ist nur dann von Interesse,
+wenn die geöffnete Datei ein (Pseudo-)Terminal ist. Für diesen Fall
+gelten die folgenden Werte:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">mode</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> <b>Raw-Mode</b>
+<br>keine Auswertung von Kontrollzeichen.
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> <b>Cooked-Mode</b>
+<br>spezielle Kontrollzeichen (Control-C, Control-Z) werden gesucht
+und ggfs. interpretiert. Das selbe gilt für die Flußkontrolle
+(Control-S, Control-Q).
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> <b>Echo-Mode</b>
+<br>Gelesene Zeichen werden auf dem Terminal ausgegeben.
+
+</td></tr>
+</tbody></table></div>
+
+<br>Der ASCII-Wert des gelesenen Zeichens wird im Low-Byte des
+Funktionsergebnisses abgelegt. Für den Fall, daß die Datei ein
+(Pseudo-)Terminal ist, werden Scan-Code und Shift-Status wie bei
+<a href="/historical/de/bconin/">Bconin</a> zurückgeliefert.
+<br>&nbsp;
+<br>Die einzelnen Modi von <i>mode</i> können natürlich auch
+durch eine ODER-Operation verknüpft werden.
+<br>&nbsp;
+<br><b>Achtung:</b> Diese Funktion ist optional, daher darf ein
+Aufruf mit <a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> beantwortet werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetchar.ui -->
+Die Funktion kann folgende Rückgabewerte liefern:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&gt;= 0 :</td>
+<td> kein Fehler, sondern das gelesene Zeichen.
+</td></tr>
+
+<tr><td class="historical-nowrap">0xff1a :</td>
+<td> End-of-File (EOF) wurde erkannt.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#EBADF">EBADF</a> :</td>
+<td> ungültiges Datei-Handle.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetchar.ui -->
+Seit der ersten in MultiTOS integrierten MiNT Version 1.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetchar.ui -->
+<a href="/historical/de/dateifunktionen/">Dateifunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetchar.ui -->
+<a href="/historical/de/bindings-fur-fgetchar/">Binding</a> &nbsp; <a href="/historical/de/bconin/">Bconin</a> &nbsp; <a href="/historical/de/cconin/">Cconin</a> &nbsp; <a href="/historical/de/cauxin/">Cauxin</a> &nbsp; <a href="/historical/de/fputchar/">Fputchar</a> &nbsp; <a href="/historical/de/fread/">Fread</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetchar.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)   ; Offset 4
+move.w    fh,-(sp)     ; Offset 2
+move.w    #263,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

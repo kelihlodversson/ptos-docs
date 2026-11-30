@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "Pause",
+  "path": "gemdos/prozess/pause.ui",
+  "id": "Pause",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-pause/",
+      "label": "Bindings für Pause"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "Prozess bis zum Eintreffen eines Signals suspendieren.",
+  "prototype": "void Pause ( void );",
+  "operation": "Prozess bis zum Eintreffen eines Signals\nsuspendieren.",
+  "function": true,
+  "order": 1535,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-pause/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 289,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+»Pause« - Prozess bis zum Eintreffen eines Signals
+suspendieren.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+289
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+Die Funktion suspendiert den aufrufenden Prozeß, bis ein
+Signal für diesen eintrifft. Wenn für dieses Signal ein
+Signal-Handler mittels <a href="/historical/de/psignal/">Psignal</a> installiert worden ist, wird der
+Handler aufgerufen, bevor die Funktion Pause zurückkehrt.
+<br>&nbsp;
+<br>Die Funktion wird nicht zurückkehren, wenn der Signal-Handler
+einen nicht lokalen Sprung (per longjump) ausführt, oder das Programm
+beendet wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+Die Funktion hat kein direktes Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+Seit der ersten in MultiTOS integrierten MiNT Version 1.04 und
+<a href="/historical/de/magic/">MagiC</a> ab Version 4.50.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+<a href="/historical/de/bindings-fur-pause/">Binding</a> &nbsp; <a href="/historical/de/psigblock/">Psigblock</a> &nbsp; <a href="/historical/de/psignal/">Psignal</a> &nbsp; <a href="/historical/de/psigpause/">Psigpause</a> &nbsp; <a href="/historical/de/psigsetmask/">Psigsetmask</a> &nbsp;
+<a href="/historical/de/signale/">Signale</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+<br>&nbsp;
+<pre>move.w    #289,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

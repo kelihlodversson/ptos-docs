@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "Bindings for Psemaphore",
+  "path": "gemdos/prozess/psemapho.ui",
+  "id": "Bindings_20for_20Psemaphore",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/psemaphore/",
+      "label": "Psemaphore"
+    },
+    {
+      "href": "/historical/en/psemaphore/",
+      "label": "Psemaphore"
+    },
+    {
+      "href": "/historical/en/psetauid/",
+      "label": "Psetauid"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Psemaphore",
+  "description": "Bindings for Psemaphore",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1574,
+  "parent": "psemaphore"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psemapho.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/en/psemaphore/">Psemaphore</a> ( int16_t mode, int32_t id, int32_t timeout
+);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    timeout,-(sp)  ; Offset 8
+move.l    id,-(sp)       ; Offset 4
+move.w    mode,-(sp)     ; Offset 2
+move.w    #308,-(sp)     ; Offset 0
+trap      #1             ; <a href="/historical/en/gemdos/">GEMDOS</a>
+lea       $C(sp),sp      ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

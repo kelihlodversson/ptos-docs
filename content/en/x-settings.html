@@ -1,0 +1,157 @@
+<!--
+{
+  "title": "x_settings",
+  "path": "gem/aes/geneva_/x_settings.ui",
+  "id": "x_settings",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/geneva-library/",
+      "label": "Geneva library"
+    },
+    {
+      "href": "/historical/en/bindings-for-x-realloc/",
+      "label": "Bindings for x_realloc"
+    },
+    {
+      "href": "/historical/en/bindings-for-x-settings/",
+      "label": "Bindings for x_settings"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Geneva library",
+  "description": "Get or set Geneva's internal settings.",
+  "prototype": "int16_t x_settings ( int16_t getset, int16_t length, SETTINGS\n*user );",
+  "operation": "Get or set Geneva's internal settings.",
+  "function": true,
+  "order": 2857,
+  "parent": "geneva-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-x-settings/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_settings.ui -->
+»Geneva settings« - Get or set Geneva's internal settings.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_settings.ui -->
+29056
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_settings.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">getset</td>
+<td> 0 = Get, 1 = Set, -1 = Reset
+</td></tr>
+
+<tr><td class="historical-nowrap">length</td>
+<td> length of bytes to get or set
+</td></tr>
+
+<tr><td class="historical-nowrap">user</td>
+<td> Points to <a href="/historical/en/settings/">SETTINGS</a> to get or set, or NULL
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>0: Get</b>
+<br>Read length bytes (or the maximum length of the <a href="/historical/en/settings/">SETTINGS</a>
+structure.) Setting length to a negative number will read the whole
+structure, though this is not recommended since future versions may
+expand the <a href="/historical/en/settings/">SETTINGS</a> structure.
+<br>&nbsp;
+<br>Example:
+<br>&nbsp;
+<pre><a href="/historical/en/settings/">SETTINGS</a> set;
+x_settings ( 0, sizeof(set), &amp;set );
+</pre>
+<br><b>1: Set</b>
+<br>Set length bytes (or the maximum length of the <a href="/historical/en/settings/">SETTINGS</a>
+structure.) Setting length to a negative number will set the whole
+structure, though this is not recommended since future versions may
+expand the <a href="/historical/en/settings/">SETTINGS</a> structure. The contents of user are not modified.
+<br>&nbsp;
+<br>Example: Temporarily disable pulldowns:
+<br>&nbsp;
+<pre><a href="/historical/en/settings/">SETTINGS</a> set;
+x_settings ( 0, sizeof(set), &amp;set ); /* get current        */
+set.pulldown = 0;
+x_settings ( 1, sizeof(set), &amp;set ); /* turn off           */
+...                                  /* do some stuff here */
+set.pulldown = 1;
+x_settings ( 1, sizeof(set), &amp;set ); /* turn back on       */
+</pre>
+<br><b> -1: Reset</b>
+<br>Reset length bytes of the settings to their default values. If
+length is less than zero, all of the settings will be reset. The user
+parameter can be NULL, since it is not used.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_settings.ui -->
+The function always returns 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_settings.ui -->
+The function is only available under Geneva.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_settings.ui -->
+<a href="/historical/en/geneva-library/">Geneva library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_settings.ui -->
+<a href="/historical/en/bindings-for-x-settings/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_settings.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/x-settings/">x_settings</a> ( int16_t getset, int16_t length, <a href="/historical/en/settings/">SETTINGS</a>
+*user )
+{
+   int_in[0] = getset;
+   int_in[1] = length;
+   addr_in[0] = user;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(29056);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

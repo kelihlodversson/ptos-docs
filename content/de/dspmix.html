@@ -1,0 +1,156 @@
+<!--
+{
+  "title": "dspmix",
+  "path": "xbios/startrac/dspmix.ui",
+  "id": "dspmix",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-mix/",
+      "label": "Bindings für mix"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dspmix/",
+      "label": "Bindings für dspmix"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "mixt bzw. verzahnt Stereokanäle",
+  "prototype": "int32_t xbios ( 500, 101, int16_t channels, int32_t startadr,\nint32_t len, int32_t zieladr );",
+  "operation": "mixt bzw. verzahnt Stereokanäle",
+  "function": true,
+  "order": 1215,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dspmix/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#101"
+        },
+        {
+          "width": "W",
+          "operand": "channels"
+        },
+        {
+          "width": "L",
+          "operand": "startdar"
+        },
+        {
+          "width": "L",
+          "operand": "len"
+        },
+        {
+          "width": "L",
+          "operand": "zieladr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmix.ui -->
+»dspmix« - mixt bzw. verzahnt Stereokanäle
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmix.ui -->
+500, 101
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmix.ui -->
+Mixt bzw. verzahnt Stereokanäle (4, 8 oder 16 Tracks) zu
+Falcon-kompatiblen 128Bit-Wörtern
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>channels</i></td>
+<td> 4, 8 oder 16 Tracks
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>startradr</i></td>
+<td> Startadresse der zu mischenden Tracks
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>len</i></td>
+<td> Länge eines Stereotracks
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>zieladr</i></td>
+<td> Startadresse für den gemischten Stereotrack
+
+</td></tr>
+</tbody></table></div>
+
+<br>Die zu mischenden Tracks stehen im Speicher als Stereospuren
+hintereinander Die Volwert-Tabelle beinhaltet die Lautstärken für
+die einzelnen Kanäle im Bereich 0-200:
+<br>&nbsp;&nbsp;0 = mute
+<br>&nbsp;50 = halbe Lautstärke
+<br>100 = original Lautstärke
+<br>200 = doppelte Lautstärke
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmix.ui -->
+0 - kein Fehler
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmix.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmix.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmix.ui -->
+<a href="/historical/de/bindings-fur-dspmix/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmix.ui -->
+<br>&nbsp;
+<pre>move.l    zieladr,-(sp)    ; Offset 14
+move.l    len,-(sp)        ; Offset 10
+move.l    startdar,-(sp)   ; Offset 6
+move.w    channels,-(sp)   ; Offset 4
+move.w    #101,-(sp)       ; Offset 2
+move.w    #500,-(sp)       ; Offset 0
+trap      #14              ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       18(sp),sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

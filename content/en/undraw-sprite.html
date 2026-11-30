@@ -1,0 +1,92 @@
+<!--
+{
+  "title": "Undraw sprite",
+  "path": "linea/udrsprit.ui",
+  "id": "Undraw_20sprite",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/en/bindings-for-transform-mouse/",
+      "label": "Bindings for transform_mouse"
+    },
+    {
+      "href": "/historical/en/bindings-for-undraw-sprite/",
+      "label": "Bindings for undraw_sprite"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Line-A",
+  "description": "»Undraw sprite«",
+  "prototype": "See 'Bindings for undraw_sprite'",
+  "operation": "»Undraw sprite«",
+  "function": true,
+  "order": 3873,
+  "parent": "line-a",
+  "bindings": {
+    "href": "/historical/en/bindings-for-undraw-sprite/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+»Undraw sprite«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A number:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+$A00C
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+This Line-A function deletes a sprite and restores the screen.
+The function must be passed the same sprite-save block that was also
+passed to <a href="/historical/en/draw-sprite/">Draw sprite</a> and in which <a href="/historical/en/draw-sprite/">Draw sprite</a> saves the screen under
+the sprite. The register A6 is destroyed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+<a href="/historical/en/bindings-for-undraw-sprite/">Binding</a> &nbsp; <a href="/historical/en/transform-mouse/">Transform mouse</a> &nbsp; <a href="/historical/en/draw-sprite/">Draw sprite</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+<br>&nbsp;
+<pre>movem.l   D0-D2/A0-A2/A6,-(A7) ; Save registers
+move.l    ssb,A2               ; Sprite-save block to A2
+dc.w      $A00C                ; <a href="/historical/en/line-a/">Line-A</a> opcode
+movem.l   (A7)+,D0-D2/A0-A2/A6 ; Restore registers
+</pre>
+<!-- END_TOS.HYP -->
+</template>

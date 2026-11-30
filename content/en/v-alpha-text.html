@@ -1,0 +1,225 @@
+<!--
+{
+  "title": "v_alpha_text",
+  "path": "gem/vdi/escape/text/v_alpha_text.ui",
+  "id": "v_alpha_text",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/text-functions/",
+      "label": "Text functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-vq-curaddress/",
+      "label": "Bindings for vq_curaddress"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-alpha-text/",
+      "label": "Bindings for v_alpha_text"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Text functions",
+  "description": "Output a line of alpha text in text mode to a printer or metafile.",
+  "prototype": "void v_alpha_text ( int16_t handle, int8_t *string );",
+  "operation": "Output a line of alpha text in text\nmode to a printer or metafile.",
+  "function": true,
+  "order": 2344,
+  "parent": "text-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/text/v_alpha_text.ui -->
+»Output alpha text« - Output a line of alpha text in text
+mode to a printer or metafile.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/text/v_alpha_text.ui -->
+5 (Escape 25)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/text/v_alpha_text.ui -->
+The call v_alpha_text outputs a line of alpha text in text mode
+to a printer (or metafile) at the current position of the printhead.
+The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">string</td>
+<td> Address of text string (NULL-termminated)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The output is <i>not</i> made in graphic mode.
+Two special BYTE codes may be embedded in the text for control
+functions that are standardized for all printers ('DC2' corresponds to
+ASCII 18):
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Code</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 0</td>
+<td> Enable bold print
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 1</td>
+<td> Disable bold print
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 2</td>
+<td> Enable italic print
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 3</td>
+<td> Disable italic print
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 4</td>
+<td> Enable underlining
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 5</td>
+<td> Disable underlining
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 6</td>
+<td> Enable superscript
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 7</td>
+<td> Disable superscript
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 8</td>
+<td> Enable subscript
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 9</td>
+<td> Disable subscript
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 A</td>
+<td> Enable NLQ mode
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 B</td>
+<td> Disable NLQ mode
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 C</td>
+<td> Enable wide printing
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 D</td>
+<td> Disable wide printing
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 E</td>
+<td> Enable light printing
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 F</td>
+<td> Disable light printing
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 G</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 V</td>
+<td> Reserved, will be ignored
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 W</td>
+<td> Switch to pica printing (10 cpi)
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 X</td>
+<td> Switch to elite printing (12 cpi)
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 Y</td>
+<td> Toggle compressed printing
+</td></tr>
+
+<tr><td class="historical-nowrap">DC2 Z</td>
+<td> Toggle proportional printing
+
+</td></tr>
+</tbody></table></div>
+
+<br>In addition, form-feed with the ASCII value 12 is supported.
+Under PC-GEM, graphics can be taken into account as well; the
+syntax in this case is:
+<br>&nbsp;
+<br>(ESC)(ESC)<a href="/historical/en/gem/">GEM</a>,x,y,w,h,C:\pathname\filename.img
+<br>&nbsp;
+<br>The parameters <i>x, y, w</i> and <i>h</i> for this are to be
+given in character units relative to the current cursor position.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/text/v_alpha_text.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/text/v_alpha_text.ui -->
+Supported by all printer and metafile drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/text/v_alpha_text.ui -->
+<a href="/historical/en/text-functions/">Text functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/text/v_alpha_text.ui -->
+<a href="/historical/en/bindings-for-v-alpha-text/">Binding</a> &nbsp; <a href="/historical/en/the-out-file-format/">OUT file format</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

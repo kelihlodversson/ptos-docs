@@ -1,0 +1,107 @@
+<!--
+{
+  "title": "Fchdir",
+  "path": "gemdos/file/fchdir.ui",
+  "id": "Fchdir",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dateifunktionen/",
+      "label": "Dateifunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fattrib/",
+      "label": "Bindings für Fattrib"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fchdir/",
+      "label": "Bindings für Fchdir"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Dateifunktionen",
+  "description": "Set the current directory from a file descriptor.",
+  "prototype": "int32_t Fchdir ( int16_t handle );",
+  "operation": "Set the current directory from a file\ndescriptor.",
+  "function": true,
+  "order": 1433,
+  "parent": "dateifunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-fchdir/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 385,
+      "args": [
+        {
+          "width": "W",
+          "operand": "handle"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchdir.ui -->
+»Set directory« - Set the current directory from a file
+descriptor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchdir.ui -->
+385
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchdir.ui -->
+The GEMDOS routine Fchdir sets the current directory for the
+current process from a directory with the ID <i>handle</i>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchdir.ui -->
+<a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a> = Alles OK oder negative <a href="/historical/de/gemdos/">GEMDOS</a>-Fehlernummer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchdir.ui -->
+Sie steht ab FreeMiNT 1.17 zur Verfügung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchdir.ui -->
+<a href="/historical/de/dateifunktionen/">Dateifunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchdir.ui -->
+<br>&nbsp;
+<pre>move.w    handle,-(sp) ; Offset 2
+move.w    #385,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchdir.ui -->
+Fehler%=Gemdos(&H181,W:handle%)
+<!-- END_TOS.HYP -->
+</template>

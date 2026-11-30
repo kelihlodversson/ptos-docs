@@ -1,0 +1,190 @@
+<!--
+{
+  "title": "CacheCtrl",
+  "path": "xbios/spezial/cachectr.ui",
+  "id": "CacheCtrl",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/special-commands/",
+      "label": "Special commands"
+    },
+    {
+      "href": "/historical/en/bindings-for-blitmode/",
+      "label": "Bindings for Blitmode"
+    },
+    {
+      "href": "/historical/en/bindings-for-cachectrl/",
+      "label": "Bindings for CacheCtrl"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Special commands",
+  "description": "CPU cache management",
+  "prototype": "int32_t CacheCtrl( int16_t OpCode, int16_t Param );",
+  "operation": "CPU cache management",
+  "function": true,
+  "order": 1329,
+  "parent": "special-commands",
+  "bindings": {
+    "href": "/historical/en/bindings-for-cachectrl/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 160,
+      "args": [
+        {
+          "width": "W",
+          "operand": "OpCode"
+        },
+        {
+          "width": "W",
+          "operand": "Param"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/cachectr.ui -->
+»CacheCtrl« - CPU cache management
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/cachectr.ui -->
+160
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/cachectr.ui -->
+The XBIOS routine CacheCtrl serves for the management of the
+CPU cache.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">OpCode</td>
+  <td>Description</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>Return 0 to check that function is implemented</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>Flush data cache</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>Flush instruction cache</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>Flush data and instruction cache</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>Inquire data cache mode</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td>Activation/deactivation of the data cache</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;&nbsp;</td>
+  <td><i>Param</i>= 0, switch off</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;&nbsp;</td>
+  <td><i>Param</i>= 1, switch on</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;&nbsp;</td>
+  <td>Write-back of the caches if necessary</td>
+</tr>
+<tr>
+  <td class="historical-align-center">6</td>
+  <td>Inquire instruction cache mode</td>
+</tr>
+<tr>
+  <td class="historical-align-center">7</td>
+  <td>Activation/deactivation of the command cache</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;&nbsp;</td>
+  <td><i>Param</i>= 0, switch off</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;&nbsp;</td>
+  <td><i>Param</i>= 1, switch on</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;&nbsp;</td>
+  <td>Write-back of the caches if necessary</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b>
+<br>Under the CT60 XBIOS, OpCode 5/7 has the same effect :
+<br><i>Param</i>: 0 = disable all caches.
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 = enable all caches.
+<br>All caches are: Data cache, store buffer, branch cache,
+instruction cache.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/cachectr.ui -->
+If successful the function returns the value 0, or <a href="/historical/en/bios-error-messages/#EBADRQ">EBADRQ</a> when
+a value larger than seven is passed for <i>OpCode.</i>
+<br>&nbsp;
+<br>As an alternative the driver "CPU Cache Control Driver
+v1.10" by Robert Federle and Thomas Tempelmann is available for
+other computers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/cachectr.ui -->
+The function ist available on the Milan from TOS 4.06, in
+CT60 XBIOS as of Version v0.98a.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/cachectr.ui -->
+<a href="/historical/en/special-commands/">Special commands</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See Also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/cachectr.ui -->
+<a href="/historical/en/bindings-for-cachectrl/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/cachectr.ui -->
+<br>&nbsp;
+<pre>move.w    Param,-(sp)  ; Offset 4
+move.w    OpCode,-(sp) ; Offset 2
+move.w    #160,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

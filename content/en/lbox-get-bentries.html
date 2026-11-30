@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "lbox_get_bentries",
+  "path": "gem/aes/lbox_/lbox_get_bentries.ui",
+  "id": "lbox_get_bentries",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/list-boxes/",
+      "label": "List boxes"
+    },
+    {
+      "href": "/historical/en/bindings-for-lbox-get-avis/",
+      "label": "Bindings for lbox_get_avis"
+    },
+    {
+      "href": "/historical/en/bindings-for-lbox-get-bentries/",
+      "label": "Bindings for lbox_get_bentries"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "List boxes",
+  "description": "Obtain number of entries (slider B).",
+  "prototype": "int16_t lbox_get_bentries ( LIST_BOX *box );",
+  "operation": "Obtain number of\nentries (slider B).",
+  "function": true,
+  "order": 2924,
+  "parent": "list-boxes",
+  "bindings": {
+    "href": "/historical/en/bindings-for-lbox-get-bentries/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_bentries.ui -->
+»List box get number of entries, Slider B« - Obtain number of
+entries (slider B).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_bentries.ui -->
+174 (sub-opcode 11)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_bentries.ui -->
+The call lbox_get_bentries returns the number of entries in the
+list for slider B. The following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>Pointer to the list box structure</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_bentries.ui -->
+This function returns the number of items for slider B.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_bentries.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_bentries.ui -->
+<a href="/historical/en/list-boxes/">List boxes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_bentries.ui -->
+<a href="/historical/en/bindings-for-lbox-get-bentries/">Binding</a> &nbsp; <a href="/historical/en/lbox-free-items/">lbox_free_items</a> &nbsp; <a href="/historical/en/lbox-delete/">lbox_delete</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_bentries.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/lbox-get-bentries/">lbox_get_bentries</a> ( <a href="/historical/en/list-box/">LIST_BOX</a> *box )
+{
+   addr_in[0] = box;
+   int_in[0]  = 11;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (174);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

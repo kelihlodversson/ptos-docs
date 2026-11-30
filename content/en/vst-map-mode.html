@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "vst_map_mode",
+  "path": "gem/vdi/attribut/text/vst_map_mode.ui",
+  "id": "vst_map_mode",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/superior-attributes/",
+      "label": "Superior attributes"
+    },
+    {
+      "href": "/historical/en/bindings-for-vst-kern/",
+      "label": "Bindings for vst_kern"
+    },
+    {
+      "href": "/historical/en/bindings-for-vst-map-mode/",
+      "label": "Bindings for vst_map_mode"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Superior attributes",
+  "description": "Set the type of font indexing (extended version of vst_charmap).",
+  "prototype": "int16_t vst_map_mode ( int16_t handle, int16_t mode );",
+  "operation": "Set the type of font indexing\n(extended version of vst_charmap).",
+  "function": true,
+  "order": 1969,
+  "parent": "superior-attributes"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_map_mode.ui -->
+»Set character mapping mode« - Set the type of font indexing
+(extended version of <a href="/historical/en/vst-charmap/">vst_charmap</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_map_mode.ui -->
+236
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_map_mode.ui -->
+The call vst_map_mode sets the type of font indexing, allowing
+choices between standard Atari ASCII interpretation of text strings,
+the Bitstream character indices or Unicode mapping. The following
+apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">mode</td>
+<td> <a href="/historical/en/the-pfontinfo-structure/#Mapping">Mapping</a> mode:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Direct mapping (WORD), i.e. no translation of the character
+index
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> ASCII mapping (byte-sized)
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Unicode mapping (WORD)
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> If you switch to direct mapping, the number of
+characters per font (<i>minADE</i> and <i>maxADE</i>/<a href="/historical/en/vqt-fontinfo/">vqt_fontinfo</a>)
+is changed to the number of really existing characters.
+<br>&nbsp;
+<br>If you select Unicode and if you want to determine whether a
+certain character exists, you should call <a href="/historical/en/vqt-width/">vqt_width</a>. If the index
+returned by <a href="/historical/en/vqt-width/">vqt_width</a> is -1, the character does not exist. Instead of
+<a href="/historical/en/vqt-width/">vqt_width</a> you can also call <a href="/historical/en/vqt-char-index/">vqt_char_index</a> and map the Unicode index
+into a direct index.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_map_mode.ui -->
+The function returns the selected mapping.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_map_mode.ui -->
+<a href="/historical/en/nvdi/">NVDI</a> 4.0
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_map_mode.ui -->
+<a href="/historical/en/text-attributes/">Text attributes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_map_mode.ui -->
+<a href="/historical/en/bindings-for-vst-map-mode/">Binding</a> &nbsp; <a href="/historical/en/vst-charmap/">vst_charmap</a> &nbsp; <a href="/historical/en/vqt-fontinfo/">vqt_fontinfo</a> &nbsp; <a href="/historical/en/ascii-table/">ASCII table</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

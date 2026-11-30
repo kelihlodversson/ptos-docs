@@ -1,0 +1,66 @@
+<!--
+{
+  "title": "Bindings für init_hplay",
+  "path": "xbios/startrac/init_hpl.ui",
+  "id": "Bindings_20f_C3_BCr_20init_hplay",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/init-hplay/",
+      "label": "init_hplay"
+    },
+    {
+      "href": "/historical/de/init-hplay/",
+      "label": "init_hplay"
+    },
+    {
+      "href": "/historical/de/init-ihplaymix/",
+      "label": "init_ihplaymix"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "init_hplay",
+  "description": "Bindings für init_hplay",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1244,
+  "parent": "init-hplay"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpl.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/de/xbios-trap/#xbios">xbios</a> ( 500, 125, int32_t startadr, int32_t len,
+int32_t sectors, int32_t seek, int16_t handle, int16_t fileart,
+int16_t step, int16_t mode, int16_t midi );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    midi,-(sp)      ; Offset 28
+move.w    mode,-(sp)      ; Offset 26
+move.w    step,-(sp)      ; Offset 24
+move.w    fileart,-(sp)   ; Offset 22
+move.w    handle,-(sp)    ; Offset 20
+move.l    seek,-(sp)      ; Offset 16
+move.l    sectors,-(sp)   ; Offset 12
+move.l    len,-(sp)       ; Offset 8
+move.l    startadr,-(sp)  ; Offset 4
+move.w    #125,-(sp)      ; Offset 2
+move.w    #500,-(sp)      ; Offset 0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       30(sp),sp       ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

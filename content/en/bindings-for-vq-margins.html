@@ -1,0 +1,163 @@
+<!--
+{
+  "title": "Bindings for vq_margins",
+  "path": "gem/vdi/escape/graphic/vq_margins.ui",
+  "id": "Bindings_20for_20vq_margins",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/special-graphic-functions/",
+      "label": "Special graphic functions"
+    },
+    {
+      "href": "/historical/en/vq-margins/",
+      "label": "vq_margins"
+    },
+    {
+      "href": "/historical/en/vq-page-name/",
+      "label": "vq_page_name"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Special graphic functions",
+  "description": "Bindings for vq_margins",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2199,
+  "parent": "special-graphic-functions"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_margins.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/historical/en/vq-margins/">vq_margins</a>( int16_t handle, int16_t *top_margin,
+int16_t *bottom_margin, int16_t *left_margin, int16_t *right_margin,
+int16_t *hdpi, int16_t *vdpi );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t  <a href="/historical/en/vq-margins/">vq_margins</a>( int16_t handle, int16_t *top_margin,
+                  int16_t *bottom_margin,
+                  int16_t *left_margin,
+                  int16_t *right_margin, int16_t *hdpi,
+                  int16_t *vdpi )
+{
+   <a href="/historical/en/vdi-bindings/#intout">intout</a>[0] = 0;
+
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0] = 5;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[5] = 2100;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/historical/en/vdi-bindings/#vdi">vdi</a> ();
+
+   *top_margin    = <a href="/historical/en/vdi-bindings/#intout">intout</a>[1];
+   *bottom_margin = <a href="/historical/en/vdi-bindings/#intout">intout</a>[2];
+   *left_margin   = <a href="/historical/en/vdi-bindings/#intout">intout</a>[3];
+   *right_margin  = <a href="/historical/en/vdi-bindings/#intout">intout</a>[4];
+   *hdpi          = <a href="/historical/en/vdi-bindings/#intout">intout</a>[5];
+   *vdpi          = <a href="/historical/en/vdi-bindings/#intout">intout</a>[6];
+
+  return ( <a href="/historical/en/vdi-bindings/#intout">intout</a>[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>5     # Function opcode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>7     # Entry in <a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+10</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[5]</td>
+  <td>2100  # Escape/Sub-opcode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[0]</td>
+  <td>Return Value</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>+2</td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[1]</td>
+  <td>top_margin</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>+4</td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[2]</td>
+  <td>bottom_margin</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>+6</td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[3]</td>
+  <td>left_margin</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>+8</td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[4]</td>
+  <td>right_margin</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>+10</td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[5]</td>
+  <td>hdpi</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>+12</td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[6]</td>
+  <td>vdpi</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

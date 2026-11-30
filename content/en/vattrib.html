@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "Vattrib",
+  "path": "xbios/centscrn/vattrib.ui",
+  "id": "Vattrib",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/centscreen-xbios-extension/",
+      "label": "CENTScreen XBIOS extension"
+    },
+    {
+      "href": "/historical/en/bindings-for-sizecomp/",
+      "label": "Bindings for SizeComp"
+    },
+    {
+      "href": "/historical/en/bindings-for-vattrib/",
+      "label": "Bindings for Vattrib"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "CENTScreen XBIOS extension",
+  "description": "Changes the attiributes of a video mode",
+  "prototype": "void Vattrib( VDO_PARAM *InParam, VDO_PARAM *OutParam );",
+  "operation": "Changes the attiributes of a video mode",
+  "function": true,
+  "order": 777,
+  "parent": "centscreen-xbios-extension",
+  "bindings": {
+    "href": "/historical/en/bindings-for-vattrib/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vattrib.ui -->
+»Vattrib« - Changes the attiributes of a video mode
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vattrib.ui -->
+67
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vattrib.ui -->
+This function allows you to change the parmeters of original
+video modes. It is possible to change only the set, eco, eco2 and virt
+flags, the virtual screen size and the screen saver waiting period.
+<br>&nbsp;
+<br>As the flag_set flag can be set only once for each resolution
+type, this function handles the previous mode deactivation. Of course,
+it is only useful for the former functions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vattrib.ui -->
+The <i>OutParam</i> is filled with the prameters really set.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vattrib.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vattrib.ui -->
+<a href="/historical/en/centscreen-xbios-extension/">CENTScreen XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vattrib.ui -->
+<a href="/historical/en/bindings-for-vattrib/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vattrib.ui -->
+<br>&nbsp;
+<pre>move.l    #OutParam,-(sp) ; Offset 6
+move.l    #InParam,-(sp)  ; Offset 2
+move.w    #67,-(sp)       ; Offset 0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       10(sp),sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,1457 @@
+<!--
+{
+  "title": "The system variables",
+  "path": "bios/sys_var_en.u",
+  "id": "The_20system_20variables",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/bios/",
+      "label": "BIOS"
+    },
+    {
+      "href": "/historical/en/hooking-into-the-reset-vector/",
+      "label": "Hooking into the reset vector"
+    },
+    {
+      "href": "/historical/en/system-variables-sorted-numerically/",
+      "label": "System variables, sorted numerically"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "BIOS",
+  "description": "The system variables",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3803,
+  "parent": "bios",
+  "sectionSources": [
+    [
+      "ptos",
+      "bdos/ssystem.c",
+      "pTOS width-specific address tables and access modes"
+    ],
+    [
+      "ptos",
+      "bdos/uaccess.c",
+      "pTOS permissions for system variable writes"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "SDK Ssystem binding and mode constants"
+    ]
+  ],
+  "sectionReplacesBody": true
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/sys_var_en.u -->
+<p>As the system variables and vectors represent the lowest level
+of the operating system, application programs should access these only
+when absolutely necessary. <b>Explicitly:</b>
+</p>
+<ul>
+<li> Do not alter any system variables that may not be altered.
+</li>
+<li> Do not use any system variables if a function of the operating
+system could be called instead (Example: <a href="/historical/en/mfpint/">Mfpint</a>).
+</li>
+</ul>
+
+<p>The following list contains all the TOS system variables:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Variable&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Address</td>
+<td> Description
+<br>&nbsp;
+<a id="UDO__autopath"></a>
+<a id="System_20variable_2C_20_autopath"></a>
+<a id="AUTO_20folder_2C_20Access_20path_20for"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_autopath&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4ca</td>
+<td> Pointer to the access path for the AUTO-folder (unused and not
+officially documented).
+<br>&nbsp;
+<a id="UDO__bootdev"></a>
+<a id="System_20variable_2C_20_bootdev"></a>
+<a id="Booting_20drive_2C_20Number_20of"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_bootdev&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x446</td>
+<td> Normally contains the number of the drive that was used for
+booting. In addition, this variable is also used during booting to
+select the boot-drive (but usually this only works when no hard disk
+driver is booted). So if one sets the variable to 1, has no
+boot-capable hard drive connected and executes a reset, booting will
+be from drive B!
+<br>&nbsp;
+<a id="UDO__bufl"></a>
+<a id="System_20variable_2C_20_bufl"></a>
+<a id="GEMDOS_20buffer_20lists"></a>
+<a id="Buffer_20lists_20of_20GEMDOS"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_bufl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4b2</td>
+<td> Two pointers to GEMDOS buffer lists.
+<br>&nbsp;
+<a id="UDO__cmdload"></a>
+<a id="System_20variable_2C_20_cmdload"></a>
+<a id="COMMAND.PRG_2C_20Launching_20of"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_cmdload&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x482</td>
+<td> If this register is non-0, an attempt is made to start the
+program COMMAND.PRG instead of <a href="/historical/en/gem/">GEM</a>. The register may be set by a
+program in an executable bootsector.
+<br>&nbsp;
+<a id="UDO__dskbufp"></a>
+<a id="System_20variable_2C_20_dskbufp"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_dskbufp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4c6</td>
+<td> Pointer to a 1024-byte buffer for reading and writing to floppy
+disks or hard drives (e.g. at boot-attempts). The pointer is also used
+by the <a href="/historical/en/vdi/">VDI</a>.
+<br>&nbsp;
+<a id="UDO__drvbits"></a>
+<a id="System_20variable_2C_20_drvbits"></a>
+<a id="Drives_20of_20the_20BIOS_2C_20Mounted"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_drvbits&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4c2</td>
+<td> Bit-table for the mounted drives of the BIOS. Valid are:
+<br>&nbsp;
+<br>Bit-0 = Drive A
+<br>Bit-1 = Drive B
+<br>Bit-2 = Drive C (etc.)
+<br>&nbsp;
+<br>In TOS 1.00 the variable is not cleared at a reset. Therefore
+custom drivers should clear the bits they have entered at a reset;
+otherwise it could happen that drive identifiers suddenly
+"disappear".
+<br>&nbsp;
+<a id="UDO__frclock"></a>
+<a id="System_20variable_2C_20_frclock"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_frclock&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x466</td>
+<td> Similar to _vbclock, with the difference that the count is not
+halted by vblsem.
+<br>&nbsp;
+<a id="UDO__fverify"></a>
+<a id="System_20variable_2C_20_fverify"></a>
+<a id="Verify_2C_20Perform_3F"></a>
+<a id="Verify_2C_20Switch_20on"></a>
+<a id="Verify_2C_20Switch_20off"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_fverify&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x444</td>
+<td> Determines whether the BIOS should perform a Verify via <a href="/historical/en/rwabs/">Rwabs</a>
+when writing to floppy disks, or not. Valid are:
+<br>&nbsp;
+<br>0 = No Verify
+<br>&nbsp;
+<br>Normally the Verify is switched on.
+<br>&nbsp;
+<a id="UDO__hz_200"></a>
+<a id="System_20variable_2C_20_hz_200"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_hz_200&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4ba</td>
+<td> Number of 200-Hz interrupts till now.
+<br>&nbsp;
+<a id="UDO__longframe"></a>
+<a id="System_20variable_2C_20_longframe"></a>
+<a id="Stackframes_20of_20CPU"></a>
+<a id="CPU_2C_20Stackframes_20of"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_longframe&nbsp;&nbsp;&nbsp;WORD 0x59e</td>
+<td> If this flag is <i>not</i> null, then a CPU with long
+stackframes (i.e. <i>not</i> a 68000 type) is installed. This value is
+of interest, for instance, if a routine is to be hooked into an
+exception vector, and the values to be examined are passed on the
+stack. If this variable has the value 0 than one will find the
+parameters at <b>offset 6</b>, otherwise at offset 8.
+<br>&nbsp;
+<a id="UDO__md"></a>
+<a id="System_20variable_2C_20_md"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x49e</td>
+<td> Not officially documented, and probably also unused.
+<br>&nbsp;
+<a id="UDO__membot"></a>
+<a id="System_20variable_2C_20_membot"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_membot&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x432</td>
+<td> Lower end of the free ST-compatible memory region under GEMDOS
+(i.e. the start of the original TPA). The variable is used by the
+BIOS function <a href="/historical/en/getmpb/">Getmpb</a>.
+<br>&nbsp;
+<a id="UDO__memtop"></a>
+<a id="System_20variable_2C_20_memtop"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_memtop&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x436</td>
+<td> Similar to _membot the end of the free ST-compatible memory
+region.
+<br>&nbsp;
+<a id="UDO__nflops"></a>
+<a id="System_20variable_2C_20_nflops"></a>
+<a id="Floppy_20disk_20drives_2C_20Number_20of"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_nflops&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x4a6</td>
+<td> Number of mounted floppy disk drives.
+<br>&nbsp;
+<a id="UDO__p_cookies"></a>
+<a id="System_20variable_2C_20_p_cookies"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_p_cookies&nbsp;&nbsp;&nbsp;LONG 0x5a0</td>
+<td> Pointer to the cookie jar.
+<br>&nbsp;
+<a id="UDO__prtabt"></a>
+<a id="System_20variable_2C_20_prtabt"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_prtabt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x4f0</td>
+<td> Flag for aborting the printing process due to a timeout. It is
+unused, however.
+<br>&nbsp;
+<a id="UDO__shell_p"></a>
+<a id="System_20variable_2C_20_shell_p"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_shell_p&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4f6</td>
+<td> This pointer is not used by the ROM, i.e. programs that use it
+themselves have to clear it in the case of a reset and at a program
+termination. Normally _shell_p is set by UNIX-like shells, and points
+to a routine that handles a command line. The address of the character
+string is passed on the stack (4(sp)), the return of the operation
+will lie in register D0.
+<br>&nbsp;
+<a id="UDO__sysbase"></a>
+<a id="System_20variable_2C_20_sysbase"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_sysbase&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4f2</td>
+<td> Points to a <a href="/historical/en/osheader/">OSHEADER</a> structure.
+<br>&nbsp;
+<a id="UDO__timr_ms"></a>
+<a id="System_20variable_2C_20_timr_ms"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_timr_ms&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x442</td>
+<td> Time in milliseconds that normally passes between two ticks of
+the system timer. This value is also returned by the BIOS function
+<a href="/historical/en/tickcal/">Tickcal</a>.
+<br>&nbsp;
+<a id="UDO__v_bas_ad"></a>
+<a id="System_20variable_2C_20_v_bas_ad"></a>
+<a id="Logical_20screen_20memory_2C_20Start_20of"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_v_bas_ad&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x44e</td>
+<td> Pointer to the start address of the logical screen memory,
+which on an ST has to be aligned at a 256-byte boundary. With an STE
+and TT this is a 2- or 8-byte boundary respectively. This value is
+returned by <a href="/historical/en/logbase/">Logbase</a>.
+<br>&nbsp;
+<a id="UDO__vbl_list"></a>
+<a id="System_20variable_2C_20_vbl_list"></a>
+<a id="Vertical_20Blank_20Routines"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_vbl_list&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4ce</td>
+<td> List of the initial vertical blank routines. One should always
+access only via _vblqueue.
+<br>&nbsp;
+<a id="UDO__vbclock"></a>
+<a id="System_20variable_2C_20_vbclock"></a>
+<a id="Vertical_20blanks_2C_20Number_20of"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_vbclock&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x462</td>
+<td> Number of vertical blanks processed since the last reset.
+<br>&nbsp;
+<a id="UDO__vblqueue"></a>
+<a id="System_20variable_2C_20_vblqueue"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_vblqueue&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x456</td>
+<td> Pointer to the list of pointers to the deferred vertical blank
+handlers.
+<br>&nbsp;
+<a id="bell_hook"></a>
+<a id="System_20variable_2C_20bell_hook"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">bell_hook&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x5ac</td>
+<td> Pointer to a routine for the output of the ping-sound (system
+bell). The BIOS looks after the querying of the flag automatically
+in con_term and calls this routine only when the bell should really be
+sounded. The routine is called in supervisor-mode and terminated via
+RTS; it may alter the registers D0-D2 and A0-A2. BIOS calls from
+"within" the routine are permitted (from TOS 1.06 on,
+from KAOS 1.4.2 on).
+<br>&nbsp;
+<a id="colorptr"></a>
+<a id="System_20variable_2C_20colorptr"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">colorptr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x45a</td>
+<td> Pointer to a colour palette, which is loaded into the ST
+hardware colour registers (from address 0xffff8240 onwards) at the
+next vertical blank. This prevens an unattractive flickering on the
+screen. If there is a null in colorptr, then nothing happns. After the
+transfer of the colour values the pointer is cleared.
+<br>&nbsp;
+<a id="con_state"></a>
+<a id="System_20variable_2C_20con_state"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">con_state&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4a8</td>
+<td> Internal pointer for screen output routines (not officially
+documented).
+<br>&nbsp;
+<a id="conterm"></a>
+<a id="System_20variable_2C_20conterm"></a>
+<a id="CON:_2C_20Attribute_20bits_20of_20the_20device"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">conterm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BYTE 0x484</td>
+<td> Attribute bits for the BIOS device "CON:". Valid
+are:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0 =</td>
+<td> Key-click on/off
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-1 =</td>
+<td> Key-repeat on/off
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-2 =</td>
+<td> <a href="/historical/en/bell/">Bell</a> at ouput of CTRL-G
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-3 =</td>
+<td> Cause <a href="/historical/en/bconin/">Bconin</a> to return the current value of <a href="/historical/en/kbshift/">Kbshift</a> in the bits
+24..31.
+
+</td></tr>
+</tbody></table></div>
+
+<a id="criticret"></a>
+<a id="System_20variable_2C_20criticret"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">criticret&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x48a</td>
+<td> Officially undocumented, and probably also unused.
+<br>&nbsp;
+<a id="defshiftmd"></a>
+<a id="System_20variable_2C_20defshiftmd"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">defshiftmd&nbsp;&nbsp;&nbsp;BYTE 0x44a</td>
+<td> Default colour graphic resolution. Switches the computer to
+colour operation (after a reset, by changing of the plugs or by
+switching on) into the specified resolution.
+<br>&nbsp;
+<a id="end_os"></a>
+<a id="System_20variable_2C_20end_os"></a>
+<a id="Operating_20system_2C_20End_20of"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">end_os&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4fa</td>
+<td> Pointer to the first byte not used by TOS-internal variables
+(i.e. the first byte of free memory).
+<br>&nbsp;
+<a id="etv_critic"></a>
+<a id="System_20variable_2C_20etv_critic"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">etv_critic&nbsp;&nbsp;&nbsp;LONG 0x404</td>
+<td> Logical GEMDOS vector 257. Should always be set only via
+<a href="/historical/en/setexc/">Setexc</a>.
+<br>&nbsp;
+<a id="etv_term"></a>
+<a id="System_20variable_2C_20etv_term"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">etv_term&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x408</td>
+<td> Logical GEMDOS vector 258. Should always be set via <a href="/historical/en/setexc/">Setexc</a>.
+Programs that hook into any system vectors should also hook into
+<i>this</i> vector. If the program is terminated in an abnormal
+manner, the operating system jumps first via this vector, so that one
+can withdraw cleanly from all changed vectors. As <a href="/historical/en/magic/">MagiC</a> uses its
+<i>own</i> etv_term vector for each application, collisions can
+<i>not</i> arise there.
+<br>&nbsp;
+<a id="etv_timer"></a>
+<a id="System_20variable_2C_20etv_timer"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">etv_timer&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x400</td>
+<td> Logical GEMDOS vector 256. Should always be set via <a href="/historical/en/setexc/">Setexc</a>.
+<br>&nbsp;
+<a id="etv_xtra"></a>
+<a id="System_20variable_2C_20etv_xtra"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">etv_xtra&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x40c</td>
+<td> Reserved for the logical vectors 259-263 of <a href="/historical/en/gemdos/">GEMDOS</a>, and
+presently unused.
+<br>&nbsp;
+<a id="exec_os"></a>
+<a id="System_20variable_2C_20exec_os"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">exec_os&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4fe</td>
+<td> Pointer to the first byte of the text segment of the
+shell-program.
+<br>&nbsp;
+<a id="flock"></a>
+<a id="System_20variable_2C_20flock"></a>
+<a id="DMA_20chip_2C_20Access_20to"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">flock&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x43e</td>
+<td> If there is a non-zero value here, then you must <i>not</i>
+access the DMA chip. So DMA device drivers must first inquire whether
+the DMA chip has been blocked and set flock themselves when they start
+work.
+<br>&nbsp;
+<a id="hdv_boot"></a>
+<a id="System_20variable_2C_20hdv_boot"></a>
+<a id="Boot_20sector_2C_20Loading_20of"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">hdv_boot&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x47a</td>
+<td> Vector to the routine for loading the boot sector. This routine
+is used by the BIOS to establish whether a boot-sector is present
+and establish whether there is a boot sector and if so, whether it is
+executable.
+<br>&nbsp;
+<a id="hdv_bpb"></a>
+<a id="System_20variable_2C_20hdv_bpb"></a>
+<a id="BPB_2C_20Ascertaining_20the"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">hdv_bpb&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x472</td>
+<td> Vector to routine that establishes the <a href="/historical/en/bpb/">BPB</a> of a BIOS drive.
+The device number is passed on the stack (4(sp)).
+<br>&nbsp;
+<a id="hdv_init"></a>
+<a id="System_20variable_2C_20hdv_init"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">hdv_init&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x46a</td>
+<td> Vector to the initialisation routines for the floppy disk
+drives. It is read out before reading the boot sectors, and hence can
+be altered only by reset-resident programs or ROM-modules. The tasks
+include:
+<br>&nbsp;
+<ul>
+<li> Initialisation of the diskette drives (_nflops is set
+accordingly).
+</li>
+<li> Transfer of seekrate to the internal variables of the BIOS.
+</li>
+</ul>
+
+<a id="hdv_mediach"></a>
+<a id="System_20variable_2C_20hdv_mediach"></a>
+<a id="Media-change_20status_2C_20Establishment_20of"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">hdv_mediach&nbsp;&nbsp;LONG 0x47e</td>
+<td> Vector to routine for establishing the media-change status of a
+BIOS drive. The BIOS device number is passed on the stack (4(sp)).
+<br>&nbsp;
+<a id="hdv_rw"></a>
+<a id="System_20variable_2C_20hdv_rw"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">hdv_rw&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x476</td>
+<td> Vector to the routine for reading and writing of blocks to
+BIOS drives. The same parameters are passed on the stack as for
+<a href="/historical/en/rwabs/">Rwabs</a> (starting with 4(sp); rwflag).
+<br>&nbsp;
+<a id="kcl_hook"></a>
+<a id="System_20variable_2C_20kcl_hook"></a>
+<a id="Key-clicks_2C_20Sound_20for"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">kcl_hook&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x5b0</td>
+<td> Pointer to a routine for the output of the key-click sound. The
+BIOS itself serves for the inquiry of the flag in con_term and calls
+this routine only when the sound is to be issued. The routine is
+called in supervisor mode, terminated via RTS, and may alter the
+registers D0-D2 and A0-A2; it should not take up too much time. (From
+TOS 1.06 on, from KAOS 1.4.2 on)
+<br>&nbsp;
+<a id="memcntrl"></a>
+<a id="System_20variable_2C_20memcntrl"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">memcntrl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BYTE 0x424</td>
+<td> Contains the lowest four bits of the memory control register
+(0xffff8001)
+<br>Some known values are:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Memory size</td>
+  <td>Value</td>
+</tr>
+<tr>
+  <td>128 K</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>512 K</td>
+  <td>4</td>
+</tr>
+<tr>
+  <td>256 K (2 banks)</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>1 MB</td>
+  <td>5</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<a id="memval2"></a>
+<a id="System_20variable_2C_20memval2"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">memval2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x43a</td>
+<td> Should hold the magical value 0x237698aa after a successful
+cold start. If both memval2 as well as memvalid have the required
+value and from TOS 1.02 on memval3 as well), then at the next reset
+only a warm start will be initiated.
+<br>&nbsp;
+<a id="memval3"></a>
+<a id="System_20variable_2C_20memval3"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">memval3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x51a</td>
+<td> See also memval and memval2. In this case the magical value is
+0x5555aaaa. (From TOS 1.02 on)
+<br>&nbsp;
+<a id="memvalid"></a>
+<a id="System_20variable_2C_20memvalid"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">memvalid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x420</td>
+<td> Should contain the magical value 0x752019f3.
+<br>&nbsp;
+<a id="nvbls"></a>
+<a id="System_20variable_2C_20nvbls"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">nvbls&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x454</td>
+<td> Number of entries that _vblqueue points to. Identical with the
+maximum number of coresidentally installable vertical blank routines
+(default value: 8).
+<br>&nbsp;
+<a id="palmode"></a>
+<a id="System_20variable_2C_20palmode"></a>
+<a id="TV_20standard_2C_20NTSC"></a>
+<a id="TV_20standard_2C_20PAL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">palmode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x448</td>
+<td> Tells the Atari the television mode. The following apply:
+<br>&nbsp;
+<br>0 = NTSC mode (60 Hz)
+<br>1 = PAL mode&nbsp; (50 Hz)
+<br>&nbsp;
+<br>In practice this system variable is ignored. A change of the
+picture repetition frequency is only possible via the corresponding
+hardware registers.
+<br>&nbsp;
+<a id="phystop"></a>
+<a id="System_20variable_2C_20phystop"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">phystop&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x42e</td>
+<td> Pointer to the first byte above the physical end of the
+ST-compatible RAM region (physical top of ST-compatible RAM)
+<br>&nbsp;
+<a id="prt_cnt"></a>
+<a id="System_20variable_2C_20prt_cnt"></a>
+<a id="Alternate-Help_2C_20Counter_20for"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">prt_cnt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x4ee</td>
+<td> Counter for the Alternate-Help key-presses. Valid are:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">-1 =</td>
+<td> Normal status
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;0 =</td>
+<td> Start hardcopy
+</td></tr>
+
+<tr><td class="historical-nowrap">&gt;0 =</td>
+<td> Cancel hardcopy and reset value to -1
+
+</td></tr>
+</tbody></table></div>
+
+<br>This variable also has to be set before a call of <a href="/historical/en/prtblk/">Prtblk</a>.
+<br>&nbsp;
+<a id="prv_aux"></a>
+<a id="System_20variable_2C_20prv_aux"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">prv_aux&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x512</td>
+<td> Pointer to a routine for output to the serial port (likewise
+for hardcopy routine). The character to be output lies in 6(sp).
+<br>&nbsp;
+<a id="prv_auxo"></a>
+<a id="System_20variable_2C_20prv_auxo"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">prv_auxo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x50e</td>
+<td> Pointer to a routine for establishing the status of the serial
+ports (likewise for hardcopy function).
+<br>&nbsp;
+<a id="prv_lst"></a>
+<a id="System_20variable_2C_20prv_lst"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">prv_lst&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x50a</td>
+<td> Pointer to a routine for output to the parallel port (likewise
+for hardcopy routine). The character to be output lies in 6(sp).
+<br>&nbsp;
+<a id="prv_lsto"></a>
+<a id="System_20variable_2C_20prv_lsto"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">prv_lsto&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x506</td>
+<td> Pointer to a routine for establishing the status of the
+parallel port (likewise for hardcopy routine).
+<br>&nbsp;
+<a id="pun_ptr"></a>
+<a id="System_20variable_2C_20pun_ptr"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">pun_ptr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x516</td>
+<td> After successful installation of an AHDI- compatible hard disk
+driver this points to a <a href="/historical/en/pun-info/">PUN_INFO</a> structure.
+<br>&nbsp;
+<a id="ramtop"></a>
+<a id="System_20variable_2C_20ramtop"></a>
+<a id="Fast-RAM_2C_20End_20of"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">ramtop&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x5a4</td>
+<td> Pointer to the end of the Fast-RAM in Atari TT (not officially
+documented).
+<br>&nbsp;
+<a id="ramvalid"></a>
+<a id="System_20variable_2C_20ramvalid"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">ramvalid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x5a8</td>
+<td> Magic value that shows whether ramtop holds a sensible value.
+Must be 0x1357bd13. Not officially documented.
+<br>&nbsp;
+<a id="resvalid"></a>
+<a id="System_20variable_2C_20resvalid"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">resvalid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x426</td>
+<td> If this address at a reset contains the magic value 0x31415926,
+then the system will jump through resvector.
+<br>&nbsp;
+<a id="resvector"></a>
+<a id="System_20variable_2C_20resvector"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">resvector&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x42a</td>
+<td> This is used during system initialisation. Contains the vector
+for a reset, provided resvalid contains the correct value. At the time
+of the call the hardware registers are not yet set, and the
+stack-pointer too has not been initialised yet.
+<br>&nbsp;
+<a id="sav_context"></a>
+<a id="System_20variable_2C_20sav_context"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">sav_context&nbsp;&nbsp;LONG 0x4ae</td>
+<td> Should actually be a pointer to the memory region into which
+parts of the stack are saved during exceptions. Actually however it is
+not used by TOS, and one therefore has to access the variables
+directly at the address 0x380.
+<br>&nbsp;
+<a id="sav_row"></a>
+<a id="System_20variable_2C_20sav_row"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">sav_row&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x4ac</td>
+<td> Internal buffer for temporary saving the cursor row position
+when using an Esc-Y VT-52 sequence (not officially documented).
+<br>&nbsp;
+<a id="savptr"></a>
+<a id="System_20variable_2C_20sav_ptr"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">savptr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4a2</td>
+<td> Pointer to temporary buffer to which internal registers of
+BIOS and XBIOS are saved.
+<br>&nbsp;
+<a id="scr_dump"></a>
+<a id="System_20variable_2C_20scr_dump"></a>
+<a id="Hardcopy_20routine_2C_20Pointer_20to"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">scr_dump&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x502</td>
+<td> Pointer to the hardcopy routine. Is used by the XBIOS function
+<a href="/historical/en/scrdmp/">Scrdmp</a>.
+<br>&nbsp;
+<a id="screenpt"></a>
+<a id="System_20variable_2C_20screenpt"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">screenpt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x45e</td>
+<td> Pointer to the start address of the video memory. It is
+transferred to the relevant hardware registers (returned by <a href="/historical/en/physbase/">Physbase</a>)
+and to _v_bas_ad (returned by <a href="/historical/en/logbase/">Logbase</a>) during every vertical blank
+(until cleared). As the value is not cleared after setting
+automatically, one should be careful with its usage and perhaps use
+<a href="/historical/en/setscreen/">Setscreen</a> instead.
+<br>&nbsp;
+<a id="seekrate"></a>
+<a id="System_20variable_2C_20seekrate"></a>
+<a id="Floppy_20drive_2C_20Seekrate_20of"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">seekrate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x440</td>
+<td> Seek rate for the two floppy drives. Valid are:
+<br>&nbsp;
+<br>0 = &nbsp;6 ms
+<br>1 = 12 ms
+<br>2 = &nbsp;2 ms
+<br>3 = &nbsp;3 ms
+<br>
+<br>&nbsp;
+<br>The variable is read out straight after system start by the
+BIOS, and ignored afterwards. For altering the seek rate that is
+used actually, one has to use the XBIOS function <a href="/historical/en/floprate/">Floprate</a>.
+<br>&nbsp;
+<a id="sshiftmd"></a>
+<a id="System_20variable_2C_20sshiftmd"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">sshiftmd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BYTE 0x44c</td>
+<td> Copy of the mode register of the shifter. Valid are:
+<br>&nbsp;
+<br>0 = &nbsp;320 * 200 (four planes)
+<br>1 = &nbsp;640 * 200 (two planes)
+<br>2 = &nbsp;640 * 400 (one planes)
+<br>3 = &nbsp;640 * 480 (four planes, TT only)
+<br>4 = 1280 * 960 (one planes, TT only)
+<br>5 = &nbsp;320 * 480 (eight planes, TT only)
+<br>&nbsp;
+<br>All other values are reserved for future extensions.
+<br>&nbsp;
+<a id="swv_vec"></a>
+<a id="System_20variable_2C_20swv_vec"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">swv_vec&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x46e</td>
+<td> Pointer to the routine that reacts to the connection of a black
+and white or colour monitor (at the start it points to the normal reset
+routine).
+<br>&nbsp;
+<a id="the_env"></a>
+<a id="System_20variable_2C_20the_env"></a>
+<a id="Environment_20strings_2C_20Pointer_20to"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">the_env&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x4be</td>
+<td> Pointer to the default environment strings (unused).
+<br>&nbsp;
+<a id="themd"></a>
+<a id="System_20variable_2C_20themd"></a>
+<a id="MD_20structure_2C_20Pointer_20to"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">themd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/historical/en/md/">MD</a>&nbsp;&nbsp; 0x48e</td>
+<td> Pointer to the <a href="/historical/en/md/">MD</a> structure of the <a href="/historical/en/gemdos/">GEMDOS</a>. This is set once
+only during initialisation of the system, and must not be altered (and
+it would be if using <a href="/historical/en/getmpb/">Getmpb</a>!).
+<br>&nbsp;
+<a id="trp14ret"></a>
+<a id="System_20variable_2C_20trp14ret"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">trp14ret&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x486</td>
+<td> Officially not documented, and probably also unused.
+<br>&nbsp;
+<a id="vblsem"></a>
+<a id="System_20variable_2C_20vblsem"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">vblsem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORD 0x452</td>
+<td> A value of 1 here means that the vertical blank handler is
+active.
+<br>&nbsp;
+<a id="xconin"></a>
+<a id="System_20variable_2C_20xconin"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">xconin&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x53e</td>
+<td> Eight vectors for <a href="/historical/en/bconin/">Bconin</a> routines. (From <a href="/historical/en/tos/">TOS</a> 1.02 on)
+<br>&nbsp;
+<a id="xconout"></a>
+<a id="System_20variable_2C_20xconout"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">xconout&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x57e</td>
+<td> Eight vectors for <a href="/historical/en/bconout/">Bconout</a> routines. (From <a href="/historical/en/tos/">TOS</a> 1.02 on)
+<br>&nbsp;
+<a id="xconstat"></a>
+<a id="System_20variable_2C_20xconstat"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">xconstat&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x51e</td>
+<td> Eight vectors for <a href="/historical/en/bconstat/">Bconstat</a> routines. (From <a href="/historical/en/tos/">TOS</a> 1.02 on)
+<br>&nbsp;
+<a id="xcostat"></a>
+<a id="System_20variable_2C_20xcostat"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">xcostat&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LONG 0x55e</td>
+<td> Eight vectors for <a href="/historical/en/bcostat/">Bcostat</a> routines. (From <a href="/historical/en/tos/">TOS</a> 1.02 on)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>See also:
+<br><a href="/historical/en/hooking-into-the-reset-vector/">Reset vector</a> &nbsp; The System Vectors &nbsp; <a href="/historical/en/program-launch-and-tpa/">Program launch and TPA</a>
+<br><a href="/historical/en/system-variables-sorted-numerically/">System variables, sorted numerically</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="section">
+<section aria-labelledby="ssystem-access" data-astro-cid-aunsaxus> <h2 id="ssystem-access" class="prm-section-heading ruled" data-astro-cid-aunsaxus>Access with Ssystem</h2> <p data-astro-cid-aunsaxus>On pTOS, pass the TOS address from the table as a numeric identifier to
+<a href="/reference/ssystem/" data-astro-cid-aunsaxus>Ssystem</a>. Select the mode by the variable’s width.
+    Pass the address in <code data-astro-cid-aunsaxus>arg1</code>. Set <code data-astro-cid-aunsaxus>arg2</code> to zero for reads and pass the new value for writes.</p> <div class="table-scroll" tabindex="0" role="region" aria-label="Ssystem modes by variable type">  <table class="prm-rule-table prm-key-table" data-astro-cid-aunsaxus> <caption data-astro-cid-aunsaxus>Ssystem modes by variable type</caption> <thead data-astro-cid-aunsaxus><tr data-astro-cid-aunsaxus><th scope="col" data-astro-cid-aunsaxus>Type</th><th scope="col" data-astro-cid-aunsaxus>Bits</th><th scope="col" data-astro-cid-aunsaxus>Read</th><th scope="col" data-astro-cid-aunsaxus>Write</th></tr></thead> <tbody data-astro-cid-aunsaxus><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>BYTE</code></th><td data-astro-cid-aunsaxus>8</td> <td data-astro-cid-aunsaxus><a href="/reference/ssystem/#S_GETBVAL" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>S_GETBVAL</code></a></td> <td data-astro-cid-aunsaxus><a href="/reference/ssystem/#S_SETBVAL" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>S_SETBVAL</code></a></td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></th><td data-astro-cid-aunsaxus>16</td> <td data-astro-cid-aunsaxus><a href="/reference/ssystem/#S_GETWVAL" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>S_GETWVAL</code></a></td> <td data-astro-cid-aunsaxus><a href="/reference/ssystem/#S_SETWVAL" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>S_SETWVAL</code></a></td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></th><td data-astro-cid-aunsaxus>32</td> <td data-astro-cid-aunsaxus><a href="/reference/ssystem/#S_GETLVAL" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>S_GETLVAL</code></a></td> <td data-astro-cid-aunsaxus><a href="/reference/ssystem/#S_SETLVAL" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>S_SETLVAL</code></a></td> </tr></tbody> </table>  </div> <h3 class="prm-section-heading" data-astro-cid-aunsaxus>pTOS</h3> <p data-astro-cid-aunsaxus>On builds with <code data-astro-cid-aunsaxus>CONF_WITH_SSYSTEM</code>, <code data-astro-cid-aunsaxus>Ssystem(S_INQUIRE, mode, 0L)</code> returns zero
+    when the dispatcher advertises the mode. The read or write still checks the arguments and the caller’s permissions.
+    An address outside the kernel’s table for that width returns <code data-astro-cid-aunsaxus>EINVFN</code>.</p> <p data-astro-cid-aunsaxus>This example reads the boot drive from <a href="#UDO__bootdev" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>_bootdev</code></a>.
+    Valid drive numbers run from 0 for A to 25 for Z. Check the result before using it.</p> <pre class="prm-code" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>#include &lt;mint/mintbind.h&gt;
+
+long read_boot_drive(void)
+{
+    long result = Ssystem(S_INQUIRE, (long)S_GETWVAL, 0L);
+    if (result != 0)
+        return result;
+    return Ssystem(S_GETWVAL, 0x0446L, 0L);
+}</code></pre> <p data-astro-cid-aunsaxus>Byte and word reads return zero-extended values. On builds with per-process address spaces,
+    reads of mapped kernel-pointer variables return zero and user calls to the write modes return <code data-astro-cid-aunsaxus>EACCDN</code>.
+    A supported write stores the low bits for its width and returns zero on success.
+    For example, <code data-astro-cid-aunsaxus>Ssystem(S_SETBVAL, 0x0484L, attributes)</code> passes a new value for <a href="#conterm" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>conterm</code></a>.
+    Use <a href="/reference/ssystem/#S_GETCOOKIE" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>S_GETCOOKIE</code></a> to read a cookie by tag and
+<a href="/reference/ssystem/#S_MEMINFO" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>S_MEMINFO</code></a> for memory totals.</p> <h3 class="prm-section-heading" data-astro-cid-aunsaxus>MiNT and FreeMiNT</h3> <p data-astro-cid-aunsaxus>The historical reference describes <code data-astro-cid-aunsaxus>Ssystem</code> as fully functional from MiNT 1.15.0.
+    On the verified FreeMiNT releases, <code data-astro-cid-aunsaxus>Ssystem(S_INQUIRE, 0L, 0L)</code> checks for the system call.
+    Use that probe for the boot-drive example on those releases. The modes in the table above take the same address and value arguments.</p> <p data-astro-cid-aunsaxus>The lower address bound is <code data-astro-cid-aunsaxus>0x0008</code> in FreeMiNT 1.15.12 and <code data-astro-cid-aunsaxus>0x0420</code> in 1.18.0.
+    Both releases clear the low address bit for word and longword access,
+    return zero for an address outside the read range, and require root privileges for writes. A rejected
+    unprivileged write returns <code data-astro-cid-aunsaxus>EPERM</code>. Check the range and permissions for the release you target.
+<a href="https://github.com/freemint/freemint/blob/34dcbdf0e485a110bed49a614107b3abd1a23521/sys/ssystem.c" data-astro-cid-aunsaxus>FreeMiNT 1.15.12 source</a> ·
+<a href="https://github.com/freemint/freemint/blob/6d135b4fbc49650e4218f7330da196e6d4445f22/sys/ssystem.c" data-astro-cid-aunsaxus>FreeMiNT 1.18.0 source</a></p> </section>
+
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/sys_var_en.u -->
+<section class="historical-entry" aria-labelledby="historical-variables" data-astro-cid-aunsaxus> <h2 id="historical-variables" class="prm-section-heading ruled" data-astro-cid-aunsaxus>Historical system variables</h2> <div data-astro-cid-aunsaxus><p>As the system variables and vectors represent the lowest level
+of the operating system, application programs should access these only
+when absolutely necessary. <b>Explicitly:</b>
+</p>
+<ul>
+<li> Do not alter any system variables that may not be altered.
+</li>
+<li> Do not use any system variables if a function of the operating
+system could be called instead (Example: <a href="/historical/en/mfpint/">Mfpint</a>).
+</li>
+</ul>
+
+<p>The following list contains all the TOS system variables:
+</p>
+</div> <div class="table-scroll" tabindex="0" role="region" aria-label="TOS system variables table" data-astro-cid-aunsaxus> <table class="prm-rule-table system-variables" data-astro-cid-aunsaxus> <caption data-astro-cid-aunsaxus>TOS system variables</caption> <colgroup data-astro-cid-aunsaxus><col class="variable-name" data-astro-cid-aunsaxus><col class="variable-address" data-astro-cid-aunsaxus><col class="variable-type" data-astro-cid-aunsaxus><col data-astro-cid-aunsaxus></colgroup> <thead data-astro-cid-aunsaxus><tr data-astro-cid-aunsaxus><th scope="col" data-astro-cid-aunsaxus>Variable</th><th scope="col" data-astro-cid-aunsaxus>Address</th><th scope="col" data-astro-cid-aunsaxus>Type</th><th scope="col" data-astro-cid-aunsaxus>Description</th></tr></thead> <tbody data-astro-cid-aunsaxus><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__autopath" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_autopath" data-astro-cid-aunsaxus></span><span id="AUTO_20folder_2C_20Access_20path_20for" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_autopath</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4ca</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to the access path for the AUTO-folder (unused and not
+officially documented).
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__bootdev" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_bootdev" data-astro-cid-aunsaxus></span><span id="Booting_20drive_2C_20Number_20of" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_bootdev</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x446</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> Normally contains the number of the drive that was used for
+booting. In addition, this variable is also used during booting to
+select the boot-drive (but usually this only works when no hard disk
+driver is booted). So if one sets the variable to 1, has no
+boot-capable hard drive connected and executes a reset, booting will
+be from drive B!
+<br>&nbsp;
+
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__bufl" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_bufl" data-astro-cid-aunsaxus></span><span id="GEMDOS_20buffer_20lists" data-astro-cid-aunsaxus></span><span id="Buffer_20lists_20of_20GEMDOS" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_bufl</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4b2</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Two pointers to GEMDOS buffer lists.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__cmdload" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_cmdload" data-astro-cid-aunsaxus></span><span id="COMMAND.PRG_2C_20Launching_20of" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_cmdload</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x482</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> If this register is non-0, an attempt is made to start the
+program COMMAND.PRG instead of <a href="/historical/en/gem/">GEM</a>. The register may be set by a
+program in an executable bootsector.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__dskbufp" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_dskbufp" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_dskbufp</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4c6</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to a 1024-byte buffer for reading and writing to floppy
+disks or hard drives (e.g. at boot-attempts). The pointer is also used
+by the <a href="/historical/en/vdi/">VDI</a>.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__drvbits" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_drvbits" data-astro-cid-aunsaxus></span><span id="Drives_20of_20the_20BIOS_2C_20Mounted" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_drvbits</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4c2</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Bit-table for the mounted drives of the BIOS. Valid are:
+<br>&nbsp;
+<br>Bit-0 = Drive A
+<br>Bit-1 = Drive B
+<br>Bit-2 = Drive C (etc.)
+<br>&nbsp;
+<br>In TOS 1.00 the variable is not cleared at a reset. Therefore
+custom drivers should clear the bits they have entered at a reset;
+otherwise it could happen that drive identifiers suddenly
+"disappear".
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__frclock" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_frclock" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_frclock</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x466</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Similar to _vbclock, with the difference that the count is not
+halted by vblsem.
+<br>&nbsp;
+
+
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__fverify" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_fverify" data-astro-cid-aunsaxus></span><span id="Verify_2C_20Perform_3F" data-astro-cid-aunsaxus></span><span id="Verify_2C_20Switch_20on" data-astro-cid-aunsaxus></span><span id="Verify_2C_20Switch_20off" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_fverify</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x444</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> Determines whether the BIOS should perform a Verify via <a href="/historical/en/rwabs/">Rwabs</a>
+when writing to floppy disks, or not. Valid are:
+<br>&nbsp;
+<br>0 = No Verify
+<br>&nbsp;
+<br>Normally the Verify is switched on.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__hz_200" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_hz_200" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_hz_200</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4ba</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Number of 200-Hz interrupts till now.
+<br>&nbsp;
+
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__longframe" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_longframe" data-astro-cid-aunsaxus></span><span id="Stackframes_20of_20CPU" data-astro-cid-aunsaxus></span><span id="CPU_2C_20Stackframes_20of" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_longframe</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x59e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> If this flag is <i>not</i> null, then a CPU with long
+stackframes (i.e. <i>not</i> a 68000 type) is installed. This value is
+of interest, for instance, if a routine is to be hooked into an
+exception vector, and the values to be examined are passed on the
+stack. If this variable has the value 0 than one will find the
+parameters at <b>offset 6</b>, otherwise at offset 8.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__md" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_md" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_md</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x49e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Not officially documented, and probably also unused.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__membot" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_membot" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_membot</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x432</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Lower end of the free ST-compatible memory region under GEMDOS
+(i.e. the start of the original TPA). The variable is used by the
+BIOS function <a href="/historical/en/getmpb/">Getmpb</a>.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__memtop" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_memtop" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_memtop</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x436</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Similar to _membot the end of the free ST-compatible memory
+region.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__nflops" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_nflops" data-astro-cid-aunsaxus></span><span id="Floppy_20disk_20drives_2C_20Number_20of" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_nflops</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4a6</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> Number of mounted floppy disk drives.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__p_cookies" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_p_cookies" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_p_cookies</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x5a0</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to the cookie jar.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__prtabt" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_prtabt" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_prtabt</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4f0</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> Flag for aborting the printing process due to a timeout. It is
+unused, however.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__shell_p" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_shell_p" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_shell_p</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4f6</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> This pointer is not used by the ROM, i.e. programs that use it
+themselves have to clear it in the case of a reset and at a program
+termination. Normally _shell_p is set by UNIX-like shells, and points
+to a routine that handles a command line. The address of the character
+string is passed on the stack (4(sp)), the return of the operation
+will lie in register D0.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__sysbase" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_sysbase" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_sysbase</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4f2</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Points to a <a href="/historical/en/osheader/">OSHEADER</a> structure.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__timr_ms" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_timr_ms" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_timr_ms</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x442</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> Time in milliseconds that normally passes between two ticks of
+the system timer. This value is also returned by the BIOS function
+<a href="/historical/en/tickcal/">Tickcal</a>.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__v_bas_ad" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_v_bas_ad" data-astro-cid-aunsaxus></span><span id="Logical_20screen_20memory_2C_20Start_20of" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_v_bas_ad</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x44e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to the start address of the logical screen memory,
+which on an ST has to be aligned at a 256-byte boundary. With an STE
+and TT this is a 2- or 8-byte boundary respectively. This value is
+returned by <a href="/historical/en/logbase/">Logbase</a>.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__vbl_list" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_vbl_list" data-astro-cid-aunsaxus></span><span id="Vertical_20Blank_20Routines" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_vbl_list</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4ce</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> List of the initial vertical blank routines. One should always
+access only via _vblqueue.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__vbclock" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_vbclock" data-astro-cid-aunsaxus></span><span id="Vertical_20blanks_2C_20Number_20of" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_vbclock</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x462</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Number of vertical blanks processed since the last reset.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="UDO__vblqueue" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20_vblqueue" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>_vblqueue</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x456</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to the list of pointers to the deferred vertical blank
+handlers.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="bell_hook" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20bell_hook" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>bell_hook</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x5ac</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to a routine for the output of the ping-sound (system
+bell). The BIOS looks after the querying of the flag automatically
+in con_term and calls this routine only when the bell should really be
+sounded. The routine is called in supervisor-mode and terminated via
+RTS; it may alter the registers D0-D2 and A0-A2. BIOS calls from
+"within" the routine are permitted (from TOS 1.06 on,
+from KAOS 1.4.2 on).
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="colorptr" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20colorptr" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>colorptr</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x45a</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to a colour palette, which is loaded into the ST
+hardware colour registers (from address 0xffff8240 onwards) at the
+next vertical blank. This prevens an unattractive flickering on the
+screen. If there is a null in colorptr, then nothing happns. After the
+transfer of the colour values the pointer is cleared.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="con_state" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20con_state" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>con_state</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4a8</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Internal pointer for screen output routines (not officially
+documented).
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="conterm" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20conterm" data-astro-cid-aunsaxus></span><span id="CON:_2C_20Attribute_20bits_20of_20the_20device" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>conterm</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x484</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>BYTE</code></td> <td data-astro-cid-aunsaxus> Attribute bits for the BIOS device "CON:". Valid
+are:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0 =</td>
+<td> Key-click on/off
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-1 =</td>
+<td> Key-repeat on/off
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-2 =</td>
+<td> <a href="/historical/en/bell/">Bell</a> at ouput of CTRL-G
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-3 =</td>
+<td> Cause <a href="/historical/en/bconin/">Bconin</a> to return the current value of <a href="/historical/en/kbshift/">Kbshift</a> in the bits
+24..31.
+
+</td></tr>
+</tbody></table></div>
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="criticret" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20criticret" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>criticret</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x48a</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Officially undocumented, and probably also unused.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="defshiftmd" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20defshiftmd" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>defshiftmd</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x44a</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>BYTE</code></td> <td data-astro-cid-aunsaxus> Default colour graphic resolution. Switches the computer to
+colour operation (after a reset, by changing of the plugs or by
+switching on) into the specified resolution.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="end_os" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20end_os" data-astro-cid-aunsaxus></span><span id="Operating_20system_2C_20End_20of" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>end_os</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4fa</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to the first byte not used by TOS-internal variables
+(i.e. the first byte of free memory).
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="etv_critic" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20etv_critic" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>etv_critic</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x404</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Logical GEMDOS vector 257. Should always be set only via
+<a href="/historical/en/setexc/">Setexc</a>.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="etv_term" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20etv_term" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>etv_term</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x408</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Logical GEMDOS vector 258. Should always be set via <a href="/historical/en/setexc/">Setexc</a>.
+Programs that hook into any system vectors should also hook into
+<i>this</i> vector. If the program is terminated in an abnormal
+manner, the operating system jumps first via this vector, so that one
+can withdraw cleanly from all changed vectors. As <a href="/historical/en/magic/">MagiC</a> uses its
+<i>own</i> etv_term vector for each application, collisions can
+<i>not</i> arise there.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="etv_timer" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20etv_timer" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>etv_timer</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x400</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Logical GEMDOS vector 256. Should always be set via <a href="/historical/en/setexc/">Setexc</a>.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="etv_xtra" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20etv_xtra" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>etv_xtra</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x40c</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Reserved for the logical vectors 259-263 of <a href="/historical/en/gemdos/">GEMDOS</a>, and
+presently unused.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="exec_os" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20exec_os" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>exec_os</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4fe</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to the first byte of the text segment of the
+shell-program.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="flock" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20flock" data-astro-cid-aunsaxus></span><span id="DMA_20chip_2C_20Access_20to" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>flock</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x43e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> If there is a non-zero value here, then you must <i>not</i>
+access the DMA chip. So DMA device drivers must first inquire whether
+the DMA chip has been blocked and set flock themselves when they start
+work.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="hdv_boot" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20hdv_boot" data-astro-cid-aunsaxus></span><span id="Boot_20sector_2C_20Loading_20of" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>hdv_boot</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x47a</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Vector to the routine for loading the boot sector. This routine
+is used by the BIOS to establish whether a boot-sector is present
+and establish whether there is a boot sector and if so, whether it is
+executable.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="hdv_bpb" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20hdv_bpb" data-astro-cid-aunsaxus></span><span id="BPB_2C_20Ascertaining_20the" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>hdv_bpb</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x472</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Vector to routine that establishes the <a href="/historical/en/bpb/">BPB</a> of a BIOS drive.
+The device number is passed on the stack (4(sp)).
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="hdv_init" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20hdv_init" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>hdv_init</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x46a</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Vector to the initialisation routines for the floppy disk
+drives. It is read out before reading the boot sectors, and hence can
+be altered only by reset-resident programs or ROM-modules. The tasks
+include:
+<br>&nbsp;
+<ul>
+<li> Initialisation of the diskette drives (_nflops is set
+accordingly).
+</li>
+<li> Transfer of seekrate to the internal variables of the BIOS.
+</li>
+</ul>
+
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="hdv_mediach" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20hdv_mediach" data-astro-cid-aunsaxus></span><span id="Media-change_20status_2C_20Establishment_20of" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>hdv_mediach</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x47e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Vector to routine for establishing the media-change status of a
+BIOS drive. The BIOS device number is passed on the stack (4(sp)).
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="hdv_rw" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20hdv_rw" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>hdv_rw</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x476</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Vector to the routine for reading and writing of blocks to
+BIOS drives. The same parameters are passed on the stack as for
+<a href="/historical/en/rwabs/">Rwabs</a> (starting with 4(sp); rwflag).
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="kcl_hook" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20kcl_hook" data-astro-cid-aunsaxus></span><span id="Key-clicks_2C_20Sound_20for" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>kcl_hook</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x5b0</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to a routine for the output of the key-click sound. The
+BIOS itself serves for the inquiry of the flag in con_term and calls
+this routine only when the sound is to be issued. The routine is
+called in supervisor mode, terminated via RTS, and may alter the
+registers D0-D2 and A0-A2; it should not take up too much time. (From
+TOS 1.06 on, from KAOS 1.4.2 on)
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="memcntrl" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20memcntrl" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>memcntrl</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x424</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>BYTE</code></td> <td data-astro-cid-aunsaxus> Contains the lowest four bits of the memory control register
+(0xffff8001)
+<br>Some known values are:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<thead><tr>
+  <th scope="col">Memory size</th>
+  <th scope="col" class="table-token">Value</th>
+</tr></thead><tbody>
+<tr>
+  <td>128 K</td>
+  <td class="table-token">0</td>
+</tr>
+<tr>
+  <td>512 K</td>
+  <td class="table-token">4</td>
+</tr>
+<tr>
+  <td>256 K (2 banks)</td>
+  <td class="table-token">0</td>
+</tr>
+<tr>
+  <td>1 MB</td>
+  <td class="table-token">5</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="memval2" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20memval2" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>memval2</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x43a</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Should hold the magical value 0x237698aa after a successful
+cold start. If both memval2 as well as memvalid have the required
+value and from TOS 1.02 on memval3 as well), then at the next reset
+only a warm start will be initiated.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="memval3" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20memval3" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>memval3</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x51a</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> See also memval and memval2. In this case the magical value is
+0x5555aaaa. (From TOS 1.02 on)
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="memvalid" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20memvalid" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>memvalid</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x420</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Should contain the magical value 0x752019f3.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="nvbls" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20nvbls" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>nvbls</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x454</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> Number of entries that _vblqueue points to. Identical with the
+maximum number of coresidentally installable vertical blank routines
+(default value: 8).
+<br>&nbsp;
+
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="palmode" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20palmode" data-astro-cid-aunsaxus></span><span id="TV_20standard_2C_20NTSC" data-astro-cid-aunsaxus></span><span id="TV_20standard_2C_20PAL" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>palmode</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x448</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> Tells the Atari the television mode. The following apply:
+<br>&nbsp;
+<br>0 = NTSC mode (60 Hz)
+<br>1 = PAL mode&nbsp; (50 Hz)
+<br>&nbsp;
+<br>In practice this system variable is ignored. A change of the
+picture repetition frequency is only possible via the corresponding
+hardware registers.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="phystop" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20phystop" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>phystop</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x42e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to the first byte above the physical end of the
+ST-compatible RAM region (physical top of ST-compatible RAM)
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="prt_cnt" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20prt_cnt" data-astro-cid-aunsaxus></span><span id="Alternate-Help_2C_20Counter_20for" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>prt_cnt</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4ee</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> Counter for the Alternate-Help key-presses. Valid are:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">-1 =</td>
+<td> Normal status
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;0 =</td>
+<td> Start hardcopy
+</td></tr>
+
+<tr><td class="historical-nowrap">&gt;0 =</td>
+<td> Cancel hardcopy and reset value to -1
+
+</td></tr>
+</tbody></table></div>
+
+<br>This variable also has to be set before a call of <a href="/historical/en/prtblk/">Prtblk</a>.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="prv_aux" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20prv_aux" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>prv_aux</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x512</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to a routine for output to the serial port (likewise
+for hardcopy routine). The character to be output lies in 6(sp).
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="prv_auxo" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20prv_auxo" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>prv_auxo</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x50e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to a routine for establishing the status of the serial
+ports (likewise for hardcopy function).
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="prv_lst" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20prv_lst" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>prv_lst</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x50a</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to a routine for output to the parallel port (likewise
+for hardcopy routine). The character to be output lies in 6(sp).
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="prv_lsto" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20prv_lsto" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>prv_lsto</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x506</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to a routine for establishing the status of the
+parallel port (likewise for hardcopy routine).
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="pun_ptr" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20pun_ptr" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>pun_ptr</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x516</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> After successful installation of an AHDI- compatible hard disk
+driver this points to a <a href="/historical/en/pun-info/">PUN_INFO</a> structure.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="ramtop" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20ramtop" data-astro-cid-aunsaxus></span><span id="Fast-RAM_2C_20End_20of" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>ramtop</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x5a4</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to the end of the Fast-RAM in Atari TT (not officially
+documented).
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="ramvalid" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20ramvalid" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>ramvalid</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x5a8</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Magic value that shows whether ramtop holds a sensible value.
+Must be 0x1357bd13. Not officially documented.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="resvalid" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20resvalid" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>resvalid</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x426</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> If this address at a reset contains the magic value 0x31415926,
+then the system will jump through resvector.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="resvector" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20resvector" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>resvector</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x42a</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> This is used during system initialisation. Contains the vector
+for a reset, provided resvalid contains the correct value. At the time
+of the call the hardware registers are not yet set, and the
+stack-pointer too has not been initialised yet.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="sav_context" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20sav_context" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>sav_context</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4ae</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Should actually be a pointer to the memory region into which
+parts of the stack are saved during exceptions. Actually however it is
+not used by TOS, and one therefore has to access the variables
+directly at the address 0x380.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="sav_row" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20sav_row" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>sav_row</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4ac</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> Internal buffer for temporary saving the cursor row position
+when using an Esc-Y VT-52 sequence (not officially documented).
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="savptr" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20sav_ptr" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>savptr</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4a2</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to temporary buffer to which internal registers of
+BIOS and XBIOS are saved.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="scr_dump" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20scr_dump" data-astro-cid-aunsaxus></span><span id="Hardcopy_20routine_2C_20Pointer_20to" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>scr_dump</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x502</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to the hardcopy routine. Is used by the XBIOS function
+<a href="/historical/en/scrdmp/">Scrdmp</a>.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="screenpt" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20screenpt" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>screenpt</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x45e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to the start address of the video memory. It is
+transferred to the relevant hardware registers (returned by <a href="/historical/en/physbase/">Physbase</a>)
+and to _v_bas_ad (returned by <a href="/historical/en/logbase/">Logbase</a>) during every vertical blank
+(until cleared). As the value is not cleared after setting
+automatically, one should be careful with its usage and perhaps use
+<a href="/historical/en/setscreen/">Setscreen</a> instead.
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="seekrate" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20seekrate" data-astro-cid-aunsaxus></span><span id="Floppy_20drive_2C_20Seekrate_20of" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>seekrate</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x440</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> Seek rate for the two floppy drives. Valid are:
+<br>&nbsp;
+<br>0 = &nbsp;6 ms
+<br>1 = 12 ms
+<br>2 = &nbsp;2 ms
+<br>3 = &nbsp;3 ms
+<br>
+<br>&nbsp;
+<br>The variable is read out straight after system start by the
+BIOS, and ignored afterwards. For altering the seek rate that is
+used actually, one has to use the XBIOS function <a href="/historical/en/floprate/">Floprate</a>.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="sshiftmd" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20sshiftmd" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>sshiftmd</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x44c</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>BYTE</code></td> <td data-astro-cid-aunsaxus> Copy of the mode register of the shifter. Valid are:
+<br>&nbsp;
+<br>0 = &nbsp;320 * 200 (four planes)
+<br>1 = &nbsp;640 * 200 (two planes)
+<br>2 = &nbsp;640 * 400 (one planes)
+<br>3 = &nbsp;640 * 480 (four planes, TT only)
+<br>4 = 1280 * 960 (one planes, TT only)
+<br>5 = &nbsp;320 * 480 (eight planes, TT only)
+<br>&nbsp;
+<br>All other values are reserved for future extensions.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="swv_vec" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20swv_vec" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>swv_vec</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x46e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to the routine that reacts to the connection of a black
+and white or colour monitor (at the start it points to the normal reset
+routine).
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="the_env" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20the_env" data-astro-cid-aunsaxus></span><span id="Environment_20strings_2C_20Pointer_20to" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>the_env</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x4be</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Pointer to the default environment strings (unused).
+<br>&nbsp;
+
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="themd" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20themd" data-astro-cid-aunsaxus></span><span id="MD_20structure_2C_20Pointer_20to" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>themd</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x48e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus><a href="/historical/en/md/">MD</a></code></td> <td data-astro-cid-aunsaxus> Pointer to the <a href="/historical/en/md/">MD</a> structure of the <a href="/historical/en/gemdos/">GEMDOS</a>. This is set once
+only during initialisation of the system, and must not be altered (and
+it would be if using <a href="/historical/en/getmpb/">Getmpb</a>!).
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="trp14ret" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20trp14ret" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>trp14ret</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x486</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Officially not documented, and probably also unused.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="vblsem" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20vblsem" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>vblsem</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x452</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>WORD</code></td> <td data-astro-cid-aunsaxus> A value of 1 here means that the vertical blank handler is
+active.
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="xconin" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20xconin" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>xconin</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x53e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Eight vectors for <a href="/historical/en/bconin/">Bconin</a> routines. (From <a href="/historical/en/tos/">TOS</a> 1.02 on)
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="xconout" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20xconout" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>xconout</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x57e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Eight vectors for <a href="/historical/en/bconout/">Bconout</a> routines. (From <a href="/historical/en/tos/">TOS</a> 1.02 on)
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="xconstat" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20xconstat" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>xconstat</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x51e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Eight vectors for <a href="/historical/en/bconstat/">Bconstat</a> routines. (From <a href="/historical/en/tos/">TOS</a> 1.02 on)
+<br>&nbsp;
+
+
+</td> </tr><tr data-astro-cid-aunsaxus> <th scope="row" data-astro-cid-aunsaxus> <span id="xcostat" data-astro-cid-aunsaxus></span><span id="System_20variable_2C_20xcostat" data-astro-cid-aunsaxus></span> <code data-astro-cid-aunsaxus>xcostat</code> </th> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>0x55e</code></td> <td data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>LONG</code></td> <td data-astro-cid-aunsaxus> Eight vectors for <a href="/historical/en/bcostat/">Bcostat</a> routines. (From <a href="/historical/en/tos/">TOS</a> 1.02 on)
+<br>&nbsp;
+
+</td> </tr></tbody> </table> </div> <div data-astro-cid-aunsaxus>
+
+<p>See also:
+<br><a href="/historical/en/hooking-into-the-reset-vector/">Reset vector</a> &nbsp; The System Vectors &nbsp; <a href="/historical/en/program-launch-and-tpa/">Program launch and TPA</a>
+<br><a href="/historical/en/system-variables-sorted-numerically/">System variables, sorted numerically</a>
+</p></div> </section>
+<!-- END_TOS.HYP -->
+</template>

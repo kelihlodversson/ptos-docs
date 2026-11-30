@@ -1,0 +1,46 @@
+<!--
+{
+  "title": "fd_refcnt",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "fd_refcnt",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-file-descriptor-fd/",
+      "label": "The File Descriptor (FD)"
+    },
+    {
+      "href": "/historical/en/fd-dmd/",
+      "label": "fd_dmd"
+    },
+    {
+      "href": "/historical/en/fd-mode/",
+      "label": "fd_mode"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The File Descriptor (FD)",
+  "description": "fd_refcnt",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3350,
+  "parent": "the-file-descriptor-fd"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<p>The reference counter. This entry is used <i>only by the
+kernel</i>, has to be decremented by 1 at each <b><a href="/historical/en/dev-close/">dev_close</a></b> call
+and initialized (to 1) by <a href="/historical/en/xfs-fopen/">xfs_fopen</a>.
+</p>
+<p>A reference counter of -1 signals that the <a href="/historical/en/the-file-descriptor-fd/">FD</a> may never be
+released. This is necessary for, say, the device files U:\DEV\CON,
+U:\DEV\AUX etc. that are always available.
+</p>
+<!-- END_TOS.HYP -->
+</template>

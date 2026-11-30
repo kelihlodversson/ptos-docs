@@ -1,0 +1,109 @@
+<!--
+{
+  "title": "evnt_keybd",
+  "path": "gem/aes/evnt_/evnt_keybd.ui",
+  "id": "evnt_keybd",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/event-library/",
+      "label": "Event library"
+    },
+    {
+      "href": "/historical/en/bindings-for-evnt-dclick/",
+      "label": "Bindings for evnt_dclick"
+    },
+    {
+      "href": "/historical/en/bindings-for-evnt-keybd/",
+      "label": "Bindings for evnt_keybd"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Event library",
+  "description": "Wait for a keyboard event",
+  "prototype": "int16_t evnt_keybd ( void );",
+  "operation": "Wait for a keyboard event",
+  "function": true,
+  "order": 2708,
+  "parent": "event-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-evnt-keybd/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_keybd.ui -->
+»Event keyboard« - <a href="/historical/en/powerdos/#Wait">Wait</a> for a keyboard event
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_keybd.ui -->
+20
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_keybd.ui -->
+The call evnt_keybd waits for a keyboard event, and returns the
+corresponding code.
+<br>&nbsp;
+<br><b>Note:</b> Keyboard events are always returned only to the
+application that 'owns' the active window.
+<br>&nbsp;
+<br>With TOS versions from 2.06 and 3.06 onwards, this function
+is disabled for keys [0] to [9] on the numeric keypad when pressed
+together with the [Alternate] key. These key combinations allow the
+entry of the complete range of ASCII values (001 .. 255) by holding
+down the [Alternate] key while typing in the decimal ASCII-code on the
+numeric keypad. Without [Alternate] the numeric keypad operates
+normally.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_keybd.ui -->
+The function returns in bits 0..7 the ASCII-code, and in the
+bits 8..15 the <a href="/historical/en/the-scancode/">scancode</a> of the pressed key.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_keybd.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_keybd.ui -->
+<a href="/historical/en/event-library/">Event library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_keybd.ui -->
+<a href="/historical/en/bindings-for-evnt-keybd/">Binding</a> &nbsp; <a href="/historical/en/evnt-multi/">evnt_multi</a> &nbsp; <a href="/historical/en/messages/">Messages</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_keybd.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/evnt-keybd/">evnt_keybd</a> (void)
+{
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (20) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

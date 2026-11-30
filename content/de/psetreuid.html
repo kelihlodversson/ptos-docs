@@ -1,0 +1,123 @@
+<!--
+{
+  "title": "Psetreuid",
+  "path": "gemdos/prozess/psetreui.ui",
+  "id": "Psetreuid",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psetregid/",
+      "label": "Bindings für Psetregid"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psetreuid/",
+      "label": "Bindings für Psetreuid"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "sets the real and/or effective user id for the calling process.",
+  "prototype": "int32_t Psetreuid ( int16_t ruid, int16_t euid);",
+  "operation": "sets the real and/or effective user id for the\ncalling process.",
+  "function": true,
+  "order": 1593,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-psetreuid/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 334,
+      "args": [
+        {
+          "width": "W",
+          "operand": "ruid"
+        },
+        {
+          "width": "W",
+          "operand": "euid"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetreui.ui -->
+»Psetreuid« - sets the real and/or effective user id for the
+calling process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetreui.ui -->
+334 (0x014e)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetreui.ui -->
+This function sets the real and/or effective user id for the
+calling process.
+<br>&nbsp;
+<br><i>ruid</i> specifies the new real user id and <i>euid</i>
+specifies the new effective user id for the calling process. If either
+argument is -1, only the other gets changed.
+<br>&nbsp;
+<br>Setting user ids needs root privileges.
+<br>&nbsp;
+<br>This call is often used by daemon processes to downgrade their
+privileges to user level.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetreui.ui -->
+Returns <a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a> on success or a negative <a href="/historical/de/gemdos/">GEMDOS</a> error code
+otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetreui.ui -->
+since MiNT 1.12
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetreui.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetreui.ui -->
+<a href="/historical/de/bindings-fur-psetreuid/">Binding</a> &nbsp; <a href="/historical/de/psetregid/">Psetregid</a> &nbsp; <a href="/historical/de/pseteuid/">Pseteuid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetreui.ui -->
+<br>&nbsp;
+<pre>move.w    euid,-(sp)   ; Offset 4
+move.w    ruid,-(sp)   ; Offset 2
+move.w    #334,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

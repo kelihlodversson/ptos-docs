@@ -1,0 +1,272 @@
+<!--
+{
+  "title": "x_wind_tree",
+  "path": "gem/aes/wind_/x_wind_tree.ui",
+  "id": "x_wind_tree",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/window-library/",
+      "label": "Window library"
+    },
+    {
+      "href": "/historical/en/bindings-for-x-wind-create/",
+      "label": "Bindings for x_wind_create"
+    },
+    {
+      "href": "/historical/en/bindings-for-x-wind-tree/",
+      "label": "Bindings for x_wind_tree"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Window library",
+  "description": "Change window gadgets",
+  "prototype": "int16_t x_wind_tree( int16_t mode, WIND_TREE *wtree );",
+  "operation": "Change window gadgets",
+  "function": true,
+  "order": 2791,
+  "parent": "window-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-x-wind-tree/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/x_wind_tree.ui -->
+»Window gadgets« - Change window gadgets
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/x_wind_tree.ui -->
+29010
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/x_wind_tree.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">mode</td>
+<td>
+<a id="X_WT_GETCNT"></a>
+<a id="X_WT_READ"></a>
+<a id="X_WT_SET"></a>
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>mode</td>
+  <td>Value</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>X_WT_GETCNT</td>
+  <td>0</td>
+  <td>&nbsp; Get count and flag</td>
+</tr>
+<tr>
+  <td>X_WT_READ</td>
+  <td>1</td>
+  <td>&nbsp; Copy window tree</td>
+</tr>
+<tr>
+  <td>X_WT_SET</td>
+  <td>2</td>
+  <td>&nbsp; Set new tree</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">wtree</td>
+<td> Pointer to a <a href="/historical/en/wind-tree/">WIND_TREE</a> structure
+
+</td></tr>
+</tbody></table></div>
+
+<br>This function alters the way in which Geneva draws and processes
+the gadgets of a particular window. This allows a program to take
+control over how gadgets react to the mouse, and also to add new
+gadgets.
+<br>&nbsp;
+<br>The gadgets that make up a window are really just another <a href="/historical/en/object/">OBJECT</a>
+tree. This function allows you to modify it by (optionally) reading
+the current tree into a block of your program's memory. Geneva can
+then be informed that the modified tree (or, for that matter, any
+<a href="/historical/en/object/">OBJECT</a> tree) should be used for the window gadgets.
+<br>&nbsp;
+<br><b>Note:</b> This function will only affect windows which have
+already been created.
+<br>&nbsp;
+<br>If all you need to do in your program is to change the fill
+patterns or colors of a gadget, it is better to use <a href="/historical/en/wind-set/">wind_set</a>( <a href="/historical/en/overview-of-the-wind-get-set-subfunctions/#WF_COLOR">WF_COLOR</a>
+) to accomplish this task, if possible.
+<br>&nbsp;
+<br><b>Mode 0, X_WT_GETCNT (get count &amp; flags)</b>
+<br>This mode must be used prior to mode 1. It sets the count element
+of the structure pointed to by wtree to contain the number of OBJECTS
+that make up the bendow's tree. The tree element is unchanged.
+beginning of section top of page
+<br>&nbsp;
+<br><b>Mode 1, X_WT_READ (Read the current tree into the program's
+memory)</b>
+<br>This mode copies count OBJECTS of the window's current tree into
+the array of OBJECTS pointed to by the tree element. The area of
+memory MUST be large enough to hold count elements.
+<br>&nbsp;
+<br>Note that any objects in the resulting tree which have the
+<a href="/historical/en/aes-object-flags/#HIDETREE">HIDETREE</a> ob_flag set are inactive, and their sizes and locations may
+be inaccurate.
+<br>&nbsp;
+<br>If the tree which was being copied was the default <a href="/historical/en/object/">OBJECT</a> tree
+used by Geneva, then the ob_spec fields of the second (WGMOVE) and
+seventh (WGINFO) OBJECTS in the resulting copy will be zero. If this
+tree is then set (using mode 2, below), and the <a href="/historical/en/wind-tree/#X_WTFL_RESIZE">X_WTFL_RESIZE</a> bit is
+on, then the programmer MUST modify these ob_spec's to point to
+<a href="/historical/en/tedinfo/">TEDINFO</a> structures! Otherwise, Geneva will attempt to set the title
+and info text in bad memory locations. beginning of section top of
+page
+<br>&nbsp;
+<br><b>Mode 2, X_WT_SET (Set count, flags, and tree address)</b>
+<br>This mode changes the attributes. If count is not less than zero,
+the window's <a href="/historical/en/object/">OBJECT</a> tree and count of objects will be set. The tree
+element must point to a static area of memory containing an <a href="/historical/en/object/">OBJECT</a>
+tree. The flags are always set, regardless of count.
+<br>&nbsp;
+<br>The following bits are defined in the flags element. By default,
+they are all set (turned on) for any window that is created. Undefined
+bits are reserved for future use and should not be modified.
+<br>&nbsp;
+<ul>
+<li><p> Flags bit 0, <a href="/historical/en/wind-tree/#X_WTFL_RESIZE">X_WTFL_RESIZE</a>
+<br>&nbsp;
+<br>When set, the window's gadgets are automatically resized
+whenever the window's size is changed. If this bit is on, the ordering
+of the OBJECTs which make up the window's tree MUST not change.
+However, more objects can be appended to the end of the tree. When
+this bit is off, Geneva will never change the sizes, positions, flags,
+colors, or text of any object in the tree.
+<br>&nbsp;
+</p></li>
+<li><p> Flags bit 1, <a href="/historical/en/wind-tree/#X_WTFL_CLICKS">X_WTFL_CLICKS</a>
+<br>&nbsp;
+<br>When set, the window responds normally to mouse clicks on the
+gadgets by moving the window, dragging the scroll bars, etc. When this
+bit is off, any mouse clicks (or keyboard equivalents for these
+actions) will be returned as either a <a href="/historical/en/messages/#WM_ARROWED">WM_ARROWED</a> message to indicate
+which arrow/scroll bar gadget was chosen, or an <a href="/historical/en/messages-from-geneva/#X_WM_SELECTED">X_WM_SELECTED</a> message
+for any other gadget. In this case, the program is responsible for
+taking an appropriate action. The Task Manager uses this bit in its
+"Keyboard..." dialog.
+<br>&nbsp;
+</p></li>
+<li><p> Flags bit 2, <a href="/historical/en/wind-tree/#X_WTFL_SLIDERS">X_WTFL_SLIDERS</a>
+<br>&nbsp;
+<br>When set, the sliders of a windowed dialog and info bar of a
+window will act normally. When it is off, the sliders for a windowed
+dialog will never change (even if the dialog is moved by the
+application), and clicking on the info left/right arrows will do
+nothing. The Task Manager uses this bit in its "Keyboard..."
+dialog.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<br>Example:
+<br>&nbsp;
+<pre>/* Get the tree for a window, and change the appearence of
+the up and down arrows */
+<a href="/historical/en/tedinfo/">TEDINFO</a> info_ted, mover_ted;
+<a href="/historical/en/object/">OBJECT</a> *tree
+<a href="/historical/en/wind-tree/">WIND_TREE</a> wt;
+int16_t handle;
+
+/* Create a window */
+if( (handle = <a href="/historical/en/wind-create/">wind_create</a>( <a href="/historical/en/wind-create/#UPARROW">UPARROW</a>|<a href="/historical/en/wind-create/#DNARROW">DNARROW</a>|<a href="/historical/en/wind-create/#VSLIDE">VSLIDE</a>, 20, 20,
+   200, 200 )) != 0 )
+{
+  /* Get the current count and flags */
+  wt.handle = handle;
+  x_wind_tree( X_WT_GETCNT, &amp;wt );
+  /* Now allocate enough memory to hold the entire tree */
+  if( (tree = <a href="/historical/en/malloc/">Malloc</a>( wt.count*sizeof(<a href="/historical/en/object/">OBJECT</a>) )) != 0 )
+  {
+     /* And get the tree */
+     wt.tree = tree;
+     x_wind_tree( X_WT_READ, &amp;wt );
+     /* Now, we *must* set these two <a href="/historical/en/tedinfo/">TEDINFO</a>'s. The
+        contents of theTEDINFO's is not important
+        because the info and mover bars  are not used */
+     tree[WGMOVE].ob_spec.tedinfo = &amp;mover_ted;
+     tree[WGINFO].ob_spec.tedinfo = &amp;info_ted;
+     /* Modify the arrows. The up arrow will now be a
+        '^' character, and the down arrow will be a 'v' */
+     tree[WGUP].ob_spec.bfobspec.character = '^';
+     tree[WGDOWN].ob_spec.bfobspec.character = 'v';
+     x_wind_tree( X_WT_SET, &amp;wt );
+     /* All done! The window can be opened now, but don't
+        forget to <a href="/historical/en/mfree/">Mfree</a>(tree) later on when it's closed. */
+  }
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/x_wind_tree.ui -->
+0 = An error occurred
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/x_wind_tree.ui -->
+The function is only available under Geneva.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/x_wind_tree.ui -->
+<a href="/historical/en/window-library/">Window library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/x_wind_tree.ui -->
+<a href="/historical/en/bindings-for-x-wind-tree/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/x_wind_tree.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/x-wind-tree/">x_wind_tree</a>( int16_t mode, <a href="/historical/en/wind-tree/">WIND_TREE</a> *wtree )
+{
+   int_in[0] = mode;
+   addr_in[0] = wtree;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(29010);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

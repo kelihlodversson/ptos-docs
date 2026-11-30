@@ -1,0 +1,135 @@
+<!--
+{
+  "title": "Foutstat",
+  "path": "gemdos/file/foutstat.ui",
+  "id": "Foutstat",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-fopen/",
+      "label": "Bindings for Fopen"
+    },
+    {
+      "href": "/historical/en/bindings-for-foutstat/",
+      "label": "Bindings for Foutstat"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Determine the output status of a file.",
+  "prototype": "int32_t Foutstat ( int16_t fh );",
+  "operation": "Determine the output status of a file.",
+  "function": true,
+  "order": 1479,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-foutstat/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 262,
+      "args": [
+        {
+          "width": "W",
+          "operand": "fh"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/foutstat.ui -->
+»Foutstat« - Determine the output status of a file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/foutstat.ui -->
+262
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/foutstat.ui -->
+The function Foutstat returns the number of bytes that may be
+written to the file with the handle <i>fh</i> without blocking the
+corresponding process.
+<br>&nbsp;
+<br>If the exact number of bytes cannot be specified, then the value
+1 will be returned.
+<br>&nbsp;
+<br><b>Note:</b> In <a href="/historical/en/magic/">MagiC</a>, the kernel first tries to implement the
+call in <a href="/historical/en/fcntl/">Fcntl</a> (<a href="/historical/en/fcntl/#FIONWRITE">FIONWRITE</a>). If this subfunction of <a href="/historical/en/dev-ioctl/">dev_ioctl</a> does not
+exist (i.e. the file driver returns <a href="/historical/en/gemdos-error-messages/#EINVFN">EINVFN</a>), then <a href="/historical/en/dev-stat/">dev_stat</a> will be
+called. In that case this can only result in the statement "One
+character can be written" (return == 1) or "No character can
+be written" (return == 0). FAT files always return the value 1,
+<a href="/historical/en/the-directory-u-shm/#Shared_20memory">shared memory</a> returns the actual file length minus the current position.
+<a href="/historical/en/the-directory-u-pipe/#Pipes">Pipes</a> return the number of bytes still free in the block.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/foutstat.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&gt;= 0 :</td>
+<td> No error arisen (number of bytes)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EBADF">EBADF</a> :</td>
+<td> Invalid file handle.
+
+</td></tr>
+</tbody></table></div>
+
+<br>Note that currently this function always returns 1 for disk
+files
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/foutstat.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04, and
+in MagiC as of Version 3.0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/foutstat.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/foutstat.ui -->
+<a href="/historical/en/bindings-for-foutstat/">Binding</a> &nbsp; <a href="/historical/en/cauxos/">Cauxos</a> &nbsp; <a href="/historical/en/cconos/">Cconos</a> &nbsp; <a href="/historical/en/cprnos/">Cprnos</a> &nbsp; <a href="/historical/en/fcntl/">Fcntl</a> &nbsp; <a href="/historical/en/finstat/">Finstat</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/foutstat.ui -->
+<br>&nbsp;
+<pre>move.w    fh,-(sp)     ; Offset 2
+move.w    #262,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

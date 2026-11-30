@@ -1,0 +1,97 @@
+<!--
+{
+  "title": "AV_SENDKEY",
+  "path": "protokol/AV/av_de.ui",
+  "id": "AV_SENDKEY",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/av-funktionen/",
+      "label": "AV-Funktionen"
+    },
+    {
+      "href": "/historical/de/av-sendclick/",
+      "label": "AV_SENDCLICK"
+    },
+    {
+      "href": "/historical/de/av-setwindpos/",
+      "label": "AV_SETWINDPOS"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "AV-Funktionen",
+  "description": "»AV_SENDKEY«",
+  "prototype": "",
+  "operation": "»AV_SENDKEY«",
+  "function": true,
+  "order": 3508,
+  "parent": "av-funktionen"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/AV/av_de.ui -->
+»AV_SENDKEY«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/AV/av_de.ui -->
+0x4710
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/AV/av_de.ui -->
+Eine Applikation schickt dem AV-Server einen Tastatur-Event,
+den sie möglicherweise selbst nicht versteht.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>Word 3</td>
+  <td>Status der Tastatur (ev_mmokstate)</td>
+</tr>
+<tr>
+  <td>Word 4</td>
+  <td>Scancode der Taste  (ev_mkreturn)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Als inoffizielle Erweiterung ("CodeAlpha") existiert
+ein Konzept, mit dem auch ASCII Zeichen übertragen werden können, zu
+denen kein Scancode existiert. Hierzu wird als Scancode 0, als ASCII
+Wert der gewünschte und in msg[5] der Wert $5048 übergeben,
+letzteres um anzuzeigen, daß msg[4] tatsächlich gültig ist und
+keine Umrechnung über Scancode-Tabellen erforderlich ist.
+<br>&nbsp;
+<br>Diese Nachricht sollte nach Möglichkeit immer unterstützt
+werden, da mit ihrer Hilfe u.a. ein applikationsübergreifendes
+Wechseln der Fenster realisiert werden kann.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/AV/av_de.ui -->
+<a href="/historical/de/av-funktionen/">AV-Funktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/AV/av_de.ui -->
+<a href="/historical/de/evnt-keybd/">evnt_keybd</a> &nbsp; <a href="/historical/de/evnt-multi/">evnt_multi</a> &nbsp; <a href="/historical/de/der-scan-code/">Scan-Code Tabelle</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

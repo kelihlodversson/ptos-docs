@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "DEVDRV",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "DEVDRV",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xfs-structures/",
+      "label": "XFS structures"
+    },
+    {
+      "href": "/historical/en/dev-descr/",
+      "label": "dev_descr"
+    },
+    {
+      "href": "/historical/en/filesys/",
+      "label": "FILESYS"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "XFS structures",
+  "description": "DEVDRV",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3424,
+  "parent": "xfs-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<p>This structure is defined as follows:
+</p>
+<pre>typedef struct devdrv
+{
+    LONG (*open)      (<a href="/historical/en/fileptr/">FILEPTR</a> *f);
+    LONG (*write)     (<a href="/historical/en/fileptr/">FILEPTR</a> *f, BYTE *buf, LONG bytes);
+    LONG (*read)      (<a href="/historical/en/fileptr/">FILEPTR</a> *f, BYTE *buf, LONG bytes);
+    LONG (*lseek)     (<a href="/historical/en/fileptr/">FILEPTR</a> *f, LONG where, WORD whence);
+    LONG (*ioctl)     (<a href="/historical/en/fileptr/">FILEPTR</a> *f, WORD mode, VOID *buf);
+    LONG (*datime)    (<a href="/historical/en/fileptr/">FILEPTR</a> *f, WORD *timeptr, WORD rwflag);
+    LONG (*close)     (<a href="/historical/en/fileptr/">FILEPTR</a> *f, WORD pid);
+    LONG (*select)    (<a href="/historical/en/fileptr/">FILEPTR</a> *f, LONG proc, WORD mode);
+    VOID (*unselect)  (<a href="/historical/en/fileptr/">FILEPTR</a> *f, LONG proc, WORD mode);
+    LONG reserved[3];
+} DEVDRV;
+</pre>
+<p>See also: <a href="/historical/en/dcntl/">Dcntl</a> &nbsp; <a href="/historical/en/dev-descr/">dev_descr</a> &nbsp; <a href="/historical/en/filesys/">FILESYS</a> &nbsp; <a href="/historical/en/magic-s-xfs-concept/">MagiC's XFS-concept</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

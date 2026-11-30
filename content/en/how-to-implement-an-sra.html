@@ -1,0 +1,480 @@
+<!--
+{
+  "title": "How to implement an SRA",
+  "path": "protokol/ssp/ssp.u",
+  "id": "How_20to_20implement_20an_20SRA",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/system-services-protocol-ssp/",
+      "label": "System Services Protocol (SSP)"
+    },
+    {
+      "href": "/historical/en/defines-ssp/",
+      "label": "Defines (SSP)"
+    },
+    {
+      "href": "/historical/en/how-to-implement-an-spa/",
+      "label": "How to implement an SPA"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "System Services Protocol (SSP)",
+  "description": "How to implement an SRA",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3679,
+  "parent": "system-services-protocol-ssp"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/ssp/ssp.u -->
+<p>Here's a step-by-step instruction on how to implement SSP as a
+<a href="/historical/en/glossary/#Service">Service</a> Requesting application. All code provided here is also
+available as sample code in the archive in the file SRAtools.c
+(SRAtools.gfa for GFABasic, SRAtools.s for assembler). Use and modify
+as necessary :)
+</p>
+<p><u>The data identification</u>
+</p>
+<p>An important thing is that the <a href="/historical/en/glossary/#SRA">SRA</a> does not really request or
+distinguish between specific services. The <a href="/historical/en/glossary/#SRA">SRA</a> rather determines a
+<a href="/historical/en/defines-ssp/#dataID">dataID</a> depending on the user action, and the type of object the user
+action leading to the use of system services was performed on, and
+sends this <a href="/historical/en/defines-ssp/#dataID">dataID</a> to the Server. The Server will then figure out which
+services can be used with the provided data. This makes it possible to
+implement new services into the <a href="/historical/en/glossary/#SSP-Server">SSP-Server</a> using the same data-types
+without changing the SRAs.
+</p>
+<p><u>Communication Session</u>
+</p>
+<p>A second concept that should be understood is the use of
+sessions. A session between an <a href="/historical/en/glossary/#SRA">SRA</a> and the Server is started with the
+<a href="/historical/en/ssp-messages/#SSP_SRASR">SSP_SRASR</a> message, and ended when the <a href="/historical/en/glossary/#SRA">SRA</a> receives <a href="/historical/en/ssp-messages/#SSP_SSA">SSP_SSA</a>. The Server
+can handle multiple sessions for one <a href="/historical/en/glossary/#SRA">SRA</a> and multiple SRAs at a time
+(up to 32 sessions per <a href="/historical/en/glossary/#SRA">SRA</a> at a time, and 32 different SRAs at a time,
+that's 1024 parallel <a href="/historical/en/glossary/#SRA">SRA</a> sessions, meaning the use of 1024 service
+requests at a time, max).
+</p>
+<p>Every session is usually bound to a certain <a href="/historical/en/the-directory-u-shm/#Shared_20memory">shared memory</a> block that
+contains the data necessary for the session. One <a href="/historical/en/glossary/#SRA">SRA</a> session always
+refers to one service request. For this, it is necessary also that the
+<a href="/historical/en/glossary/#SRA">SRA</a> can distinguish between different sessions. Every session has an
+ID number, which also makes up the last characters of the shared
+memory filename (<i>shmID</i> passed in <a href="/historical/en/ssp-messages/#SSP_SRASR">SSP_SRASR</a>).
+</p>
+<p>Multiple sessions from your application at a time can occur for
+example like this:
+</p>
+<ul>
+<li><p> AtarIRC as <a href="/historical/en/glossary/#SRA">SRA</a> of Status Display <a href="/historical/en/glossary/#Service">Service</a> sends <a href="/historical/en/ssp-messages/#SSP_SRASR">SSP_SRASR</a> with
+<a href="/historical/en/defines-ssp/#dataID">dataID</a> SSP_STATUSICON to change the status display, due to starting a
+dcc download from a user
+<br>&nbsp;
+</p></li>
+<li><p> Before the Server acknowledges with <a href="/historical/en/ssp-messages/#SSP_SSA">SSP_SSA</a>, the user starts a
+dcc send to another user; a second <a href="/historical/en/ssp-messages/#SSP_SRASR">SSP_SRASR</a> message is sent, opening
+a second session and hence providing a second shared memory block and
+the corresponding file in u:/shm/
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>To implement this, a simple 32-bit bit-vector can be used to
+determine if a session is active or not. Each bit represents a
+possible session. Before starting a session (before sending
+<a href="/historical/en/ssp-messages/#SSP_SRASR">SSP_SRASR</a>), check the bits from 0 to 31. If a bit is not set, another
+session can be opened. Set the bit and use the index of the bit as the
+session ID (<i>shmID</i>). This code uses the global 32-bit integer
+sessionVector as the indicator for active sessions, and returns the
+next inactive session number, or -1, if all possible 32 sessions are
+active:
+</p>
+<pre>long sessionVector;
+
+int determineSessionID(void){
+
+  int idCounter, noMoreSessions=1;
+
+  for(idCounter=0; idCounter
+    if( (sessionVector&amp;(1&lt;&amp;ltidCounter)==0 ){
+
+      sessionVector |= (1&lt;&lt;idCounter);
+      noMoreSessions = 0;
+      break;
+    }
+  }
+  if(noMoreSessions) return(-1);
+  else return (idCounter);
+
+}
+</pre>
+<p><u>1. Finding the Server</u>
+</p>
+<p>The <a href="/historical/en/glossary/#SRA">SRA</a> has to find the Server's <i>appl_id</i> in order to
+send messages. Do this at program startup and store the application id
+of the Server for later use. This is done basically the same way it is
+in OLGA:
+</p>
+<ul>
+<li><p> Read environment variable SSP_SERVERNAME to retrieve the Server
+application name
+<br>&nbsp;
+</p></li>
+<li><p> Use <a href="/historical/en/appl-find/">appl_find</a> to determine the Server's <i>appl_id</i>
+<br>&nbsp;
+</p></li>
+<li><p> If the Server can't be found:
+<br>&nbsp;
+</p><ul>
+<li><p> Read environment variable SSP_SERVERPATH to retrieve the Server
+application's path and filename
+<br>&nbsp;
+</p></li>
+<li><p> Start Server with <a href="/historical/en/shel-write/">shel_write</a>
+<br>&nbsp;
+</p></li>
+<li><p> Read environment variable SSP_SERVERNAME to retrieve the Server
+application name
+<br>&nbsp;
+</p></li>
+<li><p> Use <a href="/historical/en/appl-find/">appl_find</a> to determine the Server's <i>appl_id</i>
+<br>&nbsp;
+</p></li>
+<li><p> If the Server application is not in the specified path or if
+starting fails:
+<br>&nbsp;
+</p><ul>
+<li><p> output an understandable error message to the user, possibly
+referring to a chapter in your application's documentation
+<br>&nbsp;
+</p></li>
+<li><p> continue starting your application, not using SSP SSP is an
+addition to the system, unavailability should not interfer with your
+application's usual behaviour, except your application explicitly
+requires SSP to work (complete applications of different kinds that
+basically consist of an SSP <a href="/historical/en/glossary/#SRA">SRA</a> client are possible).
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p></p></li>
+</ul>
+
+<p></p></li>
+</ul>
+
+<p><u>2. Using a service</u>
+</p>
+<p><u>2.1 Determining the data-type</u>
+</p>
+<p>To use a service, the <a href="/historical/en/ssp-messages/#SSP_SRASR">SSP_SRASR</a> AES message has to be sent to
+the Server. Before sending the message, determine the data-type used.
+For example, if a block has been selected in an editor and the user
+wants to use SSP by right clicking and choosing System <a href="/historical/en/services/">Services</a> from
+the context menu, or from the editor's menu bar, the data-type
+(referred to as <a href="/historical/en/defines-ssp/#dataID">dataID</a>) is SSP_TEXT. If for example an image file or
+MP3 is to be handled via SSP, the data-type should be SSP_FILENAME.
+</p>
+<p>For the Status Display <a href="/historical/en/glossary/#Service">Service</a>, the data-type has to be
+SSP_STATUSICON. This service should be initialized automatically,
+without user interaction, after the Server has been started, at
+program startup. See also 'Data identification' for <a href="/historical/en/ssp-messages/#SSP_SRASR">SSP_SRASR</a> for
+short explanations of the data-types and the corresponding data in the
+<a href="/historical/en/the-directory-u-shm/#Shared_20memory">shared memory</a> block.
+</p>
+<p><u>2.2 Requesting a service</u>
+</p>
+<p><u>2.2.1 Creating shared memory file</u>
+</p>
+<p>Data is sent in a shared memory file. Whether one has to be
+created or not depends on the <a href="/historical/en/defines-ssp/#dataID">dataID</a> (thus on the service type). There
+is a unique ID for every shm-file used for each service request, and
+the name of the file is built by the following conventions:
+u:/shm/[appl_id]_data[shmID].ssp For example if Smurf with
+<i>appl_id</i> 25 is sending a file and chose ID 0:
+u:/shm/25_data0.ssp
+</p>
+<p>The shared memory ID is vital to the Server, because it is used
+to distinguish between different service requests and <a href="/historical/en/glossary/#SRA">SRA</a>
+communication sessions that are 'alive' at the same time. A session is
+'alive' between the sending of <a href="/historical/en/ssp-messages/#SSP_SRASR">SSP_SRASR</a> and receiving <a href="/historical/en/ssp-messages/#SSP_SSA">SSP_SSA</a>. For
+example, the user could make your application request <a href="/historical/en/powerdos/#Send">Send</a> File
+<a href="/historical/en/glossary/#Service">Service</a>, while you haven't gotten the <a href="/historical/en/ssp-messages/#SSP_SSA">SSP_SSA</a> response for the
+SSP_STATUSICON request. This would make you open a second session, and
+a second shared memory file, while the session for the status display
+is still alive.
+</p>
+<p>There are two different ways to handle this: 1. <a href="/historical/en/powerdos/#Wait">Wait</a> until the
+<a href="/historical/en/ssp-messages/#SSP_SSA">SSP_SSA</a> response for one request has come in before sending the second
+request
+</p>
+<p>2. Keep track of sent requests and received responses. Make an
+array, the index being the number of the request sent (which can be
+the <i>shmID</i> as well), and set the array value to 1 if a request
+has been sent. If <a href="/historical/en/ssp-messages/#SSP_SSA">SSP_SSA</a> comes in, set the referring array value to
+0. Use only indices (<i>shmID</i>s) if the array value is 0.
+</p>
+<p>The second way is recommended.
+</p>
+<p>After you have built the name for the shared memory file, use
+<a href="/historical/en/fcreate/">Fcreate</a> to create the file. Read/Write access rights have to be set
+correctly, depending on the request type!
+</p>
+<p>Then, bind the memory block that contains the data (text,
+filename, icon data, etc., depending on <a href="/historical/en/defines-ssp/#dataID">dataID</a>) to the file using
+<a href="/historical/en/fcntl/">Fcntl</a>. Close the file with <a href="/historical/en/fclose/">Fclose</a>. The following code calls the above
+routine detemineSessionID, uses the returned ID to build the filename
+and creates the file. The function openSession takes two
+<b>parameters:</b> <i>access</i> describes the access rights to the
+memory block, and <i>*memPtr</i> is a pointer to the memory block to
+share. buildFilename takes a determined session ID as parameter,
+builds a filename from it and returns a pointer to the static string
+containing the filename. buildFileName assumes <i>appl_id</i> being
+the <a href="/historical/en/glossary/#SRA">SRA</a>'s (your) application ID available as a global variable!
+</p>
+<pre>int openSession(int access, void *memPtr)
+{
+  int fHandle;
+  int sessionID = determineSessionID();
+  char *filename = buildFileName(sessionID);
+
+  fHandle = <a href="/historical/en/fcreate/">Fcreate</a>(filename, access);
+  <a href="/historical/en/fcntl/">Fcntl</a>(fHandle, memPtr, <a href="/historical/en/fcntl/#SHMSETBLK">SHMSETBLK</a>);
+
+  return(sessionID);
+}
+
+char *buildFilename(int sessionID)
+{
+  static char filename[256] = "u:/shm/";
+  char tmpstring[4];
+
+  strcat(&amp;filename, itoa(appl_id, tmpstring, 10));
+  strcat(&amp;filename, "_data");
+  strcat(&amp;filename, itoa(sessionID, tmpstring, 10));
+  strcat(&amp;filename, ".ssp");
+
+  return(&amp;filename);
+}
+</pre>
+<p>The return value of openSession is the new <i>sessionID</i>
+which can be used to pass to the Server in the service request. The
+filename could also be stored, but that's not really necessary because
+the Server passes the <i>shmID</i> that it received from the <a href="/historical/en/glossary/#SRA">SRA</a> back
+to it, in the <a href="/historical/en/ssp-messages/#SSP_SSA">SSP_SSA</a> acknowledge message, so the filename can be
+built again to delete the file.
+</p>
+<p><u>2.2.2 Sending a <a href="/historical/en/glossary/#Service">Service</a> Request</u>
+</p>
+<p><a href="/historical/en/powerdos/#Send">Send</a> an <a href="/historical/en/ssp-messages/#SSP_SRASR">SSP_SRASR</a> message to the Server, filling the AES
+message- buffer with the following values:
+</p>
+<pre>    [0] = <a href="/historical/en/ssp-messages/#SSP_SRASR">SSP_SRASR</a>
+    [1] = appl_id
+    [2][3] = (long)dataLen
+    [4] = <a href="/historical/en/defines-ssp/#dataID">dataID</a>
+    [5] = shmID
+</pre>
+<p><i>appl_id</i> (messagebuf[1])
+<br>This is your <i>appl_id.</i> Make sure to fill this correctly,
+because the Server will distinguish different <a href="/historical/en/glossary/#SRA">SRA</a>-communication
+sessions by the application IDs of the SRAs.
+</p>
+<p><i>dataLen</i> (messagebuf[2]/[3])
+<br>The length of the data to transfer (32 bit!). For example the
+length of the string to send if <a href="/historical/en/defines-ssp/#dataID">dataID</a> is SSP_TEXT or SSP_FILENAME, or
+the length of the icon data in the SSP_STATUSICON case.
+<br>messagebuf[2] holds the upper 16 bits, [3] the lower 16 bits:
+<br>messagebuf[2] = (int)(dataLen&gt;&gt;16);
+<br>messagebuf[3] = (int)(dataLen&amp;0xFFFF);
+</p>
+<p><i><a href="/historical/en/defines-ssp/#dataID">dataID</a></i> (messagebuf[3])
+<br>The identification value of the data you determined, for the
+Server to find out which services can be possibly used.
+</p>
+<p><i>shmID</i> (messagebuf[4])
+<br>The identification number for the <a href="/historical/en/the-directory-u-shm/#Shared_20memory">shared memory</a> block (your session ID).
+This is absolutely necessary for the Server to distinguish different
+sessions with one <a href="/historical/en/glossary/#SRA">SRA</a>.
+</p>
+<p>If the Server is in debug mode (environment variable
+SSP_SERVERDEBUG is defined), it will print out all information
+received from the <a href="/historical/en/glossary/#SRA">SRA</a> in an understandable form into a window, and
+write it to a logfile sspdebug.log in the same directory the Server
+application is in. It will post error-messages and possible
+suggestions on how to fix the error in both the window and the log
+file.
+</p>
+<p><u>3. Closing a session on <a href="/historical/en/ssp-messages/#SSP_SSA">SSP_SSA</a></u>
+</p>
+<p>When your application receives <a href="/historical/en/ssp-messages/#SSP_SSA">SSP_SSA</a>, this means that a
+service has been performed (<a href="/historical/en/glossary/#DRS">DRS</a>), or has been started to be performed
+(<a href="/historical/en/glossary/#IRS">IRS</a>).
+</p>
+<p>messagebuf[1] will contain the <i>shmID</i> you passed to the
+Server in <a href="/historical/en/ssp-messages/#SSP_SRASR">SSP_SRASR</a>. This makes it possible for you to find out which
+session the response is for. Build a filename like in 2.2.1 (or store
+the filename when sending <a href="/historical/en/ssp-messages/#SSP_SRASR">SSP_SRASR</a>) and delete the <a href="/historical/en/the-directory-u-shm/#Shared_20memory">shared memory</a> file, free
+all temporary memory you have possibly allocated for the service
+request, and you're done. The following code uses the above function
+buildFilename and the <i>sessionID</i> from messagebuf[1] as a
+parameter to build a filename, delete the shm-file, and clear the bit
+of the session in the global sessionVector variable:
+</p>
+<pre>int closeSession(int sessionID){
+
+  char *fileName = buildFilename(sessionID);
+  return <a href="/historical/en/fdelete/">Fdelete</a>(fileName);
+  sessionVector &amp;= ~(1-sessionID);
+
+}
+</pre>
+<p>Don't forget to free temporary memory that you might have
+allocated to compose the data. You could also store the memory pointer
+for each session in an array of pointers and implement the <a href="/historical/en/mfree/">Mfree</a>/free
+into the closeSession function. NULL pointers in the array could
+indicate that no temporary buffer was allocated (e.g. when you share
+your internal buffers for filenames, text or other data, directly).
+This could be done by adding a parameter <i>tmpFlag</i> to the
+openSession function that indicates if <i>memPtr</i> is a temporary
+buffer. openSession could then automatically insert <i>memPtr</i> or
+NULL at the appropriate position in a global array, one entry for
+every session, with sessionID as the index. closeSession could then
+get the pointer from the array at the index of its parameter
+<i>sessionID</i> and perform <a href="/historical/en/mfree/">Mfree</a> on the pointer, if it's not NULL.
+This would automate and connect the processes of opening and closing
+sessions internally, creating and deleting <a href="/historical/en/the-directory-u-shm/#Shared_20memory">shared memory</a> files, and freeing
+possible temporary buffers.
+</p>
+<p><u>4. The different dataIDs and their impact on sessions</u>
+</p>
+<p><u>4.1 SSP_STATUSICON request and the Status Display
+<a href="/historical/en/glossary/#Service">Service</a></u>
+</p>
+<p>The dataIDs have an influence on how a session and service is
+handled internally. For SSP_TEXT and SSP_FILENAME, you don't have to
+worry about it, just go by the above scheme. For SSP_STATUSICON
+however, there is a twist. The status icon will be displayed by all
+applications that are switched on for Status Display <a href="/historical/en/glossary/#Service">Service</a>. The
+service is invisible, meaning it won't be triggered by a user action
+rather than automatically, on program startup and anytime the status
+of your program changes. When that happens, and you want to display a
+different status icon, you have to send another request with
+SSP_STATUSICON as <a href="/historical/en/defines-ssp/#dataID">dataID</a>. All 'on' applications for Status Display
+<a href="/historical/en/glossary/#Service">Service</a> will then update the icon they display for your application's
+status.
+</p>
+<p>When you exit your application and have sent a service request
+with SSP_STATUSICON, you have to inform the Server that your status
+icon is to be removed from all displaying applications! Implement a
+service request with the <a href="/historical/en/defines-ssp/#dataID">dataID</a> SSP_ENDSDS into the exit code of your
+application. The Server will then inform all applications that display
+your status icon that the icon has to be removed.
+</p>
+<p>A nice idea would be to display the download status of internet
+applications in the status icon, by making the icon a 16 pixel high or
+wide progress bar. Update the status icon every time enough data has
+been downloaded to fill another pixel line of the progress bar, and
+there you go. Memory could be saved, if necessary, by updating the
+icon data dynamically instead of including a separate icon for every
+progress bar phase.
+</p>
+<p><u>4.2 Requesting SSP_STATUSICON will make your <a href="/historical/en/glossary/#SRA">SRA</a> an <a href="/historical/en/glossary/#SPA">SPA</a></u>
+</p>
+<p>Applications that provide Status Display <a href="/historical/en/glossary/#Service">Service</a> will usually be
+able to request the <a href="/historical/en/services/#SSP_DISPLAYINFO">SSP_DISPLAYINFO</a> and SSP_CONTEXTPOPUP services.
+This means that if you request service with SSP_STATUSICON as <a href="/historical/en/defines-ssp/#dataID">dataID</a>,
+you will probably receive a request for <a href="/historical/en/services/#SSP_DISPLAYINFO">SSP_DISPLAYINFO</a> or
+SSP_CONTEXTPOPUP at some point! Look at <a href="/historical/en/how-to-implement-an-spa/">How to implement an SPA</a> on how
+to provide the Display Information and Context <a href="/historical/en/popup/">Popup</a> services.
+</p>
+<p><u>4.3 The icon data</u>
+</p>
+<p>The icon data has to be put into the shm-block as follows:
+</p>
+<pre>  mono_icon1 monomask1
+  [16col_icon1 16colmask1]
+  [256col_icon1 256colmask1]
+  [CRLF]
+  [mono_icon2 monomask2]
+  [16col_icon2 16colmask2]
+  [256col_icon2 256colmask2]
+  NULL
+</pre>
+<p>Entries in [] are optional. That means the <a href="/historical/en/glossary/#SRA">SRA</a> has to send at
+least one monochrome status icon and its mask. The application
+providing the status display will pick the icon best for the current
+screen colour depth. The mask data directly follows the icon data
+without any separation! The spaces above are just for readability. All
+mask data is 1 bit, as provided by the GEM ICNBLK and CICNBLK
+structures. The <i>xx_icon2</i> data blocks are optional second icons
+for animation. The <a href="/historical/en/glossary/#SPA">SPA</a> will read, if provided, both icon data blocks
+for the current screen mode and switch in 1 second intervals between
+the 2 icon blocks. This is useful to make status changes noticeable.
+To make the 'blinking' animation stop, send another service request
+with SSP_STATUSICON and only the <i>xx_icon1</i> icon data. Blinking
+should be done for no longer than 8 seconds, after that the second
+status display request should be performed by your application to
+switch to a static icon. The data should be in the regular screen
+format, meaning you should incorporate possible status icons in your
+application's resource file, and copy the raw graphics data from the
+icon objects into the memory block that will be shared, one after
+another, and terminate with a NULL byte. The icons must have 16x16
+pixel dimensions. A good approach would be to have the status icons in
+every available colour depth in the above format ready in each a
+memory block, to be able to request the service without having to copy
+around icon data. That makes the interactions between <a href="/historical/en/glossary/#SRA">SRA</a> and <a href="/historical/en/glossary/#SPA">SPA</a>
+quicker and saves the hassle of building memory blocks before every
+request. Memory saving is not really an issue here, as one icon in all
+3 colour depths uses just 512 bytes, so even keeping 20 different
+icons in all 3 colour depths, and their 2-phase animated pendants, in
+memory, would only cost 30 kBytes. This can be reduced to 20 kBytes by
+just keeping the 2-phase versions in memory and inserting NULL or CRLF
+at the middle position to switch between animated and static versions.
+Usually it will be less, because 256-colour icons will rarely be
+needed at 16x16 pixels size. And, which application really has 20
+different statii?
+</p>
+<p><u>5. Guidelines for implementing SPAs</u>
+</p>
+<ul>
+<li><p> Make your icons for the Status Display <a href="/historical/en/glossary/#Service">Service</a> distinguishable
+(so people can see it is this specific application's status icon) and
+recognizeable (so the user doesn't have to wonder 'what the heck is
+that supposed to be?').
+<br>&nbsp;
+</p></li>
+<li><p> Use status icons intelligent and carefully. There is no point
+in displaying a different status for an operation that only takes 1/10
+second.
+<br>&nbsp;
+</p></li>
+<li><p> The SSP protocol is rather easy to implement on <a href="/historical/en/glossary/#SRA">SRA</a> side. Try
+to make the implementation as transparent to the user as possible,
+without the user noticing much of the different applications and
+processes involved.
+<br>&nbsp;
+</p></li>
+<li><p> Request invisible services like Status Display really
+invisible, without any direct output to or input from the user.
+<br>&nbsp;
+</p></li>
+<li><p> After implementing SSP, switch the server into debug mode and
+try requesting different services with different data types. If
+everything works and the server outputs no error or warning messages,
+your implementation is OK.
+<br>&nbsp;
+</p></li>
+<li><p> Remember, the user doesn't care much about how it works, only
+<i>that</i> it works.
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

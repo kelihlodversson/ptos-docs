@@ -1,0 +1,164 @@
+<!--
+{
+  "title": "Malloc",
+  "path": "gemdos/memory/malloc.ui",
+  "id": "Malloc",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/memory-management/",
+      "label": "Memory management"
+    },
+    {
+      "href": "/historical/en/bindings-for-maddalt/",
+      "label": "Bindings for Maddalt"
+    },
+    {
+      "href": "/historical/en/bindings-for-malloc/",
+      "label": "Bindings for Malloc"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Memory management",
+  "description": "Reserve a block of memory or inquire free memory.",
+  "prototype": "void *Malloc ( int32_t number );",
+  "operation": "Reserve a block of memory or inquire\nfree memory.",
+  "function": true,
+  "order": 1639,
+  "parent": "memory-management",
+  "bindings": {
+    "href": "/historical/en/bindings-for-malloc/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 72,
+      "args": [
+        {
+          "width": "L",
+          "operand": "number"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/malloc.ui -->
+»memory allocation« - Reserve a block of memory or inquire
+free memory.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/malloc.ui -->
+72
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/malloc.ui -->
+The GEMDOS routine Malloc reserves a block of memory for an
+application, or calculates the size of the largest free block of
+memory. The following applies for the parameter <i>number</i>:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Value</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">-1</td>
+<td> Get size of the largest available memory block
+</td></tr>
+
+<tr><td class="historical-nowrap">Other</td>
+<td> Number of bytes to be reserved
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> One should never rely on the number of bytes
+actually allocated corresponding to the number requested. Constructs
+of the type Malloc(Malloc(-1L)) are simply out of the question in
+multitasking systems (catchword: Task-switching).
+<br>&nbsp;
+<br>Under <a href="/historical/en/tos/">TOS</a> the <a href="/historical/en/gemdos/">GEMDOS</a> supported only a limited number of memory
+blocks. For that reason, a programm should not often use the function,
+instead it reserve larger blocks (at least 16KBytes) and manage
+themselves.
+<br>&nbsp;
+<br><b>Furthermore one should note the following poins:</b>
+<br>&nbsp;
+<ul>
+<li><p> The memory block need not be empty.
+<br>&nbsp;
+</p></li>
+<li><p> Memory blocks allocated consecutively need not necessarily be
+contiguous.
+<br>&nbsp;
+</p></li>
+<li><p> Never access memory blocks that do not belong to one's own
+process. In systems with memory protection this would lead to an
+exception.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<br>In <a href="/historical/en/magic/">MagiC</a> this call is implemented as <a href="/historical/en/mxalloc/">Mxalloc</a> with mode 0 or 3
+(depending on the configuration bits in the program file header). The
+configuration bits are stored in the basepage at present.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/malloc.ui -->
+The function returns the start address of the reserved memory
+block. A NULL-pointer means that there is not enough memory available
+to fulfill the request. In the case of <i>number</i> = -1, the length
+of the largest available memory block will be returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/malloc.ui -->
+All GEMDOS versions. However, prior to GEMDOS Version 0.15,
+Malloc( 0L ) will return a pointer to invalid memory instead of
+failing as it should.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/malloc.ui -->
+<a href="/historical/en/memory-management/">Memory management</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/malloc.ui -->
+<a href="/historical/en/bindings-for-malloc/">Bindings for Malloc</a> &nbsp; <a href="/historical/en/mfree/">Mfree</a> &nbsp; <a href="/historical/en/mxalloc/">Mxalloc</a> &nbsp; <a href="/historical/en/maddalt/">Maddalt</a> &nbsp; <a href="/historical/en/the-program-flags/">Program flags</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/malloc.ui -->
+<br>&nbsp;
+<pre>move.l    number,-(sp) ; Offset 2
+move.w    #72,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

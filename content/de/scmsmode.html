@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "scmsmode",
+  "path": "xbios/startrac/scmsmode.ui",
+  "id": "scmsmode",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-digmode/",
+      "label": "Bindings für digmode"
+    },
+    {
+      "href": "/historical/de/bindings-fur-scmsmode/",
+      "label": "Bindings für scmsmode"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "clear SCMS",
+  "prototype": "int32_t xbios ( 500, 31, int16_t scmsmode );",
+  "operation": "clear SCMS",
+  "function": true,
+  "order": 1167,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-scmsmode/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#31"
+        },
+        {
+          "width": "W",
+          "operand": "scmsmode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/scmsmode.ui -->
+»scmsmode« - clear SCMS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/scmsmode.ui -->
+500, 31
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/scmsmode.ui -->
+<i>scmsmode</i>: Kopierschutz
+<br>0 - bypass - digitale Eingangsdaten unverändert zum Ausgang
+leiten
+<br>1 - clear - SCMS-Kopierschutz vollständig entfernen
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/scmsmode.ui -->
+0 - kein Fehler
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/scmsmode.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/scmsmode.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/scmsmode.ui -->
+<a href="/historical/de/bindings-fur-scmsmode/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/scmsmode.ui -->
+<br>&nbsp;
+<pre>move.w    <a href="/historical/de/scmsmode/">scmsmode</a>,-(sp) ; Offset 4
+move.w    #31,-(sp)      ; Offset 2
+move.w    #500,-(sp)     ; Offset 0
+trap      #14            ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp          ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

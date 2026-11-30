@@ -1,0 +1,65 @@
+<!--
+{
+  "title": "THREADINFO",
+  "path": "anhang/typedefs/THREADINFO.ui",
+  "id": "THREADINFO",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/type-definitions/",
+      "label": "Type definitions"
+    },
+    {
+      "href": "/historical/en/rgb-list/",
+      "label": "RGB_LIST"
+    },
+    {
+      "href": "/historical/en/xcpb/",
+      "label": "XCPB"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Type definitions",
+  "description": "THREADINFO",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3763,
+  "parent": "type-definitions"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/typedefs/THREADINFO.ui -->
+<pre>typedef struct
+{
+   int32_t cdecl (*proc)(void *par);
+   void          *user_stack;
+   uint32_t      stacksize;
+   int16_t       mode;
+   int32_t       res1;
+} THREADINFO;
+</pre>
+<p><b>Note:</b> If the component <i>user_stack</i> is NULL, then
+the system will create the stack itself. When the thread terminates,
+the system will release the stack again automatically. The component
+<i>stacksize</i> must always be specified so that the system can set
+the stack pointer of the thread to the end of the stack. The
+supervisior-stack is set by the operating system, so that its size
+cannot be influenced.
+</p>
+<p>The components <i>mode</i> and <i>res1</i> are reserved for
+future purposes, so they should be set to the value 0 or 0L. In
+Solaris 2.x, for instance, one can arrest the thread up to the final
+start with them. The started thread executes the function
+<i>proc</i>, which is passed as a parameter to the component
+<i>par</i> (on the stack). The CPU registers d0-d2 and a0-a2 may be
+altered by the function.
+</p>
+<p>See also: <a href="/historical/en/threads-in-magic/">Threads in MagiC</a> &nbsp; <a href="/historical/en/shel-write/">shel_write</a> &nbsp; <a href="/historical/en/sample-code/">Sample code</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

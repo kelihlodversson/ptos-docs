@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "The directory entry (DIR)",
+  "path": "magic/DFS/dfs_en.ui",
+  "id": "The_20directory_20entry_20_28DIR_29",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/data-structures-for-a-dfs/",
+      "label": "Data structures for a DFS"
+    },
+    {
+      "href": "/historical/en/data-structures-for-a-dfs/",
+      "label": "Data structures for a DFS"
+    },
+    {
+      "href": "/historical/en/the-device-driver-mx-ddev/",
+      "label": "The device driver (MX_DDEV)"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Data structures for a DFS",
+  "description": "The directory entry (DIR)",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3279,
+  "parent": "data-structures-for-a-dfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/DFS/dfs_en.ui -->
+<p>The following fields are identical for every DFS:
+</p>
+<pre>dir_name:  DS.B   11    /* 0x00: Filename                            */
+dir_attr:  DS.B    1    /* 0x0b: Attribute                           */
+dir_usr1:  DS.W    1    /* 0x0c: For free user assignment            */
+dir_usr2:  DS.L    1    /* 0x0e: For free user assignment            */
+dir_usr3:  DS.L    1    /* 0x12: For free user assignment            */
+dir_time:  DS.W    1    /* 0x16: Time of last change (Intel format)  */
+dir_date:  DS.W    1    /* 0x18: Date of last change (Intel format)  */
+dir_stcl:  DS.W    1    /* 0x1a: First cluster, or other info        */
+dir_flen:  DS.L    1    /* 0x1c: File length (Intel format)          */
+</pre>
+<p><b>Note:</b> Instead of the cluster, other statements are
+possible as well. However, DOS_XFS treats the entry as a cluster
+specification at first (for xattr.index and <a href="/historical/en/fd-stcl/">fd_stcl</a> as well as the
+creation of the entries '.' and '..' for Dcreate). In the case of
+<a href="/historical/en/fxattr/">Fxattr</a> the statements of the <a href="/historical/en/magic-s-dfs-concept/">DFS</a> can be overwritten with other
+data.
+</p>
+<p>See also: <a href="/historical/en/magic-s-dfs-concept/">MagiC's DFS-concept</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

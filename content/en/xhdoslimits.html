@@ -1,0 +1,169 @@
+<!--
+{
+  "title": "XHDOSLimits",
+  "path": "anhang/anhang/xhdi/xhdi_en.ui",
+  "id": "XHDOSLimits",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xhdi-functions/",
+      "label": "XHDI functions"
+    },
+    {
+      "href": "/historical/en/xhmintinfo/",
+      "label": "XHMiNTInfo"
+    },
+    {
+      "href": "/historical/en/xhlastaccess/",
+      "label": "XHLastAccess"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "XHDI functions",
+  "description": "Set/get internal limits of DOS.",
+  "prototype": "LONG XHDOSLimits ( UWORD which, ULONG limit );",
+  "operation": "Set/get internal limits of DOS.",
+  "function": true,
+  "order": 3785,
+  "parent": "xhdi-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+»XHDOSLimits« - Set/get internal limits of DOS.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+17
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+The function XHDOSLimits asks the driver for the internal
+limits of the currently running DOS (or sets the driver's limits).
+<b>Example:</b> it can be used by a FAT filesystem driver to inform
+the driver about the change of some of the limits. <i>which</i>
+describes the type of limit, <i>limit</i> is the new value (with zero
+meaning that the value shouldn't be changed). The function returns the
+previous value for the limit.
+<br>&nbsp;
+<br>As a required functionality starting with XHDI release 1.30 a
+driver shall retrieve limit values from previously started XHDI
+drivers, if these exist. When a limit is changed, this information
+then shall be passed through to other XHDI drivers.
+<br>&nbsp;
+<a id="XH_DL_SECSIZ"></a>
+<a id="XH_DL_MINFAT"></a>
+<a id="XH_DL_MAXFAT"></a>
+<a id="XH_DL_MINSPC"></a>
+<a id="XH_DL_MAXSPC"></a>
+<a id="XH_DL_CLUSTS"></a>
+<a id="XH_DL_MAXSEC"></a>
+<a id="XH_DL_DRIVES"></a>
+<a id="XH_DL_CLSIZB"></a>
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>which</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>XH_DL_SECSIZ (0)</td>
+  <td>Maximum sector size (BIOS level)</td>
+</tr>
+<tr>
+  <td>XH_DL_MINFAT (1)</td>
+  <td>Minimum number of FATs</td>
+</tr>
+<tr>
+  <td>XH_DL_MAXFAT (2)</td>
+  <td>Maximal number of FATs</td>
+</tr>
+<tr>
+  <td>XH_DL_MINSPC (3)</td>
+  <td>Minimum sectors per cluster</td>
+</tr>
+<tr>
+  <td>XH_DL_MAXSPC (4)</td>
+  <td>Maximum sectors per cluster</td>
+</tr>
+<tr>
+  <td>XH_DL_CLUSTS (5)</td>
+  <td>Maximum number of clusters of a 16-bit FAT</td>
+</tr>
+<tr>
+  <td>XH_DL_MAXSEC (6)</td>
+  <td>Maximum number of sectors</td>
+</tr>
+<tr>
+  <td>XH_DL_DRIVES (7)</td>
+  <td>Maximum number of BIOS drives supported by the DOS</td>
+</tr>
+<tr>
+  <td>XH_DL_CLSIZB (8)</td>
+  <td>Maximum cluster size</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>- <b>With XHDI version 1.30 and above:</b>
+<br>&nbsp;
+<a id="XH_DL_RDLEN"></a>
+<a id="XH_DL_CLUSTS12"></a>
+<a id="XH_DL_CLUSTS32"></a>
+<a id="XH_DL_BFLAGS"></a>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">XH_DL_RDLEN (9)</td>
+<td> Max. (bpb-&gt;rdlen * bpb-&gt;recsiz/32)
+</td></tr>
+
+<tr><td class="historical-nowrap">XH_DL_CLUSTS12 (12)</td>
+<td> Max. number of clusters of a 12-bit FAT
+</td></tr>
+
+<tr><td class="historical-nowrap">XH_DL_CLUSTS32 (13)</td>
+<td> Max. number of clusters of a 32 bit FAT
+</td></tr>
+
+<tr><td class="historical-nowrap">XH_DL_BFLAGS (14)</td>
+<td> Supported bits in bpb-&gt;bflags
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> This function is optional, hence a call may be
+answered with EINVFN.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+The function returns the value of the previous limit.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/historical/en/xhdi-functions/">XHDI functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/historical/en/arbitration/">Arbitration</a> &nbsp; <a href="/historical/en/the-system-variables/#UDO__drvbits">_drvbits</a> &nbsp; <a href="/historical/en/recommended-partition-types/">Partition types</a> &nbsp; <a href="/historical/en/the-system-variables/">System variables</a> &nbsp; <a href="/historical/en/xhdi-cookie/">XHDI cookie</a> &nbsp; <a href="/historical/en/xhdi-extended-harddisk-interface-version-1-30/#XHDI">XHDI</a>
+terminology
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

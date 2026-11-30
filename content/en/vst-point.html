@@ -1,0 +1,139 @@
+<!--
+{
+  "title": "vst_point",
+  "path": "gem/vdi/attribut/text/vst_point.ui",
+  "id": "vst_point",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/superior-attributes/",
+      "label": "Superior attributes"
+    },
+    {
+      "href": "/historical/en/bindings-for-vst-name/",
+      "label": "Bindings for vst_name"
+    },
+    {
+      "href": "/historical/en/bindings-for-vst-point/",
+      "label": "Bindings for vst_point"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Superior attributes",
+  "description": "Set the character cell size for text output.",
+  "prototype": "int16_t vst_point ( int16_t handle, int16_t point, int16_t\n*char_width, int16_t *char_height, int16_t *cell_width, int16_t\n*cell_height );",
+  "operation": "Set the character cell\nsize for text output.",
+  "function": true,
+  "order": 1973,
+  "parent": "superior-attributes"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_point.ui -->
+»Set character height, points mode« - Set the character cell
+size for text output.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_point.ui -->
+107
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_point.ui -->
+The call vst_point sets the character cell size, i.e. the
+distance between two baselines, in points (1/72"). The following
+apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">point</td>
+<td> Requested character cell height (points)
+</td></tr>
+
+<tr><td class="historical-nowrap">char_width</td>
+<td> Selected character width
+</td></tr>
+
+<tr><td class="historical-nowrap">char_height</td>
+<td> Selected character height
+</td></tr>
+
+<tr><td class="historical-nowrap">cell_width</td>
+<td> Selected character cell width
+</td></tr>
+
+<tr><td class="historical-nowrap">cell_height</td>
+<td> Selected character cell height
+
+</td></tr>
+</tbody></table></div>
+
+<br>The sizes are measured in points, each of which is 1/72 inch or
+roughly 0.353mm.
+<br>&nbsp;
+<br><b>Note:</b> Should the desired character height not be
+available, the next smaller one will be chosen. With proportional
+fonts, the maximum possible values are returned for width and height.
+<br>&nbsp;
+<br>If the font is a vector font, only predefined heights can be
+selected (usually 8, 9, 10, 11, 12, 14, 18, 24, 36, and 48 pt).
+<br>&nbsp;
+<br><b>Warning:</b> The screen driver in ROM can scale each of the
+available fonts to double size, so that it is <i>not</i> possible
+without further ado to differentiate between fonts that have been
+scaled and those actually present. One can help oneself here by using
+a routine that can locate all <i>present</i> point sizes, as, when a
+wrong size is specified, vst_point selects the next smallest available
+size; if one finds with this method that <i>all</i> point sizes are
+present, then we are evidently dealing with a vector font.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_point.ui -->
+The function returns the character cell height in points.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_point.ui -->
+Supported by all drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_point.ui -->
+<a href="/historical/en/text-attributes/">Text attributes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_point.ui -->
+<a href="/historical/en/bindings-for-vst-point/">Binding</a> &nbsp; <a href="/historical/en/v-gtext/">v_gtext</a> &nbsp; <a href="/historical/en/v-justified/">v_justified</a> &nbsp; <a href="/historical/en/vst-height/">vst_height</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

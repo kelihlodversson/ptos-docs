@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "Bindings for setinterrupt",
+  "path": "xbios/sound/setinter.ui",
+  "id": "Bindings_20for_20setinterrupt",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/setinterrupt/",
+      "label": "setinterrupt"
+    },
+    {
+      "href": "/historical/en/setinterrupt/",
+      "label": "setinterrupt"
+    },
+    {
+      "href": "/historical/en/setmode/",
+      "label": "setmode"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "setinterrupt",
+  "description": "Bindings for setinterrupt",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1125,
+  "parent": "setinterrupt"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setinter.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>int32_t <a href="/historical/en/setinterrupt/">setinterrupt</a>( int16_t src_inter, int16_t cause );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    cause,-(sp)      ; Offset 4
+move.w    src_inter,-(sp)  ; Offset 2
+move.w    #135,-(sp)       ; Offset 0
+trap      #14              ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #6,sp            ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

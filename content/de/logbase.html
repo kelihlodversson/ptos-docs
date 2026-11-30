@@ -1,0 +1,104 @@
+<!--
+{
+  "title": "Logbase",
+  "path": "xbios/bildscrm/logbase.ui",
+  "id": "Logbase",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bildschirmfunktionen/",
+      "label": "Bildschirmfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-initmouse/",
+      "label": "Bindings für Initmouse"
+    },
+    {
+      "href": "/historical/de/bindings-fur-logbase/",
+      "label": "Bindings für Logbase"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Bildschirmfunktionen",
+  "description": "ermittelt die logische Anfangsadresse des Videospeichers.",
+  "prototype": "void *Logbase( void );",
+  "operation": "ermittelt die logische\nAnfangsadresse des Videospeichers.",
+  "function": true,
+  "order": 738,
+  "parent": "bildschirmfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-logbase/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 3,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+»logical screen RAM base« - ermittelt die logische
+Anfangsadresse des Videospeichers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+3
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+Die XBIOS-Routine Logbase ermittelt die logische
+Anfangsadresse des momentan als Videospeicher verwendeten
+RAM-Bereichs.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+Die Funktion liefert als Ergebnis die Anfangsadresse des
+logischen Bildschirmspeichers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+Alle TOS Versionen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+<a href="/historical/de/bildschirmfunktionen/">Bildschirmfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+<a href="/historical/de/bindings-fur-logbase/">Binding</a> &nbsp; <a href="/historical/de/physbase/">Physbase</a> &nbsp; <a href="/historical/de/setscreen/">Setscreen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+<br>&nbsp;
+<pre>move.w    #3,-(sp)     ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

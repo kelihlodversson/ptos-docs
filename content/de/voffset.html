@@ -1,0 +1,102 @@
+<!--
+{
+  "title": "Voffset",
+  "path": "xbios/centscrn/voffset.ui",
+  "id": "Voffset",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/centscreen-xbios-erweiterung/",
+      "label": "CENTScreen-XBIOS-Erweiterung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vnext/",
+      "label": "Bindings für Vnext"
+    },
+    {
+      "href": "/historical/de/bindings-fur-voffset/",
+      "label": "Bindings für Voffset"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "CENTScreen-XBIOS-Erweiterung",
+  "description": "Position des virtuellen Bildschirms",
+  "prototype": "int16_t Voffset( void );",
+  "operation": "Position des virtuellen Bildschirms",
+  "function": true,
+  "order": 793,
+  "parent": "centscreen-xbios-erweiterung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-voffset/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 78,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/voffset.ui -->
+»Voffset« - Position des virtuellen Bildschirms
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/voffset.ui -->
+78
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/voffset.ui -->
+Die Funktion liefert die Position der linken oberen Ecke des
+realen Bildschirms innerhalb des virtuellen Bildschirms.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/voffset.ui -->
+Liefert die aktuelle Position mit x im oberen Word und y im
+unteren Word.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/voffset.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/voffset.ui -->
+<a href="/historical/de/centscreen-xbios-erweiterung/">CENTScreen-XBIOS-Erweiterung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/voffset.ui -->
+<a href="/historical/de/bindings-fur-voffset/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/voffset.ui -->
+<br>&nbsp;
+<pre>move.w    #78,-(sp)   ; Offset 0
+trap      #14         ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #2,sp       ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

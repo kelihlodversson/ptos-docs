@@ -1,0 +1,132 @@
+<!--
+{
+  "title": "lbox_set_bsldr",
+  "path": "gem/aes/lbox_/lbox_set_bsldr.ui",
+  "id": "lbox_set_bsldr",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/list-boxes/",
+      "label": "List boxes"
+    },
+    {
+      "href": "/historical/en/bindings-for-lbox-set-bentries/",
+      "label": "Bindings for lbox_set_bentries"
+    },
+    {
+      "href": "/historical/en/bindings-for-lbox-set-bsldr/",
+      "label": "Bindings for lbox_set_bsldr"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "List boxes",
+  "description": "Set position of slider B of a list box.",
+  "prototype": "void lbox_set_bsldr ( LIST_BOX *box, int16_t first, GRECT *rect\n);",
+  "operation": "Set position of slider B of a list\nbox.",
+  "function": true,
+  "order": 2948,
+  "parent": "list-boxes",
+  "bindings": {
+    "href": "/historical/en/bindings-for-lbox-set-bsldr/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bsldr.ui -->
+»List box set slider B« - Set position of slider B of a list
+box.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bsldr.ui -->
+175 (sub-opcode 5)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bsldr.ui -->
+The call lbox_set_bsldr positions the slider B of a list box.
+The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>Pointer to the list box structure</td>
+</tr>
+<tr>
+  <td><i>first</i></td>
+  <td><a href="/historical/en/index/">Index</a> of the first visible entry</td>
+</tr>
+<tr>
+  <td><i>rect</i></td>
+  <td>Pointer to redraw rectangle, or 0L</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hint:</b> This function draws the slider within the redraw
+rectangle <i>rect.</i> The contents of the list box will <i>not</i>
+be updated, so one may have to call <a href="/historical/en/lbox-update/">lbox_update</a>. If <i>rect</i> is
+0L, then only the position of the slider objects will be altered, but
+the objects will not be drawn.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bsldr.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bsldr.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bsldr.ui -->
+<a href="/historical/en/list-boxes/">List boxes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bsldr.ui -->
+<a href="/historical/en/bindings-for-lbox-set-bsldr/">Binding</a> &nbsp; <a href="/historical/en/lbox-free-items/">lbox_free_items</a> &nbsp; <a href="/historical/en/lbox-cnt-items/">lbox_cnt_items</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bsldr.ui -->
+<br>&nbsp;
+<pre>void <a href="/historical/en/lbox-set-bsldr/">lbox_set_bsldr</a> ( <a href="/historical/en/list-box/">LIST_BOX</a> *box, int16_t first,
+                      <a href="/historical/en/grect/">GRECT</a> *rect )
+{
+   addr_in[0] = box;
+   addr_in[1] = rect;
+
+   int_in[0] = 5;
+   int_in[1] = first;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (175);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

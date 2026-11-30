@@ -1,0 +1,128 @@
+<!--
+{
+  "title": "evnt_timer",
+  "path": "gem/aes/evnt_/evnt_timer.ui",
+  "id": "evnt_timer",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/event-library/",
+      "label": "Event library"
+    },
+    {
+      "href": "/historical/en/bindings-for-evnt-multi/",
+      "label": "Bindings for evnt_multi"
+    },
+    {
+      "href": "/historical/en/bindings-for-evnt-timer/",
+      "label": "Bindings for evnt_timer"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Event library",
+  "description": "Wait for a given time interval.",
+  "prototype": "int16_t evnt_timer ( int16_t ev_tlocount, int16_t ev_thicount\n);",
+  "operation": "Wait for a given time interval.",
+  "function": true,
+  "order": 2716,
+  "parent": "event-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-evnt-timer/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_timer.ui -->
+»Event Timer« - <a href="/historical/en/powerdos/#Wait">Wait</a> for a given time interval.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_timer.ui -->
+24
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_timer.ui -->
+The call evnt_timer waits until a given time has passed before
+releasing control to the operating system. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>ev_tlocount</i></td>
+  <td>Low-WORD of time value in milliseconds</td>
+</tr>
+<tr>
+  <td><i>ev_thicount</i></td>
+  <td>High-WORD of time value in milliseconds</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> One should <i>always</i> use this function for
+delay loops in programs. The operating system can then allocate the
+CPU to another process (even without real multitasking).
+<br>&nbsp;
+<br>Under TOS 1.0, neither parameter may be set to 0 for a desk
+accessory, otherwise the system will hang.
+<br>&nbsp;
+<br>This function cannot be relied on as an accurate clock. The
+specified time is only the minimum time value, with the function
+returning at some point after this time has passed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_timer.ui -->
+This is always the value 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_timer.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_timer.ui -->
+<a href="/historical/en/event-library/">Event library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_timer.ui -->
+<a href="/historical/en/bindings-for-evnt-timer/">Binding</a> &nbsp; <a href="/historical/en/messages/">Messages</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_timer.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/evnt-timer/">evnt_timer</a> (int16_t ev_tlocount, int16_t ev_thicount)
+{
+   int_in[0] = ev_tlocount;
+   int_in[1] = ev_thicount;
+
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (24) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

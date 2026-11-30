@@ -1,0 +1,68 @@
+<!--
+{
+  "title": "Process-Descriptor (PD) bzw. BASEPAGE",
+  "path": "gemdos/structures/PD.ui",
+  "id": "Process-Descriptor_20_28PD_29_20bzw._20BASEPAGE",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/gemdos-strukturen/",
+      "label": "GEMDOS-Strukturen"
+    },
+    {
+      "href": "/historical/de/mutimbuf/",
+      "label": "mutimbuf"
+    },
+    {
+      "href": "/historical/de/poll-descriptor/",
+      "label": "Poll Descriptor"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "GEMDOS-Strukturen",
+  "description": "Process-Descriptor (PD) bzw. BASEPAGE",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1806,
+  "parent": "gemdos-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/structures/PD.ui -->
+<a id="PD"></a>
+<a id="BASEPAGE"></a>
+<pre>typedef struct pd
+{
+   VOID     *p_lowtpa;      /* Anfangsadresse der TPA            */
+   VOID     *p_hitpa;       /* erstes Byte nach dem Ende der TPA */
+   VOID     *p_tbase;       /* Anfangsadresse des Programmcodes  */
+   int32_t   p_tlen;        /* Länge des Programmcodes           */
+   VOID     *p_dbase;       /* Anfangsadresse des DATA-Bereichs  */
+   int32_t   p_dlen;        /* Länge des DATA-Abschnittes        */
+   VOID     *p_bbase;       /* Anfangsadresse des BSS-Bereichs   */
+   int32_t   p_blen;        /* Länge des BSS-Abschnittes         */
+   <a href="/historical/de/dta/">DTA</a>      *p_dta;         /* Zeiger auf Default-<a href="/historical/de/dta/">DTA</a>.           */
+                            /* Achtung: zeigt zunächst in die    */
+                            /* Kommandozeile !                   */
+   struct pd *p_parent;     /* Zeiger auf die Basepage des auf-  */
+                            /* rufenden Prozesses                */
+   int32_t   p_resrvd0;     /* reserviert                        */
+   int8_t   *p_env;         /* Adresse der Environment-Strings   */
+   int8_t    p_resrvd1[80]; /* reserviert                        */
+   int8_t    p_cmdlin[128]; /* Kommandozeile                     */
+} PD; /* auch: BASEPAGE */
+</pre>
+<p><b>Hinweis zur Kommandozeile:</b> Im ersten Byte wird die
+Anzahl der Zeichen eingesetzt. Die maximale Länge der Kommandozeile
+beläuft sich <i>nicht</i> auf 127, sondern nur auf 124 Zeichen!
+(Dies trift nicht für <a href="/historical/de/magic/">MagiC</a> ab Version 3 zu - siehe <a href="/historical/de/argv-verfahren/">ARGV-Verfahren</a>).
+</p>
+<p>Querverweis: <a href="/historical/de/gemdos/">GEMDOS</a> &nbsp; <a href="/historical/de/osheader/">OSHEADER</a> &nbsp; <a href="/historical/de/pexec/">Pexec</a> &nbsp; <a href="/historical/de/programmstart-und-tpa/">Programmstart und TPA</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

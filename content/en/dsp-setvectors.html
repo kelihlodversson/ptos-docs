@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "Dsp_SetVectors",
+  "path": "xbios/dsp56001/setvecto.ui",
+  "id": "Dsp_SetVectors",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/dsp-programming/",
+      "label": "DSP programming"
+    },
+    {
+      "href": "/historical/en/bindings-for-dsp-runsubroutine/",
+      "label": "Bindings for Dsp_RunSubroutine"
+    },
+    {
+      "href": "/historical/en/bindings-for-dsp-setvectors/",
+      "label": "Bindings for Dsp_SetVectors"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP programming",
+  "description": "Installation of a custom transfer routine",
+  "prototype": "void Dsp_SetVectors( void (*receiver)(), int32_t\n(*transmitter)() );",
+  "operation": "Installation of a custom transfer routine",
+  "function": true,
+  "order": 916,
+  "parent": "dsp-programming",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dsp-setvectors/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 126,
+      "args": [
+        {
+          "width": "L",
+          "operand": "receiver"
+        },
+        {
+          "width": "L",
+          "operand": "transmitter"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/setvecto.ui -->
+»Dsp_SetVectors« - Installation of a custom transfer routine
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/setvecto.ui -->
+126
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/setvecto.ui -->
+The function Dsp_SetVectors installs routines that are called
+when the DSP wants to transfer data via interrupt handlers.
+<i>receiver</i> is a pointer to a routine that is called after the
+DSP has sent data, and <i>transmitter</i> a pointer to a routine that
+is called before the DSP receives data. The reception routine
+<i>receiver</i> is passed a LONG that was sent by the DSP as a
+parameter on the stack. The sender routine <i>transmitter</i> passes
+a LONG to the DSP in register D0. This must be non-zero so that it (or
+rather the lowest three bytes) are transferred to the DSP. Both
+routines are terminated by the assembler command RTS.
+<br>&nbsp;
+<br>If a 0 is passed for <i>receiver</i> or <i>transmitter</i>,
+then the corresponding interrupt will be blocked. To remove a routine,
+one has to call <a href="/historical/en/dsp-removeinterrupts/">Dsp_RemoveInterrupts</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/setvecto.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/setvecto.ui -->
+The function is available only on computers with the DSP-56001
+signal processor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/setvecto.ui -->
+<a href="/historical/en/dsp-programming/">DSP programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/setvecto.ui -->
+<a href="/historical/en/bindings-for-dsp-setvectors/">Binding</a> &nbsp; <a href="/historical/en/dsp-instream/">Dsp_InStream</a> &nbsp; <a href="/historical/en/dsp-outstream/">Dsp_OutStream</a> &nbsp; <a href="/historical/en/dsp-iostream/">Dsp_IOStream</a> &nbsp;
+<a href="/historical/en/dsp-removeinterrupts/">Dsp_RemoveInterrupts</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/setvecto.ui -->
+<br>&nbsp;
+<pre>pea       transmitter  ; Offset 6
+pea       receiver     ; Offset 2
+move.w    #126,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $A(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

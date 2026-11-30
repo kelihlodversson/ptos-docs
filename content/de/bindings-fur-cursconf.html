@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "Bindings für Cursconf",
+  "path": "xbios/bildscrm/cursconf.ui",
+  "id": "Bindings_20f_C3_BCr_20Cursconf",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/cursconf/",
+      "label": "Cursconf"
+    },
+    {
+      "href": "/historical/de/cursconf/",
+      "label": "Cursconf"
+    },
+    {
+      "href": "/historical/de/egetpalette/",
+      "label": "EgetPalette"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Cursconf",
+  "description": "Bindings für Cursconf",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 717,
+  "parent": "cursconf"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/cursconf.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>int16_t <a href="/historical/de/cursconf/">Cursconf</a>( int16_t func, int16_t rate );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    rate,-(sp)   ; Offset 4
+move.w    func,-(sp)   ; Offset 2
+move.w    #21,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

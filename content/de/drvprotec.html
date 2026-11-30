@@ -1,0 +1,98 @@
+<!--
+{
+  "title": "drvprotec",
+  "path": "bios/bsim/drvprotec.ui",
+  "id": "drvprotec",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bsim-bios-erweiterungen/",
+      "label": "BSIM-BIOS-Erweiterungen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-drv-change/",
+      "label": "Bindings für drv_change"
+    },
+    {
+      "href": "/historical/de/bindings-fur-drvprotec/",
+      "label": "Bindings für drvprotec"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "BSIM-BIOS-Erweiterungen",
+  "description": "schützt Laufwerke.",
+  "prototype": "Bindings für drvprotec",
+  "operation": "schützt Laufwerke.",
+  "function": true,
+  "order": 700,
+  "parent": "bsim-bios-erweiterungen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-drvprotec/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+»Drive protection« - schützt Laufwerke.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Biosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+305 (0x0131)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+Die Funktion schützt Laufwerke. <i>ptrdrv</i> ist ein
+Bitvektor für geschützte Laufwerke (Bit 0=A, Bit 1=B...), oder -1
+(Status holen).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+Die Funktion liefert als Ergebnis einen Bitvektor für die
+geschützte Laufwerke.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+Drive-B-Simulator.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+<a href="/historical/de/bindings-fur-drvprotec/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+<br>&nbsp;
+<pre>move.l    #ptrdrv,-(sp) ; Offset 2
+move.w    #$131,-(sp)   ; Offset 0
+trap      #13           ; <a href="/historical/de/bios/">BIOS</a> aufrufen
+addq.l    #6,sp         ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+Fehler%=Bios(305,L:prtdrv%)
+<!-- END_TOS.HYP -->
+</template>

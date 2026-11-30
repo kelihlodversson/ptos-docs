@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Ffchmod",
+  "path": "gemdos/file/ffchmod.ui",
+  "id": "Ffchmod",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-fdup/",
+      "label": "Bindings for Fdup"
+    },
+    {
+      "href": "/historical/en/bindings-for-ffchmod/",
+      "label": "Bindings for Ffchmod"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Change access permissions for an open file.",
+  "prototype": "int32_t Ffchmod ( int16_t fd, int16_t mode);",
+  "operation": "Change access permissions for an open file.",
+  "function": true,
+  "order": 1455,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-ffchmod/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 258,
+      "args": [
+        {
+          "width": "W",
+          "operand": "fd"
+        },
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchmod.ui -->
+»Ffchmod« - Change access permissions for an open file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchmod.ui -->
+258 (0x0102)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchmod.ui -->
+See 'Name' above.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchmod.ui -->
+Returns <a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a> on success or a negative GEMDOS error-code
+otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchmod.ui -->
+Available as of FreeMiNT version 1.15.2
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchmod.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchmod.ui -->
+<a href="/historical/en/bindings-for-ffchmod/">Binding</a> &nbsp; <a href="/historical/en/ffchown/">Ffchown</a> &nbsp; <a href="/historical/en/fchmod/">Fchmod</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchmod.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)   ; Offset 4
+move.w    fd,-(sp)     ; Offset 2
+move.w    #258,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

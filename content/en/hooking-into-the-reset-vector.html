@@ -1,0 +1,84 @@
+<!--
+{
+  "title": "Hooking into the reset vector",
+  "path": "bios/bios_en.ui",
+  "id": "Hooking_20into_20the_20reset_20vector",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/bios/",
+      "label": "BIOS"
+    },
+    {
+      "href": "/historical/en/the-input-output-channels-of-the-bios/",
+      "label": "The input/output channels of the BIOS"
+    },
+    {
+      "href": "/historical/en/the-system-variables/",
+      "label": "The system variables"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "BIOS",
+  "description": "Hooking into the reset vector",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3801,
+  "parent": "bios"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bios_en.ui -->
+<p>The recipe for hooking your own routines into the reset-vector
+runs as follows:
+</p>
+<ul>
+<li><p> Set the system variable <a href="/historical/en/the-system-variables/#resvalid">resvalid</a> to the value 0x31415926, as
+therwise <i><a href="/historical/en/the-system-variables/#resvector">resvector</a></i> will be completely ignored by the BIOS ignore.
+<br>&nbsp;
+</p></li>
+<li><p> Write the address of your own function in the <a href="/historical/en/the-system-variables/#resvector">resvector</a> vector.
+<br>&nbsp;
+</p></li>
+<li><p> Jump back from the function via jmp(a6).
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>Important:</b> A jump back from the installed function via rts
+is <i>not</i> possible, since no stack has been initialised yet at
+this time. In practice one could proceed as follows, for instance:
+</p>
+<pre>RESMAGIC    equ       $31415926
+_<a href="/historical/en/the-system-variables/#resvalid">resvalid</a>   equ       $426
+_<a href="/historical/en/the-system-variables/#resvector">resvector</a>  equ       $42a
+            .text
+install:    move.l    _<a href="/historical/en/the-system-variables/#resvalid">resvalid</a>,oldvalid
+            move.l    #RESMAGIC,<a href="/historical/en/the-system-variables/#resvalid">resvalid</a>
+            move.l    _<a href="/historical/en/the-system-variables/#resvector">resvector</a>,oldreset
+            move.l    #newreset,_<a href="/historical/en/the-system-variables/#resvector">resvector</a>
+            rts
+
+            dc.b      "XBRARESV"
+oldreset:   dc.l      0
+
+newreset:   move.l    oldreset,_<a href="/historical/en/the-system-variables/#resvector">resvector</a>
+            move.l    oldvalid,_<a href="/historical/en/the-system-variables/#resvalid">resvalid</a>
+            jmp       (a6)
+
+            .bss
+oldvalid:   .ds.l     1
+</pre>
+<p><b>Warning:</b> So that multiple programs may install
+themselves, a clean de-installation must follow the handling of the
+function.
+</p>
+<p>See also: <a href="/historical/en/the-system-variables/">System variables</a> &nbsp; <a href="/historical/en/the-system-vectors/">System vectors</a> &nbsp; <a href="/historical/en/xbra-procedure/">XBRA procedure</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

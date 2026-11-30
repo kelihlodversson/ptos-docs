@@ -1,0 +1,82 @@
+<!--
+{
+  "title": "ID4-Server",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "ID4-Server",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/inplacedrawing-for-olga-id-4/",
+      "label": "InplaceDrawing for OLGA (ID-4)"
+    },
+    {
+      "href": "/historical/en/olga-embed/",
+      "label": "OLGA_EMBED"
+    },
+    {
+      "href": "/historical/en/olga-embedded/",
+      "label": "OLGA_EMBEDDED"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "InplaceDrawing for OLGA (ID-4)",
+  "description": "ID4-Server",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3613,
+  "parent": "inplacedrawing-for-olga-id-4"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<p><b>Important:</b> If ID4 is to function with memory protection
+the GLOBAL- flag should be set in the ID4-Server program header!
+</p>
+<p>If a Client would like to embed an object, the Server will
+receive an <a href="/historical/en/olga-embed/">OLGA_EMBED</a> message from the Manager, to which it must reply
+with <a href="/historical/en/olga-embedded/">OLGA_EMBEDDED</a>.
+</p>
+<p>To draw, the Client calls <a href="/historical/en/cbdraw/">CBDraw</a>-Callback. During processing of
+the Callback the Server as a rule may not make any AES calls (it
+closes <a href="/historical/en/wind-update/">wind_update</a>!). The Server must also not adjust the palette. If
+the Server makes changes to an object, it can immediately send an
+<a href="/historical/en/olga-inplaceupdate/">OLGA_INPLACEUPDATE</a> message to the Client so that it can perform an
+immediate update.
+</p>
+<p>To avoid passing an undefined pointer on terminating a Server or
+closing of documents, the Server must proceed as follows:
+</p>
+<p>For each object, the Server tests whether
+<a href="/historical/en/id4-client/#OLGAObjectInfo">OLGAObjectInfo</a>.<a href="/historical/en/id4-client/#CBLock">CBLock</a>&lt;=0. If this is the case, the Server first
+sets <a href="/historical/en/id4-client/#CBLock">CBLock</a> to -16000, then <a href="/historical/en/cbdraw/">CBDraw</a> to NULL.
+</p>
+<p>Everything must be enclosed in an <a href="/historical/en/evnt-timer/">evnt_timer</a> loop and repeated
+until no more objects are assigned. Only then may the Server terminate
+or close the document window.
+</p>
+<p>Once the Server has set all corresponding <a href="/historical/en/cbdraw/">CBDraw</a> pointers to
+NULL, an <a href="/historical/en/olga-unembed/">OLGA_UNEMBED</a> message must be sent to the Client. On receipt
+of this message the Client can mark the objects as 'invalid', for
+example by drawing a white rectangle crossed out by a red cross.
+</p>
+<p>In order for a Server to determine if a Client is still using an
+embedded object, the Clients will call CBUNEMBED Callback to dissolve
+the connection. An ID4-Server should react the same way on receipt of
+<a href="/historical/en/olga-clientterminated/">OLGA_CLIENTTERMINATED</a>.
+</p>
+<p>In order to avoid any problems resulting from a Server crash,
+the Server should overwrite <a href="/historical/en/the-system-variables/#etv_critic">etv_critic</a>, and by running this routine
+<a href="/historical/en/cbdraw/">CBDraw</a> will set all objects to NULL and <a href="/historical/en/id4-client/#CBLock">CBLock</a> to -16000.
+</p>
+<p>This function was added to OLGA in Rev 1.2 (1996-11-20).
+</p>
+<p>See also: <a href="/historical/en/olga-protocol/">OLGA protocol</a> &nbsp; <a href="/historical/en/olga-embedded/">OLGA_EMBEDDED</a> &nbsp; <a href="/historical/en/olga-unembed/">OLGA_UNEMBED</a>
+<a href="/historical/en/olga-inplaceupdate/">OLGA_INPLACEUPDATE</a> &nbsp; <a href="/historical/en/cbdraw/">CBDraw</a> &nbsp; <a href="/historical/en/cbunembed/">CBUnembed</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

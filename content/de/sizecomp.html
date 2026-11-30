@@ -1,0 +1,124 @@
+<!--
+{
+  "title": "SizeComp",
+  "path": "xbios/centscrn/sizecomp.ui",
+  "id": "SizeComp",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/centscreen-xbios-erweiterung/",
+      "label": "CENTScreen-XBIOS-Erweiterung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-setmon/",
+      "label": "Bindings für SetMon"
+    },
+    {
+      "href": "/historical/de/bindings-fur-sizecomp/",
+      "label": "Bindings für SizeComp"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "CENTScreen-XBIOS-Erweiterung",
+  "description": "Vgetsize Kompatibilität",
+  "prototype": "int16_t SizeComp( int16_t Cmd );",
+  "operation": "Vgetsize Kompatibilität",
+  "function": true,
+  "order": 775,
+  "parent": "centscreen-xbios-erweiterung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-sizecomp/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+»SizeComp« - Vgetsize Kompatibilität
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+83
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+Vgetsize Kompatibilität
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">Cmd</td>
+  <td>Beschreibung</td>
+</tr>
+<tr>
+  <td class="historical-align-right">0</td>
+  <td>liefert die tatsächliche Größe des Originalbildschirms.</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>Wenn das höchste Bit auf 1 gesetzt ist, wird die</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>erweiterte Bildschirmgröße geliefert.</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&gt;0</td>
+  <td>liefert die erweiterte Größe.</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-1</td>
+  <td>den aktuellen Mode abfragen.</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+Der bisherige Mode.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+<a href="/historical/de/centscreen-xbios-erweiterung/">CENTScreen-XBIOS-Erweiterung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+<a href="/historical/de/bindings-fur-sizecomp/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+<br>&nbsp;
+<pre>move.w    #Cmd,-(sp)  ; Offset 2
+move.w    #83,-(sp)   ; Offset 0
+trap      #14         ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp       ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

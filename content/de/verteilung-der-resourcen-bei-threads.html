@@ -1,0 +1,149 @@
+<!--
+{
+  "title": "Verteilung der Resourcen bei Threads",
+  "path": "magic/threads/threads.u",
+  "id": "Verteilung_20der_20Resourcen_20bei_20Threads",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/threads-in-magic/",
+      "label": "Threads in MagiC"
+    },
+    {
+      "href": "/historical/de/threads-und-vdi-aufrufe/",
+      "label": "Threads und VDI-Aufrufe"
+    },
+    {
+      "href": "/historical/de/threads-beispiel-code-zu/",
+      "label": "Threads, Beispiel-Code zu"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Threads in MagiC",
+  "description": "Verteilung der Resourcen bei Threads",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3258,
+  "parent": "threads-in-magic"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/threads/threads.u -->
+<p>In <a href="/historical/de/magic/">MagiC</a> laufen Threads auf demselben Prozess, besitzen jedoch
+eine eigene Applikations-ID, und sind somit eine selbstständige Task.
+Die folgende Tabelle gibt eine Übersicht über die Resourcen, die ein
+Thread selbst besitzt, bzw. vom Hauptprogramm benutzt.
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Threads besitzen</td>
+  <td>vom Hauptprogramm wird benutzt</td>
+</tr>
+<tr>
+  <td>• Userstack</td>
+  <td>• Dateihandles</td>
+</tr>
+<tr>
+  <td>• Supervisor-Stack</td>
+  <td>• Basepage</td>
+</tr>
+<tr>
+  <td>• Applikations-ID</td>
+  <td>• Speicherblöcke</td>
+</tr>
+<tr>
+  <td>• Resource-Dateien</td>
+  <td>• aktuelles Laufwerk/Verzeichnisse</td>
+</tr>
+<tr>
+  <td>• Menüzeile</td>
+  <td>• Prozess-ID (PID)</td>
+</tr>
+<tr>
+  <td>• Desktop-Hintergrund</td>
+  <td>• Domain (MiNT bzw. <a href="/historical/de/tos/">TOS</a>)</td>
+</tr>
+<tr>
+  <td>• Fenster</td>
+  <td>• umask</td>
+</tr>
+<tr>
+  <td>• <a href="/historical/de/glossary/#Message">Message</a> Queue</td>
+  <td>• aktuelle DTA</td>
+</tr>
+<tr>
+  <td>• Mauszeiger</td>
+  <td>• <a href="/historical/de/malloc/">Malloc</a>-Flags</td>
+</tr>
+<tr>
+  <td>• VT52-Fenster (optional)</td>
+  <td>• Kommandozeile und Environment</td>
+</tr>
+<tr>
+  <td>• <a href="/historical/de/die-systemvariablen/#etv_term">etv_term</a>-Vektor</td>
+  <td>• Signal-Handler und -maske</td>
+</tr>
+<tr>
+  <td>• Semaphoren</td>
+  <td>• VT52-Fenster (optional)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p><b>Hinweis:</b> Wie man sieht erhält ein Thread damit z.B.
+eine <i>eigene</i> <a href="/historical/de/nachrichten/#AP_TERM">AP_TERM</a> Nachricht. Bei der Verwendung von
+Resource-Dateien ist darauf zu achten, daß ggfs. ein eigenes
+global-Feld benutzt wird.
+</p>
+<p>Zu beachten ist ferner, daß Speicher, den der Thread alloziert,
+dem Prozess gehört, und bei Beendigung des Threads <i>nicht</i>
+automatisch freigegeben wird; gleiches gilt für geöffnete Dateien,
+die erst bei der Programmbeendigung geschlossen werden. Dies muss
+deshalb ggfs. vom Thread übernommen werden.
+</p>
+<p><b>Achtung:</b> Es ist unbedingt zu beachten, daß
+</p>
+<ul>
+<li><p> keine <a href="/historical/de/dta/">DTA</a> verwendet wird, da die Funktionen <a href="/historical/de/fsfirst/">Fsfirst</a>, <a href="/historical/de/fsnext/">Fsnext</a>,
+<a href="/historical/de/fsetdta/">Fsetdta</a> und <a href="/historical/de/fgetdta/">Fgetdta</a> <i>nicht</i> Multithread-sicher sind.
+<br>&nbsp;
+</p></li>
+<li><p> Zugriffe auf Dateihandles mit geeigneten Methoden
+synchronisiert werden. Es dürfen nicht zwei Threads gleichzeitig auf
+dieselbe Datei zugreifen.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Die Funktion <a href="/historical/de/psemaphore/">Psemaphore</a> ist bereits für Threads ausgelegt, und
+kann sowohl zur Synchronisation zwischen Prozessen als auch zwischen
+mehreren Threads eines Prozesses verwendet werden. Beim Beenden eines
+Threads werden alle von diesem blockierten Semaphoren automatisch
+freigegeben.
+</p>
+<p>Nach Möglichkeit sollte z.Zt. nur der Haupt-Thread ein <a href="/historical/de/pexec/">Pexec</a>
+ausführen, nicht jedoch nebenläufige Threads. Theoretisch ist dies
+jedoch erlaubt, und zwar dann, wenn kein anderer Thread oder der
+Haupt-Thread Pexec aufgerufen hat, und der Haupt-Thread sich nicht
+beendet.
+</p>
+<p>Das Problem liegt ganz einfach darin, daß z.Zt.
+Rücksprungadressen bei Pexec nicht im laufenden Prozess sondern im
+Parent abgelegt werden, und der Parent des vom Thread gestarteten
+Prozesses ungültig wird.
+</p>
+<p>Falls ein Thread die Funktion <a href="/historical/de/pterm/">Pterm</a> ausführt, so wird z.Zt. nur
+dieser Thread beendet. Angemerkt werden soll auch noch, daß ein
+Thread andere Programme per <a href="/historical/de/shel-write/">shel_write</a> (parallel) starten, und auf
+deren Beendigung warten kann.
+</p>
+<p>Querverweis: <a href="/historical/de/threads-und-aes-aufrufe/">Threads und AES-Aufrufe</a> &nbsp; <a href="/historical/de/threads-und-vdi-aufrufe/">Threads und VDI-Aufrufe</a> &nbsp;
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a> &nbsp; <a href="/historical/de/gemdos/">GEMDOS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

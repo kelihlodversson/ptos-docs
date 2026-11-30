@@ -1,0 +1,138 @@
+<!--
+{
+  "title": "wdlg_evnt",
+  "path": "gem/aes/wdlg_/wdlg_evnt.ui",
+  "id": "wdlg_evnt",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fensterdialoge/",
+      "label": "Fensterdialoge"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wdlg-delete/",
+      "label": "Bindings für wdlg_delete"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wdlg-evnt/",
+      "label": "Bindings für wdlg_evnt"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Fensterdialoge",
+  "description": "Dialogbearbeitung.",
+  "prototype": "int16_t wdlg_evnt ( DIALOG *dialog, EVNT *events );",
+  "operation": "Dialogbearbeitung.",
+  "function": true,
+  "order": 2729,
+  "parent": "fensterdialoge",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-wdlg-evnt/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_evnt.ui -->
+»WindowDialog Event« - Dialogbearbeitung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_evnt.ui -->
+166
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_evnt.ui -->
+Die Funktion dient zur Auswertung bzw. Bearbeitung von
+Ereignissen eines Fensterdialogs. Es gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td><i>dialog</i></td>
+  <td>Zeiger auf den Dialog</td>
+</tr>
+<tr>
+  <td><i>events</i></td>
+  <td>Zeiger auf <a href="/historical/de/evnt/">EVNT</a>-Struktur</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Diese Funktion muß im Event-Loop aufgerufen
+werden. Im Bitvektor <i>mwhich</i> der EVNT-Struktur werden die
+Ereignis-Bits gelöscht, die sich auf den Fensterdialog beziehen. Nach
+dem Aufruf dieser Funktion kann die EVNT-Struktur von der
+Applikation zur Auswertung der für sie bestimmten Events benutzt
+werden.
+<br>&nbsp;
+<br>Falls die Funktion den Wert 0 zurückliefert, muß der Dialog
+(per <a href="/historical/de/wdlg-close/">wdlg_close</a> geschlossen werden.
+<br>&nbsp;
+<br><b>Achtung:</b> Das Iconifying wird <i>nicht</i> von dieser
+Funktion unterstützt. Wird der Iconifier bei <a href="/historical/de/wdlg-open/">wdlg_open</a> als
+Fensterelement angemeldet muß daher dieses Ereignis selbst
+ausgewertet und behandelt werden. Das gleiche gilt, wenn man den Sizer
+als Element anmeldet.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_evnt.ui -->
+Die Funktion liefert den Wert 1 zurück, wenn kein Fehler
+aufgetreten ist. Bei einem Rückgabewert von 0 muß der Dialog
+geschlossen werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_evnt.ui -->
+Das Vorhandensein dieser Funktion kann per <a href="/historical/de/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a> (Opcode 7)
+festgestellt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_evnt.ui -->
+<a href="/historical/de/fensterdialoge/">Fensterdialoge</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_evnt.ui -->
+<a href="/historical/de/bindings-fur-wdlg-evnt/">Binding</a> &nbsp; <a href="/historical/de/wdlg-open/">wdlg_open</a> &nbsp; <a href="/historical/de/wdlg-close/">wdlg_close</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_evnt.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/wdlg-evnt/">wdlg_evnt</a> ( <a href="/historical/de/dialog/">DIALOG</a> *dialog, <a href="/historical/de/evnt/">EVNT</a> *events )
+{
+   addr_in[0] = dialog;
+   addr_in[1] = events;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (166);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

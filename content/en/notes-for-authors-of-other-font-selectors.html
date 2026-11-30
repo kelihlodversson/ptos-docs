@@ -1,0 +1,114 @@
+<!--
+{
+  "title": "Notes for authors of other font-selectors",
+  "path": "protokol/xfsl.u",
+  "id": "Notes_20for_20authors_20of_20other_20font-selectors",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xfsl-interface/",
+      "label": "xFSL interface"
+    },
+    {
+      "href": "/historical/en/the-ufsl-interface/",
+      "label": "The UFSL interface"
+    },
+    {
+      "href": "/historical/en/xssi-protocol/",
+      "label": "XSSI protocol"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "xFSL interface",
+  "description": "Notes for authors of other font-selectors",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3741,
+  "parent": "xfsl-interface"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>Authors of other font-selectors are invited to have their
+program join the <a href="/historical/en/xfsl-interface/">xFSL interface</a>. In principle, every font-selector
+that uses a TSR concept can be furnished with the <a href="/historical/en/xfsl-interface/">xFSL interface</a>.
+</p>
+<p>To prevent misunderstandings: The overlay technique and the
+reentrancy as offered by Calvino and HuGo! are not part of the actual
+interface and hence need not be supported by other font-selectors.
+Indeed the interface between the resident part ('shell') and the
+post-loaded part ('overlay') is also standardized and therefore can be
+used by other font-selectors as well. A description of this internal
+interface is available on request, see 'Contact addresses'.
+</p>
+<p>Since a number of programs already support the old <a href="/historical/en/font-selector-overview/#UFSL">UFSL</a>
+interface, it seems advisable to make this interface available in new
+font-selectors as well. However a quick look at these programs shows
+that they call the font-selector almost exclusively as a modal dialog.
+Thus the recommendation is to build in minimal <a href="/historical/en/font-selector-overview/#UFSL">UFSL</a> support (as a
+modal dialog only) and instead implement the <a href="/historical/en/xfsl-interface/">xFSL interface</a> as widely
+as possible, since one can now expect that just those - now finally
+standardized - extensions will be used by programs rather than the
+<a href="/historical/en/font-selector-overview/#UFSL">UFSL</a> interface.
+</p>
+<p>A font-selector should offer the following additional features
+if possible:
+</p>
+<ul>
+<li><p> Size changes possible
+<br>In particular this means that not just fixed sizes can be chosen,
+but with vector fonts inbetween sizes can be set as well.
+<br>&nbsp;
+</p></li>
+<li><p> fix31 support
+<br>For some applications the setting of the font size in points is
+not enough, hence a setting in 1/65536 point should be possible.
+<br>&nbsp;
+</p></li>
+<li><p> User-popup
+<br>With an additional popup, the font-selector can be used more
+flexibly.
+<br>&nbsp;
+</p></li>
+<li><p> Drag&amp;Drop support
+<br>Besides the 'traditional' call via the cookie, solutions on the
+Drag&amp;Drop basis are coming more and more into fashion. If the
+font-selector already supports Drag&amp;Drop natively, then it can be
+converted easily with a 'front end' program into a full-blown
+Drag&amp;Drop selector.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>The following conventions were agreed for an xFSL font-selector:
+</p>
+<ul>
+<li><p> If the font-selector has a Closer, then clicking on this will
+be interpreted as 'Cancel', i.e. xFS_STOP will be returned. If the
+CC_<a href="/historical/en/wind-create/#CLOSER">CLOSER</a> control-flag is set, then the font current at the time will
+be returned nevertheless (in the <a href="/historical/en/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a> structure in <a href="/historical/en/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a>).
+<br>&nbsp;
+</p></li>
+<li><p> If the extended call (<a href="/historical/en/xfsl-init/">xfsl_init</a>, <a href="/historical/en/xfsl-event/">xfsl_event</a> and <a href="/historical/en/xfsl-exit/">xfsl_exit</a>) is
+not supported, then at least a dummy function for <a href="/historical/en/xfsl-init/">xfsl_init</a> will be
+<a href="/historical/en/installed/">installed</a> that always returns -32 (GEMDOS error-message <a href="/historical/en/gemdos-error-messages/#EINVFN">EINVFN</a>,
+invalid function number).
+<br>&nbsp;
+<br>But it is urgently requested that the extended call is offered,
+as this is the one used most frequently.
+<br>&nbsp;
+</p></li>
+<li><p> It does not matter if the font-selector only appears as a modal
+dialog for the extended call. But with a set CC_WINDOW, <a href="/historical/en/xfsl-init/">xfsl_init</a>
+should then return xFS_NO_WINDOW, so that the caller can adjust
+himself to this.
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

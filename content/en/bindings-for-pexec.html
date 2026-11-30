@@ -1,0 +1,63 @@
+<!--
+{
+  "title": "Bindings for Pexec",
+  "path": "gemdos/prozess/pexec.ui",
+  "id": "Bindings_20for_20Pexec",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/pexec/",
+      "label": "Pexec"
+    },
+    {
+      "href": "/historical/en/pexec/",
+      "label": "Pexec"
+    },
+    {
+      "href": "/reference/pfork/",
+      "label": "Pfork"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Pexec",
+  "description": "Bindings for Pexec",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1540,
+  "parent": "pexec"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pexec.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/en/pexec/">Pexec</a> ( uint16_t mode, ... );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       env          ; Offset 12
+pea       cmdline      ; Offset  8
+pea       name         ; Offset  4
+move.w    mode,-(sp)   ; Offset  2
+move.w    #75,-(sp)    ; Offset  0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+lea       $10(sp),sp   ; Correct stack
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap">GFA-Basic</td>
+<td> Address%=Gemdos(&amp;H4B,W:mode%,L:name%,L:cmdline%,L:env)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

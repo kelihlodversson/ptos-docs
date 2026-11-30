@@ -1,0 +1,132 @@
+<!--
+{
+  "title": "menu_text",
+  "path": "gem/aes/menu_/menu_text.ui",
+  "id": "menu_text",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/menufunktionen/",
+      "label": "Menüfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-menu-settings/",
+      "label": "Bindings für menu_settings"
+    },
+    {
+      "href": "/historical/de/bindings-fur-menu-text/",
+      "label": "Bindings für menu_text"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Menüfunktionen",
+  "description": "ersetzt den Text eines Menüeintrags.",
+  "prototype": "int16_t menu_text ( OBJECT *me_ttree, int16_t me_titem, CONST\nint8_t *me_ttext );",
+  "operation": "ersetzt den Text eines Menüeintrags.",
+  "function": true,
+  "order": 2988,
+  "parent": "menufunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-menu-text/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_text.ui -->
+»Menu Text« - ersetzt den Text eines Menüeintrags.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_text.ui -->
+34
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_text.ui -->
+Die Funktion ändert den Text in einem Menüeintrag. Auf diese
+Art können Menütexte vom Zustand der Applikation abhängig gemacht,
+d.h. kontext-sensitiv gestaltet werden. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">me_ttree</td>
+<td> Adresse des Menü-Objektbaumes
+</td></tr>
+
+<tr><td class="historical-nowrap">me_titem</td>
+<td> Nummer des zu ändernden Menüeintrages
+</td></tr>
+
+<tr><td class="historical-nowrap">me_ttext</td>
+<td> Adresse des neuen Eintrags
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Wichtig:</b> Der Parameter <i>me_ttext</i> wird von <a href="/historical/de/gem/">GEM</a> nur
+als Zeiger benutzt; es wird also keine Kopie des neuen Eintrags
+angelegt. Ferner sollte man darauf achten, daß der neue Eintrag die
+Länge des alten nicht überschreitet.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_text.ui -->
+Ein Fehler ist nur dann aufgetreten, wenn als Ergebnis 0
+zurückgegeben wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_text.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_text.ui -->
+<a href="/historical/de/menufunktionen/">Menüs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_text.ui -->
+<a href="/historical/de/bindings-fur-menu-text/">Binding</a> &nbsp; <a href="/historical/de/object/">OBJECT</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_text.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/menu-text/">menu_text</a> (<a href="/historical/de/object/">OBJECT</a> *me_ttree, int16_t me_titem,
+                   CONST int8_t *me_ttext)
+{
+   int_in[0]  = me_titem;
+   addr_in[0] = me_ttree;
+   addr_in[1] = me_ttext;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(34) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

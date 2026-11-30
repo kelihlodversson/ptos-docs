@@ -1,0 +1,61 @@
+<!--
+{
+  "title": "Der Line-A-Emulator",
+  "path": "linea/linea.u",
+  "id": "Der_20Line-A-Emulator",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/de/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/de/linea/",
+      "label": "LINEA"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Line-A",
+  "description": "Der Line-A-Emulator",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3827,
+  "parent": "line-a"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/linea.u -->
+<p>Der <a href="/historical/de/line-a/">Line-A</a> Emulator stellt schnelle Grafikroutinen zur
+Verfügung, die als Basis für die <a href="/historical/de/vdi/">VDI</a> Funktionen dienen. Allerdings
+sind die <a href="/historical/de/line-a/">Line-A</a> Funktionen nur für die 3 ST Auflösungen verwendbar!
+Da sie nicht auflösungsunabhängig arbeiten, sollten sie deshalb im
+Hinblick auf andere Grafiksysteme keinesfalls verwendet werden! Im TT
+sind die <a href="/historical/de/line-a/">Line-A</a> Funktionen nur noch zur Kompatibilität vorhanden.
+</p>
+<p>Man spricht auch von <a href="/historical/de/line-a/">Line-A</a> Emulator, weil es in den Prozessoren
+der 68k Reihe keine Opcodes gibt, die mit $A oder $F im höchsten
+Nibble anfangen. Stattdessen wird eine Exception ausgelöst. Da der
+Exceptionhandler nun selbst mehr oder weniger sinvolle Dinge tun kann,
+läßt sich dieser Vorgang auch als eine Befehlserweiterung ansehen,
+wobei die Opcodes nicht direkt im Prozessor ablaufen, sondern ein
+Programm darstellen. Es wird also ein Maschinenbefehl quasi emuliert.
+</p>
+<p>Die Parameterübergabe an die <a href="/historical/de/line-a/">Line-A</a> Funktionen erfolgt in dem
+<a href="/historical/de/line-a/">Line-A</a> Parameterblock. Die Adresse dieser Struktur kann mit
+<a href="/historical/de/initialization/">Initialization</a> $A000 erfragt werden.
+</p>
+<p>Durch den Aufruf einer <a href="/historical/de/line-a/">Line-A</a> Funktion werden die Register D0-D2
+und A0-A2 verändert. Werden weitere Register verändert, wird in der
+Beschreibung der jeweiligen Funktion gesondert darauf hingewiesen.
+</p>
+<!-- END_TOS.HYP -->
+</template>

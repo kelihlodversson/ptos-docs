@@ -1,0 +1,52 @@
+<!--
+{
+  "title": "CICON",
+  "path": "gem/aes/structures/cicon.ui",
+  "id": "CICON",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/aes-structures/",
+      "label": "AES structures"
+    },
+    {
+      "href": "/historical/en/the-bit-block-structure/",
+      "label": "The bit-block structure"
+    },
+    {
+      "href": "/historical/en/ciconblk/",
+      "label": "CICONBLK"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES structures",
+  "description": "CICON",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3130,
+  "parent": "aes-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/cicon.ui -->
+<p>This structure is defined as follows:
+</p>
+<pre>typedef struct cicon_data
+{
+  int16_t num_planes;   /* Number of planes for the following data    */
+  int16_t *col_data;    /* Pointer to colour bitmap in standard form  */
+  int16_t *col_mask;    /* Pointer to individual colour plane mask    */
+  int16_t *sel_data;    /* Pointer to colour bitmap of selected icon  */
+  int16_t *sel_mask;    /* Pointer to individual plane mask of the icon */
+  struct cicon_data *next_res; /* Pointer to icon of other resolution */
+} CICON;
+</pre>
+<p>See also: <a href="/historical/en/ciconblk/">CICONBLK</a> &nbsp; <a href="/historical/en/iconblk/">ICONBLK</a> &nbsp; <a href="/historical/en/object/">OBJECT</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

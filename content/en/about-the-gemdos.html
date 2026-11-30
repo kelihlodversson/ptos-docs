@@ -1,0 +1,102 @@
+<!--
+{
+  "title": "About the GEMDOS",
+  "path": "gemdos/gemdos.u",
+  "id": "About_20the_20GEMDOS",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/gemdos/",
+      "label": "GEMDOS"
+    },
+    {
+      "href": "/historical/en/gemdos/",
+      "label": "GEMDOS"
+    },
+    {
+      "href": "/historical/en/support-for-alternative-file-systems/",
+      "label": "Support for alternative file-systems"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "GEMDOS",
+  "description": "About the GEMDOS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3822,
+  "parent": "gemdos"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/gemdos.u -->
+<p>The GEMDOS is, apart from the hardware-dependent BIOS and
+XBIOS, the actual operating system of the Atari and its functions
+form the highest level of TOS. The functions are called via the
+680X0 Trap #1. The operating system functions can be easily divided
+into categories by the first letter of the function name:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">• <a href="/historical/en/file-functions/">File functions</a></td>
+<td> (F...)
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/date-and-time/">Date and Time</a></td>
+<td> (T...)
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/process-functions/">Process functions</a></td>
+<td> (P...)
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/memory-management/">Memory management</a></td>
+<td> (M...)
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/system-functions/">System functions</a></td>
+<td> (S...)
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/directory-functions/">Directory functions</a></td>
+<td> (D...)
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/character-input-output/">Character input/output</a></td>
+<td> (C...)
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/network/">Network</a></td>
+<td> (F...)
+
+</td></tr>
+</tbody></table></div>
+
+<p>Under <a href="/historical/en/magic/">MagiC</a>, GEMDOS is reentrant (as of <a href="/historical/en/magic/">MagiC</a> 3.0 this applies
+even for the file-system!). This is visible, for instance, by alert
+boxes of the type "Data in Drive A: may be damaged" being
+movable - because memory has to be demanded for this, which does not
+work under (Multi)TOS, as a file operation in GEMDOS is being
+handled at the same time.
+</p>
+<a id="MiNT-compatible_20functions"></a>
+<p>With the appearance of MiNT, the GEMDOS was extended by many
+functions. Also MagiC as of Version 3.0 possesses some
+MiNT-compatible functions and <a href="/historical/en/metados/">MetaDOS</a> drivers with corresponding
+functionality have been spotted.
+</p>
+<a id="GEMDOS_2C_20Parameter_20passing_20in"></a>
+<a id="Parameter_20passing_20in_20GEMDOS"></a>
+<p>The GEMDOS receives its parameters on the stack; for this, the
+last argument from the parameter list is stored as the first on the
+stack. Function results are returned in processor register d0. Only
+the registers d3-d7 and a3-a7 are saved, all others will be altered by
+the call.
+</p>
+<p>See also: <a href="/historical/en/magic-s-xfs-concept/">XFS-concept in MagiC</a> &nbsp; <a href="/historical/en/the-background-dma-of-magic/">Background-DMA</a> &nbsp; <a href="/historical/en/the-program-format/#GEMDOS_2C_20Program_20format_20under">Program format</a> &nbsp; <a href="/historical/en/gemdos-function-list/">Function list</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

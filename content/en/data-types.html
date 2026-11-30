@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "Data-types",
+  "path": "protokol/xfsl.u",
+  "id": "Data-types",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xfsl-technical-programming-notes/",
+      "label": "xFSL technical programming notes"
+    },
+    {
+      "href": "/historical/en/xfsl-technical-programming-notes/",
+      "label": "xFSL technical programming notes"
+    },
+    {
+      "href": "/historical/en/xfsl-parameter-passing/",
+      "label": "xFSL parameter passing"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "xFSL technical programming notes",
+  "description": "Data-types",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3733,
+  "parent": "xfsl-technical-programming-notes"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>The following data-types are used in this (part of the) text:
+</p>
+<blockquote>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Name</td>
+  <td>Size</td>
+</tr>
+<tr>
+  <td>int</td>
+  <td>16-bit signed</td>
+</tr>
+<tr>
+  <td>unsigned int</td>
+  <td>16-bit unsigned</td>
+</tr>
+<tr>
+  <td>long</td>
+  <td>32-bit signed</td>
+</tr>
+<tr>
+  <td>unsigned long</td>
+  <td>32-bit unsigned</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</blockquote>
+<p>The data-type 'char' is an (ASCII) character and is used here
+only as a pointer type, i.e. as a pointer to a C-string (series of
+characters terminated with a NULL-byte).
+</p>
+<br>
+<a id="union"></a>
+<p><u>Union</u>
+</p>
+<p>A union corresponds to a variable record in Pascal. It is a
+structure whose individual elements lie 'on top of each other', i.e.
+occupy the same block of memory. Which element is valid at a given
+time depends on the context, or is left to the programmer.
+</p>
+<p><b>Example:</b> In the structure <a href="/historical/en/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a> a union `fsize' is
+used for the size specification:
+</p>
+<blockquote>
+<pre>union fsize
+{
+ int   size;    /* Font size in points        */
+ <a href="/historical/en/fix31/">fix31</a> size31;  /* Font size in 1/65536 point */
+};
+</pre>
+</blockquote>
+<p>The memory requirement of this union comprises four bytes, as
+the type <a href="/historical/en/fix31/">fix31</a> is four bytes long. One <b>could</b> now assign to the
+element <i>size31</i> a size-specification in 1/65536 point and then
+read out the value in whole points from the element <i>size</i> - but
+this is not to be recommended, as in the conversion of fix31 to
+points one should always round off (see below).
+</p>
+<br>
+<a id="Data-type_20fix31"></a>
+<p><u>fix31</u>
+</p>
+<p>The data-type fix31 is a fixed-point number, in which the upper
+16 bits represent the signed pre-decimal point (whole number) portion,
+and the lower 16 bits the unsigned decimal portion. It is used only
+for the size specification and positioning of fonts, so that one can
+obtain a precision of 1/65536 point with it.
+</p>
+<p>In the conversion of fix31 to points one must not forget
+rounding. To quote from the <a href="/historical/en/nvdi/">NVDI</a> guide:
+</p>
+<p><b>One may never, <i>never, ever</i> just cut off the decimal
+part!</b>
+</p>
+<!-- END_TOS.HYP -->
+</template>

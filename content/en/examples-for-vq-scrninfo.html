@@ -1,0 +1,691 @@
+<!--
+{
+  "title": "Examples for vq_scrninfo",
+  "path": "gem/vdi/inquire/vq_scrninfo.ui",
+  "id": "Examples_20for_20vq_scrninfo",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/inquire-functions/",
+      "label": "Inquire functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-vq-scrninfo/",
+      "label": "Bindings for vq_scrninfo"
+    },
+    {
+      "href": "/historical/en/v-create-driver-info/",
+      "label": "v_create_driver_info"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Inquire functions",
+  "description": "Examples for vq_scrninfo",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2133,
+  "parent": "inquire-functions"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vq_scrninfo.ui -->
+<p><b>256 colors on the Falcon:</b>
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">work_out</td>
+  <td class="historical-align-center">Value</td>
+  <td>Description</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td class="historical-align-center">0</td>
+  <td>Interleaved planes, (words)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td class="historical-align-center">1</td>
+  <td>Hardware <a href="/historical/en/raster-formats/#CLUT">CLUT</a></td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td class="historical-align-center">8</td>
+  <td>8 bits per pixel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3/4</td>
+  <td class="historical-align-center">256</td>
+  <td>256 simultaneously displayable colors</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td class="historical-align-center">xxxx</td>
+  <td>Width of the bitmap in bytes (since <a href="/historical/en/nvdi/#EdDI">EdDI</a> 1.1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">6/7</td>
+  <td class="historical-align-center">xxxxL</td>
+  <td>Address of the bitmap (since <a href="/historical/en/nvdi/#EdDI">EdDI</a> 1.1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">8</td>
+  <td class="historical-align-center">6</td>
+  <td><a href="/historical/en/raster-formats/#CLUT">CLUT</a> has 6 bits for red intensity</td>
+</tr>
+<tr>
+  <td class="historical-align-center">9</td>
+  <td class="historical-align-center">6</td>
+  <td><a href="/historical/en/raster-formats/#CLUT">CLUT</a> has 6 bits for green intensity</td>
+</tr>
+<tr>
+  <td class="historical-align-center">10</td>
+  <td class="historical-align-center">6</td>
+  <td><a href="/historical/en/raster-formats/#CLUT">CLUT</a> has 6 bits for blue intensity</td>
+</tr>
+<tr>
+  <td class="historical-align-center">11</td>
+  <td class="historical-align-center">0</td>
+  <td>No alpha channel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">12</td>
+  <td class="historical-align-center">0</td>
+  <td>No genlock</td>
+</tr>
+<tr>
+  <td class="historical-align-center">13</td>
+  <td class="historical-align-center">0</td>
+  <td>No unused bits</td>
+</tr>
+<tr>
+  <td class="historical-align-center">14</td>
+  <td class="historical-align-center">1</td>
+  <td>Usual bit order (since <a href="/historical/en/nvdi/#EdDI">EdDI</a> 1.1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">16</td>
+  <td class="historical-align-center">0</td>
+  <td>Pixel value for <a href="/historical/en/vdi/">VDI</a> color index 0</td>
+</tr>
+<tr>
+  <td class="historical-align-center">17</td>
+  <td class="historical-align-center">255</td>
+  <td>Pixel value for <a href="/historical/en/vdi/">VDI</a> color index 1</td>
+</tr>
+<tr>
+  <td class="historical-align-center">18</td>
+  <td class="historical-align-center">2</td>
+  <td>Pixel value for <a href="/historical/en/vdi/">VDI</a> color index 2</td>
+</tr>
+<tr>
+  <td class="historical-align-center">...</td>
+  <td class="historical-align-center">...</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">271</td>
+  <td class="historical-align-center">15</td>
+  <td>Pixel value for <a href="/historical/en/vdi/">VDI</a> color index 255</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p><b>HiColor on the Falcon:</b>
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>work_out</td>
+  <td>Value</td>
+  <td>Description</td>
+</tr>
+<tr>
+  <td>0</td>
+  <td>2</td>
+  <td>Packed pixels</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>2</td>
+  <td>HiColor (TrueColor:-) =&gt; pseudo <a href="/historical/en/raster-formats/#CLUT">CLUT</a></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>16</td>
+  <td>16 bits per pixel</td>
+</tr>
+<tr>
+  <td>3/4</td>
+  <td>32768</td>
+  <td>32768 colors</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>xxxx</td>
+  <td>Width of the bitmap in bytes (since <a href="/historical/en/nvdi/#EdDI">EdDI</a> 1.1)</td>
+</tr>
+<tr>
+  <td>6/7</td>
+  <td>xxxxL</td>
+  <td>Address of the bitmap (since <a href="/historical/en/nvdi/#EdDI">EdDI</a> 1.1)</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>5</td>
+  <td>5 bits for red intensity</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>5</td>
+  <td>5 bits for green intensity</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>5</td>
+  <td>5 bits for blue intensity</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td>0</td>
+  <td>No alpha channel</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td>1</td>
+  <td>1 bit for genlock (overlay)</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td>0</td>
+  <td>No unused bits</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td>2</td>
+  <td>Falcon bit order (rrrrrggg-ggxbbbbb ;since <a href="/historical/en/nvdi/#EdDI">EdDI</a> 1.1)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td>11</td>
+  <td>Bit 0 of the red intensity (least significant bit)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>Is bit 11 of the pixel</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td>12</td>
+  <td>Bit 1 of the red intensity ist bit 12 of the pixel</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td>13</td>
+  <td>...</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td>14</td>
+  <td>...</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td>15</td>
+  <td>Bit 4 of the red intensity (most significant bit)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>Is bit 15 of the pixel</td>
+</tr>
+<tr>
+  <td>21..31</td>
+  <td>-1</td>
+  <td>Bits are not used</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>32</td>
+  <td>6</td>
+  <td>Bit 0 of the green intensity (least significant bit)</td>
+</tr>
+<tr>
+  <td></td>
+  <td></td>
+  <td>Is bit 6 of the pixel</td>
+</tr>
+<tr>
+  <td>33</td>
+  <td>7</td>
+  <td>Bit 1 of the green intensity ist bit 7 of the pixel</td>
+</tr>
+<tr>
+  <td>34</td>
+  <td>8</td>
+  <td>...</td>
+</tr>
+<tr>
+  <td>35</td>
+  <td>9</td>
+  <td>...</td>
+</tr>
+<tr>
+  <td>36</td>
+  <td>10</td>
+  <td>Bit 4 of the green intensity (most significant bit)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>Is bit 10 of the pixel</td>
+</tr>
+<tr>
+  <td>37..37</td>
+  <td>-1</td>
+  <td>Bits are not used</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>48</td>
+  <td>0</td>
+  <td>Bit 0 of the blue intensity (least significant bit)</td>
+</tr>
+<tr>
+  <td></td>
+  <td></td>
+  <td>Is bit 0 of the pixel</td>
+</tr>
+<tr>
+  <td>49</td>
+  <td>1</td>
+  <td>Bit 1 of the blue intensity is bit 1 of the pixel</td>
+</tr>
+<tr>
+  <td>50</td>
+  <td>2</td>
+  <td>...</td>
+</tr>
+<tr>
+  <td>51</td>
+  <td>3</td>
+  <td>...</td>
+</tr>
+<tr>
+  <td>52</td>
+  <td>4</td>
+  <td>Bit 4 of the blue intensity (most significant bit)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>Is bit 4 of the pixel</td>
+</tr>
+<tr>
+  <td>53..63</td>
+  <td>-1</td>
+  <td>Bits are not used</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>64..79</td>
+  <td>-1</td>
+  <td>No alpha channel</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>80</td>
+  <td>5</td>
+  <td>Bit for genlock/overlay</td>
+</tr>
+<tr>
+  <td>81..95</td>
+  <td>-1</td>
+  <td>Not used</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>96..127</td>
+  <td>-1</td>
+  <td>No unused bits</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p><b>HiColor on a VGA graphic card (e.g. Crazy Dots):</b>
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">work_out</td>
+  <td class="historical-align-center">Value</td>
+  <td>Description</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td class="historical-align-center">2</td>
+  <td>Packed pixels</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td class="historical-align-center">2</td>
+  <td>HiColor =&gt; pseudo <a href="/historical/en/raster-formats/#CLUT">CLUT</a></td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td class="historical-align-center">16</td>
+  <td>16 bits per pixel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3/4</td>
+  <td class="historical-align-center">32768</td>
+  <td>32768 colors</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td class="historical-align-center">xxxx</td>
+  <td>Width of the bitmap in bytes (since <a href="/historical/en/nvdi/#EdDI">EdDI</a> 1.1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">6/7</td>
+  <td class="historical-align-center">xxxxL</td>
+  <td>Address of the bitmap (since <a href="/historical/en/nvdi/#EdDI">EdDI</a> 1.1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">8</td>
+  <td class="historical-align-center">5</td>
+  <td>5 bits for red intensity</td>
+</tr>
+<tr>
+  <td class="historical-align-center">9</td>
+  <td class="historical-align-center">5</td>
+  <td>5 bits for green intensity</td>
+</tr>
+<tr>
+  <td class="historical-align-center">10</td>
+  <td class="historical-align-center">5</td>
+  <td>5 bits for blue intensity</td>
+</tr>
+<tr>
+  <td class="historical-align-center">11</td>
+  <td class="historical-align-center">0</td>
+  <td>No alpha channel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">12</td>
+  <td class="historical-align-center">1</td>
+  <td>No genlock/overlay</td>
+</tr>
+<tr>
+  <td class="historical-align-center">13</td>
+  <td class="historical-align-center">0</td>
+  <td>1 unused bits</td>
+</tr>
+<tr>
+  <td class="historical-align-center">14</td>
+  <td class="historical-align-center">129</td>
+  <td>Swapped bit order (gggbbbbb-xrrrrrgg; since <a href="/historical/en/nvdi/#EdDI">EdDI</a> 1.1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">16</td>
+  <td class="historical-align-center">2</td>
+  <td>Bit 0 of the red intensity (least significant bit)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>Is bit 2 of the pixel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">17</td>
+  <td class="historical-align-center">3</td>
+  <td>Bit 1 of the red intensity is bit 3 of the pixel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">18</td>
+  <td class="historical-align-center">4</td>
+  <td>...</td>
+</tr>
+<tr>
+  <td class="historical-align-center">19</td>
+  <td class="historical-align-center">5</td>
+  <td>...</td>
+</tr>
+<tr>
+  <td class="historical-align-center">20</td>
+  <td class="historical-align-center">6</td>
+  <td>Bit 4 of the red intensity (most significant bit)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>Is bit 6 of the pixel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">21..31</td>
+  <td class="historical-align-center">-1</td>
+  <td>Bits are not used</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">32</td>
+  <td class="historical-align-center">13</td>
+  <td>Bit 0 of the green intensity (least significant bit)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>Is bit 13 of the pixel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">33</td>
+  <td class="historical-align-center">14</td>
+  <td>Bit 1 of the green intensity is bit 14 of the pixel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">34</td>
+  <td class="historical-align-center">15</td>
+  <td>...</td>
+</tr>
+<tr>
+  <td class="historical-align-center">35</td>
+  <td class="historical-align-center">0</td>
+  <td>...</td>
+</tr>
+<tr>
+  <td class="historical-align-center">36</td>
+  <td class="historical-align-center">1</td>
+  <td>Bit 4 of the green intensity (most significant bit)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>Is bit 1 of the pixel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">37..37</td>
+  <td class="historical-align-center">-1</td>
+  <td>Bits are not used</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">48</td>
+  <td class="historical-align-center">8</td>
+  <td>Bit 0 of the blue intensity (least significant bit)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>Is bit 8 of the pixel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">49</td>
+  <td class="historical-align-center">9</td>
+  <td>Bit 1 of the blue intensity is bit 9 of the pixel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">50</td>
+  <td class="historical-align-center">10</td>
+  <td>...</td>
+</tr>
+<tr>
+  <td class="historical-align-center">51</td>
+  <td class="historical-align-center">11</td>
+  <td>...</td>
+</tr>
+<tr>
+  <td class="historical-align-center">52</td>
+  <td class="historical-align-center">12</td>
+  <td>Bit 4 of the green intensity (most significant bit)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>Is bit 12 of the pixel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">53..63</td>
+  <td class="historical-align-center">-1</td>
+  <td>Bits are not used</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">64..79</td>
+  <td class="historical-align-center">-1</td>
+  <td>No alpha channel</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">80..95</td>
+  <td class="historical-align-center">-1</td>
+  <td>No genlock/overlay</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">96</td>
+  <td class="historical-align-center">7</td>
+  <td>Bit 7 is an unused bit</td>
+</tr>
+<tr>
+  <td class="historical-align-center">97..127</td>
+  <td class="historical-align-center">-1</td>
+  <td>No further unused bits</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p><b>Note:</b> The output in work_out[5..7/14] only exist as of
+<a href="/historical/en/nvdi/#EdDI">EdDI</a> 1.1. Check the cookie version before you use them.
+</p>
+<p>See also: <a href="/historical/en/vq-scrninfo/">vq_scrninfo</a> &nbsp; <a href="/historical/en/raster-formats/">Raster formats</a> &nbsp; <a href="/historical/en/nvdi/">NVDI</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

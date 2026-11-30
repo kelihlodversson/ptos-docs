@@ -1,0 +1,361 @@
+<!--
+{
+  "title": "How to implement an SPA",
+  "path": "protokol/ssp/ssp.u",
+  "id": "How_20to_20implement_20an_20SPA",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/system-services-protocol-ssp/",
+      "label": "System Services Protocol (SSP)"
+    },
+    {
+      "href": "/historical/de/how-to-implement-an-sra/",
+      "label": "How to implement an SRA"
+    },
+    {
+      "href": "/historical/de/list-of-prospective-ssp-implementing-software-to-date/",
+      "label": "List of prospective SSP-implementing software to date"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "System Services Protocol (SSP)",
+  "description": "How to implement an SPA",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3653,
+  "parent": "system-services-protocol-ssp"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/ssp/ssp.u -->
+<p>Here's a step-by-step instruction on how to implement SSP as a
+<a href="/historical/de/glossary/#Service">Service</a> providing application. All code provided here is also
+available as sample code in the archive in the file SPAtools.c
+(SPAtools.gfa for GFABasic, SPAtools.s for assembler). Use and modify
+as necessary :)
+</p>
+<p><u>Communication Session</u>
+</p>
+<p>Make sure you understand the concept of SSP <a href="/historical/de/glossary/#SPA">SPA</a>-sessions. A
+session between an <a href="/historical/de/glossary/#SPA">SPA</a> and the Server is started with the <a href="/historical/de/ssp-messages/#SSP_SSIR">SSP_SSIR</a>
+message, and ended when the <a href="/historical/de/glossary/#SPA">SPA</a> sends <a href="/historical/de/ssp-messages/#SSP_SPASA">SSP_SPASA</a>. For every <a href="/historical/de/glossary/#SPA">SPA</a> there
+will only be one session at a time. Multiple service requests by SRAs
+will be queued, and sent one after another. This might be changed in
+future implementations because of not being able to perform another
+service while a session is active, which is a drawback in case of
+Delayed Response services.
+</p>
+<p><b>1. Receiving <a href="/historical/de/glossary/#Service">Service</a> <a href="/historical/de/initialization/">Initialization</a> Request and determining
+the information type</b>
+</p>
+<p>The <a href="/historical/de/glossary/#SPA">SPA</a> (your application) will receive the <a href="/historical/de/ssp-messages/#SSP_SSIR">SSP_SSIR</a> message to
+indicate use of a service your application provides. The Server knows
+the services provided by your application from the Server
+registration, so you will only receive requests for services you
+actually provide. The message-buffer with <a href="/historical/de/ssp-messages/#SSP_SSIR">SSP_SSIR</a>:
+</p>
+<pre>  [0] = <a href="/historical/de/ssp-messages/#SSP_SSIR">SSP_SSIR</a>
+  [1] = serviceID
+  [1] = requestID
+  [2] = sessionID
+</pre>
+<p><i>serviceID</i> (messagebuf[1]) is the requested service. This
+in conjunction with <i>requestID</i> will give your application an
+idea as of which information to provide.
+</p>
+<p><i>requestID</i> (messagebuf[2]) is an identification that
+tells you which information to provide to the Server. For example, if
+<a href="/historical/de/powerdos/#Send">Send</a> File <a href="/historical/de/glossary/#Service">Service</a> has been requested by the user, you will receive
+SSP_RECIPIENTS as <i>requestID.</i> Build a list of possible
+recipients (depending on the type of your application) separated by
+CRLF, terminated by NULL. If your application is an IRC Client for
+example, provide a list of online users that can currently be seen in
+open channels. For an email Client, provide a list of email addresses
+from your favorites. Provide only users that can be actually reached
+at the time; in IRC or ICQ, for example, provide only online users.
+For a <a href="/historical/de/services/#SSP_DISPLAYMESSAGE">SSP_DISPLAYMESSAGE</a> service as <i>serviceID</i>, if your
+application is an IRC Client, say, provide a list of open channels and
+open chats.
+</p>
+<p><i>sessionID</i> is used to distinguish between multiple
+sessions. For now, this will always be 0.
+</p>
+<p><b>2. Initializing the service and providing information</b>
+</p>
+<p><u>2.1 Creating a shared memory file</u>
+</p>
+<p>The information the Server has requested is sent by your
+application in a <a href="/historical/de/das-verzeichnis-u-shm/#Shared_20memory">shared memory</a> file. Whether one has to be created or not
+depends on the <i>serviceID.</i> There is a unique name for every
+shm-file used for each service request, the name of the file is built
+by the following conventions:
+<br>u:/shm/[applID]_init[sessionID].ssp
+<br>For example, if your application has <i>appl_id</i> 25 and
+<i>sessionID</i> is 0:
+<br>u:/shm/25_init0.ssp
+</p>
+<p>After you have built the name for the shared memory file, use
+<a href="/historical/de/fcreate/">Fcreate</a> to create the file. Read/Write access rights have to be set
+correctly, depending on the request type!
+<br>Then, bind the memory block that contains the requested
+information (list of recipients, etc., depending on <i>requestID</i>
+and <i>serviceID</i>) to the file using <a href="/historical/de/fcntl/">Fcntl</a>. The following code
+will build the filename and open an initialization data shared memory
+file when calling createShmFile:
+</p>
+<pre>    int createShmFile(int access, void *memPtr, int sessionID){
+
+      int fHandle;
+      char *filename = buildInitFilename(sessionID);
+
+      fHandle = <a href="/historical/de/fcreate/">Fcreate</a>(filename, access);
+      <a href="/historical/de/fcntl/">Fcntl</a>(fHandle, memPtr, <a href="/historical/de/fcntl/#SHMSETBLK">SHMSETBLK</a>);
+
+      return(fHandle);
+
+    }
+
+    char *buildInitFilename(int sessionID){
+
+      static char filename[256] = "u:/shm/";
+      char tmpstring[4];
+
+      strcat(&amp;filename, itoa(appl_id, tmpstring, 10));
+      strcat(&amp;filename, "_init");
+      strcat(&amp;filename, itoa(sessionID, tmpstring, 10));
+      strcat(&amp;filename, ".ssp");
+
+      return(&amp;filename);
+
+    }
+</pre>
+<p><u>2.2.2 Sending <a href="/historical/de/glossary/#Service">Service</a> <a href="/historical/de/initialization/">Initialization</a> </u>
+</p>
+<p><a href="/historical/de/powerdos/#Send">Send</a> an <a href="/historical/de/ssp-messages/#SSP_SPASI">SSP_SPASI</a> message to the Server, filling the AES
+message- buffer with the following values:
+</p>
+<pre>    [0] = <a href="/historical/de/ssp-messages/#SSP_SPASI">SSP_SPASI</a>
+    [1] = sessionID
+</pre>
+<p><i>sessionID</i>(messagebuf[1])
+<br>The session ID sent to you with <a href="/historical/de/ssp-messages/#SSP_SSIR">SSP_SSIR</a>.
+</p>
+<p><b>3. Receiving <a href="/historical/de/glossary/#Service">Service</a> Use Request</b>
+</p>
+<p>When your application receives <a href="/historical/de/ssp-messages/#SSP_SSUR">SSP_SSUR</a>, this means that a
+service should be performed now.
+</p>
+<p>messagebuf[1] will contain the <i>serviceID</i> also received
+in <a href="/historical/de/ssp-messages/#SSP_SSIR">SSP_SSIR</a>. This makes it possible for you to keep initializing and
+performing services separate from one another. The <i>serviceID</i>
+will be the same throughout one session.
+</p>
+<p>messagebuf[2] will contain the same <i>sessionID</i> as in
+<a href="/historical/de/ssp-messages/#SSP_SSIR">SSP_SSIR</a>.
+</p>
+<p>messagebuf[3]/[4] will build a LONG that is the number of the
+information part of all the parts you provided in <a href="/historical/de/ssp-messages/#SSP_SPASI">SSP_SPASI</a>. For
+example, if you have sent 10 recipients for a <a href="/historical/de/powerdos/#Send">Send</a> File <a href="/historical/de/glossary/#Service">Service</a>
+request, and this LONG is 0, the first recipient in the list is to
+receive the file.
+</p>
+<p>messagebuf[5] and messagebuf[6] contain 2 different ID numbers
+for a <a href="/historical/de/das-verzeichnis-u-shm/#Shared_20memory">shared memory</a> file, <i>shmID1</i> and <i>shmID2.</i> Build a filename
+like this:
+<br>u:/shm/[shmID1]_data[shmID2].ssp For example, if <i>shmID1</i> is
+25 and <i>shmID2</i> is 0: u:/shm/25_data0.ssp
+<br>This is the file that contains the data necessary to perform the
+service. The contents of the shared memory block depend on
+<i>serviceID</i>:
+</p>
+<p><a href="/historical/de/services/#SSP_SENDFILE">SSP_SENDFILE</a>, <a href="/historical/de/services/#SSP_UPLOADFILE">SSP_UPLOADFILE</a>, <a href="/historical/de/services/#SSP_COMPRESSFILE">SSP_COMPRESSFILE</a>: the shm-block
+will contain a NULL-terminated file path and name.
+</p>
+<p>SSP_SENDMSG, SSP_DISPLAYMSG: the shm-block will contain a NULL-
+terminated string to display or send.
+</p>
+<p><a href="/historical/de/services/#SSP_DISPLAYINFO">SSP_DISPLAYINFO</a>: the shm-block will be an empty buffer with
+space for information about your current status with read/write access
+rights. Copy NULL-terminated text information into the shm-block. The
+maximum length will be in <i>shmPar1</i> (messagebuf[7])!
+</p>
+<p><a href="/historical/de/services/#SSP_CONTEXT">SSP_CONTEXT</a>: no shared memory file will exist. Don't try to open
+it ;)
+</p>
+<p><a href="/historical/de/services/#SSP_STATUSDISPLAY">SSP_STATUSDISPLAY</a>: the shm-block will contain icon data.
+</p>
+<p>The following code will build the filename, open the data shared
+memory file and return a pointer to the shm-block when calling
+openDataShm. The parameter access should be either FO_READ or
+FO_WRITE, depending on what the <i>serviceID</i> is:
+</p>
+<pre>    void *openDataShm(int shmId1, int shmId2, int access){
+
+      int fHandle;
+      char *filename = buildDataFilename(shmId1, shmId2);
+
+      fHandle = <a href="/historical/de/fopen/">Fopen</a>(filename, access);
+      <a href="/historical/de/fcntl/">Fcntl</a>(fHandle, memPtr, <a href="/historical/de/fcntl/#SHMGETBLK">SHMGETBLK</a>);
+
+      return(fHandle);
+
+    }
+
+    char *buildDataFilename(int shmId1, int shmId2){
+
+      static char filename[256] = "u:/shm/";
+      char tmpstring[4];
+
+      strcat(&amp;filename, itoa(shmId1, tmpstring, 10));
+      strcat(&amp;filename, "_init");
+      strcat(&amp;filename, itoa(shmId2, tmpstring, 10));
+      strcat(&amp;filename, ".ssp");
+
+      return(&amp;filename);
+
+    }
+</pre>
+<p>Remember to close the <a href="/historical/de/das-verzeichnis-u-shm/#Shared_20memory">shared memory</a> file as soon as you don't need to
+read from or write to it any more (before acknowledging the Server)
+with <a href="/historical/de/fclose/">Fclose</a>! Delete the initialization shm-file when receiving
+<a href="/historical/de/ssp-messages/#SSP_SSUR">SSP_SSUR</a> and free temporary memory, if any!
+</p>
+<p><b>4. Performing the <a href="/historical/de/glossary/#Service">Service</a> and acknowledging</b>
+</p>
+<p><u>4.1 Performing the <a href="/historical/de/glossary/#Service">Service</a></u>
+</p>
+<p>Depending on the parameters sent in <a href="/historical/de/ssp-messages/#SSP_SSUR">SSP_SSUR</a> you can determine
+what to do. Ultimately the way your application performs certain
+services is up to you, and also depends on the type of your
+application. See 'Guidelines for performing services' for a general
+direction to go to.
+</p>
+<p><u>4.2 Acknowledging</u>
+</p>
+<p>Acknowledging a service is done by sending <a href="/historical/de/ssp-messages/#SSP_SPASA">SSP_SPASA</a> to the
+Server. When you do this depends on your application and on the type
+of service (<a href="/historical/de/glossary/#IRS">IRS</a> or <a href="/historical/de/glossary/#DRS">DRS</a>). With Immediate Response <a href="/historical/de/services/">Services</a>, you should
+start performing the service (e.g. open a connection to a user and
+start sending a file) and acknowledge before the service is actually
+finished.
+</p>
+<p>With Delayed Response <a href="/historical/de/services/">Services</a> (e.g. the Compress File <a href="/historical/de/glossary/#Service">Service</a>)
+acknowledging should not be done before the service is completely
+performed (e.g. the files are compressed).
+</p>
+<p><b>5. Guidelines for performing services</b>
+</p>
+<p><u>5.1 <a href="/historical/de/powerdos/#Send">Send</a> File <a href="/historical/de/glossary/#Service">Service</a></u>
+</p>
+<p><b>For online Clients like IRC and ICQ:</b>
+<br>When receiving <a href="/historical/de/ssp-messages/#SSP_SSIR">SSP_SSIR</a> with SSP_RECIPIENTS, only provide online
+users that a file can actually be sent to in the recipients list.
+After opening a connection and starting to send the file, acknowledge
+immediately.
+</p>
+<p><b>For email and news Clients:</b>
+<br>In the recipient information, provide recipients from your
+favorites. Encode the file into an attachment, and open an email
+editor window for typing in text. Make sure the received attachment
+and the typed email go out together.
+</p>
+<p><u>5.2 <a href="/historical/de/powerdos/#Send">Send</a> <a href="/historical/de/glossary/#Message">Message</a> <a href="/historical/de/glossary/#Service">Service</a></u>
+</p>
+<p><b>For online Clients like IRC and ICQ:</b>
+<br>For SSP_RECIPIENTS, provide a list only of open chats or chat
+channels. Receive the message and post it to the user. Acknowledge
+immediately.
+</p>
+<p><b>For email and news Clients:</b>
+<br>Receive the message and put it into an email as text.
+Configurably, post an alert box to provide the possibility to edit the
+message and add attachments for the user. Only open the email editor
+window if the user answers this question with 'Yes'. Acknowledge as
+soon as the user has answered the question. If this security request
+is turned off, send immediately.
+</p>
+<p><u>5.2 Display <a href="/historical/de/glossary/#Message">Message</a> <a href="/historical/de/glossary/#Service">Service</a></u>
+</p>
+<p><b>For online Clients like IRC and ICQ:</b>
+<br>You will not receive SSP_RECIPIENTS. This service can be triggered
+with user interaction as well as automatically. Decide in which window
+of your application to display the message. Prefer topped,
+uniconified, unshaded, visible windows. Do not send the text message
+over network connections.
+</p>
+<p><b>For email and news Clients, text editors and similar:</b>
+<br>You will not receive SSP_RECIPIENTS. Insert the text message into
+the currently top open email editor window. If none is open, open one
+with no recipient and insert the message there.
+</p>
+<p><u>5.3 Upload File <a href="/historical/de/glossary/#Service">Service</a></u>
+</p>
+<p><b>For FTP Clients:</b>
+<br>Provide a list of recipients in shm as described here. Retrieve
+the Server and directory name from the shm-block provided with
+<a href="/historical/de/ssp-messages/#SSP_SSUR">SSP_SSUR</a>, and upload the file. Acknowledge after opening the
+connection and starting to upload.
+</p>
+<p><u>5.4 Status Display <a href="/historical/de/glossary/#Service">Service</a></u>
+</p>
+<p>Retrieve the icon data, copy it into your own buffers. Display
+new icon. Acknowledge.
+</p>
+<p><u>5.5 Display Information <a href="/historical/de/glossary/#Service">Service</a></u>
+</p>
+<p>Copy information text, NULL terminated, to the shm-block
+provided. Acknowledge.
+</p>
+<p>5.6 Context <a href="/historical/de/popup/">Popup</a> <a href="/historical/de/glossary/#Service">Service</a>
+</p>
+<p>Retrieve coordinates for the context popup from the
+message-buffer. Open context popup in context to the current status
+icon from the Status Display <a href="/historical/de/glossary/#Service">Service</a>. Make frequently used and status
+dependend options available in the context popup. Make all information
+available in the context popup also available directly by your
+application! The context popup is never to supersede generally
+available options!
+</p>
+<p><u>5.7 Compress File <a href="/historical/de/glossary/#Service">Service</a></u>
+</p>
+<p>Provide different archive types and compression levels after
+receiving SSP_FORMATS. Use the format number contained in
+<i>sspPar1</i> at <a href="/historical/de/ssp-messages/#SSP_SSUR">SSP_SSUR</a>. If <i>sspPar1</i> is -1, use default
+format and compression level. Retrieve file or folder names to
+compress. Archive files to provided archive name and -path.
+Acknowledge after compression and archiving is finished.
+</p>
+<p><u>5.8 General</u>
+</p>
+<ul>
+<li><p> Try to make performing services transparent to the user. When
+started from the Server (your commandline will be 'SSP_START'), don't
+open any unnecessary windows, try to restrict the screen output to
+what is necessary for performing the service. If you're started with
+'SSP_START' in your commandline, wait 3 seconds after performing your
+service, and then exit. Chances are that queued requests will come
+through in this time, and if not, chances are the user doesn't need
+your application anymore for now ;)
+<br>Exit without any screen output and user input, unless it's
+absolutely inevitable!
+<br>&nbsp;
+</p></li>
+<li><p> After implementing SSP, switch the Server into debug mode and
+try requesting your provided services with different applications. If
+everything works and the Server outputs no error or warning messages,
+your implementation is OK.
+<br>&nbsp;
+</p></li>
+<li><p> Remember, the user doesn't care much about how it works, only
+<i>that</i> it works.
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

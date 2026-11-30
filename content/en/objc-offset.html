@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "objc_offset",
+  "path": "gem/aes/objc_/objc_offset.ui",
+  "id": "objc_offset",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/object-library/",
+      "label": "Object library"
+    },
+    {
+      "href": "/historical/en/bindings-for-objc-find/",
+      "label": "Bindings for objc_find"
+    },
+    {
+      "href": "/historical/en/bindings-for-objc-offset/",
+      "label": "Bindings for objc_offset"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Object library",
+  "description": "Calculate the true position of an object on the screen.",
+  "prototype": "int16_t objc_offset ( OBJECT *ob_oftree, int16_t ob_ofobject,\nint16_t *ob_ofxoff, int16_t *ob_ofyoff );",
+  "operation": "Calculate the true position of an object on\nthe screen.",
+  "function": true,
+  "order": 3006,
+  "parent": "object-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-objc-offset/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_offset.ui -->
+»Object offset« - Calculate the true position of an object on
+the screen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_offset.ui -->
+44
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_offset.ui -->
+The call objc_offset calculates the true position of an object
+in absolute screen coordinates. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>ob_oftree</i></td>
+  <td>Address of the object tree</td>
+</tr>
+<tr>
+  <td><i>ob_ofobject</i></td>
+  <td><a href="/historical/en/index/">Index</a> of the relevant object</td>
+</tr>
+<tr>
+  <td><i>ob_ofxoff</i></td>
+  <td>Calculated X-coordinate</td>
+</tr>
+<tr>
+  <td><i>ob_ofyoff</i></td>
+  <td>Calculated Y-coordinate</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_offset.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_offset.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_offset.ui -->
+<a href="/historical/en/object-library/">Object library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweise:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_offset.ui -->
+<a href="/historical/en/bindings-for-objc-offset/">Binding</a> &nbsp; <a href="/historical/en/object/">OBJECT</a> &nbsp; <a href="/historical/en/form-center/">form_center</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_offset.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/objc-offset/">objc_offset</a> (<a href="/historical/en/object/">OBJECT</a> *ob_oftree, int16_t ob_ofobject,
+                     int16_t *ob_ofxoff, int16_t *ob_ofyoff)
+{
+   int_in[0]  = ob_ofobject;
+   addr_in[0] = ob_oftree;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (44);
+
+   *ob_ofxoff = int_out[1];
+   *ob_ofyoff = int_out[2];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

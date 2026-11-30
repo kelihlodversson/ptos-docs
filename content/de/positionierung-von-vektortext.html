@@ -1,0 +1,65 @@
+<!--
+{
+  "title": "Positionierung von Vektortext",
+  "path": "gem/vdi/vdi.u",
+  "id": "Positionierung_20von_20Vektortext",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/details-zu-vektorschriften/",
+      "label": "Details zu Vektorschriften"
+    },
+    {
+      "href": "/historical/de/kerning/",
+      "label": "Kerning"
+    },
+    {
+      "href": "/historical/de/vektor-oder-bitmap-font/",
+      "label": "Vektor- oder Bitmap-Font?"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Details zu Vektorschriften",
+  "description": "Positionierung von Vektortext",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1885,
+  "parent": "details-zu-vektorschriften"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi.u -->
+<p>Bei der Ausgabe von Vektorfonts wird innerhalb des <a href="/historical/de/vdi/">VDI</a> mit
+Schrittweiten von 1/65536 Pixel Auflösung gerechnet, um unabhängig
+vom verwendeten Ausgabegerät und dessen tatsächlicher Auflösung
+eine gleichbleibende Zeichenpositionierung zu gewährleisten.
+</p>
+<p>Um die Bitmaps für die einzelnen Zeichen auszugeben, werden
+diese Festkommawerte in Pixel umgerechnet, indem 32768 hinzuaddiert
+und anschließend durch 65536 geteilt wird.
+</p>
+<ul>
+<li><p> wenn das <a href="/historical/de/kerning/#Track-Kerning">Track-Kerning</a> eingeschaltet ist, wird zu jeder
+Zeichenposition der bei <a href="/historical/de/vqt-trackkern/">vqt_trackkern</a> zu erfragende Offset addiert.
+<br>&nbsp;
+</p></li>
+<li><p> bei eingeschaltetem <a href="/historical/de/kerning/#Pair-Kerning">Pair-Kerning</a> wird zu jeder Zeichenposition
+der von <a href="/historical/de/vqt-pairkern/">vqt_pairkern</a> zurückgelieferte Offset addiert.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>Achtung:</b> Pair- und <a href="/historical/de/kerning/#Track-Kerning">Track-Kerning</a> und die Positionierung
+in 1/65536 Pixeln werden nur eingesetzt, wenn <a href="/historical/de/v-ftext/">v_ftext</a> aufgerufen wird!
+Bei <a href="/historical/de/v-gtext/">v_gtext</a> verhalten sich Vektorfonts weitgehend wie Bitmap-Fonts und
+weder <a href="/historical/de/kerning/">Kerning</a> noch genaue Positionierung werden benutzt.
+</p>
+<p>Querverweis: <a href="/historical/de/kerning/#Pair-Kerning">Pair-Kerning</a> &nbsp; <a href="/historical/de/kerning/#Track-Kerning">Track-Kerning</a> &nbsp; <a href="/historical/de/fix31/">fix31-Format</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

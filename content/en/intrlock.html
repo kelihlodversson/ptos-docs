@@ -1,0 +1,60 @@
+<!--
+{
+  "title": "intrLock",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "intrLock",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-magic-mac-cookie/",
+      "label": "The MagiC Mac cookie"
+    },
+    {
+      "href": "/historical/en/getbasemode/",
+      "label": "getBaseMode"
+    },
+    {
+      "href": "/historical/en/macappswitch/",
+      "label": "macAppSwitch"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The MagiC Mac cookie",
+  "description": "intrLock",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3466,
+  "parent": "the-magic-mac-cookie"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>This must be called before switching to Atari-mode from a
+Macintosh routine that could run in an interrupt. In addition, one has
+to count on the fact that before the switch a foreign stack is active
+which does <i>not</i> belong to the address space of the Atari-mode.
+</p>
+<p>Therefore one has to switch beforehand to a stack (see
+<a href="/historical/en/minstacksize/">minStackSize</a>) from the Atari address space. After switching back to
+the Macinntosh- mode one has to call intrUnlock, of course.
+</p>
+<p>With the aid of these intr-semaphores one can recognize when the
+CPU executes commands under MagiC in a non-interrupt state. This
+state <i>has</i> to be recognized, because only then can the
+Macintosh background processes and other Macintosh routines be called
+without risk by the MagiC Mac kernel through its interrupt control
+routines. (While the interrupt routines or Macintosh routines are
+being processed, no Mac routines may be called by the MagiC Mac
+kernel, because the MacOS is not reentrant. During this time no Mac
+events are handled; even [Command]-[W]/[Q] do not function at that
+time).
+</p>
+<p>See also: <a href="/historical/en/the-magic-mac-cookie/">The MagiC Mac cookie</a> &nbsp; System-Cookies
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,207 @@
+<!--
+{
+  "title": "Metafile-Format",
+  "path": "gem/vdi/metafile.u",
+  "id": "Metafile-Format",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/grundlagen-des-vdi/",
+      "label": "Grundlagen des VDI"
+    },
+    {
+      "href": "/historical/de/koordinatensysteme-des-vdi/",
+      "label": "Koordinatensysteme des VDI"
+    },
+    {
+      "href": "/historical/de/metafile-sub-opcodes/",
+      "label": "Metafile Sub-Opcodes"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Grundlagen des VDI",
+  "description": "Metafile-Format",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1867,
+  "parent": "grundlagen-des-vdi"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/metafile.u -->
+<p>Metadateien sind nichts anderes als abgespeicherte <a href="/historical/de/vdi/">VDI</a>-Befehle,
+die in objektorientierten Programmen wie <i>GEMDRAW</i> oder
+<i>Kandinsky</i> benutzt werden. Der Hauptzweck ist dabei der
+standardisierte Datenaustausch zwischen verschiedenen
+<a href="/historical/de/gem/">GEM</a>-Applikationen. Eine Metadatei beginnt mit einem Kopf, der die
+Charakteristika der in ihr enthaltenen Grafik beschreibt, und wie
+folgt aufgebaut ist:
+</p>
+<a id="META_HEADER"></a>
+<pre>typedef struct
+{
+   int16_t id;           /* besitzt stets den Wert 0xffff          */
+   int16_t headlen;      /* Länge des Kopfes                       */
+   int16_t version;      /* Versionsnummer                         */
+   int16_t transform;    /* NDC- oder RC-Koordinatensystem         */
+   int16_t extents[4];   /* max. Ausmaße der Grafik (optional)     */
+   int16_t pagesize[2];  /* Seitengröße in 1/10mm   (optional)     */
+   int16_t coords[4];    /* Koordinatensystem       (optional)     */
+   int16_t bit_image;    /* Bit-Image vorhanden (1) oder nicht (0) */
+   int16_t reserved[9];  /* reserviert                             */
+} META_HEADER;
+</pre>
+<p><b>Hinweis:</b> Die Komponente <i>bit_image</i> des Headers
+gibt an, ob sich eine Bit-Image-Datei in der Metafile-Datei befindet.
+Tatsächlich befindet sich jedoch in keiner Metadatei eine
+Pixelgrafik; zeichnet man beispielsweise in <i>GEMPAINT</i> ein Bild
+namens 'test', so erstellt das Programm außer der Datei 'test.img'
+noch die Datei 'test.gem'. In letzterer befindet sich genau ein
+VDI-Befehl (<a href="/historical/de/v-bit-image/">v_bit_image</a>), und die Komponente <i>bit_image</i>
+besitzt dann den Wert 1.
+</p>
+<p>Beim Lesen von Metafiles wird keine feste Länge benutzt;
+vielmehr liest eine Applikation zunächst die ersten beiden Wörter
+(und damit die Länge) des Headers. Anschließend wird der Rest des
+Kopfes gelesen. Es folgen dann beliebig viele Einträge der Form:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Wort</td>
+  <td>Inhalt</td>
+  <td>Belegung</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>VDI-Befehlsnummer</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>Anzahl der Werte in ptsin</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>Anzahl der Werte in intin</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>[5]</td>
+  <td>Unterfunktionsnummer</td>
+</tr>
+<tr>
+  <td class="historical-align-center">ab 4</td>
+  <td><a href="/historical/de/vdi-bindings/#ptsin">ptsin</a>[]</td>
+  <td>Belegung des <a href="/historical/de/vdi-bindings/#ptsin">ptsin</a>-Feldes</td>
+</tr>
+<tr>
+  <td class="historical-align-center">danach</td>
+  <td><a href="/historical/de/vdi-bindings/#intin">intin</a>[]</td>
+  <td>Belegung des <a href="/historical/de/vdi-bindings/#intin">intin</a>-Feldes</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>Das Ende eines Metafiles wird durch den Wert -1 (für contrl[0])
+angezeigt. <b>Wichtig:</b> Metadateien liegen immer im
+<i>Intel-Format</i> (low-high) vor. Um auf einem 680X0er-System
+Metadateien zu bearbeiten, muss daher beim Einlesen in jedem Wort das
+nieder- und höherwertige Byte vertauscht werden.
+</p>
+<p>Über die Komponente <i>pagesize</i> lassen sich Angaben zur
+Seitenbreite und -höhe ermitteln. Möchte man Metadateien erstellen,
+so wird man diesen beiden Werten Standardgrößen geben. Folgende
+Standardgrößen werden von den meisten <a href="/historical/de/gem/">GEM</a>-Programmen unterstützt:
+</p>
+<a id="Papierformate"></a>
+<a id="Seitenformate"></a>
+<a id="Formate_2C_20Papier-"></a>
+<a id="Formate_2C_20Seiten-"></a>
+<a id="Format_2C_20Letter-"></a>
+<a id="Letter-Format"></a>
+<a id="Format_2C_20Legal-"></a>
+<a id="Legal-Format"></a>
+<a id="Format_2C_20Half-"></a>
+<a id="Half-Format"></a>
+<a id="Format_2C_20Ledger-"></a>
+<a id="Ledger-Format"></a>
+<a id="Format_2C_20DIN_20A3"></a>
+<a id="DIN-A3_20Format"></a>
+<a id="Format_2C_20DIN_20A4"></a>
+<a id="DIN-A4_20Format"></a>
+<a id="Format_2C_20DIN_20A5"></a>
+<a id="DIN-A5_20Format"></a>
+<a id="Format_2C_20DIN_20B5"></a>
+<a id="DIN-B5_20Format"></a>
+<a id="Format_2C_20Wide-"></a>
+<a id="Wide-Format"></a>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Bezeichnung</td>
+  <td>Zoll</td>
+  <td>Zentimeter</td>
+</tr>
+<tr>
+  <td>Letter</td>
+  <td>8,50 * 11,00</td>
+  <td>21,59 * 27,94</td>
+</tr>
+<tr>
+  <td>Legal</td>
+  <td>8,50 * 14,00</td>
+  <td>21,59 * 35,56</td>
+</tr>
+<tr>
+  <td>Half</td>
+  <td>8,50 *  5,50</td>
+  <td>21,59 * 13,97</td>
+</tr>
+<tr>
+  <td>Ledger</td>
+  <td>11,00 * 17,00</td>
+  <td>27,94 * 43,18</td>
+</tr>
+<tr>
+  <td>DIN A3</td>
+  <td>11,69 * 16,54</td>
+  <td>29,70 * 42,00</td>
+</tr>
+<tr>
+  <td>DIN A4</td>
+  <td>8,07 * 11,69</td>
+  <td>21,00 * 29,70</td>
+</tr>
+<tr>
+  <td>DIN A5</td>
+  <td>5,85 *  8,27</td>
+  <td>14,80 * 21,00</td>
+</tr>
+<tr>
+  <td>DIN B5</td>
+  <td>7,17 *  9,84</td>
+  <td>18,20 * 25,00</td>
+</tr>
+<tr>
+  <td>Wide</td>
+  <td>14,00 * 11,00</td>
+  <td>35,56 * 27,94</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>Die Werte für <i>pagesize[0]</i> (Breite) und
+<i>pagesize[1]</i> (Höhe) ergeben sich dabei aus den
+Zentimeter-Werten multipliziert mit 100.
+</p>
+<p>Querverweis:
+<br><a href="/historical/de/metafile-treiber/">Metafile-Treiber</a> &nbsp; <a href="/historical/de/metafile-funktionen/">Metafile-Funktionen</a> &nbsp; <a href="/historical/de/metafile-sub-opcodes/">Sub-Opcodes</a> &nbsp; <a href="/historical/de/das-ximg-format-fur-pixelbilder/">XIMG-Format</a> &nbsp; <a href="/historical/de/das-out-dateiformat/">OUT-Dateiformat</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

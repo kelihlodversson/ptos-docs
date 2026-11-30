@@ -1,0 +1,114 @@
+<!--
+{
+  "title": "save_disk",
+  "path": "bios/bsim/save_disk.ui",
+  "id": "save_disk",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/bsim-bios-extension/",
+      "label": "BSIM-BIOS-Extension"
+    },
+    {
+      "href": "/historical/en/bindings-for-load-disk/",
+      "label": "Bindings for load_disk"
+    },
+    {
+      "href": "/historical/en/bindings-for-save-disk/",
+      "label": "Bindings for save_disk"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "BSIM-BIOS-Extension",
+  "description": "Save RAM-disk to disk",
+  "prototype": "See 'Bindings for save_disk'",
+  "operation": "Save RAM-disk to disk",
+  "function": true,
+  "order": 708,
+  "parent": "bsim-bios-extension",
+  "bindings": {
+    "href": "/historical/en/bindings-for-save-disk/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/save_disk.ui -->
+»Save disk« - Save RAM-disk to disk
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/save_disk.ui -->
+303 (0x012f)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/save_disk.ui -->
+The BIOS routine save_disk saves data from memory to the
+disk.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/save_disk.ui -->
+The function can return the following results in D0:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a>:</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap">-1:</td>
+<td> Wrong magic value
+</td></tr>
+
+<tr><td class="historical-nowrap">-2:</td>
+<td> No disk in memory
+</td></tr>
+
+<tr><td class="historical-nowrap">-4:</td>
+<td> Write error
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/save_disk.ui -->
+Drive-B-Simulator.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/save_disk.ui -->
+<a href="/historical/en/bindings-for-save-disk/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/save_disk.ui -->
+<br>&nbsp;
+<pre>move.l    #magic,-(sp)  ; Offset 2, magic:$ABCD0123
+move.w    #$12F,-(sp)   ; Offset 0
+trap      #13           ; Call <a href="/historical/en/bios/">BIOS</a>
+addq.l    #6,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/save_disk.ui -->
+Fehler%=Bios(303,L:magic%)
+<!-- END_TOS.HYP -->
+</template>

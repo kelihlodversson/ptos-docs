@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "EsetGray",
+  "path": "xbios/bildscrm/esetgray.ui",
+  "id": "EsetGray",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bildschirmfunktionen/",
+      "label": "Bildschirmfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-esetcolor/",
+      "label": "Bindings für EsetColor"
+    },
+    {
+      "href": "/historical/de/bindings-fur-esetgray/",
+      "label": "Bindings für EsetGray"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Bildschirmfunktionen",
+  "description": "Schaltet die Farbinterpretation ein bzw. aus.",
+  "prototype": "int16_t EsetGray( int16_t switch );",
+  "operation": "Schaltet die Farbinterpretation ein\nbzw. aus.",
+  "function": true,
+  "order": 726,
+  "parent": "bildschirmfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-esetgray/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 86,
+      "args": [
+        {
+          "width": "W",
+          "operand": "switch"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+»Set/clear gray mode« - Schaltet die Farbinterpretation ein
+bzw. aus.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+86
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine EsetGray schaltet die Farbinterpretation in
+der Farbtabelle als Graustufe ein (1) bzw. aus (0). Ein negativer Wert
+verändert die Einstellung nicht.
+<br>&nbsp;
+<br>Im Graustufen-Modus kann anstelle von 4096 Farbtönen aus einer
+Palette von 256 Graustufen gewählt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+Die Funktion liefert die bisherige Einstellung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+Die Funktion steht nur im <a href="/historical/de/tos/">TOS</a> des Atari-TT zur Verfügung (when
+the high word of the '_VDO' cookie has the value of 2).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+<a href="/historical/de/bildschirmfunktionen/">Bildschirmfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+<a href="/historical/de/bindings-fur-esetgray/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+<br>&nbsp;
+<pre>move.w    switch,-(sp) ; Offset 2
+move.w    #86,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,155 @@
+<!--
+{
+  "title": "Metaread",
+  "path": "xbios/laufwerk/metaread.ui",
+  "id": "Metaread",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/laufwerksfunktionen/",
+      "label": "Laufwerksfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-metaopen/",
+      "label": "Bindings für Metaopen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-metaread/",
+      "label": "Bindings für Metaread"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Laufwerksfunktionen",
+  "description": "liest Daten von einem MetaDOS-Gerät.",
+  "prototype": "int32_t Metaread( int16_t drive, void *buffer, int32_t blockno,\nint16_t count );",
+  "operation": "liest Daten von einem MetaDOS-Gerät.",
+  "function": true,
+  "order": 967,
+  "parent": "laufwerksfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-metaread/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 51,
+      "args": [
+        {
+          "width": "W",
+          "operand": "drive"
+        },
+        {
+          "width": "L",
+          "operand": "buffer"
+        },
+        {
+          "width": "L",
+          "operand": "blockno"
+        },
+        {
+          "width": "W",
+          "operand": "count"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+»Metaread« - liest Daten von einem MetaDOS-Gerät.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+51
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+Die Funktion liest Daten von einem MetaDOS-Gerät. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">drive</td>
+<td> gewünschtes Laufwerk
+</td></tr>
+
+<tr><td class="historical-nowrap">buffer</td>
+<td> Puffer zur Aufnahme der Daten
+</td></tr>
+
+<tr><td class="historical-nowrap">blockno</td>
+<td> Nummer des Startblocks
+</td></tr>
+
+<tr><td class="historical-nowrap">count</td>
+<td> Anzahl der zu lesenden Blöcke
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Die Blockgröße beträgt bei CD-ROMs 2048
+Bytes; dies kann jedoch leider nicht gezielt abgefragt werden.
+Aufgrund einer Begrenzung in Atari's BOS-Treibern können maximal 63
+Blöcke an einem Stück gelesen werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+Die Funktion liefert als Ergebnis einen Wert vom Typ int32_t
+zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+Diese Funktion steht nur bei installiertem <a href="/historical/de/metados/">MetaDOS</a> zur
+Verfügung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+<a href="/historical/de/laufwerksfunktionen/">Laufwerksfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+<a href="/historical/de/bindings-fur-metaread/">Binding</a> &nbsp; <a href="/historical/de/metawrite/">Metawrite</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+<br>&nbsp;
+<pre>move.w    count,-(sp)   ; Offset 10
+move.l    blockno,-(sp) ; Offset  8
+pea       buffer        ; Offset  4
+move.w    drive,-(sp)   ; Offset  2
+move.w    #51,-(sp)     ; Offset  0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $E(sp),sp     ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

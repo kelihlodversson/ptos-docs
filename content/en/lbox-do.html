@@ -1,0 +1,128 @@
+<!--
+{
+  "title": "lbox_do",
+  "path": "gem/aes/lbox_/lbox_do.ui",
+  "id": "lbox_do",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/list-boxes/",
+      "label": "List boxes"
+    },
+    {
+      "href": "/historical/en/bindings-for-lbox-delete/",
+      "label": "Bindings for lbox_delete"
+    },
+    {
+      "href": "/historical/en/bindings-for-lbox-do/",
+      "label": "Bindings for lbox_do"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "List boxes",
+  "description": "Process button of a list box.",
+  "prototype": "int16_t lbox_do ( LIST_BOX *box, int16_t obj );",
+  "operation": "Process button of a list box.",
+  "function": true,
+  "order": 2914,
+  "parent": "list-boxes",
+  "bindings": {
+    "href": "/historical/en/bindings-for-lbox-do/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_do.ui -->
+»List box do« - Process button of a list box.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_do.ui -->
+172
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_do.ui -->
+The call lbox_do reacts to the operation of a button of a list
+box. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>Pointer to the list box structure</td>
+</tr>
+<tr>
+  <td><i>obj</i></td>
+  <td><a href="/historical/en/index/">Index</a> of the selected object</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hint:</b> The function should be called after <a href="/historical/en/form-do/">form_do</a> (or by
+the service function of the window dialog). Double-clicks (see below)
+are recognized by the function by a set top bit (obj | 0x8000) of the
+object index. In the returned object index the top bit is cleared in
+all cases.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_do.ui -->
+The function returns the index of the selected object (or the
+value -1 if a double-click was made on an entry). In the latter case
+the dialog should be closed and the action seen as a click on the OK
+button.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_do.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_do.ui -->
+<a href="/historical/en/list-boxes/">List boxes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_do.ui -->
+<a href="/historical/en/bindings-for-lbox-do/">Binding</a> &nbsp; <a href="/historical/en/lbox-delete/">lbox_delete</a> &nbsp; <a href="/historical/en/lbox-create/">lbox_create</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_do.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/lbox-do/">lbox_do</a> ( <a href="/historical/en/list-box/">LIST_BOX</a> *box, int16_t obj )
+{
+   addr_in[0] = box;
+   int_in[0]  = obj;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (172);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

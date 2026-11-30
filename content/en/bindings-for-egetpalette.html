@@ -1,0 +1,60 @@
+<!--
+{
+  "title": "Bindings for EgetPalette",
+  "path": "xbios/bildscrm/egetpale.ui",
+  "id": "Bindings_20for_20EgetPalette",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/egetpalette/",
+      "label": "EgetPalette"
+    },
+    {
+      "href": "/historical/en/egetpalette/",
+      "label": "EgetPalette"
+    },
+    {
+      "href": "/historical/en/egetshift/",
+      "label": "EgetShift"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "EgetPalette",
+  "description": "Bindings for EgetPalette",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 719,
+  "parent": "egetpalette"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetpale.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>void <a href="/historical/en/egetpalette/">EgetPalette</a>( int16_t colorNum, int16_t count, int16_t
+*palettePtr );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       palettePtr      ; Offset 6
+move.w    count,-(sp)     ; Offset 4
+move.w    colorNum,-(sp)  ; Offset 2
+move.w    #85,-(sp)       ; Offset 0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $A(sp),sp       ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,174 @@
+<!--
+{
+  "title": "fsel_exinput",
+  "path": "gem/aes/fsel_/fsel_exinput.ui",
+  "id": "fsel_exinput",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-selector-library/",
+      "label": "File-selector library"
+    },
+    {
+      "href": "/historical/en/bindings-for-fsel-boxinput/",
+      "label": "Bindings for fsel_boxinput"
+    },
+    {
+      "href": "/historical/en/bindings-for-fsel-exinput/",
+      "label": "Bindings for fsel_exinput"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "File-selector library",
+  "description": "Select filenames.",
+  "prototype": "int16_t fsel_exinput ( int8_t *fs_einpath, int8_t *fs_einsel,\nint16_t *fs_eexbutton, int8_t *elabel );",
+  "operation": "Select filenames.",
+  "function": true,
+  "order": 2610,
+  "parent": "file-selector-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fsel-exinput/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_exinput.ui -->
+»File selection extended input« - Select filenames.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_exinput.ui -->
+91
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_exinput.ui -->
+The call fsel_exinput makes a system file-selector dialog box
+available in which the user may choose a complete <a href="/historical/en/gemdos/">GEMDOS</a> path
+specification. It may also be passed a title-string that is to appear
+in the file-selector (normally indicating the action the user is about
+to take).
+<br>&nbsp;
+<p><a href="https://github.com/freemint/tos.hyp/blob/20a9cfb4b78cd2c01579664289ddf5cd21721c08/bilder/gif/f_select_en.gif">Original illustration (f select en)</a></p>
+<br><b>The function can be passed the following parameters:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fs_einpath</td>
+<td> Name of the default access path (absolute) with appended search
+mask; after the call it contains the new pathname
+</td></tr>
+
+<tr><td class="historical-nowrap">fs_einsel</td>
+<td> Name of the default file; after the call it contains the newly
+selected filename
+</td></tr>
+
+<tr><td class="historical-nowrap">fs_eexbutton</td>
+<td> Exit button:
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>'Cancel' was selected</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>'OK' was selected</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">fs_elabel</td>
+<td> Titelzeile
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Notes:</b> The function should be nested with <a href="/historical/en/wind-update/">wind_update</a>
+(<a href="/historical/en/wind-update/#BEG_MCTRL">BEG_MCTRL</a> or <a href="/historical/en/wind-update/#END_MCTRL">END_MCTRL</a>) to prevent double-clicks being passed on to
+underlying windows.
+<br>&nbsp;
+<br><i>fs_einpath</i> points to a character buffer at least 128
+bytes long (200 bytes if CD-ROMs are to be accessed).
+<i>fs_einsel</i> points to a 13-byte buffer (12 for filename
+characters plus a terminating NULL). <i>fs_elabel</i> points to a
+buffer up to 30 characters long.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_exinput.ui -->
+It is imperative that the return value of the function (0 =
+error) is respected, as a shortage of memory, for instance, may make
+it impossible to use a file-selector.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_exinput.ui -->
+This function is available only from AES 1.4 onwards.
+<br>&nbsp;
+<br>It is also present in FreeGEM. To check for this feature, use
+<a href="/historical/en/appl-init/">appl_init</a> and check that <i>xbuf.arch</i> is non-zero.
+<br>&nbsp;
+<br>If it is available, it should be used rather than the <a href="/historical/en/fsel-input/">fsel_input</a>
+call, as with the latter the user is not reminded what the function is
+actually doing.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_exinput.ui -->
+<a href="/historical/en/file-selector-library/">File-selector library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_exinput.ui -->
+<a href="/historical/en/bindings-for-fsel-exinput/">Binding</a> &nbsp; <a href="/historical/en/fsel-input/">fsel_input</a> &nbsp; <a href="/historical/en/magic-s-xfs-concept/">XFS-concept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_exinput.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/fsel-exinput/">fsel_exinput</a> (int8_t *fs_einpath, int8_t *fs_einsel,
+                      int16_t *fs_eexbutton, int8_t *elabel)
+{
+   addr_in[0] = fs_einpath;
+   addr_in[1] = fs_einsel;
+   addr_in[2] = elabel;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (91);
+
+   *fs_eexbutton = int_out[1];
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

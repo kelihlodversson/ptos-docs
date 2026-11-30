@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "Tmalarm",
+  "path": "gemdos/datetime/tmalarm.ui",
+  "id": "Tmalarm",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/datum-und-uhrzeit/",
+      "label": "Datum und Uhrzeit"
+    },
+    {
+      "href": "/historical/de/bindings-fur-tgettimeofday/",
+      "label": "Bindings für Tgettimeofday"
+    },
+    {
+      "href": "/historical/de/bindings-fur-tmalarm/",
+      "label": "Bindings für Tmalarm"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Datum und Uhrzeit",
+  "description": "interrogates the state of the internal, high resolution system clock.",
+  "prototype": "int32_t Tmalarm( int32_t time );",
+  "operation": "interrogates the state of the internal, high\nresolution system clock.",
+  "function": true,
+  "order": 1525,
+  "parent": "datum-und-uhrzeit",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-tmalarm/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 341,
+      "args": [
+        {
+          "width": "L",
+          "operand": "time"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tmalarm.ui -->
+»Tmalarm« - interrogates the state of the internal, high
+resolution system clock.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tmalarm.ui -->
+317 (0x013d)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tmalarm.ui -->
+This function reads/sets a process alarm for the current
+process.
+<br>&nbsp;
+<br><i>time</i> specifies the length of time (in milliseconds) to
+wait before a <a href="/historical/de/signale/#SIGALRM">SIGALRM</a> signal is delivered. If time is 0 then any
+previously set alarm is cancelled. If time is negative the function
+does not modify any alarm currently set.
+<br>&nbsp;
+<br>If no SIGALRM signal handler has been set up when the alarm is
+triggered, the process will be killed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tmalarm.ui -->
+Returns 0 if no alarm was scheduled prior to this call or the
+amount of time remaining (in milliseconds) before the alarm is
+triggered.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tmalarm.ui -->
+Available when a 'MiNT' cookie with a version of at least 1.10
+exists.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tmalarm.ui -->
+<a href="/historical/de/datum-und-uhrzeit/">Datum und Uhrzeit</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tmalarm.ui -->
+<a href="/historical/de/bindings-fur-tmalarm/">Binding</a> &nbsp; <a href="/historical/de/talarm/">Talarm</a> &nbsp; <a href="/historical/de/pause/">Pause</a> &nbsp; <a href="/historical/de/psignal/">Psignal</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tmalarm.ui -->
+<br>&nbsp;
+<pre>move.l    time,-(sp)   ; Offset 2
+move.w    #341,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,102 @@
+<!--
+{
+  "title": "Pgetauid",
+  "path": "gemdos/prozess/pgetauid.ui",
+  "id": "Pgetauid",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-pfork/",
+      "label": "Bindings for Pfork"
+    },
+    {
+      "href": "/historical/en/bindings-for-pgetauid/",
+      "label": "Bindings for Pgetauid"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Get user ID of a process at the start.",
+  "prototype": "int16_t Pgetauid ( void );",
+  "operation": "Get user ID of a process at the start.",
+  "function": true,
+  "order": 1543,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pgetauid/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 325,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+»Pgetauid« - Get user ID of a process at the start.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+325 (0x0145)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+The function Pgetauid obtains the start user ID of the current
+process. Together with <a href="/historical/en/psetauid/">Psetauid</a> one can use it in a multi-user
+environment to ascertain who was the first logged-in user.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+The return value is the start user ID of the process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+From MiNT 1.11 onwards.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+<a href="/historical/en/bindings-for-pgetauid/">Binding</a> &nbsp; <a href="/historical/en/psetauid/">Psetauid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+<br>&nbsp;
+<pre>move.w    #325,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

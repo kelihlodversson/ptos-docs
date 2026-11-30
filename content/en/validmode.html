@@ -1,0 +1,208 @@
+<!--
+{
+  "title": "ValidMode",
+  "path": "xbios/bildscrm/validmod.ui",
+  "id": "ValidMode",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/screen-functions/",
+      "label": "Screen functions"
+    },
+    {
+      "href": "/historical/en/setscreen-ct60/",
+      "label": "Setscreen, ct60"
+    },
+    {
+      "href": "/historical/en/bindings-for-validmode/",
+      "label": "Bindings for ValidMode"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Screen functions",
+  "description": "Validates a mode code.",
+  "prototype": "int16_t ValidMode( int16_t mode );",
+  "operation": "Validates a mode code.",
+  "function": true,
+  "order": 752,
+  "parent": "screen-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-validmode/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 95,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/validmod.ui -->
+«ValidMode» - Validates a mode code.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/validmod.ui -->
+95
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/validmod.ui -->
+The XBIOS function ValidMode returns a valid version of the
+specified mode code, depending on the monitor that is connected. The
+bits of the parameter <i>mode</i> have the following meaning:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">Bit</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-right">0-2</td>
+  <td>Number of colour planes:</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>0 =  1 plane       2 colours</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>1 =  2 planes      4 colours</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>2 =  4 planes     16 colours</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>3 =  8 planes    256 colours</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>4 = 16 planes  65536 colours</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-right">3</td>
+  <td>Set:     Image width at least 640 pixels (80 columns)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>Cleared: Image width 320 pixels (40 columns)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-right">4</td>
+  <td>Set:     VGA mode</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>Cleared: TV mode (also Atari SC monitors)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-right">5</td>
+  <td>Set:     PAL mode</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>Cleared: NTSC mode</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-right">6</td>
+  <td>Set:     Overscan active (not valid for VGA)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">7</td>
+  <td>Set:     ST-compatible graphics</td>
+</tr>
+<tr>
+  <td class="historical-align-right">8</td>
+  <td>Set:     Interlace mode (on colour monitor or</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>double-line mode (on VGA monitor) active</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> This function is not officially documented and
+some development tools may also call it Validmode or VcheckMode.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/validmod.ui -->
+The function returns a valid mode code.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/validmod.ui -->
+The function is only available on computers of the Falcon
+series, Milan and CT60.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/validmod.ui -->
+<a href="/historical/en/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/validmod.ui -->
+<a href="/historical/en/bindings-for-validmode/">Binding</a> &nbsp; <a href="/historical/en/mon-type/">mon_type</a> &nbsp; <a href="/historical/en/vsetsync/">VsetSync</a> &nbsp; <a href="/historical/en/vgetsize/">VgetSize</a> <a href="/historical/en/vgetrgb/">VgetRGB</a> &nbsp; <a href="/historical/en/vsetrgb/">VsetRGB</a> &nbsp;
+<a href="/historical/en/vsetmask/">VsetMask</a> &nbsp; <a href="/historical/en/vsetmode/">VsetMode</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/validmod.ui -->
+<a id="VcheckMode"></a>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/validmod.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)    ; Offset 2
+move.w    #95,-(sp)     ; Offset 0
+trap      #14           ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #4,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

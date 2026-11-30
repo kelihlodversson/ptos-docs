@@ -1,0 +1,149 @@
+<!--
+{
+  "title": "OLGA_EMBEDDED",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA_EMBEDDED",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/inplacedrawing-for-olga-id-4/",
+      "label": "InplaceDrawing for OLGA (ID-4)"
+    },
+    {
+      "href": "/historical/en/id4-server/",
+      "label": "ID4-Server"
+    },
+    {
+      "href": "/historical/en/olga-unembed/",
+      "label": "OLGA_UNEMBED"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "InplaceDrawing for OLGA (ID-4)",
+  "description": "OLGA_EMBEDDED",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3614,
+  "parent": "inplacedrawing-for-olga-id-4"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<p>If a Client would like to embed an object, the Server receives
+the following <a href="/historical/en/olga-embed/">OLGA_EMBED</a> message from the Manager:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>WORD 0</td>
+  <td>Message number (0x124b)</td>
+</tr>
+<tr>
+  <td>WORD 1</td>
+  <td>Manager identifier (manID)</td>
+</tr>
+<tr>
+  <td>WORD 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 3</td>
+  <td>Client-flag</td>
+</tr>
+<tr>
+  <td>WORD 4+5</td>
+  <td>Pointer to <a href="/historical/en/id4-client/#OLGAObjectInfo">OLGAObjectInfo</a></td>
+</tr>
+<tr>
+  <td>WORD 6</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 7</td>
+  <td>ClientID</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<a id="ServerData"></a>
+<p>WORDs 3..5 may not be changed by the Server and must be returned
+by OLGA_EMBEDDED. The ServerData field in <a href="/historical/en/id4-client/#OLGAObjectInfo">OLGAObjectInfo</a> can be freely
+used by the Server.
+</p>
+<p>The Server can now load the file passed in <a href="/historical/en/id4-client/#OLGAObjectInfo">OLGAObjectInfo</a>, set
+<a href="/historical/en/id4-client/#CBLock">CBLock</a> to NULL and enter in <a href="/historical/en/cbdraw/">CBDraw</a> the pointer to its draw routine. In
+<a href="/historical/en/cbunembed/">CBUnembed</a>, the Server can carry a routine which the Client will call
+on dissolving the ID4-connection.
+</p>
+<p>The Server must then immediately (!) send the Client the
+following OLGA_EMBEDDED reply (the Server obtains the ClientID from
+WORD 7 of the above OLGA_EMBED message):
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>WORD 0</td>
+  <td>Message number (0x124c)</td>
+</tr>
+<tr>
+  <td>WORD 1</td>
+  <td>Server identifier (serverID)</td>
+</tr>
+<tr>
+  <td>WORD 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 3</td>
+  <td>Client-flag</td>
+</tr>
+<tr>
+  <td>WORD 4+5</td>
+  <td>Pointer to <a href="/historical/en/id4-client/#OLGAObjectInfo">OLGAObjectInfo</a></td>
+</tr>
+<tr>
+  <td>WORD 6</td>
+  <td>Width of the object in 1/100mm (unsigned),</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0 on error</td>
+</tr>
+<tr>
+  <td>WORD 7</td>
+  <td>Height of the object in 1/100mm (unsigned),</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0 on error</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>If the Server indicates an error in WORD 6..7, the Client will
+not embed the object.
+</p>
+<p><b>Important:</b> If the Server was started in parallel with
+the Manager, <a href="/historical/en/olga-embed/">OLGA_EMBED</a> messages can arrive before the Server has
+ended its OLGA installation! It is up to the Server whether it deals
+with the OLGA_EMBEDDED replies immediately or only after completing
+its initialization.
+</p>
+<p>This function was added to OLGA in Rev 1.2 (1996-11-20).
+</p>
+<p>See also: <a href="/historical/en/olga-protocol/">OLGA protocol</a> &nbsp; <a href="/historical/en/olga-unembed/">OLGA_UNEMBED</a> &nbsp; <a href="/historical/en/olga-inplaceupdate/">OLGA_INPLACEUPDATE</a> &nbsp;
+<a href="/historical/en/cbdraw/">CBDraw</a> &nbsp; <a href="/historical/en/cbunembed/">CBUnembed</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

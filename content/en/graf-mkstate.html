@@ -1,0 +1,163 @@
+<!--
+{
+  "title": "graf_mkstate",
+  "path": "gem/aes/graf_/graf_mkstate.ui",
+  "id": "graf_mkstate",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/graphics-library/",
+      "label": "Graphics library"
+    },
+    {
+      "href": "/historical/en/bindings-for-graf-mbox/",
+      "label": "Bindings for graf_mbox"
+    },
+    {
+      "href": "/historical/en/bindings-for-graf-mkstate/",
+      "label": "Bindings for graf_mkstate"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Graphics library",
+  "description": "Obtain the state of the mouse and keyboard.",
+  "prototype": "int16_t graf_mkstate ( int16_t *gr_mkmx, int16_t *gr_mkmy,\nint16_t *gr_mkmstate, int16_t *gr_mkkstate );",
+  "operation": "Obtain the state of\nthe mouse and keyboard.",
+  "function": true,
+  "order": 2871,
+  "parent": "graphics-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-graf-mkstate/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_mkstate.ui -->
+»Graphics mouse and keyboard status« - Obtain the state of
+the mouse and keyboard.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_mkstate.ui -->
+79
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_mkstate.ui -->
+The call graf_mkstate obtains the current mouse position as
+well as the state of the mouse buttons and the so-called 'special'
+keys ([Shift], [Control], [Alternate]). The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">gr_mkmx</td>
+<td> X-position, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">gr_mkmy</td>
+<td> Y-position of the mouse pointer
+</td></tr>
+
+<tr><td class="historical-nowrap">gr_mkmstate</td>
+<td> State of mouse buttons (Bit 0 = left button, etc.)
+</td></tr>
+
+<tr><td class="historical-nowrap">gr_mkkstate</td>
+<td> 'Special' keys of keyboard as bit-vector:
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0x0001</td>
+  <td>=</td>
+  <td>Right [Shift] key</td>
+</tr>
+<tr>
+  <td>0x0002</td>
+  <td>=</td>
+  <td>Left [Shift] key</td>
+</tr>
+<tr>
+  <td>0x0004</td>
+  <td>=</td>
+  <td>[Control] key</td>
+</tr>
+<tr>
+  <td>0x0008</td>
+  <td>=</td>
+  <td>[Alternate] key</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> A bit is set when the corresponding mouse button
+or key is pressed down.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_mkstate.ui -->
+This is always a 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_mkstate.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_mkstate.ui -->
+<a href="/historical/en/graphics-library/">Graphics library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_mkstate.ui -->
+<a href="/historical/en/bindings-for-graf-mkstate/">Binding</a> &nbsp; <a href="/historical/en/evnt-button/">evnt_button</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_mkstate.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/graf-mkstate/">graf_mkstate</a> (int16_t *gr_mkmx, int16_t *gr_mkmy,
+                      int16_t *gr_mkmstate,
+                      int16_t *gr_mkkstate)
+{
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (79);
+
+   *gr_mkmx     = int_out[1];
+   *gr_mkmy     = int_out[2];
+   *gr_mkmstate = int_out[3];
+   *gr_mkkstate = int_out[4];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

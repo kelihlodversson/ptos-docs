@@ -1,0 +1,181 @@
+<!--
+{
+  "title": "Psignal",
+  "path": "gemdos/prozess/psignal.ui",
+  "id": "Psignal",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psigintr/",
+      "label": "Bindings für Psigintr"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psignal/",
+      "label": "Bindings für Psignal"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "Art der Signalbehandlung verändern.",
+  "prototype": "int32_t Psignal ( int16_t sig, int32_t handler );",
+  "operation": "Art der Signalbehandlung verändern.",
+  "function": true,
+  "order": 1603,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-psignal/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 274,
+      "args": [
+        {
+          "width": "W",
+          "operand": "sig"
+        },
+        {
+          "width": "L",
+          "operand": "handler"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psignal.ui -->
+»Psignal« - Art der Signalbehandlung verändern.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psignal.ui -->
+274
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psignal.ui -->
+Die Funktion ändert die Art und Weise, wie auf das Signal
+<i>sig</i> reagiert werden soll. Der Parameter <i>handler</i> kann 3
+verschiedene Werte annehmen:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">handler</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Das Signal wird mit der Default-Aktion beantwortet.
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Das Signal wird ignoriert. Liegt es gerade an, so wird es
+gelöscht.
+
+</td></tr>
+</tbody></table></div>
+
+<br>Jeder andere Wert wird als die Adresse einer Benutzerfunktion
+interpretiert, die beim Auftreten des Signals <i>sig</i> aufgerufen
+wird. Dieser Funktion wird (über den Stack) ein Long-Wert übergeben,
+welcher der Signalnummer entspricht. Auf diese Art ist es möglich,
+den Signal-Handler für mehrere <a href="/historical/de/signale/">Signale</a> zu benutzen.
+<br>&nbsp;
+<br>Solange ein Signal bearbeitet wird, kann es nicht erneut
+gesendet werden. Zu beachten ist ferner, daß (im Gegensatz zu einigen
+Unix-Versionen) das Signal-Handling vor der Ausführung des Handlers
+nicht auf den Default-Handler zurückgesetzt wird.
+<br>&nbsp;
+<br>Der Signalhandler muß entweder mit RTS (<a href="/historical/de/return/">Return</a> to Sender)
+beendet werden, oder <a href="/historical/de/psigreturn/">Psigreturn</a> aufrufen, um anzuzeigen, daß die
+Signalbehandlung abgeschlossen ist. Anschließend wird die Blockierung
+des Signals aufgehoben. Psigreturn führt zusätzlich einige interne
+Säuberungen des Kernels durch, die notwendig sind, falls der
+Signal-Handler nicht beendet wird (longjump).
+<br>&nbsp;
+<br>Signalhandler können beliebige <a href="/historical/de/bios/">BIOS</a>, <a href="/historical/de/xbios/">XBIOS</a> und <a href="/historical/de/gemdos/">GEMDOS</a> Aufrufe
+machen. <a href="/historical/de/aes/">AES</a>- oder <a href="/historical/de/vdi/">VDI</a>-Aufrufe sind hingegen nicht gestattet. Dies gilt
+jedoch nicht in <a href="/historical/de/magic/">MagiC</a>; hier gibt es einige Unterschiede zu beachten.
+<br>&nbsp;
+<br>Ein Aufruf von Psignal hat den Nebeneffekt, daß das Signal
+demaskiert (d.h. freigegeben) wird. So kann ein Prozess beim
+Abarbeiten eines Signals dieses zurücksetzen und es sich erneut
+zusenden, um sich beispielsweise selbst zu suspendieren, während ein
+Signal für Job-Control bearbeitet wird. Die Signalbearbeitung ist
+gegenüber <a href="/reference/pfork/">Pfork</a>/<a href="/reference/pvfork/">Pvfork</a> abgesichert.
+<br>&nbsp;
+<br><a href="/historical/de/signale/">Signale</a>, die von einem Prozess ignoriert werden, werden auch vom
+Child nach einem <a href="/historical/de/pexec/">Pexec</a>-Aufruf ignoriert. Außerdem werden <a href="/historical/de/signale/">Signale</a>, die
+von einem Signal-Handler abgefangen werden, im Child-Prozess auf den
+Defaultwert zurückgesetzt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psignal.ui -->
+Die Funktion liefert den alten Wert des Signal-Handlers
+zurück. Dies ist entweder 0, 1 oder die Adresse des Handlers.
+<br>&nbsp;
+<br>Im Fehlerfall werden folgende Werte zurückgeliefert:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a>:</td>
+<td> das Signal kann nicht abgefangen werden.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#ERANGE">ERANGE</a>:</td>
+<td> <i>sig</i> ist kein gültiges Signal.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psignal.ui -->
+Seit der ersten in MultiTOS integrierten MiNT Version 1.04 und
+in MagiC ab der Version 4.50.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psignal.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psignal.ui -->
+<a href="/historical/de/bindings-fur-psignal/">Binding</a> &nbsp; <a href="/historical/de/pkill/">Pkill</a> &nbsp; <a href="/historical/de/psigaction/">Psigaction</a> &nbsp; <a href="/historical/de/psigblock/">Psigblock</a> &nbsp; <a href="/historical/de/psigreturn/">Psigreturn</a> &nbsp; <a href="/historical/de/signale/">Signale</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psignal.ui -->
+<br>&nbsp;
+<pre>move.l    handler,-(sp)  ; Offset 4
+move.w    sig,-(sp)      ; Offset 2
+move.w    #274,-(sp)     ; Offset 0
+trap      #1             ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #8,sp          ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

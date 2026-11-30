@@ -1,0 +1,144 @@
+<!--
+{
+  "title": "The XIMG format for pixel images",
+  "path": "gem/vdi/vdi_en.u",
+  "id": "The_20XIMG_20format_20for_20pixel_20images",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/vdi-fundamentals/",
+      "label": "VDI fundamentals"
+    },
+    {
+      "href": "/historical/en/vdi-workstations/",
+      "label": "VDI workstations"
+    },
+    {
+      "href": "/historical/en/vdi-bindings/",
+      "label": "VDI bindings"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "VDI fundamentals",
+  "description": "The XIMG format for pixel images",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1888,
+  "parent": "vdi-fundamentals"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<p>Pixel images are stored under <a href="/historical/en/gem/">GEM</a> in a standard format, the
+so-called bit-image (or XIMG) format. Graphics of this type are stored
+in a compressed form, and always have the suffix <i>'.IMG'.</i>
+</p>
+<p>The main advantage of this format is based on the fact that it
+is a GEM <i>standard format</i>, which is supported by almost all
+applications. A bit-image file consists of a header as well as pure
+pixel data. This header is defined in C-notation as follows:
+</p>
+<a id="XIMG-Header"></a>
+<pre>typedef struct
+{
+  int16_t version;         /* Version number (usually 1)                 */
+  int16_t headlen;         /* Length of header in 16-bit WORDs           */
+  int16_t planes;          /* Number of colour planes in graphic         */
+  int16_t pat_run;         /* Pattern length in bytes                    */
+  int16_t pix_width;       /* Pixel width of source device in 1/1000 mm  */
+  int16_t pix_height;      /* Pixel height of source device in 1/1000 mm */
+  int16_t sl_width;        /* Width of a scanline in pixels              */
+  int16_t sl_height;       /* Height of a scanline in pixels             */
+  int8_t  x_id[4];         /* Must be 'XIMG'                             */
+  int16_t color_model;     /* Colour model: 0=RGB, 1=CYM, 2=Pantone      */
+  <a href="/historical/en/rgb-list/">RGB_LIST</a> color_table[];  /* Colour table                               */
+} XIMG;
+</pre>
+<p>The whole header is arranged in the <b>Motorola-68000
+format</b>, so that on computers with an Intel CPU, WORDs and
+LONGwords have to have the bytes swapped. The pure pixel data always
+start at <i>headlen</i> * 2 and is stored compressed (as mentioned
+above).
+</p>
+<p>The length of the patterns lies between 1 and 8, and with most
+screens has a length of 2 bytes. Each scanline information is made up
+of two components:
+</p>
+<ul>
+<li><p> A repeated portion of the following structure (in C-notation):
+<br>&nbsp;
+</p><pre>typedef struct
+{
+  int16_t sc_zero;    /* Always zero */
+  int8_t  sc_ff;      /* Always 255  */
+  int8_t  sc_cnt;     /* Number of coded image lines */
+} SCANLINE;
+</pre>
+<p></p></li>
+<li><p> The actual image information. This is stored in three different
+categories line by line.
+<br>&nbsp;
+</p><a id="Solid_20runs"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+
+<tbody><tr><td class="historical-nowrap">(a)</td>
+<td> <b>Single colour pixel sequences (solid runs)</b> are stored
+as a single byte, where the high order bit determines the status of
+the point (i.e. 'on' or 'off'); the remaining 7 bits disclose how many
+bytes have to be output (i.e. the length of the run).
+<br>&nbsp;
+<a id="Pattern_20runs"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">(b)</td>
+<td> <b>Pattern runs</b> have 0 as the first byte, and the number
+of pattern repetitions as the second. The pattern length is contained
+in the header under <i>pat_run.</i> So the first two bytes are
+followed by eactly as many bytes as are required to represent the
+pattern.
+<br>&nbsp;
+<pre>typedef struct
+{
+  int8_t pr_zero;        /* Always zero      */
+  int8_t pr_cnt;         /* Number of bytes  */
+  int8_t pr_data[...];   /* Pattern data     */
+} PATTERNRUN;
+</pre>
+<a id="Bit-Strings"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">c)</td>
+<td> <b>Image data that is hard or impossible to shorten (bit
+strings)</b> is stored unchanged. Here the first byte is 0x80 and the
+second contains the number of bytes. This is followed by the
+corresponding bytes with uncompressed image data.
+<br>&nbsp;
+<pre>typedef struct
+{
+  int8_t bs_first;       /* Always 0x80       */
+  int8_t bs_cnt;         /* Number of bytes   */
+  int8_t bs_data[...];   /* Image data        */
+} BITSTRING;
+</pre>
+
+</td></tr>
+</tbody></table></div>
+
+<p></p></li>
+</ul>
+
+<p>There follows in each case the image data for every coded colour
+plane consecutively. One should ensure that one line is always coded
+with the full number of bytes, even if the image is effectively
+narrower. Thus up to seven bits of superfluous data may be present.
+The pixel width of the image is given in the header under
+<i>sl_width.</i>
+</p>
+<p>See also: Metafile-Format &nbsp; <a href="/historical/en/v-bit-image/">v_bit_image</a> &nbsp; <a href="/historical/en/the-out-file-format/">OUT file format</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

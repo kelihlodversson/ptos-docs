@@ -1,0 +1,140 @@
+<!--
+{
+  "title": "Frlock",
+  "path": "gemdos/network/frlock.ui",
+  "id": "Frlock",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/netzwerkfunktionen/",
+      "label": "Netzwerkfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-f-lock/",
+      "label": "Bindings für F_lock"
+    },
+    {
+      "href": "/historical/de/bindings-fur-frlock/",
+      "label": "Bindings für Frlock"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Netzwerkfunktionen",
+  "description": "schützt Teile von Dateien",
+  "prototype": "int32_t Frlock ( int16_t handle, int32_t start, int32_t length\n);",
+  "operation": "schützt Teile von Dateien",
+  "function": true,
+  "order": 1654,
+  "parent": "netzwerkfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-frlock/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 98,
+      "args": [
+        {
+          "width": "W",
+          "operand": "handle"
+        },
+        {
+          "width": "L",
+          "operand": "start"
+        },
+        {
+          "width": "L",
+          "operand": "length"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frlock.ui -->
+»Frlock« - schützt Teile von Dateien
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frlock.ui -->
+98 (0x0062)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frlock.ui -->
+Die GEMDOS-Routine Frlock dient dazu, Teile von Dateien gegen
+den Zugriff von anderen Prozessen zu schützen. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Dateikennung
+</td></tr>
+
+<tr><td class="historical-nowrap">start</td>
+<td> Startposition in der Datei
+</td></tr>
+
+<tr><td class="historical-nowrap">length</td>
+<td> Anzahl der betroffenen Bytes
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frlock.ui -->
+Die Funktion liefert bei korrekter Ausführung eine 0, und eine
+negative Zahl, wenn es zu einem Fehler kam.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frlock.ui -->
+Verfügbar, wenn ein Netzwerktreiber installiert ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frlock.ui -->
+<a href="/historical/de/netzwerkfunktionen/">Netzwerkfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frlock.ui -->
+<a href="/historical/de/bindings-fur-frlock/">Binding</a> <a href="/historical/de/frunlock/">Frunlock</a> <a href="/historical/de/nversion/">Nversion</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frlock.ui -->
+<br>&nbsp;
+<pre>move.l    length,-(sp) ; Offset 8
+move.l    start,-(sp)  ; Offset 4
+move.w    handle,-(sp) ; Offset 2
+move.w    #98,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       12(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

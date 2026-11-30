@@ -1,0 +1,228 @@
+<!--
+{
+  "title": "Cookie, _VDI",
+  "path": "bios/cookie/description/_VDI.ui",
+  "id": "Cookie_2C_20_VDI",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/cookie-und-xbra-liste/",
+      "label": "Cookie- und XBRA-Liste"
+    },
+    {
+      "href": "/historical/de/cookie-usb/",
+      "label": "Cookie, _USB"
+    },
+    {
+      "href": "/historical/de/cookie-vdo/",
+      "label": "Cookie, _VDO"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Cookie- und XBRA-Liste",
+  "description": "Cookie, _VDI",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 659,
+  "parent": "cookie-und-xbra-liste"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/_VDI.ui -->
+<p><b>Milan VDI</b>
+</p>
+<pre>typedef struct
+{
+   int16_t Version;   /* Versionsnummer (0x100 für 1.00) */
+   int32_t Subcookie;
+   int32_t Driverflags;
+   int32_t Dispatcheraddress;
+} _<a href="/historical/de/vdi/">VDI</a>_Structure;
+</pre>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Driverflags</td>
+  <td>Bitnummern</td>
+</tr>
+<tr>
+  <td>HARD_SOLIDRECT</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>HARD_PATTERNRECT</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td>HARD_SOLIDHLINE</td>
+  <td>2</td>
+</tr>
+<tr>
+  <td>HARD_PATTERNHLINE</td>
+  <td>3</td>
+</tr>
+<tr>
+  <td>HARD_SOLIDVLINE</td>
+  <td>4</td>
+</tr>
+<tr>
+  <td>HARD_PATTERNVLINE</td>
+  <td>5</td>
+</tr>
+<tr>
+  <td>HARD_<a href="/historical/de/bitblt/">BITBLT</a></td>
+  <td>6</td>
+</tr>
+<tr>
+  <td>HARD_TBITBLT</td>
+  <td>7</td>
+</tr>
+<tr>
+  <td>HARD_SOLIDABLINE</td>
+  <td>8</td>
+</tr>
+<tr>
+  <td>HARD_PATTERNABLINE</td>
+  <td>9</td>
+</tr>
+<tr>
+  <td>HARD_QUICKTXT</td>
+  <td>16</td>
+</tr>
+<tr>
+  <td>HARD_QUICKBIOS</td>
+  <td>17</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>Dispatcher Funktionen:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>DRIVER_ACCEL</td>
+  <td>1</td>
+  <td>Grafikbeschleuniger (graphic accelerator)</td>
+</tr>
+<tr>
+  <td>DRIVER_DEVICE</td>
+  <td>2</td>
+  <td>graphic device routines</td>
+</tr>
+<tr>
+  <td>DRIVER_<a href="/historical/de/bios/">BIOS</a></td>
+  <td>3</td>
+  <td><a href="/historical/de/bios/">BIOS</a>/<a href="/historical/de/xbios/">XBIOS</a> routines</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>Grafikbeschleuniger Funktionen:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>DRAW_SOLIDRECT</td>
+  <td>$00010000</td>
+  <td>Füllt einen Rechteckbereich mit einer Farbe</td>
+</tr>
+<tr>
+  <td>DRAW_PATTERNRECT</td>
+  <td>$00020000</td>
+  <td>Füllt einen Rechteckbereich mit einem monochromen Pattern</td>
+</tr>
+<tr>
+  <td>DRAW_SOLIDHLINE</td>
+  <td>$00030000</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>DRAW_PATTERNHLINE</td>
+  <td>$00040000</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>DRAW_SOLIDVLINE</td>
+  <td>$00050000</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>DRAW_PATTERNVLINE</td>
+  <td>$00060000</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>DRAW_<a href="/historical/de/bitblt/">BITBLT</a></td>
+  <td>$00070000</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>DRAW_TBITBLT</td>
+  <td>$00080000</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>DRAW_SOLIDABLINE</td>
+  <td>$00090000</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>DRAW_PATTERNABLINE</td>
+  <td>$000A0000</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>DRAW_QUICKTXT</td>
+  <td>$00100000</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>DRAW_QUICKBIOS</td>
+  <td>$00110000</td>
+  <td>&nbsp;</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>DRAW_SOLIDRECT
+<br>Aufruf: a0 = <a href="/historical/de/solidrectdata/">solidrectdata</a>, a1: Struktur von LineA
+</p>
+<p>DRAW_PATTERNRECT
+<br>Aufruf: a0 = <a href="/historical/de/patternrectdata/">patternrectdata</a>, a1: Struktur von LineA
+</p>
+<p>Graphic device routines:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>DEVICE_GETDEVICELIST</td>
+  <td>$00010000</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>DEVICE_GETDEVICE</td>
+  <td>$00020000</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>DEVICE_SETDEVICE</td>
+  <td>$00030000</td>
+  <td>&nbsp;</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p><a href="/historical/de/bios/">BIOS</a>/<a href="/historical/de/xbios/">XBIOS</a> Funktionen
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td><a href="/historical/de/bios/">BIOS</a>_PHYSBASE</td>
+  <td>$00010000</td>
+  <td>Returns physical screen address</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>

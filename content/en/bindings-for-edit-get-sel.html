@@ -1,0 +1,135 @@
+<!--
+{
+  "title": "Bindings for edit_get_sel",
+  "path": "gem/aes/edit_/edit_get_sel.ui",
+  "id": "Bindings_20for_20edit_get_sel",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/edit-get-sel/",
+      "label": "edit_get_sel"
+    },
+    {
+      "href": "/historical/en/edit-get-sel/",
+      "label": "edit_get_sel"
+    },
+    {
+      "href": "/historical/en/edit-open/",
+      "label": "edit_open"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "edit_get_sel",
+  "description": "Bindings for edit_get_sel",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2681,
+  "parent": "edit-get-sel"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_sel.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/historical/en/edit-get-sel/">edit_get_sel</a> ( <a href="/historical/en/object/">OBJECT</a> *tree, int16_t obj, int8_t **bsel,
+int8_t **esel );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>void <a href="/historical/en/edit-get-sel/">edit_get_sel</a> ( <a href="/historical/en/object/">OBJECT</a> *tree, int16_t obj,
+                    int8_t **bsel, int8_t **esel )
+{
+   int_in[0]  = obj;
+   int_in[1]  = 8;      /* Sub-opcode for function */
+
+   addr_in[0] = tree;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>( 216 );
+
+   *bsel  = addr_out[0];
+   *esel  = addr_out[1];
+
+   return;
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>216   # Function opcode</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>2     # Entry in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>0     # Entry in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>1     # Entry in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>2     # Entry in addr_out</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>obj</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1]</td>
+  <td>8     # Sub-opcode</td>
+</tr>
+<tr>
+  <td>addr_in</td>
+  <td>addr_in[0]</td>
+  <td>tree</td>
+</tr>
+<tr>
+  <td>addr_out</td>
+  <td>addr_out[0]</td>
+  <td>bsel</td>
+</tr>
+<tr>
+  <td>addr_out+4</td>
+  <td>addr_out[1]</td>
+  <td>esel</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>In the original documentation this function is defined with an
+int16_t return value; however in mt_edit.c this is given as void.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

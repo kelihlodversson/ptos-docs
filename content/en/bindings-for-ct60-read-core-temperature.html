@@ -1,0 +1,55 @@
+<!--
+{
+  "title": "Bindings for ct60_read_core_temperature",
+  "path": "xbios/ct60/rcortemp.ui",
+  "id": "Bindings_20for_20ct60_read_core_temperature",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/ct60-read-core-temperature/",
+      "label": "ct60_read_core_temperature"
+    },
+    {
+      "href": "/historical/en/ct60-read-core-temperature/",
+      "label": "ct60_read_core_temperature"
+    },
+    {
+      "href": "/historical/en/ct60-rw-parameter/",
+      "label": "ct60_rw_parameter"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "ct60_read_core_temperature",
+  "description": "Bindings for ct60_read_core_temperature",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 838,
+  "parent": "ct60-read-core-temperature"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rcortemp.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/en/ct60-read-core-temperature/">ct60_read_core_temperature</a>( int16_t type_deg );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    type_deg,-(sp)  ; Offset 2
+move.w    #$c60a,-(sp)    ; Offset 0
+trap      #14             ; call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #4,sp           ; correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

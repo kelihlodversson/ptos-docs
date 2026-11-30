@@ -1,0 +1,100 @@
+<!--
+{
+  "title": "Vcreate",
+  "path": "xbios/centscrn/vcreate.ui",
+  "id": "Vcreate",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/centscreen-xbios-extension/",
+      "label": "CENTScreen XBIOS extension"
+    },
+    {
+      "href": "/historical/en/bindings-for-vclose/",
+      "label": "Bindings for Vclose"
+    },
+    {
+      "href": "/historical/en/bindings-for-vcreate/",
+      "label": "Bindings for Vcreate"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "CENTScreen XBIOS extension",
+  "description": "Add a video mode",
+  "prototype": "void Vcreate( VDO_PARAM *InParam, VDO_PARAM *OutParam );",
+  "operation": "Add a video mode",
+  "function": true,
+  "order": 781,
+  "parent": "centscreen-xbios-extension",
+  "bindings": {
+    "href": "/historical/en/bindings-for-vcreate/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vcreate.ui -->
+»Vcreate« - Add a video mode
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vcreate.ui -->
+68
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vcreate.ui -->
+It take directly the videl parameters and affect a new handle
+on it with your parameters.
+<br>&nbsp;
+<br>It use by CENTvidel.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vcreate.ui -->
+The <i>OutParam</i> is filled with the prameters really set.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vcreate.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vcreate.ui -->
+<a href="/historical/en/centscreen-xbios-extension/">CENTScreen XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vcreate.ui -->
+<a href="/historical/en/bindings-for-vcreate/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vcreate.ui -->
+<br>&nbsp;
+<pre>move.l    #OutParam,-(sp) ; Offset 6
+move.l    #InParam,-(sp)  ; Offset 2
+move.w    #68,-(sp)       ; Offset 0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       10(sp),sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

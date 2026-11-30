@@ -1,0 +1,160 @@
+<!--
+{
+  "title": "Bcostat",
+  "path": "bios/function/bcostat.u",
+  "id": "Bcostat",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/das-bios/",
+      "label": "Das BIOS"
+    },
+    {
+      "href": "/historical/de/bindings-fur-bconstat/",
+      "label": "Bindings für Bconstat"
+    },
+    {
+      "href": "/historical/de/bindings-fur-bcostat/",
+      "label": "Bindings für Bcostat"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Das BIOS",
+  "description": "Status eines Standardausgabegerätes ermitteln.",
+  "prototype": "int32_t Bcostat ( int16_t dev );",
+  "operation": "Status eines Standardausgabegerätes\nermitteln.",
+  "function": true,
+  "order": 21,
+  "parent": "das-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-bcostat/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 8,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dev"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+»Bios output status« - Status eines Standardausgabegerätes
+ermitteln.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Biosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+8
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+Die <a href="/historical/de/bios/">BIOS</a>-Routine Bcostat ermittelt den Status eines
+Standardausgabegerätes dev. Als <i>dev</i> können am Atari folgende
+Geräte angegeben werden.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center"><i>dev</i></td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>prn: (Drucker)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>aux: (serielle Schnittstelle)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>con: (Console)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>intelligente Tastatur</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>MIDI-Schnittstelle</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td>Bildschirm</td>
+</tr>
+<tr>
+  <td class="historical-align-center">6</td>
+  <td>ST kompatible RS232-Port (Modem 1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">7</td>
+  <td>SCC Kanal B (Modem 2)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">8</td>
+  <td>TTMFP serial Port (Modem 3)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">9</td>
+  <td>SCC Kanal A (Modem 4)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Dabei sind Gerätenummern ab 6 erst ab dem TOS030 des Atari-TT
+verfügbar.
+<br>&nbsp;
+<br><b>Hinweis:</b> Die Vertauschung der MIDI-Schnittstelle und der
+intelligenten Tastatur gegenüber den anderen BIOS-Funktionen wird
+lt. Atari aus Kompatibilitätsgründen beibehalten.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+Die Funktion liefert als Ergebnis den Status des
+Ausgabegeräts, nämlich -1, wenn Zeichen geschrieben werden können,
+und 0, wenn der Puffer voll ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+In allen <a href="/historical/de/tos/">TOS</a> Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+<a href="/historical/de/bindings-fur-bcostat/">Binding</a> &nbsp; <a href="/historical/de/bconout/">Bconout</a> &nbsp; <a href="/historical/de/bconmap/">Bconmap</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+<br>&nbsp;
+<pre>move.w    dev,-(sp)    ; Offset 2
+move.w    #8,-(sp)     ; Offset 0
+trap      #13          ; <a href="/historical/de/bios/">BIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

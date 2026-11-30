@@ -1,0 +1,135 @@
+<!--
+{
+  "title": "xfs_ddelete",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "xfs_ddelete",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-make-up-of-an-xfs/",
+      "label": "The make-up of an XFS"
+    },
+    {
+      "href": "/historical/en/xfs-dcreate/",
+      "label": "xfs_dcreate"
+    },
+    {
+      "href": "/historical/en/xfs-dfree/",
+      "label": "xfs_dfree"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The make-up of an XFS",
+  "description": "Delete a directory.",
+  "prototype": "",
+  "operation": "Delete a directory.",
+  "function": false,
+  "order": 3303,
+  "parent": "the-make-up-of-an-xfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »xfs_ddelete« - Delete a directory.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/historical/en/the-directory-descriptor-dd/">DD</a> *
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; d0 =</td>
+<td> long errcode
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> The call xfs_ddelete had to be altered as of MagiC Version
+4.01.
+<br>&nbsp;
+<br><b>For MagiC &lt; 4.01 (kernel version &lt; 3) the following
+applies:</b>
+<br>During deletion one must ensure that no directory may be
+referenced by the kernel except by the call itself (i.e. <a href="/historical/en/dd-refcnt/">dd_refcnt</a>
+must == 1). In addition one must ensure that there are no files in the
+directory. ELINK may not be returned, symbolic links may not be
+processed. The access rights (if they exist) must be tested by the
+XFS.
+<br>&nbsp;
+<br><b>For MagiC &lt; 4.01 (kernel version &gt;= 3) the following
+applies:</b>
+<br>Reentrance problems gave rise to some changes, whereby the kernel
+takes over access control from the <a href="/historical/en/magic-s-xfs-concept/">XFS</a> and furthermore the kernel
+releases the DD, not the XFS: The kernel first of all opens the parent
+of the directory to be deleted with <a href="/historical/en/xfs-path2dd/">xfs_path2DD</a>, then it tests with
+<a href="/historical/en/xfs-xattr/">xfs_xattr</a> whether it is dealing with a symlink, and if appropriate
+deletes it with <a href="/historical/en/xfs-fdelete/">xfs_fdelete</a>.
+<br>&nbsp;
+<br>If it is dealing with a directory, the kernel opens this again
+with xfs_path2DD (mode 1) and releases the parent again with <a href="/historical/en/xfs-freedd/">xfs_freeDD</a>.
+The check of <a href="/historical/en/dd-refcnt/">dd_refcnt</a> is performed by the kernel, hence the counter
+can and must be ignored by the XFS. The <a href="/historical/en/magic-s-xfs-concept/">XFS</a> must now ensure that
+the directory to be deleted or the <a href="/historical/en/the-directory-descriptor-dd/">DD</a> cannot be opened or used by
+others (important for reentrant XFSs). The XFS then deletes the
+directory, but does not (!) release the DD, so that the kernel if
+successful (return value E_OK) can release its standard paths
+beforehand. The kernel then calls <a href="/historical/en/xfs-freedd/">xfs_freeDD</a>. As usual the XFS must
+check that the directory is empty, or if access rights exist if
+appropriate.
+<br>&nbsp;
+<br>Again in context:
+<br>&nbsp;
+<ul>
+<li><p> The kernel ascertains the <a href="/historical/en/the-directory-descriptor-dd/">DD</a> to be deleted, tests the
+reference counter
+<br>&nbsp;
+</p></li>
+<li><p> xfs_ddelete locks the DD. If this does not work then <a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a> is
+returned
+<br>&nbsp;
+</p></li>
+<li><p> xfs_ddelete deletes the directory, provided it is empty; here
+the DD acts as a lock for parallel-runnning attempts to use the newly
+deleted directory
+<br>&nbsp;
+</p></li>
+<li><p> xfs_ddelete leaves the now invalid (but still serving as a
+lock) <a href="/historical/en/the-directory-descriptor-dd/">DD</a> still valid (in contrast to the old concept)
+<br>&nbsp;
+</p></li>
+<li><p> On success the kernel makes its standard paths invalid
+<br>&nbsp;
+</p></li>
+<li><p> The kernel releases the DD
+<br>&nbsp;
+</p></li>
+</ul>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/the-make-up-of-an-xfs/">Make-up of an XFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/historical/en/magic-s-xfs-concept/">MagiC's XFS-concept</a> &nbsp; <a href="/historical/en/ddelete/">Ddelete</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

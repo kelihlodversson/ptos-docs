@@ -1,0 +1,60 @@
+<!--
+{
+  "title": "SCREEN",
+  "path": "xbios/structures/SCREEN.ui",
+  "id": "SCREEN",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xbios-strukturen/",
+      "label": "XBIOS Strukturen"
+    },
+    {
+      "href": "/historical/de/scrcopymemblk/",
+      "label": "SCRCOPYMEMBLK"
+    },
+    {
+      "href": "/historical/de/screeninfo/",
+      "label": "SCREENINFO"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "XBIOS Strukturen",
+  "description": "SCREEN",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1411,
+  "parent": "xbios-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/SCREEN.ui -->
+<pre>typedef struct
+{
+   int8_t   xbra_id[4];       /* XBRA-Id: 'CDOT'                      */
+   int8_t   version[4];       /* z.B.: '1.10'                         */
+   int8_t  *sm194_addr;       /* Zeiger auf Großbildschirmspeicher    */
+   int8_t  *sm124_addr;       /* Zeiger auf SM124 Bildspeicher.       */
+   <a href="/historical/de/linea/">LINEA</a>   *line_A;           /* Zeiger auf <a href="/historical/de/line/">LINE</a>_A Block.             */
+   int16_t  scrn_width;       /* Bildschirmweite                      */
+   int16_t  scrn_height;      /* Bildschirmhöhe                       */
+   int16_t  scrn_byte_width;  /* Bildschirmweite in Bytes             */
+   int16_t  scrn_planes;      /* Bildschirmfarbebenen                 */
+   int16_t  PhysMode;         /* Modusmummer                          */
+   int16_t  VirtMode;         /* x/16 u. y/16 in je einem Byte cod.   */
+   <a href="/historical/de/pmode/">PMODE</a>   *ModStruct;        /* Zeiger auf akt. Grafikmodus (s.u.)   */
+   int16_t  grau;/* Flag für den <a href="/historical/de/gdos-treiber/#VDI-Treiber">VDI-Treiber</a> (Darstellung: Grau/Farbe)*/
+   int16_t  BiosText;         /* Flag für den <a href="/historical/de/gdos-treiber/#VDI-Treiber">VDI-Treiber</a>             */
+   int16_t  CurText;          /* Flag für den <a href="/historical/de/gdos-treiber/#VDI-Treiber">VDI-Treiber</a>             */
+   int16_t  BlitMode;         /*           "                          */
+} SCREEN;
+</pre>
+<p>Querverweis: <a href="/historical/de/crazy-dots-xbios-erweiterung/">Crazy-Dots-XBIOS-Erweiterung</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

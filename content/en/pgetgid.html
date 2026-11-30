@@ -1,0 +1,102 @@
+<!--
+{
+  "title": "Pgetgid",
+  "path": "gemdos/prozess/pgetgid.ui",
+  "id": "Pgetgid",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-pgeteuid/",
+      "label": "Bindings for Pgeteuid"
+    },
+    {
+      "href": "/historical/en/bindings-for-pgetgid/",
+      "label": "Bindings for Pgetgid"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Get group ID of a processes.",
+  "prototype": "int16_t Pgetgid ( void );",
+  "operation": "Get group ID of a processes.",
+  "function": true,
+  "order": 1549,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pgetgid/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 276,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetgid.ui -->
+»Pgetgid« - Get group ID of a processes.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetgid.ui -->
+276
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetgid.ui -->
+The function Pgetgid returns the actual group ID of the current
+calling processes. This is as number between 0 and 255, which sets the
+rights of the process group.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetgid.ui -->
+The return value is the actual group ID of the process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetgid.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetgid.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetgid.ui -->
+<a href="/historical/en/bindings-for-pgetgid/">Binding</a> &nbsp; <a href="/historical/en/pgetuid/">Pgetuid</a> &nbsp; <a href="/historical/en/pgeteuid/">Pgeteuid</a> &nbsp; <a href="/historical/en/pgetegid/">Pgetegid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetgid.ui -->
+<br>&nbsp;
+<pre>move.w    #276,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

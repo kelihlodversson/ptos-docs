@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "vq_scan",
+  "path": "gem/vdi/escape/graphic/vq_scan.ui",
+  "id": "vq_scan",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/special-graphic-functions/",
+      "label": "Special graphic functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-vq-prn-scaling/",
+      "label": "Bindings for vq_prn_scaling"
+    },
+    {
+      "href": "/historical/en/bindings-for-vq-scan/",
+      "label": "Bindings for vq_scan"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Special graphic functions",
+  "description": "Obtain parameters relating to printer banding.",
+  "prototype": "void vq_scan ( int16_t handle, int16_t *g_slice, int16_t\n*g_page, int16_t *a_slice, int16_t *a_page, int16_t *div_fac );",
+  "operation": "Obtain parameters relating to\nprinter banding.",
+  "function": true,
+  "order": 2204,
+  "parent": "special-graphic-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_scan.ui -->
+»Inquire printer scan« - Obtain parameters relating to
+printer banding.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_scan.ui -->
+5 (Escape 24)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_scan.ui -->
+The call vq_scan permits inquiry of various printer-specific
+parameters related to the number of graphic passes per printer page.
+The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">g_slice</td>
+<td> Pixel height of a band
+</td></tr>
+
+<tr><td class="historical-nowrap">g_page</td>
+<td> Number of bands into which the printer subdivides a page
+</td></tr>
+
+<tr><td class="historical-nowrap">a_slice</td>
+<td> Height of an alpha text line in pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">a_page</td>
+<td> Alpha text lines per page
+</td></tr>
+
+<tr><td class="historical-nowrap">div_fac</td>
+<td> Factor by which the other values may have to be divided
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Notes:</b> One can calculate the number of graphics scan
+lines per pass from the formula <i>g_slice/div_fac</i> and the number
+of scan lines per alpha text line from <i>a_slice/div_fac.</i>
+<br>&nbsp;
+<br>This call has been previously mis-documented.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_scan.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_scan.ui -->
+Supported by all printer drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_scan.ui -->
+<a href="/historical/en/special-graphic-functions/">Special graphic functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_scan.ui -->
+<a href="/historical/en/bindings-for-vq-scan/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

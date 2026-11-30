@@ -1,0 +1,282 @@
+<!--
+{
+  "title": "lbox_create",
+  "path": "gem/aes/lbox_/lbox_create.ui",
+  "id": "lbox_create",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/listboxen/",
+      "label": "Listboxen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-lbox-cnt-items/",
+      "label": "Bindings für lbox_cnt_items"
+    },
+    {
+      "href": "/historical/de/bindings-fur-lbox-create/",
+      "label": "Bindings für lbox_create"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Listboxen",
+  "description": "Initialisieren einer Listbox.",
+  "prototype": "LIST_BOX *lbox_create ( OBJECT *tree, SLCT_ITEM slct, SET_ITEM\nset, LBOX_ITEM *items, int16_t visible_a, int16_t first_a, int16_t\n*ctrl_objs, int16_t *objs, int16_t flags, int16_t pause_a, void\n*user_data, DIALOG *dialog, int16_t visible_b, int16_t first_b,\nint16_t entries_b, int16_t pause_b );",
+  "operation": "Initialisieren einer Listbox.",
+  "function": true,
+  "order": 2910,
+  "parent": "listboxen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-lbox-create/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_create.ui -->
+»List Box Create« - Initialisieren einer Listbox.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_create.ui -->
+170
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_create.ui -->
+Die Funktion legt Speicherplatz für eine Listbox an, und
+initialisiert deren Objekte. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">tree</td>
+<td> Zeiger auf den Objektbaum des Dialogs
+</td></tr>
+
+<tr><td class="historical-nowrap">slct</td>
+<td> Zeiger auf die Auswahlroutine
+</td></tr>
+
+<tr><td class="historical-nowrap">set</td>
+<td> Zeiger auf die Set-Routine
+</td></tr>
+
+<tr><td class="historical-nowrap">items</td>
+<td> Zeiger auf eine verkette Liste der Listbox-Elemente (oder NULL)
+</td></tr>
+
+<tr><td class="historical-nowrap">visible_a</td>
+<td> Anzahl sichtbarer Einträge (Slider A)
+</td></tr>
+
+<tr><td class="historical-nowrap">first_a</td>
+<td> erstes sichtbares Element (Slider A)
+</td></tr>
+
+<tr><td class="historical-nowrap">ctrl_objs</td>
+<td> Zeiger auf ein Feld mit den Objektnummern der Buttons und der
+Slider. Es gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">ctrl_objs[0] =</td>
+<td> Box der Scroll-Objekte
+</td></tr>
+
+<tr><td class="historical-nowrap">ctrl_objs[1] =</td>
+<td> Scrolling nach oben/links
+</td></tr>
+
+<tr><td class="historical-nowrap">ctrl_objs[2] =</td>
+<td> dto. nach unten/rechts
+</td></tr>
+
+<tr><td class="historical-nowrap">ctrl_objs[3] =</td>
+<td> Slider-Hintergrund
+</td></tr>
+
+<tr><td class="historical-nowrap">ctrl_objs[4] =</td>
+<td> Slider-Box
+
+</td></tr>
+</tbody></table></div>
+
+<br>Falls die Listbox 2 Slider besitzt, enthalten
+<i>ctrl_objs[5-8]</i> die Nummern der Objekte von Slider B:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">ctrl_objs[5] =</td>
+<td> Scrolling nach oben/links
+</td></tr>
+
+<tr><td class="historical-nowrap">ctrl_objs[6] =</td>
+<td> dto. nach unten/rechts
+</td></tr>
+
+<tr><td class="historical-nowrap">ctrl_objs[7] =</td>
+<td> Slider-Hintergrund
+</td></tr>
+
+<tr><td class="historical-nowrap">ctrl_objs[8] =</td>
+<td> Slider-Box
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">objs</td>
+<td> Zeiger auf ein Feld mit den Objektnummern der Listbox-Einträge
+(insgesamt <i>entries</i> Einträge). Es gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">objs[0]</td>
+<td> = erstes Objekt
+</td></tr>
+
+<tr><td class="historical-nowrap">objs[entries-1]</td>
+<td> = letztes Objekt
+
+</td></tr>
+</tbody></table></div>
+
+<br>Die Objekte sollten normalerweise den Status <a href="/historical/de/objektflags-des-aes/#TOUCHEXIT">TOUCHEXIT</a> besitzen.
+</td></tr>
+
+<tr><td class="historical-nowrap">flags</td>
+<td> <a href="/historical/de/flags-fur-das-verhalten-der-listbox/">verschiedene Flags</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">pause_a</td>
+<td> Verzögerung beim Scrolling in ms (Slider A)
+</td></tr>
+
+<tr><td class="historical-nowrap">user_data</td>
+<td> Zeiger für die Applikation
+</td></tr>
+
+<tr><td class="historical-nowrap">dialog</td>
+<td> Zeiger auf die Fensterdialog-Struktur, oder NULL
+</td></tr>
+
+<tr><td class="historical-nowrap">visible_b</td>
+<td> Anzahl sichtbarer Elemente (Slider B)
+</td></tr>
+
+<tr><td class="historical-nowrap">first_b</td>
+<td> erstes sichtbares Element (Slider B)
+</td></tr>
+
+<tr><td class="historical-nowrap">entries_b</td>
+<td> Anzahl der Elemente (Slider B)
+</td></tr>
+
+<tr><td class="historical-nowrap">pause_b</td>
+<td> Verzögerung beim Scrolling in ms (Slider B)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Das Initialisieren erfolgt dadurch, daß für
+jedes der in <i>objs</i> angegebenen Objekte die Routine <i>set</i>
+aufgerufen wird. Durch den Aufruf dieser Funktion wird die Listbox
+<i>nicht</i> gezeichnet. Die Buttons, der Slider und dessen
+Hintergrund sollten den Status <a href="/historical/de/objektflags-des-aes/#TOUCHEXIT">TOUCHEXIT</a> besitzen. Falls die Listbox
+nur Buttons und keinen Slider besitzt müssen <i>ctrl_objs[3]</i> und
+<i>ctrl_objs[4]</i> (bzw. [7/8]) den Wert -1 enthalten.
+<br>&nbsp;
+<br>Unabhängig von der Hauptscrollrichtung kann die Listbox noch
+einen zweiten Slider haben, wenn die Elemente selber noch gescrollt
+werden sollen; dies kann z.B. bei einer vertikalen Listbox mit
+Textelementen, die breiter als die Box selbst sind, sinnvoll sein.
+<br>&nbsp;
+<br><b>Achtung:</b> Sowohl <i>slct</i> als auch <i>set</i> sind
+Funktionen, deren Parameter auf dem Stack übergeben werden. Die
+Funktionen dürfen die Register d0-d2 und a0-a2 verändern.
+<i>slct</i> wird immer dann aufgerufen, wenn ein Eintrag ausgewählt
+oder aufgehoben wird. Die Variable <i>selected</i> aus der <a href="/historical/de/lbox-item/">LBOX_ITEM</a>
+Struktur enthält beim Aufruf von <i>slct</i> bereits den neuen
+Status des Objekts.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_create.ui -->
+Die Funktion liefert einen Zeiger auf die Struktur der Listbox
+(oder im Fehlerfall den Wert NULL) zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_create.ui -->
+Das Vorhandensein dieser Funktion kann per <a href="/historical/de/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a> (Opcode 7)
+festgestellt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_create.ui -->
+<a href="/historical/de/listboxen/">Listboxen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_create.ui -->
+<a href="/historical/de/bindings-fur-lbox-create/">Binding</a> &nbsp; <a href="/historical/de/lbox-delete/">lbox_delete</a> &nbsp; <a href="/historical/de/lbox-do/">lbox_do</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_create.ui -->
+<br>&nbsp;
+<pre><a href="/historical/de/list-box/">LIST_BOX</a> *<a href="/historical/de/lbox-create/">lbox_create</a> ( <a href="/historical/de/object/">OBJECT</a> *tree, <a href="/historical/de/slct-item/">SLCT_ITEM</a> slct,
+                        <a href="/historical/de/set-item/">SET_ITEM</a> set,
+                        <a href="/historical/de/lbox-item/">LBOX_ITEM</a> *items, int16_t visible_a,
+                        int16_t first_a, int16_t *ctrl_objs,
+                        int16_t *objs, int16_t flags,
+                        int16_t pause_a, void *user_data,
+                        <a href="/historical/de/dialog/">DIALOG</a> *dialog, int16_t visible_b,
+                        int16_t first_b, int16_t entries_b,
+                        int16_t pause_b )
+{
+   addr_in[0] = tree;
+   addr_in[1] = slct;
+   addr_in[2] = set;
+   addr_in[3] = items;
+   addr_in[4] = ctrl_objs;
+   addr_in[5] = objs;
+   addr_in[6] = user_data;
+   addr_in[7] = dialog;
+
+   int_in[0]  = visible_a;
+   int_in[1]  = first_a;
+   int_in[2]  = flags;
+   int_in[3]  = pause_a;
+
+   int_in[4]  = visible_b;
+   int_in[5]  = first_b;
+   int_in[6]  = entries_b;
+   int_in[7]  = pause_b;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (170);
+
+   return ( addr_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

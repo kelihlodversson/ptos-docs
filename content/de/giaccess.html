@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "Giaccess",
+  "path": "xbios/intrface/giaccess.ui",
+  "id": "Giaccess",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/schnittstellenprogrammierung/",
+      "label": "Schnittstellenprogrammierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-extrsconf/",
+      "label": "Bindings für ExtRsConf"
+    },
+    {
+      "href": "/historical/de/bindings-fur-giaccess/",
+      "label": "Bindings für Giaccess"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Schnittstellenprogrammierung",
+  "description": "ermöglicht den Zugriff auf die Register des GI-Sound-Chips.",
+  "prototype": "int8_t Giaccess( int16_t data, int16_t regno );",
+  "operation": "ermöglicht den Zugriff auf die\nRegister des GI-Sound-Chips.",
+  "function": true,
+  "order": 1092,
+  "parent": "schnittstellenprogrammierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-giaccess/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 28,
+      "args": [
+        {
+          "width": "W",
+          "operand": "data"
+        },
+        {
+          "width": "W",
+          "operand": "regno"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/giaccess.ui -->
+»access GI sound chip« - ermöglicht den Zugriff auf die
+Register des GI-Sound-Chips.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/giaccess.ui -->
+28
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/giaccess.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine Giaccess liest bzw. setzt Register im
+GI-Soundchip. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">data</td>
+<td> wird beim Schreibzugriff in das durch <i>regno</i> angegebene
+Register geschrieben.
+</td></tr>
+
+<tr><td class="historical-nowrap">regno</td>
+<td> Nummer des gewünschten <a href="/historical/de/registers/">Registers</a> (0..15). Beim Schreibzugriff
+wird zusätzlich Bit-7 gesetzt.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/giaccess.ui -->
+Die Funktion liefert als Ergebnis den Inhalt des angegebenen
+<a href="/historical/de/registers/">Registers</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/giaccess.ui -->
+Alle TOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/giaccess.ui -->
+<a href="/historical/de/schnittstellenprogrammierung/">Schnittstellenprogrammierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/giaccess.ui -->
+<a href="/historical/de/bindings-fur-giaccess/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/giaccess.ui -->
+<br>&nbsp;
+<pre>move.w    regno,-(sp)  ; Offset 4
+move.w    data,-(sp)   ; Offset 2
+move.w    #28,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

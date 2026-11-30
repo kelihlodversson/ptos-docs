@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "Further communication",
+  "path": "protokol/view.u",
+  "id": "Further_20communication",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/the-view-xxx-messages/",
+      "label": "The VIEW_XXX messages"
+    },
+    {
+      "href": "/historical/de/view-a-file/",
+      "label": "View a file"
+    },
+    {
+      "href": "/historical/de/view-data-from-memory/",
+      "label": "View data from memory"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The VIEW_XXX messages",
+  "description": "Further communication",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3665,
+  "parent": "the-view-xxx-messages"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/view.u -->
+<p>Once a file is displayed (in a window) and the viewer has
+returned a non-zero window identification in msg[7], both the
+application and the viewer may send each other messages refering to
+this file/window.
+</p>
+<p>The 'msg[7]' variable will <b>always</b> contain the (non-zero)
+window identification as an identifier! As this is supposed to be
+unique, the 'msg[3/4]' variable should <b>not</b> be used to identify
+the file (if the 'msg[7]' variable is not zero).
+</p>
+<p>If the viewer receives a wrong window identification, it replies
+by sending a <a href="/historical/de/the-view-protocol-messages/#VIEW_FAILED">VIEW_FAILED</a> message:
+</p>
+<pre>retmsg[0]   = <a href="/historical/de/the-view-protocol-messages/#VIEW_FAILED">VIEW_FAILED</a>
+retmsg[3/4] = msg[3/4]
+retmsg[5]   = <a href="/historical/de/the-view-protocol-messages/#VIEWERR_WID">VIEWERR_WID</a>
+retmsg[6]   = 0
+retmsg[7]   = msg[7]    // The wrong window identification.
+</pre>
+<p>The application receiving this message must <b>not</b> use this
+window identification again, since the case may be that the viewer
+simply did not send <a href="/historical/de/the-view-protocol-messages/#VIEW_CLOSED">VIEW_CLOSED</a>(wid).
+</p>
+<p>The application can perform some operations on the file being
+viewed:
+</p>
+<ul>
+<li><p> The window should be closed (and the memory used by the file
+freed):
+<br>&nbsp;
+</p><pre>msg[0]   = <a href="/historical/de/the-view-protocol-messages/#VIEW_FILE">VIEW_FILE</a>
+msg[3/4] = NULL         // Remove File
+msg[5/6] = 0
+msg[7]   = wid          // This (obviously) cannot be 0.
+</pre>
+<p></p></li>
+<li><p> If the application knows that the file has been changed, or
+wants another file to be displayed in the same window, it can send the
+following message:
+<br>&nbsp;
+</p><pre>msg[0]   = <a href="/historical/de/the-view-protocol-messages/#VIEW_FILE">VIEW_FILE</a>
+msg[3/4] = filename     // This may be different.
+msg[5/6] = 0
+msg[7]   = wid          // The identification of the window.
+</pre>
+<br>On the other side, the viewer should inform the application of
+what is happening to its file:
+<br>&nbsp;
+<p></p></li>
+<li><p> If the window is closed (the user closed it or the viewer
+received <a href="/historical/de/nachrichten/#AC_CLOSE">AC_CLOSE</a> or VIEW_FILE(NULL, wid)), then the viewer should send
+the following message:
+<br>&nbsp;
+</p><pre>msg[0]   = <a href="/historical/de/the-view-protocol-messages/#VIEW_CLOSED">VIEW_CLOSED</a>
+msg[3/4] = filename     // This may be NULL and should be ignored!
+msg[5/6] = 0
+msg[7]   = wid
+</pre>
+<br>The <i>filename</i> should be the one from the VIEW_FILE message,
+otherwise it may be NULL, as no new global memory should be allocated.
+<br>&nbsp;
+<p></p></li>
+<li><p> If the window was closed due to an error, the VIEW_FAILED message
+may be sent instead:
+<br>&nbsp;
+</p><pre>msg[0]   = <a href="/historical/de/the-view-protocol-messages/#VIEW_FAILED">VIEW_FAILED</a>
+msg[3/4] = filename     // This may be NULL and should be ignored!
+msg[5]   = errcode      // See above.
+msg[6]   = 0
+msg[7]   = wid
+</pre>
+<br>If the viewer does not have the ability to store the
+identification of the application, it may not inform the application
+when a window was closed without a message from the application. This
+is very easy to implement, but may lead to unexpected results. Please
+send your experiences to Peter Seitz (the addresses he can be
+contacted at are shown above).
+<br>&nbsp;
+<p></p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

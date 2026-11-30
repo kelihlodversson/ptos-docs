@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "pathset",
+  "path": "xbios/startrac/pathset.ui",
+  "id": "pathset",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sound-routines/",
+      "label": "Sound routines"
+    },
+    {
+      "href": "/historical/en/bindings-for-clkdivide/",
+      "label": "Bindings for clkdivide"
+    },
+    {
+      "href": "/historical/en/bindings-for-pathset/",
+      "label": "Bindings for pathset"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Sound routines",
+  "description": "DSP connections",
+  "prototype": "int32_t xbios ( 500, 72, int16_t path );",
+  "operation": "DSP connections",
+  "function": true,
+  "order": 1207,
+  "parent": "sound-routines",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pathset/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#72"
+        },
+        {
+          "width": "W",
+          "operand": "path"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/pathset.ui -->
+»pathset« - DSP connections
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/pathset.ui -->
+500, 72
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/pathset.ui -->
+<i>path</i>: DSP connections
+<br>Bit 0 - Connection of matrix to SC0 of the DSP (0 = disconnected,
+1 = connected)
+<br>Bit 1 - Connection of matrix to SC1 of the DSP (0 = disconnected,
+1 = connected)
+<br>Bit 2 - Connection of matrix to SC2 of the DSP (0 = disconnected,
+1 = connected)
+<br>Bit 3 - Connection of matrix to SRD of the DSP (0 = disconnected,
+1 = connected)
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/pathset.ui -->
+0 - No error
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/pathset.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/pathset.ui -->
+<a href="/historical/en/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/pathset.ui -->
+<a href="/historical/en/bindings-for-pathset/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/pathset.ui -->
+<br>&nbsp;
+<pre>move.w    path,-(sp)   ; Offset 4
+move.w    #72,-(sp)    ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

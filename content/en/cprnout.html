@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "Cprnout",
+  "path": "gemdos/chrinout/cprnout.ui",
+  "id": "Cprnout",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/character-input-output/",
+      "label": "Character input/output"
+    },
+    {
+      "href": "/historical/en/bindings-for-cprnos/",
+      "label": "Bindings for Cprnos"
+    },
+    {
+      "href": "/historical/en/bindings-for-cprnout/",
+      "label": "Bindings for Cprnout"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Character input/output",
+  "description": "Write a character to the printer port.",
+  "prototype": "int32_t Cprnout ( int16_t c );",
+  "operation": "Write a character to the printer\nport.",
+  "function": true,
+  "order": 1759,
+  "parent": "character-input-output",
+  "bindings": {
+    "href": "/historical/en/bindings-for-cprnout/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 5,
+      "args": [
+        {
+          "width": "W",
+          "operand": "c"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+»Character printer output« - Write a character to the printer
+port.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+5
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+The GEMDOS routine Cprnout writes the character <i>c</i> to
+GEMDOS handle 3 - normally the printer port prn:.
+<br>&nbsp;
+<br><i>c</i> is a WORD value, with the character to be output
+occupying bits 0..7; all other bits must be 0.
+<br>&nbsp;
+<br><b>Note:</b> Before print output one should check with <a href="/historical/en/cprnos/">Cprnos</a>
+whether the printer is ready. Settings made with the aid of the <a href="/historical/en/setprt/">Setprt</a>
+function are <i>ignored</i> for printing by almost all TOS
+versions. With redirection of input/output, the function works
+correctly only as of GEMDOS Version 0.15.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+The function returns 0 in case of error, else non-zero if it
+wrote the character to the printer successfully.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+<a href="/historical/en/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+<a href="/historical/en/bindings-for-cprnout/">Binding</a> &nbsp; <a href="/historical/en/cprnos/">Cprnos</a> &nbsp; <a href="/historical/en/setprt/">Setprt</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+<br>&nbsp;
+<pre>move.w    c,-(sp)      ; Offset 2
+move.w    #5,-(sp)     ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

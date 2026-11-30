@@ -1,0 +1,227 @@
+<!--
+{
+  "title": "v_opnbm",
+  "path": "gem/vdi/control/v_opnbm.ui",
+  "id": "v_opnbm",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/control-functions/",
+      "label": "Control functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-open-bm/",
+      "label": "Bindings for v_open_bm"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-opnbm/",
+      "label": "Bindings for v_opnbm"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Control functions",
+  "description": "Open an off-screen bitmap.",
+  "prototype": "void v_opnbm ( int16_t *work_in, MFDB *bitmap, int16_t *handle,\nint16_t *work_out );",
+  "operation": "Open an off-screen bitmap.",
+  "function": true,
+  "order": 2435,
+  "parent": "control-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+»Open bitmap« - Open an off-screen bitmap.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+100 (Sub-Opcode 1)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+The call v_opnbm serves for the creation of off-screen bitmaps.
+One can either specify the size of a bitmap that it should allocate,
+or pass a bitmap to it. The bitmap is managed in the same format as
+that of the screen, which makes fast copying between the two
+possible.The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> <a href="/historical/en/graf-handle/">graf_handle</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[0..10]</td>
+<td> See <a href="/historical/en/v-opnwk/">v_opnwk</a>/<a href="/historical/en/v-opnvwk/">v_opnvwk</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[11]</td>
+<td> Width -1 (e.g. 1279)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[12]</td>
+<td> Height -1 (e.g. 959)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[13]</td>
+<td> Width of a pixel in 1/1000 mm
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[14]</td>
+<td> Height of a pixel in 1/1000 mm
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[15..19]</td>
+<td> Reserved, should contain 0
+
+</td></tr>
+</tbody></table></div>
+
+<br>If the <a href="/historical/en/nvdi/#EdDI">EdDI</a> cookie has version number 1.1 or newer, v_opnbm
+takes additional arguments in <i>work_in[15..19]</i> into account: An
+attempt is made then to open a bitmap in the format described by these
+parameters. If there is no driver for the specified format, then the
+bitmap cannot be created. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">work_in[15..16]</td>
+<td> Number of simultaneously displayable colours
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[17]</td>
+<td> Number of planes
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[18]</td>
+<td> Pixel format
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[19]</td>
+<td> Bit order
+
+</td></tr>
+</tbody></table></div>
+
+<br>Pixel format and bit order are described in greater detail in
+<a href="/historical/en/vq-scrninfo/">vq_scrninfo</a>. With the following parameters, for instance, one can
+create an off-screen bitmap with 256 colours and interleaved planes:
+<br>&nbsp;
+<pre>work_in[15..16] = 256;  /* 256 colours           */
+work_in[17] = 8;        /* 8 Planes              */
+work_in[18] = 0;        /* Interleaved planes    */
+work_in[19] = 1;        /* Normal bit order      */
+</pre>
+<br><b>Attention:</b> <i>work_in[11]</i> + 1 should be divisible
+by 16 without remainder. Otherwise the VDI driver will round up
+(<i>work_in[11]</i> + 1) to the next number which can be divided by
+16 without remainder.
+<br>&nbsp;
+<br>If pixel width and height are 0 the pixel size of the screen
+workstation is used.
+<br>&nbsp;
+<br><b>Note:</b> The use of off-screen bitmaps can be useful if one
+wants to avoid effects such as heavy flicker on the screen. In that
+case one builds up the parts of the graphic in the bitmap and
+transfers the bitmap with <a href="/historical/en/vrt-cpyfm/">vrt_cpyfm</a> or <a href="/historical/en/vro-cpyfm/">vro_cpyfm</a> to the screen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+Information is passed to the outside via the <i>work_out</i>
+array or the Memory Form Definiton Block (<a href="/historical/en/mfdb/">MFDB</a>):
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[0..1]</td>
+<td> See <a href="/historical/en/v-opnwk/">v_opnwk</a>/<a href="/historical/en/v-opnvwk/">v_opnvwk</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[2]</td>
+<td> 0
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[3..38]</td>
+<td> See <a href="/historical/en/v-opnwk/">v_opnwk</a>/<a href="/historical/en/v-opnvwk/">v_opnvwk</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[39]</td>
+<td> 0 (no hardware <a href="/historical/en/raster-formats/#CLUT">CLUT</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[39..56]</td>
+<td> See <a href="/historical/en/v-opnwk/">v_opnwk</a>/<a href="/historical/en/v-opnvwk/">v_opnvwk</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">bitmap</td>
+<td> Pointer to <a href="/historical/en/mfdb/">MFDB</a>
+
+</td></tr>
+</tbody></table></div>
+
+<br>If bitmap-&gt;fd_addr is zero, the VDI will allocate memory
+for the bitmap and will clear it (in contrast to <a href="/historical/en/v-opnvwk/">v_opnvwk</a>).
+<br>&nbsp;
+<br>To open a bitmap in device-specific format,
+bitmap-&gt;fd_nplanes should be zero, or the number of planes of the
+screen (<i>work_out[4]</i> from <a href="/historical/en/vq-extnd/">vq_extnd</a>). If bitmap-&gt;fd_nplanes
+is 1, a monochrome bitmap will be created.
+<br>&nbsp;
+<br>The elements of the <a href="/historical/en/mfdb/">MFDB</a> (fd_addr, fd_w, fd_h, fd_wdwidth,
+fd_stand, fd_nplanes) are set by the VDI before returning from
+v_opnbm. If there is not enough memory to create a bitmap the handle
+will be zero and the <a href="/historical/en/mfdb/">MFDB</a> will not be changed.
+<br>&nbsp;
+<br>If bitmap-&gt;fd_addr is not zero, it will be used as pointer to
+a bitmap. If the bitmap is in standard format, it will be transformed
+into device-specific format. If the number of planes of the bitmap is
+not supported by the VDI, a zero handle will be returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+The function is available as of <a href="/historical/en/nvdi/#EdDI">EdDI</a> Version 1.00. From EdDI
+1.1 onwards, v_opnbm can be called with additional parameters.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+<a href="/historical/en/control-functions/">Control functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+<a href="/historical/en/bindings-for-v-opnbm/">Binding</a> &nbsp; <a href="/historical/en/nvdi/">NVDI</a> &nbsp; <a href="/historical/en/off-screen-bitmaps/">Off-screen bitmaps</a> &nbsp; <a href="/historical/en/v-clsbm/">v_clsbm</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

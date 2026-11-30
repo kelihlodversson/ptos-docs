@@ -1,0 +1,57 @@
+<!--
+{
+  "title": "META_INFO_2",
+  "path": "xbios/structures/META_INFO_2.ui",
+  "id": "META_INFO_2",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xbios-strukturen/",
+      "label": "XBIOS Strukturen"
+    },
+    {
+      "href": "/historical/de/meta-info-1/",
+      "label": "META_INFO_1"
+    },
+    {
+      "href": "/historical/de/mod-desc/",
+      "label": "MOD_DESC"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "XBIOS Strukturen",
+  "description": "META_INFO_2",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1402,
+  "parent": "xbios-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/META_INFO_2.ui -->
+<pre>typedef struct
+{
+   /* Versionsnummer (0x230 = '02.30') */
+   uint16_t     mi_version;
+   /* Magic Konstante '_MET' */
+   int32_t      mi_magic;
+   /* Zuordnung <a href="/historical/de/gemdos/">GEMDOS</a>-&gt;<a href="/historical/de/metados/">MetaDOS</a> */
+   const int8_t *mi_log2phys;
+} META_INFO_2;
+</pre>
+<p><b>Hinweis:</b> Diese Struktur existiert erst ab MetaDOS Version
+2.30. Der Parameter <i>mi_log2phys</i> ist ein Zeiger auf ein Feld,
+das zu jedem GEMDOS-Gerät den dazugehörigen MetaDOS
+Laufwerksbuchstaben oder Null enthält. Mit Hilfe dieser Information
+kann man also feststellen, welcher MetaDOS Laufwerksbuchstabe zu
+welchem GEMDOS-Laufwerk gehört.
+</p>
+<p>Querverweis: <a href="/historical/de/metainit/">Metainit</a> &nbsp; <a href="/historical/de/meta-info-1/">META_INFO_1</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

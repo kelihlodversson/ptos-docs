@@ -1,0 +1,123 @@
+<!--
+{
+  "title": "special_cycle",
+  "path": "xbios/pci_bios/special_cycle.ui",
+  "id": "special_cycle",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/pci-bios/",
+      "label": "PCI-BIOS"
+    },
+    {
+      "href": "/historical/en/bindings-for-set-interrupt/",
+      "label": "Bindings for set_interrupt"
+    },
+    {
+      "href": "/historical/en/bindings-for-special-cycle/",
+      "label": "Bindings for special_cycle"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "PCI-BIOS",
+  "description": "»Generates special cycle«",
+  "prototype": "int32_t special_cycle ( unit8_t bus, uint32_t data );",
+  "operation": "»Generates special cycle«",
+  "function": true,
+  "order": 1059,
+  "parent": "pci-bios",
+  "bindings": {
+    "href": "/historical/en/bindings-for-special-cycle/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 313,
+      "args": [
+        {
+          "width": "W",
+          "operand": "bus"
+        },
+        {
+          "width": "L",
+          "operand": "data"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/special_cycle.ui -->
+»Generates special cycle«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/special_cycle.ui -->
+313
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/special_cycle.ui -->
+This function generates a special cycle on the PCI bus.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">handle</td>
+<td> Bus number
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">data</td>
+<td> Cspecial cycle data
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/special_cycle.ui -->
+<a href="/historical/en/pci-bios-error-codes/">PCI-BIOS Error codes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/special_cycle.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/special_cycle.ui -->
+<a href="/historical/en/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/special_cycle.ui -->
+<a href="/historical/en/bindings-for-special-cycle/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/special_cycle.ui -->
+<br>&nbsp;
+<pre>move.l    data,-(sp)    ; Offset 4
+move.w    bus,-(sp)     ; Offset 2
+move.w    #313,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #8,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

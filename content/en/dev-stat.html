@@ -1,0 +1,201 @@
+<!--
+{
+  "title": "dev_stat",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "dev_stat",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-device-driver-mx-dev/",
+      "label": "The device driver (MX_DEV)"
+    },
+    {
+      "href": "/historical/en/dev-seek/",
+      "label": "dev_seek"
+    },
+    {
+      "href": "/historical/en/dev-write/",
+      "label": "dev_write"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The device driver (MX_DEV)",
+  "description": "»dev_stat«",
+  "prototype": "",
+  "operation": "»dev_stat«",
+  "function": false,
+  "order": 3381,
+  "parent": "the-device-driver-mx-dev"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »dev_stat«
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/historical/en/the-file-descriptor-fd/">FD</a> *file
+</td></tr>
+
+<tr><td class="historical-nowrap">a1 =</td>
+<td> MAGX_UNSEL *unselect oder NULL
+</td></tr>
+
+<tr><td class="historical-nowrap">d0 =</td>
+<td> int rwflag
+</td></tr>
+
+<tr><td class="historical-nowrap">d1 =</td>
+<td> long apcode
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; d0 =</td>
+<td> long status
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> dev_stat specifies the read/write status of the file. It is
+called for <a href="/historical/en/fselect/">Fselect</a> (or for <a href="/historical/en/cconos/">Cconos</a>/<a href="/historical/en/cconis/">Cconis</a> etc.) for instance. In
+contrast to MiNT, it is left to the driver here whether it is
+interrupt-capable or not, i.e. whether it is able to call a waiting
+application in interrupt again or not. <i>rwflag</i> specifies
+whether the write or read status is inquired for.
+<br>&nbsp;
+<br><i>unselect</i> is either NULL or a pointer to the following
+structure:
+<br>&nbsp;
+<pre>typedef struct
+{
+   <a href="/historical/en/data-types/#union">union</a>
+   {
+      void (*unsel) (MAGX_UNSEL *un);
+      long status;
+   }
+   long param;
+} MAGX_UNSEL;
+</pre>
+<br><b>Procedure:</b>
+<br>&nbsp;
+<br>Generally the following applies: If <i>unselect</i> is non-0,
+the return value must be returned not only as the function result (in
+d0.L) but also in unselect-&gt;status. This applies for all kinds of
+return values. One can optionally store a parameter in
+unsel-&gt;param.
+<br>&nbsp;
+<br><b>If <i>apcode</i> == NULL, polling will be performed, i.e.
+the application is not put to sleep. So the return will be:</b>
+<br>&nbsp;
+<br>0 = Not ready, 1 = Ready, &lt;0 = Error.
+<br>&nbsp;
+<br><b>If <i>apcode</i> ! = NULL (then <i>unselect</i> != NULL as
+well) then the return will be:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&lt;0</td>
+<td> Error
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Not ready, device can only be polled
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Ready
+</td></tr>
+
+<tr><td class="historical-nowrap">&gt;0</td>
+<td> Perhaps a pointer to a function that deinstalls the awakening
+interrupt again (corresonds more or less to unselect in MiNT)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>If the device is not ready and is interrupt-capable, then
+one proceeds as follows:</b>
+<br>&nbsp;
+
+<ol>
+<li> Initialize <i>unselect</i> with the address of the clean-up
+routine and an optional parameter; prototype on the lines of:
+<pre>void unselect( a0 = MAGX_UNSEL *un,a1 = void *ap_code );
+</pre>
+</li>
+<li> <a href="/historical/en/c-task-royal/#Install">Install</a> interrupt for awakening, pass it <i>unselect</i> (and
+with it also the optional parameter) and appl
+</li>
+<li> Return pointer to the clean-up routine in d0
+</li>
+</ol>
+
+<br><b>The interrupt routine does the following:</b>
+<br>&nbsp;
+
+<ol>
+<li> The interrupt arrives
+</li>
+<li> unselect-&gt;status has 1 (OK) or &lt; 0 (not OK) written to it
+and the interrupt is deactivated! The application is awakened with:
+<pre>kernel-&gt;appl_IOcomplete( a0 = APPL *ap );
+</pre>
+</li>
+</ol>
+
+<br><b>The clean-up routine does the following:</b>
+<br>&nbsp;
+
+<ol>
+<li> The interrupt is deactivated.
+</li>
+<li> If it has not happened already, unsel-&gt;status will have a 1
+(arrived) or a 0 (not arrived) or &lt; 0 (error) entered into it. One
+must ensure that no IOcomplete and no write access to <i>unsel</i>
+can follow subsequently. A value that is not 1 but greater than zero
+is always interpreted as the address of the clean-up routine; this
+still has to be called if the interrupt has not arrived. If the
+interrupt entered a value of 2L, say, the kernel would assume that the
+interrupt has not arrived and that the address of the clean-up routine
+is still contained in the MAGX_UNSEL structure. A jump to address 2
+however is then deadly rather quickly!
+</li>
+</ol>
+
+<br>The DOS functions <a href="/historical/en/finstat/">Finstat</a> and <a href="/historical/en/foutstat/">Foutstat</a> at first attempt to
+execute the call as Fcntl} (<a href="/historical/en/fcntl/#FIONREAD">FIONREAD</a> or <a href="/historical/en/fcntl/#FIONWRITE">FIONWRITE</a>). If this
+subfunction of <a href="/historical/en/dev-ioctl/">dev_ioctl</a> does not exist (the file driver has to return
+<a href="/historical/en/gemdos-error-messages/#EINVFN">EINVFN</a>!), then dev_stat is called. In that case one can state either
+that a 'character is available' (value == 1) or 'no character is
+available' (value == 0).
+<br>&nbsp;
+<br>The file driver <a href="/historical/en/installed/">installed</a> by DOS_XFS passes on the call directly
+to the <a href="/historical/en/the-device-driver-mx-ddev/">MX_DDEV</a> subdriver.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/the-device-driver-mx-dev/">Workstation driver</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> —
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

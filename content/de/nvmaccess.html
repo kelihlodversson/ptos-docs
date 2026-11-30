@@ -1,0 +1,168 @@
+<!--
+{
+  "title": "NVMaccess",
+  "path": "xbios/datetime/nvmacces.ui",
+  "id": "NVMaccess",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/datum-uhrzeit-und-zeitgeber/",
+      "label": "Datum, Uhrzeit und Zeitgeber"
+    },
+    {
+      "href": "/historical/de/bindings-fur-gettime/",
+      "label": "Bindings für Gettime"
+    },
+    {
+      "href": "/historical/de/bindings-fur-nvmaccess/",
+      "label": "Bindings für NVMaccess"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Datum, Uhrzeit und Zeitgeber",
+  "description": "Konfiguration des \"non volatile memory\" der Echtzeituhr.",
+  "prototype": "int16_t NVMaccess( int16_t op, int16_t start, int16_t count,\nint8_t *buffer );",
+  "operation": "Konfiguration des \"non volatile\nmemory\" der Echtzeituhr.",
+  "function": true,
+  "order": 845,
+  "parent": "datum-uhrzeit-und-zeitgeber",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-nvmaccess/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 46,
+      "args": [
+        {
+          "width": "W",
+          "operand": "op"
+        },
+        {
+          "width": "W",
+          "operand": "start"
+        },
+        {
+          "width": "W",
+          "operand": "count"
+        },
+        {
+          "width": "L",
+          "operand": "buffer"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+»NVMacess« - Konfiguration des "non volatile
+memory" der Echtzeituhr.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+46
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+Die XBIOS-Routine NVMaccess ermöglicht die Konfiguration des
+NVM der Echtzeituhr. Diese verfügt über 50 Bytes nicht-flüchtiges
+RAM, wobei die letzten zwei Bytes als Prüfsumme verwendet werden. Es
+gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>op</td>
+  <td>0 = NVM auslesen und Prüfsumme checken</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>1 = NVM beschreiben, Prüfsumme checken</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;und neu setzen</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>2 = NVM initialisieren und Prüfsumme setzen</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>start</td>
+  <td>Startbyte</td>
+</tr>
+<tr>
+  <td>count</td>
+  <td>Anzahl der zu übertragenden Bytes</td>
+</tr>
+<tr>
+  <td>buffer</td>
+  <td>Puffer aus bzw. in den geschrieben wird</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+Die Funktion liefert den Wert 0, wenn kein Fehler aufgetreten
+ist. Ein Wert von -5 bedeutet, daß die Argumente nicht im erlaubten
+Bereich waren. Ein Rückgabewert von -12 kennzeichnet eine nicht
+konsistente Prüfsumme.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+Atari TT (TOS 3.xx) und Falcon (TOS 4.xx)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+<a href="/historical/de/datum-uhrzeit-und-zeitgeber/">Datum, Uhrzeit und Zeitgeber</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+<a href="/historical/de/bindings-fur-nvmaccess/">Binding</a> &nbsp; <a href="/historical/de/die-belegung-des-nvm-der-echtzeit-uhr/">Belegung des NVM</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+<br>&nbsp;
+<pre>pea       buffer       ; Offset 8
+move.w    count,-(sp)  ; Offset 6
+move.w    start,-(sp)  ; Offset 4
+move.w    op,-(sp)     ; Offset 2
+move.w    #46,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $C(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

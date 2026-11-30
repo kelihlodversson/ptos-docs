@@ -1,0 +1,137 @@
+<!--
+{
+  "title": "Bindings for vspl_load_d2d",
+  "path": "gem/vdi/escape/sound/vspl_load_d2d.ui",
+  "id": "Bindings_20for_20vspl_load_d2d",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/vspl-load-d2d/",
+      "label": "vspl_load_d2d"
+    },
+    {
+      "href": "/historical/en/vspl-load-d2d/",
+      "label": "vspl_load_d2d"
+    },
+    {
+      "href": "/historical/en/vspl-load-sample/",
+      "label": "vspl_load_sample"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "vspl_load_d2d",
+  "description": "Bindings for vspl_load_d2d",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2301,
+  "parent": "vspl-load-d2d"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/historical/en/vspl-load-d2d/">vspl_load_d2d</a>( int16_t handle, int8_t *fname, uint32_t
+position );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/vspl-load-d2d/">vspl_load_d2d</a> (int16_t handle, int8_t *fname, uint32_t position)
+{
+   int16_t tmp;
+
+   <a href="/historical/en/vdi-bindings/#intin">intin</a>[0..1] = position;
+
+   tmp = 2;
+   while (<a href="/historical/en/vdi-bindings/#intin">intin</a>[tmp++] = *fname++)
+      ;
+
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0] = 5;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3] = --tmp;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[5] = 3011;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/historical/en/vdi-bindings/#vdi">vdi</a>();
+
+   return ( <a href="/historical/en/vdi-bindings/#intout">intout</a>[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>5     # Function opcode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>n     # Entry in <a href="/historical/en/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>1     # Entry in <a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+10</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[5]</td>
+  <td>3011  # Escape/Sub-opcode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intin">intin</a></td>
+  <td><a href="/historical/en/vdi-bindings/#intin">intin</a>[0..1]</td>
+  <td>position</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intin">intin</a>+4</td>
+  <td><a href="/historical/en/vdi-bindings/#intin">intin</a>[2..n-1]</td>
+  <td>fname</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[0]</td>
+  <td>Return value</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

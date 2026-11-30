@@ -1,0 +1,149 @@
+<!--
+{
+  "title": "Dbmsg",
+  "path": "xbios/spezial/dbmsg.ui",
+  "id": "Dbmsg",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/special-commands/",
+      "label": "Special commands"
+    },
+    {
+      "href": "/historical/en/bindings-for-cjar/",
+      "label": "Bindings for CJar"
+    },
+    {
+      "href": "/historical/en/bindings-for-dbmsg/",
+      "label": "Bindings for Dbmsg"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Special commands",
+  "description": "Output debug message",
+  "prototype": "void Dbmsg( int16_t rsrvd, int16_t msg_num, int32_t msg_arg )",
+  "operation": "Output debug message",
+  "function": true,
+  "order": 1333,
+  "parent": "special-commands",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dbmsg/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 11,
+      "args": [
+        {
+          "width": "W",
+          "operand": "srsrvd"
+        },
+        {
+          "width": "W",
+          "operand": "msg_num"
+        },
+        {
+          "width": "L",
+          "operand": "msg_arg"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/dbmsg.ui -->
+»Dbmsg« - Output debug message
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/dbmsg.ui -->
+11
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/dbmsg.ui -->
+Dbmsg allows special debugging messages to be sent to a
+resident debugger application.
+<br>&nbsp;
+<br><i>srsrvd</i> is currently reserved and should always be 5.
+<br>&nbsp;
+<br><i>msg_num</i> is the message number which you want to send to
+the debugging host. Values of 0x0000 to 0xEFFF are reserved for
+applications to define. Values of 0xF000 to 0xFFFF are reserved for
+special debugging messages. If <i>msg_num</i> is in the application
+defined range, it and the int32_t contained in <i>msg_arg</i> will be
+displayed by the debugger and the application will be halted. If
+<i>msg_num</i> is between 0xF001 and 0xF0FF inclusive then
+<i>msg_arg</i> is interpreted as a character pointer pointing to a
+string to be output by the debugger and debugging to halt. The string
+length is determined by the low byte of <i>msg_num</i>.
+<br>&nbsp;
+<br>If <i>msg_num</i> is DB_NULLSTRING (0xF000), the string will be
+output until a NULL is reached.
+<br>&nbsp;
+<br>If <i>msg_num</i> is DB_COMMAND (0xF100), <i>msg_arg</i> is
+interpreted as a character pointer to a string containing a debugger
+command. The command format is specific to the debugger which you are
+running. A useful example of this format when running under the Atari
+debugger allows a string to be output to the debugger without
+terminating debugging as shown in the following example:
+<br>&nbsp;
+<br>Dbmsg( 5, DB_COMMAND, "echo 'Debugging <a href="/historical/en/glossary/#Message">Message</a>';g" );
+<br>&nbsp;
+<br>The Atari Debugger only understands the value DB_COMMAND
+(0xF100) for <i>msg_num</i> as of version 3. Though it is normally
+harmless to run an application with embedded debugging messages when
+no debugger is present in the system, distribution versions of
+applications should have these instructions removed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/dbmsg.ui -->
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/dbmsg.ui -->
+Only if a resident debugger was loaded, which supports this
+call. The only debugger that currently supports this call is the Atari
+debugger.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/dbmsg.ui -->
+<a href="/historical/en/special-commands/">Special commands</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See Also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/dbmsg.ui -->
+<a href="/historical/en/bindings-for-dbmsg/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/dbmsg.ui -->
+<br>&nbsp;
+<pre>move.l    msg_arg,-(sp)  ; Offset 6
+move.w    msg_num,-(sp)  ; Offset 4
+move.w    srsrvd,-(sp)   ; Offset 2
+move.w    #11,-(sp)      ; Offset 0
+trap      #14            ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       10(sp),sp      ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

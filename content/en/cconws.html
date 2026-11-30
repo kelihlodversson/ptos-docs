@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "Cconws",
+  "path": "gemdos/chrinout/cconws.ui",
+  "id": "Cconws",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/character-input-output/",
+      "label": "Character input/output"
+    },
+    {
+      "href": "/historical/en/bindings-for-cconrs/",
+      "label": "Bindings for Cconrs"
+    },
+    {
+      "href": "/historical/en/bindings-for-cconws/",
+      "label": "Bindings for Cconws"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Character input/output",
+  "description": "Write a string to the standard output device.",
+  "prototype": "int32_t Cconws ( CONST BYTE *buf );",
+  "operation": "Write a string to the\nstandard output device.",
+  "function": true,
+  "order": 1753,
+  "parent": "character-input-output",
+  "bindings": {
+    "href": "/historical/en/bindings-for-cconws/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 9,
+      "args": [
+        {
+          "width": "L",
+          "operand": "buf"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconws.ui -->
+»Character console write string« - Write a string to the
+standard output device.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconws.ui -->
+9
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconws.ui -->
+The GEMDOS routine Cconws writes the string <i>buf</i> to
+GEMDOS handle 1 - normally the standard output device con:. The string
+must be NULL-terminated (with the ASCII character 0). With GEMDOS
+versions below 0.15, do not redirect this handle to a write-only
+device since the call tries to read from the output stream to process
+the 'special' keys.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconws.ui -->
+Under TOS 1.04 the function returns the value 0L on
+successful execution, or the value -1L in case of error.
+<br>Since <a href="/historical/en/magic/">MagiC</a> 3.00 is there no return value respectively is it the
+value form <a href="/historical/en/fwrite/">Fwrite</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconws.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconws.ui -->
+<a href="/historical/en/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconws.ui -->
+<a href="/historical/en/bindings-for-cconws/">Binding</a> &nbsp; <a href="/historical/en/cconrs/">Cconrs</a> &nbsp; <a href="/historical/en/vt-52-terminal/">VT-52 terminal</a> &nbsp; <a href="/historical/en/ascii-table/">ASCII table</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconws.ui -->
+<br>&nbsp;
+<pre>pea       buf          ; Offset 2
+move.w    #9,-(sp)     ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

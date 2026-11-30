@@ -1,0 +1,175 @@
+<!--
+{
+  "title": "Rwabs",
+  "path": "bios/function/rwabs.u",
+  "id": "Rwabs",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/about-the-bios/",
+      "label": "About the BIOS"
+    },
+    {
+      "href": "/historical/en/bindings-for-mediach/",
+      "label": "Bindings for Mediach"
+    },
+    {
+      "href": "/historical/en/bindings-for-rwabs/",
+      "label": "Bindings for Rwabs"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "About the BIOS",
+  "description": "Read/write absolute",
+  "prototype": "int32_t Rwabs ( int16_t rwflag, VOID *buff, int16_t cnt,\nint16_t recnr, int16_t dev, int32_t lrecno );",
+  "operation": "Read/write absolute",
+  "function": true,
+  "order": 33,
+  "parent": "about-the-bios",
+  "bindings": {
+    "href": "/historical/en/bindings-for-rwabs/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 4,
+      "args": [
+        {
+          "width": "W",
+          "operand": "rwflag"
+        },
+        {
+          "width": "L",
+          "operand": "buff"
+        },
+        {
+          "width": "W",
+          "operand": "cnt"
+        },
+        {
+          "width": "W",
+          "operand": "recnr"
+        },
+        {
+          "width": "W",
+          "operand": "dev"
+        },
+        {
+          "width": "L",
+          "operand": "lrecno"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/rwabs.u -->
+Read/write absolute
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/rwabs.u -->
+4
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/rwabs.u -->
+The BIOS routine Rwabs reads or writes data directly resp.
+from or to the drive that was specified with <i>dev</i>. The
+parameter <i>rwflag</i> is a bit-vector that specifies the type of
+operation. Valid are:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>rwflag-bit</i></td>
+<td> Meaning
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> 0 = Read
+<br>1 = Write
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> 0 = Pay regard to media change
+<br>1 = Do not read of affect media-change status
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> 0 = In case of error, start a retry
+<br>1 = Do not start a retry
+<br>For this, a hard disk driver that is compatible with AHDI 3.0 is
+required.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> 0 = Normal mode
+<br>1 = Physical mode (1)
+<br>For this, a hard disk driver that is compatible with AHDI 3.0 is
+required.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br><i>cnt</i> sectors from buffer <i>buff</i> will be
+transferred. In <i>recnr</i> the starting sector on the drive will be
+specified. <i>lrecno</i> will be used only if <i>recnr</i> has the
+value -1, and an AHDI 3.0-compatible <a href="/historical/en/xhdi-extended-harddisk-interface-version-1-30/">hard disk driver</a> is available.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/rwabs.u -->
+The function returns 0 if the access was successful, otherwise
+a negative number.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/rwabs.u -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/rwabs.u -->
+<a href="/historical/en/bindings-for-rwabs/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/rwabs.u -->
+<br>&nbsp;
+<pre>move.l    lrecno,-(sp)  ; Offset 14
+move.w    dev,-(sp)     ; Offset 12
+move.w    recnr,-(sp)   ; Offset 10
+move.w    cnt,-(sp)     ; Offset  8
+pea       buff          ; Offset  4
+move.w    rwflag,-(sp)  ; Offset  2
+move.w    #4,-(sp)      ; Offset  0
+trap      #13           ; Call <a href="/historical/en/bios/">BIOS</a>
+lea       $12(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/rwabs.u -->
+Fehler%=Bios(4,W:rwflag%,L:buff%,W:cnt%,W:recnr%,W:dev%,L:lrecno%)
+<!-- END_TOS.HYP -->
+</template>

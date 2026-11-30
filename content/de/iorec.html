@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "Iorec",
+  "path": "xbios/intrface/iorec.ui",
+  "id": "Iorec",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/schnittstellenprogrammierung/",
+      "label": "Schnittstellenprogrammierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-ikbdws/",
+      "label": "Bindings für Ikbdws"
+    },
+    {
+      "href": "/historical/de/bindings-fur-iorec/",
+      "label": "Bindings für Iorec"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Schnittstellenprogrammierung",
+  "description": "Adresse des Ein-/Ausgabepuffers ermitteln.",
+  "prototype": "IOREC *Iorec( int16_t dev );",
+  "operation": "Adresse des Ein-/Ausgabepuffers\nermitteln.",
+  "function": true,
+  "order": 1096,
+  "parent": "schnittstellenprogrammierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-iorec/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 14,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dev"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/iorec.ui -->
+»input output record« - Adresse des Ein-/Ausgabepuffers
+ermitteln.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/iorec.ui -->
+14
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/iorec.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine Iorec liefert die Adresse des
+Ein-/Ausgabe-Puffers eines seriellen Gerätes. Der Parameter
+<i>dev</i> kann folgende Werte annehmen:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">dev</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>RS-232</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>Tastatur</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>MIDI-Port</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/iorec.ui -->
+Die Funktion liefert als Ergebnis einen Zeiger auf die Struktur
+<a href="/historical/de/iorec-004018005/">IOREC</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/iorec.ui -->
+Alle TOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/iorec.ui -->
+<a href="/historical/de/schnittstellenprogrammierung/">Schnittstellenprogrammierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/iorec.ui -->
+<a href="/historical/de/bindings-fur-iorec/">Binding</a> &nbsp; <a href="/historical/de/bconmap/">Bconmap</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/iorec.ui -->
+<br>&nbsp;
+<pre>move.w    dev,-(sp)    ; Offset 2
+move.w    #14,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

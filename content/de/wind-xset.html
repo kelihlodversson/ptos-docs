@@ -1,0 +1,209 @@
+<!--
+{
+  "title": "wind_xset",
+  "path": "gem/aes/wind_/wind_xset.ui",
+  "id": "wind_xset",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fensterverwaltung/",
+      "label": "Fensterverwaltung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wind-xget/",
+      "label": "Bindings für wind_xget"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wind-xset/",
+      "label": "Bindings für wind_xset"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Fensterverwaltung",
+  "description": "verändert einzelne Parameter eines Fensters.",
+  "prototype": "int16_t wind_xset ( int16_t wi_shandle, int16_t wi_sfield,\nint16_t wi_sw1, int16_t wi_sw2, int16_t wi_sw3, int16_t wi_sw4,\nint16_t *wo_sw1, int16_t *wo_sw2, int16_t *wo_sw3, int16_t *wo_sw4 );",
+  "operation": "verändert einzelne Parameter eines Fensters.",
+  "function": true,
+  "order": 2781,
+  "parent": "fensterverwaltung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-wind-xset/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_xset.ui -->
+»Set Window« - verändert einzelne Parameter eines Fensters.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_xset.ui -->
+105
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_xset.ui -->
+Die Funktion verändert, abhängig von den übergebenen
+Parametern, verschiedene Eigenschaften des Fensters mit der Kennung
+<i>wi_shandle</i>. Es gilt für <i>wi_sfield</i>.
+<br>&nbsp;
+<br>Zusammenfassung aller <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/">Unterfunktionen</a>
+<br>&nbsp;
+<a id="WF_CURRXYWH_2C_20wind_xset"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+
+<tbody><tr><td class="historical-nowrap"><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_CURRXYWH">WF_CURRXYWH</a> (5)</td>
+<td>
+<br>setzt die Fenstergröße aus <i>wi_sw1</i>, <i>wi_sw2</i>,
+<i>wi_sw3</i> und <i>wi_sw4</i> fest.
+<br>&nbsp;
+<br><a href="/historical/de/xaaes/">XaAES</a> is compatible with all other <a href="/historical/de/aes/">AES</a>'s, except from the
+following points:
+<br>&nbsp;
+
+<ol>
+<li><p> If x, y, w and h all have a value of -1, <a href="/historical/de/xaaes/">XaAES</a> ignores the
+call, but fills in any return values when needed.
+<br>&nbsp;
+</p></li>
+<li><p> x and y values of -1 are 'legal', i.e, one cannot use -1 to use
+any old x value. Ofcourse, x and y coordinates are checked to be
+inside the rootwindow (not X when noleft = false).
+<br>&nbsp;
+</p></li>
+<li><p> When h have a value of 0, the window is infact shaded. This is
+a thing <a href="/historical/de/n-aes/">N.AES</a> does with MiNTSetter, altho I'm not sure this is
+correct. The application is sent a <a href="/historical/de/nachrichten/#WM_SHADED">WM_SHADED</a>. On the next
+<a href="/historical/de/wind-set/">wind_set</a>(handle, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_CURRXYWH">WF_CURRXYWH</a>,...) where the h coordinate is not equal
+to the window's shaded height, the window is unshaded. While the
+window is shaded via this method, shift-clicks on the window title to
+shade a window is ignored.
+<br>&nbsp;
+</p></li>
+</ol>
+
+<br><a href="/historical/de/xaaes/">XaAES</a> since 2004-09-22, there is an short <a href="/historical/de/wind-set/#WF_CURRXYWH_2C_20wind_set">version</a>.
+<br>&nbsp;
+<a id="WF_FULLXYWH_2C_20wind_xset"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_FULLXYWH">WF_FULLXYWH</a> (7)</td>
+<td>
+<br>If either <i>wi_sw1</i>, <i>wi_sw2</i>, <i>wi_sw3</i> or
+<i>wi_sw4</i> have a value of -1, that coordinate is not changed. If
+ALL coordinates have a value of -1, the window is actually moved to
+the current FULLXYWH coordinates, making the current window position
+the new PREVXYWH position.
+<br>&nbsp;
+
+<ol>
+<li> <a href="/historical/de/xaaes/">XaAES</a> returns the resulting FULLXYWH, which the window will be
+moved to on the next use of the FULLED gadget or...
+</li>
+<li> When all coordinates passed have a value of -1, <a href="/historical/de/xaaes/">XaAES</a> return
+the CURRXYWH of the new position the window was moved to, removing the
+need for a <a href="/historical/de/wind-get/">wind_get</a>(handle, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_CURRXYWH">WF_CURRXYWH</a>,...) call.
+</li>
+</ol>
+
+<br><a href="/historical/de/xaaes/">XaAES</a> since 2004-09-22, there is an short <a href="/historical/de/wind-set/#WF_FULLXYWH_2C_20wind_set">version</a>.
+<br>&nbsp;
+<a id="WF_PREVXYWH_2C_20wind_xset"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_PREVXYWH">WF_PREVXYWH</a> (6)</td>
+<td>
+<br>If either<i>wi_sw1</i>, <i>wi_sw2</i>, <i>wi_sw3</i> or
+<i>wi_sw4</i> have a value of -1, that coordinate is not changed. If
+ALL coordinates have a value of -1, the window is actually moved to
+the current PREVXYWH coordinates, making the current window position
+the new PREVXYWH position.
+<br>&nbsp;
+
+<ol>
+<li> <a href="/historical/de/xaaes/">XaAES</a> returns the resulting PREVXYWH, which the window will be
+moved to on the next use of the FULLED gadget or...
+</li>
+<li> When all coordinates passed have a value of -1, <a href="/historical/de/xaaes/">XaAES</a> return
+the CURRXYWH of the new position the window was moved to, removing the
+need for a <a href="/historical/de/wind-get/">wind_get</a>(handle, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_CURRXYWH">WF_CURRXYWH</a>,...) call.
+</li>
+</ol>
+
+<br><a href="/historical/de/xaaes/">XaAES</a> since 2004-09-22, there is an short <a href="/historical/de/wind-set/#WF_PREVXYWH_2C_20wind_set">version</a>.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Die Parameter wi_sw1, wi_sw2, wi_sw3 und wi_sw4
+sind dabei von der über den Parameter <i>wi_sfield</i> übergebenen
+Funktionsnummer abhängig.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_xset.ui -->
+Ein Fehler ist nur dann aufgetreten, wenn als Ergebnis 0
+zurückgegeben wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_xset.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_xset.ui -->
+<a href="/historical/de/fensterverwaltung/">Fensterverwaltung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_xset.ui -->
+<a href="/historical/de/bindings-fur-wind-xset/">Binding</a> &nbsp; <a href="/historical/de/wind-get/">wind_get</a> &nbsp; <a href="/historical/de/wind-create/">wind_create</a> &nbsp; <a href="/historical/de/object/">OBJECT</a> &nbsp; <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/">Unterfunktionsübersicht</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_xset.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/wind-xset/">wind_xset</a> ( int16_t wi_shandle, int16_t wi_sfield,
+                    int16_t wi_sw1, int16_t wi_sw2,
+                    int16_t wi_sw3, int16_t wi_sw4,
+                    int16_t *wo_sw1, int16_t *wo_sw2,
+                    int16_t *wo_sw3, int16_t *wo_sw4 );
+{
+   int_in[0]  = wi_shandle;
+   int_in[1]  = wi_sfield;
+   int_in[2]  = wi_sw1;
+   int_in[3]  = wi_sw2;
+   int_in[4]  = wi_sw3;
+   int_in[5]  = wi_sw4;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(105);
+
+   *wo_sw1 = int_out[1];
+   *wo_sw1 = int_out[2];
+   *wo_sw1 = int_out[3];
+   *wo_sw1 = int_out[4];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

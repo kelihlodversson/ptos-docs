@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "Frunlock",
+  "path": "gemdos/network/frunlock.ui",
+  "id": "Frunlock",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/network-functions/",
+      "label": "Network functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-frlock/",
+      "label": "Bindings for Frlock"
+    },
+    {
+      "href": "/historical/en/bindings-for-frunlock/",
+      "label": "Bindings for Frunlock"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Network functions",
+  "description": "Unlock a portion of a file",
+  "prototype": "int32_t Frunlock ( int16_t handle, int32_t start );",
+  "operation": "Unlock a portion of a file",
+  "function": true,
+  "order": 1656,
+  "parent": "network-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-frunlock/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 99,
+      "args": [
+        {
+          "width": "W",
+          "operand": "handle"
+        },
+        {
+          "width": "L",
+          "operand": "start"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frunlock.ui -->
+»Frunlock« - Unlock a portion of a file
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frunlock.ui -->
+99 (0x0063)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frunlock.ui -->
+The GEMDOS routine Frunlock serves to unlock the locked portion
+of a file. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> File ID
+</td></tr>
+
+<tr><td class="historical-nowrap">start</td>
+<td> Start position in the file
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frunlock.ui -->
+Returns <a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a> on success, or a negative <a href="/historical/en/gemdos/">GEMDOS</a> error code
+otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frunlock.ui -->
+Available when a network driver is installed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frunlock.ui -->
+<a href="/historical/en/network-functions/">Network functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frunlock.ui -->
+<a href="/historical/en/bindings-for-frunlock/">Binding</a> <a href="/historical/en/frlock/">Frlock</a> <a href="/historical/en/nversion/">Nversion</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/frunlock.ui -->
+<br>&nbsp;
+<pre>move.l    start,-(sp)  ; Offset 4
+move.w    handle,-(sp) ; Offset 2
+move.w    #99,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #8,sp        ; correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

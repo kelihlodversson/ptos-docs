@@ -1,0 +1,123 @@
+<!--
+{
+  "title": "edit_get_dirty",
+  "path": "gem/aes/edit_/edit_get_dirty.ui",
+  "id": "edit_get_dirty",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/editobjekt-funktionen/",
+      "label": "Editobjekt-Funktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-edit-get-cursor/",
+      "label": "Bindings für edit_get_cursor"
+    },
+    {
+      "href": "/historical/de/bindings-fur-edit-get-dirty/",
+      "label": "Bindings für edit_get_dirty"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Editobjekt-Funktionen",
+  "description": "testet, ob der Inhalt eines Editobjektes verändert worden ist.",
+  "prototype": "int16_t edit_get_dirty ( OBJECT *tree, int16_t obj );",
+  "operation": "testet, ob der Inhalt eines\nEditobjektes verändert worden ist.",
+  "function": true,
+  "order": 2670,
+  "parent": "editobjekt-funktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-edit-get-dirty/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_dirty.ui -->
+»Edit Object Get Dirtyflag« - testet, ob der Inhalt eines
+Editobjektes verändert worden ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_dirty.ui -->
+216 (Unterfunktion 7)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_dirty.ui -->
+Hiermit kann ermittelt werden, ob der Text zwischenzeitlich
+geändert wurde. Das Flag kann mit <a href="/historical/de/edit-set-dirty/">edit_set_dirty</a> oder <a href="/historical/de/edit-set-buf/">edit_set_buf</a>
+wieder zurückgesetzt werden.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td><i>tree</i></td>
+  <td>RSC-Baum des Objekts</td>
+</tr>
+<tr>
+  <td><i>obj</i></td>
+  <td>Objektnummer</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_dirty.ui -->
+Die Funktion liefert den Wert 1 wenn der Text verändert wurde
+und sonst 0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_dirty.ui -->
+ab <a href="/historical/de/magic/">MagiC</a> 5.20 mittels SharedLibrary
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_dirty.ui -->
+<a href="/historical/de/editobjekt-funktionen/">Editobjekt-Funktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_dirty.ui -->
+<a href="/historical/de/bindings-fur-edit-get-dirty/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_dirty.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/edit-get-dirty/">edit_get_dirty</a> ( <a href="/historical/de/object/">OBJECT</a> *tree, int16_t obj )
+{
+   int_in[0]  = obj;
+   int_in[1]  = 7;      /* Subcode für Funktion */
+
+   addr_in[0] = tree;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>( 216 );
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

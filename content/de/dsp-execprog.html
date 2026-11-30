@@ -1,0 +1,122 @@
+<!--
+{
+  "title": "Dsp_ExecProg",
+  "path": "xbios/dsp56001/execprog.ui",
+  "id": "Dsp_ExecProg",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-execboot/",
+      "label": "Bindings für Dsp_ExecBoot"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-execprog/",
+      "label": "Bindings für Dsp_ExecProg"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP-Programmierung",
+  "description": "DSP Programm starten",
+  "prototype": "void Dsp_ExecProg( int8_t *codeptr, int32_t codesize, int16_t\nability );",
+  "operation": "DSP Programm starten",
+  "function": true,
+  "order": 872,
+  "parent": "dsp-programmierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsp-execprog/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 109,
+      "args": [
+        {
+          "width": "L",
+          "operand": "codeptr"
+        },
+        {
+          "width": "L",
+          "operand": "codesize"
+        },
+        {
+          "width": "W",
+          "operand": "ability"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execprog.ui -->
+»Dsp_ExecProg« - DSP Programm starten
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execprog.ui -->
+109
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execprog.ui -->
+Die Funktion Dsp_ExecProg startet das im Binär-Format an der
+Stelle <i>codeptr</i> vorliegende DSP-Programm der Länge codesize.
+Seine Größe darf den durch <a href="/historical/de/dsp-reserve/">Dsp_Reserve</a> reservierten Speicher nicht
+überschreiten. Der Parameter <i>ability</i> identifiziert das
+Programm.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execprog.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execprog.ui -->
+Die Funktion ist nur auf Computern mit dem Signalprozessor
+DSP56001 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execprog.ui -->
+<a href="/historical/de/dsp-programmierung/">DSP-Programmierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execprog.ui -->
+<a href="/historical/de/bindings-fur-dsp-execprog/">Binding</a> &nbsp; <a href="/historical/de/dsp-lock/">Dsp_Lock</a> &nbsp; <a href="/historical/de/dsp-unlock/">Dsp_Unlock</a> &nbsp; <a href="/historical/de/dsp-available/">Dsp_Available</a> &nbsp; <a href="/historical/de/dsp-reserve/">Dsp_Reserve</a> &nbsp;
+<a href="/historical/de/dsp-loadprog/">Dsp_LoadProg</a> &nbsp; <a href="/historical/de/dsp-execboot/">Dsp_ExecBoot</a> &nbsp; <a href="/historical/de/dsp-lodtobinary/">Dsp_LodToBinary</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execprog.ui -->
+<br>&nbsp;
+<pre>move.w    ability,-(sp)  ; Offset 10
+move.l    codesize,-(sp) ; Offset  6
+pea       codeptr        ; Offset  2
+move.w    #109,-(sp)     ; Offset  0
+trap      #14            ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $C(sp),sp      ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

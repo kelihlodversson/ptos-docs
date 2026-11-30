@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "Bindings für F_lock",
+  "path": "gemdos/network/flock.ui",
+  "id": "Bindings_20f_C3_BCr_20F_lock",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/f-lock/",
+      "label": "F_lock"
+    },
+    {
+      "href": "/historical/de/f-lock/",
+      "label": "F_lock"
+    },
+    {
+      "href": "/historical/de/frlock/",
+      "label": "Frlock"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "F_lock",
+  "description": "Bindings für F_lock",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1653,
+  "parent": "f-lock"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/flock.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t Flock ( int16_t handle, int32_t length );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    length,-(sp) ; Offset 4
+move.w    handle,-(sp) ; Offset 2
+move.w    #100,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #8,sp        ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

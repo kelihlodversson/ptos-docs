@@ -1,0 +1,242 @@
+<!--
+{
+  "title": "wind_create",
+  "path": "gem/aes/wind_/wind_create.ui",
+  "id": "wind_create",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fensterverwaltung/",
+      "label": "Fensterverwaltung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wind-close/",
+      "label": "Bindings für wind_close"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wind-create/",
+      "label": "Bindings für wind_create"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Fensterverwaltung",
+  "description": "meldet ein neues Fenster an.",
+  "prototype": "int16_t wind_create ( int16_t wi_crkind, int16_t wi_crwx,\nint16_t wi_crwy, int16_t wi_crww, int16_t wi_crwh );",
+  "operation": "meldet ein neues Fenster an.",
+  "function": true,
+  "order": 2759,
+  "parent": "fensterverwaltung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-wind-create/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+»Window create« - meldet ein neues Fenster an.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+100
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+Die Funktion versucht beim <a href="/historical/de/aes/">AES</a> ein neues Fenster anzumelden und
+legt dabei gleichzeitig sein Aussehen und die maximale Größe fest.
+<br>&nbsp;
+<br>wi_crwx, wi_crwy, wi_crww, wi_crwh legen die maximale Ausdehnung
+des Fensters fest.
+<br>&nbsp;
+<br><i>wi_crkind</i> beschreibt die <a href="/historical/de/die-komponenten-eines-fensters/">Komponenten</a> als Bitvektor:
+<br>&nbsp;
+<a id="NAME"></a>
+<a id="CLOSER"></a>
+<a id="FULLER"></a>
+<a id="MOVER"></a>
+<a id="INFO"></a>
+<a id="SIZER"></a>
+<a id="UPARROW"></a>
+<a id="DNARROW"></a>
+<a id="VSLIDE"></a>
+<a id="LFARROW"></a>
+<a id="RTARROW"></a>
+<a id="HSLIDE"></a>
+<a id="HOTCLOSEBOX"></a>
+<a id="MENUBAR"></a>
+<a id="BACKDROP"></a>
+<a id="ICONIFIER"></a>
+<a id="BORDER"></a>
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Komponente</td>
+  <td>Wert</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>NAME</td>
+  <td>0x0001</td>
+  <td>Titelzeile</td>
+</tr>
+<tr>
+  <td>CLOSER</td>
+  <td>0x0002</td>
+  <td>Schließbox</td>
+</tr>
+<tr>
+  <td>FULLER</td>
+  <td>0x0004</td>
+  <td>Volle-Größe-Box</td>
+</tr>
+<tr>
+  <td>MOVER</td>
+  <td>0x0008</td>
+  <td>Fenster kann bewegt werden</td>
+</tr>
+<tr>
+  <td>INFO</td>
+  <td>0x0010</td>
+  <td>Infozeile</td>
+</tr>
+<tr>
+  <td>SIZER</td>
+  <td>0x0020</td>
+  <td>Größenverstellungsbox</td>
+</tr>
+<tr>
+  <td>UPARROW</td>
+  <td>0x0040</td>
+  <td>Pfeil nach oben</td>
+</tr>
+<tr>
+  <td>DNARROW</td>
+  <td>0x0080</td>
+  <td>Pfeil nach unten</td>
+</tr>
+<tr>
+  <td>VSLIDE</td>
+  <td>0x0100</td>
+  <td>vertikaler Slider</td>
+</tr>
+<tr>
+  <td>LFARROW</td>
+  <td>0x0200</td>
+  <td>Pfeil nach links</td>
+</tr>
+<tr>
+  <td>RTARROW</td>
+  <td>0x0400</td>
+  <td>Pfeil nach rechts</td>
+</tr>
+<tr>
+  <td>HSLIDE</td>
+  <td>0x0800</td>
+  <td>horizontaler Slider</td>
+</tr>
+<tr>
+  <td>HOTCLOSEBOX</td>
+  <td>0x1000</td>
+  <td>Close-Box mit Auto-Repeat</td>
+</tr>
+<tr>
+  <td>MENUBAR</td>
+  <td>0x1000</td>
+  <td>Menuzeile (<a href="/historical/de/xaaes/">XaAES</a>)</td>
+</tr>
+<tr>
+  <td>BACKDROP</td>
+  <td>0x2000</td>
+  <td>Hintergrund-Box</td>
+</tr>
+<tr>
+  <td>ICONIFIER</td>
+  <td>0x4000</td>
+  <td>Iconify-Button</td>
+</tr>
+<tr>
+  <td>BORDER</td>
+  <td>0x8000</td>
+  <td>border sizing</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Die Hotclose-Box steht erst ab PC-<a href="/historical/de/gem/">GEM</a> bzw.
+<a href="/historical/de/magic/">MagiC</a> (jeweils) ab Version 2.0 zur Verfügung. Nicht benötigte
+Fensterränder (z.B. Rand unten) werden ab <a href="/historical/de/aes/">AES</a>-Version 4.x bzw. MagiC
+3 weggelassen; dadurch stehen einige Pixel mehr an nutzbarer Fläche
+zur Verfügung.
+<br>&nbsp;
+<br>MENUBAR steht nur in <a href="/historical/de/xaaes/">XaAES</a> zur Verfügung. Es reserviert Platz
+für eine Menuzeile im Fenster. Die Menüzeile muß mit <a href="/historical/de/wind-set/">wind_set</a>
+angemeldet werden.
+<br>&nbsp;
+<br>Setting BORDER will make <a href="/historical/de/xaaes/">XaAES</a> allow for window border sizing
+without the SIZER gadget being used.
+<br>&nbsp;
+<br>Das Vorhandensein neuerer Komponenten wie beispielsweise dem
+Iconify-Button, sollte am besten per <a href="/historical/de/appl-getinfo/#UDO__25apgi_11">appl_getinfo</a> (Opcode 11) erfragt
+werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+Die Funktion liefert ein nicht negatives Handle, falls das
+AES noch ein freies Windowhandle zur Verfügung hat. Ein
+Rückgabewert kleiner Null signalisiert einen Fehler oder keine
+weiteren Handles mehr.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+<a href="/historical/de/fensterverwaltung/">Fensterverwaltung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+<a href="/historical/de/bindings-fur-wind-create/">Binding</a> &nbsp; <a href="/historical/de/wind-delete/">wind_delete</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/wind-create/">wind_create</a> (int16_t wi_crkind, int16_t wi_crwx,
+                     int16_t wi_crwy, int16_t wi_crww,
+                     int16_t wi_crwh)
+{
+   int_in[0]  = wi_crkind;
+   int_in[1]  = wi_crwx;
+   int_in[2]  = wi_crwy;
+   int_in[3]  = wi_crww;
+   int_in[4]  = wi_crwh;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(100) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

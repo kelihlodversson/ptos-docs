@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "OLGA_RENAME",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA_RENAME",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/olga-protocol/",
+      "label": "OLGA protocol"
+    },
+    {
+      "href": "/historical/en/olga-info-response-to/",
+      "label": "OLGA_INFO, Response to"
+    },
+    {
+      "href": "/historical/en/olga-rename-response-to/",
+      "label": "OLGA_RENAME, Response to"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "OLGA protocol",
+  "description": "Report name change of an object.",
+  "prototype": "",
+  "operation": "Report name change of an object.",
+  "function": false,
+  "order": 3575,
+  "parent": "olga-protocol"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »OLGA_RENAME« - Report name change of an object.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Number:</td>
+<td> 0x123a
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> This message is sent by the <a href="/historical/en/olga-server/">Server</a> to the Manager if the user
+has renamed or moved a file in the Server. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>Word 0</td>
+  <td>Message number (0x123a)</td>
+</tr>
+<tr>
+  <td>Word 1</td>
+  <td>AES ID of the program</td>
+</tr>
+<tr>
+  <td>Word 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 3+4</td>
+  <td>Pointer to the old filename including absolute</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>path</td>
+</tr>
+<tr>
+  <td>Word 5+6</td>
+  <td>Pointer to the new filename including absolute</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>path</td>
+</tr>
+<tr>
+  <td>Word 7</td>
+  <td>0</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> It is up to the discretion of the <a href="/historical/en/olga-server/">Server</a> whether
+it sends this message after the 'Save as...' command. It would be
+sensible in any case if the Server adopts the new path specification,
+or new filename, for the the document. Though links should exist only
+for files on <i>non-</i>interchangeable media, in practice this may
+be difficult or impossible to achieve. If the contents of the file has
+changed, then additionally the message <a href="/historical/en/olga-update/">OLGA_UPDATE</a> has to be sent.
+<br>&nbsp;
+<br>The Server subsequently receives a <a href="/historical/en/olga-rename-response-to/">reply</a>, to which it can react
+for instance by releasing the old memory area. Incidentally, the
+confirmation only means that the Manager has passed on the renaming;
+if the Client does not react to this, then the corresponding link is
+dead, i.e. it can no longer be supervised!
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/olga-server/">OLGA-Server</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/historical/en/olga-breaklink/">OLGA_BREAKLINK</a> &nbsp; <a href="/historical/en/olga-info/">OLGA_INFO</a> &nbsp; <a href="/historical/en/olga-update/">OLGA_UPDATE</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

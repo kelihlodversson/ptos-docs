@@ -1,0 +1,102 @@
+<!--
+{
+  "title": "Pgetauid",
+  "path": "gemdos/prozess/pgetauid.ui",
+  "id": "Pgetauid",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-pfork/",
+      "label": "Bindings für Pfork"
+    },
+    {
+      "href": "/historical/de/bindings-fur-pgetauid/",
+      "label": "Bindings für Pgetauid"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "User ID eines Prozesses zu Beginn ermitteln.",
+  "prototype": "int16_t Pgetauid ( void );",
+  "operation": "User ID eines Prozesses zu Beginn ermitteln.",
+  "function": true,
+  "order": 1543,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-pgetauid/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 325,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+»Pgetauid« - User ID eines Prozesses zu Beginn ermitteln.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+325 (0x0145)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+Die Funktion ermittelt die Anfangs-User-ID des aktuellen
+Prozesses. Zusammen mit <a href="/historical/de/psetauid/">Psetauid</a> kann damit in einer Multiuserumgebung
+festgestellt werden, wer der zuerst eingeloggte Benutzer war.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+Der Rückgabewert ist die Anfangs-User-ID des Prozesses.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+ab MiNT 1.11
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+<a href="/historical/de/bindings-fur-pgetauid/">Binding</a> &nbsp; <a href="/historical/de/psetauid/">Psetauid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetauid.ui -->
+<br>&nbsp;
+<pre>move.w    #325,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

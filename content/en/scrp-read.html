@@ -1,0 +1,176 @@
+<!--
+{
+  "title": "scrp_read",
+  "path": "gem/aes/scrp_/scrp_read.ui",
+  "id": "scrp_read",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/scrap-library/",
+      "label": "Scrap library"
+    },
+    {
+      "href": "/historical/en/bindings-for-scrp-clear/",
+      "label": "Bindings for scrp_clear"
+    },
+    {
+      "href": "/historical/en/bindings-for-scrp-read/",
+      "label": "Bindings for scrp_read"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Scrap library",
+  "description": "Obtain pathname of the clipboard.",
+  "prototype": "int16_t scrp_read ( int8_t *sc_rpscrap );",
+  "operation": "Obtain pathname of the clipboard.",
+  "function": true,
+  "order": 2898,
+  "parent": "scrap-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-scrp-read/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_read.ui -->
+»Scrap read« - Obtain pathname of the clipboard.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_read.ui -->
+80
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_read.ui -->
+The call scrp_read obtains the current directory which is being
+used for temporary storage (the clipboard).
+<br>&nbsp;
+<br><b>Note:</b> The clipboard directory path will lie in the
+parameter <i>sc_rpscrap</i> after the call. One must be sure that the
+receiving buffer is large enough for this.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_read.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<br>To quote Mike Fulton, Atari Computer:
+<br>"The scrp_read function is defined as possibly returning an
+error-code of zero. However, this function currently always returns a
+value of 1. Since this may change in future versions of GEM AES,
+applications should handle the case of the error-code even if the
+programmer does not expect to see it."
+<br>&nbsp;
+<br>As of PC-GEM Version 2.0 however the following values are
+returned: -1, if no path has been set yet; values &gt;= 0 are to be
+taken as a bit-vector that is meant to provide information about the
+found file types. The following assignments apply:
+<br>&nbsp;
+<a id="SCRAP_CSV"></a>
+<a id="SCRAP_TXT"></a>
+<a id="SCRAP_GEM"></a>
+<a id="SCRAP_IMG"></a>
+<a id="SCRAP_DCA"></a>
+<a id="SCRAP_USR"></a>
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>SCRAP_CSV</td>
+  <td>0x0001</td>
+  <td>=</td>
+  <td>scrap.csv</td>
+</tr>
+<tr>
+  <td>SCRAP_TXT</td>
+  <td>0x0002</td>
+  <td>=</td>
+  <td>scrap.txt</td>
+</tr>
+<tr>
+  <td>SCRAP_GEM</td>
+  <td>0x0004</td>
+  <td>=</td>
+  <td>scrap.gem</td>
+</tr>
+<tr>
+  <td>SCRAP_IMG</td>
+  <td>0x0008</td>
+  <td>=</td>
+  <td>scrap.img</td>
+</tr>
+<tr>
+  <td>SCRAP_DCA</td>
+  <td>0x0010</td>
+  <td>=</td>
+  <td>scrap.dca</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0x0020</td>
+  <td>=</td>
+  <td>scrap.dif (see Note)</td>
+</tr>
+<tr>
+  <td>SCRAP_USR</td>
+  <td>0x8000</td>
+  <td>=</td>
+  <td>scrap.usr</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>All other bits are reserved for future purposes.
+<br>&nbsp;
+<br><b>Note:</b> According to the docs for PC-GEM, scrap.usr is
+coded in bit 5, though the AES source text says bit 15.
+<br>&nbsp;
+<br>The library from the book <i>Vom Anfänger zum GEM-Profi</i>
+allocates bit 5 to DIF files. The extension is unofficial and works
+only if that library is used for the build.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_read.ui -->
+All AES versions, not present in <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_read.ui -->
+<a href="/historical/en/scrap-library/">Scrap library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_read.ui -->
+<a href="/historical/en/bindings-for-scrp-read/">Binding</a> &nbsp; <a href="/historical/en/scrp-write/">scrp_write</a> &nbsp; <a href="/historical/en/data-exchange-via-the-gem-clipboard/">Data exchange via the GEM clipboard</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/scrp_/scrp_read.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/scrp-read/">scrp_read</a> (int8_t *sc_rpscrap)
+{
+   addr_in[0] = sc_rpscrap;
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(80) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

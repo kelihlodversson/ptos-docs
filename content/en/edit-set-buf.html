@@ -1,0 +1,139 @@
+<!--
+{
+  "title": "edit_set_buf",
+  "path": "gem/aes/edit_/edit_set_buf.ui",
+  "id": "edit_set_buf",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/editable-object-functions/",
+      "label": "Editable object functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-edit-scroll/",
+      "label": "Bindings for edit_scroll"
+    },
+    {
+      "href": "/historical/en/bindings-for-edit-set-buf/",
+      "label": "Bindings for edit_set_buf"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Editable object functions",
+  "description": "Alter settings: Text buffer",
+  "prototype": "void edit_set_buf ( OBJECT *tree, int16_t obj, int8_t *buf,\nint32_t buflen );",
+  "operation": "Alter settings: Text buffer",
+  "function": true,
+  "order": 2688,
+  "parent": "editable-object-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-edit-set-buf/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_buf.ui -->
+»Edit Object Set Buffer« - Alter settings: Text buffer
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_buf.ui -->
+217 (sub-opcode 0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_buf.ui -->
+The call edit_set_buf is used to alter the settings of the text
+buffer for an editable object. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">tree</td>
+<td> Object tree
+</td></tr>
+
+<tr><td class="historical-nowrap">obj</td>
+<td> Object index
+</td></tr>
+
+<tr><td class="historical-nowrap">buf</td>
+<td> Text buffer. The text is present in DOS format with CR/LF as
+line-end identifier and is terminated by a Nullbyte.
+</td></tr>
+
+<tr><td class="historical-nowrap">buflen</td>
+<td> Length of text buffer inclusive of closing Nullbyte.
+
+</td></tr>
+</tbody></table></div>
+
+<br>The buffer is allocated to the text object, the number of lines
+are determined. The cursor is set to the start of the text. This call
+clears the Dirty flag.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_buf.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_buf.ui -->
+As of <a href="/historical/en/magic/">MagiC</a> 5.20 by means of a shared library.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_buf.ui -->
+<a href="/historical/en/editable-object-functions/">Editable object functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_buf.ui -->
+<a href="/historical/en/bindings-for-edit-set-buf/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_buf.ui -->
+<br>&nbsp;
+<pre>void <a href="/historical/en/edit-set-buf/">edit_set_buf</a> ( <a href="/historical/en/object/">OBJECT</a> *tree, int16_t obj, int8_t *buf,
+                    int32_t buflen )
+{
+   int_in[0]    = obj;
+   int_in[1]    = 0;      /* Sub-opcode for function */
+   int_in[2..3] = buflen;
+
+   addr_in[0] = tree;
+   addr_in[1] = buf;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>( 217 );
+
+   return;
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

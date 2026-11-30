@@ -1,0 +1,64 @@
+<!--
+{
+  "title": "Bindings für init_implaymix",
+  "path": "xbios/startrac/init_ipm.ui",
+  "id": "Bindings_20f_C3_BCr_20init_implaymix",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/init-implaymix/",
+      "label": "init_implaymix"
+    },
+    {
+      "href": "/historical/de/init-implaymix/",
+      "label": "init_implaymix"
+    },
+    {
+      "href": "/historical/de/init-hrec/",
+      "label": "init_hrec"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "init_implaymix",
+  "description": "Bindings für init_implaymix",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1240,
+  "parent": "init-implaymix"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ipm.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/de/xbios-trap/#xbios">xbios</a> ( 500, 123, int16_t select, int32_t startadr,
+int32_t endadr, int32_t counter, int16_t step, int16_t mode, int16_t
+midi );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    midi,-(sp)      ; Offset 22
+move.w    mode,-(sp)      ; Offset 20
+move.w    step,-(sp)      ; Offset 18
+move.l    counter,-(sp)   ; Offset 14
+move.l    endadr,-(sp)    ; Offset 10
+move.l    startadr,-(sp)  ; Offset 6
+move.w    select,-(sp)    ; Offset 4
+move.w    #122,-(sp)      ; Offset 2
+move.w    #500,-(sp)      ; Offset 0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       24(sp),sp       ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

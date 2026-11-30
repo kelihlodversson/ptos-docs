@@ -1,0 +1,62 @@
+<!--
+{
+  "title": "Der Gerätetreiber (MX_DDEV)",
+  "path": "magic/DFS/dfs_de.ui",
+  "id": "Der_20Ger_C3_A4tetreiber_20_28MX_DDEV_29",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/datenstrukturen-fur-ein-dfs/",
+      "label": "Datenstrukturen für ein DFS"
+    },
+    {
+      "href": "/historical/de/der-verzeichniseintrag-dir/",
+      "label": "Der Verzeichniseintrag (DIR)"
+    },
+    {
+      "href": "/historical/de/ddev-open/",
+      "label": "ddev_open"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Datenstrukturen für ein DFS",
+  "description": "Der Gerätetreiber (MX_DDEV)",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3280,
+  "parent": "datenstrukturen-fur-ein-dfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/DFS/dfs_de.ui -->
+<a id="Ger_C3_A4tetreiber_2C_20MX_DDEV"></a>
+<p>Der Unter-Gerätetreiber (MX_DDEV) wird beim Öffnen einer Datei
+von der DFS-Funktion <a href="/historical/de/dfs-dir2fd/">dfs_dir2FD</a> in den Dateideskriptor eingesetzt und
+vom DOS_XFS aufgerufen. Der MX_DDEV-Gerätetreiber muß folgende
+Funktionen bereitstellen:
+</p>
+<pre>typedef struct _mx_ddev
+{
+  LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*<a href="/historical/de/ddev-open/">ddev_open</a>)(struct _mx_dosfd *f);
+  LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*<a href="/historical/de/ddev-close/">ddev_close</a>)();
+  LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*<a href="/historical/de/ddev-read/">ddev_read</a>)();
+  LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*<a href="/historical/de/ddev-write/">ddev_write</a>)();
+  LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*<a href="/historical/de/ddev-stat/">ddev_stat</a>)();
+  LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*<a href="/historical/de/ddev-seek/">ddev_seek</a>)();
+  LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*<a href="/historical/de/ddev-datime/">ddev_datime</a>)();
+  LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*<a href="/historical/de/ddev-ioctl/">ddev_ioctl</a>)();
+  LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*<a href="/historical/de/ddev-delete/">ddev_delete</a>)();
+  LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*<a href="/historical/de/ddev-getc/">ddev_getc</a>)();
+  LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*<a href="/historical/de/ddev-getline/">ddev_getline</a>)();
+  LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*<a href="/historical/de/ddev-putc/">ddev_putc</a>)();
+} MX_DDEV;
+</pre>
+<p>Querverweis: <a href="/historical/de/das-dfs-konzept-von-magic/">DFS-Konzept in MagiC</a> &nbsp; <a href="/historical/de/das-xfs-konzept-von-magic/">XFS-Konzept in MagiC</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

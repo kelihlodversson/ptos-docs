@@ -1,0 +1,128 @@
+<!--
+{
+  "title": "testmps.s",
+  "path": "magic/MagiC_PC/magicpc_en.ui",
+  "id": "testmps.s",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/mec0-mps-interface/",
+      "label": "mec0 (MPS) interface"
+    },
+    {
+      "href": "/historical/en/mps-demo-cpp/",
+      "label": "mps_demo.cpp"
+    },
+    {
+      "href": "/historical/en/mec1-interface/",
+      "label": "mec1 interface"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "mec0 (MPS) interface",
+  "description": "testmps.s",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3484,
+  "parent": "mec0-mps-interface"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_PC/magicpc_en.ui -->
+<pre>*                                                 FS  15.08.96
+*
+*   ===========================================================
+*   Sample for the call of the MPS functions from Motorola side
+*   ===========================================================
+*
+* Source Windows-side:
+* --------------------
+* <a href="/historical/en/mps-base-cpp/">mps_base.cpp</a>, <a href="/historical/en/mps-demo-cpp/">mps_demo.cpp</a>
+*
+mps_code .equ  $4fbf                   * !! DO NOT ALTER !!
+DLL_ID   .equ  $01020304               * Enter own DLL_ID here
+
+* -------------------------------------- 60 bytes buffer
+bufsize  .equ  60
+.bss
+.even
+buffer:   ds.w  bufsize
+* --------------------------------------
+
+
+*
+* ------------------- Here we go: -----------------------------------
+*
+.text
+.globl _main
+_main:
+      moveq    #-1,d0                  * d0 to -1 (for testing)
+
+*     ===========================      * Call function 0 (Demo_0):
+      dc.w     mps_code                * = $4fbf
+      dc.l     DLL_ID                  * = Own DLL_ID
+      dc.w     0                       * Function number (here 0)
+*     ===========================
+      cmpi.l   #1,d0                   * Should return 1
+      bne      finish
+
+* Example for call with parameters (copy_string)
+* ----------------------------------
+      movea.l  #buffer,a0              * Pointer to buffer for string
+      move.l   #bufsize,d0             * Max. string length (incl.0-byte)
+
+*     ===========================      * Call function 4 (copy_string):
+      dc.w     mps_code                * = $4fbf
+      dc.l     DLL_ID                  * = Own DLL_ID
+      dc.w     4                       * Function number (here 4)
+*     ===========================
+
+      bsr      put_line                * Output line (a0)
+finish:
+      bsr      wait                    * <a href="/historical/en/powerdos/#Wait">Wait</a> for keypress
+      rts
+*
+* --------------------- END main routine _main -----------------------
+*
+
+
+* ------------------------ Output line (a0) --------------------------
+put_line:
+      moveq    #13,d0
+      bsr      put_char
+      moveq    #10,d0
+put_lnext:
+      bsr      put_char
+      move.b   (a0)+,d0
+      bne      put_lnext
+      rts
+
+* ------------------------ Output chatacter d0 -----------------------
+put_char:
+      movem.l  d0-d2/a0-a2,-(sp)
+      move.w   d0,-(sp)
+      move.w   #2,-(sp)
+      move.w   #3,-(sp)
+      trap     #13
+      addq.l   #6,sp
+      movem.l  (sp)+,d0-d2/a0-a2
+      rts
+
+* -------------------------- <a href="/historical/en/powerdos/#Wait">Wait</a> for keypress -----------------------
+wait:
+      move.w   #2,-(sp)
+      move.w   #2,-(sp)
+      trap     #13
+      addq.l   #4,sp
+      rts
+
+</pre>
+<p>See also: <a href="/historical/en/magic-pc-interface/">MagiC PC interface</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

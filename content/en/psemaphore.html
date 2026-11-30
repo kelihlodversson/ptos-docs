@@ -1,0 +1,219 @@
+<!--
+{
+  "title": "Psemaphore",
+  "path": "gemdos/prozess/psemapho.ui",
+  "id": "Psemaphore",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-prusage/",
+      "label": "Bindings for Prusage"
+    },
+    {
+      "href": "/historical/en/bindings-for-psemaphore/",
+      "label": "Bindings for Psemaphore"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Create, use or destroy a semaphore.",
+  "prototype": "int32_t Psemaphore ( int16_t mode, int32_t id, int32_t timeout\n);",
+  "operation": "Create, use or destroy a semaphore.",
+  "function": true,
+  "order": 1573,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-psemaphore/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 308,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mode"
+        },
+        {
+          "width": "L",
+          "operand": "id"
+        },
+        {
+          "width": "L",
+          "operand": "timeout"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psemapho.ui -->
+»Psemaphore« - Create, use or destroy a semaphore.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psemapho.ui -->
+308
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psemapho.ui -->
+The function Psemaphore implements non-counting semaphores.
+Only one process can access a semaphore at the same time.
+<br>&nbsp;
+<br>Semaphores can be used, for instance, to synchronise accesses to
+data structures in <a href="/historical/en/the-directory-u-shm/#Shared_20memory">shared memory</a> by different subprocesses: Hence a
+subprocess must try, before it accesses memory, to obtain possession
+of the semaphore. This can be created during initialisation, for
+instance, and removed again at program termination.
+<br>&nbsp;
+<br>Semaphores are identified by a name. This name is a LONGword
+that may contain four ASCII characters. Semaphores whose name starts
+with an underscore '_' are reserved for the operating system.
+<br>&nbsp;
+<br><b>The parameter <i>timeout</i> is only used in <i>mode
+2</i>. The following assignments apply:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">timeout</td>
+<td> = &nbsp;0: Return immediately.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> = -1: No timeout (wait indefinitely).
+
+</td></tr>
+</tbody></table></div>
+
+<br>Other values for <i>timeout</i> specify the delay time in
+milliseconds before a timeout occurs.
+<br>&nbsp;
+<br><b>The following values are possible for the parameter
+<i>mode</i>:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">mode</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Create a semaphore with the ID <i>id</i> (and grant ownership
+to the calling process)
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Destroy semaphore with the ID <i>id</i>; this works only if
+the semaphore is owned by the caller
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> Request ownership of the semaphore with the ID <i>id</i>; this
+blocks the caller until the semaphore becomes available, or a timeout
+occurs
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> Release ownership of semaphore with the ID <i>id</i>; this
+works only if the semaphore is owned by the caller
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> When a process creates a semaphore, it also owns
+it immediately. So that other processes may use it, it must first be
+released. As the creation of a semphore has to reserve internal
+memory, the function should be used frugally.
+<br>&nbsp;
+<br>If a blocked process is waiting for a semaphore (before the
+timeout occurs), and a different process destroys the semaphore, then
+the function Psemaphore returns with the message <a href="/historical/en/gemdos-error-messages/#ERANGE">ERANGE</a>, as the
+requested semaphore no longer exists.
+<br>&nbsp;
+<br>When a process terminates, all semaphores owned by it are
+released automatically (but not destroyed). The ownership of a
+semaphore can not be inherited (say with <a href="/reference/pfork/">Pfork</a>). If a process creates
+a semaphore and then crashes, the semaphore remains and cannot be
+removed any more.
+<br>&nbsp;
+<br>In <a href="/historical/en/magic/">MagiC</a>, plausibility checks ensure that no system semaphores
+can be released; in addition, only modes 2 and 3 are supported at
+present.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psemapho.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a>&nbsp; :</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/bios-error-messages/#ERROR">ERROR</a> :</td>
+<td> A semaphore was requested that the caller already owns
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a>:</td>
+<td> An attempt was made to create a semaphore that already exists,
+the caller is not the owner of the semaphore or a timeout has occurred
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#ERANGE">ERANGE</a>:</td>
+<td> The specified semaphore does not exist
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psemapho.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.92
+exists and MagiC as of version 3.0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psemapho.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psemapho.ui -->
+<a href="/historical/en/bindings-for-psemaphore/">Binding</a> &nbsp; <a href="/historical/en/semaphores-in-magic/">Semaphores in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psemapho.ui -->
+<br>&nbsp;
+<pre>move.l    timeout,-(sp)  ; Offset 8
+move.l    id,-(sp)       ; Offset 4
+move.w    mode,-(sp)     ; Offset 2
+move.w    #308,-(sp)     ; Offset 0
+trap      #1             ; <a href="/historical/en/gemdos/">GEMDOS</a>
+lea       $C(sp),sp      ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

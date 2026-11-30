@@ -1,0 +1,166 @@
+<!--
+{
+  "title": "Bindings für fsel_boxinput",
+  "path": "gem/aes/fsel_/fsel_boxinput.ui",
+  "id": "Bindings_20f_C3_BCr_20fsel_boxinput",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fsel-boxinput/",
+      "label": "fsel_boxinput"
+    },
+    {
+      "href": "/historical/de/fsel-boxinput/",
+      "label": "fsel_boxinput"
+    },
+    {
+      "href": "/historical/de/fsel-exinput/",
+      "label": "fsel_exinput"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "fsel_boxinput",
+  "description": "Bindings für fsel_boxinput",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2609,
+  "parent": "fsel-boxinput"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_boxinput.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td>
+<br>&nbsp;
+<a id="FSEL_CALLBACK"></a>
+<br>/* Prototyp des <a href="/historical/de/glossary/#Message">Message</a>-Handlers. */
+<br>typedef void <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (* FSEL_CALLBACK)(int16_t *msg);
+<br>&nbsp;
+<br>int16_t <a href="/historical/de/fsel-boxinput/">fsel_boxinput</a> ( int16_t *global, int8_t *fs_einpath,
+int8_t *fs_einsel, int16_t *fs_eexbutton, int8_t *elabel,
+FSEL_CALLBACK callback );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Umsetzung:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/fsel-boxinput/">fsel_boxinput</a> ( int16_t *global, int8_t *fs_einpath,
+                        int8_t *fs_einsel,
+                        int16_t *fs_eexbutton,
+                        int8_t *elabel,
+                        FSEL_CALLBACK callback )
+{
+  void *aespb[6], *addrin[6], *addrout[6];
+  int <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[5], <a href="/historical/de/vdi-bindings/#intin">intin</a>[16], <a href="/historical/de/vdi-bindings/#intout">intout</a>[7];
+
+  aespb[0] = <a href="/historical/de/vdi-bindings/#contrl">contrl</a>;
+  aespb[1] = global;
+  aespb[2] = <a href="/historical/de/vdi-bindings/#intin">intin</a>;
+  aespb[3] = <a href="/historical/de/vdi-bindings/#intout">intout</a>;
+  aespb[4] = addrin;
+  aespb[5] = addrout;
+
+  <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[0] = 91;
+  <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[1] = 0;
+  <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[2] = 2;
+  <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[3] = 4;
+  <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[4] = 0;
+
+   addr_in[0] = fs_einpath;
+   addr_in[1] = fs_einsel;
+   addr_in[2] = elabel;
+   addr_in[3] = callback;
+
+  _crystal((<a href="/historical/de/aespb/">AESPB</a> *)aespb);
+
+   *fs_eexbutton = int_out[1];
+   return ( int_out[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Adresse</td>
+  <td>Feldelement</td>
+  <td>Belegung</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>91    # Opcode der Funktion</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>0     # Einträge in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>2     # Einträge in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>4     # Einträge in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>0     # Einträge in addr_out</td>
+</tr>
+<tr>
+  <td>addr_in</td>
+  <td>addr_in[0]</td>
+  <td>fs_einpath</td>
+</tr>
+<tr>
+  <td>addr_in+4</td>
+  <td>addr_in[1]</td>
+  <td>fs_einsel</td>
+</tr>
+<tr>
+  <td>addr_in+8</td>
+  <td>addr_in[2]</td>
+  <td>elabel</td>
+</tr>
+<tr>
+  <td>addr_in+12</td>
+  <td>addr_in[3]</td>
+  <td>callback</td>
+</tr>
+<tr>
+  <td>int_out</td>
+  <td>int_out[0]</td>
+  <td><a href="/historical/de/return/">Return</a>-Wert</td>
+</tr>
+<tr>
+  <td>int_out+2</td>
+  <td>int_out[1]</td>
+  <td>fs_eexbutton</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Achtung</b> BoxKite benötigt Informationen aus dem
+'global'-Array der Hauptapplikation. Die mitgelieferten <a href="/historical/de/gem/">GEM</a>-Bindings
+von Entwicklungssystemen übergeben dieses normalerweise automatisch.
+</p>
+<!-- END_TOS.HYP -->
+</template>

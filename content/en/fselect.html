@@ -1,0 +1,229 @@
+<!--
+{
+  "title": "Fselect",
+  "path": "gemdos/file/fselect.ui",
+  "id": "Fselect",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-fseek64/",
+      "label": "Bindings for Fseek64"
+    },
+    {
+      "href": "/historical/en/bindings-for-fselect/",
+      "label": "Bindings for Fselect"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Enquiry of the file status with timeout.",
+  "prototype": "int32_t Fselect ( uint16_t timeout, int32_t *rfds, int32_t\n*wfds, ((int32_t) 0) );",
+  "operation": "Enquiry of the file status with timeout.",
+  "function": true,
+  "notes": {
+    "id": "ptos-file-notes",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "bdos/bdosmain.c",
+        "GEMDOS dispatch"
+      ],
+      [
+        "ptos",
+        "doc/fpoll-time64.txt",
+        "Legacy polling behavior and build requirements"
+      ],
+      [
+        "libcmini",
+        "include/mint/mintbind.h",
+        "68k macros and ARM and x32 declarations"
+      ],
+      [
+        "libcmini",
+        "sources/fpoll_time64.c",
+        "libcmini compatibility adapters"
+      ],
+      [
+        "libcmini",
+        "tests/fpoll_time64/test.c",
+        "Legacy timeout and bitmap regression tests"
+      ],
+      [
+        "paratos",
+        "host/posix/file.c",
+        "ParaTOS POSIX file operations"
+      ],
+      [
+        "paratos",
+        "host/ptos/dispatch.c",
+        "ParaTOS pTOS-hosted GEMDOS dispatch"
+      ]
+    ]
+  },
+  "order": 1497,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fselect/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 285,
+      "args": [
+        {
+          "width": "W",
+          "operand": "timeout"
+        },
+        {
+          "width": "L",
+          "operand": "rfds"
+        },
+        {
+          "width": "L",
+          "operand": "wfds"
+        },
+        {
+          "width": "L",
+          "operand": "dummy"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+»Fselect« - Enquiry of the file status with timeout.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+285
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+The function Fselect checks which open files are ready for
+reading or writing. The parameter <i>rfds</i> points to a LONG bitmap
+which describes the set of GEMDOS read file descriptors to wait for.
+<br>&nbsp;
+<br>In this longword, bit <i>n</i> is set when the file descriptor
+<i>n</i> is to be checked for input. An empty set may also be
+represented optionally by a NULL-pointer.
+<br>&nbsp;
+<br>In the same way, <i>wfds</i> points to a set of write file
+descriptors whose output status is to be checked.
+<br>&nbsp;
+<br>On return of the function, the handles of the files that are
+ready for reading or writing respectively and also should be checked
+are passed in <i>rfds</i> and <i>wfds</i>.
+<br>&nbsp;
+<br>Note that currently the only <a href="/historical/en/about-the-bios/">BIOS</a> device Fselect works with is
+the keyboard.
+<br>&nbsp;
+<br>With <i>timeout</i> one can specify how many milliseconds one
+should wait before the function returns. A value of 0 means in this
+case that the function waits until one of the specified files is ready
+for reading or writing.
+<br>&nbsp;
+<br>Example:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Fselect (0, 0L, 0L, 0L)</td>
+<td> waits forever
+</td></tr>
+
+<tr><td class="historical-nowrap">Fselect (1, 0L, 0L, 0L)</td>
+<td> waits for one millisecond
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 :</td>
+<td> In the specified time no files were ready for reading or
+writing (timeout)
+</td></tr>
+
+<tr><td class="historical-nowrap">&gt;0 :</td>
+<td> Sum of the set bits of <i>rfds</i> and <i>wfds</i>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EBADF">EBADF</a> :</td>
+<td> At least one of the handles is not assigned to an open file
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04 and
+<a href="/historical/en/magic/">MagiC</a> since version 3.00.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+<a href="/historical/en/bindings-for-fselect/">Binding</a> &nbsp; <a href="/historical/en/finstat/">Finstat</a> &nbsp; <a href="/historical/en/foutstat/">Foutstat</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p><code>Fselect</code> accepts an unsigned 16-bit timeout in milliseconds. Zero waits indefinitely. Each non-null
+        mask points to a 32-bit input/output bitmap for descriptors 0–31. The fourth argument can select exceptional
+        readiness. Errors or hangups set the bit in every requested mask, including an exception-only wait.</p>
+
+<p>The result counts ready bits across the supplied masks before any output masks are combined. Masks that share
+        an address receive the bitwise union of their results. An invalid selected descriptor clears the masks and returns
+<code>EIHNDL</code>. See <a href="/reference/fpoll-time64/">Fpoll_time64</a> for the underlying readiness semantics.</p>
+
+<pre class="prm-code"><code>int Fselect(unsigned short timeout, void *read_mask, void *write_mask, void *except_mask);</code></pre>
+
+<p>These C declarations describe the ARM and x32 libcmini adapters. They call the native <code>0x194</code> trap.
+      On 68k, libcmini uses the original <code>TRAP #1</code> opcode shown on this page. Both paths require
+<code>CONF_WITH_FPOLL_TIME64</code> and a supported managed caller.</p>
+
+<p>ParaTOS supports this legacy call through its POSIX backend. The pTOS-hosted guest dispatcher leaves it unimplemented.</p>
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+<br>&nbsp;
+<pre>move.l    dummy,-(sp)    ; Offset 12
+pea       wfds           ; Offset  8
+pea       rfds           ; Offset  4
+move.w    timeout,-(sp)  ; Offset  2
+move.w    #285,-(sp)     ; Offset  0
+trap      #1             ; <a href="/historical/en/gemdos/">GEMDOS</a>
+lea       $10(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

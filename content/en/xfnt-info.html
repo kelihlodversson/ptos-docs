@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "XFNT_INFO",
+  "path": "gem/vdi/structures/xfnt_info.ui",
+  "id": "XFNT_INFO",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/vdi-structures/",
+      "label": "VDI structures"
+    },
+    {
+      "href": "/historical/en/rect32/",
+      "label": "RECT32"
+    },
+    {
+      "href": "/historical/en/aes/",
+      "label": "AES"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "VDI structures",
+  "description": "XFNT_INFO",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2542,
+  "parent": "vdi-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/structures/xfnt_info.ui -->
+<pre>typedef struct
+{
+   int32_t  size;             /* Length of the structure; initialize
+                                 this entry before calling <a href="/historical/en/vqt-xfntinfo/">vqt_xfntinfo</a>  */
+   int16_t  format;           /* Font format, e.g. 4 for TrueType        */
+   int16_t  id;               /* Font ID, e.g. 6059                      */
+   int16_t  index;            /* <a href="/historical/en/index/">Index</a>                                   */
+   int8_t  font_name[50];     /* Font name, e.g. "Century 725 Italic BT" */
+   int8_t  family_name[50];   /* Font family name, e.g. "Century725 BT"  */
+   int8_t  style_name[50];    /* Font style name, e.g. "Italic"          */
+   int8_t  file_name1[200];   /* Name and path of the first font file,   */
+                              /* e.g. "C:\FONTS\TT1059M_.TTF"            */
+   int8_t  file_name2[200];   /* Name of the 2nd font file               */
+   int8_t  file_name3[200];   /* Name of the 3rd font file               */
+   int16_t  pt_cnt;           /* Number of available point sizes         */
+                              /* (<a href="/historical/en/vst-point/">vst_point</a>), e.g. 10                    */
+   int16_t  pt_sizes[64];     /* Available point sizes, e.g. { 8, 9, 10, */
+                              /*            11, 12, 14, 18, 24, 36, 48 } */
+} XFNT_INFO;
+</pre>
+<p><b>Note:</b> So that the information can be entered in the
+structure, the size of the structure must be entered into the
+component <i>size</i>.
+</p>
+<p>The following apply for the component <i>format</i>:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>1</td>
+  <td>=</td>
+  <td>Bitmap font</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>=</td>
+  <td>Speedo font</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>=</td>
+  <td>TrueType font</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>=</td>
+  <td>Type-1 font</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>All character strings are NULL-terminated strings in C format.
+Structure elements that are not demanded have <i>no</i> defined
+contents.
+</p>
+<p>See also: <a href="/historical/en/gem/">GEM</a> &nbsp; <a href="/historical/en/nvdi/">NVDI</a> &nbsp; <a href="/historical/en/vqt-xfntinfo/">vqt_xfntinfo</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

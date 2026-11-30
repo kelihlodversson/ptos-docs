@@ -1,0 +1,102 @@
+<!--
+{
+  "title": "Pgetpgrp",
+  "path": "gemdos/prozess/pgetpgrp.ui",
+  "id": "Pgetpgrp",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-pgetgroups/",
+      "label": "Bindings for Pgetgroups"
+    },
+    {
+      "href": "/historical/en/bindings-for-pgetpgrp/",
+      "label": "Bindings for Pgetpgrp"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Get current group number.",
+  "prototype": "int16_t Pgetpgrp ( void );",
+  "operation": "Get current group number.",
+  "function": true,
+  "order": 1553,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pgetpgrp/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 269,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetpgrp.ui -->
+»Pgetpgrp« - Get current group number.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetpgrp.ui -->
+269
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetpgrp.ui -->
+The function Pgetpgrp returns the group number code of the
+currently active process. Process groups are normally used for
+job-control and similar purposes.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetpgrp.ui -->
+Process group number of the active process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetpgrp.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetpgrp.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetpgrp.ui -->
+<a href="/historical/en/bindings-for-pgetpgrp/">Bindings for Pgetpgrp</a> &nbsp; <a href="/historical/en/pkill/">Pkill</a> &nbsp; <a href="/historical/en/pgetpid/">Pgetpid</a> &nbsp; <a href="/historical/en/psetpgrp/">Psetpgrp</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetpgrp.ui -->
+<br>&nbsp;
+<pre>move.w    #269,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

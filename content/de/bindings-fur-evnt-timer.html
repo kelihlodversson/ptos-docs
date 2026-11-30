@@ -1,0 +1,114 @@
+<!--
+{
+  "title": "Bindings für evnt_timer",
+  "path": "gem/aes/evnt_/evnt_timer.ui",
+  "id": "Bindings_20f_C3_BCr_20evnt_timer",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/evnt-timer/",
+      "label": "evnt_timer"
+    },
+    {
+      "href": "/historical/de/evnt-timer/",
+      "label": "evnt_timer"
+    },
+    {
+      "href": "/historical/de/nachrichten/",
+      "label": "Nachrichten"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "evnt_timer",
+  "description": "Bindings für evnt_timer",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2717,
+  "parent": "evnt-timer"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_timer.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/historical/de/evnt-timer/">evnt_timer</a> ( int16_t ev_tlocount, int16_t ev_thicount
+);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Umsetzung:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/evnt-timer/">evnt_timer</a> (int16_t ev_tlocount, int16_t ev_thicount)
+{
+   int_in[0] = ev_tlocount;
+   int_in[1] = ev_thicount;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (24) );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Adresse</td>
+  <td>Feldelement</td>
+  <td>Belegung</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>24    # Opcode der Funktion</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>2     # Einträge in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>1     # Einträge in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>0     # Einträge in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>0     # Einträge in addr_out</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>ev_tlocount</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1]</td>
+  <td>ev_thicount</td>
+</tr>
+<tr>
+  <td>int_out</td>
+  <td>int_out[0]</td>
+  <td><a href="/historical/de/return/">Return</a>-Wert</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

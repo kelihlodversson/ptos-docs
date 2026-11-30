@@ -1,0 +1,69 @@
+<!--
+{
+  "title": "PMODE",
+  "path": "xbios/structures/PMODE.ui",
+  "id": "PMODE",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xbios-strukturen/",
+      "label": "XBIOS Strukturen"
+    },
+    {
+      "href": "/historical/de/pci-rsc-desc/",
+      "label": "PCI_RSC_DESC"
+    },
+    {
+      "href": "/historical/de/scrclipmemblk/",
+      "label": "SCRCLIPMEMBLK"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "XBIOS Strukturen",
+  "description": "PMODE",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1408,
+  "parent": "xbios-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/PMODE.ui -->
+<pre>typedef struct  {
+   int8_t  name[34];
+   int16_t mode_id;       /* lfd. Nr.                             */
+   int16_t xres,yres;     /* Breite/Höhe in Pixeln                */
+   int16_t fx,fy;         /* Breite/Höhe gesamt                   */
+   int32_t colors;        /* Anzahl gleichzeitiger Farben         */
+   int16_t org;           /* Organisation des Speichers           */
+   int16_t fh10,fv10;     /* Zeilenfreq.*10, Bildfreq*10          */
+   int16_t aspect100;     /* 100*PixelBreite/PixelHöhe            */
+   int16_t disp_scan100;
+   int32_t clk;           /* Dotclock in Hz                       */
+   /*
+   * Register des Grafikcontrollers
+   */
+   int16_t Clock;         /* Frequenznummer, muß vorm Schreiben in */
+                          /* das Clock-Register über die IcsLut
+                             umgesetzt werden (s. u.)              */
+   int8_t  misc_out;
+   int8_t  ts[10];        /* Timing Sequencer Regs.                */
+   int8_t  crtc[35];      /* CRT-Controller Regs.                  */
+   int8_t  gdc[10];       /* Graphics Display Controller           */
+   int8_t  atc[24];       /* Attribute Controller                  */
+   int8_t  reserved[18];
+} PMODE;
+
+static int8_t IcsLut[32] = { 0,16,8,24,4,20,12,28,2,18,10,26,6,22,14,
+               30,1,17,9,25,5,21,13,29,3,19,11,27,7,23,15,31 };
+</pre>
+<p>Querverweis: <a href="/historical/de/crazy-dots-xbios-erweiterung/">Crazy-Dots-XBIOS-Erweiterung</a> &nbsp; <a href="/historical/de/readmode/">ReadMode</a> &nbsp;
+<a href="/historical/de/getactivemodedesc/">GetActiveModeDesc</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

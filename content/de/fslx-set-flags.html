@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "fslx_set_flags",
+  "path": "gem/aes/fslx_/fslx_set_flags.ui",
+  "id": "fslx_set_flags",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fileselektoren/",
+      "label": "Fileselektoren"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fslx-open/",
+      "label": "Bindings für fslx_open"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fslx-set-flags/",
+      "label": "Bindings für fslx_set_flags"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Fileselektoren",
+  "description": "setzt bestimmte Flags der Dateiauswahl für das ganze System.",
+  "prototype": "int16_t fslx_set_flags ( int16_t flags, int16_t *oldval );",
+  "operation": "setzt bestimmte Flags der\nDateiauswahl für das ganze System.",
+  "function": true,
+  "order": 2806,
+  "parent": "fileselektoren",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-fslx-set-flags/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+»File SelectionX SetFlags« - setzt bestimmte Flags der
+<a href="/historical/de/dateiauswahl/">Dateiauswahl</a> für das ganze System.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+195
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+Die Funktion setzt bestimmte Flags der Dateiauswahlbox für das
+ganze System. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">flags</td>
+<td> verschiedene Flags
+<a id="SHOW8P3"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+
+<tbody><tr><td class="historical-nowrap">1 =</td>
+<td> Format 8+3: Dies gilt nur für die Darstellung von
+Verzeichnissen auf DOS-Laufwerken. Entspricht dem Schalter
+"<a href="/historical/de/tos/">TOS</a>-Dateien als 8+3" in MagXDesk.
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">oldval</td>
+<td> vorheriger Wert
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+Die Funktion liefert im Fehlerfall den Wert 0, und den Wert 1
+bei fehlerfreier Ausführung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+Das Vorhandensein dieser Funktion kann per <a href="/historical/de/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a> (Opcode 7)
+festgestellt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+<a href="/historical/de/fileselektoren/">Fileselektoren</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+<a href="/historical/de/bindings-fur-fslx-set-flags/">Binding</a> &nbsp; <a href="/historical/de/fslx-open/">fslx_open</a> &nbsp; <a href="/historical/de/fslx-close/">fslx_close</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/fslx-set-flags/">fslx_set_flags</a> ( int16_t flags, int16_t *oldval )
+{
+   int_in[0] = 0;
+   int_in[1] = flags;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (195);
+
+   *oldval = int_out[1];
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

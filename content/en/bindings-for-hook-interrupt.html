@@ -1,0 +1,60 @@
+<!--
+{
+  "title": "Bindings for hook_interrupt",
+  "path": "xbios/pci_bios/hook_interrupt.ui",
+  "id": "Bindings_20for_20hook_interrupt",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/hook-interrupt/",
+      "label": "hook_interrupt"
+    },
+    {
+      "href": "/historical/en/hook-interrupt/",
+      "label": "hook_interrupt"
+    },
+    {
+      "href": "/historical/en/phys-to-virt/",
+      "label": "phys_to_virt"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "hook_interrupt",
+  "description": "Bindings for hook_interrupt",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1034,
+  "parent": "hook-interrupt"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/hook_interrupt.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>int32_t <a href="/historical/en/hook-interrupt/">hook_interrupt</a> (int32_t handle, uint32_t *routine,
+uint32_t *parameter);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    parameter,-(sp) ; Offset 10
+move.l    routine,-(sp)   ; Offset 6
+move.l    handle,-(sp)    ; Offset 2
+move.w    #311,-(sp)      ; Offset 0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       14(sp),sp       ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "vst_scratch",
+  "path": "gem/vdi/attribut/text/vst_scratch.ui",
+  "id": "vst_scratch",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/superior-attributes/",
+      "label": "Superior attributes"
+    },
+    {
+      "href": "/historical/en/bindings-for-vst-rotation/",
+      "label": "Bindings for vst_rotation"
+    },
+    {
+      "href": "/historical/en/bindings-for-vst-scratch/",
+      "label": "Bindings for vst_scratch"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Superior attributes",
+  "description": "»Set scratch buffer allocation mode«",
+  "prototype": "void vst_scratch ( int16_t handle, int16_t mode );",
+  "operation": "»Set scratch buffer allocation mode«",
+  "function": true,
+  "order": 1977,
+  "parent": "superior-attributes"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_scratch.ui -->
+»Set scratch buffer allocation mode«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_scratch.ui -->
+244
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_scratch.ui -->
+The call vst_scratch selects the way that the scratch buffer is
+created. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">mode</td>
+<td> Type of buffer
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Allocated size is large enough for bitmap and vector fonts with
+any special <a href="/historical/en/vst-effects/#Text_20effects">text effects</a> (default)
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> <a href="/historical/en/cbdraw/#Size">Size</a> is governed by the bitmap fonts; one should forgo text
+effects for vector fonts
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Do not create a scratch buffer, and forgo text effects
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Notes:</b> The scratch buffer is used for generation of text
+effects. As vector fonts are freely scalable, one cannot allocate a
+unique size for the scratch buffer.
+<br>&nbsp;
+<br>Atari recommends that at least <i>mode</i> 1 is set prior to
+<a href="/historical/en/vst-load-fonts/">vst_load_fonts</a> to prevent scratch buffer overruns.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_scratch.ui -->
+This function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_scratch.ui -->
+<a href="/historical/en/about-the-gdos/#FSM-GDOS">FSM-GDOS</a>, and <a href="/historical/en/speedogdos/">SpeedoGDOS</a> as of version 4.00.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_scratch.ui -->
+<a href="/historical/en/text-attributes/">Text attributes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_scratch.ui -->
+<a href="/historical/en/bindings-for-vst-scratch/">Binding</a> &nbsp; <a href="/historical/en/about-the-gdos/">GDOS</a> &nbsp; <a href="/historical/en/speedogdos/">SpeedoGDOS</a> &nbsp; <a href="/historical/en/vst-effects/">vst_effects</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

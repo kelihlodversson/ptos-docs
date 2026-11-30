@@ -1,0 +1,105 @@
+<!--
+{
+  "title": "proc_malloc",
+  "path": "gem/aes/proc_/proc_malloc.ui",
+  "id": "proc_malloc",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessverwaltung/",
+      "label": "Prozessverwaltung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-proc-info/",
+      "label": "Bindings für proc_info"
+    },
+    {
+      "href": "/historical/de/bindings-fur-proc-malloc/",
+      "label": "Bindings für proc_malloc"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Prozessverwaltung",
+  "description": "Allocate memory",
+  "prototype": "void *proc_malloc ( int32_t size, int32_t *ret_size );",
+  "operation": "Allocate memory",
+  "function": true,
+  "order": 3030,
+  "parent": "prozessverwaltung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-proc-malloc/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+»Process memory allocation« - Allocate memory
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+64
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+The call proc_malloc allocates a memory block of <i>size</i>
+bytes.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+The function returns a pointer to the allocated memory block,
+or 0 if failed. <i>ret_size</i> is filled with either the size of the
+allocated memory block, or with the maximum available size.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+The function is only available under GEM XM and FreeGEM/XM.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+<a href="/historical/de/prozessverwaltung/">Prozessverwaltung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+<a href="/historical/de/bindings-fur-proc-malloc/">Binding</a> &nbsp; <a href="/historical/de/proc-mfree/">proc_mfree</a> &nbsp; <a href="/historical/de/proc-setblock/">proc_setblock</a> &nbsp; <a href="/historical/de/proc-shrink/">proc_shrink</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+<br>&nbsp;
+<pre>void *<a href="/historical/de/proc-malloc/">proc_malloc</a> (int32_t size, int32_t *ret_size)
+{
+   addr_in[0] = size;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(64);
+
+   *ret_size = addr_out[1];
+
+   return ( addr_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

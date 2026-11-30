@@ -1,0 +1,83 @@
+<!--
+{
+  "title": "CPX programming guidelines",
+  "path": "gem/cpxdoku.u",
+  "id": "CPX_20programming_20guidelines",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/about-xcontrol/",
+      "label": "About XCONTROL"
+    },
+    {
+      "href": "/historical/en/about-xcontrol/",
+      "label": "About XCONTROL"
+    },
+    {
+      "href": "/historical/en/cpx-functions/",
+      "label": "CPX functions"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "About XCONTROL",
+  "description": "CPX programming guidelines",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3199,
+  "parent": "about-xcontrol"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/cpxdoku.u -->
+<a id="Guidelines_20for_20CPX_20modules"></a>
+<p>When programming a CPX module one should keep to the following
+rules if possible:
+</p>
+<ul>
+<li> Release reserved memory as soon as possible
+</li>
+<li> XControl functions should always be used if this is possible
+</li>
+<li> The user interface should be as simple as possible and
+fashioned in a similar way to other CPX modules
+</li>
+<li> Graphical elements are to be preferred to menu commands
+</li>
+<li> 'OK' and 'Cancel' should always be implemented (if possible)
+</li>
+<li> <a href="/historical/en/popup/">Popup</a> menus should be depicted as text with a shadowed rectanle
+</li>
+<li> <a href="/historical/en/messages/#AC_CLOSE">AC_CLOSE</a> (quitting of the main program) is evaluated as
+'Cancel'
+</li>
+<li> WM_CLOSE (closing of the XControl window) is evaluated as 'OK'
+</li>
+<li> 'Save' is evaluated as 'OK' without quitting the dialog
+</li>
+<li> The root object of the CPX always has a size of 256*176 pixels
+<b>Exception:</b> Under <a href="/historical/en/about-xcontrol/#COPS">COPS</a> the object tree may have a size of up to
+512*384 pixels
+</li>
+<li> Interrupt vectors may not be altered
+</li>
+<li> <a href="/historical/en/xform-do/">Xform_do</a> may not be mixed with functions for <a href="/historical/en/about-xcontrol/#Event_20CPX">Event CPXs</a>
+</li>
+<li> One must not forget about reserved memory when quitting the
+CPX, as this would lead to fragmentation of the memory otherwise
+</li>
+<li> One must not use IDs already being used by other CPXs
+</li>
+<li> Opened files must be closed again
+</li>
+<li> Opened VDI workstations must be closed again in every case
+(at the latest at the receipt of a AC_CLOSE or WM_CLOSE message), if
+they are no longer needed
+</li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

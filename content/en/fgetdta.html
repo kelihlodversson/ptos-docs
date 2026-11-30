@@ -1,0 +1,123 @@
+<!--
+{
+  "title": "Fgetdta",
+  "path": "gemdos/file/fgetdta.ui",
+  "id": "Fgetdta",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-fgetchar/",
+      "label": "Bindings for Fgetchar"
+    },
+    {
+      "href": "/historical/en/bindings-for-fgetdta/",
+      "label": "Bindings for Fgetdta"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Obtain the transfer address for floppy disk operations.",
+  "prototype": "DTA *Fgetdta ( void );",
+  "operation": "Obtain the transfer address for\nfloppy disk operations.",
+  "function": true,
+  "order": 1467,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fgetdta/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 47,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetdta.ui -->
+»Get disk transfer address« - Obtain the transfer address for
+floppy disk operations.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetdta.ui -->
+47
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetdta.ui -->
+The GEMDOS routine Fgetdta obtains the address of a buffer for
+<a href="/historical/en/fsfirst/">Fsfirst</a> and <a href="/historical/en/fsnext/">Fsnext</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetdta.ui -->
+The function returns a pointer to the address of the <a href="/historical/en/dta/">DTA</a>
+(<b>D</b>isk <b>T</b>ransfer <b>A</b>ddress).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetdta.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetdta.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Comment:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetdta.ui -->
+When an application launches, its <a href="/historical/en/dta/">DTA</a> overlaps the command line
+string in the process' basepage. Any use of the <a href="/historical/en/fsfirst/">Fsfirst</a> or <a href="/historical/en/fsnext/">Fsnext</a> call
+withoutn first reallocating a new <a href="/historical/en/dta/">DTA</a> will cause the process' command
+line to be corrupted. To prevent this, you should use <a href="/historical/en/fsetdta/">Fsetdta</a> to
+define a new <a href="/historical/en/dta/">DTA</a> structure for your process prior to using <a href="/historical/en/fsfirst/">Fsfirst</a> or
+<a href="/historical/en/fsnext/">Fsnext</a>. Be careful of assigning your <a href="/historical/en/dta/">DTA</a> to a local or automatic
+variable without setting it to its original value before the variable
+goes out of scope.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetdta.ui -->
+<a href="/historical/en/bindings-for-fgetdta/">Binding</a> &nbsp; <a href="/historical/en/fsetdta/">Fsetdta</a> &nbsp; <a href="/historical/en/fsfirst/">Fsfirst</a> &nbsp; <a href="/historical/en/fsnext/">Fsnext</a> &nbsp; <a href="/historical/en/dta/">DTA</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetdta.ui -->
+<br>&nbsp;
+<pre>move.w    #47,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fgetdta.ui -->
+Pointer%=Gemdos(&H2F)
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,63 @@
+<!--
+{
+  "title": "Bitmap format for printer drivers",
+  "path": "gem/vdi/vdi_en.u",
+  "id": "Bitmap_20format_20for_20printer_20drivers",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/gdos-drivers/",
+      "label": "GDOS drivers"
+    },
+    {
+      "href": "/historical/en/minimum-range-of-functions-for-printer-drivers/",
+      "label": "Minimum range of functions for printer drivers"
+    },
+    {
+      "href": "/historical/en/fax-drivers/",
+      "label": "Fax drivers"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "GDOS drivers",
+  "description": "Bitmap format for printer drivers",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1856,
+  "parent": "gdos-drivers"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<a id="Printer_20drivers_2C_20Bitmap_20format"></a>
+<p>Just as for the screen, <a href="/historical/en/vq-scrninfo/">vq_scrninfo</a> returns the format of the
+bitmap for printers as well. As a rule, there are only 3 different
+formats here:
+</p>
+<ul>
+<li> Monochrome bitmap, if the driver has 2 colours.
+</li>
+<li> Three sequential planes, if the driver has 8 colours.
+</li>
+<li> Packed pixels with 32 bits, if the driver runs in TrueColor
+mode.
+</li>
+</ul>
+
+<p>As formats (1) and (3) will be self-explanatory, we only need to
+deal with format (2) here: For 8 colours, a coloured bitmap consists
+of 3 complete planes lying sequentially in memory. So the
+device-specific raster format corrresponds to the standard format. The
+allocation of the VDI colour index to pixel values follows the
+standard arrangement that applies to all VDI drivers.
+</p>
+<p>See also: <a href="/historical/en/printer-drivers/">Printer drivers</a> &nbsp; <a href="/historical/en/raster-formats/">Raster formats</a> &nbsp; <a href="/historical/en/vro-cpyfm/">vro_cpyfm</a> &nbsp;
+<a href="/historical/en/vrt-cpyfm/">vrt_cpyfm</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

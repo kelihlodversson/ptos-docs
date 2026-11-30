@@ -1,0 +1,139 @@
+<!--
+{
+  "title": "STEFcntrl",
+  "path": "gemdos/system/stefcntr.ui",
+  "id": "STEFcntrl",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/systemfunktionen/",
+      "label": "Systemfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-ssystem/",
+      "label": "Bindings für Ssystem"
+    },
+    {
+      "href": "/historical/de/bindings-fur-stefcntrl/",
+      "label": "Bindings für STEFcntrl"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Systemfunktionen",
+  "description": "STEmulator Kontrollfunktionen",
+  "prototype": "int32_t STEFcntrl ( int16_t func, int32_t special1, int32_t\nspecial2 );",
+  "operation": "STEmulator Kontrollfunktionen",
+  "function": true,
+  "order": 1678,
+  "parent": "systemfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-stefcntrl/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 24000,
+      "args": [
+        {
+          "width": "W",
+          "operand": "func"
+        },
+        {
+          "width": "L",
+          "operand": "special1"
+        },
+        {
+          "width": "L",
+          "operand": "special2"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/stefcntr.ui -->
+»STEFcntrl« - <a href="/historical/de/stemulator/">STEmulator</a> Kontrollfunktionen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/stefcntr.ui -->
+24000 (0x5DC0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/stefcntr.ui -->
+<br>&nbsp;
+<br>SET_INFOTEXT (1)
+<br>special1 = (int8_t *) Zeiger auf neue Infozeile
+<br>special2 = (int8_t *) Zeiger auf alte Infozeile
+<br>&nbsp;
+<br>Der String auf den <i>special1</i> zeigt, wird als neue
+Infozeile in die Status-Zeile des <a href="/historical/de/stemulator/">STEmulator</a> übernommen. Ein Wert von
+NULL schaltet wieder auf die Standard-Anzeige zurück.
+<br>&nbsp;
+<br>Wenn in <i>special2</i> ein gültiger Zeiger auf einen Buffer
+übergeben wird, enthält dieser nach dem Funktionsaufruf den alten
+Text der Infozeile. Bei NULL, passiert nichts.
+<br>&nbsp;
+<br>SET_WINDOWTITLE (2)
+<br>special1 = (int8_t *) Zeiger auf neue Titelzeile
+<br>special2 = (int8_t *) Zeiger auf alte Titelzeile
+<br>&nbsp;
+<br>Der String auf den <i>special1</i> zeigt, wird als neue Titel
+des <a href="/historical/de/stemulator/">STEmulator</a>-Fenster übernommen.
+<br>&nbsp;
+<br>Wenn in <i>special2</i> ein gültiger Zeiger auf einen Buffer
+übergeben wird, enthält dieser nach dem Funktionsaufruf den alten
+Fenstertitel. Bei NULL, passiert nichts.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/stefcntr.ui -->
+<a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> = Unbekannte Funktion
+<br><a href="/historical/de/gemdos-fehlermeldungen/#ERANGE">ERANGE</a> = ungültiger Parameter
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/stefcntr.ui -->
+<a href="/historical/de/stemulator/">STEmulator</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/stefcntr.ui -->
+<a href="/historical/de/systemfunktionen/">Systemfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/stefcntr.ui -->
+<a href="/historical/de/bindings-fur-stefcntrl/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/stefcntr.ui -->
+<br>&nbsp;
+<pre>move.l    special2,-(sp)   ; Offset 8
+move.l    special1,-(sp)   ; Offset 4
+move.w    func,-(sp)       ; Offset 2
+move.w    #24000,-(sp)     ; Offset 0
+trap      #1               ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $0c(sp),sp       ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

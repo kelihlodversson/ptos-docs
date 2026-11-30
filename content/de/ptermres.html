@@ -1,0 +1,168 @@
+<!--
+{
+  "title": "Ptermres",
+  "path": "gemdos/prozess/ptermres.ui",
+  "id": "Ptermres",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-pterm0/",
+      "label": "Bindings für Pterm0"
+    },
+    {
+      "href": "/historical/de/bindings-fur-ptermres/",
+      "label": "Bindings für Ptermres"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "Programm beenden, aber im Speicher behalten.",
+  "prototype": "void Ptermres ( int32_t keepcnt, int16_t retcode );",
+  "operation": "Programm beenden, aber im\nSpeicher behalten.",
+  "function": true,
+  "native": "/reference/ptermres/",
+  "order": 1619,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-ptermres/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 49,
+      "args": [
+        {
+          "width": "L",
+          "operand": "keepcnt"
+        },
+        {
+          "width": "W",
+          "operand": "retcode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptermres.ui -->
+»terminate and stay resident« - Programm beenden, aber im
+Speicher behalten.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptermres.ui -->
+49
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptermres.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Ptermres beendet ein Programm, ein Teil der
+TPA des Programms verbleibt jedoch intakt und der verbliebene Speicher
+wird aus <a href="/historical/de/speicherverwaltung/">Speicherverwaltung</a> des GEMDOS entfernt. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">keepcnt</td>
+<td> Anzahl der Bytes, die resident gehalten werden sollen (gilt ab
+Anfang der Basepage und schließt die Länge des TEXT, DATA und BSS
+Segments des Programms plus der Länge des Stacks ein; Minimum sind
+128 Bytes).
+<br><b>Achtung:</b> Der nach diesem Aufruf verbliebene Speicher
+kann später nicht freigegeben werden, da er komplett aus der
+<a href="/historical/de/speicherverwaltung/">Speicherverwaltung</a> des GEMDOS entfernt wurde.
+</td></tr>
+
+<tr><td class="historical-nowrap">retcode</td>
+<td> Status, der an das aufrufende Programm zurückgegeben wird.
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">-32 =</td>
+<td> sollte nicht benutzt werden, da man diesen Wert bei per
+Control-C abgebrochenen Programmen erhält.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;-1 =</td>
+<td> sollte nicht benutzt werden, da dieser Wert ab GEMDOS 0.15 bei
+einem Programmabsturz zurückgeliefert wird.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;0 =</td>
+<td> kein Fehler aufgetreten
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;1 =</td>
+<td> allgemeiner Fehler
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;2 =</td>
+<td> Fehler in den Parametern
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Im <a href="/historical/de/netzwerk/">Netzwerk</a> werden alle Lockings des Prozesses
+aufgehoben.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptermres.ui -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptermres.ui -->
+Alle <a href="/historical/de/gemdos/">GEMDOS</a> Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptermres.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptermres.ui -->
+<a href="/historical/de/bindings-fur-ptermres/">Binding</a> &nbsp; <a href="/historical/de/pexec/">Pexec</a> &nbsp; <a href="/historical/de/pterm/">Pterm</a> &nbsp; <a href="/historical/de/pterm0/">Pterm0</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptermres.ui -->
+<br>&nbsp;
+<pre>move.w    retcode,-(sp)  ; Offset 6
+move.l    keepcnt,-(sp)  ; Offset 2
+move.w    #49,-(sp)      ; Offset 0
+trap      #1             ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #8,sp          ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

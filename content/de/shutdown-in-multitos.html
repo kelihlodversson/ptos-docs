@@ -1,0 +1,62 @@
+<!--
+{
+  "title": "Shutdown in MultiTOS",
+  "path": "magic/shutdown/shutdown_de.ui",
+  "id": "Shutdown_20in_20MultiTOS",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/allgemeines-zum-shutdown/",
+      "label": "Allgemeines zum Shutdown"
+    },
+    {
+      "href": "/historical/de/allgemeines-zum-shutdown/",
+      "label": "Allgemeines zum Shutdown"
+    },
+    {
+      "href": "/historical/de/shutdown-in-magic/",
+      "label": "Shutdown in MagiC"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Allgemeines zum Shutdown",
+  "description": "Shutdown in MultiTOS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3251,
+  "parent": "allgemeines-zum-shutdown"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/shutdown/shutdown_de.ui -->
+<p>Unter MultiTOS müssen Programme folgendes tun, um den <a href="/historical/de/shutdown/">Shutdown</a>
+Mechanismus zu unterstützen:
+</p>
+<ul>
+<li><p> <a href="/historical/de/shel-write/">shel_write</a> (mit doex = 9) ausführen, um dem <a href="/historical/de/aes/">AES</a> mitzuteilen,
+daß sie die Nachricht <a href="/historical/de/nachrichten/#AP_TERM">AP_TERM</a> verstehen.
+<br>&nbsp;
+</p></li>
+<li><p> bei Empfang der AP_TERM-Nachricht terminieren oder <a href="/historical/de/nachrichten/#AP_TFAIL">AP_TFAIL</a>
+verschicken.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>Hinweis:</b> MultiTOS schickt die AP_TERM-Nachricht dabei nur
+an solche Prozesse, die explizit AP_TERM verstehen. Da derzeit kaum
+Programme existieren, die ein entsprechendes shel_write absetzen, würde
+eine solche Implementierung in MagiC nicht das gewünschte Ergebnis
+liefern. Daher wurde ein anderes Verfahren gewählt, bei dem die
+AP_TERM Nachricht an <i>alle</i> laufenden Applikationen verschickt
+wird.
+</p>
+<p>Querverweis: <a href="/historical/de/shutdown-in-magic/">Shutdown in MagiC</a> &nbsp; <a href="/historical/de/shel-write/">shel_write</a> &nbsp; <a href="/historical/de/der-shutdown-aus-sicht-der-applikation/">Shutdown beim Empfänger</a> &nbsp; <a href="/historical/de/der-shutdown-aus-sicht-des-initiators/">Shutdown beim Initiator</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

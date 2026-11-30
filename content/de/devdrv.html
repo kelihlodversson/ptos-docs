@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "DEVDRV",
+  "path": "magic/XFS/xfs_de.ui",
+  "id": "DEVDRV",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xfs-strukturen/",
+      "label": "XFS-Strukturen"
+    },
+    {
+      "href": "/historical/de/dev-descr/",
+      "label": "dev_descr"
+    },
+    {
+      "href": "/historical/de/filesys/",
+      "label": "FILESYS"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "XFS-Strukturen",
+  "description": "DEVDRV",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3424,
+  "parent": "xfs-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_de.ui -->
+<p>Diese Struktur ist wie folgt definiert:
+</p>
+<pre>typedef struct devdrv
+{
+    LONG (*open)      (<a href="/historical/de/fileptr/">FILEPTR</a> *f);
+    LONG (*write)     (<a href="/historical/de/fileptr/">FILEPTR</a> *f, BYTE *buf, LONG bytes);
+    LONG (*read)      (<a href="/historical/de/fileptr/">FILEPTR</a> *f, BYTE *buf, LONG bytes);
+    LONG (*lseek)     (<a href="/historical/de/fileptr/">FILEPTR</a> *f, LONG where, WORD whence);
+    LONG (*ioctl)     (<a href="/historical/de/fileptr/">FILEPTR</a> *f, WORD mode, VOID *buf);
+    LONG (*datime)    (<a href="/historical/de/fileptr/">FILEPTR</a> *f, WORD *timeptr, WORD rwflag);
+    LONG (*close)     (<a href="/historical/de/fileptr/">FILEPTR</a> *f, WORD pid);
+    LONG (*select)    (<a href="/historical/de/fileptr/">FILEPTR</a> *f, LONG proc, WORD mode);
+    VOID (*unselect)  (<a href="/historical/de/fileptr/">FILEPTR</a> *f, LONG proc, WORD mode);
+    LONG reserved[3];
+} DEVDRV;
+</pre>
+<p>Querverweis: <a href="/historical/de/dcntl/">Dcntl</a> &nbsp; <a href="/historical/de/dev-descr/">dev_descr</a> &nbsp; <a href="/historical/de/filesys/">FILESYS</a> &nbsp; <a href="/historical/de/das-xfs-konzept-von-magic/">XFS-Konzept in MagiC</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

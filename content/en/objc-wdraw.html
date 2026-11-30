@@ -1,0 +1,147 @@
+<!--
+{
+  "title": "objc_wdraw",
+  "path": "gem/aes/objc_/objc_wdraw.ui",
+  "id": "objc_wdraw",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/object-library/",
+      "label": "Object library"
+    },
+    {
+      "href": "/historical/en/bindings-for-objc-wchange/",
+      "label": "Bindings for objc_wchange"
+    },
+    {
+      "href": "/historical/en/bindings-for-objc-wdraw/",
+      "label": "Bindings for objc_wdraw"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Object library",
+  "description": "Draw an AES object tree in a window.",
+  "prototype": "void objc_wdraw ( OBJECT *ob_drtree, int16_t ob_drstart,\nint16_t ob_drdepth, GRECT *clip, int16_t whandle );",
+  "operation": "Draw an AES object tree in a\nwindow.",
+  "function": true,
+  "order": 3014,
+  "parent": "object-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-objc-wdraw/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wdraw.ui -->
+»Object window draw« - Draw an AES object tree in a
+window.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wdraw.ui -->
+60
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wdraw.ui -->
+The call objc_wdraw renders an object tree (or parts of
+objects) in a window on the screen. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_drtree</td>
+<td> Address of object tree to draw
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_drstart</td>
+<td> <a href="/historical/en/index/">Index</a> of the first object to be drawn
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_drdepth</td>
+<td> Number of object generations to be drawn (0 = only the first
+object), maximum of 8
+</td></tr>
+
+<tr><td class="historical-nowrap">clip</td>
+<td> Bounding clipping rectangle
+</td></tr>
+
+<tr><td class="historical-nowrap">whandle</td>
+<td> Window identifier
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> In the parameters one can specify a rectangle to
+which drawing is to be restricted (<a href="/historical/en/clipping/">clipping</a>). If <i>clip</i> has the
+value NULL, then the drawing region is restricted to the working area
+of the window.
+<br>&nbsp;
+<br>The function corresponds essentially to <a href="/historical/en/objc-draw/">objc_draw</a> with the
+difference that here the rectangle list of a window is respected.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wdraw.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wdraw.ui -->
+The function is available in <a href="/historical/en/magic/">MagiC</a> as of Version 5.10.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wdraw.ui -->
+<a href="/historical/en/object-library/">Object library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wdraw.ui -->
+<a href="/historical/en/bindings-for-objc-wdraw/">Binding</a> &nbsp; <a href="/historical/en/objc-draw/">objc_draw</a> &nbsp; <a href="/historical/en/object/">OBJECT</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wdraw.ui -->
+<br>&nbsp;
+<pre>void <a href="/historical/en/objc-wdraw/">objc_wdraw</a> (<a href="/historical/en/object/">OBJECT</a> *ob_drtree, int16_t ob_drstart,
+                 int16_t ob_drdepth, <a href="/historical/en/grect/">GRECT</a> *clip,
+                 int16_t whandle)
+{
+   int_in[0]  = ob_drstart;
+   int_in[1]  = ob_drdepth;
+   int_in[2]  = whandle;
+
+   addr_in[0] = ob_drtree;
+   addr_in[1] = clip;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(60);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,167 @@
+<!--
+{
+  "title": "get_card_used",
+  "path": "xbios/pci_bios/get_card_used.ui",
+  "id": "get_card_used",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/pci-bios/",
+      "label": "PCI-BIOS"
+    },
+    {
+      "href": "/historical/de/bindings-fur-find-pci-device/",
+      "label": "Bindings für find_pci_device"
+    },
+    {
+      "href": "/historical/de/bindings-fur-get-card-used/",
+      "label": "Bindings für get_card_used"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "PCI-BIOS",
+  "description": "»Get card used flag«",
+  "prototype": "int32_t get_card_used (int32_t handle, uint32_t *address);",
+  "operation": "»Get card used flag«",
+  "function": true,
+  "order": 1023,
+  "parent": "pci-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-get-card-used/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 317,
+      "args": [
+        {
+          "width": "L",
+          "operand": "handle"
+        },
+        {
+          "width": "L",
+          "operand": "address"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_card_used.ui -->
+»Get card used flag«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_card_used.ui -->
+317
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_card_used.ui -->
+This function is used to manage which card is in use by which
+driver. A driver can provide a means by which a call-back function can
+be called from another driver to deactivate this driver. This is
+necessary for the first driver to unhook from interrupt chains etc.,
+before the new driver can take over.
+<br>&nbsp;
+<br>The returned status is either 0 (the card is free), 1 (the card
+is in use), 2 (the card is in use, but the driver can be uninstalled)
+or 3 (the card is in use, but can be taken over without further
+actions).
+<br>&nbsp;
+<br>Case 3 means that the driver which brought the card to this
+state may not hook into interrupt chains or other system resources
+which need to be unhooked when another driver takes over the card.
+<br>&nbsp;
+<br>If the return code is 2, the call-back function entry of the
+driver is returned in the memory pointer to by <i>address</i>.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">handle</td>
+<td> Device handle
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">address</td>
+<td> Pointer to longword where call-back address is stored
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Call-back handlers:</b> Call-back functions are invoked by
+calling the call-back entry point, they return with RTS. Call-back
+functions may only modify those registers which are used to pass
+arguments or results. Call-back functions must be called in supervisor
+mode with at least 1024 bytes stack available. The call-back function
+number is passed in D0.L. If the driver supports call-back functions,
+the following functions are mandatory:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Call-back</td>
+<td> Description
+</td></tr>
+
+<tr><td class="historical-nowrap">Get Driver ID (0)</td>
+<td> call_back0:
+<br>Input: D0.L = call-back function number, ie. 0
+<br>Output: D0.L = driver ID (same as the driver's XBRA ID)
+</td></tr>
+
+<tr><td class="historical-nowrap">Try to remove driver (1)</td>
+<td> call_back1:
+<br>Input: D0.L = call-back function number, ie. 1
+<br>Output: D0.L = result code: 0=success (card is free), 1=can't
+uninstall
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_card_used.ui -->
+<a href="/historical/de/pci-bios-fehlercodes/">PCI-BIOS Fehlercodes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_card_used.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_card_used.ui -->
+<a href="/historical/de/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_card_used.ui -->
+<a href="/historical/de/bindings-fur-get-card-used/">Binding</a> &nbsp; <a href="/historical/de/set-card-used/">set_card_used</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_card_used.ui -->
+<br>&nbsp;
+<pre>pea       address       ; Offset 6
+move.l    handle,-(sp)  ; Offset 2
+move.w    #317,-(sp)    ; Offset 0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       10(sp),sp     ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

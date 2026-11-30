@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "EsetSmear",
+  "path": "xbios/bildscrm/esetsmea.ui",
+  "id": "EsetSmear",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/screen-functions/",
+      "label": "Screen functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-esetshift/",
+      "label": "Bindings for EsetShift"
+    },
+    {
+      "href": "/historical/en/bindings-for-esetsmear/",
+      "label": "Bindings for EsetSmear"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Screen functions",
+  "description": "Switches on (1) or off (0) the smear mode of the video shifter.",
+  "prototype": "int16_t EsetSmear( int16_t switch );",
+  "operation": "Switches on (1) or off (0) the\nsmear mode of the video shifter.",
+  "function": true,
+  "order": 732,
+  "parent": "screen-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-esetsmear/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 87,
+      "args": [
+        {
+          "width": "W",
+          "operand": "switch"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+»Set/clear video smear mode« - Switches on (1) or off (0) the
+smear mode of the video shifter.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+87
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+The XBIOS routine EsetSmear permits switching of the smear
+mode of the TT video shifter. In smear mode, the last displayed pixel
+colour is drawn in each case instead of the background colour (colour
+0).
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">switch</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&lt;0</td>
+  <td>Obtain existing value</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>Smear mode off</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&gt;0</td>
+  <td>Smear mode on</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+The function returns the existing setting.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+The function is available only in the TOS of the Atari TT.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+<a href="/historical/en/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+<a href="/historical/en/bindings-for-esetsmear/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+<br>&nbsp;
+<pre>move.w    switch,-(sp)  ; Offset 2
+move.w    #87,-(sp)     ; Offset 0
+trap      #14           ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #4,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

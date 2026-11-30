@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "xfsl_exit",
+  "path": "protokol/xfsl.u",
+  "id": "xfsl_exit",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/der-erweiterte-aufruf/",
+      "label": "Der erweiterte Aufruf"
+    },
+    {
+      "href": "/historical/de/xfsl-event/",
+      "label": "xfsl_event"
+    },
+    {
+      "href": "/historical/de/der-info-aufruf-xfsl-info/",
+      "label": "Der Info–Aufruf (xfsl_info)"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Der erweiterte Aufruf",
+  "description": "xfsl_exit",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3692,
+  "parent": "der-erweiterte-aufruf"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>Mit dem <code>xfsl_exit</code>–Aufruf wird der Fontselektor
+wieder vom Bildschirm entfernt:
+</p>
+<blockquote>
+<pre>void xfsl_exit (int xhandle);
+</pre>
+</blockquote>
+<p>Dabei ist `<code>xhandle</code>' wieder das Handle des Fontselektors,
+wie es von <code><a href="/historical/de/xfsl-init/">xfsl_init</a></code> geliefert wurde.
+</p>
+<p><code>xfsl_exit</code> muß immer dann aufgerufen werden, wenn die
+Behandlung des Fontselektors beendet werden soll. Sei es dadurch, daß
+ein Font ausgewählt oder <q>Abbruch</q> angewählt wurde, oder daß
+<code><a href="/historical/de/xfsl-event/">xfsl_event</a></code> einen Fehler meldete. Wenn schon der
+<code><a href="/historical/de/xfsl-init/">xfsl_init</a></code>–Aufruf fehlgeschlagen ist, darf
+<code>xfsl_exit</code> nicht aufgerufen werden (logisch, da man ja auch
+kein gültiges Handle hat).
+</p>
+<p>Der Aufruf von <code>xfsl_exit</code> sollte auch bei Eintreffen der
+Nachrichten <code><a href="/historical/de/nachrichten/#AC_CLOSE">AC_CLOSE</a></code> und <code><a href="/historical/de/nachrichten/#AP_TERM">AP_TERM</a></code> nicht vergessen werden!
+</p>
+<!-- END_TOS.HYP -->
+</template>

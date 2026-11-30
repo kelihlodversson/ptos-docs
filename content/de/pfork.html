@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "Pfork",
+  "path": "gemdos/prozess/pfork.ui",
+  "id": "Pfork",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-pexec/",
+      "label": "Bindings für Pexec"
+    },
+    {
+      "href": "/historical/de/bindings-fur-pfork/",
+      "label": "Bindings für Pfork"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "Kopie des aktuellen Prozesses erzeugen.",
+  "prototype": "int16_t Pfork ( void );",
+  "operation": "Kopie des aktuellen Prozesses erzeugen.",
+  "function": true,
+  "native": "/reference/pfork/",
+  "order": 1541,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-pfork/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 283,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pfork.ui -->
+»Pfork« - Kopie des aktuellen Prozesses erzeugen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pfork.ui -->
+283
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pfork.ui -->
+Die Funktion erzeugt eine Kopie des aktuellen Prozesses. Der
+Child-Prozeß erbt dabei eine Kopie des Adreßraums des
+Parent-Prozesses, d.h. Änderungen, die der Child an Variablen macht,
+haben keinen Einfluß auf den Parent.
+<br>&nbsp;
+<br>Der neu erzeugte Prozeß beginnt seine Arbeit, wenn die Funktion
+Pfork zurückkehrt.
+<br>&nbsp;
+<br>Wenn der Parent im Supervisor-Modus ist, wenn diese Funktion
+aufgerufen wird, wird das Child dennoch im User-Modus gestartet.
+<br>&nbsp;
+<br>Ein neuer Prozess, der mit dieser Funktion gestartet wird, darf
+nicht <a href="/historical/de/mshrink/">Mshrink</a> aufrufen, muß aber jede GEM Initialisierung wie
+<a href="/historical/de/appl-init/">appl_init</a> und v_openvwk erneut ausführen (wenn er GEM benötigt).
+Parent und Child müssen beide <a href="/historical/de/pterm/">Pterm</a> oder <a href="/historical/de/pterm0/">Pterm0</a> aufrufen, um sich zu
+beenden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pfork.ui -->
+Die Funktion kann folgende Rückgabewerte liefern:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a>&nbsp; :</td>
+<td> im Child-Prozeß.
+</td></tr>
+
+<tr><td class="historical-nowrap">&gt;0&nbsp;&nbsp;&nbsp; :</td>
+<td> neue Prozess-ID im Parent-Prozeß.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#ENSMEM">ENSMEM</a>:</td>
+<td> nicht genug Speicher vorhanden, um den neuen Prozeß zu
+erzeugen.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pfork.ui -->
+Seit der ersten in MultiTOS integrierten MiNT Version 1.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pfork.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pfork.ui -->
+<a href="/historical/de/bindings-fur-pfork/">Binding</a> &nbsp; <a href="/historical/de/pexec/">Pexec</a> &nbsp; <a href="/reference/pvfork/">Pvfork</a> &nbsp; <a href="/historical/de/threads-in-magic/">Threads</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pfork.ui -->
+<br>&nbsp;
+<pre>move.w    #283,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "Metainit",
+  "path": "xbios/laufwerk/metainit.ui",
+  "id": "Metainit",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/drive-functions/",
+      "label": "Drive functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-metagettoc/",
+      "label": "Bindings for Metagettoc"
+    },
+    {
+      "href": "/historical/en/bindings-for-metainit/",
+      "label": "Bindings for Metainit"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Drive functions",
+  "description": "Obtain information about the installed MetaDOS version.",
+  "prototype": "void Metainit( META_INFO_1 *buffer );",
+  "operation": "Obtain information about the installed MetaDOS\nversion.",
+  "function": true,
+  "order": 961,
+  "parent": "drive-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-metainit/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 48,
+      "args": [
+        {
+          "width": "L",
+          "operand": "buffer"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+»Metainit« - Obtain information about the installed <a href="/historical/en/metados/">MetaDOS</a>
+version.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+48
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+The XBIOS routine Metainit obtains information about the
+currently installed version of <a href="/historical/en/metados/">MetaDOS</a>, and the devices known to it.
+<br>&nbsp;
+<br>The following procedure is suggested:
+<br>&nbsp;
+<ul>
+<li> Clear the contents of <a href="/historical/en/meta-info-1/">META_INFO_1</a> structure
+</li>
+<li> Call the function Metainit
+</li>
+<li> Test whether the element <i>version</i> still holds a
+NULL-pointer (then <a href="/historical/en/metados/">MetaDOS</a> is <i>not</i> installed.
+</li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+The function returns no direct result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+This function is only available when <a href="/historical/en/metados/">MetaDOS</a> has been installed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+<a href="/historical/en/drive-functions/">Drive functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+<a href="/historical/en/bindings-for-metainit/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+<br>&nbsp;
+<pre>pea       buffer       ; Offset 2
+move.w    #48,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

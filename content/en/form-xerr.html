@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "form_xerr",
+  "path": "gem/aes/form_/form_xerr.ui",
+  "id": "form_xerr",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/form-library/",
+      "label": "Form library"
+    },
+    {
+      "href": "/historical/en/bindings-for-form-xdo/",
+      "label": "Bindings for form_xdo"
+    },
+    {
+      "href": "/historical/en/bindings-for-form-xerr/",
+      "label": "Bindings for form_xerr"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Form library",
+  "description": "Display an error box for TOS errors (MagiC).",
+  "prototype": "int16_t form_xerr ( int32_t errcode, int8_t *errfile );",
+  "operation": "Display an error box for TOS errors\n(MagiC).",
+  "function": true,
+  "order": 2835,
+  "parent": "form-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-form-xerr/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xerr.ui -->
+»Form Xerror« - Display an error box for TOS errors
+(<a href="/historical/en/magic/">MagiC</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xerr.ui -->
+136
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xerr.ui -->
+The call form_xerror outputs an error number as a plain text
+description (i.e. in an alert box form that contains a stop sign icon
+at the left side of the box, a text string holding an explanatory
+error message or just 'TOS error #X' and a 'Cancel' button). In
+contrast to <a href="/historical/en/form-error/">form_error</a>, there is no need for translation from the
+TOS to the MS-DOS format.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">errcode</td>
+<td> Normal, negative GEMDOS or BIOS error-code; if this is <a href="/historical/en/gemdos-error-messages/#EBREAK">EBREAK</a>
+(program termination with [Control]-[C]) or <a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a> (no error) then no
+alert box will be displayed
+</td></tr>
+
+<tr><td class="historical-nowrap">errfile</td>
+<td> Path of the file in which the error arose. With a NULL-pointer
+this parameter will be ignored; -1 means that the message will be
+prefaced with 'The program returned:'
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xerr.ui -->
+This will be the index (1-3) of the selected exit button.
+However, with current GEM versions only one button is available in
+error alerts.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xerr.ui -->
+The function is available only under <a href="/historical/en/magic/">MagiC</a> (as of Version 2.0).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xerr.ui -->
+<a href="/historical/en/form-library/">Form library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xerr.ui -->
+<a href="/historical/en/bindings-for-form-xerr/">Binding</a> &nbsp; <a href="/historical/en/form-error/">form_error</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xerr.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/form-xerr/">form_xerr</a> (int32_t errcode, int8_t *errfile)
+{
+   int_in[0]  = errcode (High);
+   int_in[1]  = errcode (Low);
+   addr_in[0] = errfile;
+
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(136) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

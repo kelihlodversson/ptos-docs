@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "PRN_MODE",
+  "path": "gem/aes/structures/prn_mode.ui",
+  "id": "PRN_MODE",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/aes-strukturen/",
+      "label": "AES-Strukturen"
+    },
+    {
+      "href": "/historical/de/prn-entry/",
+      "label": "PRN_ENTRY"
+    },
+    {
+      "href": "/historical/de/prn-settings/",
+      "label": "PRN_SETTINGS"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES-Strukturen",
+  "description": "PRN_MODE",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3172,
+  "parent": "aes-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/prn_mode.ui -->
+<p>Diese Struktur dient der Beschreibung eines Druckermodus, und
+ist wie folgt definiert:
+</p>
+<pre>typedef struct _prn_mode
+{
+   struct _prn_mode *next;         /* Zeiger auf Nachfolger             */
+   int32_t     mode_id;            /* Modus (<a href="/historical/de/index/">Index</a> innerhalb der Datei) */
+   int16_t     hdpi;               /* horizontale Auflösung in dpi      */
+   int16_t     vdpi;               /* vertikale Auflösung in dpi        */
+   int32_t     mode_capabilities;  /* Moduseigenschaften                */
+   int32_t     color_capabilities; /* einstellbare Farbmodi             */
+   int32_t     dither_flags;       /* Flags, die angeben, ob der
+                                      korrespondierende Farbmodus mit
+                                      oder ohne Dithern ansprechbar ist */
+   <a href="/historical/de/media-type/">MEDIA_TYPE</a>  *paper_types;       /* geeignete Papiertypen             */
+   int32_t     reserved;           /* reserviert                        */
+   int8_t      name[32];           /* Modusname                         */
+} PRN_MODE;
+</pre>
+<p>Querverweis: <a href="/historical/de/druckdialoge/">Druckdialoge</a> &nbsp; <a href="/historical/de/pdlg-add-printers/">pdlg_add_printers</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

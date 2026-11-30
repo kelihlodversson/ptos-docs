@@ -1,0 +1,182 @@
+<!--
+{
+  "title": "Bindings für vqt_fontinfo",
+  "path": "gem/vdi/inquire/vqt_fontinfo.ui",
+  "id": "Bindings_20f_C3_BCr_20vqt_fontinfo",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/auskunftsfunktionen/",
+      "label": "Auskunftsfunktionen"
+    },
+    {
+      "href": "/historical/de/vqt-fontinfo/",
+      "label": "vqt_fontinfo"
+    },
+    {
+      "href": "/historical/de/vqt-f-extent/",
+      "label": "vqt_f_extent"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Auskunftsfunktionen",
+  "description": "Bindings für vqt_fontinfo",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2098,
+  "parent": "auskunftsfunktionen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_fontinfo.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/historical/de/vqt-fontinfo/">vqt_fontinfo</a> ( int16_t handle, int16_t *minADE, int16_t
+*maxADE, int16_t *distances, int16_t *maxwidth, int16_t *effects );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Umsetzung:</td>
+<td>
+<br>&nbsp;
+<pre>void <a href="/historical/de/vqt-fontinfo/">vqt_fontinfo</a> (int16_t handle, int16_t *minADE,
+                   int16_t *maxADE, int16_t *distances,
+                   int16_t *maxwidth, int16_t *effects)
+{
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[0] = 131;
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[3] = 0;
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/historical/de/vdi-bindings/#vdi">vdi</a> ();
+
+   *minADE    = <a href="/historical/de/vdi-bindings/#intout">intout</a>[0];
+   *maxADE    = <a href="/historical/de/vdi-bindings/#intout">intout</a>[1];
+   *max_width = <a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[0];
+
+   distances[0] = <a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[1];
+   distances[1] = <a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[3];
+   distances[2] = <a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[5];
+   distances[3] = <a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[7];
+   distances[4] = <a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[9];
+
+   effects[0] = <a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[2];
+   effects[1] = <a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[4];
+   effects[2] = <a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[6];
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Adresse</td>
+  <td>Feldelement</td>
+  <td>Belegung</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>131   # Opcode der Funktion</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # Einträge in <a href="/historical/de/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>5     # Einträge in <a href="/historical/de/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>0     # Einträge in <a href="/historical/de/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>2     # Einträge in <a href="/historical/de/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/historical/de/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/historical/de/vdi-bindings/#intout">intout</a>[0]</td>
+  <td>minADE</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#intout">intout</a>+2</td>
+  <td><a href="/historical/de/vdi-bindings/#intout">intout</a>[1]</td>
+  <td>maxADE</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a></td>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[0]</td>
+  <td>maxwidth</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>+2</td>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[1]</td>
+  <td>distances[0]</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>+4</td>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[2]</td>
+  <td>effects[0]</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>+6</td>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[3]</td>
+  <td>distances[1]</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>+8</td>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[4]</td>
+  <td>effects[1]</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>+10</td>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[5]</td>
+  <td>distances[2]</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>+12</td>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[6]</td>
+  <td>effects[2]</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>+14</td>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[7]</td>
+  <td>distances[3]</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>+16</td>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[8]</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>+18</td>
+  <td><a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>[9]</td>
+  <td>distances[4]</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

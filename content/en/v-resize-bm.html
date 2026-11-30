@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "v_resize_bm",
+  "path": "gem/vdi/control/v_resize_bm.ui",
+  "id": "v_resize_bm",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/control-functions/",
+      "label": "Control functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-pat-rotate/",
+      "label": "Bindings for v_pat_rotate"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-resize-bm/",
+      "label": "Bindings for v_resize_bm"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Control functions",
+  "description": "Alter the size of an off-screen bitmap.",
+  "prototype": "int16_t v_resize_bm( int16_t handle, int16_t width, int16_t\nheight, int32_t byte_width, uint16_t *addr );",
+  "operation": "Alter the size of an off-screen bitmap.",
+  "function": true,
+  "order": 2446,
+  "parent": "control-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_resize_bm.ui -->
+»Resize bitmap« - Alter the size of an off-screen bitmap.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_resize_bm.ui -->
+100 (Sub-Opcode 2)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_resize_bm.ui -->
+With the function v_resize_bm the size of an off-screen bitmap
+may be changed. The function can also be passed its own block of
+memory, for which then the following points must be abided by:
+<br>&nbsp;
+<ul>
+<li><p> The memory block must start on a 16-byte boundary.
+<br>&nbsp;
+</p></li>
+<li><p> At least 16 bytes that belong to the caller must be free before
+and after the memory block, as, depending on the output scope, some
+graphics functions read and possibly even write a few bytes before or
+after the bitmap (actually, the contents of these memory blocks is not
+altered; just some masked data will be written back unchanged).
+<br>&nbsp;
+</p></li>
+</ul>
+
+<br>If you do not take heed of this, you may be blessed with some
+nasty memory collisions! Hence we recommend leaving memory allocation
+to the <a href="/historical/en/nvdi/">NVDI</a>!
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Handle from <a href="/historical/en/v-opnbm/">v_opnbm</a> or <a href="/historical/en/v-open-bm/">v_open_bm</a>.
+</td></tr>
+
+<tr><td class="historical-nowrap">width</td>
+<td> New width in pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">height</td>
+<td> New height in pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">byte_width</td>
+<td> Width of a line in bytes (only if <i>addr</i> is valid)
+</td></tr>
+
+<tr><td class="historical-nowrap">addr</td>
+<td> Pointer to own memory block, or 0L
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_resize_bm.ui -->
+If the function result is 0 then the new bitmap could not be
+built up. As the old bitmap has been released already in this case,
+one can attempt to create a smaller bitmap, or the bitmap must be
+closed with <a href="/historical/en/v-clsbm/">v_clsbm</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_resize_bm.ui -->
+As of <a href="/historical/en/nvdi/#EdDI">EdDI</a> Version 1.20
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_resize_bm.ui -->
+<a href="/historical/en/control-functions/">Control functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_resize_bm.ui -->
+<a href="/historical/en/bindings-for-v-resize-bm/">Binding</a> &nbsp; <a href="/historical/en/nvdi/">NVDI</a> &nbsp; <a href="/historical/en/off-screen-bitmaps/">Off-screen bitmaps</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

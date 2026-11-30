@@ -1,0 +1,93 @@
+<!--
+{
+  "title": "xfs_rlabel",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "xfs_rlabel",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-make-up-of-an-xfs/",
+      "label": "The make-up of an XFS"
+    },
+    {
+      "href": "/historical/en/xfs-readlink/",
+      "label": "xfs_readlink"
+    },
+    {
+      "href": "/historical/en/xfs-sfirst/",
+      "label": "xfs_sfirst"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The make-up of an XFS",
+  "description": "liest den Disknamen.",
+  "prototype": "",
+  "operation": "liest den Disknamen.",
+  "function": false,
+  "order": 3324,
+  "parent": "the-make-up-of-an-xfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »xfs_rlabel« - liest den Disknamen.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/historical/en/the-directory-descriptor-dd/">DD</a> *
+</td></tr>
+
+<tr><td class="historical-nowrap">a1 =</td>
+<td> char *name
+</td></tr>
+
+<tr><td class="historical-nowrap">d0 =</td>
+<td> char *buf
+</td></tr>
+
+<tr><td class="historical-nowrap">d1 =</td>
+<td> int len
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; d0 =</td>
+<td> long errcode
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> xfs_rlabel serves for reading the medium name. It is called by
+the kernel when <a href="/historical/en/fsfirst/">Fsfirst</a> with attribute == 8 is performed. <i>name</i>
+is generally "*.*" and can be ignored. <i>len</i> is the
+length of the buffer <i>buf</i>; on overflow <a href="/historical/en/gemdos-error-messages/#ERANGE">ERANGE</a> must be returned.
+<br>xfs_rlabel is also called for <a href="/historical/en/dreadlabel/">Dreadlabel</a>. In this case
+<i>name</i> == NULL.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/the-make-up-of-an-xfs/">Make-up of an XFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/historical/en/magic-s-xfs-concept/">MagiC's XFS-concept</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

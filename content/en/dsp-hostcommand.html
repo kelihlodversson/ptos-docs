@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "dsp_hostcommand",
+  "path": "xbios/startrac/dsp_host.ui",
+  "id": "dsp_hostcommand",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sound-routines/",
+      "label": "Sound routines"
+    },
+    {
+      "href": "/historical/en/bindings-for-pathset/",
+      "label": "Bindings for pathset"
+    },
+    {
+      "href": "/historical/en/bindings-for-dsp-hostcommand/",
+      "label": "Bindings for dsp_hostcommand"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Sound routines",
+  "description": "Start DSP host command",
+  "prototype": "int32_t xbios ( 500, 73, int16_t command );",
+  "operation": "Start DSP host command",
+  "function": true,
+  "order": 1209,
+  "parent": "sound-routines",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dsp-hostcommand/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#73"
+        },
+        {
+          "width": "W",
+          "operand": "command"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dsp_host.ui -->
+»dsp_hostcommand« - Start DSP host command
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dsp_host.ui -->
+500, 73
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dsp_host.ui -->
+<i>command</i>: DSP command number
+<br>&nbsp;0 - DSP host command (DSP address $0024, default)
+<br>...
+<br>11 - DSP host command (DSP address $003A)
+<br>14 - DSP host command (DSP address $0040)
+<br>...
+<br>45 - DSP host command (DSP address $007E)
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dsp_host.ui -->
+0 - No error
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dsp_host.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dsp_host.ui -->
+<a href="/historical/en/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dsp_host.ui -->
+<a href="/historical/en/bindings-for-dsp-hostcommand/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dsp_host.ui -->
+<br>&nbsp;
+<pre>move.w    command,-(sp) ; Offset 4
+move.w    #73,-(sp)     ; Offset 2
+move.w    #500,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #6,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

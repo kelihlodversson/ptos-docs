@@ -1,0 +1,62 @@
+<!--
+{
+  "title": "IOREC",
+  "path": "xbios/structures/IOREC.ui",
+  "id": "IOREC",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xbios-strukturen/",
+      "label": "XBIOS Strukturen"
+    },
+    {
+      "href": "/historical/de/dspblock/",
+      "label": "DSPBLOCK"
+    },
+    {
+      "href": "/historical/de/keybdparms/",
+      "label": "KEYBDPARMS"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "XBIOS Strukturen",
+  "description": "IOREC",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1395,
+  "parent": "xbios-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/IOREC.ui -->
+<p>Diese Struktur ist wie folgt definiert:
+</p>
+<pre>typedef struct
+{
+   void    *ibuf;        /* Zeiger auf den Buffer   */
+   int16_t ibufsiz;      /* Größe des Buffers       */
+   int16_t ibufhd;       /* nächste Schreibposition */
+   int16_t ibuftl;       /* nächste Leseposition    */
+   int16_t ibuflow;      /* Marke für Xon           */
+   int16_t ibufhi;       /* Marke für Xoff          */
+} IOREC;
+</pre>
+<p><b>Hinweis:</b> Für die serielle Schnittstelle schließt sich
+direkt ein entsprechender Puffer für die Ausgabe an. Die beiden
+letzten Zeiger werden nur für die serielle Schnittstelle im XON/XOFF
+bzw. RTS/CTS-Betrieb genutzt.
+</p>
+<p>Fällt nämlich der Pegel unter die untere 'Wassermarke', so
+wird der Sender aufgefordert weitere Zeichen zu senden; übersteigt er
+hingegen die obere 'Wassermarke' so wird ihm signalisiert, keine
+Zeichen mehr zu schicken.
+</p>
+<p>Querverweis: <a href="/historical/de/iorec/">Iorec</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

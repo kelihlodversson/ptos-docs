@@ -1,0 +1,127 @@
+<!--
+{
+  "title": "fnts_get_no_styles",
+  "path": "gem/aes/fnts_/fnts_get_no_styles.ui",
+  "id": "fnts_get_no_styles",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/font-selection-fnts/",
+      "label": "Font selection"
+    },
+    {
+      "href": "/historical/en/bindings-for-fnts-get-name/",
+      "label": "Bindings for fnts_get_name"
+    },
+    {
+      "href": "/historical/en/bindings-for-fnts-get-no-styles/",
+      "label": "Bindings for fnts_get_no_styles"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Font selection",
+  "description": "Obtain number of styles of a font family.",
+  "prototype": "int16_t fnts_get_no_styles ( FNT_DIALOG *fnt_dialog, int32_t id\n);",
+  "operation": "Obtain number of\nstyles of a font family.",
+  "function": true,
+  "order": 3112,
+  "parent": "font-selection-fnts",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fnts-get-no-styles/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_no_styles.ui -->
+»Font selector get number of styles« - Obtain number of
+styles of a font family.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_no_styles.ui -->
+184 (sub-opcode 0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_no_styles.ui -->
+The call fnts_get_no_styles obtains the number of styles of a
+font. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>fnt_dialog</i></td>
+  <td>Pointer to management structure</td>
+</tr>
+<tr>
+  <td><i>id</i></td>
+  <td>ID of a font of the family</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hint:</b> The parameter <i>id</i> is the ID of a font of
+this family, that may have been returned by <a href="/historical/en/fnts-evnt/">fnts_evnt</a> for instance.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_no_styles.ui -->
+This function returns the number of styles belonging to the
+family.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_no_styles.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_no_styles.ui -->
+<a href="/historical/en/font-selection-fnts/">Font selection</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_no_styles.ui -->
+<a href="/historical/en/bindings-for-fnts-get-no-styles/">Binding</a> &nbsp; <a href="/historical/en/fnts-get-info/">fnts_get_info</a> &nbsp; <a href="/historical/en/fnts-get-name/">fnts_get_name</a> &nbsp; <a href="/historical/en/about-the-xfsl-interface/">xFSL interface</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_no_styles.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/fnts-get-no-styles/">fnts_get_no_styles</a> ( <a href="/historical/en/fnt-dialog/">FNT_DIALOG</a> *fnt_dialog,
+                             int32_t id )
+{
+   addr_in[0] = fnt_dialog;
+
+   int_in[0]    = 0;
+   int_in[1..2] = id;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (184);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

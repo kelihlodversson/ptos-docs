@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "rsrc_obfix",
+  "path": "gem/aes/rsrc_/rsrc_obfix.ui",
+  "id": "rsrc_obfix",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/resourcefunktionen/",
+      "label": "Resourcefunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-rsrc-load/",
+      "label": "Bindings für rsrc_load"
+    },
+    {
+      "href": "/historical/de/bindings-fur-rsrc-obfix/",
+      "label": "Bindings für rsrc_obfix"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Resourcefunktionen",
+  "description": "wandelt Zeichensatz- in Pixel-Koordinaten um.",
+  "prototype": "int16_t rsrc_obfix ( OBJECT *re_otree, int16_t re_oobject );",
+  "operation": "wandelt Zeichensatz- in\nPixel-Koordinaten um.",
+  "function": true,
+  "order": 3058,
+  "parent": "resourcefunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-rsrc-obfix/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_obfix.ui -->
+»Resource Object fix« - wandelt Zeichensatz- in
+Pixel-Koordinaten um.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_obfix.ui -->
+114
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_obfix.ui -->
+Die Funktion konvertiert die Größe und Position eines
+Objektes von einer Zeichendarstellung in die Pixeldarstellung. Es
+gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td><i>re_otree</i></td>
+  <td>Adresse des Objektbaumes</td>
+</tr>
+<tr>
+  <td><i>re_oobject</i></td>
+  <td>Nummer des Objektes</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Ein Aufruf dieser Funktion ist immer dann
+notwendig, wenn Objekte zur Laufzeit erzeugt werden, oder nicht per
+<a href="/historical/de/rsrc-load/">rsrc_load</a> geladen werden.
+<br>&nbsp;
+<br>Die Konvertierung erfolgt, indem das untere Byte der
+Koordinatenangabe mit der Größe eines Zeichens aus dem
+Systemzeichensatz multipliziert, und darauf das (vorzeichenbehaftete)
+obere Byte addiert wird. <b>Ein Sonderfall:</b> Bei einer Breite von
+genau 80 Zeichen wird die Breite des Bildschirms eingesetzt; dies wird
+z.B. beim Hintergrundobjekt des Menübaums benutzt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_obfix.ui -->
+Als Ergebnis wird immer der Wert 1 zurückgegeben.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_obfix.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_obfix.ui -->
+<a href="/historical/de/resourcefunktionen/">Resourceorganisation</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_obfix.ui -->
+<a href="/historical/de/bindings-fur-rsrc-obfix/">Binding</a> &nbsp; <a href="/historical/de/rsrc-load/">rsrc_load</a> &nbsp; <a href="/historical/de/rsrc-rcfix/">rsrc_rcfix</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/rsrc_/rsrc_obfix.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/rsrc-obfix/">rsrc_obfix</a> (<a href="/historical/de/object/">OBJECT</a> *re_otree, int16_t re_oobject)
+{
+   int_in[0]  = re_oobject;
+   addr_in[0] = re_otree;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(114) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

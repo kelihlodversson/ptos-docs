@@ -1,0 +1,128 @@
+<!--
+{
+  "title": "wdlg_set_edit",
+  "path": "gem/aes/wdlg_/wdlg_set_edit.ui",
+  "id": "wdlg_set_edit",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fensterdialoge/",
+      "label": "Fensterdialoge"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wdlg-redraw/",
+      "label": "Bindings für wdlg_redraw"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wdlg-set-edit/",
+      "label": "Bindings für wdlg_set_edit"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Fensterdialoge",
+  "description": "Editfeld im Dialog aktivieren.",
+  "prototype": "int16_t wdlg_set_edit ( DIALOG *dialog, int16_t obj );",
+  "operation": "Editfeld im Dialog\naktivieren.",
+  "function": true,
+  "order": 2743,
+  "parent": "fensterdialoge",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-wdlg-set-edit/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_edit.ui -->
+»WindowDialog Set Edit Object« - Editfeld im Dialog
+aktivieren.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_edit.ui -->
+165 (Unterfunktion 0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_edit.ui -->
+Die Funktion aktiviert ein Editfeld eines Fensterdialogs. Es
+gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td><i>dialog</i></td>
+  <td>Zeiger auf den Dialog</td>
+</tr>
+<tr>
+  <td><i>obj</i></td>
+  <td>Nummer des neuen Edit-Objekts bzw. 0, falls keins aktiv sein soll</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Aktivieren bedeutet in diesem Zusammenhang,
+daß der Cursor im angegebenen Objekt gezeichnet, und in einem evtl.
+vorher aktiven Objekt gelöscht wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_edit.ui -->
+Die Funktion liefert die Nummer des aktuellen Editobjekts
+zurück. Ein Wert von 0 bedeutet, daß kein solches aktiv ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_edit.ui -->
+Das Vorhandensein dieser Funktion kann per <a href="/historical/de/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a> (Opcode 7)
+festgestellt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_edit.ui -->
+<a href="/historical/de/fensterdialoge/">Fensterdialoge</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_edit.ui -->
+<a href="/historical/de/bindings-fur-wdlg-set-edit/">Binding</a> &nbsp; <a href="/historical/de/wdlg-open/">wdlg_open</a> &nbsp; <a href="/historical/de/wdlg-close/">wdlg_close</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_edit.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/wdlg-set-edit/">wdlg_set_edit</a> ( <a href="/historical/de/dialog/">DIALOG</a> *dialog, int16_t obj )
+{
+   addr_in[0] = dialog;
+
+   int_in[0] = 0;
+   int_in[1] = obj;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (165);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

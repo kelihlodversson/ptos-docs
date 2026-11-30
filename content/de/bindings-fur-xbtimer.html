@@ -1,0 +1,61 @@
+<!--
+{
+  "title": "Bindings für Xbtimer",
+  "path": "xbios/datetime/xbtimer.ui",
+  "id": "Bindings_20f_C3_BCr_20Xbtimer",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xbtimer/",
+      "label": "Xbtimer"
+    },
+    {
+      "href": "/historical/de/xbtimer/",
+      "label": "Xbtimer"
+    },
+    {
+      "href": "/historical/de/die-belegung-des-nvm-der-echtzeit-uhr/",
+      "label": "Die Belegung des NVM der Echtzeit-Uhr"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Xbtimer",
+  "description": "Bindings für Xbtimer",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 850,
+  "parent": "xbtimer"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/xbtimer.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>void <a href="/historical/de/xbtimer/">Xbtimer</a>( int16_t timer, int16_t control, int16_t data,
+void(*vector)( ) );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       vector        ; Offset 8
+move.w    data,-(sp)    ; Offset 6
+move.w    control,-(sp) ; Offset 4
+move.w    timer,-(sp)   ; Offset 2
+move.w    #31,-(sp)     ; Offset 0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $C(sp),sp     ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

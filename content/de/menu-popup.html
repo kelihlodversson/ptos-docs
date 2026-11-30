@@ -1,0 +1,155 @@
+<!--
+{
+  "title": "menu_popup",
+  "path": "gem/aes/menu_/menu_popup.ui",
+  "id": "menu_popup",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/menufunktionen/",
+      "label": "Menüfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-menu-istart/",
+      "label": "Bindings für menu_istart"
+    },
+    {
+      "href": "/historical/de/bindings-fur-menu-popup/",
+      "label": "Bindings für menu_popup"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Menüfunktionen",
+  "description": "übernimmt die Darstellung und Abarbeitung eines Popup-Menüs",
+  "prototype": "int16_t menu_popup ( MENU *me_menu, int16_t me_xpos, int16_t\nme_ypos, MENU *me_mdata );",
+  "operation": "übernimmt die Darstellung und Abarbeitung\neines Popup-Menüs",
+  "function": true,
+  "order": 2982,
+  "parent": "menufunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-menu-popup/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+»Menu Popup« - übernimmt die Darstellung und Abarbeitung
+eines Popup-Menüs
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+36
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+Die Funktion übernimmt die Darstellung und Bearbeitung eines
+Popup-Menüs. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">me_menu</td>
+<td> Zeiger auf die Struktur des <a href="/historical/de/menu/">Popups</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">me_xpos</td>
+<td> x-Koordinate des Menüs
+</td></tr>
+
+<tr><td class="historical-nowrap">me_ypos</td>
+<td> y-Koordinate des Menüs
+</td></tr>
+
+<tr><td class="historical-nowrap">me_mdata</td>
+<td> Zeiger auf die Daten des selektierten Menüeintrages.
+
+</td></tr>
+</tbody></table></div>
+
+<br>Wenn <i>mn_scroll</i> von <a href="/historical/de/menu/">MENU</a> auf 0 gesetzt ist wenn
+menu_popup aufgerufen wird, wird ein nicht scrollbares <a href="/historical/de/popup/">Popup</a>-Menü
+angezeigt.
+<br>&nbsp;
+<br>Wenn <i>mn_scroll</i> von <a href="/historical/de/menu/">MENU</a> auf &gt;0 gesetzt ist wenn
+menu_popup aufgerufen wird, wird ein scrollbares <a href="/historical/de/popup/">Popup</a>-Menü
+angezeigt; der Wert <i>height</i> von <a href="/historical/de/mn-set/">MN_SET</a> bestimmt seine Höhe in
+Elementen (beachten Sie, dass Ataris <a href="/historical/de/aes/">AES</a> Auf-/Ab-Pfeile innerhalb des
+Popups zum Scrollen implementiert, um das gleiche Erscheinungsbild von
+Dropdown-Menüs beizubehalten, wie sie an Menüleistenelemente
+angehängt werden können; beachten Sie, dass NAES genau dieses
+Verhalten nachahmt). Siehe auch <a href="/historical/de/menu-settings/">menu_settings</a>.
+<br>&nbsp;
+<br>Ab AES Version 4.1 wird, wenn <i>mn_scroll</i> von <a href="/historical/de/menu/">MENU</a> auf
+-1 gesetzt ist wenn menu_popup aufgerufen wird, ein
+Dropdown-Listenfeld statt eines <a href="/historical/de/popup/">Popup</a>-Menüs angezeigt; dieses
+verfügt über eine Bildlaufleiste, wenn acht oder mehr Einträge
+vorhanden sind.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+Ein Fehler ist nur dann aufgetreten, wenn als Ergebnis der Wert
+0 zurückgegeben wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+Diese Funktion ist nur verfügbar seit AES Version 3.30 und
+höher.
+<br>&nbsp;
+<br>Das Vorhandensein dieser Funktion kann über einen Aufruf von
+<a href="/historical/de/appl-getinfo/#UDO__25apgi_9">appl_getinfo</a> (Opcode 9) festgestellt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+<a href="/historical/de/menufunktionen/">Menüs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+<a href="/historical/de/bindings-fur-menu-popup/">Binding</a> &nbsp; <a href="/historical/de/menu-settings/">menu_settings</a> &nbsp; <a href="/historical/de/die-zusatzprogramme-fur-magic/#XMEN_MGR">XMEN_MGR</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/menu-popup/">menu_popup</a> (<a href="/historical/de/menu/">MENU</a> *me_menu, int16_t me_xpos,
+                   int16_t me_ypos, <a href="/historical/de/menu/">MENU</a> *me_mdata)
+{
+   int_in[0]  = me_xpos;
+   int_in[1]  = me_ypos;
+   addr_in[0] = me_menu;
+   addr_in[1] = me_mdata;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(36) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

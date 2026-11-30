@@ -1,0 +1,57 @@
+<!--
+{
+  "title": "Bindings für Ssystem",
+  "path": "gemdos/system/ssystem.ui",
+  "id": "Bindings_20f_C3_BCr_20Ssystem",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/reference/ssystem/",
+      "label": "Ssystem"
+    },
+    {
+      "href": "/reference/ssystem/",
+      "label": "Ssystem"
+    },
+    {
+      "href": "/historical/de/stefcntrl/",
+      "label": "STEFcntrl"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Ssystem",
+  "description": "Bindings für Ssystem",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1677,
+  "parent": "ssystem"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/ssystem.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/reference/ssystem/">Ssystem</a> ( int16_t mode, int32_t arg1, int32_t arg2 );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    arg2,-(sp)   ; Offset 8
+move.l    arg1,-(sp)   ; Offset 4
+move.w    mode,-(sp)   ; Offset 2
+move.w    #340,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $0c(sp),sp   ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

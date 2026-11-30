@@ -1,0 +1,138 @@
+<!--
+{
+  "title": "v_fillarea",
+  "path": "gem/vdi/output/v_fillarea.ui",
+  "id": "v_fillarea",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/output-functions/",
+      "label": "Output functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-etext/",
+      "label": "Bindings for v_etext"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-fillarea/",
+      "label": "Bindings for v_fillarea"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Output functions",
+  "description": "Fill an area.",
+  "prototype": "void v_fillarea ( int16_t handle, int16_t count, int16_t\n*pxyarray );",
+  "operation": "Fill an area.",
+  "function": true,
+  "order": 2031,
+  "parent": "output-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_fillarea.ui -->
+»Filled area« - Fill an area.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_fillarea.ui -->
+9
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_fillarea.ui -->
+The call v_fillarea fills an area that is surrounded by a
+polygon. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">count</td>
+<td> Number of vertices
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/pxyarray/">pxyarray</a>[0]</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[1]</td>
+<td> Y-coordinate of first point
+</td></tr>
+
+<tr><td class="historical-nowrap">...</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">...</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[2*count-2]</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[2*count-1]</td>
+<td> Y-coordinate of last point
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> If a device does not have area fill capability,
+GEM VDI outlines the polygon using the current fill area colour.
+<br>&nbsp;
+<br><i>At least three</i> coordinate pairs have to be passed. The
+device driver ensures that the fill area is closed by connecting the
+first point to the last point. A single coordinate pair will be drawn
+as a point only if the automatic outlining of the fill area has been
+switched on with <a href="/historical/en/vsf-perimeter/">vsf_perimeter</a>.
+<br>&nbsp;
+<br>The current <a href="/historical/en/fill-attributes/">fill attributes</a> will be respected.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_fillarea.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_fillarea.ui -->
+Supported by all drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_fillarea.ui -->
+<a href="/historical/en/output-functions/">Output functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_fillarea.ui -->
+<a href="/historical/en/bindings-for-v-fillarea/">Binding</a> &nbsp; <a href="/historical/en/vswr-mode/">vswr_mode</a> &nbsp; <a href="/historical/en/vs-color/">vs_color</a> &nbsp; <a href="/historical/en/vsf-interior/">vsf_interior</a> &nbsp; <a href="/historical/en/vsf-style/">vsf_style</a> &nbsp;
+<a href="/historical/en/vsf-color/">vsf_color</a> &nbsp; <a href="/historical/en/vsf-udpat/">vsf_udpat</a> &nbsp; <a href="/historical/en/vsf-perimeter/">vsf_perimeter</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

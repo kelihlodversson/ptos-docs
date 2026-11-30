@@ -1,0 +1,137 @@
+<!--
+{
+  "title": "proc_create",
+  "path": "gem/aes/proc_/proc_create.ui",
+  "id": "proc_create",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessverwaltung/",
+      "label": "Prozessverwaltung"
+    },
+    {
+      "href": "/historical/de/prozessverwaltung/",
+      "label": "Prozessverwaltung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-proc-create/",
+      "label": "Bindings für proc_create"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Prozessverwaltung",
+  "description": "Create a new process",
+  "prototype": "int16_t proc_create ( void *address, int32_t size, int16_t\nis_swap, int16_t is_gem, int16_t *num );",
+  "operation": "Create a new process",
+  "function": true,
+  "order": 3024,
+  "parent": "prozessverwaltung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-proc-create/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_create.ui -->
+»Process create« - Create a new process
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_create.ui -->
+60
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_create.ui -->
+The call proc_create allocates a new process ID but does not
+launch the process. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">address</td>
+<td> Channel address at which to load process
+</td></tr>
+
+<tr><td class="historical-nowrap">size</td>
+<td> Space to allocate, or 0 to allocate maximum channel space
+</td></tr>
+
+<tr><td class="historical-nowrap">is_swap</td>
+<td> Nonzero if the process can be swapped out, zero if it must stay
+paged in. The GEM XM Desktop marks accessories as not to be paged out
+</td></tr>
+
+<tr><td class="historical-nowrap">is_gem</td>
+<td> Nonzero if the process is a GEM application, zero for DOS
+application
+</td></tr>
+
+<tr><td class="historical-nowrap">num</td>
+<td> Process ID of new process
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> Since GEM XM doesn't support having more than one
+newly-launched process waiting around, the process with ID <i>num</i>
+must be launched through <a href="/historical/de/proc-run/">proc_run</a> before calling proc_create again.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_create.ui -->
+An error has arisen only if the value 0 is returned (no more ID
+available).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_create.ui -->
+The function is only available under GEM XM and FreeGEM/XM.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_create.ui -->
+<a href="/historical/de/prozessverwaltung/">Prozessverwaltung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_create.ui -->
+<a href="/historical/de/bindings-fur-proc-create/">Binding</a> &nbsp; <a href="/historical/de/proc-run/">proc_run</a> &nbsp; <a href="/historical/de/proc-info/">proc_info</a> &nbsp; <a href="/historical/de/proc-switch/">proc_switch</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_create.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/proc-create/">proc_create</a> (void *address, int32_t size, int16_t is_swap,
+                 int16_t is_gem, int16_t *num)
+{
+   int_in[0]  = is_swap;
+   int_in[1]  = is_gem;
+   addr_in[0] = address;
+   addr_in[1] = size;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(60);
+
+   *num = int_out[1];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

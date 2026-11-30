@@ -1,0 +1,145 @@
+<!--
+{
+  "title": "appl_init",
+  "path": "gem/aes/appl_/appl_init.ui",
+  "id": "appl_init",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/application-library/",
+      "label": "Application library"
+    },
+    {
+      "href": "/historical/en/bindings-for-appl-getcicon/",
+      "label": "Bindings for appl_getcicon"
+    },
+    {
+      "href": "/historical/en/bindings-for-appl-init/",
+      "label": "Bindings for appl_init"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Application library",
+  "description": "Registers the application under AES.",
+  "prototype": "int16_t appl_init ( void );\n\nint16_t appl_init ( X_BUF_V2 *xbuf );",
+  "operation": "Registers the application\nunder AES.",
+  "function": true,
+  "native": "/reference/appl_init/",
+  "order": 2577,
+  "parent": "application-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-appl-init/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+»Application initialization« - <a href="/historical/en/registers/">Registers</a> the application
+under AES.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+10
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+The call appl_init registers the program with the AES, and
+initializes the internal parameter passing fields. It should be the
+first function called by any application that wants to use <a href="/historical/en/gem/">GEM</a> calls.
+As first prototyped, the function accepted no parameters; however all
+'C' compilers use this call to set up internal information as well as
+to update the application's global array.
+<br>&nbsp;
+<br>The extra parameter to an <a href="/historical/en/x-buf-v2/">X_BUF_V2</a> is an extension in the
+FreeGEM AES. If addr_in[0] is set to 1 and an initialized <a href="/historical/en/x-buf-v2/">X_BUF_V2</a>
+structure is passed in, then on return its <i>arch</i> member will be
+0 for DRI GEM or <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a>, and 16 or 32 for FreeGEM.
+<br>&nbsp;
+<br><b>Note:</b> The version number of the AES can be inquired
+after this call via the global field (global[0]).
+<br>&nbsp;
+<a id="AUTO_20folder_2C_20Start_20from_20the"></a>
+<br>To test whether a program has been started from the AUTO folder,
+the following procedure is suggested:
+<br>&nbsp;
+<ul>
+<li> Write the value 0 in global[0]
+</li>
+<li> Call function appl_init
+</li>
+<li> Inspect global field (global[0]): If there is still a zero there, then the
+AES is not yet ready for operation and the program was started from
+the AUTO folder.
+</li>
+</ul>
+
+<br>Although this procedure is not documented officially, it is used
+by the mouse accelerator MACCEL by Atari in this way.
+<br>&nbsp;
+<br>KAOS-GEM 1.4.2 returns 'KA' in int_in[0] and 'OS' in
+int_in[1].
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+The function returns the ID of the application. In case of an
+error the value -1 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+<a href="/historical/en/application-library/">Application library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+<a href="/historical/en/bindings-for-appl-init/">Binding</a> &nbsp; <a href="/historical/en/appl-find/">appl_find</a> &nbsp; <a href="/historical/en/appl-search/">appl_search</a> &nbsp; <a href="/historical/en/appl-exit/">appl_exit</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+<br>&nbsp;
+<pre>EXTERN <a href="/historical/en/aespb/">AESPB</a> c;
+
+int16_t <a href="/historical/en/appl-init/">appl_init</a> (void)
+{
+   c.cb_pcontrol = control;
+   c.cb_pglobal  = global;
+   c.cb_pintin   = int_in;
+   c.cb_pintout  = int_out;
+   c.cb_padrin   = addr_in;
+   c.cb_padrout  = addr_out;
+
+   control[4] = 0;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (10);
+
+   return (int_out[0]);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,107 @@
+<!--
+{
+  "title": "OLGA.INF",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA.INF",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-formats/",
+      "label": "File formats"
+    },
+    {
+      "href": "/historical/en/olga-inc/",
+      "label": "OLGA.INC"
+    },
+    {
+      "href": "/historical/en/much-thomas/",
+      "label": "Much, Thomas"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "File formats",
+  "description": "OLGA.INF",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3630,
+  "parent": "file-formats"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<pre>;This is the OLGA Manager configuration file.
+;It must be placed in the root directory of the boot drive,
+;in $HOME/defaults or $HOME.
+;
+; Note that this is (!I)not(!i) the OLGA Info file described elsewhere!
+
+;Important: The minimal Manager cannot tolerate errors
+;in this file!!! Any lines preceded with a semicolon are
+;comment lines. Empty lines, using CR/LF only, are allowed.
+;All entries must start at the start of the line (i.e. in
+;column 1) and preceding space characters etc. are not allowed.
+;Program names are always absolute, i.e. with path and drive.
+
+[<a href="/historical/en/extensions/">Extensions</a>]
+;Wildcards are not allowed!
+;<a href="/historical/en/extensions/">Extensions</a> (including dot "." ) are a maximum four characters long.
+.TAD=$ARTWORX
+.CWG=$ARTWORX
+.<a href="/historical/en/gem/">GEM</a>=$ARTWORX
+.CVG=$ARTWORX
+.AI=$ARTWORX
+.SDB=$STELLA
+.TXL=$TEXEL
+.DIF=$TEXEL
+.CSV=$TEXEL
+.XLS=$TEXEL
+.HTM=$CAB
+.TXT=$QED
+.ASC=$QED
+.IMG=$PAPILLON
+.TIF=$PAPILLON
+.JPG=$PAPILLON
+.GIF=$PAPILLON
+
+[Objects]
+; An <a href="/historical/en/id4-server/">ID4-Server</a> exists for the following extensions. The
+; extensions must also be defined in the previous section!
+.CWG=ArtWorx document
+.CVG=Calamus document
+.<a href="/historical/en/gem/">GEM</a>=<a href="/historical/en/gem/">GEM</a> Metafile
+.AI=Adobe Illustrator document
+.TAD=Texel spreadsheet
+
+[Types]
+;<a href="/historical/en/xacc/">XAcc</a> types, refer to OLGAPROT.TXT; these are exactly two
+;characters long and case sensitive!
+SS=$TEXEL
+VG=$ARTWORX
+RG=$PAPILLON
+GG=$STELLA
+ED=$QED
+
+[Applications]
+;Here aliases are established, which can (but don't have to) be used
+;as abbreviations (with a leading $, see above).
+;Encapsulation is allowed but take care not to create any
+;endless loops. Case sensitivity is observed!
+TEXEL=C:\Program\PP\PRGS\texel.app
+STELLA=C:\Program\STELLA\STELLA.APP
+ARTWORX=C:\Program\ArtWorx\ARTWORX.PRG
+IDEALIST=C:\Tools\IdeaList\IDEALIST.PRG
+CAB=C:\Program\WWW\CAB\CAB.APP
+QED=C:\Other\qed\qed.app
+PAPILLON=C:\Program\PAPILLON\PAPILLON.PRG
+
+;-----------------EOF--------------
+</pre>
+<p>See also: <a href="/historical/en/olga-protocol/">OLGA protocol</a> &nbsp; <a href="/historical/en/olga-h/">OLGA.H</a> &nbsp; <a href="/historical/en/olga-inc/">OLGA.INC</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

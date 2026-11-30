@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "OLGA initialization",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA_20initialization",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/olga-protocol/",
+      "label": "OLGA protocol"
+    },
+    {
+      "href": "/historical/en/olga-protocol/",
+      "label": "OLGA protocol"
+    },
+    {
+      "href": "/historical/en/olga-client/",
+      "label": "OLGA-Client"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "OLGA protocol",
+  "description": "OLGA initialization",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3568,
+  "parent": "olga-protocol"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<p><u><a href="/historical/en/initialization/">Initialization</a> and termination with OLGA</u>
+</p>
+<p>The <a href="/historical/en/olga-protocol/">OLGA protocol</a> corresponds to the OLE protocol, which enables
+object embedding with OEP (object exchange protocol) and object
+linking with OLGA. As it may be sensible to support both variants in
+an application, <i>both</i> protocols (i.e. OLGA und OEP) are
+initialized with the same messages, possibly <i>simultaneously</i>(!)
+</p>
+<p>The routines required to register and deregister themselves run
+as follows:
+</p>
+<ul>
+<li> <a href="/historical/en/ole-exit/">OLE_EXIT</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Disengage from the protocol
+</li>
+<li> <a href="/historical/en/ole-init/">OLE_INIT</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Register application with the Manager
+</li>
+<li> <a href="/historical/en/ole-new/">OLE_NEW</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Manager was launched in parallel
+</li>
+<li> <a href="/historical/en/olga-init/">OLGA_INIT</a>&nbsp;&nbsp;&nbsp;&nbsp;Verification of registration with OLE_INIT.
+</li>
+</ul>
+
+<p>As already mentioned. the communication between the OLGA
+applications proceeds via a Manager, whose AES ID for the message
+exchange has to be ascertained. The recipe for this runs as follows:
+</p>
+<p>· <b>1: The application requires OLE (i.e. OEP and OLGA)</b>
+</p>
+<a id="OLEMANGR"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+
+<tbody><tr><td class="historical-nowrap">(a)</td>
+<td> If <a href="/historical/en/appl-find/">appl_find</a>("OLEMANGR") is successful the Manager
+has already been located.
+<br>&nbsp;
+<a id="Environmnetal_20variable_20OLEMANAGER"></a>
+<a id="OLEMANAGER_2C_20Environmnetal_20variable"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">(b)</td>
+<td> Otherwise the environmnetal variable OLEMANAGER is evaluated.
+This can contain a complete access path! First of all the program name
+for <a href="/historical/en/appl-find/">appl_find</a> is extracted and then proceeds as for (a). If the name
+cannot be ascertained the program indicated by OLEMANAGER is launched
+using <a href="/historical/en/shel-write/">shel_write</a>.
+<br>&nbsp;
+<a id="OEP_SERV"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">(c)</td>
+<td> If the above has not been successful, there is obviously no
+OLE-Manager and one may have to make do with the <a href="/historical/en/olga-protocol/">OLGA protocol</a>. To do
+this (similar to (a)) an <a href="/historical/en/appl-find/">appl_find</a>("OLGA ") <i>as well
+as</i> <a href="/historical/en/appl-find/">appl_find</a>("OEP_SERV") is performed and two Managers
+must now be supported!
+<br>&nbsp;
+<a id="Environmnetal_20variable_20OLGAMANAGER"></a>
+<a id="OLGAMANAGER_2C_20Environmnetal_20variable"></a>
+<a id="Environmnetal_20variable_20OEPSERVER"></a>
+<a id="OEPSERVER_2C_20Environmnetal_20variable"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">(d)</td>
+<td> If all else fails the environmental variables OLGAMANAGER and
+OEPSERVER, as under (b) are evaluated.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>• <b>2: The application only requires OLGA</b>
+</p>
+<blockquote>
+<p>The process proceeds as for (1), except the sequence is altered
+to (c), (d), (a) and (b). However, OEP_SERV and OEPSERVER are not
+evaluated because it's unlikely an OEP-Server will understand the
+OLGA-Protocol.
+</p>
+</blockquote>
+<p>See also: <a href="/historical/en/olga-protocol/">OLGA protocol</a> &nbsp; <a href="/historical/en/av-protocol/">AV protocol</a> &nbsp; <a href="/historical/en/drag-drop-protocol/">Drag&amp;Drop protocol</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

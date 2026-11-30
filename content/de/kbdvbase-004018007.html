@@ -1,0 +1,65 @@
+<!--
+{
+  "title": "KBDVBASE",
+  "path": "xbios/structures/KBDVBASE.ui",
+  "id": "KBDVBASE",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xbios-strukturen/",
+      "label": "XBIOS Strukturen"
+    },
+    {
+      "href": "/historical/de/keybdparms/",
+      "label": "KEYBDPARMS"
+    },
+    {
+      "href": "/historical/de/keytab/",
+      "label": "KEYTAB"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "XBIOS Strukturen",
+  "description": "KBDVBASE",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1397,
+  "parent": "xbios-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/KBDVBASE.ui -->
+<p>Diese Struktur ist wie folgt definiert:
+</p>
+<pre>typedef struct
+{
+   void   (*kb_midivec)();   /* MIDI Interrupt-Vektor    */
+   void   (*kb_vkbderr)();   /* Tastatur Fehler-Vektor   */
+   void   (*kb_vmiderr)();   /* MIDI Fehler-Vektor       */
+   void   (*kb_statvec)();   /* Tastatur-Status          */
+   void   (*kb_mousevec)();  /* Tastatur-Maus-Status     */
+   void   (*kb_clockvec)();  /* Tastatur-Zeitgeber       */
+   void   (*kb_joyvec)();    /* Tastatur-Joystick-Status */
+   void   (*kb_midisys)();   /* System-Midi-Vektor       */
+   void   (*kb_kbdsys)();    /* Tastatur-Vektor          */
+   int8_t drvstat;           /* Tastatur-Treiberstatus   */
+} KBDVBASE;
+</pre>
+<p><b>Hinweis:</b> Bei den Komponenten <i>kb_clockvec</i> und
+<i>kb_joyvec</i> ist zu beachten, daß die Adresse des Paketes im
+Register A0 und auf dem Stack übergeben wird; die Routinen sollten
+außerdem mit einem RTS abgeschlossen sein, und nach Möglichkeit
+nicht länger als 1ms laufen.
+</p>
+<p>Die Komponente <i>drvstat</i> enthält einen Wert ungleich
+Null, wenn der IKBD gerade eine Paket verschickt.
+</p>
+<p>Querverweis: <a href="/historical/de/kbdvbase/">Kbdvbase</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

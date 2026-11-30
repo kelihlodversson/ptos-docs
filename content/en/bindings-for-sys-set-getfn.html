@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "Bindings for sys_set_getfn",
+  "path": "gem/aes/magic_/sys_set_getfn.ui",
+  "id": "Bindings_20for_20sys_set_getfn",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sys-set-getfn/",
+      "label": "sys_set_getfn"
+    },
+    {
+      "href": "/historical/en/sys-set-getfn/",
+      "label": "sys_set_getfn"
+    },
+    {
+      "href": "/historical/en/sys-set-setfn/",
+      "label": "sys_set_setfn"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "sys_set_getfn",
+  "description": "Bindings for sys_set_getfn",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2963,
+  "parent": "sys-set-getfn"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/magic_/sys_set_getfn.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> <a href="/historical/en/aes/">AES</a>_FUNCTION *<a href="/historical/en/sys-set-getfn/">sys_set_getfn</a>( int16_t fn );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre><a href="/historical/en/aes/">AES</a>_FUNCTION *<a href="/historical/en/sys-set-getfn/">sys_set_getfn</a>( int16_t fn )
+{
+   int_in[0]  = 1;      /* Subcode 1: <a href="/historical/en/aes/">AES</a>-Funktion ermitteln */
+   int_in[1]  = fn;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(0);
+
+   return ( addr_out[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>0     # Function opcode</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>2     # Entry in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>0     # Entry in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>0     # Entry in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>1     # Entry in addr_out</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1]</td>
+  <td>fn</td>
+</tr>
+<tr>
+  <td>addr_out</td>
+  <td>addr_out[0]</td>
+  <td class="historical-align-center"></td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

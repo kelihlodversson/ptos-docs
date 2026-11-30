@@ -1,0 +1,114 @@
+<!--
+{
+  "title": "vm_filename",
+  "path": "gem/vdi/escape/metafile/vm_filename.ui",
+  "id": "vm_filename",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/metafile-functions/",
+      "label": "Metafile functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-vm-coords/",
+      "label": "Bindings for vm_coords"
+    },
+    {
+      "href": "/historical/en/bindings-for-vm-filename/",
+      "label": "Bindings for vm_filename"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Metafile functions",
+  "description": "Change the name of a metafile.",
+  "prototype": "void vm_filename ( int16_t handle, CONST int8_t *filename );",
+  "operation": "Change the name of a\nmetafile.",
+  "function": true,
+  "order": 2261,
+  "parent": "metafile-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/metafile/vm_filename.ui -->
+»Change GEM VDI file name« - Change the name of a
+metafile.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/metafile/vm_filename.ui -->
+5 (Escape 100)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/metafile/vm_filename.ui -->
+The call vm_filename renames a metafile from the default
+GEMFILE.GEM to another name while retaining the extension GEM.
+The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">filename</td>
+<td> New name of the metafile (NULL-terminated)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The parameter <i>filename</i> can also contain a
+path name with drive identifier. If the function is not called
+immediately after an <a href="/historical/en/v-opnwk/">v_opnwk</a> call, then it will have no effect. A
+possibly opened metafile will be closed.
+<br>&nbsp;
+<br>As older metafile drivers (in contrast to <a href="/historical/en/nvdi/">NVDI</a> drivers) may not
+delete the source file "GEMFILE.GEM" which is created in
+the current directory, the application should take over this task
+itself.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/metafile/vm_filename.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/metafile/vm_filename.ui -->
+Supported by all metafile drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/metafile/vm_filename.ui -->
+<a href="/historical/en/metafile-functions/">Metafile functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/metafile/vm_filename.ui -->
+<a href="/historical/en/bindings-for-vm-filename/">Binding</a> &nbsp; <a href="/historical/en/about-the-gdos/">GDOS</a> &nbsp; <a href="/historical/en/v-opnwk/">v_opnwk</a> &nbsp; <a href="/historical/en/metafile-format/">Metafile format</a> &nbsp; <a href="/historical/en/metafile-sub-opcodes/">sub-opcodes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

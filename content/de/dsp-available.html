@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "Dsp_Available",
+  "path": "xbios/dsp56001/availabl.ui",
+  "id": "Dsp_Available",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-available/",
+      "label": "Bindings für Dsp_Available"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP-Programmierung",
+  "description": "Ermitteln des freien x und y Speichers",
+  "prototype": "void Dsp_Available( int32_t *xavailable, int32_t *yavailable );",
+  "operation": "Ermitteln des freien x und y Speichers",
+  "function": true,
+  "order": 858,
+  "parent": "dsp-programmierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsp-available/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 106,
+      "args": [
+        {
+          "width": "L",
+          "operand": "xavailable"
+        },
+        {
+          "width": "L",
+          "operand": "yavailable"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/availabl.ui -->
+»Dsp_Available« - Ermitteln des freien x und y Speichers
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/availabl.ui -->
+106
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/availabl.ui -->
+Die Funktion Dsp_Available ermittelt den freien X- und
+Y-Speicher. Freier Speicher beginnt stets an der physikalischen
+Adresse 0. Die unteren 64 Worte sind für Interrupt-Vektoren
+reserviert.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/availabl.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/availabl.ui -->
+Die Funktion ist nur auf Computern mit dem Signalprozessor
+DSP56001 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/availabl.ui -->
+<a href="/historical/de/dsp-programmierung/">DSP-Programmierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/availabl.ui -->
+<a href="/historical/de/bindings-fur-dsp-available/">Binding</a> &nbsp; <a href="/historical/de/dsp-lock/">Dsp_Lock</a> &nbsp; <a href="/historical/de/dsp-unlock/">Dsp_Unlock</a> &nbsp; <a href="/historical/de/dsp-reserve/">Dsp_Reserve</a> &nbsp; <a href="/historical/de/dsp-loadprog/">Dsp_LoadProg</a> &nbsp;
+<a href="/historical/de/dsp-execprog/">Dsp_ExecProg</a> &nbsp; <a href="/historical/de/dsp-execboot/">Dsp_ExecBoot</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/availabl.ui -->
+<br>&nbsp;
+<pre>pea       yavailable   ; Offset 6
+pea       xavailable   ; Offset 2
+move.w    #106,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $A(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

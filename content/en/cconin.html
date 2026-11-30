@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "Cconin",
+  "path": "gemdos/chrinout/cconin.ui",
+  "id": "Cconin",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/character-input-output/",
+      "label": "Character input/output"
+    },
+    {
+      "href": "/historical/en/bindings-for-cauxout/",
+      "label": "Bindings for Cauxout"
+    },
+    {
+      "href": "/historical/en/bindings-for-cconin/",
+      "label": "Bindings for Cconin"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Character input/output",
+  "description": "Read a character from the standard input device.",
+  "prototype": "int32_t Cconin ( void );",
+  "operation": "Read a character from the\nstandard input device.",
+  "function": true,
+  "order": 1743,
+  "parent": "character-input-output",
+  "bindings": {
+    "href": "/historical/en/bindings-for-cconin/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 1,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconin.ui -->
+»Character console input« - Read a character from the
+standard input device.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconin.ui -->
+1
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconin.ui -->
+The GEMDOS routine Cconin reads a character from GEMDOS handle
+0 - normally the standard input device con: (the keyboard as a rule),
+waiting until one is available.
+<br>&nbsp;
+<br><b>Note:</b> By setting bit 3 of the system variable
+<i><a href="/historical/en/the-system-variables/#conterm">conterm</a></i> one can have the value of <a href="/historical/en/kbshift/">Kbshift</a> returned in bits
+24..31. Unfortunately there is no way to recognise input/output
+redirection or end-of-file. That is why many libraries define the key
+combination Control-Z (ASCII-code 26) as the character for
+end-of-file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconin.ui -->
+The function returns a LONG with the ASCII-code of the
+character in the lower WORD (bits 0 .. 7). If the read character
+originates from the keyboard, then the lower 8 bits of the higher WORD
+(bits 16 .. 23) contain the scancode of the keyboard, with Shift-key
+status in the upper 8 bits as mentioned above. Note that if a
+non-ASCII key is pressed, the ASCII-code returned will be 0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconin.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconin.ui -->
+<a href="/historical/en/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconin.ui -->
+<a href="/historical/en/bindings-for-cconin/">Binding</a> &nbsp; <a href="/historical/en/cconout/">Cconout</a> &nbsp; <a href="/historical/en/cconis/">Cconis</a> &nbsp; <a href="/historical/en/kbshift/">Kbshift</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconin.ui -->
+<br>&nbsp;
+<pre>move.w    #1,-(sp)     ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

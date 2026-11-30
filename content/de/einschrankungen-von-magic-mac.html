@@ -1,0 +1,125 @@
+<!--
+{
+  "title": "Einschränkungen von MagiC Mac",
+  "path": "magic/MagiC_Mac/magicmac_de.ui",
+  "id": "Einschr_C3_A4nkungen_20von_20MagiC_20Mac",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/magic-mac-spezifika/",
+      "label": "MagiC Mac-Spezifika"
+    },
+    {
+      "href": "/historical/de/dateisysteme-unter-magic-mac/",
+      "label": "Dateisysteme unter MagiC Mac"
+    },
+    {
+      "href": "/historical/de/exceptions-unter-magic-mac/",
+      "label": "Exceptions unter MagiC Mac"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC Mac-Spezifika",
+  "description": "Einschränkungen von MagiC Mac",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3451,
+  "parent": "magic-mac-spezifika"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_de.ui -->
+<p><a href="/historical/de/magic/">MagiC</a> Mac implementiert <i>nicht</i> alle Funktionen, die
+MagiC für ATARIs bietet. <a href="/historical/de/aes/">AES</a>, <a href="/historical/de/vdi/">VDI</a> &amp; <a href="/historical/de/gemdos/">GEMDOS</a> sind vollständig
+implementiert, beim <a href="/historical/de/bios/">BIOS</a> &amp; <a href="/historical/de/xbios/">XBIOS</a> gibt es aber Einschränkungen. Es
+ist jedoch möglich, daß durch Zusätze, wie <i>McSTout</i> oder
+einen Sound-Treiber, einige der Funktionalitäten wiederhergestellt
+werden.
+</p>
+<ul>
+<li><p> Nicht implementierte bzw. ignorierte Funktionen beim <a href="/historical/de/xbios/">XBIOS</a>:
+<br>Initmouse, Mfpint, Ikbdws, Jdisint, Jenabint, Giaccess, Offgibit, Ongibit,
+Xbtimer, Dosound.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>Außerdem gibt es Einschränkungen bei einigen Funktionen,
+hauptsächlich in Verbindung mit dem Dateisystem und den Devices:</b>
+</p>
+<ul>
+<li><p> Das MIDI-Device ist z.Zt. nicht benutzbar, es sei denn, die
+Hardware-Erweiterung <i>McSTout</i> mit MIDI-Option ist installiert.
+Es kann auch sein, daß MIDI später über eine der seriellen
+Schnittstellen des Macs realisiert wird, so daß man lediglich sagen
+kann: Ob MIDI benutzbar ist, muß der Benutzer festlegen - ein
+Programm kann das praktisch nicht selbst erkennen! Für Midiws() gilt
+das gleiche.
+<br>&nbsp;
+</p></li>
+<li><p> Das IKBD-Device ist nicht vorhanden.
+<br>&nbsp;
+</p></li>
+<li><p> Liefert Getbpb() Null, kann es sein, daß eine Mac-formatierte
+Disk einliegt, die sich <i>dennoch</i> mit den <a href="/historical/de/dateifunktionen/">Dateifunktionen</a> über
+Laufwerk A: ansprechen läßt.
+<br>&nbsp;
+</p></li>
+<li><p> Liegt eine Mac-formatierte Disk im Floppy-Laufwerk, liefert
+Rwabs() einen Fehler ("drive not ready"). Die Dateien auf
+der Disk können ggf. <i>dennoch</i> mit den GEMDOS-<a href="/historical/de/dateifunktionen/">Dateifunktionen</a>
+angesprochen werden.
+<br>&nbsp;
+</p></li>
+<li><p> Drvmap() liefert auch gesetzte Bits bei den Laufwerken, die
+Mac-formatiert sind und somit nur über GEMDOS und nicht mit <a href="/historical/de/rwabs/">Rwabs</a>()
+ansprechbar sind.
+<br>&nbsp;
+</p></li>
+<li><p> Getrez() liefert immer 2 (ST-High), ist also unbrauchbar.
+<br>&nbsp;
+</p></li>
+<li><p> Setscreen() kann die phys. Adresse nur ändern, wenn der Benutzer
+<a href="/historical/de/magic/">MagiC</a> Mac im ST-Auflösungsemulationsmodus (z.B. ST-High) gestartet
+hat. Um zu erkennen, ob dies der Fall ist, sollte man zuerst die Adr.
+mit Setscreen() zu ändern versuchen und dann mit Physbase() ermitteln, ob
+sich die Adresse ändern ließ.
+<br>&nbsp;
+</p></li>
+<li><p> Floprd(), Flopwr(), und Flopver() funktionieren nicht, wenn
+Mac-formatierte Disks eingelegt sind (erst ab MM 1.2.2 implementiert).
+Die Bad-Sector-Liste bei Flopver() meldet im Fehlerfall alle Sektoren
+der Spur als defekt, da die genaue Spur nicht ermittelt werden kann.
+<br>&nbsp;
+</p></li>
+<li><p> Flopfmt() kann seit MM 1.2.2 Disks formatieren, aber nur 80
+Spuren, 2 Seiten und je nach eingelegter Disk 9 bzw. 18 Sektoren pro
+Spur. Über den MgMc-Cookie kann hierzu ermittelt werden, was für
+eine Disk (DD oder HD) sich im Laufwerk befindet. <b>Nicht
+wundern:</b> Der Mac bietet nur eine Funktion, um <i>alle Spuren auf
+einmal</i> zu formatieren. Deswegen wird das bei MM so gelöst, daß
+bei Aufruf von Flopfmt() für Spur 0 (bzw. 79, je nachdem, wo
+angefangen wird) gleich die ganze Disk formatiert wird und bei Aufruf
+von <a href="/historical/de/flopfmt/">Flopfmt</a> für die restlichen Spuren nichts passiert, die Funktion
+also sofort mit Fehlercode Null zurückkehrt. Auch ist es so, daß im
+Fall eines Formatierproblems für alle Spuren ein Fehler gemeldet
+wird. Die zu formatierende Disk muß folglich völlig in Ordnung sein.
+<br>&nbsp;
+</p></li>
+<li><p> Rsconf(): Die MPF-spezifischen Parameter werden ignoriert.
+<br>&nbsp;
+</p></li>
+<li><p> Puntaes() kennt mehrere Modi, <a href="/historical/de/magic/">MagiC</a> Mac wird ggf. beendet.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Querverweis: <a href="/historical/de/gemdos/">GEMDOS</a> &nbsp; <a href="/historical/de/bios/">BIOS</a> &nbsp; <a href="/historical/de/xbios/">XBIOS</a> &nbsp; <a href="/historical/de/gem/">GEM</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

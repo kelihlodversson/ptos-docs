@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "pdlg_free_settings",
+  "path": "gem/aes/pdlg_/pdlg_free_settings.ui",
+  "id": "pdlg_free_settings",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/druckdialoge/",
+      "label": "Druckdialoge"
+    },
+    {
+      "href": "/historical/de/bindings-fur-pdlg-evnt/",
+      "label": "Bindings für pdlg_evnt"
+    },
+    {
+      "href": "/historical/de/bindings-fur-pdlg-free-settings/",
+      "label": "Bindings für pdlg_free_settings"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Druckdialoge",
+  "description": "Speicher zurückgeben.",
+  "prototype": "int16_t pdlg_free_settings ( PRN_SETTINGS *settings );",
+  "operation": "Speicher zurückgeben.",
+  "function": true,
+  "order": 2632,
+  "parent": "druckdialoge",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-pdlg-free-settings/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+»Print Dialog - <a href="/historical/de/c-task-royal/#Free">Free</a> Settings« - Speicher zurückgeben.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+205 (Unterfunktion 6)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+Die Funktion gibt den Speicherplatz frei, der durch einen
+Aufruf von <a href="/historical/de/pdlg-new-settings/">pdlg_new_settings</a> angefordert wurde. Es gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td><i>settings</i></td>
+  <td>Zeiger auf Druckereinstellungen</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+Die Funktion liefert bei korrekter Ausführung den Wert 1 und
+im Fehlerfall den Wert 0 zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+Das Vorhandensein dieser Funktion kann per <a href="/historical/de/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a> (Opcode 7)
+festgestellt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+<a href="/historical/de/druckdialoge/">Druckdialoge</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+<a href="/historical/de/bindings-fur-pdlg-free-settings/">Binding</a> &nbsp; <a href="/historical/de/die-zusatzprogramme-fur-magic/#WDIALOG">WDIALOG</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/pdlg-free-settings/">pdlg_free_settings</a> ( <a href="/historical/de/prn-settings/">PRN_SETTINGS</a> *settings )
+{
+   addr_in[0] = settings;
+   int_in[0] = 6;
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (205);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

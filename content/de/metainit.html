@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "Metainit",
+  "path": "xbios/laufwerk/metainit.ui",
+  "id": "Metainit",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/laufwerksfunktionen/",
+      "label": "Laufwerksfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-metagettoc/",
+      "label": "Bindings für Metagettoc"
+    },
+    {
+      "href": "/historical/de/bindings-fur-metainit/",
+      "label": "Bindings für Metainit"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Laufwerksfunktionen",
+  "description": "Informationen über die installierte Version von MetaDOS ermitteln.",
+  "prototype": "void Metainit( META_INFO_1 *buffer );",
+  "operation": "Informationen über die installierte Version von\nMetaDOS ermitteln.",
+  "function": true,
+  "order": 961,
+  "parent": "laufwerksfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-metainit/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 48,
+      "args": [
+        {
+          "width": "L",
+          "operand": "buffer"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+»Metainit« - Informationen über die installierte Version von
+<a href="/historical/de/metados/">MetaDOS</a> ermitteln.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+48
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine Metainit ermittelt Informationen über die
+aktuell installierte Version von <a href="/historical/de/metados/">MetaDOS</a>, und der ihr bekannten
+Geräte.
+<br>&nbsp;
+<br>Es bietet sich folgendes Verfahren an:
+<br>&nbsp;
+<ul>
+<li> Inhalt der <a href="/historical/de/meta-info-1/">META_INFO_1</a> Struktur komplett löschen
+</li>
+<li> Funktion Metainit aufrufen
+</li>
+<li> Testen, ob die Komponente <i>version</i> noch einen Nullzeiger
+enthält (dann ist <i>kein</i> MetaDOS installiert).
+</li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+Die Funktion liefert kein direktes Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+Diese Funktion steht nur bei installiertem <a href="/historical/de/metados/">MetaDOS</a> zur
+Verfügung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+<a href="/historical/de/laufwerksfunktionen/">Laufwerksfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+<a href="/historical/de/bindings-fur-metainit/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metainit.ui -->
+<br>&nbsp;
+<pre>pea       buffer       ; Offset 2
+move.w    #48,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,148 @@
+<!--
+{
+  "title": "vsc_form",
+  "path": "gem/vdi/input/vsc_form.ui",
+  "id": "vsc_form",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/eingabefunktionen/",
+      "label": "Eingabefunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vrq-valuator/",
+      "label": "Bindings für vrq_valuator"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vsc-form/",
+      "label": "Bindings für vsc_form"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Eingabefunktionen",
+  "description": "setzt die Mauszeigerform.",
+  "prototype": "void vsc_form ( int16_t handle, int16_t *pcur_form );",
+  "operation": "setzt die Mauszeigerform.",
+  "function": true,
+  "order": 2171,
+  "parent": "eingabefunktionen"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsc_form.ui -->
+»Set Mouse Form« - setzt die Mauszeigerform.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="VDI-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsc_form.ui -->
+111
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsc_form.ui -->
+Die Funktion erlaubt die Definition der Form des Mauszeigers.
+Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Kennung der Workstation
+</td></tr>
+
+<tr><td class="historical-nowrap">pcur_form[0]</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">pcur_form[1]</td>
+<td> y-Koordinate des Hot-Spot
+</td></tr>
+
+<tr><td class="historical-nowrap">pcur_form[2]</td>
+<td> reserviert, sollte 1 sein
+</td></tr>
+
+<tr><td class="historical-nowrap">pcur_form[3]</td>
+<td> Farbindex der Hintergrundmaske
+</td></tr>
+
+<tr><td class="historical-nowrap">pcur_form[4]</td>
+<td> Farbindex der Vordergrundmaske
+</td></tr>
+
+<tr><td class="historical-nowrap">pcur_form[05..20]</td>
+<td> Definition der Hintergrundmaske
+</td></tr>
+
+<tr><td class="historical-nowrap">pcur_form[21..36]</td>
+<td> Definition der Vordergrundmaske
+
+</td></tr>
+</tbody></table></div>
+
+<br>Jede Maske wird als Feld mit 16 Wörtern zu je 16 Bit
+festgelegt. Bit-15 des ersten Wortes ist hierbei die obere linke Ecke
+der Maske, und Bit 0 von Wort 16 ist ist die rechte untere Ecke.
+<br>&nbsp;
+<a id="Hot-Spot"></a>
+<br>Unter dem <b>Hot-Spot</b> versteht man die exakte Position des
+Grafikcursors. Bei einem Pfeil würde dies der Pfeilspitze, bei einem
+Kreuz der Mitte entsprechen. Die Koordinaten werden relativ zur oberen
+linken Ecke der Maske angegeben.
+<br>&nbsp;
+<br>Zum Setzen der Mausform sollte in <a href="/historical/de/gem/">GEM</a>-Programmen unbedingt die
+<a href="/historical/de/aes/">AES</a>-Funktion <a href="/historical/de/graf-mouse/">graf_mouse</a> verwendet werden. Andernfalls wird die
+Mausform-Verwaltung des AES nachhaltig verwirrt.
+<br>&nbsp;
+<br><b>Hinweis:</b> Die <a href="/historical/de/eingabefunktionen/">Eingabefunktionen</a> des <a href="/historical/de/vdi/">VDI</a> arbeiten nur auf
+der <i>physikalischen</i> Workstation, die im Normalfall von den
+AES benutzt wird. Deshalb sollte man besser auf graf_mouse
+zurückgreifen.
+<br>&nbsp;
+<br>Unter <a href="/historical/de/nvdi/">NVDI</a> ist es auch möglich, die aktuelle Form der Maus zu
+ermitteln (vgl. <a href="/historical/de/bindings-fur-vsc-form/">Binding</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsc_form.ui -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsc_form.ui -->
+Supported by all screen drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsc_form.ui -->
+<a href="/historical/de/eingabefunktionen/">Eingabefunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsc_form.ui -->
+<a href="/historical/de/bindings-fur-vsc-form/">Binding</a> &nbsp; <a href="/historical/de/graf-mouse/">graf_mouse</a> &nbsp; <a href="/historical/de/mform/">MFORM</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

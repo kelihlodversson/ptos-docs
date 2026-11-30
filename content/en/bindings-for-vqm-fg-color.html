@@ -1,0 +1,124 @@
+<!--
+{
+  "title": "Bindings for vqm_fg_color",
+  "path": "gem/vdi/inquire/vqm_fg_color.ui",
+  "id": "Bindings_20for_20vqm_fg_color",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/inquire-functions/",
+      "label": "Inquire functions"
+    },
+    {
+      "href": "/historical/en/vqm-fg-color/",
+      "label": "vqm_fg_color"
+    },
+    {
+      "href": "/historical/en/vqr-bg-color/",
+      "label": "vqr_bg_color"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Inquire functions",
+  "description": "Bindings for vqm_fg_color",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2070,
+  "parent": "inquire-functions"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqm_fg_color.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/en/vqm-fg-color/">vqm_fg_color</a>( int16_t handle, <a href="/historical/en/color-entry/">COLOR_ENTRY</a> *fg_color );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>int32_t <a href="/historical/en/vqm-fg-color/">vqm_fg_color</a>( int16_t handle, <a href="/historical/en/color-entry/">COLOR_ENTRY</a> *fg_color )
+{
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0] = 202;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[5] = 3;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/historical/en/vdi-bindings/#vdi">vdi</a> ();
+
+   fg_color = <a href="/historical/en/vdi-bindings/#intout">intout</a> [2..5];
+   return ( int32_t <a href="/historical/en/vdi-bindings/#intout">intout</a> [0]  );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>202   # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>6     # Entry in <a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+10</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[5]</td>
+  <td>3     # Sub-opcode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[0..1]</td>
+  <td>color_space</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>+4</td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[2..5]</td>
+  <td>fg_color</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

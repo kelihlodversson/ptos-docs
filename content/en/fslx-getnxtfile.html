@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "fslx_getnxtfile",
+  "path": "gem/aes/fslx_/fslx_getnxtfile.ui",
+  "id": "fslx_getnxtfile",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/extended-file-selectors/",
+      "label": "Extended file-selectors"
+    },
+    {
+      "href": "/historical/en/bindings-for-fslx-evnt/",
+      "label": "Bindings for fslx_evnt"
+    },
+    {
+      "href": "/historical/en/bindings-for-fslx-getnxtfile/",
+      "label": "Bindings for fslx_getnxtfile"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Extended file-selectors",
+  "description": "Obtains all further selected entries in the file-selector.",
+  "prototype": "int16_t fslx_getnxtfile ( void *fsd, int8_t *fname );",
+  "operation": "Obtains all further\nselected entries in the file-selector.",
+  "function": true,
+  "order": 2802,
+  "parent": "extended-file-selectors",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fslx-getnxtfile/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_getnxtfile.ui -->
+»File selectionX get next file« - Obtains all further
+selected entries in the file-selector.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_getnxtfile.ui -->
+192
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_getnxtfile.ui -->
+The call fslx_getnxtfile otains all the further, selected
+entries in the file-selector. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fsd</td>
+<td> Descriptor that was passed at a successful opening of a
+file-selector window
+</td></tr>
+
+<tr><td class="historical-nowrap">fname</td>
+<td> Name of the obtained entry
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> If the flag <a href="/historical/en/fslx-open/#GETMULTI">GETMULTI</a> was passed with <a href="/historical/en/fslx-do/">fslx_do</a> or
+<a href="/historical/en/fslx-open/">fslx_open</a>, then <a href="/historical/en/fslx-do/">fslx_do</a> or <a href="/historical/en/fslx-evnt/">fslx_evnt</a> will return in the parameter
+<i>nfiles</i> the number of files that are still selected in addition
+to the one in <i>fname.</i> One can call these further files with
+fslx_getnxtfile. Only after this may one call <a href="/historical/en/fslx-close/">fslx_close</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_getnxtfile.ui -->
+The function returns the value 0 if no further file is
+selected, else the value 1 if one filename was still to be copied.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_getnxtfile.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_getnxtfile.ui -->
+<a href="/historical/en/extended-file-selectors/">Extended file-selectors</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_getnxtfile.ui -->
+<a href="/historical/en/bindings-for-fslx-getnxtfile/">Binding</a> &nbsp; <a href="/historical/en/fslx-open/">fslx_open</a> &nbsp; <a href="/historical/en/fslx-close/">fslx_close</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_getnxtfile.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/fslx-getnxtfile/">fslx_getnxtfile</a> ( void *fsd, int8_t *fname )
+{
+   addr_in[0] = fsd;
+   addr_in[1] = fname;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (192);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,85 @@
+<!--
+{
+  "title": "Drucker-Treiber",
+  "path": "gem/vdi/vdi.u",
+  "id": "Drucker-Treiber",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/gdos-treiber/",
+      "label": "GDOS-Treiber"
+    },
+    {
+      "href": "/historical/de/bit-image-treiber/",
+      "label": "Bit-Image Treiber"
+    },
+    {
+      "href": "/historical/de/mindestfunktionsumfang-fur-drucker-treiber/",
+      "label": "Mindestfunktionsumfang für Drucker-Treiber"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "GDOS-Treiber",
+  "description": "Drucker-Treiber",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1854,
+  "parent": "gdos-treiber"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi.u -->
+<a id="GDOS-Treiber_2C_20Drucker"></a>
+<a id="Treiber_2C_20Drucker-"></a>
+<p>Die Auswahl an Drucker-Treibern für das GDOS ist inzwischen
+fast unerschöpflich; lediglich bei Farbdruckern scheint es noch
+einige Engpässe zu geben.
+</p>
+<p>Bei der Arbeit mit Drucker-Treibern sollte beachtet werden, daß
+nicht alle Treiber funktional völlig identisch sind. So gibt es etwa
+bei Einsatz eines Laserdruckers nicht nur zusätzliche Funktionen,
+sondern einige bestehende wurden auch teilweise erweitert.
+</p>
+<p>Bei <a href="/historical/de/nvdi/">NVDI</a>-Druckertreibern kann bei <a href="/historical/de/v-opnwk/">v_opnwk</a> das Seitenformat und
+das <a href="/historical/de/gemdos/">GEMDOS</a> Ausgabegerät gesetzt werden. Zur Ausgabe von (Farb-)
+Bildern sollten die Funktionen <a href="/historical/de/vrt-cpyfm/">vrt_cpyfm</a> bzw. <a href="/historical/de/vro-cpyfm/">vro_cpyfm</a> benutzt
+werden. Sie lassen sich in NVDI für Druckertreiber (und IMG, usw.)
+genauso wie die Funktionen des Bildschirmtreibers ansprechen. Der
+einzige Unterschied besteht darin, daß Raster nicht innerhalb der
+Druckerbitmap verschoben werden können (Quell- und Ziel-<a href="/historical/de/mfdb/">MFDB</a> mit
+fd_addr == 0L), da die Druckerbitmap i.a. aus mehreren Scheiben
+besteht, die nacheinander aufbereitet werden. Da Kopieren innerhalb
+der Gerätebitmap bei der Druckausgabe keinen Sinn macht, stellt
+dieser Unterschied aber keine Einschränkung dar.
+</p>
+<p>Der Druckertreiber puffert die Bitmap ggf. in der Display-List
+falls nicht genügend Speicher vorhanden ist; es ist also nicht
+erforderlich, die Bitmap bis zur Ausgabe mit <a href="/historical/de/v-updwk/">v_updwk</a> im Speicher zu
+halten.
+</p>
+<p>Wenn die Bitmap skaliert werden muß, sollte ein Programm wenn
+möglich nicht selber die Bitmap vergrößern, sondern vrt/<a href="/historical/de/vro-cpyfm/">vro_cpyfm</a>
+die Arbeit überlassen. Dadurch steigt die Ausgabequalität, es
+müssen weniger Daten auf der Festplatte gepuffert werden, und der
+Ausdruck wird beschleunigt. Ob der Treiber skalieren kann, erfährt
+man bei Aufruf von <a href="/historical/de/vq-extnd/">vq_extnd</a>.
+</p>
+<p>Bei Ausgabe von Farbbildern im 8-Farbmodus sollten Raster vor
+dem Dithern mit einer Korrekturfunktion behandelt werden. Hier
+empfiehlt sich eine Gamma-Korrektur mit Exponent von 0,3 bis 0,4,
+damit das Bild nicht vollkommen matt und übersättigt aussieht. Im
+Truecolor-Modus übernimmt der Treiber Farbkorrektur,
+Schwarz-Separation und andere qualitätsverbessernde Maßnahmen selber
+- Bitmaps sollten hier ohne vorhergehende Korrektur und ohne Rasterung
+an den Treiber geschickt werden.
+</p>
+<p>Querverweis: <a href="/historical/de/gdos-treiber/">GDOS-Treiber</a> &nbsp; <a href="/historical/de/bitmapformat-bei-druckertreibern/">Bitmapformat bei Druckertreibern</a> &nbsp;
+<a href="/historical/de/mindestfunktionsumfang-fur-drucker-treiber/">Mindestfunktionsumfang</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

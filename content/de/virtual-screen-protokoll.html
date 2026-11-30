@@ -1,0 +1,107 @@
+<!--
+{
+  "title": "Virtual-Screen-Protokoll",
+  "path": "protokol/vscreen.u",
+  "id": "Virtual-Screen-Protokoll",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/protokolle/",
+      "label": "Protokolle"
+    },
+    {
+      "href": "/historical/de/the-view-protocol-messages/",
+      "label": "The View protocol messages"
+    },
+    {
+      "href": "/historical/de/xacc/",
+      "label": "XAcc"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Protokolle",
+  "description": "Virtual-Screen-Protokoll",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3907,
+  "parent": "protokolle"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/vscreen.u -->
+<a id="Protokoll_2C_20Virtual-Screen-Protokoll"></a>
+<p>Ein echtes Problem bei Benutzung einer Großbildschirm-Emulation
+ist, daß Dialog- und Alertboxen oft außerhalb des sichtbaren
+Bildschirmausschnitts erscheinen. Daran können auch Programme wie
+<i>BigScreen</i> nichts ändern. Als Lösung bietet sich eine
+Möglichkeit an, mit der man sich darüber informieren kann, welcher
+Teil des Bildschirms zur Zeit sichtbar ist.
+</p>
+<p>Dazu wird der <a href="/historical/de/cookie-jar/">Cookie-Jar</a> benutzt, der genau für solche Zwecke
+vorgesehen ist. In unserem Fall heißt der Cookie VSCR, was für
+Virtual-Screen steht. Er zeigt auf eine Struktur, die insbesondere
+Informationen über den dargestellten Bildschirmausschnitt enthält.
+Anwendungsprogramme können diese Information beispielsweise dazu
+benutzen, um Dialogboxen auf dem tatsächlich sichtbaren Teil des
+Bildschirms zu zentrieren. Die Struktur ist wie folgt definiert:
+</p>
+<a id="VSCR"></a>
+<pre>typedef struct
+{
+  int32_t cookie;   /* muß 'VSCR' sein                       */
+  int32_t product;  /* Analog zur XBRA-Kennung               */
+  int16_t version;  /* Version des VSCR-Protokolls           */
+  int16_t x,y,w,h;  /* Sichtbarer Ausschnitt des Bildschirms */
+} INFOVSCR;
+</pre>
+<p><b>Zur Beschreibung der einzelnen Komponenten:</b>
+<i>cookie</i> muß den Wert $56534352 ('VSCR') haben. Sinn der Sache
+ist, daß ein Großbildschirm-Simulator die Informationsstruktur auf
+'ungültig' setzen kann, ohne erst den Cookie entfernen zu müssen.
+<i>BigScreen</i> beispielsweise kann je nach gewählter Auflösung
+aktiv oder inaktiv sein und benutzt diesen Mechanismus, um beim
+<a href="/historical/de/shel-write/#Aufl_C3_B6sungswechsel">Auflösungswechsel</a> die Struktur ein- oder auszuschalten.
+</p>
+<p>In <i>product</i> kann ein Großbildschirm-Simulator eine
+eigene Kennung eintragen. Die vier Bytes sollten genauso wie bei einer
+XBRA-Kennung aus vier druckbaren Zeichen (ASCII-Code 32 bis 126)
+bestehen.
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Programm</td>
+  <td>Kennung</td>
+</tr>
+<tr>
+  <td>BigScreen</td>
+  <td>BIGS</td>
+</tr>
+<tr>
+  <td>BlowUP030</td>
+  <td>BLOW</td>
+</tr>
+<tr>
+  <td>LaceScan</td>
+  <td>LEmu</td>
+</tr>
+<tr>
+  <td>NOVA <a href="/historical/de/vdi/">VDI</a></td>
+  <td>IMNE</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>Die Komponente <i>version</i> kennzeichnet die Version des
+VSCR-Protokolls und soll es erlauben, später einmal die Struktur um
+neue Felder zu ergänzen. <i>x, y, w</i> und <i>h</i> schließlich
+geben Position, Breite und Höhe des sichtbaren Ausschnitts an. Das
+Protokoll ist absichtlich so ausgelegt, daß es auch von anderen
+Simulatoren benutzt und bei Bedarf erweitert werden kann.
+</p>
+<!-- END_TOS.HYP -->
+</template>

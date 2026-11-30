@@ -1,0 +1,194 @@
+<!--
+{
+  "title": "x_fsel_input",
+  "path": "gem/aes/fsel_/x_fsel_input.ui",
+  "id": "x_fsel_input",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-selector-library/",
+      "label": "File-selector library"
+    },
+    {
+      "href": "/historical/en/bindings-for-fsel-input/",
+      "label": "Bindings for fsel_input"
+    },
+    {
+      "href": "/historical/en/bindings-for-x-fsel-input/",
+      "label": "Bindings for x_fsel_input"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "File-selector library",
+  "description": "»Extended file selector«",
+  "prototype": "int16_t x_fsel_input( int8_t *inpath, int16_t pathlen, int8_t\n*files, int16_t sels, int16_t *exbutton, int8_t *label );",
+  "operation": "»Extended file selector«",
+  "function": true,
+  "order": 2614,
+  "parent": "file-selector-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-x-fsel-input/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/x_fsel_input.ui -->
+»Extended file selector«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/x_fsel_input.ui -->
+28960
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/x_fsel_input.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">inpath</td>
+<td> Pointer to the path (with wildcards) to start selection at
+</td></tr>
+
+<tr><td class="historical-nowrap">pathlen</td>
+<td> Maximum length (incl. null) of inpath
+</td></tr>
+
+<tr><td class="historical-nowrap">files</td>
+<td> Pointer to the string containing the default filename to be
+displayed. Also, holds up to "sels" filenames (each
+null-terminated) upon return.
+</td></tr>
+
+<tr><td class="historical-nowrap">sels</td>
+<td> Maximum number of items that can be selected upon return from
+the call
+</td></tr>
+
+<tr><td class="historical-nowrap">exbutton</td>
+<td> Exit button:
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>'Cancel' was selected</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>'OK' was selected</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">label</td>
+<td> A label of up to 30 characters, which will appear at the top of
+the item selector.
+
+</td></tr>
+</tbody></table></div>
+
+<br>This function is similar to <a href="/historical/en/fsel-exinput/">fsel_exinput</a>, but has several
+extensions:
+<br>&nbsp;
+<ul>
+<li> The <i>inpath</i> parameter can contain not only the
+traditional * and ? wildcards, but can also contain regular
+expressions using [] and {}:
+<ul>
+<li> Any characters contained between square brackets
+("[]") define a list of acceptable characters to substitute
+into that one position. This can either be individual characters, like
+"[ABCD]", a range separated by a hyphen like
+"[A-D]", or a mix of the two, like "[A-DXYZ]".
+</li>
+<li> A list of words contained within curly brackets
+("{}") defines one or more acceptable values. The values
+must be separated by commas.
+</li>
+</ul>
+
+</li>
+<li> The <i>pathlen</i> parameter defines the maximum length of
+inpath. If the user adds too many extensions or the path otherwise
+grows too long, an error alert will appear.
+</li>
+<li> Upon successful return, files can contain up to sels filenames.
+Each name in the list is followed by a NULL character (ASCII 0) and
+the last filename is followed by a final NULL. The exception to this
+rule is when sels is one, in which case the final NULL is not used;
+For all other cases, the area pointed to by files must be at least (13
+* sels)+1 bytes long.
+</li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/x_fsel_input.ui -->
+0 = An error occurred
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/x_fsel_input.ui -->
+The function is only available under Geneva.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/x_fsel_input.ui -->
+<a href="/historical/en/file-selector-library/">File-selector library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/x_fsel_input.ui -->
+<a href="/historical/en/bindings-for-x-fsel-input/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/x_fsel_input.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/x-fsel-input/">x_fsel_input</a>( int8_t *inpath, int16_t pathlen, int8_t
+*files, int16_t sels, int16_t *exbutton, int8_t *label )
+{
+   int_in[0] = pathlen;
+   int_in[1] = sels;
+
+   addr_in[0] = inpath;
+   addr_in[1] = files;
+   addr_in[2] = label;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(28960);
+
+   *exbutton = int_out[1];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

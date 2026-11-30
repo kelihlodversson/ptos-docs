@@ -1,0 +1,82 @@
+<!--
+{
+  "title": "Beispiel-Binding für AES-Funktionen",
+  "path": "gem/aes/aes.u",
+  "id": "Beispiel-Binding_20f_C3_BCr_20AES-Funktionen",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/aes-bindings/",
+      "label": "AES-Bindings"
+    },
+    {
+      "href": "/historical/de/aes-bindings/",
+      "label": "AES-Bindings"
+    },
+    {
+      "href": "/historical/de/applikationsfunktionen/",
+      "label": "Applikationsfunktionen"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES-Bindings",
+  "description": "Beispiel-Binding für AES-Funktionen",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2561,
+  "parent": "aes-bindings"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/aes.u -->
+<a id="Beispiel-Binding_20AES"></a>
+
+
+<p>Die Funktion 'crys_if' (Crystal Interface) sorgt für die
+Besetzung des control-Arrays, und macht den eigentlichen AES-Aufruf.
+Dazu bedient sie sich einer Tabelle, in der für jede einzelne
+AES-Funktion die Werte für control[1], control[2] und control[3]
+vermerkt sind.
+</p>
+<a id="crys_if"></a>
+<pre><a href="/historical/de/aespb/">AESPB</a> c;
+
+int16_t crys_if (int16_t opcode)
+{
+  int16_t i, *paesb;
+
+  control[0] = opcode;
+  paespb = &amp;ctrl_cnts[ (opcode-10)*3 ];
+
+  for (i = 1; i &lt; 4; i++)
+    control[i] = *paespb++;
+
+  <a href="/historical/de/aes-bindings/#aes">aes</a> (c);
+  return (int_out[0]);
+
+} /* crys_if */
+</pre>
+<p>Die dabei verwendete Tabelle könnte beispielsweise
+folgendermaßen aufgebaut sein:
+</p>
+<pre>.GLOBAL ctrl_cnts
+.DATA
+
+ctrl_cnts: .dc.b     0,  1,  0       ; <a href="/historical/de/appl-init/">appl_init</a>
+           .dc.b     2,  1,  1       ; <a href="/historical/de/appl-read/">appl_read</a>
+           .dc.b     2,  1,  1       ; <a href="/historical/de/appl-write/">appl_write</a>
+            ...
+            ...
+            ...
+
+.END
+</pre>
+<p>Querverweis: <a href="/historical/de/aes-bindings/">AES-Bindings</a> &nbsp; <a href="/historical/de/gem/">GEM</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

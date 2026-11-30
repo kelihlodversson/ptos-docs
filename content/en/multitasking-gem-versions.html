@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "Multitasking GEM versions",
+  "path": "protokol/xacc/xacc_en.ui",
+  "id": "Multitasking_20GEM_20versions",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/basic-xacc-messages/",
+      "label": "Basic XAcc messages"
+    },
+    {
+      "href": "/historical/en/single-tasking-gem-versions/",
+      "label": "Single-tasking GEM versions"
+    },
+    {
+      "href": "/historical/en/extended-names/",
+      "label": "Extended names"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Basic XAcc messages",
+  "description": "Multitasking GEM versions",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3701,
+  "parent": "basic-xacc-messages"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xacc/xacc_en.ui -->
+<p>The initialization procedure is much simpler in this case. Any
+application, i.e. both 'standard' applications and accessories, uses
+<a href="/historical/en/appl-search/">appl_search</a> to detect all currently running AES processes when it
+is started. To each application or accessory (i.e. everything but
+system processes) it sends an <a href="/historical/en/basic-xacc-messages/#ACC_ID">ACC_ID</a> message:
+</p>
+<pre>  msg[0]:  <a href="/historical/en/basic-xacc-messages/#ACC_ID">ACC_ID</a> (0x400)
+  msg[1]:  Sender's apID
+  msg[2]:  Length of the message - 16, giving 0
+  msg[3]:  Program version number and message groups
+  msg[4]  and
+  msg[5]:  Pointer to sender's name
+  msg[6]:  Menu number (menu_id) as returned by <a href="/historical/en/menu-register/">menu_register</a>
+  msg[7]:  Reserved
+</pre>
+<p>The low byte of msg[3] contains a bitmap indicating which
+message groups are understood by the sender. Bit zero is set for
+message group 1, bit one for message group 2, and so on. This is
+independent of the message types which the sender might itself send to
+others. The sender of a message must ensure that it is understood by
+the receiver. The high byte is used to indicate a program version
+number using an arbitrary encoding scheme.
+</p>
+<p>The pointer to the sender's name is stored in a
+processor-dependent format. The name itself is a string of characters
+terminated by two zero bytes. To avoid name conflicts, long names are
+preferred to short abbreviations. The name must be available at the
+given address at any time, it may not be removed after initialization.
+It must also reside in globally accessible memory. As the version
+number is stored in msg[3], it should not occur again in the name.
+(Note: see the section '<a href="/historical/en/extended-names/">Extended names</a>' for more details on names.)
+</p>
+<p>Applications using more than one menu entry must issue one
+<a href="/historical/en/basic-xacc-messages/#ACC_ID">ACC_ID</a> message for each entry used. <a href="/historical/en/accessories/">Accessories</a> without a menu entry
+must use a number of -1.
+</p>
+<p>When receiving an <a href="/historical/en/basic-xacc-messages/#ACC_ID">ACC_ID</a> message, an application replies by
+sending a message of the same format to the original sender, the only
+difference being that <a href="/historical/en/basic-xacc-messages/#ACC_ACC">ACC_ACC</a> is used instead of <a href="/historical/en/basic-xacc-messages/#ACC_ID">ACC_ID</a>. Applications
+with several menu entries must again send one message for each entry.
+</p>
+<p>The messages <a href="/historical/en/basic-xacc-messages/#ACC_OPEN">ACC_OPEN</a> and <a href="/historical/en/basic-xacc-messages/#ACC_CLOSE">ACC_CLOSE</a> are not used in multitasking
+systems.
+</p>
+<p><b>Note:</b> The only difference between <a href="/historical/en/basic-xacc-messages/#ACC_ID">ACC_ID</a> and <a href="/historical/en/basic-xacc-messages/#ACC_ACC">ACC_ACC</a> for
+multitasking systems is that an application receiving ACC_ID sends
+ACC_ACC as a reply, whereas no reply is sent on receiving ACC_ACC. This
+prevents applications from sending <a href="/historical/en/basic-xacc-messages/#ACC_ID">ACC_ID</a> to each other indefinitely.
+Obviously the name <a href="/historical/en/basic-xacc-messages/#ACC_ACC">ACC_ACC</a> has lost its original meaning and probably
+should be changed. But since the symbolic names do not influence the
+actual behaviour of any program, this is not really important at all.
+</p>
+<p>Since in a multitasking environment every participating
+application can terminate, some means must be provided to tell other
+applications about this. Therefore the message <a href="/historical/en/basic-xacc-messages/#ACC_EXIT">ACC_EXIT</a> has been added
+to the list of level 0 messages. Before terminating, any application
+sends
+</p>
+<pre>  msg[0]:  <a href="/historical/en/basic-xacc-messages/#ACC_EXIT">ACC_EXIT</a> (0x404)
+  msg[1]:  Sender's apID
+  msg[2]:  Length of the message - 16, giving 0
+</pre>
+<p>to all applications that have ever registered themselves by
+sending <a href="/historical/en/basic-xacc-messages/#ACC_ID">ACC_ID</a> or <a href="/historical/en/basic-xacc-messages/#ACC_ACC">ACC_ACC</a>.
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,123 @@
+<!--
+{
+  "title": "Dsp_ExecBoot",
+  "path": "xbios/dsp56001/execboot.ui",
+  "id": "Dsp_ExecBoot",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-doblock/",
+      "label": "Bindings für Dsp_DoBlock"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-execboot/",
+      "label": "Bindings für Dsp_ExecBoot"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP-Programmierung",
+  "description": "Bootprogramm für DSP laden",
+  "prototype": "void Dsp_ExecBoot( int8_t *codeptr, int32_t codesize, int16_t\nability );",
+  "operation": "Bootprogramm für DSP laden",
+  "function": true,
+  "order": 870,
+  "parent": "dsp-programmierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsp-execboot/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 110,
+      "args": [
+        {
+          "width": "L",
+          "operand": "codeptr"
+        },
+        {
+          "width": "L",
+          "operand": "codesize"
+        },
+        {
+          "width": "W",
+          "operand": "ability"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+»Dsp_ExecBoot« - Bootprogramm für DSP laden
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+110
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+Die Funktion Dsp_ExecBoot lädt ein Boot-Programm in die 512
+Worte des internen DSP-Speichers. Vor dem Laden wird ein Reset auf dem
+DSP ausgeführt. Das DSP-Programm muß im Binär-Format vorliegen. Der
+Parameter <i>codeptr</i> zeigt auf den Programmstart. Die Länge des
+Programms wird durch den Parameter <i>codesize</i> bestimmt.
+<i>ability</i> identifiziert das Programm.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+Die Funktion ist nur auf Computern mit dem Signalprozessor
+DSP56001 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+<a href="/historical/de/dsp-programmierung/">DSP-Programmierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+<a href="/historical/de/bindings-fur-dsp-execboot/">Binding</a> &nbsp; <a href="/historical/de/dsp-lock/">Dsp_Lock</a> &nbsp; <a href="/historical/de/dsp-unlock/">Dsp_Unlock</a> &nbsp; <a href="/historical/de/dsp-available/">Dsp_Available</a> &nbsp; <a href="/historical/de/dsp-reserve/">Dsp_Reserve</a> &nbsp;
+<a href="/historical/de/dsp-loadprog/">Dsp_LoadProg</a> &nbsp; <a href="/historical/de/dsp-execprog/">Dsp_ExecProg</a> &nbsp; <a href="/historical/de/dsp-lodtobinary/">Dsp_LodToBinary</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+<br>&nbsp;
+<pre>move.w    ability,-(sp)  ; Offset 10
+move.l    codesize,-(sp) ; Offset  6
+pea       codeptr        ; Offset  2
+move.w    #110,-(sp)     ; Offset  0
+trap      #14            ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $C(sp),sp      ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

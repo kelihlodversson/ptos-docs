@@ -1,0 +1,543 @@
+<!--
+{
+  "title": "Metafile Sub-Opcodes",
+  "path": "gem/vdi/metafile.u",
+  "id": "Metafile_20Sub-Opcodes",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/metafile-format/",
+      "label": "Metafile-Format"
+    },
+    {
+      "href": "/historical/de/metafile-format/",
+      "label": "Metafile-Format"
+    },
+    {
+      "href": "/historical/de/analysieren-eines-metafiles/",
+      "label": "Analysieren eines Metafiles"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Metafile-Format",
+  "description": "Metafile Sub-Opcodes",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1868,
+  "parent": "metafile-format"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/metafile.u -->
+<p>Das <a href="/historical/de/gem/">GEM</a>-<a href="/historical/de/metafile-format/">Metafile-Format</a> kann durch benutzerdefinierte
+Sub-Opcodes nahezu beliebig erweitert werden, ohne daß
+Inkompatibilitäten entstehen. Es sollten lediglich die folgenden zwei
+Punkte beachtet werden:
+</p>
+<ul>
+<li><p> da die Nummern von 0 bis 100 für das Betriebssystem reserviert
+sind, kommen für Sub-Opcodes nur Nummern ab 101 in Frage.
+<br>&nbsp;
+</p></li>
+<li><p> jeder Entwickler sollte darauf achten, daß der von ihm
+vorgesehene Opcode nicht bereits anderweitig belegt ist, um einen
+reibungslosen Datenaustausch zu gewährleisten.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Die folgende Liste enthält eine Beschreibung der z.Zt.
+definierten und bekannten Opcodes:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Code Name</td>
+<td> Beschreibung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+<a id="GEM_START_GROUP"></a>
+<a id="vm_start_group"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;10 GEM_START_GROUP</td>
+<td> Definiert den Beginn einer Gruppe, d.h. einer Menge
+zusammengehörender Objekte.
+<a id="GEM_END_GROUP"></a>
+<a id="vm_end_group"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;11 GEM_END_GROUP</td>
+<td> Markiert das Ende einer Gruppe, d.h. einer Menge
+zusammengehörender Objekte.
+<a id="GEM_BEZ_QUAL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;32 GEM_BEZ_QUAL</td>
+<td> siehe <a href="/historical/de/v-bez-qual/">v_bez_qual</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;34 ???</td>
+<td> z.Zt. keine Informationen bekannt.
+<a id="GEM_NO_LINE_STYLE"></a>
+<a id="vm_no_outline"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;49 GEM_NO_LINE_STYLE</td>
+<td> Jeglicher Linienstil soll ausgeschaltet werden.
+<a id="GEM_START_SHADOW"></a>
+<a id="vm_start_shadow"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;50 GEM_START_SHADOW</td>
+<td> Informiert darüber, daß die bis GEM_END_SHADOW folgenden
+<a href="/historical/de/vdi/">VDI</a>-Befehle dazu benutzt werden, um für das erste Objekt nach
+GEM_END_SHADOW einen Schatten zu zeichnen.
+<a id="GEM_END_SHADOW"></a>
+<a id="vm_end_shadow"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;51 GEM_END_SHADOW</td>
+<td> Markiert das Ende einer Folge von Befehlen die zum Zeichnen
+eines Objektschattens benutzt werden, und per GEM_START_SHADOW
+eingeleitet werden.
+<a id="GEM_START_FILL"></a>
+<a id="vm_start_fill"></a>
+<a id="GEM_END_FILL"></a>
+<a id="vm_end_fill"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;80 GEM_START_FILL</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;81 GEM_END_FILL</td>
+<td> Alle zwischen diesen beiden Codes liegenden Befehle werden dazu
+benutzt, um eine ausgefüllte Fläche mit oder ohne Umrandung zu
+zeichnen.
+<br><b>Beispiel:</b> Schrittweises Zeichnen einer Polygonfläche
+mit Schatten und Umrandung.
+<ul>
+<li> GEM_START_FILL
+</li>
+<li> GEM_START_SHADOW
+</li>
+<li> Füllattribute für Schatten setzen
+</li>
+<li> <a href="/historical/de/v-fillarea/">v_fillarea</a> versetzt um dx und dy
+</li>
+<li> GEM_END_SHADOW
+</li>
+<li> Füllattribute der Fläche setzen
+</li>
+<li> <a href="/historical/de/v-fillarea/">v_fillarea</a>
+</li>
+<li> Linienattribute für Umrandung setzen
+</li>
+<li> <a href="/historical/de/v-pline/">v_pline</a>
+</li>
+<li> GEM_END_FILL
+</li>
+</ul>
+
+<a id="VM_VER_APP"></a>
+<a id="vm_ver_app"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;101 VM_VER_APP</td>
+<td> Gibt Auskunft über den Namen und die Versionsnummer der
+Applikation, die eine Metadatei erstellt hat. Es gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">intin[0]</td>
+<td> = VM_VER_APP
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[1]</td>
+<td> = Versionsnummer
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[2]</td>
+<td> = Name der Applikation, welche
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> die Metadatei erstellt hat.
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[n]</td>
+<td> &nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Der Name der Applikation sollte immer
+<i>ohne</i> Suffix angegeben werden, da dieses auf verschiedenen
+<a href="/historical/de/gem/">GEM</a>-Systemen unterschiedlich sein kann.
+<a id="GEM_COLOR"></a>
+<a id="vm_color"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;102 GEM_COLOR</td>
+<td> z.Zt. keine Informationen bekannt.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;103 ???</td>
+<td> z.Zt. keine Informationen bekannt.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;107 ???</td>
+<td> z.Zt. keine Informationen bekannt.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;111 ???</td>
+<td> z.Zt. keine Informationen bekannt.
+<a id="GEM_START_BGIF"></a>
+<a id="vm_start_bgif"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;170 GEM_START_BGIF</td>
+<td> Leitet eine Textausgabe per BGI-Vektorzeichensatz ein. Es gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">intin[0] =</td>
+<td> GEM_START_BGIF
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[1] =</td>
+<td> nicht-proportional (Wert 0)
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[2] =</td>
+<td> Name, z.B. EURO
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> ==&gt; intin[2] = 69
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[10]</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[11] =</td>
+<td> Text mit abschliessender Null
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ptsin[0] =</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">ptsin[1] =</td>
+<td> y-Koordinate des Textes in 1/10mm
+</td></tr>
+
+<tr><td class="historical-nowrap">ptsin[2] =</td>
+<td> Buchstabenbreite
+</td></tr>
+
+<tr><td class="historical-nowrap">ptsin[3] =</td>
+<td> Buchstabenhöhe in 1/10mm
+</td></tr>
+
+<tr><td class="historical-nowrap">ptsin[4] =</td>
+<td> <a href="/historical/de/die-pfontinfo-struktur/#Rotation">Rotation</a> in 1/10 Grad
+
+</td></tr>
+</tbody></table></div>
+
+<br>Bis GEM_END_BGIF folgen die <a href="/historical/de/v-pline/">v_pline</a> Befehle, die zur Darstellung
+des Textes notwendig sind, falls ein Programm diese Sub-Opcodes nicht
+interpretieren kann.
+<a id="GEM_END_BGIF"></a>
+<a id="vm_end_bgif"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;171 GEM_END_BGIF</td>
+<td> kennzeichnet das Ende einer Textausgabe per BGI-Vektorschrift.
+<a id="GEM_WIND"></a>
+<a id="vm_wind"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;190 GEM_WIND</td>
+<td> Legt Position, Zoomstufe und Format eines Fensters fest; es
+gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">intin[0] =</td>
+<td> GEM_WIND
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[1] =</td>
+<td> x-Position
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[2] =</td>
+<td> y-Position
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[3] =</td>
+<td> Breite
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[4] =</td>
+<td> Höhe des Fensters in Pixeln
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[5] =</td>
+<td> x-Position
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[6] =</td>
+<td> y-Position des Sliders (Pixel)
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[7] =</td>
+<td> Zoomstufe in Prozent
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[8] =</td>
+<td> Format (0 = Hoch, 1 = Quer)
+
+</td></tr>
+</tbody></table></div>
+
+<a id="GEM_GRID"></a>
+<a id="vm_grid"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;191 GEM_GRID</td>
+<td> Ermöglicht das dauerhafte Sichern der Rastereinstellungen
+eines Fensters; es gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">intin[0] =</td>
+<td> GEM_GRID
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[1] =</td>
+<td> Raster inaktiv (bei Wert 0)
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[2] =</td>
+<td> Raster nicht zeichnen (bei 0)
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[3] =</td>
+<td> Rasterbreite in 1/10mm
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[4] =</td>
+<td> Rasterhöhe in 1/10mm
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[5] =</td>
+<td> Hilfslinien-Abstand (horiz.)
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[6] =</td>
+<td> Hilfslinien-Abstand (vertikal) in 1/10mm
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[7] =</td>
+<td> Hilfslinien (0) bzw. Punkte
+
+</td></tr>
+</tbody></table></div>
+
+<a id="GEM_ALIGN"></a>
+<a id="vm_align"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;192 GEM_ALIGN</td>
+<td> Beschreibt das Bezugs-Objekt; es gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">intin[0] =</td>
+<td> GEM_ALIGN
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[1] =</td>
+<td> Bezugsobjekt nicht zeichnen (0)
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[2] =</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[3] =</td>
+<td> y-Koordinate des Bezugsobjektes in 1/10mm
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[4] =</td>
+<td> Breite
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[5] =</td>
+<td> Höhe des Objektes in 1/10mm
+
+</td></tr>
+</tbody></table></div>
+
+<a id="GEM_START_GREY"></a>
+<a id="vm_start_grey"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;193 GEM_START_GREY</td>
+<td> Legt einen Grauton als Füllfläche fest; dabei sind
+Abstufungen im Bereich von 0..255 (weiß..schwarz) möglich. Es gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">intin[0] =</td>
+<td> GEM_START_GREY
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[1] =</td>
+<td> Graustufe (0..255)
+
+</td></tr>
+</tbody></table></div>
+
+<br>Die bis GEM_END_GREY folgenden Befehle setzen ein
+benutzerdefiniertes Muster mit dem entsprechenden Grauton; sie dienen
+nur für Programme, die mit diesen Opcodes nichts anfangen können.
+<a id="GEM_END_GREY"></a>
+<a id="vm_end_grey"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;194 GEM_END_GREY</td>
+<td> Kennzeichnet das Ende eines benutzerdefinierten
+Grauton-Musters.
+<a id="GEM_START_BEZIER"></a>
+<a id="vm_start_bezier"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;195 GEM_START_BEZIER</td>
+<td> Definiert einen Bezier-Zug. Es gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">intin[0] =</td>
+<td> GEM_START_BEZIER
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[1] =</td>
+<td> Rekursionstiefe (&lt; 5)
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[2] =</td>
+<td> <b>Attribute der Ankerpunkte</b> als Bitvektor; gesetzte Bits
+bedeuten dabei:
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> Bit-0 = Ecke
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> Bit-1 = verschiebt
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> Bit-2 = sichtbar
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> Bit-3 = Linie statt Bezier
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[2n+1]</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ptsin[0] =</td>
+<td> Koordinaten der n Beziersegmente (jedes besteht aus vier
+Punkten)
+</td></tr>
+
+<tr><td class="historical-nowrap">ptsin[4n-1]</td>
+<td> &nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br>Bis GEM_END_BEZIER folgen dann <a href="/historical/de/v-pline/">v_pline</a> Aufrufe, die für
+Programme, die den Sub-Opcode nicht verstehen, einen äquivalenten
+Polygonzug zeichnen.
+<a id="GEM_END_BEZIER"></a>
+<a id="vm_end_bezier"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;196 GEM_END_BEZIER</td>
+<td> Kennzeichnet das Ende eines Bezier-Zugs.
+<a id="GEM_START_JOIN"></a>
+<a id="vm_start_join"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;197 GEM_START_JOIN</td>
+<td> Erlaubt es, mehr Koordinaten abzuspeichern, als der
+<a href="/historical/de/metafile-treiber/">Metafile-Treiber</a> erlaubt. Findet eine Applikation diesen Sub-Opcode so
+werden die ptsin-Felder der bis GEM_END_JOIN folgenden <a href="/historical/de/vdi/">VDI</a>-Blöcke zu
+einem grossen Feld zusammengefasst. Es gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">intin[0] =</td>
+<td> GEM_START_JOIN
+</td></tr>
+
+<tr><td class="historical-nowrap">intin[1] =</td>
+<td> Anzahl der Koordinatenpaare
+
+</td></tr>
+</tbody></table></div>
+
+<a id="GEM_END_JOIN"></a>
+<a id="vm_end_join"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;198 GEM_END_JOIN</td>
+<td> Kennzeichnet das Ende eines per GEM_START_JOIN definierten
+Abschnitts.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;199 ???</td>
+<td> z.Zt. keine Informationen bekannt.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;201 ???</td>
+<td> z.Zt. keine Informationen bekannt.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;203 ???</td>
+<td> z.Zt. keine Informationen bekannt.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;230 ???</td>
+<td> z.Zt. keine Informationen bekannt.
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Hinweis:</b> Beim Lesen eines Metafiles sollte ein Programm
+unbekannte Anweisungen unbedingt ignorieren.
+</p>
+<p>Querverweis: <a href="/historical/de/v-write-meta/">v_write_meta</a> &nbsp; <a href="/historical/de/binding-eines-metafile-subopcodes/">Beispiel-Binding</a> &nbsp; <a href="/historical/de/analysieren-eines-metafiles/">Analysieren eines Metafiles</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

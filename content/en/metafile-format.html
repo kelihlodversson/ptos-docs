@@ -1,0 +1,207 @@
+<!--
+{
+  "title": "Metafile format",
+  "path": "gem/vdi/metafile.u",
+  "id": "Metafile_20format",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/vdi-fundamentals/",
+      "label": "VDI fundamentals"
+    },
+    {
+      "href": "/historical/en/vdi-coordinate-systems/",
+      "label": "VDI coordinate systems"
+    },
+    {
+      "href": "/historical/en/metafile-sub-opcodes/",
+      "label": "Metafile sub-opcodes"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "VDI fundamentals",
+  "description": "Metafile format",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1867,
+  "parent": "vdi-fundamentals"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/metafile.u -->
+<p>Metafiles are nothing more than saved VDI commands, which are
+used in object-oriented programs such as <i>GEMDRAW</i> or
+<i>Kandinsky.</i> The main purpose here is a standardized data
+exchange between different GEM applications. A metafile starts with
+a header that describes the charactersitics of the graphic contained
+in it, and is constructed as follows:
+</p>
+<a id="META_HEADER"></a>
+<pre>typedef struct
+{
+   int16_t id;           /* Always has the value 0xffff          */
+   int16_t headlen;      /* Length of the header                 */
+   int16_t version;      /* Version number                       */
+   int16_t transform;    /* NDC or RC coordinate system          */
+   int16_t extents[4];   /* Max. size of the graphic (optional)  */
+   int16_t pagesize[2];  /* Page size in 1/10 mm     (optional)  */
+   int16_t coords[4];    /* Coordinate system        (optional)  */
+   int16_t bit_image;    /* Bit-image present (1) or not (0)     */
+   int16_t reserved[9];  /* Reserved                             */
+} META_HEADER;
+</pre>
+<p><b>Note:</b> The component <i>bit_image</i> of the header
+specifies whether a bit- image file is present in the metafile file.
+Actually no metafile contains a pixel graphic; if, for instance, one
+draws in <i>GEMPAINT</i> an image named 'test', then the program
+creates besides a file 'test.img' another file 'test.gem'; the latter
+contains just one VDI command (<a href="/historical/en/v-bit-image/">v_bit_image</a>), and the component
+<i>bit_image</i> then has the value 1.
+</p>
+<p>When reading a metafile, no fixed length is used; instead, an
+appli- cation first reads the two first words (and with that the
+length) of the header. Subsequently the rest of the header is read.
+This is followed by any number of entries in the form:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Word</td>
+  <td>Contents</td>
+  <td>Assignment</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>VDI command number</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>Number of values in ptsin</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>Number of values in intin</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[5]</td>
+  <td>Subfunction number</td>
+</tr>
+<tr>
+  <td class="historical-align-center">from 4</td>
+  <td><a href="/historical/en/vdi-bindings/#ptsin">ptsin</a>[]</td>
+  <td>Allocation of the <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a> field</td>
+</tr>
+<tr>
+  <td class="historical-align-center">then</td>
+  <td><a href="/historical/en/vdi-bindings/#intin">intin</a>[]</td>
+  <td>Allocation of the <a href="/historical/en/vdi-bindings/#intin">intin</a> field</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>The end of a metafile is indicated by the value -1 (for
+contrl[0]).
+</p>
+<p><b>Important:</b> Metafiles are always stored in the <i>Intel
+format</i> (low-high). Hence to handle metafiles on a 680X0 system,
+the lower- and higher- valued byte have to be swapped for each word as
+it is read.
+</p>
+<a id="Paper_20formats"></a>
+<a id="Page_20formats"></a>
+<a id="Formats_2C_20Paper"></a>
+<a id="Formats_2C_20Page"></a>
+<a id="Format_2C_20Letter"></a>
+<a id="Letter_20format"></a>
+<a id="Format_2C_20Legal"></a>
+<a id="Legal_20format"></a>
+<a id="Format_2C_20Half"></a>
+<a id="Half_20format"></a>
+<a id="Format_2C_20Ledger"></a>
+<a id="Ledger_20format"></a>
+<a id="DIN_20A3"></a>
+<a id="A3_20format"></a>
+<a id="DIN_20A4"></a>
+<a id="A4_20format"></a>
+<a id="DIN_20A5"></a>
+<a id="A5_20format"></a>
+<a id="DIN_20B5"></a>
+<a id="B5_20format"></a>
+<a id="Format_2C_20Wide"></a>
+<a id="Wide_20format"></a>
+<p>With the component <i>pagesize</i> one can obtain data about
+page-width and height. If one wants to create metafiles, then these
+two values should be assigned standard sizes. The following standard
+sizes are supported by most GEM programs:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Label</td>
+  <td>Inch</td>
+  <td>Centimeter</td>
+</tr>
+<tr>
+  <td>Letter</td>
+  <td>8,50 * 11,00</td>
+  <td>21,59 * 27,94</td>
+</tr>
+<tr>
+  <td>Legal</td>
+  <td>8,50 * 14,00</td>
+  <td>21,59 * 35,56</td>
+</tr>
+<tr>
+  <td>Half</td>
+  <td>8,50 *  5,50</td>
+  <td>21,59 * 13,97</td>
+</tr>
+<tr>
+  <td>Ledger</td>
+  <td>11,00 * 17,00</td>
+  <td>27,94 * 43,18</td>
+</tr>
+<tr>
+  <td>DIN A3</td>
+  <td>11,69 * 16,54</td>
+  <td>29,70 * 42,00</td>
+</tr>
+<tr>
+  <td>DIN A4</td>
+  <td>8,07 * 11,69</td>
+  <td>21,00 * 29,70</td>
+</tr>
+<tr>
+  <td>DIN A5</td>
+  <td>5,85 *  8,27</td>
+  <td>14,80 * 21,00</td>
+</tr>
+<tr>
+  <td>DIN B5</td>
+  <td>7,17 *  9,84</td>
+  <td>18,20 * 25,00</td>
+</tr>
+<tr>
+  <td>Wide</td>
+  <td>14,00 * 11,00</td>
+  <td>35,56 * 27,94</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>The values for <i>pagesize[0]</i> (width) and
+<i>pagesize[1]</i> (height) result from the centimeter values
+multiplied by 100.
+</p>
+<p>See also:
+<br><a href="/historical/en/metafile-drivers/">Metafile drivers</a> &nbsp; <a href="/historical/en/metafile-functions/">Metafile functions</a> &nbsp; <a href="/historical/en/metafile-sub-opcodes/">Sub-opcodes</a> &nbsp; <a href="/historical/en/the-ximg-format-for-pixel-images/">XIMG format</a> &nbsp; <a href="/historical/en/the-out-file-format/">OUT file format</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

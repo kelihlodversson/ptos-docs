@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "cdrom_subchnl",
+  "path": "gemdos/structures/cdrom_subchnl.ui",
+  "id": "cdrom_subchnl",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/gemdos-strukturen/",
+      "label": "GEMDOS-Strukturen"
+    },
+    {
+      "href": "/historical/de/cdrom-read/",
+      "label": "cdrom_read"
+    },
+    {
+      "href": "/historical/de/cdrom-ti/",
+      "label": "cdrom_ti"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "GEMDOS-Strukturen",
+  "description": "cdrom_subchnl",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1787,
+  "parent": "gemdos-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/structures/cdrom_subchnl.ui -->
+<pre>struct cdrom_subchnl
+{
+    /* Eingabe-Parameter */
+
+    int8_t cdsc_format;             /* <a href="/historical/de/cd-rom-definitionen/#CDROM_MSF">CDROM_MSF</a> oder <a href="/historical/de/cd-rom-definitionen/#CDROM_LBA">CDROM_LBA</a> */
+
+    /* Ausgabe-Parameter */
+
+    int8_t   cdsc_audiostatus;
+    unsigned cdsc_resvd: 8;         /* reserviert               */
+    unsigned cdsc_adr  : 4;
+    unsigned cdsc_ctrl : 4;
+    int8_t   cdsc_track;            /* aktueller Track          */
+    int8_t   cdsc_ind;              /* aktueller <a href="/historical/de/index/">Index</a>          */
+    <a href="/historical/de/cd-ad/">cd_ad</a>    cdsc_absaddr;          /* absolute Adresse         */
+    <a href="/historical/de/cd-ad/">cd_ad</a>    cdsc_reladdr;          /* relative Track-Adresse   */
+};
+</pre>
+<p>Querverweis: <a href="/historical/de/fcntl/#Fcntl_2C_20CD-ROM-Kommandos_20f_C3_BCr">CD-ROM Opcodes für Fcntl</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

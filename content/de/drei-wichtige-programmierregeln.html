@@ -1,0 +1,96 @@
+<!--
+{
+  "title": "Drei wichtige Programmierregeln",
+  "path": "gem/guidelns/style.u",
+  "id": "Drei_20wichtige_20Programmierregeln",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/programmierrichtlinen/",
+      "label": "Programmierrichtlinen"
+    },
+    {
+      "href": "/historical/de/programmierrichtlinen/",
+      "label": "Programmierrichtlinen"
+    },
+    {
+      "href": "/historical/de/style-guidelines/",
+      "label": "Style-Guidelines"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Programmierrichtlinen",
+  "description": "Drei wichtige Programmierregeln",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3820,
+  "parent": "programmierrichtlinen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/guidelns/style.u -->
+<p>Da das Betriebssystem <a href="/historical/de/tos/">TOS</a> relativ sauber in mehrere Schichten
+gegliedert ist, sollten alle Programmierer bei der Erstellung einer
+Applikation die folgenden drei Regeln im Hinterkopf behalten:
+</p>
+<ul>
+<li><p> <b>Niemals</b> für eine Aufgabe Aufrufe verschiedener
+Betriebssystemschichten vermischen. Beispiel: In <a href="/historical/de/gem/">GEM</a>-Programmen werden
+Maus und Tastatur per <a href="/historical/de/aes/">AES</a> abgefragt, und nicht etwa über das <a href="/historical/de/bios/">BIOS</a>.
+Die Mißachtung dieser Regel kann zu Konflikten zwischen den
+verschiedenen Schichten führen.
+<br>&nbsp;
+</p></li>
+<li><p> <b>Niemals</b> von irgendwelchen unsicheren Annahmen über
+interne Zusammenhänge zwischen den einzelnen Schichten ausgehen.
+Beispiel: Ein <a href="/historical/de/gemdos/">GEMDOS</a> Laufwerk kann sowohl auf einem BIOS- als auch
+auf einem <a href="/historical/de/metados/">MetaDOS</a> Gerät liegen. Die Maus hängt normalerweise am
+Tastaturchip, sie muss es aber nicht (neue Hardware,
+Tastaturinterfaces etc.)
+<br>&nbsp;
+</p></li>
+<li><p> <b>Immer</b> nach Möglichkeit die höchste
+Betriebssystemschicht für eine Aufgabe benutzen. Beispiel: Die zu
+benutzende Sprache könnte zwar aus dem Betriebssystemheader ermittelt
+werden, besser ist es jedoch, hierfür den <a href="/historical/de/cookie-akp/">_AKP</a>-Cookie bzw. die
+Funktion <a href="/historical/de/appl-getinfo/">appl_getinfo</a> zu benutzen.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>Darüber hinaus existieren viele weitere Programmierregeln,
+die eigentlich bekannt sein sollten, aber leider immer noch nicht von
+allen Applikationen beachtet werden. Einige Beispiele:</b>
+</p>
+<ul>
+<li><p> Nur soviel Speicherplatz belegen wie unbedingt nötig ist,
+damit in einer Multitasking-Umgebung auch noch andere Prozesse
+gestartet werden bzw. sinnvoll arbeiten können.
+<br>&nbsp;
+</p></li>
+<li><p> Den Eintritt in den Supervisor-Modus so oft wie nur möglich
+<i>vermeiden</i>, da er eigentlich nur für das Betriebssystem
+gedacht ist, und in vielen Umgebungen <i>kein</i> Task-Switching
+stattfindet, wenn sich ein Prozess in diesem Modus befindet.
+<br>&nbsp;
+</p></li>
+<li><p> Niemals direkt in den Bildschirmspeicher schreiben, sondern
+stattdessen auf die jeweiligen GEM-Funktionen (AES, VDI)
+zurückgreifen.
+<br>&nbsp;
+</p></li>
+<li><p> Niemals auf Speicher zugreifen der nicht dem eigenen Programm
+gehört, oder für dieses zugänglich gemacht worden ist, da es in
+Systemen mit Speicherschutz sonst zu einer Exception kommt. Ferner
+sollte Speicher immer so alloziert werden, daß andere Prozesse
+möglichst <i>nicht</i> auf diesen zugreifen können.
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

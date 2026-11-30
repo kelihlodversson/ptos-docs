@@ -1,0 +1,211 @@
+<!--
+{
+  "title": "About XCONTROL",
+  "path": "gem/cpxdoku.u",
+  "id": "About_20XCONTROL",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xcontrol/",
+      "label": "XCONTROL"
+    },
+    {
+      "href": "/historical/en/xcontrol/",
+      "label": "XCONTROL"
+    },
+    {
+      "href": "/historical/en/cpx-programming-guidelines/",
+      "label": "CPX programming guidelines"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "XCONTROL",
+  "description": "About XCONTROL",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3987,
+  "parent": "xcontrol"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/cpxdoku.u -->
+<p>XControl is a modular (extendable) control field desk accessory
+that was first shipped by Atari with the TT030 and Mega-STE series of
+computers.
+</p>
+<p><a href="https://github.com/freemint/tos.hyp/blob/20a9cfb4b78cd2c01579664289ddf5cd21721c08/bilder/gif/xcontrol.gif">Original illustration (xcontrol)</a></p>
+<p>The individual modules are files with the extension '.CPX'
+(<b>C</b>ontrol <b>P</b>anel e<b>X</b>tension), and XControl itself
+can be taken as the control program for these modules.
+</p>
+<p><b>Important:</b> XControl should be used only as a tool for
+configuration dialogs, and <i>not</i> misused for other purposes.
+</p>
+<p>The communication between XControl and its modules takes place
+via two structures that are denoted <a href="/historical/en/xcpb/">XCPB</a> and <a href="/historical/en/cpxinfo/">CPXINFO</a>. The former makes
+some flags as well as a whole string of help functions available.
+</p>
+<a id="XControl_2C_20Start_20of"></a>
+<p>At system start-up XControl loads all available CPX headers,
+using up to 512 bytes of system memory per header; provided the
+corresponding flag is set in the header, each of the CPX files is
+called once for initialization. One can specify for each individual
+module whether it is to be loaded as resident or not (this can be
+changed also with the bundled configuration CPX). In addition it is
+possible to write CPX modules that set only certain values; these
+so-called 'set only' modules are called only during booting or renewed
+loading of the CPX modules with XControl, and simply return a
+NULL-pointer during the initialization.
+</p>
+<a id="CPX_20module_2C_20Activation_20of_20a"></a>
+<p>As soon as a user selects a CPX module, XControl loads it into
+memory and calls the function <a href="/historical/en/cpx-init/">cpx_init</a>. Subsequently <a href="/historical/en/cpx-call/">cpx_call</a> is
+called, for which essentially the module itself now takes control.
+</p>
+<a id="CPX_2C_20Form"></a>
+<a id="CPX_2C_20Event"></a>
+<a id="Form_20CPX"></a>
+<a id="Event_20CPX"></a>
+<p><b>One can differentiate between a Form CPX and an Event
+CPX</b>. The former are relatively simple to program, but offer only
+limited flexibility. The latter are more flexible, since they evaluate
+the AES events directly. All the CPX modules supplied with XControl
+1.0 are Form CPX files, from which one can deduce that Form CPXs
+suffice in most cases.
+</p>
+<a id="CPX_2C_20Suffix_20of_20a"></a>
+<p>The following terminology applies for the filenames of CPX
+modules:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Suffix</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>*.CP</td>
+  <td>Standard CPX without header</td>
+</tr>
+<tr>
+  <td>*.CPX</td>
+  <td>Standard CPX, ready for use</td>
+</tr>
+<tr>
+  <td>*.CPZ</td>
+  <td>Inactive CPX (deactivated by XControl)</td>
+</tr>
+<tr>
+  <td>*.HDR</td>
+  <td>Header for the CPX file</td>
+</tr>
+<tr>
+  <td>*_R.CPX</td>
+  <td>Resident CPX file</td>
+</tr>
+<tr>
+  <td>*_S.CPX</td>
+  <td>Set-only CPX file</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<a id="CPX_20file_2C_20Format_20of_20a"></a>
+<a id="CPX_20file_2C_20Header_20of_20a"></a>
+<p>The format of a CPX file is very similar to that of a normal
+program. It consists of a 512-byte header and the remaining file
+content that is almost a normal GEMDOS program file, including a
+standard 28-byte GEMDOS header.
+</p>
+<a id="CPXHEAD"></a>
+<pre>typedef struct
+{
+    uint16_t magic;                 /* Magic constant = 100   */
+
+    struct
+    {
+        unsigned reserved : 13;  /* Reserved                */
+        unsigned resident :  1;  /* RAM-resident if set     */
+        unsigned bootinit :  1;  /* Boot initialize if set  */
+        unsigned setonly  :  1;  /* Set-only CPX if set     */
+
+    } flags;
+
+    int32_t  cpx_id;                /* Unique CPX ID                   */
+    uint16_t cpx_version;           /* CPX version number              */
+    int8_t   i_text[14];            /* Icon text                       */
+    uint16_t sm_icon[48];           /* Icon bitmap (32*24 pixel)       */
+    uint16_t i_color;               /* Icon colour                     */
+    int8_t   title_text[18];        /* Name of the CPX (16 chars. max) */
+    uint16_t t_color;               /* Text colour                     */
+    int8_t   buffer[64];            /* Non-volatile buffer             */
+    int8_t   reserved[306];         /* Reserved                        */
+
+} CPXHEAD;
+</pre>
+<p><b>Some notes about the header:</b>
+</p>
+<ul>
+<li> The first function in the TEXT segment has to be the
+initialization routine for the CPX
+</li>
+<li> There are everal toolkits for the construction of a CPX header
+</li>
+<li> Header and linked program file can be joined in most UNIX-like
+shells (e.g. Mupfel from Gemini) with the command 'cat'
+</li>
+<li> During CPX development it is very practical that XControl can
+be launched also as a program (alter the suffix!); this allows working
+without permanent rebooting of the computer
+</li>
+<li> CPX ID and version number ensure that each CPX appears only
+once (and also only the latest version)
+</li>
+</ul>
+
+<p>While programming a CPX module one should note some subtleties:
+As such a module has no non-volatile memory available (apart from 64
+bytes), nothing is permitted that reserves fixed memory in any way. In
+particular, all variable contents are lost when leaving the CPX as a
+rule!
+</p>
+<p><b>Hence one should</b>:
+</p>
+<ul>
+<li> Incorporate resources statically
+</li>
+<li> Only permit short-term memory allocation
+</li>
+<li> Not create permanent virtual VDI workstations
+</li>
+</ul>
+
+<p>For the programming of a CPX module one can fall back on the
+functions from the following categories:
+</p>
+<ul>
+<li><p> <a href="/historical/en/cpx-functions/">CPX functions</a>
+<br>&nbsp;
+</p></li>
+<li><p> <a href="/historical/en/xcontrol-functions/">XCONTROL functions</a>
+<br>&nbsp;
+</p></li>
+</ul>
+
+<a id="COPS"></a>
+<p><b>Note:</b> There are several alternatives to XCONTROL, which is
+not being developed by Atari any more. One that is particularly
+recommended is COPS (<b>CO</b>ntrol <b>P</b>anel <b>S</b>erver,
+which not only permits simultaneous opening of any mumber of CPX
+modules, but also allows control fields with a larger working area than
+XCONTROL.
+</p>
+<p>Other alternatives are ZCONTROL and a supplementary function of
+the Freedom2 file-selector.
+</p>
+<!-- END_TOS.HYP -->
+</template>

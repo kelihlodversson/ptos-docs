@@ -1,0 +1,607 @@
+<!--
+{
+  "title": "v_opnvwk",
+  "path": "gem/vdi/control/v_opnvwk.ui",
+  "id": "v_opnvwk",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/control-functions/",
+      "label": "Control functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-opnprn/",
+      "label": "Bindings for v_opnprn"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-opnvwk/",
+      "label": "Bindings for v_opnvwk"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Control functions",
+  "description": "Open a screen workstation.",
+  "prototype": "void v_opnvwk ( int16_t *work_in, int16_t *handle, int16_t\n*work_out );",
+  "operation": "Open a screen\nworkstation.",
+  "function": true,
+  "order": 2439,
+  "parent": "control-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnvwk.ui -->
+»Open virtual screen workstation« - Open a screen
+workstation.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnvwk.ui -->
+100
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnvwk.ui -->
+The call v_opnvwk opens a virtual VDI workstation on an
+already opened physical device. After the call the parameter
+<i>handle</i> receives the ID of the virtual device, or the value 0
+in case of error. The following aply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in</td>
+<td> Pointer to an integer field with more exact specifications of
+the device driver to be loaded:
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[0]</td>
+<td> Number of the <a href="/historical/en/gdos-drivers/">device driver</a> as entered in the ASSIGN.SYS file; the
+following apply for the screen:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">1 =</td>
+<td> Current resolution
+</td></tr>
+
+<tr><td class="historical-nowrap">x = 2 + <a href="/historical/en/getrez/">Getrez</a>()</td>
+<td> &nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[1]</td>
+<td> Default line type
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[2]</td>
+<td> Defaut line colour index
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[3]</td>
+<td> Default marker type
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[4]</td>
+<td> Default marker colour index
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[5]</td>
+<td> Default font ID
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[6]</td>
+<td> Default text colour index
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[7]</td>
+<td> Default fill interior style
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[8]</td>
+<td> Default fill style index
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[9]</td>
+<td> Default fill colour inde
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[10]</td>
+<td> Coordinate type flag:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> NDC (Normalized Device Coordinates, only for external drivers
+with GDOS)
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> RC (Raster Coordinates)
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[11]</td>
+<td> <b>Page format:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Use default setting
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> <a href="/historical/en/metafile-format/#DIN_20A3">DIN A3</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> <a href="/historical/en/metafile-format/#DIN_20A4">DIN A4</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> <a href="/historical/en/metafile-format/#DIN_20A5">DIN A5</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">4 =</td>
+<td> <a href="/historical/en/metafile-format/#DIN_20B5">DIN B5</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">16 =</td>
+<td> Letter size
+</td></tr>
+
+<tr><td class="historical-nowrap">17 =</td>
+<td> Half size
+</td></tr>
+
+<tr><td class="historical-nowrap">18 =</td>
+<td> Legal size
+</td></tr>
+
+<tr><td class="historical-nowrap">19 =</td>
+<td> Double size
+</td></tr>
+
+<tr><td class="historical-nowrap">20 =</td>
+<td> Broadsheet size
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[12]</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">+</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[13]</td>
+<td> Pointer to a GEMDOS file name (C string) or 0L
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[14]</td>
+<td> Reserved, should be 0
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[15]</td>
+<td> Reserved, should be 0
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out</td>
+<td> Pointer to an integer field containing more exact
+specifications of the loaded device driver:
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[0]</td>
+<td> Maximum addressable width (0 - Xmax)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[1]</td>
+<td> Maximum addressable height (0 - Ymax)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[2]</td>
+<td> <b>Scalability flag:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Device capable of producing a precisely scaled image (e.g. the
+screen, printer)
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Device not capable of producing a precisely scaled image (e.g.
+a film recorder)
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[3]</td>
+<td> Pixel width in microns
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[4]</td>
+<td> Pixel height in microns
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[5]</td>
+<td> Number of character heights (0: continous scaling)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[6]</td>
+<td> Number of line types
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[7]</td>
+<td> Number of line widths (0: continous scaling)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[8]</td>
+<td> Number of marker types
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[9]</td>
+<td> Number of marker heights (0: continous scaling)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[10]</td>
+<td> Number of accessible fonts
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[11]</td>
+<td> Number of patterns
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[12]</td>
+<td> Number of hatch styles
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[13]</td>
+<td> Number of simultaneously depicted colours (e.g. 256 on an 8 bit
+screen)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[14]</td>
+<td> Number of GDPs (General Drawing Primitives) supported
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[15]</td>
+<td> List of the GDPs available on the device; -1 indicates the end
+of the list
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">1 =</td>
+<td> <a href="/historical/en/v-bar/">v_bar</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> <a href="/historical/en/v-arc/">v_arc</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> <a href="/historical/en/v-pieslice/">v_pieslice</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">4 =</td>
+<td> <a href="/historical/en/v-circle/">v_circle</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">5 =</td>
+<td> <a href="/historical/en/v-ellipse/">v_ellipse</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">6 =</td>
+<td> <a href="/historical/en/v-ellarc/">v_ellarc</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">7 =</td>
+<td> <a href="/historical/en/v-ellpie/">v_ellpie</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">8 =</td>
+<td> <a href="/historical/en/v-rbox/">v_rbox</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">9 =</td>
+<td> <a href="/historical/en/v-rfbox/">v_rfbox</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">10 =</td>
+<td> <a href="/historical/en/v-justified/">v_justified</a>
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[24]</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[25]</td>
+<td> <b>List of attributes associated with each GDP:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Polyline
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Marker
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Text
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> Fill area
+</td></tr>
+
+<tr><td class="historical-nowrap">4 =</td>
+<td> No attributes
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">:</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[34]</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[35]</td>
+<td> Colour capability flag
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[36]</td>
+<td> <a href="/historical/en/the-pfontinfo-structure/#Text_20rotation">Text rotation</a> capability flag
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[37]</td>
+<td> Fill area capability flag
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[38]</td>
+<td> CELLARRAY capability flag
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[39]</td>
+<td> Number of colour levels available, or:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> More than 32767
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Monochrome
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[40]</td>
+<td> Number of locator devices available for graphic cursor control:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> None
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Keyboard only
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Keyboard and mouse (or other device)
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[41]</td>
+<td> Number of valuator devices available for various inputs:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> None
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Keyboard only
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Another device
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[42]</td>
+<td> Number of choice devices available:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> None
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Function keys on keyboard
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Function keys + extra keypad
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[43]</td>
+<td> Number of string devices available for alphanumeric input:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> None
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Keyboard
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[44]</td>
+<td> <b>Device type:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Output only
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Input only
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Input and output
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> Reserved
+</td></tr>
+
+<tr><td class="historical-nowrap">4 =</td>
+<td> Metafile output
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[45]</td>
+<td> Minimum character width (pixels)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[46]</td>
+<td> Minimum character height (pixels)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[47]</td>
+<td> Maximum character width (pixels)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[48]</td>
+<td> Maximum character height (pixels)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[49]</td>
+<td> Minimum representable line width (pixels)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[50]</td>
+<td> 0
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[51]</td>
+<td> Maximum line width
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[52]</td>
+<td> 0
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[53]</td>
+<td> Minimum marker width
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[54]</td>
+<td> Minimum marker height
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[55]</td>
+<td> Maximum marker width
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[56]</td>
+<td> Maximum marker height
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> Unfortunately the VDI has no mechanism to
+manage the input devices for multiple workstations. Therefore this has
+to be taken on by the application that has opened the physical
+workstation of the screen.
+<br>&nbsp;
+<br><b>Important:</b> The ID of the current <i>physical</i> screen
+workstation must be established from the AES with <a href="/historical/en/graf-handle/">graf_handle</a>.
+<br>&nbsp;
+<a id="VDIFIX_2C_20Patch-program"></a>
+<a id="Patch_2C_20VDIFIX"></a>
+<br><b>Warning:</b> In the TOS versions 1.00, 1.02, 1.04, 1.06,
+1.62, 2.05, 2.06, 2.07, the TT-<a href="/historical/en/tos/">TOS</a> prereleases up to 3.00 of
+16.06.1990 and in the ST Book ROM there is an error in the management
+of the virtual workstations. This can show itseslf in the
+<i>multiple</i> assignation of IDs, and hence the workstation
+attributes may be misplaced in some circumstances. This error appears
+if there are <i>gaps</i> in the internal workstation list of the
+screen driver. Remedy: Place the patch-program <b>VDIFIX</b>, version
+1.11 or newer, in the AUTO folder.
+<br><a href="/historical/en/tos/">TOS</a> 3.01 and later, and all <a href="/historical/en/tos/">TOS</a> 4.x, allocate the handles
+correctly.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnvwk.ui -->
+The function returns no direct result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnvwk.ui -->
+Supported by all drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnvwk.ui -->
+<a href="/historical/en/control-functions/">Control functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnvwk.ui -->
+<a href="/historical/en/bindings-for-v-opnvwk/">Binding</a> &nbsp; <a href="/historical/en/v-opnwk/">v_opnwk</a> &nbsp; <a href="/historical/en/v-clsvwk/">v_clsvwk</a> &nbsp; <a href="/historical/en/graf-handle/">graf_handle</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

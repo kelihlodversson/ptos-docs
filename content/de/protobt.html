@@ -1,0 +1,214 @@
+<!--
+{
+  "title": "Protobt",
+  "path": "xbios/laufwerk/protobt.ui",
+  "id": "Protobt",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/laufwerksfunktionen/",
+      "label": "Laufwerksfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-metawrite/",
+      "label": "Bindings für Metawrite"
+    },
+    {
+      "href": "/historical/de/bindings-fur-protobt/",
+      "label": "Bindings für Protobt"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Laufwerksfunktionen",
+  "description": "Standard-Boot-Sektor.",
+  "prototype": "void Protobt( void *buf, int32_t serialno, int16_t disktype,\nint16_t execflag );",
+  "operation": "Standard-Boot-Sektor.",
+  "function": true,
+  "order": 981,
+  "parent": "laufwerksfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-protobt/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 18,
+      "args": [
+        {
+          "width": "L",
+          "operand": "buf"
+        },
+        {
+          "width": "L",
+          "operand": "serialno"
+        },
+        {
+          "width": "W",
+          "operand": "disktype"
+        },
+        {
+          "width": "W",
+          "operand": "execflag"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+»prototype boot sector« - Standard-Boot-Sektor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+18
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine Protobt legt einen Boot-Sektor auf einer
+Diskette an. Das Argument <i>buf</i> verweist auf einen 512 Byte
+großen Puffer mit dem Inhalt des Boot-Sektors. Der Parameter
+<i>serialno</i> dient dazu, eine Seriennummer im Bootsektor
+abzuspeichern. Wenn die Variable <i>serialno</i> größer als
+0x01000000 ist, dann wird eine Zufallszahl abgelegt. Mit
+<i>disktype</i> wird eine der folgenden Diskettenarten ausgewählt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">disktype</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;-1</td>
+<td> nicht verändern
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;0</td>
+<td> 40 Spuren, einseitig&nbsp;&nbsp;&nbsp; (180 Kbyte)
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;1</td>
+<td> 40 Spuren, doppelseitig (360 Kbyte)
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;2</td>
+<td> 80 Spuren, einseitig&nbsp;&nbsp;&nbsp; (360 Kbyte)
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;3</td>
+<td> 80 Spuren, doppelseitig (720 Kbyte)
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;4</td>
+<td> <b>High-Density</b> (1,44 Mbyte)
+<br>Wird nur unterstützt, wenn im Cookie <a href="/historical/de/cookie-fdc/">_FDC</a> der Wert für
+HD-Unterstützung eingetragen ist.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;5</td>
+<td> <b>Extra-High-Density</b> (2,88 Mbyte)
+<br>Wird nur unterstützt, wenn im Cookie _FDC der Wert für
+ED-Unterstützung eingetragen ist.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;6</td>
+<td> 80 Spuren, doppelseitig, 10 Sektoren (800 Kbyte)
+<br>Wird nur von EmuTOS seit 2024/12/28 unterstützt.
+
+</td></tr>
+</tbody></table></div>
+
+<br>Der Parameter <i>execflag</i> legt schließlich fest, ob die
+Informationen im Boot-Sektor als Programm ausgeführt werden können.
+Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">execflag</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">-1</td>
+<td> Bootsektor nicht verändern
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;0</td>
+<td> Bootsektor nicht ausführen
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;1</td>
+<td> Bootsektor ausführbar
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Damit Disketten auch auf MSDOS-Systemen gelesen
+werden können, müssen in die ersten 3 Bytes des Bootsektors die
+Werte 0xE9, 0x00 und 0x4E oder 0xEB, 0x34 und 0x90 eingetragen werden;
+auf diese Art und Weise behandelte Disketten sind unter <a href="/historical/de/tos/">TOS</a> dann
+allerdings <i>nicht</i> mehr bootbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+Alle TOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+<a href="/historical/de/laufwerksfunktionen/">Laufwerksfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+<a href="/historical/de/bindings-fur-protobt/">Binding</a> &nbsp; <a href="/historical/de/flopfmt/">Flopfmt</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+<br>&nbsp;
+<pre>move.w    execflag,-(sp)  ; Offset 12
+move.w    disktype,-(sp)  ; Offset 10
+move.l    serialno,-(sp)  ; Offset  6
+pea       buf             ; Offset  2
+move.w    #18,-(sp)       ; Offset  0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $E(sp),sp       ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+Fehler%=Xbios(18,L:buf%,L:serialno%,W:disktype%,W:execflag%)
+<!-- END_TOS.HYP -->
+</template>

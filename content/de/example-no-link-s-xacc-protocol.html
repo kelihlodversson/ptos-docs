@@ -1,0 +1,199 @@
+<!--
+{
+  "title": "Example: no|Link's XAcc protocol",
+  "path": "protokol/xacc/xacc_de.ui",
+  "id": "Example:_20no_7CLink_27s_20XAcc_20protocol",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xacc/",
+      "label": "XAcc"
+    },
+    {
+      "href": "/historical/de/request-reply-protokoll/",
+      "label": "Request/Reply-Protokoll"
+    },
+    {
+      "href": "/historical/de/xacc-h/",
+      "label": "XACC.H"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "XAcc",
+  "description": "Example: no|Link's XAcc protocol",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3684,
+  "parent": "xacc"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xacc/xacc_de.ui -->
+<p>Das no|Link-Accessory wurde für die Ansteuerung von
+Infrarotgeräten konzipiert und beinhaltet eine
+XAcc-Kommunikationsschicht für die Ansteuerung durch spezielle
+Applikationen. Zum momentanen Zeitpunkt wird das Media-Link-Interface
+von Catch Computer unterstützt. Eine weitere Anpassung an das
+no|Remote-Interface von no|Software ist in Arbeit.
+</p>
+<p>Das no|Link-Accessory verwaltet alle Informationen, die zur
+Ansteuerung der verwendeten Infrarot- oder sonstiger Hardware
+benötigt werden. Jedem hardwareabhängigen Code (z.B einem
+Infrarotsignal) wird ein Befehl zugeordnet, und für jedes Gerät
+(z.B. Videorekorder) existiert eine Liste solcher Befehle.
+</p>
+<p>Will nun z.B. eine Applikation für die Fernbedienung eines
+Videorekorders ein Infrarotsignal für die Play-Taste senden, so
+schickt es no|Link eine XAcc-Nachricht, in der das Kommando
+&lt;senden&gt;, das Gerät &lt;VIDEOREKORDER&gt; und der Befehl
+&lt;PLAY&gt; codiert sind.
+</p>
+<p>Damit eine Applikation mit no|Link vollständig kommunizieren
+kann, muß diese das <a href="/historical/de/request-reply-protokoll/">Request/Reply-Protokoll</a> unterstützen, was als
+Extended- Feature in der XDSC-Beschreibung durch ein "RQ"
+bekannt gemacht wird. Nur so ist es möglich, die Liste der
+eingetragenen Geräte von no|Link erhalten zu können.
+</p>
+<p>Wenn die Applikation auch Codes vom Accessory empfangen können
+will (nur mit entsprechender Hardware möglich), so muß als
+Extended-Feature in der XDSC-Beschreibung zusätzlich ein
+"RR" (Remote Receive) enthalten sein. Alle Applikationen,
+die mit noLink arbeiten wollen, müssen den XAcc-Level 1
+unterstützen.
+</p>
+<p>Als Application-Type enthält das no|Link-Accessory im XDSC
+"\2RC" (Remote Control).
+</p>
+<p>Die vollständige XAcc-Identifikation von no|Link lautet zur
+Zeit folgendermaßen (in C-Syntax):
+</p>
+<pre>    char xaccNoLinkIdent[] =    "Infrarot Manager\0"
+                                "XDSC\0"
+                                "1Fernsteuerschnittstelle\0"
+                                "2RC\0"
+                                "XRQ\0"
+                                "NnoRci\0";
+</pre>
+<p>Eine denkbare XAcc-Identifikation für eine
+no|Link-Applikation könnte so aussehen:
+</p>
+<pre>    char xaccIdentstring[] =    "VideoControl\0"
+                                "XDSC\0"
+                                "1Video Fernbedienung\0"
+                                "XRQ\0"
+                                "Nno|Video ACC\0";
+</pre>
+<p>Die Kommunikation zwischen Applikation und dem no|Link-Accessory
+findet hauptsächlich über ACC_TEXT Messages statt.
+</p>
+<p>Das Accessory versteht zur Zeit folgende Befehle, die als String
+mittels einer <a href="/historical/de/message-group-1/#ACC_TEXT">ACC_TEXT</a> <a href="/historical/de/glossary/#Message">Message</a> versendet werden müssen (&lt;X&gt; :=
+&lt;Gerät&gt;:&lt;Befehl&gt;):
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><b>"S &lt;X&gt;"</b></td>
+<td> Senden eines Befehls, z.B: "S VIDEO:PLAY".
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>"P &lt;X&gt;"</b></td>
+<td> Präparieren eines Befehls, z.B: "P VIDEO:PLAY".
+Hierbei wird der Infrarot-Hardware der Code für diesen Befehl
+mitgeteilt, aber noch nicht abgeschickt.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>"S"</b></td>
+<td> Senden des zuletzt präparierten Befehls.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>"T &lt;X&gt;"</b></td>
+<td> Test der Existenz eines Befehls.
+<br>&nbsp;
+<br>Insbesondere bei der Neuinstallation einer Fernsteuerungs-
+Applikation sollten alle Geräte und Befehle, die diese Applikation
+verwendet, dem Accessory mitgeteilt werden!
+<br>&nbsp;
+<br>Wenn no|Link den mitgelieferten Befehl nicht kennt, so wird der
+Benutzer aufgefordert, die nötige "Lernprozedur" zu
+tätigen bzw. dem neuen Befehl einen schon vorhandenen zuzuweisen.
+<br>&nbsp;
+<br>Es sollte in jeder Fernsteuerungsapplikation eine Funktion
+geben, die es dem Benutzer ermöglicht, alle unterstützten Befehle zu
+"testen" - am besten über einen
+"Anmelden"-Button.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>Die Testfunktion ist die einzige, die u.U. eine Interaktion mit
+dem Benutzer führt. Alle anderen vollführen keine Ausgabe.
+</p>
+<p>Als Antwort erhält die Applikation eine <a href="/historical/de/message-group-1/#ACC_ACK">ACC_ACK</a>-<a href="/historical/de/glossary/#Message">Message</a>, bei
+der in msg[3] der Erfolg der Behandlung des Befehls vermerkt ist:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><b>1</b></td>
+<td> Operation war erfolgreich
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>0</b></td>
+<td> Gerät/Befehl ist nicht vorhanden bzw. Fehler bei der
+Bearbeitung
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>Geräte- und Befehlsnamen dürfen maximal 32 Zeichen lang sein
+und dürfen KEINEN ':' enthalten. Es wird nicht zwischen Groß- und
+Kleinschreibung unterschieden.
+</p>
+<p>Eine Applikation kann vom Accessory eine Liste der eingetragenen
+Geräte anfordern. Hierfür muß die Applikation das neue <a href="/historical/de/xacc/">XAcc</a>-
+<a href="/historical/de/request-reply-protokoll/">Request/Reply-Protokoll</a> verstehen (siehe oben bzw. <a href="/historical/de/xacc-h/">XACC.H</a>).
+</p>
+<p>Um die Liste anzufordern, wird von der Applikation ein ACC_REQUEST an
+das Accessory geschickt, wobei diese Nachricht folgendermaßen
+aufgebaut sein muß:
+</p>
+<pre>    msg[0] = <a href="/historical/de/request-reply-protokoll/#ACC_REQUEST">ACC_REQUEST</a> (0x480)
+    msg[1] = apid
+    msg[2] = 0
+    msg[3] = 0x04       /* Datentyp: Code */
+    msg[4] = 'D'        /* 'D' steht für "devices" */
+    msg[5] = 0
+    msg[6] = 0
+    msg[7] = 0
+</pre>
+<p>Als Antwort erhält die Applikation, wenn ein Fehler auftrat
+eine <a href="/historical/de/message-group-1/#ACC_ACK">ACC_ACK</a>- <a href="/historical/de/glossary/#Message">Message</a> mit msg[3] == 0, oder bei Erfolg eine ACC_REPLY-
+<a href="/historical/de/glossary/#Message">Message</a>:
+</p>
+<pre>    msg[0] = <a href="/historical/de/request-reply-protokoll/#ACC_REPLY">ACC_REPLY</a> (0x481)
+    msg[1] = apid von no|Link
+    msg[2] = 0
+    msg[3] = 0x02       /* Datentyp: Environment-String */
+    msg[4]+msg[5] = Pointer auf einen global zugreifbaren
+                    Speicher, in dem die Liste der Geräte
+                    in folgendem Format steht:
+                    "DEVICEINFOS:\0Gerät1\0Gerät2\0"
+    msg[6]+msg[7] = long-value, der die Größe des Buffers
+                    angibt (inkl. der abschließenden zwei
+                    NULL-Bytes)
+
+</pre>
+<p>Der Empfang einer <a href="/historical/de/request-reply-protokoll/#ACC_REPLY">ACC_REPLY</a>-<a href="/historical/de/glossary/#Message">Message</a> muß abschließend mit einer
+<a href="/historical/de/message-group-1/#ACC_ACK">ACC_ACK</a>- <a href="/historical/de/glossary/#Message">Message</a> bestätigt werden, damit das no|Link-Accessory seine
+Resourcen wieder freigeben kann!
+</p>
+<!-- END_TOS.HYP -->
+</template>

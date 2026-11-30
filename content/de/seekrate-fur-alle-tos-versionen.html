@@ -1,0 +1,80 @@
+<!--
+{
+  "title": "Seekrate für alle TOS-Versionen",
+  "path": "xbios/laufwerk/floprate.ui",
+  "id": "Seekrate_20f_C3_BCr_20alle_20TOS-Versionen",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/floprate/",
+      "label": "Floprate"
+    },
+    {
+      "href": "/historical/de/bindings-fur-floprate/",
+      "label": "Bindings für Floprate"
+    },
+    {
+      "href": "/historical/de/floprd/",
+      "label": "Floprd"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Floprate",
+  "description": "Seekrate für alle TOS-Versionen",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 948,
+  "parent": "floprate"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/floprate.ui -->
+<pre>/* Portables Setzen der Floppy-Seekrate für alle TOS-Versionen
+   (außer RAM-<a href="/historical/de/tos/">TOS</a> 1.00).
+   Parameter: genau wie bei <a href="/historical/de/xbios/">XBIOS</a>-Funktion "<a href="/historical/de/floprate/">Floprate</a>()" */
+
+int16_t SeekRate ( int16_t devno, int16_t newrate )
+{
+  int32_t stack;
+  int16_t version;
+  <a href="/historical/de/osheader/">OSHEADER</a> *sys;
+
+  /* Zeiger auf OS-Header holen */
+  stack = <a href="/historical/de/super/">Super</a> (0L);
+  sys = *((<a href="/historical/de/osheader/">OSHEADER</a> **) 0x4f2);
+  version = sys-&gt;os_version;
+  <a href="/historical/de/super/">Super</a> ((void *)stack);
+
+  /* bei neuem <a href="/historical/de/tos/">TOS</a> einfach "<a href="/historical/de/floprate/">Floprate</a>()" aufrufen */
+  if ( version &gt;= 0x0104 )
+    return <a href="/historical/de/floprate/">Floprate</a> ( devno, newrate );
+  else
+  {
+    /* sonst Zeiger auf interne <a href="/historical/de/gemdos/">GEMDOS</a>-Variablen
+       berechnen */
+    int16_t *sk, merk;
+
+    if ( version == 0x0102 )
+      sk = (int16_t *) 0x0a4e;
+    else
+      sk = (int16_t *) 0x0a08;
+
+    /* Laufwerk B: 2 int16_t dahinter */
+    if ( devno ) sk = &amp;(sk[2]);
+
+    merk = *sk;
+    /* Wert nur bei ungleich -1 eintragen */
+    if ( newrate != -1 ) *sk = newrate;
+
+    /* alten Wert immer zurückliefern */
+    return merk;
+  }
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "Vwrite",
+  "path": "xbios/centscrn/vwrite.ui",
+  "id": "Vwrite",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/centscreen-xbios-erweiterung/",
+      "label": "CENTScreen-XBIOS-Erweiterung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vvalid/",
+      "label": "Bindings für Vvalid"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vwrite/",
+      "label": "Bindings für Vwrite"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "CENTScreen-XBIOS-Erweiterung",
+  "description": "Auflösung wechseln",
+  "prototype": "int16_t Vwrite( int16_t InitVDI, VDO_PARAM *In, VDO_PARAM *Out\n);",
+  "operation": "Auflösung wechseln",
+  "function": true,
+  "order": 809,
+  "parent": "centscreen-xbios-erweiterung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-vwrite/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vwrite.ui -->
+»Vwrite« - Auflösung wechseln
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vwrite.ui -->
+66
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vwrite.ui -->
+Es ist möglich, das <a href="/historical/de/vdi/">VDI</a> durch einen Aufruf dieser Funktion zu
+initialsieren. Es wird gleichzeitig Speicher neu angefordert.
+<br>&nbsp;
+<br>Im in-array kann die geewünschte neue Auflösung übergeben
+werden:
+<br>&nbsp;
+<ul>
+<li><p> handle &lt;&gt;-1: das Handle gehört zu einem bekannten
+Videomode (wie z.B. die Auflösung beim Systemstart). Die neue
+virtuelle Auflösung kann mit einem Wert ungleich -1 angegeben werden,
+andernfalls wird die aktuelle virtuelle Auflösung benutzt.
+<br>&nbsp;
+</p></li>
+<li><p> handle = -1: die Auflösung muß angegeben werden. Es wird
+Modus benutzt, der eine Auflösung kleiner oder gleich der
+gewünschten bietet und gegebenenfalls wird ein <a href="/historical/de/cookie-vscr/#virtueller_20Bildschirm">virtueller Bildschirm</a>
+benutzt.
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vwrite.ui -->
+Nach dem Funktionsaufruf enthält das out-array die
+tatsächliche Auflösung.
+<br>&nbsp;
+<br>Im Fehlerfall wird als aktuelle Auflösung -1 geliefert.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vwrite.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vwrite.ui -->
+<a href="/historical/de/centscreen-xbios-erweiterung/">CENTScreen-XBIOS-Erweiterung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vwrite.ui -->
+<a href="/historical/de/bindings-fur-vwrite/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vwrite.ui -->
+<br>&nbsp;
+<pre>move.l   #OutParam,-(sp) ; Offset 6
+move.l   #InParam,-(sp)  ; Offset 2
+move.w   #66,-(sp)       ; Offset 0
+trap     #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea      10(sp),sp       ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

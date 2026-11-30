@@ -1,0 +1,198 @@
+<!--
+{
+  "title": "wind_calc",
+  "path": "gem/aes/wind_/wind_calc.ui",
+  "id": "wind_calc",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/window-library/",
+      "label": "Window library"
+    },
+    {
+      "href": "/historical/en/bindings-for-wind-apfind/",
+      "label": "Bindings for wind_apfind"
+    },
+    {
+      "href": "/historical/en/bindings-for-wind-calc/",
+      "label": "Bindings for wind_calc"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Window library",
+  "description": "Calculates the limits or the total space requirement of a window",
+  "prototype": "int16_t wind_calc ( int16_t wi_ctype, int16_t wi_ckind, int16_t\nwi_cinx, int16_t wi_ciny, int16_t wi_cinw, int16_t wi_cinh, int16_t\n*coutx, int16_t *couty, int16_t *coutw, int16_t *couth );",
+  "operation": "Calculates the limits or the total\nspace requirement of a window",
+  "function": true,
+  "order": 2755,
+  "parent": "window-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-wind-calc/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_calc.ui -->
+»Window calculation« - Calculates the limits or the total
+space requirement of a window
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_calc.ui -->
+108
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_calc.ui -->
+The call wind_calc calculates the size of the border area from
+the coordinates of the working area of a specific window, or vice
+versa. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_ctype</td>
+<td> 0 = WC_BORDER calculates the coordinates of the border area
+from the coordinates of the working area in the parameters
+<i>wi_cinx</i>, <i>wi_ciny</i>, <i>wi_cinw</i> and <i>wi_cinh.</i>
+<br>1 = WC_WORK calculates the coordinates of the working area from
+the coordinates of the border area in the parameters <i>wi_cinx</i>,
+<i>wi_ciny</i>, <i>wi_cinw</i> and <i>wi_cinh.</i>
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_ckind</td>
+<td> An integer parameter that contains all <a href="/historical/en/the-components-of-a-window/">components</a> of the window,
+with a format as
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_cinx</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_ciny</td>
+<td> Y-coordinate of top left corner,
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_cinw</td>
+<td> Width, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_cinh</td>
+<td> Height of the window (already known)
+</td></tr>
+
+<tr><td class="historical-nowrap">coutx</td>
+<td> X-coordinate,
+</td></tr>
+
+<tr><td class="historical-nowrap">couty</td>
+<td> Y-coordinate,
+</td></tr>
+
+<tr><td class="historical-nowrap">coutw</td>
+<td> Width, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">couth</td>
+<td> Height of the calculated components
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> One should never assume that the components of a
+window have a given size or position, but <i>always</i> use this
+function. Even then, the calculated height will be incorrect if the
+window has a toolbar attached to it; this can be corrected by
+adjusting the value by the height of the toolbar (see also below).
+<br>&nbsp;
+<a id="WC_WIN"></a>
+<br><b>WINX extension:</b> Premise: <a href="/historical/en/appl-getinfo/#UDO__25apgi_22360">appl_getinfo</a> (opcode 22360) If one
+sets bit 15 in <i>wi_ctype</i> (e.g. by addition of the constant
+WC_WIN (=$8000)) and in <i>wi_ckind</i> passes the ID of a window
+instead of the window components, it is possible to obtain more exact
+dimensions for the window, as the function can take into account the
+current properties of the window (e.g. a toolbar). Additionally the
+function performs an auto-correction of the structure area, which is
+also performed by functions such as <a href="/historical/en/wind-open/">wind_open</a>, <a href="/historical/en/wind-set/">wind_set</a>( <a href="/historical/en/wind-set/#WF_CURRXYWH_2C_20wind_set">WF_CURRXYWH</a>) when
+necessary and if supported by the AES.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_calc.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_calc.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_calc.ui -->
+<a href="/historical/en/window-library/">Window library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_calc.ui -->
+<a href="/historical/en/bindings-for-wind-calc/">Binding</a> &nbsp; <a href="/historical/en/wind-create/">wind_create</a> &nbsp; <a href="/historical/en/problems-with-wind-calc-in-toolbar-windows/">Problems with toolbars</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_calc.ui -->
+<a id="WC_BORDER"></a>
+<a id="WC_WORK"></a>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_calc.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/wind-calc/">wind_calc</a> (int16_t wi_ctype, int16_t wi_ckind,
+                   int16_t wi_cinx, int16_t wi_ciny,
+                   int16_t wi_cinw, int16_t wi_cinh,
+                   int16_t *coutx, int16_t *couty,
+                   int16_t *coutw, int16_t *couth)
+{
+   int_in[0]  = wi_ctype;
+   int_in[1]  = wi_ckind;
+   int_in[2]  = wi_cinx;
+   int_in[3]  = wi_ciny;
+   int_in[4]  = wi_cinw;
+   int_in[5]  = wi_cinh;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (108);
+
+   *coutx = int_out[1];
+   *couty = int_out[2];
+   *coutw = int_out[3];
+   *couth = int_out[4];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

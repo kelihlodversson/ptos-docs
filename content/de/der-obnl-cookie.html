@@ -1,0 +1,57 @@
+<!--
+{
+  "title": "Der OBNL-Cookie",
+  "path": "protokol/ltlproto.u",
+  "id": "Der_20OBNL-Cookie",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/ltl-protokoll/",
+      "label": "LTL-Protokoll"
+    },
+    {
+      "href": "/historical/de/ltl-protokoll/",
+      "label": "LTL-Protokoll"
+    },
+    {
+      "href": "/historical/de/die-obncomm-struktur/",
+      "label": "Die OBNCOMM-Struktur"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "LTL-Protokoll",
+  "description": "Der OBNL-Cookie",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3555,
+  "parent": "ltl-protokoll"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/ltlproto.u -->
+<a id="OBNL"></a>
+
+
+<p>Die Kommunikation zwischen Shell und Loader geschieht über
+einen Cookie namens <code>OBNL</code>. Dieser zeigt auf eine Routine, über
+die die Shell den Loader aufrufen kann. Folglich muß der Cookie vom
+Loader angelegt werden.
+</p>
+<p>Die Routine, auf die der OBNL-Cookie zeigt, ist wie folgt
+deklariert:
+</p>
+<blockquote>
+<pre>int <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> obnload ( <a href="/historical/de/die-obncomm-struktur/">OBNCOMM</a> *com );
+</pre>
+</blockquote>
+<p>D.h. daß der Routine auf dem Stack ein Zeiger auf eine Struktur
+<code>OBNCOMM</code> übergeben wird und daß die Routine einen 16-Bit-Wert
+im Register D0 zurückliefert.
+</p>
+<!-- END_TOS.HYP -->
+</template>

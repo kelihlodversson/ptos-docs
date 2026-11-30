@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "Bindings for Keytbl",
+  "path": "xbios/tastatur/keytbl.ui",
+  "id": "Bindings_20for_20Keytbl",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/keytbl/",
+      "label": "Keytbl"
+    },
+    {
+      "href": "/historical/en/keytbl/",
+      "label": "Keytbl"
+    },
+    {
+      "href": "/historical/en/vidix-xbios-extension/",
+      "label": "VIDIX XBIOS extension"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Keytbl",
+  "description": "Bindings for Keytbl",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1354,
+  "parent": "keytbl"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/tastatur/keytbl.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br><a href="/historical/en/keytab/">KEYTAB</a> *<a href="/historical/en/keytbl/">Keytbl</a>( void *unshift, void *shift, void *capslock );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       capslock     ; Offset 10
+pea       shift        ; Offset  6
+pea       unshift      ; Offset  2
+move.w    #16,-(sp)    ; Offset  0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $E(sp),sp    ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

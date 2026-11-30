@@ -1,0 +1,221 @@
+<!--
+{
+  "title": "File functions",
+  "path": "gemdos/file/file.u",
+  "id": "File_20functions",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/gemdos/",
+      "label": "GEMDOS"
+    },
+    {
+      "href": "/historical/en/gemdos-trap/",
+      "label": "gemdos-trap"
+    },
+    {
+      "href": "/historical/en/fattrib/",
+      "label": "Fattrib"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "GEMDOS",
+  "description": "File functions",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3828,
+  "parent": "gemdos"
+}
+-->
+
+<template data-part="introduction">
+<p>On managed pTOS builds, threads in one process use the same descriptor table. Duplicated or inherited descriptors
+    have separate close rights and share the underlying open file and its current position. Separate opens of a regular file
+    have independent positions. Readiness waits keep track of the original descriptor binding, so closing and reusing its
+    number does not redirect a pending wait. <a href="/reference/fpoll-time64/">Fpoll_time64</a></p>
+  <p>Use <code>F_GETFL</code> to read a native descriptor’s open access mode. <a href="/historical/en/fcntl/#ptos-file-notes">Fcntl</a></p>
+  <p>Built-in XFS drivers can expose additional GEMDOS drives and declare file controls for their own files.
+    <a href="/subsystems/gemdos/support-for-alternative-file-systems/">Support for alternative file systems</a></p>
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/file.u -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">• <a href="/historical/en/fattrib/">Fattrib</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Reads or modifies file attributes.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fchdir/">Fchdir</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sets the current directory from a file descriptor.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fchmod/">Fchmod</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sets file access permissions.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fchown/">Fchown</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Changes ownership of a filename to uid and gid respectively.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fchown16/">Fchown16</a>&nbsp;&nbsp;</td>
+<td> Changes ownership of a filename to uid and gid respectively.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fclose/">Fclose</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Closes a given file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fcntl/">Fcntl</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Performs control operations on a file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fcreate/">Fcreate</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Creates a file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fdatime/">Fdatime</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Reads or modifies a file's date/time stamp.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fdelete/">Fdelete</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Deletes a specified file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fdirfd/">Fdirfd</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Returns a file descriptor from a directory handle.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fdup/">Fdup</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Duplicates file handle.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/ffchmod/">Ffchmod</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Changes access permissions for an open file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/ffchown/">Ffchown</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Changes ownership of an open file to uid and gid respectively.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/ffdopendir/">Ffdopendir</a></td>
+<td> Opens a directory from a file descriptor.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fforce/">Fforce</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Redirects input/output of standard channels.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/ffstat64/">Ffstat64</a>&nbsp;&nbsp;</td>
+<td> Obtains extended file attributes.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fgetchar/">Fgetchar</a>&nbsp;&nbsp;</td>
+<td> Reads characters from a file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fgetdta/">Fgetdta</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Gets disk transfer address.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/finstat/">Finstat</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Gets input status of a file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/flink/">Flink</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Creates a link to a file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/flock/">Flock</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sets or removes file record lock.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fmidipipe/">Fmidipipe</a>&nbsp;</td>
+<td> Redirects MIDI in/output.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fopen/">Fopen</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Opens a specified file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/foutstat/">Foutstat</a>&nbsp;&nbsp;</td>
+<td> Finds the output status of a file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fpipe/">Fpipe</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Creates a pipe.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fpoll/">Fpoll</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Polls file descriptors.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fputchar/">Fputchar</a>&nbsp;&nbsp;</td>
+<td> Writes a character to a specified file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fread/">Fread</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Reads from a specified file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/freadlink/">Freadlink</a>&nbsp;</td>
+<td> Finds the contents of a symbolic link.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/frename/">Frename</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Renames a file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fseek/">Fseek</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sets a pointer to a given position of a file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fseek64/">Fseek64</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Sets a pointer to a given 64-bit position of a file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fselect/">Fselect</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Selects file descriptors.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fsetdta/">Fsetdta</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Modifies disk transfer address in memory.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fsfirst/">Fsfirst</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Finds first entry in a directory.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fsnext/">Fsnext</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Finds next entry in a directory.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fsymlink/">Fsymlink</a>&nbsp;&nbsp;</td>
+<td> Creates symbolic link to a file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fstat64/">Fstat64</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Obtains extended file attributes.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fsync/">Fsync</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Synchronize a file's in-core state with storage device.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fwrite/">Fwrite</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Writes to a file.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/fxattr/">Fxattr</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Obtains extended file attributes.
+
+</td></tr>
+</tbody></table></div>
+
+<p>See also: <a href="/historical/en/directory-functions/">Directory functions</a> &nbsp; <a href="/historical/en/drive-functions/">XBIOS drive functions</a> &nbsp; <a href="/historical/en/pipes-test-for/">Test for pipes</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

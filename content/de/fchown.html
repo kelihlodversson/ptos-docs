@@ -1,0 +1,140 @@
+<!--
+{
+  "title": "Fchown",
+  "path": "gemdos/file/fchown.ui",
+  "id": "Fchown",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dateifunktionen/",
+      "label": "Dateifunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fchmod/",
+      "label": "Bindings für Fchmod"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fchown/",
+      "label": "Bindings für Fchown"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Dateifunktionen",
+  "description": "Eigentümer/Gruppenkennungen ändern.",
+  "prototype": "int32_t Fchown ( int8_t *name, int16_t uid, int16_t gid );",
+  "operation": "Eigentümer/Gruppenkennungen ändern.",
+  "function": true,
+  "order": 1437,
+  "parent": "dateifunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-fchown/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 305,
+      "args": [
+        {
+          "width": "L",
+          "operand": "name"
+        },
+        {
+          "width": "W",
+          "operand": "uid"
+        },
+        {
+          "width": "W",
+          "operand": "gid"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+»Fchown« - Eigentümer/Gruppenkennungen ändern.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+305
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+Die Funktion ändert die Benutzer-/Gruppenkennung der Datei
+<i>name</i>, die wiederum die Zugriffsrechte der Datei regeln.
+<br>&nbsp;
+<br>Dieser Aufruf kann nur von einem Prozeß erfolgen der eine
+effektive Benutzerkennung (EUID) hat, die 0 ist, oder die der UID der
+Datei entspricht. Im letzteren Fall muß die neue UID der alten
+entsprechen, und darüber hinaus der aufrufende Prozeß Mitglied der
+Gruppe mit der Gruppennummer GID sein.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+Die Funktion kann folgende Rückgabewerte liefern:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a> :</td>
+<td> kein Fehler aufgetreten.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> :</td>
+<td> das Filesystem unterstützt nicht das Konzept von
+Benutzer-/Gruppenkennungen (Beispiel: <a href="/historical/de/tos/">TOS</a>-FS).
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a> :</td>
+<td> Die EUID des aufrufenden Prozesses differiert von der UID des
+Dateibesitzers und ist auch nicht 0.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+Verfügbar, wenn ein 'MiNT' Cookie mit einer Versionsnummer von
+mindestens 0.90 existiert.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+<a href="/historical/de/dateifunktionen/">Dateifunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+<a href="/historical/de/bindings-fur-fchown/">Binding</a> &nbsp; <a href="/historical/de/fchown16/">Fchown16</a> &nbsp; <a href="/historical/de/fchmod/">Fchmod</a> &nbsp; <a href="/historical/de/fxattr/">Fxattr</a> &nbsp; <a href="/historical/de/das-xfs-konzept-von-magic/">XFS-Konzept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+<br>&nbsp;
+<pre>move.w    gid,-(sp)    ; Offset 8
+move.w    uid,-(sp)    ; Offset 6
+pea       name         ; Offset 2
+move.w    #305,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $A(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

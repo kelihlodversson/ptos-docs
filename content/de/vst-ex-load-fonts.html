@@ -1,0 +1,123 @@
+<!--
+{
+  "title": "vst_ex_load_fonts",
+  "path": "gem/vdi/control/vst_ex_load_fonts.ui",
+  "id": "vst_ex_load_fonts",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/kontrollfunktionen/",
+      "label": "Kontrollfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vs-clip/",
+      "label": "Bindings für vs_clip"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vst-ex-load-fonts/",
+      "label": "Bindings für vst_ex_load_fonts"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Kontrollfunktionen",
+  "description": "Zeichensätze laden",
+  "prototype": "int16_t vst_ex_load_fonts ( int16_t handle, int16_t select,\nint16_t font_max, int16_t font_free );",
+  "operation": "Zeichensätze laden",
+  "function": true,
+  "order": 2458,
+  "parent": "kontrollfunktionen"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+»Load Fonts« - Zeichensätze laden
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="VDI-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+119
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+This function is an extension of the existing <a href="/historical/de/vst-load-fonts/">vst_load_fonts</a>
+call, with two additional input arguments to provide control over font
+paging memory. The current defaults in units of paragraphs are:
+<br>&nbsp;
+<pre>                  font_max     font_free
+for screens:     5120 (80K)         0
+for printers:      32767       640 (10K)
+</pre>
+<br>The GDOS attempts to allocate <i>font_max</i> paragraphs or all
+of available menory (whichever is smaller) less <i>font_free</i>
+paragraphs, and use this amount for font paging.
+<br>&nbsp;
+<br>Depending on your needs, you can use either version of this
+call. Note that both version use the same opcode.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Kennung der Workstation
+</td></tr>
+
+<tr><td class="historical-nowrap">select</td>
+<td> reserviert, sollte 0 sein
+</td></tr>
+
+<tr><td class="historical-nowrap">font_max</td>
+<td> Maximum number of paragraphs to allocate
+</td></tr>
+
+<tr><td class="historical-nowrap">font_free</td>
+<td> Minimum number of paragraphs to leave free
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+Als Ergebnis erhält man die Anzahl der geladenen
+Zeichensätze.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+<a href="/historical/de/gem/">GEM</a>/3 Release 3.1
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+<a href="/historical/de/kontrollfunktionen/">Kontrollfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+<a href="/historical/de/bindings-fur-vst-ex-load-fonts/">Binding</a> &nbsp; <a href="/historical/de/vst-unload-fonts/">vst_unload_fonts</a> &nbsp; <a href="/historical/de/vst-font/">vst_font</a> &nbsp; <a href="/historical/de/vqt-name/">vqt_name</a> &nbsp; <a href="/historical/de/der-aufbau-der-assign-sys-datei/">ASSIGN.SYS-Datei</a> &nbsp;
+<a href="/historical/de/das-gdos/">GDOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

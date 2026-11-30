@@ -1,0 +1,137 @@
+<!--
+{
+  "title": "F_lock",
+  "path": "gemdos/network/flock.ui",
+  "id": "F_lock",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/netzwerkfunktionen/",
+      "label": "Netzwerkfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fflush/",
+      "label": "Bindings für Fflush"
+    },
+    {
+      "href": "/historical/de/bindings-fur-f-lock/",
+      "label": "Bindings für F_lock"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Netzwerkfunktionen",
+  "description": "schützt Teile von Dateien",
+  "prototype": "int32_t Flock ( int16_t handle, int32_t length );",
+  "operation": "schützt Teile von Dateien",
+  "function": true,
+  "order": 1652,
+  "parent": "netzwerkfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-f-lock/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 100,
+      "args": [
+        {
+          "width": "W",
+          "operand": "handle"
+        },
+        {
+          "width": "L",
+          "operand": "length"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/flock.ui -->
+»Flock« - schützt Teile von Dateien
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/flock.ui -->
+100 (0x0064)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/flock.ui -->
+Die GEMDOS-Routine Flock dient dazu, Teile von Dateien (von
+der aktuellen position) gegen den Zugriff von anderen Prozessen zu
+schützen. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Dateikennung
+</td></tr>
+
+<tr><td class="historical-nowrap">start</td>
+<td> Anzahl der betroffenen Bytes
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Verwechseln Sie diese Funktion ($64) nicht mit
+<a href="/historical/de/flock/">Flock</a> ($5C) aus der Spezifikation für GEMDOS File Sharing &amp;
+Record Locking.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/flock.ui -->
+Die Funktion liefert bei korrekter Ausführung eine 0, und eine
+negative Zahl, wenn es zu einem Fehler kam.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/flock.ui -->
+Verfügbar, wenn ein Netzwerktreiber installiert ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/flock.ui -->
+<a href="/historical/de/netzwerkfunktionen/">Netzwerkfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/flock.ui -->
+<a href="/historical/de/bindings-fur-f-lock/">Binding</a> <a href="/historical/de/funlock/">Funlock</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/network/flock.ui -->
+<br>&nbsp;
+<pre>move.l    length,-(sp) ; Offset 4
+move.w    handle,-(sp) ; Offset 2
+move.w    #100,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #8,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "dspmode",
+  "path": "xbios/startrac/dspmode.ui",
+  "id": "dspmode",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-digcom/",
+      "label": "Bindings für digcom"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dspmode/",
+      "label": "Bindings für dspmode"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "dsprouting no/input/output",
+  "prototype": "int32_t xbios ( 500, 22, int16_t dspmode );",
+  "operation": "dsprouting no/input/output",
+  "function": true,
+  "order": 1151,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dspmode/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#22"
+        },
+        {
+          "width": "W",
+          "operand": "playstat"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmode.ui -->
+»dspmode« - dsprouting no/input/output
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmode.ui -->
+500, 22
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmode.ui -->
+<i>dspmode</i>: Wahl der Einbindung des DSP-output
+<br>0 - dspoff - DSP-output nicht im Signalweg
+<br>1 - dsp_to_rec - DSP-output im record-Signalweg
+<br>2 - dsp_to_play - DSP-output im play-Signalweg
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmode.ui -->
+0 - kein Fehler
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmode.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmode.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmode.ui -->
+<a href="/historical/de/bindings-fur-dspmode/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/dspmode.ui -->
+<br>&nbsp;
+<pre>move.w    <a href="/historical/de/playstat/">playstat</a>,-(sp) ; Offset 4
+move.w    #22,-(sp)      ; Offset 2
+move.w    #500,-(sp)     ; Offset 0
+trap      #14            ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp          ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

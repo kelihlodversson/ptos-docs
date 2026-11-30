@@ -1,0 +1,137 @@
+<!--
+{
+  "title": "vqt_advance",
+  "path": "gem/vdi/inquire/vqt_advance.ui",
+  "id": "vqt_advance",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/inquire-functions/",
+      "label": "Inquire functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-vqr-fg-color/",
+      "label": "Bindings for vqr_fg_color"
+    },
+    {
+      "href": "/historical/en/bindings-for-vqt-advance/",
+      "label": "Bindings for vqt_advance"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Inquire functions",
+  "description": "Obtain position for the next vector character.",
+  "prototype": "void vqt_advance ( int16_t handle, int16_t ch, int16_t\n*x_advance, int16_t *y_advance, int16_t *remx, int16_t *remy );",
+  "operation": "Obtain\nposition for the next vector character.",
+  "function": true,
+  "order": 2075,
+  "parent": "inquire-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_advance.ui -->
+»Inquire outline text advance placement vector« - Obtain
+position for the next vector character.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_advance.ui -->
+247
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_advance.ui -->
+The call vqt_advance calculates offsets (advance vector and
+remainder) to be able to write the next character of a string at the
+correct position. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">ch</td>
+<td> Character of interest
+</td></tr>
+
+<tr><td class="historical-nowrap">x_advance</td>
+<td> X-spacing in pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">y_advance</td>
+<td> Y-spacing in pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">remx</td>
+<td> X-decimal remainder (mod 16384)
+</td></tr>
+
+<tr><td class="historical-nowrap">remy</td>
+<td> Y-decimal remainder (mod 16384)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Notes:</b> <i>x_advance</i> and <i>y_advance</i> added to
+the position where the last character was rendered gives the place
+where to draw the next character. The vector works in all directions
+and with all text rotations.
+<br>&nbsp;
+<br>The function is required particularly when the angle for text
+rotation is anything but 0, 90, 180 or 270 degrees.
+<br>&nbsp;
+<br>The returned values refer only to the spacing that is used for
+the positioning of the next character, i.e. <i>x_advance</i> does
+<i>not</i> include any parts of a character that overhangs the
+em-square.
+<br>&nbsp;
+<br>The <i>remx</i> and <i>remy</i> remainders should be summed by
+the application outputting the text and used to nudge the advance
+vector by a pixel when required.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_advance.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_advance.ui -->
+FSMGDOS, as of <a href="/historical/en/speedogdos/">SpeedoGDOS</a> 4.00 and from <a href="/historical/en/nvdi/">NVDI</a> 3.00 on.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_advance.ui -->
+<a href="/historical/en/inquire-functions/">Inquire functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_advance.ui -->
+<a href="/historical/en/bindings-for-vqt-advance/">Binding</a> &nbsp; <a href="/historical/en/vqt-advance32/">vqt_advance32</a> &nbsp; <a href="/historical/en/vst-rotation/">vst_rotation</a> &nbsp; <a href="/historical/en/speedogdos/">SpeedoGDOS</a> &nbsp; <a href="/historical/en/nvdi/">NVDI</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

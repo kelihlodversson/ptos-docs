@@ -1,0 +1,262 @@
+<!--
+{
+  "title": "AES object flags",
+  "path": "gem/aes/aes_en.u",
+  "id": "AES_20object_20flags",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-object-structure/",
+      "label": "The object structure"
+    },
+    {
+      "href": "/historical/en/aes-object-colours/",
+      "label": "AES object colours"
+    },
+    {
+      "href": "/historical/en/aes-object-stati/",
+      "label": "AES object stati"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "The object structure",
+  "description": "AES object flags",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2551,
+  "parent": "the-object-structure"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/aes_en.u -->
+<a id="Object_20flags_20of_20the_20AES"></a>
+<p>The manipulation flags of an object determine its properties.
+The following options can be chosen:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Flag</td>
+<td> Meaning
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">NONE (0x0000)</td>
+<td> No properties.
+<br>&nbsp;
+<a id="SELECTABLE"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">SELECTABLE (0x0001)</td>
+<td> The object is selectable by clicking on it with the mouse.
+<br>&nbsp;
+<a id="DEFAULT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">DEFAULT (0x0002)</td>
+<td> If the user presses the [Return] or [Enter] key, this object
+will be selected automatically and the dialog exited; the object will
+have a thicker outline. This flag is permitted only once in each tree.
+<br>&nbsp;
+<a id="EXIT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">EXIT (0x0004)</td>
+<td> Clicking on such an object and releasing the mouse button while
+still over it will terminate the dialog (see also <a href="/historical/en/form-do/">form_do</a>).
+<br>&nbsp;
+<a id="EDITABLE"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">EDITABLE (0x0008)</td>
+<td> This object may be edited by the user by means of the keyboard.
+<br>&nbsp;
+<a id="RBUTTON"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">RBUTTON (0x0010)</td>
+<td> If several objects in an object tree have the property RBUTTON
+(radio button, similar to those on a push-button radio), then only one
+of these objects can be in a selected state at a time. These objects
+should all be children of a parent object with the object type <a href="/historical/en/aes-object-types/#G_IBOX">G_IBOX</a>.
+If another object of this group is selected, then the previously
+selected object will be deselected automatically.
+<br>&nbsp;
+<a id="LASTOB"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">LASTOB (0x0020)</td>
+<td> This flag tells the AES that this is the last object within
+an object tree.
+<br>&nbsp;
+<a id="TOUCHEXIT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">TOUCHEXIT (0x0040)</td>
+<td> The dialog (see also <a href="/historical/en/form-do/">form_do</a>) will be exited as soon as the
+mouse pointer lies above this object and the left mouse button is
+pressed.
+<br>&nbsp;
+<a id="HIDETREE"></a>
+<a id="HIDDEN"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">HIDETREE (0x0080)</td>
+<td> The object and its children will no longer be noticed by
+<a href="/historical/en/objc-draw/">objc_draw</a> and <a href="/historical/en/objc-find/">objc_find</a> as soon as this flag is set. Furthermore this
+flag is also evaluated as of <a href="/historical/en/magic/">MagiC</a> 5.20 by <a href="/historical/en/form-keybd/">form_keybd</a>, if objects for
+keyboard shortcuts are searched for. Input to hidden objects is still
+possible, however. To prevent this, the EDITABLE flag has to be
+cleared.
+<br>&nbsp;
+<a id="INDIRECT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">INDIRECT (0x0100)</td>
+<td> <i>ob_spec</i> now points to a further pointer that in turn
+points to the actual value of <i>ob_spec</i> (see also <a href="/historical/en/object/">OBJECT</a>). In
+this way the standard data structures such as <a href="/historical/en/tedinfo/">TEDINFO</a> etc. can be
+extended in a simple way.
+<br>&nbsp;
+<a id="FL3DIND"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">FL3DIND (0x0200)</td>
+<td> Under MultiTOS this object creates a three-dimensional object
+(under <a href="/historical/en/magic/">MagiC</a> as of Version 3.0 only from 16-colour resolutions onwards
+and when the 3D effect has not been switched off). In 3D operation
+this will be interpreted as an indicator. As a rule, such objects are
+buttons that display a status, e.g. radio-buttons.
+<br>&nbsp;
+<a id="ESCCANCEL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">ESCCANCEL (0x0200)</td>
+<td> Pressing the [Esc] key corresponds to the selection of the
+object with this flag. Therefore there may be only one default object
+in a dialog. Only effective in <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a>/2 and later.
+<br>&nbsp;
+<a id="FL3DBAK"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">FL3DBAK (0x0400)</td>
+<td> In 3D operation this object will be treated as an AES
+background object, and drawn as such. It is recommended to allocate
+the ROOT object with this flag in dialogs with 3D buttons. The same
+applies for editable fields and text objects, as only in this way will
+a consistent background colour be maintained.
+<br>&nbsp;
+<br>See also (0x4000).
+<br>&nbsp;
+<a id="BITBUTTON"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">BITBUTTON (0x0400)</td>
+<td> This flag was introduced with <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a> beta, but not used there.
+Presumably a button with this flag contains a bitmap in place of a
+text. Only effective in <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a>/2 and later.
+<br>&nbsp;
+<a id="FL3DACT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">FL3DACT (0x0600)</td>
+<td> In 3D operation this object will be treated as an activator. As
+a rule such objects are buttons with which one can exit dialogs or
+trigger some action.
+<br>&nbsp;
+<a id="SUBMENU"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">SUBMENU (0x0800)</td>
+<td> This is used in MultiTOS and from <a href="/historical/en/magic/">MagiC</a> 5.10 on to mark
+submenus. <a href="/historical/en/menu-attach/">menu_attach</a> sets this bit in a menu entry to signify that a
+submenu is attached to it. The high byte of <i>ob_type</i>then
+contains the submenu index (128..255) i.e. bit 15 of <i>ob_type</i>
+is always set simultabeously with SUBMENU.
+<br>&nbsp;
+<a id="SCROLLER"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">SCROLLER (0x0800)</td>
+<td> Pressing the [PAGEUP] key corresponds to the selection of the
+first object with this flag in the dialog; pressing the [PAGEDOWN] key
+corresponds to the selection of the last object with this flag. Only
+effective in <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a>/2 and later.
+<br>&nbsp;
+<a id="FLAG3D"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">FLAG3D (0x1000)</td>
+<td> An object with this flag will be drawn with a 3D border. From
+<a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a>/2 on every button will be drawn automatically with a 3D
+border. The colour category (see USECOLOURCAT) will be used for this.
+Only effective in <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a>/2 and later.
+<br>&nbsp;
+<a id="USECOLOURCAT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">USECOLOURCAT (0x2000)</td>
+<td> USECOLOURCAT (0x2000) The colour of the object is not a colour
+index of the VDI, but an entry in a table with colours for
+designated categories. This table has 16 entries. <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a> uses the
+following categories:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">CC_<a href="/historical/en/wind-create/#NAME">NAME</a> (8)</td>
+<td> Inactive title-bar
+</td></tr>
+
+<tr><td class="historical-nowrap">CC_SLIDER (8)</td>
+<td> Scroll bar background
+</td></tr>
+
+<tr><td class="historical-nowrap">CC_DESKTOP (10)</td>
+<td> The desktop
+</td></tr>
+
+<tr><td class="historical-nowrap">CC_BUTTON (11)</td>
+<td> Buttons and other 3D widgets
+</td></tr>
+
+<tr><td class="historical-nowrap">CC_<a href="/historical/en/wind-create/#INFO">INFO</a> (12)</td>
+<td> Window information-line
+</td></tr>
+
+<tr><td class="historical-nowrap">CC_ALERT (13)</td>
+<td> <a href="/historical/en/dialog-boxes/#Alert_20boxes">Alert boxes</a> (not used in <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a> or FreeGEM)
+</td></tr>
+
+<tr><td class="historical-nowrap">CC_SLCTDNAME (14)</td>
+<td> Active title-bar
+
+</td></tr>
+</tbody></table></div>
+
+<br>Probably it is intended to let the categories 0 to 7 be defined
+by the application, while 8 to 15 are reserved for the system. The
+settings are stored in <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a>.INI (GEM.CFG in FreeGEM) and consist
+of one foreground, one background, a fill-style and a fill index in
+each case. Only effective in <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a>/2 and later.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">FL3DBAK (0x4000)</td>
+<td> 3D background (sunken rather than raised). To check for this
+feature, use <a href="/historical/en/appl-init/">appl_init</a> and check that bit 3 of xbuf.abilities is set.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">SUBMENU (0x8000)</td>
+<td> Not implemented in any known PC AES.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>See also: <a href="/historical/en/the-object-structure/">Object structure in AES</a> &nbsp; <a href="/historical/en/aes-object-types/">AES object types</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

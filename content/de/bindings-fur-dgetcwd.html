@@ -1,0 +1,57 @@
+<!--
+{
+  "title": "Bindings für Dgetcwd",
+  "path": "gemdos/dir/dgetcwd.ui",
+  "id": "Bindings_20f_C3_BCr_20Dgetcwd",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dgetcwd/",
+      "label": "Dgetcwd"
+    },
+    {
+      "href": "/historical/de/dgetcwd/",
+      "label": "Dgetcwd"
+    },
+    {
+      "href": "/historical/de/dgetdrv/",
+      "label": "Dgetdrv"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Dgetcwd",
+  "description": "Bindings für Dgetcwd",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1706,
+  "parent": "dgetcwd"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetcwd.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/de/dgetcwd/">Dgetcwd</a> ( int8_t *path, int16_t drv, int16_t size );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    size,-(sp)   ; Offset 8
+move.w    drv,-(sp)    ; Offset 6
+pea       path         ; Offset 2
+move.w    #315,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $A(sp),sp    ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

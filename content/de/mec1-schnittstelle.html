@@ -1,0 +1,599 @@
+<!--
+{
+  "title": "mec1 Schnittstelle",
+  "path": "magic/MagiC_PC/magicpc_de.ui",
+  "id": "mec1_20Schnittstelle",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/magic-pc-schnittstelle/",
+      "label": "MagiC PC-Schnittstelle"
+    },
+    {
+      "href": "/historical/de/testmps-s/",
+      "label": "testmps.s"
+    },
+    {
+      "href": "/historical/de/mec2-schnittstelle/",
+      "label": "mec2 Schnittstelle"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC PC-Schnittstelle",
+  "description": "mec1 Schnittstelle",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3485,
+  "parent": "magic-pc-schnittstelle"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_PC/magicpc_de.ui -->
+<ol>
+<li><p> Konzept
+<br>&nbsp;
+<br>Die mec1-Schnittstelle ermöglicht es, im Motorola-Code vom
+Emulator vorgegebene Funktionen aufrufen. Sie entspricht der
+mec0-Schnittstelle; die Funktionen sind jedoch nicht in einer DLL frei
+definierbar, sondern schon vom Emulator vorgegeben.
+<br>&nbsp;
+</p></li>
+<li><p> Aufruf: Die Funktionen werden einheitlich durch den Opcode
+$43bf aufgerufen, mit nachfolgender Funktionsnummer, also 4 Bytes
+Gesamtlänge. Beispiel:
+<br>&nbsp;
+<br>dc.w $43bf,$0031
+<br>&nbsp;
+<br>ruft die mec1-Funktion mit der Nummer 0x31 auf. ($43bf ist der
+Opcode für chk &lt;ea&gt;,D1, mit &lt;ea&gt; = 111111 binär, also
+ungültig). Die Parameter-Übergabe erfolgt wie bei mec0 über die
+Motorola Register.
+<br>&nbsp;
+</p></li>
+<li><p> Die Funktionen
+<br>&nbsp;
+</p><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">$0001</td>
+<td> long emu_version:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>keine</td>
+</tr>
+<tr>
+  <td>return:</td>
+  <td>d0: Versions-Nummer</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1: Versions-Datum</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d2: Bit0: Ist Demo-Version?</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0002</td>
+<td> long emu_enquire: Ermittelt Verschiedenes.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>long d0: was willst Du wissen?</td>
+</tr>
+<tr>
+  <td>return:</td>
+  <td>long d0: Wert</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>bisher definiert:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>was:</td>
+  <td>1: Versionsnummer</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>2: Versionsdatum</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>3: Ist Demo?</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0003</td>
+<td> void emu_getexepath: Ermittelt vollen Pfad (incl. Laufwerk,
+ohne MAGIC_PC.EXE)
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>a0: char *bufadr (Buffer)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d0: short nb_max (max. Byteszahl für Buffer)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0004</td>
+<td> int emu_install_newvdi:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>a0: Byte *bufadr (neuer Inhalt von <a href="/historical/de/nvdi/">NVDI</a>_PC.DLL)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d0: long nbytes  (Länge)</td>
+</tr>
+<tr>
+  <td>return:</td>
+  <td>d0: &gt;0: erfolgreich <a href="/historical/de/nvdi/">NVDI</a>_PC.DLN erzeugt.</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>Beim nächsten  Hochstarten wird automatisch</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>umbenannt in <a href="/historical/de/nvdi/">NVDI</a>_PC.DLL, wie besprochen.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0008</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>d0: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d2: unknown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0009</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>a0: unknown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0010</td>
+<td> void dw_addline: &nbsp;! ab 03.97
+<br>&nbsp;
+<br>Text in neuer Zeile im <a href="/historical/de/debug/">Debug</a>-Fenster ausgeben
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>a0: Zeiger auf den Text.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0011</td>
+<td> void dw_addtext: &nbsp;! ab 03.97
+<br>&nbsp;
+<br>Text im <a href="/historical/de/debug/">Debug</a>-Fenster ausgeben
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>a0: Zeiger auf den Text.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0012</td>
+<td> void dw_formtxt: &nbsp;! ab 03.97
+<br>&nbsp;
+<br>Text sprintf-like im <a href="/historical/de/debug/">Debug</a>-Fenster ausgeben
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>a0: Zeiger auf den Format-String</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d0, d1, ...  zusätzliche Parameter, passend zu</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>dem Format-String. Der Formatstring entspricht</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>ungefähr sprintf(format,...); Stringpointer</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>sind jedoch nicht zulässig.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0020</td>
+<td> enq_bigscreen
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>a0: unknown</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/return/">Return</a>:</td>
+  <td>d0&lt;&gt;0: All OK, 0=Error</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d2: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d3: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d4: unknown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0021</td>
+<td> new_bigscreen
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>d1: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d2: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d3: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d4: unknown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0022</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>d0: unknown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0028</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>d0: unknown</td>
+</tr>
+<tr>
+  <td><a href="/historical/de/return/">Return</a>:</td>
+  <td>d0: unknown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0031</td>
+<td> int printer_open &nbsp;! ab 03.97
+<br>&nbsp;
+<br>printer_open öffnet den Standarddrucker und beginnt ein neues
+Dokument
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>a0: char *DocName (NULL-Pointer erlaubt)</td>
+</tr>
+<tr>
+  <td>return:</td>
+  <td>d0&gt;0: alles klar</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d0&lt;=0 Fehler</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0032</td>
+<td> int printer_close &nbsp;! ab 03.97
+<br>&nbsp;
+<br>printer_close beendet das zuvor geöffnete Dokument und
+schließt den Drucker
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>keine</td>
+</tr>
+<tr>
+  <td>return:</td>
+  <td>d0&gt;0: alles klar</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d0&lt;=0 Fehler</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0033</td>
+<td> int printer_write &nbsp;! ab 03.97
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>a0: Byte *pData;  // Zeiger auf den DatenBuffer</td>
+</tr>
+<tr>
+  <td></td>
+  <td>d0: long nBytes;  // Zahl der Bytes im Buffer</td>
+</tr>
+<tr>
+  <td>return:</td>
+  <td>d0: übertragene Bytes.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0040</td>
+<td> DWORD getTickCount &nbsp;! ab 03.97
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>return:</td>
+  <td>d0: TickCount (msec seit Start des Rechners)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0041</td>
+<td> DWORD getDrivePath &nbsp;! ab 02.99
+<br>&nbsp;
+<br>Die Funktion ermittelt den Windows-Pfad für ein Magic-Laufwerk.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>d0: DriveNr (0 für A:, 1 für B:, ...)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>a0: Textbuffer für den Pfad</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1: Größe des Textbuffers</td>
+</tr>
+<tr>
+  <td>return:</td>
+  <td>d0: 0:  nicht gefunden,</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp; 1:  Container-Laufwerk,</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp; 2:  xfs-Laufwerk (Windows-Laufwerk)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp; 4:  Floppy-Laufwerk</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0042</td>
+<td> DWORD setClipboardDir &nbsp;! ab 02.99
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>a0: char *pPath // NULL: auf Default setzen</td>
+</tr>
+<tr>
+  <td>return:</td>
+  <td>d0: 1</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Beispiel:
+<br>&nbsp;
+<pre>        movea.l stringadr,a0   *
+        dc.w    $43bf,$0042    * mec1,Funktion $42 aufrufen
+        tst.l   d0             * -1: Fkt. nicht implementiert
+        jl  nichtimplementiert
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap">$0043</td>
+<td> long getMouseWheel
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>d0.l: 1: Position nach dem Auslesen zurücksetzen</td>
+</tr>
+<tr>
+  <td></td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0: Position nach dem Auslesen nicht zurücksetzen</td>
+</tr>
+<tr>
+  <td>return:</td>
+  <td>d0.l: aktuelle Position des Mausrades</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Beispiel:
+<br>&nbsp;
+<pre>        moveq   #1,d0       * Position nach dem Auslesen
+                            * zurücksetzen
+        dc.w    $43bf,$0043 * mec1,Funktion $43 aufrufen
+        tst.l   d0          * Position seit letztem
+                            * zurücksetzen geändert
+        je  no_action
+        &lt;d0.l verarbeiten&gt;
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap">$0045</td>
+<td> long setCompiler &nbsp;! ab 17.06.99
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter:</td>
+  <td>d0.l: Auswahl, im Moment realisert:</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d0 = 1: Compiler ein/ausschalten:</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>————————-</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1 = 0: Compiler aus,</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1 = 1: Compiler ein</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1 = -1: Modus erfragen (Nach meinen Erfahrungen</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;funtioniert dies nicht, soll aber in</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;der 6.20 funktionieren)</td>
+</tr>
+<tr>
+  <td>return:</td>
+  <td>alter Modus (0 oder 1).</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<p></p></li>
+</ol>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,117 @@
+<!--
+{
+  "title": "Beschreibung der VDI-Schreibmodi",
+  "path": "gem/vdi/attribut/fill/filltypes.ui",
+  "id": "Beschreibung_20der_20VDI-Schreibmodi",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/ubergeordnete-attribute/",
+      "label": "übergeordnete Attribute"
+    },
+    {
+      "href": "/historical/de/grafische-ubersicht-von-fulltyp-und-musterindex/",
+      "label": "Grafische Übersicht von Fülltyp und Musterindex"
+    },
+    {
+      "href": "/historical/de/vsf-bg-color/",
+      "label": "vsf_bg_color"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "übergeordnete Attribute",
+  "description": "Beschreibung der VDI-Schreibmodi",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1902,
+  "parent": "ubergeordnete-attribute"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/fill/filltypes.ui -->
+<a id="Replace-Modus"></a>
+<p><b>Replace:</b> In diesem Modus überschreibt das <a href="/historical/de/vdi/">VDI</a> den
+Hintergrund mit der Vordergrundfarbe, falls das entsprechende Bit
+gesetzt ist, bzw. mit der Farbe Weiß, wenn das entsprechende Bit den
+Wert 0 besitzt. Die logische Verknüpfung lautet:
+</p>
+<p>Neu := (Vordergrund AND Maske) OR (Hintergrund AND NOT Maske)
+</p>
+<p>Übertragen auf das Arbeiten mit Bleistift und Papier kann man
+sich dies wie folgt vorstellen: zunächst malt man eine Figur auf
+weißes Papier, schneidet sie aus, und klebt sie dann auf die Grafik.
+</p>
+<a id="Transparent-Modus"></a>
+<p><b>Transparent:</b> In diesem Modus werden alle Bits der zu
+zeichnenden Form die den Wert 0 besitzen (also nicht gesetzt sind) vom
+VDI ignoriert. Es werden also nur die Bits ausgegeben, die gesetzt
+sind. Die logische Verknüpfung lautet in diesem Fall:
+</p>
+<p>Neu := (Vordergrund AND Maske) OR (Farbe AND NOT Maske)
+</p>
+<p>Auch hier wieder der Vergleich beim Arbeiten mit Papier und
+Bleistift: Dieser Modus entspricht dem Replace-Modus, nur daß nicht
+auf normales Papier, sondern auf eine durchsichtige (transparente)
+Folie gezeichnet wird.
+</p>
+<a id="XOR-Modus"></a>
+<p><b>XOR:</b> In diesem Modus werden die Bits des Hintergrundes
+und der zu zeichnenden Figur mit einem Exklusiv-ODER verknüpft, wobei
+eine interessante und nützliche Eigenschaft auftritt:
+</p>
+<p>Wird die Figur nämlich ein zweites Mal in diesem Modus
+gezeichnet, so ist sie plötzlich wieder verschwunden. Begründung:
+Die XOR-Verknüpfung eines Bits mit sich selbst ergibt immer den
+inversen Wert. <b>Deshalb läßt sich dieser Modus hervorragend für
+einfache Animationen wie eine Gummibox einsetzen; das Kochrezept
+lautet:</b>
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">1.</td>
+<td> Objekt einmal ausgeben
+</td></tr>
+
+<tr><td class="historical-nowrap">2.</td>
+<td> Objekt erneut ausgeben (es ist nun wieder verschwunden)
+</td></tr>
+
+<tr><td class="historical-nowrap">3.</td>
+<td> Objekt in der Größe oder Position verändern.
+</td></tr>
+
+<tr><td class="historical-nowrap">4.</td>
+<td> Zurück zu Schritt 1.
+
+</td></tr>
+</tbody></table></div>
+
+<p>Die logische Verknüpfung lautet: Neu := (Maske XOR Farbe)
+</p>
+<p>Im allgemeinen läßt sich über diesen Modus nur aussagen, daß
+aus der Farbe Schwarz die Farbe Weiß wird, und umgekehrt; alles
+andere ist nicht fest definiert.
+</p>
+<a id="Reverse_20Transparent-Modus"></a>
+<p><b>Reverse Transparent:</b> In diesem Modus werden nur die
+Pixel berücksichtigt, die im zu zeichnenden Bild auf den Wert 0
+gesetzt sind. Die logische Verknüpfung lautet in diesem Fall:
+</p>
+<p>Neu := (Farbe AND Maske) OR (Vordergrund AND NOT Maske)
+</p>
+<p>Auch dieser Modus bietet interessante Einsatzmöglichkeiten; so
+kann er z.B. mit dem Transparent-Modus gemeinsam angewendet werden, um
+Text mit einer zusätzlichen Hintergrundfarbe erscheinen zu lassen.
+</p>
+<p><b>Die folgende Abbildung soll die unterschiedlichen
+VDI-Schreibmodi noch einmal verdeutlichen:</b>
+</p>
+<p><img src="/source/tos.hyp/bilder/gif/wr_modi.gif" alt="wr modi" loading="lazy" width="489" height="418"></p>
+<p>Querverweis: <a href="/historical/de/vswr-mode/">vswr_mode</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

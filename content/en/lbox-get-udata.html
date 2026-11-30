@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "lbox_get_udata",
+  "path": "gem/aes/lbox_/lbox_get_udata.ui",
+  "id": "lbox_get_udata",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/list-boxes/",
+      "label": "List boxes"
+    },
+    {
+      "href": "/historical/en/bindings-for-lbox-get-tree/",
+      "label": "Bindings for lbox_get_tree"
+    },
+    {
+      "href": "/historical/en/bindings-for-lbox-get-udata/",
+      "label": "Bindings for lbox_get_udata"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "List boxes",
+  "description": "Get pointer to program-specific data.",
+  "prototype": "void *lbox_get_udata ( LIST_BOX *box );",
+  "operation": "Get pointer to program-specific\ndata.",
+  "function": true,
+  "order": 2942,
+  "parent": "list-boxes",
+  "bindings": {
+    "href": "/historical/en/bindings-for-lbox-get-udata/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_udata.ui -->
+»List box get user data« - Get pointer to program-specific
+data.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_udata.ui -->
+174 (sub-opcode 3)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_udata.ui -->
+The call lbox_get_udata obtains a pointer to the
+program-specific data. The following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>Pointer to the list box structure</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_udata.ui -->
+The function returns the pointer &lt;user_data&gt;.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_udata.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_udata.ui -->
+<a href="/historical/en/list-boxes/">List boxes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_udata.ui -->
+<a href="/historical/en/bindings-for-lbox-get-udata/">Binding</a> &nbsp; <a href="/historical/en/lbox-get-tree/">lbox_get_tree</a> &nbsp; <a href="/historical/en/lbox-get-afirst/#lbox_get_first">lbox_get_first</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_udata.ui -->
+<br>&nbsp;
+<pre>void *<a href="/historical/en/lbox-get-udata/">lbox_get_udata</a> ( <a href="/historical/en/list-box/">LIST_BOX</a> *box )
+{
+   addr_in[0] = box;
+   int_in[0]  = 3;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (174);
+
+   return ( addr_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

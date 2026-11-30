@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "Bindings for Psignal",
+  "path": "gemdos/prozess/psignal.ui",
+  "id": "Bindings_20for_20Psignal",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/psignal/",
+      "label": "Psignal"
+    },
+    {
+      "href": "/historical/en/psignal/",
+      "label": "Psignal"
+    },
+    {
+      "href": "/historical/en/psigpause/",
+      "label": "Psigpause"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Psignal",
+  "description": "Bindings for Psignal",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1604,
+  "parent": "psignal"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psignal.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/en/psignal/">Psignal</a> ( int16_t sig, int32_t handler );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    handler,-(sp)  ; Offset 4
+move.w    sig,-(sp)      ; Offset 2
+move.w    #274,-(sp)     ; Offset 0
+trap      #1             ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #8,sp          ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

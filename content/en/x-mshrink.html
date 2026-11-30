@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "x_mshrink",
+  "path": "gem/aes/geneva_/x_mshrink.ui",
+  "id": "x_mshrink",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/geneva-library/",
+      "label": "Geneva library"
+    },
+    {
+      "href": "/historical/en/bindings-for-x-mfree/",
+      "label": "Bindings for x_mfree"
+    },
+    {
+      "href": "/historical/en/bindings-for-x-mshrink/",
+      "label": "Bindings for x_mshrink"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Geneva library",
+  "description": "Shrink a memory block allocated with x_malloc.",
+  "prototype": "int16_t x_mshrink( void *addr, int32_t newsize );",
+  "operation": "Shrink a memory block allocated with\nx_malloc.",
+  "function": true,
+  "order": 2853,
+  "parent": "geneva-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-x-mshrink/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_mshrink.ui -->
+»memory shrink« - Shrink a memory block allocated with
+<a href="/historical/en/x-malloc/">x_malloc</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_mshrink.ui -->
+29064
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_mshrink.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">addr</td>
+<td> Pointer to a memory block previously allocated with <a href="/historical/en/x-malloc/">x_malloc</a>.
+</td></tr>
+
+<tr><td class="historical-nowrap">newsize</td>
+<td> New size of the memory block.
+
+</td></tr>
+</tbody></table></div>
+
+<br>This function shrinks (decreases the size of) a block of memory
+previously allocated with the <a href="/historical/en/x-malloc/">x_malloc</a> function. The <i>newsize</i>
+must be less than the original size, or Failure will be returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_mshrink.ui -->
+0 = Success
+<br>other = Failure
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_mshrink.ui -->
+The function is only available under Geneva since Release 004.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_mshrink.ui -->
+<a href="/historical/en/geneva-library/">Geneva library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_mshrink.ui -->
+<a href="/historical/en/bindings-for-x-mshrink/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_mshrink.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/x-mshrink/">x_mshrink</a>( void *addr, int32_t newsize )
+{
+   int_in[0-1] = newsize;    /* int_in[0] MSW of the size */
+                             /* int_in[1] LSW of the size (lower 16 bits) */
+   addr_in[0] = addr;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(29064);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

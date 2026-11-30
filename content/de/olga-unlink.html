@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "OLGA_UNLINK",
+  "path": "protokol/olga/olga_de.ui",
+  "id": "OLGA_UNLINK",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/olga-protokoll/",
+      "label": "OLGA-Protokoll"
+    },
+    {
+      "href": "/historical/de/olga-updated/",
+      "label": "OLGA_UPDATED"
+    },
+    {
+      "href": "/historical/de/olga-unlink-antwort-auf/",
+      "label": "OLGA_UNLINK, Antwort auf"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "OLGA-Protokoll",
+  "description": "Überwachung einer Datei beenden.",
+  "prototype": "",
+  "operation": "Überwachung einer Datei beenden.",
+  "function": true,
+  "order": 3595,
+  "parent": "olga-protokoll"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+»OLGA_UNLINK« - Überwachung einer Datei beenden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+0x123e
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+Diese Nachricht muss vom Client an den Manager geschickt
+werden, wenn die Überwachung einer bestimmten Datei ein- gestellt
+werden soll.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>Word 0</td>
+  <td>Nachrichtennummer (0x123e)</td>
+</tr>
+<tr>
+  <td>Word 1</td>
+  <td>AES-Kennung des eigenen Programms</td>
+</tr>
+<tr>
+  <td>Word 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 3+4</td>
+  <td>Zeiger auf einen absoluten Dateinamen,</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>der nicht mehr überwacht</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>werden soll.</td>
+</tr>
+<tr>
+  <td>Word 5</td>
+  <td>Gruppenkennung des Dokumentes</td>
+</tr>
+<tr>
+  <td>Word 6</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 7</td>
+  <td>0</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Falls das Dokument geschlossen wird, sollte
+stattdessen <a href="/historical/de/olga-closedoc/">OLGA_CLOSEDOC</a> verwendet werden. Wenn der Client
+terminiert, werden per OLE_EXIT alle entsprechenden Links automatisch
+gelöscht.
+<br>&nbsp;
+<br>Der angegebene Dateiname muss <i>exakt</i> mit der bei
+<a href="/historical/de/olga-link/">OLGA_LINK</a> übergebenen Zeichenkette übereinstimmen. Als Bestätigung
+erhält der Client eine passende <a href="/historical/de/olga-unlink-antwort-auf/">Antwort</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+<a href="/historical/de/olga-client/">OLGA-Client</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+<a href="/historical/de/olga-closedoc/">OLGA_CLOSEDOC</a> &nbsp; <a href="/historical/de/olga-getinfo/">OLGA_GETINFO</a> &nbsp; <a href="/historical/de/olga-link/">OLGA_LINK</a> &nbsp; <a href="/historical/de/olga-linkbroken/">OLGA_LINKBROKEN</a> &nbsp;
+<a href="/historical/de/olga-linkrenamed/">OLGA_LINKRENAMED</a> &nbsp; <a href="/historical/de/olga-opendoc/">OLGA_OPENDOC</a> &nbsp; <a href="/historical/de/olga-renamelink/">OLGA_RENAMELINK</a> &nbsp; <a href="/historical/de/olga-start/">OLGA_START</a> &nbsp;
+<a href="/historical/de/olga-updated/">OLGA_UPDATED</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

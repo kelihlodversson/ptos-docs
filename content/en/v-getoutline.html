@@ -1,0 +1,132 @@
+<!--
+{
+  "title": "v_getoutline",
+  "path": "gem/vdi/control/v_getoutline.ui",
+  "id": "v_getoutline",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/control-functions/",
+      "label": "Control functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-flushcache/",
+      "label": "Bindings for v_flushcache"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-getoutline/",
+      "label": "Bindings for v_getoutline"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Control functions",
+  "description": "Calculate outline of a vector character.",
+  "prototype": "void v_getoutline ( int16_t handle, int16_t ch, int16_t\n*xyarray, int8_t *bezarray, int16_t maxpts, int16_t *count );",
+  "operation": "Calculate outline of a vector\ncharacter.",
+  "function": true,
+  "order": 2424,
+  "parent": "control-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_getoutline.ui -->
+»Get character outline« - Calculate outline of a vector
+character.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_getoutline.ui -->
+243
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_getoutline.ui -->
+The call v_getoutline uses Bezier curves to create the outline
+that belongs to a given vector character. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">ch</td>
+<td> Character whose outline is to be calculated
+</td></tr>
+
+<tr><td class="historical-nowrap">xyarray</td>
+<td> Coordinate buffer
+</td></tr>
+
+<tr><td class="historical-nowrap">bezarray</td>
+<td> Vertice-type buffer (jump, bez)
+</td></tr>
+
+<tr><td class="historical-nowrap">maxpts</td>
+<td> Maximum number of vertices
+</td></tr>
+
+<tr><td class="historical-nowrap">count</td>
+<td> Number of vertices
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The returned values can be passed directly to the
+output function for Bezier splines (<a href="/historical/en/v-bez/">v_bez</a>, <a href="/historical/en/v-bez-fill/">v_bez_fill</a>).
+<br>&nbsp;
+<br>If one wants to use the information from this function as a
+vector graphic, say as a part of a metafile, then it is recommended
+that a large text height is set before the call; otherwise the quality
+of the returned Bezier may be quite poor, as the internal presentation
+in 1/65536 pixels is rounded off to integer fixed point pixels, i.e.
+16 bits will be lost. The text height should be oriented to the raster
+resolution of the font outline, as returned by the function
+<a href="/historical/en/vqt-fontheader/">vqt_fontheader</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_getoutline.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_getoutline.ui -->
+As of <a href="/historical/en/speedogdos/">SpeedoGDOS</a> 4.00 and from <a href="/historical/en/nvdi/">NVDI</a> 3.00 on.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_getoutline.ui -->
+<a href="/historical/en/control-functions/">Control functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_getoutline.ui -->
+<a href="/historical/en/bindings-for-v-getoutline/">Binding</a> &nbsp; <a href="/historical/en/v-get-outline/">v_get_outline</a> &nbsp; <a href="/historical/en/v-killoutline/">v_killoutline</a> &nbsp; <a href="/historical/en/speedogdos/">SpeedoGDOS</a> &nbsp; <a href="/historical/en/nvdi/">NVDI</a> &nbsp;
+<a href="/historical/en/fix31/">fix31</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

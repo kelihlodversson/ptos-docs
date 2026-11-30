@@ -1,0 +1,334 @@
+<!--
+{
+  "title": "appl_control",
+  "path": "gem/aes/appl_/appl_control.ui",
+  "id": "appl_control",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/applikationsfunktionen/",
+      "label": "Applikationsfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-appl-bvset/",
+      "label": "Bindings für appl_bvset"
+    },
+    {
+      "href": "/historical/de/bindings-fur-appl-control/",
+      "label": "Bindings für appl_control"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Applikationsfunktionen",
+  "description": "Gezieltes Steuern von Anwendungen.",
+  "prototype": "int16_t appl_control ( int16_t ap_cid, int16_t ap_cwhat, void\n*ap_cout);",
+  "operation": "Gezieltes Steuern von Anwendungen.",
+  "function": true,
+  "order": 2564,
+  "parent": "applikationsfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-appl-control/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_control.ui -->
+»Application control« - Gezieltes Steuern von Anwendungen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_control.ui -->
+129
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_control.ui -->
+Die Funktion erlaubt ein gezieltes Steuern von Anwendungen.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_cid</td>
+<td> Die Applikationsidentifikation (apid) der Anwendung, die
+gesteuert werden soll.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_cwhat</td>
+<td> Die Art der Steuerung:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 bis 9</td>
+<td> Reserviert für <a href="/historical/de/n-aes/">N.AES</a>.
+<br>&nbsp;
+<a id="APC_TOPNEXT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APC_TOPNEXT (0)</td>
+<td> OAESis interner Mode
+<br>&nbsp;
+<a id="APC_KILL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APC_KILL (1)</td>
+<td> OAESis interner Mode
+<br>&nbsp;
+<a id="APC_SYSTEM"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APC_SYSTEM (2)</td>
+<td> <a href="/historical/de/xaaes/">XaAES</a> interner Mode
+<br>&nbsp;
+<a id="APC_HIDE"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APC_HIDE (10)</td>
+<td> Applikation ausblenden
+<br>Wird für <i>ap_cid</i> -1 übergeben, so wird die aktuelle
+Anwendung ausgeblendet.
+<br>&nbsp;
+<a id="APC_SHOW"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APC_SHOW (11)</td>
+<td> Applikation einblenden
+<br>Wird für <i>ap_cid</i> -1 übergeben, so werden alle
+ausgeblendeten Anwendungen eingeblendet.
+<br>&nbsp;
+<a id="APC_TOP"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APC_TOP (12)</td>
+<td> Applikation in den Vordergrund bringen (zur aktuellen Anwendung
+machen).
+<br>&nbsp;
+<a id="APC_HIDENOT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APC_HIDENOT (13)</td>
+<td> Ausblenden aller Anwendungen bis auf die in <i>ap_cid</i>
+angegebene, welche zur neuen aktuellen Anwendung wird. Wird für
+<i>ap_cid</i> -1 übergeben, so werden alle Anwendungen bis auf die
+aktuelle ausgeblendet.
+<br>&nbsp;
+<a id="APC_INFO"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APC_INFO (14)</td>
+<td> Abfragen von Applikationsparametern der Anwendung
+<i>ap_cid</i>. Wird für <i>ap_cid</i> -1 übergeben, so werden die
+Parameter der aktuellen Anwendung geliefert.
+<br>&nbsp;
+<br>Für <i>ap_cout</i> ist ein Zeiger auf einen Integer zu
+übergeben. <a href="/historical/de/n-aes/">N.AES</a> hinterlegt hier die Applikationsparameter in Form
+einer Bitmaske:
+<br>&nbsp;
+<a id="APCI_HIDDEN"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+
+<tbody><tr><td class="historical-nowrap">APCI_HIDDEN (1)</td>
+<td> Bit 0 ist gesetzt, wenn die Applikation ausgeblendet ist.
+<br>&nbsp;
+<a id="APCI_HASMBAR"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APCI_HASMBAR (2)</td>
+<td> Bit 1 ist gesetzt, wenn die Applikation eine Menüleiste
+besitzt.
+<br>&nbsp;
+<a id="APCI_HASDESK"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APCI_HASDESK (4)</td>
+<td> Bit 2 ist gesetzt, wenn die Applikation einen eigenen Desktop
+besitzt.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<a id="APC_MENU"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APC_MENU (15)</td>
+<td> Liefert die Adresse des Menübaums, den die Anwendung
+<i>ap_cid</i> zuletzt angemeldet hat. Hierzu ist für <i>ap_cout</i>
+ein Zeiger auf einen <a href="/historical/de/object/">OBJECT</a>-Zeiger zu übergeben; letzterer wird vom
+<a href="/historical/de/n-aes/">N.AES</a> mit der gesuchten Menübaumadresse gefüllt.
+<br>&nbsp;
+<br>Wird für <i>ap_cid</i> -1 übergeben, so wird die
+Menübaumadresse der aktuellen Anwendung geliefert. Übergibt man für
+<i>ap_cid</i> den Wert 0, so wird die Adresse des vom N.AES intern
+verwalteten Systemmenüs geliefert. Dies ist die Menübox, die
+aufklappt, wenn man den am weitesten links stehenden Menütitel
+anwählt und welche die Liste aller beim <a href="/historical/de/n-aes/">N.AES</a> angemeldeten
+Anwendungen und <a href="/historical/de/accessories/">Accessories</a> enthält.
+<br>&nbsp;
+<br>Hat die abgefragte Anwendung keine Menüleiste angemeldet oder
+existiert keine Anwendung mit der Identifikation <i>ap_cid</i>, so
+wird ein Nullzeiger nach <i>ap_cout</i> geschrieben.
+<br>&nbsp;
+<br>Der Rückgabewert von appl_control, Modus APC_MENU ist immer der
+Wert 1.
+<br>&nbsp;
+<br><b>Hinweis:</b> Wenn man diesen Modus verwendet, sollte man
+sich ganz sicher sein, was man tut! Das Verändern des gelieferten
+Menübaums kann zu undefinierten Systemzuständen führen. Bei aktivem
+MiNT-Speicherschutz kann bereits ein Lesezugriff auf den Menübaum den
+Abbruch der Anwendung bewirken.
+<br>&nbsp;
+<a id="APC_WIDGETS"></a>
+<a id="MINWINOBJ"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APC_WIDGETS (16)</td>
+<td> Erfragt oder setzt die 'default' Positionen der Fensterobjekte.
+<i>ap_cout</i> ist ein Zeiger auf einen MINWINOBJ(12) großen
+(int16_t) Buffer, der zum abfragen der Objektreihenfolge komplett mit
+-1 gefüllt sein muß. Das letzte Word muß eine 0 sein. Wird eine
+Fehlermeldung zurückgeliefert reicht der Buffer nicht für alle
+Objekte und sollte vergrößert werden. Im Buffer liegen als erstes
+die Objekte der Titelleiste von links nach rechts, danach die Objekte
+des Vertikalsliders von oben nach unten und dann die Objekte des
+Horizontalsliders von links nach rechts. Abgeschlossen wird die Liste
+mit einem 0 Word. Zum setzen der Positionen müßen die ersten Objekte
+vom Typ topwidgets sein (von links nach rechts), danach die Objekte
+des Typs rightwidgets (von oben nach unten) und dann die Objekte des
+Typs bottomwidgets (von links nach rechts). Sollten Objekte doppelt
+oder falsch gesetzt sein wird ein Fehler gemeldet.
+<br>&nbsp;
+<a id="APC_APP_CONFIG"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APC_APP_CONFIG (17)</td>
+<td> With this option you are able to inform to <a href="/historical/de/aes/">AES</a> how you want
+your application should be considered.
+<br><i>ap_cout</i> is a pointer to a string. At this time value
+supported are:
+<br>&nbsp;
+<ul>
+<li> "app_debug=true" or "app_debug" : put the
+application in debug mode
+</li>
+<li> "app_debug=false" : stop debug mode
+</li>
+<li> "app_topmost=true" or "app_topmost" :
+Application windows will be always on top (compare to other classical
+application) but without focus (can be usefull for tesk bar for
+exemple)
+</li>
+<li> "app_topmost=false" : remove previous option
+</li>
+<li> "app_system" : application is a system application
+(used in <a href="/historical/de/appl-search/">appl_search</a> for type <a href="/historical/de/appl-search/#APP_SYSTEM">APP_SYSTEM</a>)
+</li>
+<li> "app_texticon=opaque" : background icon text is
+opaque
+</li>
+<li> "app_texticon=transparent" : background icon text is
+transparent
+</li>
+<li> "app_signal_mesag=true": Request receive Unix Signal
+when even message is waiting see APC_INFORM_MESAG as it do exactly the
+same
+</li>
+<li> "app_signal_mesag=false": Request stop receive Unix
+Signal when even message is waiting
+</li>
+</ul>
+
+<a id="APC_INFORM_MESAG"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">APC_INFORM_MESAG (18)</td>
+<td> Request to <a href="/historical/de/aes/">AES</a> to inform the application when there is a <a href="/historical/de/aes/">AES</a>
+message waiting with a Unix Signal.
+<br><i>ap_cout</i> : not used.
+<br>When the application receive a message the <a href="/historical/de/aes/">AES</a> send the Signal
+<a href="/historical/de/signale/#SIGUSR2">SIGUSR2</a> (30) to the application, to manage the message should use
+classical event_mesag or event_multi functions. Calling one time this
+call request to <a href="/historical/de/aes/">AES</a> to send Signal, calling a second time remove this
+order.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_cout</td>
+<td> Wird abhängig von <i>ap_cwhat</i> gefüllt oder gelesen und
+hat nur für APC_INFO, APC_MENU, APC_WIDGETS und APC_APP_CONFIG eine
+Bedeutung. In den anderen Fällen wird dieser Parameter ignoriert, die
+Übergabe eines Nullzeigers ist dann möglich.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Ausgeblendeten Anwendungen wird in der
+Menüleiste ein '*' vorangestellt, es sei denn, sie hatten im Moment
+der Ausblendung kein Fenster offen. In diesem Fall wird nur die
+Anwendung gewechselt.
+<br>&nbsp;
+<br>Der '*' vor dem Namen bedeutet genau: Einige oder alle
+geöffneten Fenster dieser Anwendung sind ausgeblendet.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_control.ui -->
+&nbsp;0 = ein Fehler ist aufgetreten
+<br>&gt;0 = kein Fehler aufgetreten
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_control.ui -->
+Das Vorhandensein der Funktion ist über <a href="/historical/de/appl-getinfo/#UDO__25apgi_65">appl_getinfo</a> (Opcode 65)
+nachprüfbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_control.ui -->
+<a href="/historical/de/applikationsfunktionen/">Applikationen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_control.ui -->
+<a href="/historical/de/bindings-fur-appl-control/">Binding</a> &nbsp; <a href="/historical/de/nachrichten/#SM_M_SPECIAL">SM_M_SPECIAL</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_control.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/appl-control/">appl_control</a> ( int16_t ap_cid, int16_t ap_cwhat,
+                       void *ap_cout);
+{
+   int_in[0]  = ap_cid;
+   int_in[1]  = ap_cwhat;
+   addr_in[0] = ap_cout;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(129) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

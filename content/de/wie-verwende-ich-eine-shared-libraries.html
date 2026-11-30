@@ -1,0 +1,146 @@
+<!--
+{
+  "title": "Wie verwende ich eine Shared Libraries?",
+  "path": "magic/sharelib.u",
+  "id": "Wie_20verwende_20ich_20eine_20Shared_20Libraries_3F",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/shared-libraries/",
+      "label": "Shared Libraries"
+    },
+    {
+      "href": "/historical/de/wozu-shared-libraries/",
+      "label": "Wozu Shared Libraries?"
+    },
+    {
+      "href": "/historical/de/wie-schreibe-ich-eine-shared-libraries/",
+      "label": "Wie schreibe ich eine Shared Libraries?"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Shared Libraries",
+  "description": "Wie verwende ich eine Shared Libraries?",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3429,
+  "parent": "shared-libraries"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/sharelib.u -->
+<p>Zunächst benötigt man zum Aufruf der beiden neuen
+DOS-Funktionen das Objektmodul <a href="/historical/de/slb-bind/">SLB_BIND</a>, dazu muß man die Datei <a href="/historical/de/slb-h/">SLB.H</a>
+einbinden.
+</p>
+<p>Für jede benutzte Bibliothek deklariert man einen Deskriptor
+vom Typ SHARED_LIB und einen Funktionszeiger vom Typ SLB_EXEC.
+</p>
+<p>Jede Bibliothek wird mit <a href="/historical/de/slbopen/">Slbopen</a>() geöffnet (das Öffnen und
+Schließen sollte nur im User-Modus erfolgen), dabei werden folgende
+Parameter übergeben:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">char *name</td>
+<td> Der Name der Bibliothek, in Großschrift, inkl. Extension
+(".SLB"). Der Bibliotheksname ist gleichzeitig Dateiname.
+</td></tr>
+
+<tr><td class="historical-nowrap">char *path</td>
+<td> Wenn dieser Parameter nicht NULL ist, wird hier zuerst nach der
+Bibliothek gesucht (der Pfad muß in MagiC 5.20 mit '\' abgeschlossen
+sein; dies ist in MagiC 6 nicht mehr nötig). Der Pfad sollte absolut
+sein, damit die Shared Library weiß, wo sie liegt. Wenn der Parameter
+NULL ist oder die Bibliothek im angegebenen Pfad nicht gefunden wurde,
+wird im XTENSION-Ordner gesucht.
+<br>Ab MagiC 6 wird die Environment-Variable SLBPATH ausgewertet. Sie
+enthält wie PATH eine Liste der Suchpfade, jeweils durch ';'
+getrennt. Ist die Variable definiert, wird nicht mehr extra im
+XTENSION-Ordner gesucht.
+</td></tr>
+
+<tr><td class="historical-nowrap">LONG min_ver</td>
+<td> Minimal notwendige Versionsnummer der Bibliothek.
+<br>Wenn ein Programm etwa die Version 3 benötigt, die Bibliothek
+aber erst Version 2 ist, wird <a href="/historical/de/gemdos-fehlermeldungen/#ERANGE">ERANGE</a> zurückgegeben. Die tatsächliche
+Versionsnummer der Bibliothek wird als Rückgabewert geliefert.
+</td></tr>
+
+<tr><td class="historical-nowrap">SHARED_LIB *sl</td>
+<td> Zeiger auf den Deskriptor. Wenn die Bibliothek geöffnet wurde,
+wird hier der Deskriptor eingetragen.
+</td></tr>
+
+<tr><td class="historical-nowrap">SLB_EXEC *fn</td>
+<td> Zeiger auf den Funktionszeiger. Wenn die Bibliothek geöffnet
+wurde, wird hier der Funktionszeiger eingetragen.
+
+</td></tr>
+</tbody></table></div>
+
+<p>Rückgabewert kann sein:
+</p>
+<pre>  &gt;= 0        Alles OK, Versionsnummer der Bibliothek.
+  <a href="/historical/de/gemdos-fehlermeldungen/#ERANGE">ERANGE</a>      Versionsnummer zu niedrig
+  <a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a>      Bibliothek schon von diesem Prozeß geöffnet
+  <a href="/historical/de/gemdos-fehlermeldungen/#EFILNF">EFILNF</a>      Bibliothek nicht gefunden
+  <a href="/historical/de/gemdos-fehlermeldungen/#ENSMEM">ENSMEM</a>      zuwenig Speicher
+  ...         andere Fehlercodes.
+</pre>
+<p>Die Bibliothek kann nun verwendet und schließlich mit
+<a href="/historical/de/slbclose/">Slbclose</a>() wieder geschlossen werden. Dies ist nicht unbedingt
+notwendig, da alle geöffneten Bibliotheken bei Programmende
+automatisch geschlossen werden, aber es ist guter Programmierstil. Auf
+keinen Fall darf eine Bibliothek mehrmals geschlossen werden, der
+Kernel kann solche Fehler nicht erkennen.
+</p>
+<p>Einige Bibliotheken, wie z.B. EDITOBJC.SLB, installieren neue
+Systemaufrufe, in diesem Fall die <a href="/historical/de/aes/">AES</a>-Aufrufe 210..217. Für diese
+Bibliotheken wird der Funktionszeiger nicht benötigt. Ansonsten
+werden alle Funktionen der Bibliothek über den Funktionszeiger
+aufgerufen. Die Bibliotheks-Aufruf-Funktion ist folgendermaßen
+deklariert:
+</p>
+<pre> typedef LONG <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> (*SLB_EXEC)( SHARED_LIB sl, LONG fn,
+        WORD nargs, ... );
+</pre>
+<p>Da leider PureC hier einen Fehler hat, mußte ich die Funktion
+notgedrungen deklarieren als "typedef LONG (*SLB_EXEC)( void ,
+... );" Damit sind leider alle Typüberprüfungen verbaut. Also
+Vorsicht!
+</p>
+<p>Der Aufruf erwartet folgende Parameter:
+</p>
+<pre>     Den Deskriptor der Bibliothek
+     Ein Langwort (!) für die Funktionsnummer
+     Ein WORD, das die Anzahl der Argumente in WORDs
+               (d.h. alle "..."-Argumente) angibt
+     weitere Argumente je nach Funktion
+</pre>
+<p>Am besten geschieht der Aufruf über ein Makro, das in einer
+Headerdatei für die Bibliothek definiert werden sollte, z.B.:
+</p>
+<p>JPEG.H:
+</p>
+<p>#define SLBJPEG_WANDELN (a,b) (*slbjpeg_exec)(slbjpeg, 7L, 4, a,
+b)
+</p>
+<p>Hierbei werden &lt;slbjpeg_exec&gt; und &lt;slbjpeg&gt; bei
+<a href="/historical/de/slbopen/">Slbopen</a>() ermittelt, 7L ist die Funktionsnummer für den Aufruf
+WANDELN, 4 bezeichnet die Länge der folgenden Argumente (a und b sind
+zwei Zeiger =&gt; 2*4 Bytes =&gt; 4 WORDs), a und b sind die Argumente
+der Funktion WANDELN.
+</p>
+<p>Wenn die Funktion nicht vorhanden ist (die Bibliothek enthält
+für diese Funktion einen Nullzeiger, oder die Funktionsnummer ist
+höher als die Anzahl der tatsächlich vorhandenen Funktionen),
+erhält man <a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> als Funktionsergebnis (tatsächlich klappt das erst
+ab MagiC 6 korrekt).
+</p>
+<!-- END_TOS.HYP -->
+</template>

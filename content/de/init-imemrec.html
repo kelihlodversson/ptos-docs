@@ -1,0 +1,142 @@
+<!--
+{
+  "title": "init_imemrec",
+  "path": "xbios/startrac/init_ime.ui",
+  "id": "init_imemrec",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-init-peak/",
+      "label": "Bindings für init_peak"
+    },
+    {
+      "href": "/historical/de/bindings-fur-init-imemrec/",
+      "label": "Bindings für init_imemrec"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "memory-record im Interrupt",
+  "prototype": "int32_t xbios ( 500, 121, int16_t select, int32_t startadr,\nint32_t endadr );",
+  "operation": "memory-record im Interrupt",
+  "function": true,
+  "order": 1235,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-init-imemrec/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#121"
+        },
+        {
+          "width": "W",
+          "operand": "select"
+        },
+        {
+          "width": "L",
+          "operand": "startadr"
+        },
+        {
+          "width": "L",
+          "operand": "endadr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+»init_imemrec« - memory-record im Interrupt
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+500, 121
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>select</i></td>
+<td> Aufnahmeart
+<br>0 = Aufnahme mit 16Bit über FIFO
+<br>2 = Aufnahme mit 24Bit über FIFO
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>startadr</i></td>
+<td> Aufnahme-Startadresse
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>endadr</i></td>
+<td> Aufnahme-Endadresse
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+Adresse Rückgabewerte, -1 = Fehler
+<br>int32_t 0 memposition
+<br>int32_t 8 break
+<br>int32_t 12 fehler
+<br>int32_t 24 zählerposition
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+<a href="/historical/de/bindings-fur-init-imemrec/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+<br>&nbsp;
+<pre>move.l    endadr,-(sp)   ; Offset 10
+move.l    startadr,-(sp) ; Offset 6
+move.w    select,-(sp)   ; Offset 4
+move.w    #121,-(sp)     ; Offset 2
+move.w    #500,-(sp)     ; Offset 0
+trap      #14            ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       14(sp),sp      ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

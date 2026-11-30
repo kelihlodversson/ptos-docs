@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "dfs_drv_close",
+  "path": "magic/DFS/dfs_de.ui",
+  "id": "dfs_drv_close",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/der-aufbau-eines-dfs/",
+      "label": "Der Aufbau eines DFS"
+    },
+    {
+      "href": "/historical/de/dfs-dir2index/",
+      "label": "dfs_dir2index"
+    },
+    {
+      "href": "/historical/de/dfs-drv-open/",
+      "label": "dfs_drv_open"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Der Aufbau eines DFS",
+  "description": "»dfs_drv_close«",
+  "prototype": "",
+  "operation": "»dfs_drv_close«",
+  "function": false,
+  "order": 3264,
+  "parent": "der-aufbau-eines-dfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/DFS/dfs_de.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »dfs_drv_close«
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameter:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">d0</td>
+  <td>=</td>
+  <td>int mode</td>
+</tr>
+<tr>
+  <td class="historical-align-right">a0</td>
+  <td>=</td>
+  <td><a href="/historical/de/der-drive-medium-deskriptor-dmd/">DMD</a> *d</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-&gt; d0</td>
+  <td>=</td>
+  <td>long errcode</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Beschreibung:</td>
+<td> Auch diese Funktion erfüllt, abhängig vom &lt;mode&gt;, zwei
+Aufgaben:
+<br>&nbsp;
+<br><b>1. <i>mode</i> == 0:</b>
+<br>Das DOS_XFS fragt das DFS, ob das Laufwerk geschlossen werden
+darf. Wenn dies nicht erlaubt ist, muß <a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a> geliefert werden, sonst
+E_OK (nötig z.B. für <a href="/historical/de/dlock/">Dlock</a>()). Geöffnete Dateien wurden bereits
+von Kernel und DOS_XFS erkannt, d.h. in solch einem Fall wird
+dfs_drv_close überhaupt nicht aufgerufen.
+<br>&nbsp;
+<br>Aus diesem Grund dürften i.A. keine veränderten Sektorpuffer
+existieren, auch keine, die gerade gelesen oder beschrieben werden
+(dies geschieht immer über Dateien!). In diesem Fall genügt es also,
+immer ein E_OK zu liefern. Problematischer wird es, wenn man einen
+Write-Back-Cache einsetzt. Dabei kann es vorkommen, daß keine Datei
+mehr geöffnet ist, aber noch Puffer belegt sind und
+zurückgeschrieben werden müssen. Der Kernel macht einen <a href="/historical/de/sync/">Sync</a>-Aufruf
+(<a href="/historical/de/xfs-sync/">xfs_sync</a>, der weitergegeben wird an <a href="/historical/de/dfs-sync/">dfs_sync</a>), bevor die Anfrage
+gestellt wird; es dürften also keine veränderten Puffer mehr
+existieren. Falls doch, sollte das DFS aus Sicherheitsgründen ein
+EACCDN zurückliefern.
+<br>&nbsp;
+<br><b>2. <i>mode</i> == 1:</b>
+<br>Das DOS_XFS erzwingt das Schließen, das DFS muß <a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a> liefern. Es
+dürfen keine Caches zurückgeschrieben werden, da das Laufwerk
+bereits ungültig ist. (nachdem ein Diskwechsel bereits gemeldet
+wurde).
+<br>&nbsp;
+<br>Beim Dlock() wird dfs_drv_close() zunächst mit Modus 0, dann,
+wenn es keinen Fehler gegeben hat, mit Modus 1 aufgerufen. Diese
+Vorgehensweise wird auch dann durchgeführt, wenn einmal ein
+Mechanismus eingebaut wird, der den Auswurfknopf von
+Wechselplattenlaufwerken oder CD-ROM abfragt und ggf. den Auswurf
+verweigert.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Gruppe:</td>
+<td> <a href="/historical/de/der-aufbau-eines-dfs/">Aufbau eines DFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Querverweis:</td>
+<td> <a href="/historical/de/das-dfs-konzept-von-magic/">DFS-Konzept in MagiC</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

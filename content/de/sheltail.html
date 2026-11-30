@@ -1,0 +1,64 @@
+<!--
+{
+  "title": "SHELTAIL",
+  "path": "gem/aes/structures/sheltail.ui",
+  "id": "SHELTAIL",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/aes-strukturen/",
+      "label": "AES-Strukturen"
+    },
+    {
+      "href": "/historical/de/set-item/",
+      "label": "SET_ITEM"
+    },
+    {
+      "href": "/historical/de/shelw/",
+      "label": "SHELW"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES-Strukturen",
+  "description": "SHELTAIL",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3181,
+  "parent": "aes-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/sheltail.ui -->
+<pre>typedef struct
+{
+    int16_t dummy;       /* ein Nullwort               */
+    int32_t magic;       /* 'SHEL', wenn Shell...      */
+    int16_t isfirst;     /* erster Aufruf der Shell    */
+    int32_t lasterr;     /* letzter Fehler             */
+    int16_t wasgr;       /* Programm war Grafikapp.    */
+} SHELTAIL;
+</pre>
+<p><b>Hinweis:</b> Diese Informationen bekommt ein alternatives
+Desktop von <a href="/historical/de/magic/">MagiC</a> beim Programmstart übermittelt (per <a href="/historical/de/shel-read/">shel_read</a> zu
+ermitteln). Gibt die Shell einen negativen Fehlercode zurück, so wird
+MAGXDESK wieder aktiviert.
+</p>
+<p>Wenn die Komponente <i>isfirst</i> gesetzt ist, ist der Status
+etwa aus der DESKTOP.INF-Datei zu lesen, anderenfalls aus einer
+temporären Datei bzw. dem Shell-Puffer.
+</p>
+<p>Die Komponente <i>lasterr</i> entspricht dem Rückgabewert des
+vorher gelaufenen Programms. Wenn dies ein <a href="/historical/de/gem/">GEM</a>-Programm war, ist der
+Fehler bereits per Alertbox angezeigt worden. Das Langwort ist
+negativ, wenn der Fehler beim <a href="/historical/de/pexec/">Pexec</a> selbst auftrat; ein
+Programm-Rückgabewert besitzt immer ein High-Word von 0.
+</p>
+<p>Querverweis: <a href="/historical/de/aes/">AES</a> &nbsp; <a href="/historical/de/gem/">GEM</a> &nbsp; <a href="/historical/de/shel-wdef/">shel_wdef</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

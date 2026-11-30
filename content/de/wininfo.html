@@ -1,0 +1,82 @@
+<!--
+{
+  "title": "WININFO",
+  "path": "gem/aes/structures/WININFO.ui",
+  "id": "WININFO",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/aes-strukturen/",
+      "label": "AES-Strukturen"
+    },
+    {
+      "href": "/historical/de/winframe-settings/",
+      "label": "WINFRAME_SETTINGS"
+    },
+    {
+      "href": "/historical/de/xaesmsg/",
+      "label": "XAESMSG"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES-Strukturen",
+  "description": "WININFO",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3191,
+  "parent": "aes-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/WININFO.ui -->
+<p>WINDOW-Struktur für <a href="/historical/de/magic/">MagiC</a>-Kernel
+</p>
+<pre>typedef struct {
+  int16_t   state;
+  int16_t   attr;
+  void      *own;         /* (APPL *)                     */
+  int16_t   kind;         /* von <a href="/historical/de/wind-create/">wind_create</a>()            */
+  char      *name;        /* Zeiger auf Titelzeile        */
+  char      *info;        /* Zeiger auf Infozeile         */
+  <a href="/historical/de/grect/">GRECT</a>     curr;
+  <a href="/historical/de/grect/">GRECT</a>     prev;
+  <a href="/historical/de/grect/">GRECT</a>     full;
+  <a href="/historical/de/grect/">GRECT</a>     work;
+  <a href="/historical/de/grect/">GRECT</a>     overall;      /* Umriß                        */
+  <a href="/historical/de/grect/">GRECT</a>     unic;
+  <a href="/historical/de/grect/">GRECT</a>     min;          /* Minimale Größe               */
+  int16_t   oldheight;    /* alte Höhe vor Shading        */
+  int16_t   hslide;       /* horizontale Schieberposition */
+  int16_t   vslide;       /* vertikale Schieberposition   */
+  int16_t   hslsize;      /* horizontale Schiebergröße    */
+  int16_t   vslsize;      /* vertikale Schiebergröße      */
+  void      *wg;          /* Rechteckliste                */
+  void      *nextwg;      /* nächstes Rechteck der Liste  */
+  int16_t   whdl;
+  <a href="/historical/de/object/">OBJECT</a>    tree[N_OBJS];
+  int16_t   is_sizer;
+  int16_t   is_info;
+  int16_t   is_rgtobjects;
+  int16_t   is_botobjects;
+  <a href="/historical/de/tedinfo/">TEDINFO</a>   ted_name;
+  <a href="/historical/de/tedinfo/">TEDINFO</a>   ted_info;
+} WININFO;
+</pre>
+<p>Bits von <i>state</i>:
+<br>#define OPENED 1
+<br>#define COVERED 2
+<br>#define ACTIVE 4
+<br>#define LOCKED 8
+<br>#define ICONIFIED 32
+<br>#define SHADED 64
+</p>
+<p>Querverweis:
+<br><a href="/historical/de/sys-set-winframe-manager/">sys_set_winframe_manager</a> &nbsp; <a href="/historical/de/winframe-handler/">WINFRAME_HANDLER</a> &nbsp; <a href="/historical/de/winframe-settings/">WINFRAME_SETTINGS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

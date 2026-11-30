@@ -1,0 +1,89 @@
+<!--
+{
+  "title": "Kernelfunktionen für ein XFS",
+  "path": "magic/XFS/xfs_de.ui",
+  "id": "Kernelfunktionen_20f_C3_BCr_20ein_20XFS",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/das-xfs-konzept-von-magic/",
+      "label": "Das XFS-Konzept von MagiC"
+    },
+    {
+      "href": "/historical/de/installation-eines-xfs/",
+      "label": "Installation eines XFS"
+    },
+    {
+      "href": "/historical/de/mxk-version/",
+      "label": "mxk_version"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Das XFS-Konzept von MagiC",
+  "description": "Kernelfunktionen für ein XFS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3384,
+  "parent": "das-xfs-konzept-von-magic"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_de.ui -->
+<a id="XFS_2C_20Kernelfunktionen_20f_C3_BCr_20ein"></a>
+<p><a href="/historical/de/magic/">MagiC</a> stellt den installierten XFSs, DFSs oder Gerätetreibern
+einige Kernelinformationen sowie -funktionen zur Verfügung. Bei den
+Kernelfunktionen gilt dieselbe Registerkonvention wie für die
+XFS-Funktionen, d.h. d0-d2 und a0-a2 können zerstört werden. Einen
+Zeiger auf die Struktur, die die Kernelfunktionen enthält, bekommt
+man über
+</p>
+<pre>     kernel = <a href="/historical/de/dcntl/">Dcntl</a> (<a href="/historical/de/dcntl/#KER_INSTXFS">KER_INSTXFS</a>, NULL, &amp;myxfs);   oder
+     kernel = <a href="/historical/de/dcntl/">Dcntl</a> (<a href="/historical/de/dcntl/#KER_GETINFO">KER_GETINFO</a>, NULL, NULL);
+</pre>
+<p>Im ersten Fall wird ein XFS installiert, im zweiten Fall bekommt
+man nur die Kernelstruktur (etwa für ein DFS oder einen
+Gerätetreiber). Der Aufbau der Kernelstruktur im einzelnen:
+</p>
+<a id="MX_KERNEL"></a>
+<pre>typedef struct
+{
+  WORD   <a href="/historical/de/mxk-version/">mxk_version</a>;
+  VOID (*<a href="/historical/de/mxk-fast-clrmem/">mxk_fast_clrmem</a>)      ( void *von, void *bis );
+  BYTE (*<a href="/historical/de/mxk-toupper/">mxk_toupper</a>)          ( char c );
+  VOID (*<a href="/historical/de/mxk-sprintf/">mxk__sprintf</a>)         ( char *dest, char *source, LONG *p );
+  VOID  *mxk_<a href="/historical/de/mxk-act-pd/">mxk_act_pd</a>;
+  APPL  *<a href="/historical/de/mxk-act-appl/">mxk_act_appl</a>;
+  APPL  *<a href="/historical/de/mxk-keyb-app/">mxk_keyb_app</a>;
+  WORD  *<a href="/historical/de/mxk-pe-slice/">mxk_pe_slice</a>;
+  WORD  *<a href="/historical/de/mxk-pe-timer/">mxk_pe_timer</a>;
+  VOID (*<a href="/historical/de/mxk-appl-yield/">mxk_appl_yield</a>)       ( void );
+  VOID (*<a href="/historical/de/mxk-appl-suspend/">mxk_appl_suspend</a>)     ( void );
+  VOID (*<a href="/historical/de/mxk-appl-begcritic/">mxk_appl_begcritic</a>)   ( void );
+  VOID (*<a href="/historical/de/mxk-appl-endcritic/">mxk_appl_endcritic</a>)   ( void );
+  LONG (*<a href="/historical/de/mxk-evnt-io/">mxk_evnt_IO</a>)          ( LONG ticks_50hz, void *unsel );
+  VOID (*<a href="/historical/de/mxk-evnt-mio/">mxk_evnt_mIO</a>)         ( LONG ticks_50hz, void *unsel, WORD cnt );
+  VOID (*mxk_evnt_emIO)        ( APPL *ap );
+  VOID (*<a href="/historical/de/mxk-appl-iocomplete/">mxk_appl_IOcomplete</a>)  ( APPL *ap );
+  LONG (*<a href="/historical/de/mxk-evnt-sem/">mxk_evnt_sem</a>)         ( WORD mode, void *sem, LONG timeout );
+  VOID (*<a href="/historical/de/mxk-pfree/">mxk_Pfree</a>)            ( void *pd );
+  WORD   <a href="/historical/de/mxk-int-msize/">mxk_int_msize</a>;
+  VOID  *<a href="/historical/de/mxk-int-malloc/">mxk_int_malloc</a>        ( void );
+  VOID   <a href="/historical/de/mxk-int-mfree/">mxk_int_mfree</a>         ( void *memblk );
+  VOID   <a href="/historical/de/mxk-resv-intmem/">mxk_resv_intmem</a>       ( void *mem, LONG bytes );
+  LONG   <a href="/historical/de/mxk-diskchange/">mxk_diskchange</a>        ( WORD drv );
+  LONG   <a href="/historical/de/mxk-dmd-rdevinit/">mxk_DMD_rdevinit</a>      ( DMD *dmd );
+  LONG   <a href="/historical/de/mxk-proc-info/">mxk_proc_info</a>         ( WORD code, <a href="/historical/de/process-descriptor-pd-bzw-basepage/#PD">PD</a> *pd );
+  LONG   <a href="/historical/de/mxk-mxalloc/">mxk_mxalloc</a>           ( d0 = LONG amount, d1 = WORD mode, a0 = <a href="/historical/de/process-descriptor-pd-bzw-basepage/#PD">PD</a> *pd );
+  LONG   <a href="/historical/de/mxk-mfree/">mxk_mfree</a>             ( a0 = void *block );
+  LONG   mxk_<a href="/historical/de/mshrink-00b015005023/">mshrink</a>           ( d0 = LONG newlen, a0 = void *block );
+} MX_KERNEL;
+</pre>
+<p>Querverweis: <a href="/historical/de/das-xfs-konzept-von-magic/">XFS-Konzept in MagiC</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

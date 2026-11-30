@@ -1,0 +1,145 @@
+<!--
+{
+  "title": "prop_get",
+  "path": "gem/aes/prop_/prop_get.ui",
+  "id": "prop_get",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/eigenschaft-funktionen/",
+      "label": "Eigenschaft-Funktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-prop-del/",
+      "label": "Bindings für prop_del"
+    },
+    {
+      "href": "/historical/de/bindings-fur-prop-get/",
+      "label": "Bindings für prop_get"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Eigenschaft-Funktionen",
+  "description": "Read setting from the GEM configuration file.",
+  "prototype": "int16_t prop_get ( int8_t *program, int8_t *section, int8_t\n*buffer, int16_t buflen, int16_t options );",
+  "operation": "Read setting from the GEM configuration\nfile.",
+  "function": true,
+  "order": 3044,
+  "parent": "eigenschaft-funktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-prop-get/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_get.ui -->
+»Property get« - Read setting from the GEM configuration
+file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_get.ui -->
+1010
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_get.ui -->
+The call prop_get serves for reading settings from the global
+settings file of the AES. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">program</td>
+<td> Name that identifies the program. It should be formed of one or
+more words separated by dots - for example, the DEMO sample uses
+"PTK.DEMO".
+</td></tr>
+
+<tr><td class="historical-nowrap">section</td>
+<td> Name of the field to retrieve. Again, this should be one or
+more words separated by dots. DEMO uses "Pen.shade",
+"Pen.colour" and "Pen.size".
+</td></tr>
+
+<tr><td class="historical-nowrap">buffer</td>
+<td> Address of the buffer to which the information will be written.
+</td></tr>
+
+<tr><td class="historical-nowrap">buflen</td>
+<td> Size of <i>buffer</i>, including the terminating 0.
+</td></tr>
+
+<tr><td class="historical-nowrap">options</td>
+<td> Current user (0) or all users (1). Use 0 if possible although
+multiple user profiles is not yet supported.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_get.ui -->
+&nbsp;0 = Property read successfully
+<br>&nbsp;1 = Property was not found
+<br>-1 = File I/O error
+<br>-2 = Not enough memory
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_get.ui -->
+This call is a compile-time option in recent FreeGEM versions.
+To check for this feature, use <a href="/historical/de/appl-init/">appl_init</a>(xbuf) and check that bit 1 of
+xbuf.abilities is set (<a href="/historical/de/x-buf-v2/#ABLE_PROP">ABLE_PROP</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_get.ui -->
+<a href="/historical/de/eigenschaft-funktionen/">Eigenschaft-Funktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_get.ui -->
+<a href="/historical/de/bindings-fur-prop-get/">Binding</a> &nbsp; <a href="/historical/de/prop-del/">prop_del</a> &nbsp; <a href="/historical/de/prop-put/">prop_put</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_get.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/prop-get/">prop_get</a> (int8_t *program, int8_t *section, int8_t *buffer,
+                  int16_t buflen, int16_t options )
+{
+   int_in[0]  = options;
+   int_in[1]  = buflen;
+   addr_in[0] = program;
+   addr_in[1] = section;
+   addr_in[2] = buffer;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(1010) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

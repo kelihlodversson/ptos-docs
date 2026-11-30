@@ -1,0 +1,213 @@
+<!--
+{
+  "title": "fnts_update",
+  "path": "gem/aes/fnts_/fnts_update.ui",
+  "id": "fnts_update",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/font-selection-fnts/",
+      "label": "Font selection"
+    },
+    {
+      "href": "/historical/en/bindings-for-fnts-remove/",
+      "label": "Bindings for fnts_remove"
+    },
+    {
+      "href": "/historical/en/bindings-for-fnts-update/",
+      "label": "Bindings for fnts_update"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Font selection",
+  "description": "Update font selector.",
+  "prototype": "int16_t fnts_update ( FNT_DIALOG *fnt_dialog, int16_t\nbutton_flags, int32_t id, fix31 pt, int32_t ratio );",
+  "operation": "Update font selector.",
+  "function": true,
+  "order": 3120,
+  "parent": "font-selection-fnts",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fnts-update/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_update.ui -->
+»Font selector update window« - Update font selector.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_update.ui -->
+185 (sub-opcode 2)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_update.ui -->
+The call fnts_update ensures an update of the font selector.
+The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fnt_dialog</td>
+<td> Pointer to management structure
+</td></tr>
+
+<tr><td class="historical-nowrap">button_flags</td>
+<td> <b>Flags for supported buttons:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0x0001 =</td>
+<td> Select checkbox for the names
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0002 =</td>
+<td> Select checkbox for the style
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0004 =</td>
+<td> Select checkbox for the height
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0008 =</td>
+<td> Select checkbox for the width/height ratio
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0100 =</td>
+<td> Display checkbox for the names
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0200 =</td>
+<td> Display checkbox for the style
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0400 =</td>
+<td> Display checkbox for the height
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0800 =</td>
+<td> Display checkbox for the width/height ratio
+</td></tr>
+
+<tr><td class="historical-nowrap">0x1000 =</td>
+<td> Width/height ratio adjustable
+</td></tr>
+
+<tr><td class="historical-nowrap">0x2000 =</td>
+<td> Button 'Set' selectable
+</td></tr>
+
+<tr><td class="historical-nowrap">0x4000 =</td>
+<td> Button 'Mark' selectable
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">id</td>
+<td> Font ID
+</td></tr>
+
+<tr><td class="historical-nowrap">pt</td>
+<td> Height in 1/65536 point
+</td></tr>
+
+<tr><td class="historical-nowrap">ratio</td>
+<td> Width/height ratio in 1/65536
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_update.ui -->
+The function returns one of the following values:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">-1</td>
+  <td>=</td>
+  <td>Function not present</td>
+</tr>
+<tr>
+  <td class="historical-align-right">0</td>
+  <td>=</td>
+  <td>Error (insufficient memory), the font selector</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>must then be closed with <a href="/historical/en/fnts-close/">fnts_close</a>().</td>
+</tr>
+<tr>
+  <td class="historical-align-right">1</td>
+  <td>=</td>
+  <td>All OK</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_update.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<br>This function was not present in older versions of <a href="/historical/en/additional-programs-for-magic/#WDIALOG">WDIALOG</a>. The
+binding ensures that in that case <a href="/historical/en/vdi-bindings/#intout">intout</a>[0] returns -1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_update.ui -->
+<a href="/historical/en/font-selection-fnts/">Font selection</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_update.ui -->
+<a href="/historical/en/bindings-for-fnts-update/">Binding</a> &nbsp; <a href="/historical/en/fnts-close/">fnts_close</a> &nbsp; <a href="/historical/en/about-the-xfsl-interface/">xFSL interface</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_update.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/fnts-update/">fnts_update</a> ( <a href="/historical/en/fnt-dialog/">FNT_DIALOG</a> *fnt_dialog,
+                      int16_t button_flags,
+                      int32_t id, <a href="/historical/en/fix31/">fix31</a> pt, int32_t ratio )
+{
+   addr_in[0] = fnt_dialog;
+
+   int_in[0]    = 2;
+   int_in[1]    = button_flags;
+   int_in[2..3] = id;
+   int_in[4..5] = pt;
+   int_in[6..7] = ratio;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (185);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

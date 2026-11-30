@@ -1,0 +1,213 @@
+<!--
+{
+  "title": "Bindings für lbox_create",
+  "path": "gem/aes/lbox_/lbox_create.ui",
+  "id": "Bindings_20f_C3_BCr_20lbox_create",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/lbox-create/",
+      "label": "lbox_create"
+    },
+    {
+      "href": "/historical/de/lbox-create/",
+      "label": "lbox_create"
+    },
+    {
+      "href": "/historical/de/lbox-delete/",
+      "label": "lbox_delete"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "lbox_create",
+  "description": "Bindings für lbox_create",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2911,
+  "parent": "lbox-create"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_create.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> <a href="/historical/de/list-box/">LIST_BOX</a> *<a href="/historical/de/lbox-create/">lbox_create</a> ( <a href="/historical/de/object/">OBJECT</a> *tree, <a href="/historical/de/slct-item/">SLCT_ITEM</a> slct, <a href="/historical/de/set-item/">SET_ITEM</a>
+set, <a href="/historical/de/lbox-item/">LBOX_ITEM</a> *items, int16_t visible_a, int16_t first_a, int16_t
+*ctrl_objs, int16_t *objs, int16_t flags, int16_t pause_a, void
+*user_data, <a href="/historical/de/dialog/">DIALOG</a> *dialog, int16_t visible_b, int16_t first_b,
+int16_t entries_b, int16_t pause_b );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Umsetzung:</td>
+<td>
+<br>&nbsp;
+<pre><a href="/historical/de/list-box/">LIST_BOX</a> *<a href="/historical/de/lbox-create/">lbox_create</a> ( <a href="/historical/de/object/">OBJECT</a> *tree, <a href="/historical/de/slct-item/">SLCT_ITEM</a> slct,
+                        <a href="/historical/de/set-item/">SET_ITEM</a> set,
+                        <a href="/historical/de/lbox-item/">LBOX_ITEM</a> *items, int16_t visible_a,
+                        int16_t first_a, int16_t *ctrl_objs,
+                        int16_t *objs, int16_t flags,
+                        int16_t pause_a, void *user_data,
+                        <a href="/historical/de/dialog/">DIALOG</a> *dialog, int16_t visible_b,
+                        int16_t first_b, int16_t entries_b,
+                        int16_t pause_b )
+{
+   addr_in[0] = tree;
+   addr_in[1] = slct;
+   addr_in[2] = set;
+   addr_in[3] = items;
+   addr_in[4] = ctrl_objs;
+   addr_in[5] = objs;
+   addr_in[6] = user_data;
+   addr_in[7] = dialog;
+
+   int_in[0]  = visible_a;
+   int_in[1]  = first_a;
+   int_in[2]  = flags;
+   int_in[3]  = pause_a;
+
+   int_in[4]  = visible_b;
+   int_in[5]  = first_b;
+   int_in[6]  = entries_b;
+   int_in[7]  = pause_b;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (170);
+
+   return ( addr_out[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Adresse</td>
+  <td>Feldelement</td>
+  <td>Belegung</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>170   # Opcode der Funktion</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>4/8   # Einträge in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>0     # Einträge in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>8     # Einträge in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>1     # Einträge in addr_out</td>
+</tr>
+<tr>
+  <td>addr_in</td>
+  <td>addr_in[0]</td>
+  <td>tree</td>
+</tr>
+<tr>
+  <td>addr_in+4</td>
+  <td>addr_in[1]</td>
+  <td>slct</td>
+</tr>
+<tr>
+  <td>addr_in+8</td>
+  <td>addr_in[2]</td>
+  <td>set</td>
+</tr>
+<tr>
+  <td>addr_in+12</td>
+  <td>addr_in[3]</td>
+  <td>items</td>
+</tr>
+<tr>
+  <td>addr_in+16</td>
+  <td>addr_in[4]</td>
+  <td>ctrl_objs</td>
+</tr>
+<tr>
+  <td>addr_in+20</td>
+  <td>addr_in[5]</td>
+  <td>objs</td>
+</tr>
+<tr>
+  <td>addr_in+24</td>
+  <td>addr_in[6]</td>
+  <td>user_data</td>
+</tr>
+<tr>
+  <td>addr_in+28</td>
+  <td>addr_in[7]</td>
+  <td>dialog</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>visible_a</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1]</td>
+  <td>first_a</td>
+</tr>
+<tr>
+  <td>int_in+4</td>
+  <td>int_in[2]</td>
+  <td>flags</td>
+</tr>
+<tr>
+  <td>int_in+6</td>
+  <td>int_in[3]</td>
+  <td>pause_a</td>
+</tr>
+<tr>
+  <td>int_in+8</td>
+  <td>int_in[4]</td>
+  <td>visible_b</td>
+</tr>
+<tr>
+  <td>int_in+10</td>
+  <td>int_in[5]</td>
+  <td>first_b</td>
+</tr>
+<tr>
+  <td>int_in+12</td>
+  <td>int_in[6]</td>
+  <td>entries_b</td>
+</tr>
+<tr>
+  <td>int_in+14</td>
+  <td>int_in[7]</td>
+  <td>pause_b</td>
+</tr>
+<tr>
+  <td>addr_out</td>
+  <td>addr_out[0]</td>
+  <td><a href="/historical/de/return/">Return</a>-Wert</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

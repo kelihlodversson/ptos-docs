@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "Bindings für edit_set_format",
+  "path": "gem/aes/edit_/edit_set_format.ui",
+  "id": "Bindings_20f_C3_BCr_20edit_set_format",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/edit-set-format/",
+      "label": "edit_set_format"
+    },
+    {
+      "href": "/historical/de/edit-set-format/",
+      "label": "edit_set_format"
+    },
+    {
+      "href": "/historical/de/edit-set-pos/",
+      "label": "edit_set_pos"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "edit_set_format",
+  "description": "Bindings für edit_set_format",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2699,
+  "parent": "edit-set-format"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_format.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/historical/de/edit-set-format/">edit_set_format</a> ( <a href="/historical/de/object/">OBJECT</a> *tree, int16_t obj, int16_t
+tabwidth, int16_t autowrap );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Umsetzung:</td>
+<td>
+<br>&nbsp;
+<pre>void <a href="/historical/de/edit-set-format/">edit_set_format</a> ( <a href="/historical/de/object/">OBJECT</a> *tree, int16_t obj,
+                       int16_t tabwidth, int16_t autowrap )
+{
+   int_in[0]  = obj;
+   int_in[1]  = 1;      /* Subcode für Funktion */
+   int_in[2]  = tabwidth;
+   int_in[3]  = autowrap;
+
+   addr_in[0] = tree;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>( 217 );
+
+   return;
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Adresse</td>
+  <td>Feldelement</td>
+  <td>Belegung</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>217   # Opcode der Funktion</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>4     # Einträge in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>0     # Einträge in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>1     # Einträge in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>0     # Einträge in addr_out</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>obj</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1]</td>
+  <td>1     # Sub-Opcode</td>
+</tr>
+<tr>
+  <td>int_in+4</td>
+  <td>int_in[2]</td>
+  <td>tabwidth</td>
+</tr>
+<tr>
+  <td>int_in+6</td>
+  <td>int_in[3]</td>
+  <td>autowrap</td>
+</tr>
+<tr>
+  <td>addr_in</td>
+  <td>addr_in[0]</td>
+  <td>tree</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,197 @@
+<!--
+{
+  "title": "Tsetitimer",
+  "path": "gemdos/datetime/tsetitim.ui",
+  "id": "Tsetitimer",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/datum-und-uhrzeit/",
+      "label": "Datum und Uhrzeit"
+    },
+    {
+      "href": "/historical/de/bindings-fur-tsetdate/",
+      "label": "Bindings für Tsetdate"
+    },
+    {
+      "href": "/historical/de/bindings-fur-tsetitimer/",
+      "label": "Bindings für Tsetitimer"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Datum und Uhrzeit",
+  "description": "steuert einen periodischen Timer.",
+  "prototype": "int32_t Tsetitimer ( int16_t which, int32_t *interval, int32_t\n*value, int32_t *ointerval, int32_t *ovalue );",
+  "operation": "steuert einen periodischen Timer.",
+  "function": true,
+  "order": 1529,
+  "parent": "datum-und-uhrzeit",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-tsetitimer/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 329,
+      "args": [
+        {
+          "width": "W",
+          "operand": "which"
+        },
+        {
+          "width": "L",
+          "operand": "interval"
+        },
+        {
+          "width": "L",
+          "operand": "value"
+        },
+        {
+          "width": "L",
+          "operand": "ointerval"
+        },
+        {
+          "width": "L",
+          "operand": "ovalue"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetitim.ui -->
+»Tsetitimer« - steuert einen periodischen Timer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetitim.ui -->
+329 (0x0149)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetitim.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Tsetitimer steuert einen von insgesamt drei
+möglichen periodischen Timern. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">which</td>
+<td> gewünschter Timer
+<a id="ITIMER_REAL"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Dieser Timer arbeitet in Echtzeit, und sendet nach Ablauf das
+Signal <a href="/historical/de/signale/#SIGALRM">SIGALRM</a>.
+<a id="ITIMER_VIRTUAL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Dieser Timer arbeitet in 'virtueller Prozess-Zeit', und sendet
+nach Ablauf das Signal <a href="/historical/de/signale/#SIGVTALRM">SIGVTALRM</a>. Der Timer läuft in diesem Fall nur,
+wenn der Prozess, welcher den Timer steuert, aktuell die CPU besitzt.
+<a id="ITIMER_PROF"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Dieser Timer arbeitet sowohl in 'virtueller Prozess-Zeit' als
+auch dann, wenn das Betriebssystem selbst aktiv ist. Nach Ablauf des
+Timers wird das Signal <a href="/historical/de/signale/#SIGPROF">SIGPROF</a> gesendet.
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">interval</td>
+<td> Adresse eines Long-Wertes, welcher den Wert enthält, auf den
+der Timer nach Ablauf gesetzt werden soll. Ein NULL-Zeiger bedeutet,
+daß der entsprechende alte Wert nicht verändert werden soll. Falls
+der int32_t-Wert den Wert 0 besitzt, wird der Timer nach seinem Ablauf
+deaktiviert.
+</td></tr>
+
+<tr><td class="historical-nowrap">value</td>
+<td> Adresse eines Long-Wertes, welcher den Initialwert des Timers
+in Millisekunden beschreibt. Ein NULL-Zeiger läßt den aktuellen
+Timer unangetastet. Falls der int32_t-Wert den Wert 0 besitzt, wird
+der Timer deaktiviert.
+</td></tr>
+
+<tr><td class="historical-nowrap">ointerval</td>
+<td> Adresse eines Long-Wertes, welcher das aktuelle Intervall des
+Timers aufnimmt, bzw. NULL, wenn dieser Wert nicht von Interesse ist.
+</td></tr>
+
+<tr><td class="historical-nowrap">ovalue</td>
+<td> Adresse eines Long-Wertes, welcher den aktuellen Wert des
+Timers aufnimmt oder NULL, wenn dieser Wert nicht von Interesse ist.
+
+</td></tr>
+</tbody></table></div>
+
+<br>Da alle internen Berechnungen in Millisekunden gemessen werden,
+ist es nicht möglich einen Timer auf beliebige (sehr große,
+zukünftige) Werte zu setzen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetitim.ui -->
+Die Funktion liefert bei korrekter Ausführung 0, und im
+Fehlerfall einen negativen Wert zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetitim.ui -->
+Diese Funktion ist optional, daher darf ein Aufruf mit <a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a>
+beantwortet werden. Sie ist verfügbar, wenn 'MiNT' Cookie mit einer
+Versionsnummer von mindestens 1.11 existiert.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetitim.ui -->
+<a href="/historical/de/datum-und-uhrzeit/">Datum und Uhrzeit</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetitim.ui -->
+<a href="/historical/de/bindings-fur-tsetitimer/">Binding</a> &nbsp; <a href="/historical/de/pause/">Pause</a> &nbsp; <a href="/historical/de/psignal/">Psignal</a> &nbsp; <a href="/historical/de/talarm/">Talarm</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetitim.ui -->
+<br>&nbsp;
+<pre>move.l    ovalue,-(sp)    ; Offset 16
+move.l    ointerval,-(sp) ; Offset 12
+move.l    value,-(sp)     ; Offset  8
+move.l    interval,-(sp)  ; Offset  4
+move.w    which,-(sp)     ; Offset  2
+move.w    #329,-(sp)      ; Offset  0
+trap      #1              ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       20(sp),sp       ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "Tsetdate",
+  "path": "gemdos/datetime/tsetdate.ui",
+  "id": "Tsetdate",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/datum-und-uhrzeit/",
+      "label": "Datum und Uhrzeit"
+    },
+    {
+      "href": "/historical/de/bindings-fur-tmalarm/",
+      "label": "Bindings für Tmalarm"
+    },
+    {
+      "href": "/historical/de/bindings-fur-tsetdate/",
+      "label": "Bindings für Tsetdate"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Datum und Uhrzeit",
+  "description": "Tagesdatum setzen.",
+  "prototype": "int16_t Tsetdate ( uint16_t date );",
+  "operation": "Tagesdatum setzen.",
+  "function": true,
+  "order": 1527,
+  "parent": "datum-und-uhrzeit",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-tsetdate/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 43,
+      "args": [
+        {
+          "width": "W",
+          "operand": "date"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetdate.ui -->
+»set date« - Tagesdatum setzen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetdate.ui -->
+43
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetdate.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Tsetdate setzt das aktuelle Tagesdatum. Der
+Parameter <i>date</i> ist wie folgt codiert:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bits</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0-4</td>
+<td> Tag (1-31)
+</td></tr>
+
+<tr><td class="historical-nowrap">5-8</td>
+<td> Monat (1-12)
+</td></tr>
+
+<tr><td class="historical-nowrap">9-15</td>
+<td> Jahr (0-119, 0= 1980)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Ab dem Blitter-<a href="/historical/de/tos/">TOS</a> wird das Datum auch in der
+jeweils vorhandenen Hardware-Uhr gesetzt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetdate.ui -->
+Ein Rückgabewert von -1 kennzeichnet ein ungültiges Format
+des Datums.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetdate.ui -->
+Alle <a href="/historical/de/gemdos/">GEMDOS</a> Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetdate.ui -->
+<a href="/historical/de/datum-und-uhrzeit/">Datum und Uhrzeit</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetdate.ui -->
+<a href="/historical/de/bindings-fur-tsetdate/">Binding</a> &nbsp; <a href="/historical/de/tgetdate/">Tgetdate</a> &nbsp; <a href="/historical/de/tadjtime/">Tadjtime</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsetdate.ui -->
+<br>&nbsp;
+<pre>move.w    date,-(sp)   ; Offset 2
+move.w    #43,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

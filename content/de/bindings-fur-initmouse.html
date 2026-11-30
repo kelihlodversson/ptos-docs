@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "Bindings für Initmouse",
+  "path": "xbios/bildscrm/initmous.ui",
+  "id": "Bindings_20f_C3_BCr_20Initmouse",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/initmouse/",
+      "label": "Initmouse"
+    },
+    {
+      "href": "/historical/de/initmouse/",
+      "label": "Initmouse"
+    },
+    {
+      "href": "/historical/de/logbase/",
+      "label": "Logbase"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Initmouse",
+  "description": "Bindings für Initmouse",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 737,
+  "parent": "initmouse"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/initmous.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>void <a href="/historical/de/initmouse/">Initmouse</a>( int16_t type, <a href="/historical/de/mouse/">MOUSE</a> *par, void (*mousevec)() );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       mousevec     ; Offset 8
+pea       par          ; Offset 4
+move.w    type,-(sp)   ; Offset 2
+move.w    #0,-(sp)     ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       12(sp),sp    ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

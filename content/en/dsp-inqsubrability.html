@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Dsp_InqSubrAbility",
+  "path": "xbios/dsp56001/inqsubra.ui",
+  "id": "Dsp_InqSubrAbility",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/dsp-programming/",
+      "label": "DSP programming"
+    },
+    {
+      "href": "/historical/en/bindings-for-dsp-hstat/",
+      "label": "Bindings for Dsp_HStat"
+    },
+    {
+      "href": "/historical/en/bindings-for-dsp-inqsubrability/",
+      "label": "Bindings for Dsp_InqSubrAbility"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP programming",
+  "description": "Inquire subroutine identifier",
+  "prototype": "int16_t Dsp_InqSubrAbility( int16_t ability );",
+  "operation": "Inquire subroutine identifier",
+  "function": true,
+  "order": 890,
+  "parent": "dsp-programming",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dsp-inqsubrability/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 117,
+      "args": [
+        {
+          "width": "W",
+          "operand": "ability"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/inqsubra.ui -->
+»Dsp_InqSubrAbility« - Inquire subroutine identifier
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/inqsubra.ui -->
+117
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/inqsubra.ui -->
+The function Dsp_InqSubrAbility inquires the identifier of the
+subroutine with the functionality <i>abilitiy.</i>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/inqsubra.ui -->
+The function returns the identifier of the subroutine. A return
+value of 0 means that the corresponding subroutine is not present in
+DSP memory; in that case the subroutine has to be installed with
+<a href="/historical/en/dsp-loadsubroutine/">Dsp_LoadSubroutine</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/inqsubra.ui -->
+The function is available only on computers with the DSP-56001
+signal processor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/inqsubra.ui -->
+<a href="/historical/en/dsp-programming/">DSP programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/inqsubra.ui -->
+<a href="/historical/en/bindings-for-dsp-inqsubrability/">Binding</a> &nbsp; <a href="/historical/en/dsp-runsubroutine/">Dsp_RunSubroutine</a> &nbsp; <a href="/historical/en/dsp-flushsubroutines/">Dsp_FlushSubroutines</a> &nbsp;
+<a href="/historical/en/dsp-loadsubroutine/">Dsp_LoadSubroutine</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/inqsubra.ui -->
+<br>&nbsp;
+<pre>move.w    ability,-(sp)  ; Offset 2
+move.w    #117,-(sp)     ; Offset 0
+trap      #14            ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #4,sp          ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

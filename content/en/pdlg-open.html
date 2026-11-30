@@ -1,0 +1,188 @@
+<!--
+{
+  "title": "pdlg_open",
+  "path": "gem/aes/pdlg_/pdlg_open.ui",
+  "id": "pdlg_open",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/print-dialogs/",
+      "label": "Print dialogs"
+    },
+    {
+      "href": "/historical/en/bindings-for-pdlg-new-settings/",
+      "label": "Bindings for pdlg_new_settings"
+    },
+    {
+      "href": "/historical/en/bindings-for-pdlg-open/",
+      "label": "Bindings for pdlg_open"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Print dialogs",
+  "description": "Druckdialog im Fenster öffnen.",
+  "prototype": "int16_t pdlg_open ( PRN_DIALOG *prn_dialog, PRN_SETTINGS\n*settings, int8_t *document_name, int16_t option_flags, int16_t x,\nint16_t y );",
+  "operation": "Druckdialog im Fenster\nöffnen.",
+  "function": true,
+  "order": 2638,
+  "parent": "print-dialogs",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pdlg-open/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_open.ui -->
+»Print Dialog - Open Window« - Druckdialog im Fenster
+öffnen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_open.ui -->
+202
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_open.ui -->
+The call pdlg_open opens a window with the print dialog. The
+following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">prn_dialog</td>
+<td> Pointer to management structure
+</td></tr>
+
+<tr><td class="historical-nowrap">settings</td>
+<td> Printer settings
+</td></tr>
+
+<tr><td class="historical-nowrap">document_name</td>
+<td> Document name
+</td></tr>
+
+<tr><td class="historical-nowrap">option_flags</td>
+<td> <b>Diverse flags:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0x0000 =</td>
+<td> Display settings dialog
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0001 =</td>
+<td> Display print dialog
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0010 =</td>
+<td> Always offer No. of copies
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0020 =</td>
+<td> lways offer landscape format
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0040 =</td>
+<td> Always offer scaling
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0100 =</td>
+<td> Offer option for even and odd pages
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">x</td>
+<td> X-coordinates of the window, or -1 (centred)
+</td></tr>
+
+<tr><td class="historical-nowrap">y</td>
+<td> Y-coordinates of the window, or -1 (centred)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The structure <i>settings</i> contains the
+printer setting that should be saved with each document. If no setting
+exists yet for a document, it can either be created with
+<a href="/historical/en/pdlg-new-settings/">pdlg_new_settings</a>, or the application can call <a href="/historical/en/malloc/">Malloc</a> and subsequently
+<a href="/historical/en/pdlg-dflt-settings/">pdlg_dflt_settings</a> to initialize the memory.
+<br>&nbsp;
+<br>In the parameter <i>option_flags</i> one can decide, amongst
+others, whether the dialog should be displayed as a settings or a
+print dialog. With further flags one can also determine whether
+scaling, copy options and landscape printing should be offered even if
+a driver does not support them, so that the application has to output
+the page rotated, for instance.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_open.ui -->
+The function returns the ID of the created window, or the value
+0 in case of error.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_open.ui -->
+The presence of this function can be checked with <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_open.ui -->
+<a href="/historical/en/print-dialogs/">Print dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_open.ui -->
+<a href="/historical/en/bindings-for-pdlg-open/">Binding</a> &nbsp; <a href="/historical/en/additional-programs-for-magic/#WDIALOG">WDIALOG</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_open.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/pdlg-open/">pdlg_open</a> ( <a href="/historical/en/prn-dialog/">PRN_DIALOG</a> *prn_dialog,
+                    <a href="/historical/en/prn-settings/">PRN_SETTINGS</a> *settings,
+                    int8_t *document_name,
+                    int16_t option_flags,
+                    int16_t x, int16_t y)
+{
+   addr_in[0] = prn_dialog;
+   addr_in[1] = settings;
+   addr_in[2] = document_name;
+
+   int_in[0] = option_flags;
+   int_in[1] = x;
+   int_in[2] = y;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (202);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

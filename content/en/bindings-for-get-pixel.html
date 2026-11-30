@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "Bindings for get_pixel",
+  "path": "linea/getpixel.ui",
+  "id": "Bindings_20for_20get_pixel",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/get-pixel/",
+      "label": "Get pixel"
+    },
+    {
+      "href": "/historical/en/get-pixel/",
+      "label": "Get pixel"
+    },
+    {
+      "href": "/historical/en/arbitrary-line/",
+      "label": "Arbitrary line"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Get pixel",
+  "description": "Bindings for get_pixel",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1833,
+  "parent": "get-pixel"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/getpixel.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Pure-C:</td>
+<td> int16_t get_pixel( int x, int y );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>movem.l   D0-D2/A0-A2,-(A7)  ; Save registers
+move.l    pParamblk,A0       ; Pointer parameter block <a href="/historical/en/linea/">LINEA</a>
+move.l    (12,A0),A1         ; Address of <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a>
+move.w    x,(A1)             ; X-coordinate in <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a>[0]
+move.w    y,(2,A1)           ; Y-coordinate in <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a>[1]
+dc.w      $A002              ; <a href="/historical/en/line-a/">Line-A</a> opcode
+move.w    D0,color           ; d0 contains colour
+movem.l   (A7)+,D0-D2/A0-A2  ; Restore registers
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

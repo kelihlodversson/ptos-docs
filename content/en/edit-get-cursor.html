@@ -1,0 +1,128 @@
+<!--
+{
+  "title": "edit_get_cursor",
+  "path": "gem/aes/edit_/edit_get_cursor.ui",
+  "id": "edit_get_cursor",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/editable-object-functions/",
+      "label": "Editable object functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-edit-get-colour/",
+      "label": "Bindings for edit_get_colour"
+    },
+    {
+      "href": "/historical/en/bindings-for-edit-get-cursor/",
+      "label": "Bindings for edit_get_cursor"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Editable object functions",
+  "description": "Examine settings: Absolute cursor position",
+  "prototype": "int16_t edit_get_cursor ( OBJECT *tree, int16_t obj, int8_t\n**cursorpos );",
+  "operation": "Examine settings: Absolute cursor\nposition",
+  "function": true,
+  "order": 2668,
+  "parent": "editable-object-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-edit-get-cursor/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_cursor.ui -->
+»Edit Object Get Cursor« - Examine settings: Absolute cursor
+position
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_cursor.ui -->
+216 (sub-opcode 4)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_cursor.ui -->
+The call edit_get_cursor obtains the absolute position of the
+cursor in the text of an editable object. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>tree</i></td>
+  <td>RSC-tree of object</td>
+</tr>
+<tr>
+  <td><i>obj</i></td>
+  <td>Object index</td>
+</tr>
+<tr>
+  <td><i>cursorpos</i></td>
+  <td>Cursor position in text</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_cursor.ui -->
+0 for error, else 1
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_cursor.ui -->
+As of <a href="/historical/en/magic/">MagiC</a> 5.20 by means of a shared library.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_cursor.ui -->
+<a href="/historical/en/editable-object-functions/">Editable object functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_cursor.ui -->
+<a href="/historical/en/bindings-for-edit-get-cursor/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_cursor.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/edit-get-cursor/">edit_get_cursor</a> ( <a href="/historical/en/object/">OBJECT</a> *tree, int16_t obj,
+                          int8_t **cursorpos )
+{
+   int_in[0]  = obj;
+   int_in[1]  = 4;      /* Sub-opcode for function */
+
+   addr_in[0] = tree;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>( 216 );
+
+   *cursorpos = addr_out[0];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

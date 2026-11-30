@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "Bindings for Vnext",
+  "path": "xbios/centscrn/vnext.ui",
+  "id": "Bindings_20for_20Vnext",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/vnext/",
+      "label": "Vnext"
+    },
+    {
+      "href": "/historical/en/vnext/",
+      "label": "Vnext"
+    },
+    {
+      "href": "/historical/en/voffset/",
+      "label": "Voffset"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Vnext",
+  "description": "Bindings for Vnext",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 792,
+  "parent": "vnext"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vnext.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>int16_t <a href="/historical/en/vnext/">Vnext</a>( <a href="/historical/en/vdo-param/">VDO_PARAM</a> *Mask, <a href="/historical/en/vdo-param/">VDO_PARAM</a> *Mode );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    #Mode,-(sp)    ; Offset 6
+move.l    #Mask,-(sp)    ; Offset 2
+move.w    #71,-(sp)      ; Offset 0
+trap      #14            ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       10(sp),sp      ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

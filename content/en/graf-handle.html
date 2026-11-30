@@ -1,0 +1,141 @@
+<!--
+{
+  "title": "graf_handle",
+  "path": "gem/aes/graf_/graf_handle.ui",
+  "id": "graf_handle",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/graphics-library/",
+      "label": "Graphics library"
+    },
+    {
+      "href": "/historical/en/bindings-for-graf-growbox/",
+      "label": "Bindings for graf_growbox"
+    },
+    {
+      "href": "/historical/en/bindings-for-graf-handle/",
+      "label": "Bindings for graf_handle"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Graphics library",
+  "description": "Obtain the VDI handle of the AES workstation.",
+  "prototype": "int16_t graf_handle ( int16_t *gr_hwchar, int16_t *gr_hhchar,\nint16_t *gr_hwbox, int16_t *gr_hhbox );",
+  "operation": "Obtain the VDI handle of the AES\nworkstation.",
+  "function": true,
+  "order": 2867,
+  "parent": "graphics-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-graf-handle/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_handle.ui -->
+»Graphics handle« - Obtain the VDI handle of the AES
+workstation.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_handle.ui -->
+77
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_handle.ui -->
+The call graf_handle obtains the ID of the physical screen
+workstation on which the AES outputs, as well as some further
+information which will be filled in the following parameters when the
+function exits:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">gr_hwchar</td>
+<td> Width, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">gr_hhchar</td>
+<td> Height of a character from the system font, in points
+</td></tr>
+
+<tr><td class="historical-nowrap">gr_hwbox</td>
+<td> Width, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">gr_hhbox</td>
+<td> Height of a cell into which any character from the system font
+will fit completely
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The information from the parameters
+<i>gr_hwbox</i> or <i>gr_hhbox</i> is used be the AES for the
+width of the individual window components.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_handle.ui -->
+The function returns the ID (handle) of the opened AES
+workstation.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_handle.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_handle.ui -->
+<a href="/historical/en/graphics-library/">Graphics library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_handle.ui -->
+<a href="/historical/en/bindings-for-graf-handle/">Binding</a> &nbsp; <a href="/historical/en/v-opnvwk/">v_opnvwk</a> &nbsp; <a href="/historical/en/graf-xhandle/">graf_xhandle</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/graf_/graf_handle.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/graf-handle/">graf_handle</a> (int16_t *gr_hwchar, int16_t *gr_hhchar,
+                     int16_t *gr_hwbox, int16_t *gr_hhbox)
+{
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (77);
+
+   *gr_hwchar = int_out[1];
+   *gr_hhchar = int_out[2];
+   *gr_hwbox  = int_out[3];
+   *gr_hhbox  = int_out[4];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

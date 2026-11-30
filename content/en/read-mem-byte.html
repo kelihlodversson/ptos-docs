@@ -1,0 +1,138 @@
+<!--
+{
+  "title": "read_mem_byte",
+  "path": "xbios/pci_bios/read_mem_byte.ui",
+  "id": "read_mem_byte",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/pci-bios/",
+      "label": "PCI-BIOS"
+    },
+    {
+      "href": "/historical/en/bindings-for-read-io-word/",
+      "label": "Bindings for read_io_word"
+    },
+    {
+      "href": "/historical/en/bindings-for-read-mem-byte/",
+      "label": "Bindings for read_mem_byte"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "PCI-BIOS",
+  "description": "»Read memory byte«",
+  "prototype": "int32_t read_mem_byte (int32_t handle, uint32_t offset, uint8_t\n*address);",
+  "operation": "»Read memory byte«",
+  "function": true,
+  "order": 1049,
+  "parent": "pci-bios",
+  "bindings": {
+    "href": "/historical/en/bindings-for-read-mem-byte/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 319,
+      "args": [
+        {
+          "width": "L",
+          "operand": "handle"
+        },
+        {
+          "width": "L",
+          "operand": "offset"
+        },
+        {
+          "width": "L",
+          "operand": "address"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_byte.ui -->
+»Read memory byte«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_byte.ui -->
+319
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_byte.ui -->
+This function reads 8-bit values from a memory region. A driver
+can use this function for access to registers and small buffers. For
+larger amounts of data, the driver can choose to use his own copy
+routines.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>handle</i></td>
+<td> Device handle
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>offset</i></td>
+<td> Address to access (in PCI memory address space)
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>address</i></td>
+<td> Pointer to data in memory
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_byte.ui -->
+<a href="/historical/en/pci-bios-error-codes/">PCI-BIOS Error codes</a>. If successful, read data at buffer pointed to by
+<i>address</i>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_byte.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_byte.ui -->
+<a href="/historical/en/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_byte.ui -->
+<a href="/historical/en/bindings-for-read-mem-byte/">Binding</a> &nbsp; <a href="/historical/en/fast-read-mem-byte/">fast_read_mem_byte</a> &nbsp; <a href="/historical/en/read-mem-word/">read_mem_word</a> &nbsp;
+<a href="/historical/en/fast-read-mem-word/">fast_read_mem_word</a> &nbsp; <a href="/historical/en/read-mem-longword/">read_mem_longword</a> &nbsp; <a href="/historical/en/fast-read-mem-longword/">fast_read_mem_longword</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_mem_byte.ui -->
+<br>&nbsp;
+<pre>pea       address       ; Offset 10
+move.l    offset,-(sp)  ; Offset 6
+move.l    handle,-(sp)  ; Offset 2
+move.w    #319,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       14(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

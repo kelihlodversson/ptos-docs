@@ -1,0 +1,55 @@
+<!--
+{
+  "title": "COLOR_TAB",
+  "path": "gem/vdi/structures/color_tab.ui",
+  "id": "COLOR_TAB",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/vdi-strukturen/",
+      "label": "VDI-Strukturen"
+    },
+    {
+      "href": "/historical/de/color-rgb/",
+      "label": "COLOR_RGB"
+    },
+    {
+      "href": "/historical/de/fix31/",
+      "label": "fix31"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "VDI-Strukturen",
+  "description": "COLOR_TAB",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2532,
+  "parent": "vdi-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/structures/color_tab.ui -->
+<pre>typedef struct                    /* Farbtabelle                     */
+{
+   int32 magic;                   /* 'ctab'                          */
+   int32 length;
+   int32 format;                  /* Format (0)                      */
+   int32 reserved;                /* reserviert, auf 0 setzen        */
+   int32 map_id;                  /* Kennung der Farbtabelle         */
+   int32 color_space;             /* Farbraum (z.Zt. nur CSPACE_RGB) */
+   int32 flags;                   /* <a href="/historical/de/vdi/">VDI</a>-interne Flags, auf 0 setzen */
+   int32 no_colors;               /* Anzahl der Farbeintäge          */
+   int32 reserved1;               /* reserviert, auf 0 setzen        */
+   int32 reserved2;               /* reserviert, auf 0 setzen        */
+   int32 reserved3;               /* reserviert, auf 0 setzen        */
+   int32 reserved4;               /* reserviert, auf 0 setzen        */
+   <a href="/historical/de/color-entry/">COLOR_ENTRY</a> colors[];
+} COLOR_TAB;
+</pre>
+<!-- END_TOS.HYP -->
+</template>

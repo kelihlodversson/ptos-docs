@@ -1,0 +1,100 @@
+<!--
+{
+  "title": "Shutdown in MagiC",
+  "path": "magic/shutdown/shutdown_en.ui",
+  "id": "Shutdown_20in_20MagiC",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/general-remarks-about-shutdown/",
+      "label": "General remarks about shutdown"
+    },
+    {
+      "href": "/historical/en/shutdown-in-multitos/",
+      "label": "Shutdown in MultiTOS"
+    },
+    {
+      "href": "/historical/en/shutdown-as-seen-by-the-application/",
+      "label": "Shutdown as seen by the application"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "General remarks about shutdown",
+  "description": "Shutdown in MagiC",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3252,
+  "parent": "general-remarks-about-shutdown"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/shutdown/shutdown_en.ui -->
+<p>Under <a href="/historical/en/magic/">MagiC</a> the Shutdown works a follows: all running programs
+receive an <a href="/historical/en/messages/#AP_TERM">AP_TERM</a> message signalling that they should terminate
+themselves. If there are still programs in memory after a certain
+time, then <a href="/historical/en/additional-programs-for-magic/#SHUTDOWN">SHUTDOWN</a> outputs an error-message. In the file <a href="/historical/en/additional-programs-for-magic/#SHUTDOWN.INF">SHUTDOWN.INF</a>
+one can specify program names (without a suffix such as '.prg' or
+'.app') that are uncritical and should not lead to an error-message
+from SHUTDOWN.
+</p>
+<p>In addition to this the following points have to be heeded:
+</p>
+<ul>
+<li><p> If [Control]-[Alternate]-[Delete] is to be used to terminate
+the system, one must ensure that the screen is not locked, i.e. that a
+program is not currently processing a dialog box or alert on the
+screen, for instance. Furthermore a suitable shell (such as MAGXDESK,
+Thing or Jinnee) must have been loaded, i.e. no program may be loaded
+in '<a href="/historical/en/shel-write/#Single-mode">single-mode</a>' or in the 'Shell not resident' mode (say with
+[Alternate]-double-click).
+<br>&nbsp;
+</p></li>
+<li><p> f the screen is locked, then only the writeback-demon will be
+terminated, i.e. the cache written back. Only after the screen is
+released (i.e. after closing of the dialog or alert box) can the
+Shutdown be performed.
+<br>&nbsp;
+</p></li>
+<li><p> Should the system have crashed in such a way that no Shutdown is
+possible any more, then [Control]-[Alternate]-[Delete] should be
+performed for a second time; a warm start will be carried out without
+programs being terminated
+<br>&nbsp;
+</p></li>
+<li><p> If '<a href="/historical/en/shel-write/#Single-mode">single-mode</a>' is active or the shell is not loaded, then again
+only the writeback-demon will be terminated and the cache written
+back. For a complete Shutdown the running program has to be terminated
+so that the shell is active again. The Shutdown then <i>must</i> be
+performed via the 'File/Shutdown' menu entry.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>In MagiC 4, the Shutdown mechanism was revised as follow:</b>
+The AES now sends a SHUT_COMPLETED message with msg[3] = 0 (i.e. 'Shutdown
+terminated unsuccessfully') and msg[4] = -1 (invalid ap_id) if there
+are still programs running in the system that do not understand
+<a href="/historical/en/messages/#AP_TERM">AP_TERM</a> explicitly. With that, a program that only masters the
+MultiTOS specification will break off the Shutdown. <a href="/historical/en/additional-programs-for-magic/#SHUTDOWN">SHUTDOWN</a>.PRG, on the
+other hand, was adapted to the new specification, and functions as
+previously, i.e. gives all programs still running a timeout and then
+outputs the names of all reluctant applications.
+</p>
+<p>In addition, the application #0 is no longer passed arbitrary
+data in msg[4,5,6,7] on [Control]-[Alternate]-[Delete], but the
+following message:
+</p>
+<pre>  msg[3]     = -1
+  msg[4,6,7] =  0
+  msg[5]     = <a href="/historical/en/messages/#AP_TERM">AP_TERM</a>
+</pre>
+<p>See also:
+<br><a href="/historical/en/shutdown-in-multitos/">Shutdown in MultiTOS</a> &nbsp; <a href="/historical/en/shel-write/">shel_write</a> &nbsp; <a href="/historical/en/shutdown-as-seen-by-the-application/">Shutdown at the receiver</a> &nbsp; <a href="/historical/en/shutdown-as-seen-by-the-initiator/">Shutdown at the initiator</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

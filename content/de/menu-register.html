@@ -1,0 +1,138 @@
+<!--
+{
+  "title": "menu_register",
+  "path": "gem/aes/menu_/menu_register.ui",
+  "id": "menu_register",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/menufunktionen/",
+      "label": "Menüfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-menu-popup/",
+      "label": "Bindings für menu_popup"
+    },
+    {
+      "href": "/historical/de/bindings-fur-menu-register/",
+      "label": "Bindings für menu_register"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Menüfunktionen",
+  "description": "fügt ein Accessory im Accessorymenü ein.",
+  "prototype": "int16_t menu_register ( int16_t me_rapid, CONST int8_t\n*me_rpstring );",
+  "operation": "fügt ein Accessory im Accessorymenü ein.",
+  "function": true,
+  "order": 2984,
+  "parent": "menufunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-menu-register/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+»Menu Register« - fügt ein Accessory im Accessorymenü ein.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+35
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+Die Funktion trägt den Namen eines <a href="/historical/de/accessories/">Accessories</a> im
+Accessory-Menü ein, oder ändert diesen. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">me_rapid</td>
+<td> Applikations-ID des <a href="/historical/de/accessories/">Accessories</a> oder -1, um den Namen der
+Applikation zu verändern.
+</td></tr>
+
+<tr><td class="historical-nowrap">me_rpstring</td>
+<td> Adresse des Textes für den Menüeintrag
+
+</td></tr>
+</tbody></table></div>
+
+<br>Obwohl das Verändern des Namens der Applikation erst ab AES
+4.0 dokumentiert ist, scheint dieses Feature in allen <a href="/historical/de/tos/">TOS</a>-Versionen zu
+funktionieren.
+<br>&nbsp;
+<br><b>Wichtig:</b> Der Parameter <i>me_rpstring</i> wird von <a href="/historical/de/gem/">GEM</a>
+nur als Zeiger benutzt; es wird also keine Kopie des neuen Eintrags
+angelegt. Der Funktionsaufruf wird erst dann wirksam, wenn das
+entsprechende Hauptprogramm einen <a href="/historical/de/menu-bar/">menu_bar</a> Aufruf tätigt. Daher
+sollten <a href="/historical/de/accessories/">Accessories</a> diese Funktion gleich nach dem Start aufrufen,
+anderenfalls laufen sie Gefahr, das menu_bar des Desktops zu verpassen.
+<br>&nbsp;
+<br>Ist der Cookie 'MbAr' oder 'AmAN' vorhanden kann per
+menu_register(-1,"?\0\n") die Applikations-ID ermittelt
+werden. wobei n die ID des fraglichen <a href="/historical/de/accessories/">Accessories</a> angibt. Der
+Rückgabewert stellt dann die menu_id (oder -1) dar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+Die Funktion liefert die Menü-Kennung für das Accessory, oder
+(im Fehlerfall) den Wert -1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+<a href="/historical/de/menufunktionen/">Menüs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+<a href="/historical/de/bindings-fur-menu-register/">Binding</a> &nbsp; <a href="/historical/de/menu-bar/">menu_bar</a> &nbsp; <a href="/historical/de/menu-unregister/">menu_unregister</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/menu-register/">menu_register</a> (int16_t me_rapid,
+                       CONST int8_t *me_rpstring)
+{
+   int_in[0]  = me_rapid;
+   addr_in[0] = me_rpstring;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(35) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

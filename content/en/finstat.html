@@ -1,0 +1,132 @@
+<!--
+{
+  "title": "Finstat",
+  "path": "gemdos/file/finstat.ui",
+  "id": "Finstat",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-fgetdta/",
+      "label": "Bindings for Fgetdta"
+    },
+    {
+      "href": "/historical/en/bindings-for-finstat/",
+      "label": "Bindings for Finstat"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Determine input status of a file.",
+  "prototype": "int32_t Finstat ( int16_t fh );",
+  "operation": "Determine input status of a file.",
+  "function": true,
+  "order": 1469,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-finstat/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 261,
+      "args": [
+        {
+          "width": "W",
+          "operand": "fh"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/finstat.ui -->
+»Finstat« - Determine input status of a file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/finstat.ui -->
+261
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/finstat.ui -->
+The function Finstat returns the maximum number of bytes that
+may be read from a file with the handle <i>fh</i> without having to
+wait.
+<br>&nbsp;
+<br>If the number of bytes cannot be reported exactly, then the
+value 1 will be returned.
+<br>&nbsp;
+<br><b>Note:</b> In <a href="/historical/en/magic/">MagiC</a>, the kernel first tries to implement the
+call in <a href="/historical/en/fcntl/">Fcntl</a> (<a href="/historical/en/fcntl/#FIONREAD">FIONREAD</a>). If this subfunction of <a href="/historical/en/dev-ioctl/">dev_ioctl</a> does not
+exist (i.e. the file driver returns <a href="/historical/en/gemdos-error-messages/#EINVFN">EINVFN</a>), then <a href="/historical/en/dev-stat/">dev_stat</a> will be
+called. In that case this can only result in the statement
+"Character available" (return == 1) or "No character
+available" (return == 0). FAT files and (1link [shared
+memory][<a href="/historical/en/the-directory-u-shm/#Shared_20memory">Shared memory</a>]) return the actual file length minus the
+current position. <a href="/historical/en/the-directory-u-pipe/#Pipes">Pipes</a> return the number of bytes present in the
+block.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/finstat.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&gt;= 0 :</td>
+<td> No error occurred (number of bytes)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EBADF">EBADF</a> :</td>
+<td> Invalid file handle
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/finstat.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04, and
+in MagiC as of Version 3.0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/finstat.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/finstat.ui -->
+<a href="/historical/en/bindings-for-finstat/">Binding</a> &nbsp; <a href="/historical/en/cauxis/">Cauxis</a> &nbsp; <a href="/historical/en/cconis/">Cconis</a> &nbsp; <a href="/historical/en/fcntl/">Fcntl</a> &nbsp; <a href="/historical/en/foutstat/">Foutstat</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/finstat.ui -->
+<br>&nbsp;
+<pre>move.w    fh,-(sp)     ; Offset 2
+move.w    #261,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

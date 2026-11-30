@@ -1,0 +1,70 @@
+<!--
+{
+  "title": "Cookie, TALK",
+  "path": "bios/cookie/description/TALK.ui",
+  "id": "Cookie_2C_20TALK",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/cookie-und-xbra-liste/",
+      "label": "Cookie- und XBRA-Liste"
+    },
+    {
+      "href": "/historical/de/cookie-t2gm/",
+      "label": "Cookie, T2GM"
+    },
+    {
+      "href": "/historical/de/cookie-tape/",
+      "label": "Cookie, TAPE"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Cookie- und XBRA-Liste",
+  "description": "Cookie, TALK",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 524,
+  "parent": "cookie-und-xbra-liste"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/TALK.ui -->
+<p>MegaTalk
+</p>
+<p>Die Gadgets MegaTalk ist eine Karte für den Megabus und besitzt
+zwei serielle Schnittstellen. Sie sind kompatible mit den des
+Macintosh Puls und können vom Spectre 128/GCR genutzt werden. Im
+Atarimodus können sie als normale Schnittstellen genutzt werden.
+</p>
+<p>Der Cookie TALK zeigt auf folgenden Struktur:
+<br>
+</p>
+<pre>struct
+{
+  int16_t  version;     /* Treiberversion im <a href="/historical/de/tos/">TOS</a> format (0x0100 = 1.0) */
+  int32_t *p_txbint;    /* Zeiger Port B transmit interrupt Handler    */
+  int32_t *p_exbint;    /* Zeiger Port B ext/status interrupt Handler  */
+  int32_t *p_rxbint;    /* Zeiger Port B Empfangs interrupt Handler    */
+  int32_t *p_specb;     /* Zeiger Port B special interrupt Handler     */
+  int32_t *p_txaint;    /* Zeiger Port A transmit interrupt Handler    */
+  int32_t *p_exaint;    /* Zeiger Port A ext/status interrupt Handler  */
+  int32_t *p_rxaint;    /* Zeiger Port A Empfangs interrupt Handler    */
+  int32_t *p_speca;     /* Zeiger Port A special interrupt Handler     */
+  int32_t *p_ahighin;   /* Zeiger Port A high speed input Routine      */
+  int32_t *p_bhighin;   /* Zeiger Port B high speed input Routine      */
+  int32_t *p_ahighout;  /* Zeiger Port A high speed output Routine     */
+  int32_t *p_bhighout;  /* Zeiger Port B high speed output Routine     */
+  int32_t  highbuf;     /* Adresse des High speed I/O buffer           */
+  int16_t  highlen;     /* Länge des High speed I/O buffer             */
+  int8_t   ack;         /* Optional transmitter ACK Byte               */
+  int8_t   res;         /* Unbenutzt/Reserviert                        */
+  int32_t  p_baudrate;  /* Zeiger auf die Baudraten Tabelle            */
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

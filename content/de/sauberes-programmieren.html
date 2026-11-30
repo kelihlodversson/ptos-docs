@@ -1,0 +1,144 @@
+<!--
+{
+  "title": "Sauberes Programmieren",
+  "path": "magic/MagiC_Mac/magicmac_de.ui",
+  "id": "Sauberes_20Programmieren",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/magic-mac-spezifika/",
+      "label": "MagiC Mac-Spezifika"
+    },
+    {
+      "href": "/historical/de/exceptions-unter-magic-mac/",
+      "label": "Exceptions unter MagiC Mac"
+    },
+    {
+      "href": "/historical/de/der-shutdown-in-magic-mac/",
+      "label": "Der Shutdown in MagiC Mac"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC Mac-Spezifika",
+  "description": "Sauberes Programmieren",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3453,
+  "parent": "magic-mac-spezifika"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_de.ui -->
+<p>Wenn auch die spezifische Implementation von <a href="/historical/de/magic-mac-spezifika/">MagiC Mac</a> nicht für
+jeden ATARI-Programmierer von Interesse ist, so gibt es doch einige
+Grundregeln, die man auch auf ATARI-Ebene einhalten sollte, um
+weitgehend sicher zu sein, daß die Programme auch auf <a href="/historical/de/magic/">MagiC</a> Mac
+laufen können. Hier sind u.a. die folgenden Punkte zu nennen:
+</p>
+<a id="Code_2C_20selbstmodifizierender"></a>
+<a id="Selbstmodifizierender_20Code"></a>
+<a id="CPU-Cache_20l_C3_B6schen"></a>
+<a id="Cache_20l_C3_B6schen_2C_20CPU-"></a>
+<a id="L_C3_B6schen_20des_20CPU-Caches"></a>
+<a id="MC680x0-Cache_20l_C3_B6schen"></a>
+<ul>
+<li><p> <b>Selbstmodifizierender Code</b>
+<br>Wenn Code (gilt auch für XBRA-Vektoren) verändert wird, muß
+unbedingt der CPU-Cache gelöscht werden. Zwar kann man durch
+Ausprobieren feststellen, daß dies auf einer 68020 mit ihrem kleinen
+Cache nicht nötig ist, jedoch kann man nie sicher sein: Auf dem Mac
+gibt es einen 68K-Emulator für die PowerPC-Maschinen, der eine 68020
+simuliert, jedoch erstens einen größeren Cache als die echte 68020
+hat (incl. Datencache, der sonst erst bei der 68030 vorhanden ist) und
+zweitens auch noch den Code in PowerPC-Code kompiliert.
+<br>&nbsp;
+<br>Wird dann der Code vom ATARI-Programm verändert, kann der
+Emulator das nur erkennen, wenn ein Befehl zum Cache-Löschen
+ausgeführt wird. Ebenso ist ein Cache-Löschen bei den 68040/60-CPUs
+in der Regel vonnöten! Hier ist der Code, mit dem in solchen Fällen
+der gesamte Cache zu löschen ist:
+<br>&nbsp;
+</p><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Prozessor</td>
+<td> Code
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">68020/30</td>
+<td>
+<pre>      MOVE  CACR,D
+      ORI.W #$0808,D0
+      MOVE  D0,CACR
+</pre>
+<br>oder auch so:
+<pre>      DC.W  $4E7A,$0002,$0040,$0808,$4E7B,$0002
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap">68040/60</td>
+<td>
+<pre>      NOP
+      CPUSHA DC/IC
+</pre>
+<br>oder:
+<pre>      DC.W   $4E71,$F4F8
+</pre>
+
+</td></tr>
+</tbody></table></div>
+
+<br>Der Prozessor-Typ sollte dabei durch Inspektion des <a href="/historical/de/cookie-cpu/">_CPU</a>
+-Cookies ermittelt werden.
+<br>&nbsp;
+<p></p></li>
+<li><p> <b>Interrupts sperren</b>
+<br>Falls kurzzeitig die Interrupts gesperrt werden müssen, dann
+danach <i>niemals</i> das SR auf den festen Wert $2300 setzen,
+sondern möglichst vor dem Sperren das alte SR sichern (z.B. auf dem
+Stack) und hinterher wieder zurückladen. Wenn unbedingt ein
+Rücksetzen des SR, unabhängig vom alten SR, erfolgen soll, dann die
+Interrupt-Maske auf Null und <i>nicht</i> auf Drei setzen, also z.B.
+MOVE #$2000,SR statt MOVE #$2300,SR. Das ATARI-Betriebssystem sorgt
+dann automatisch für das Umsetzen auf Maskenwert 3, während beim Mac
+die Maske auf 0 bleibt, sonst geht nämlich nix mehr.
+<br>&nbsp;
+</p></li>
+<li><p> <b>Hardware-Zugriffe</b>
+<br>Bevor man bestimmte Hardware-Register direkt programmieren will
+(z.B. den Centronics-Port zum Drucken), sollte man den <a href="/historical/de/cookie-mch/">_MCH</a> -Cookie
+prüfen. Ist sein Wert $FFFFFFFF (dez. -1), dann heißt das, daß
+<i>keine</i> ATARI-Hardware vorhanden ist (das PRG also z.B. auf dem
+Macintosh läuft) und deswegen auch erst gar nicht versucht werden
+sollte, auf die Hardware zuzugreifen, weil dort dann RAM sein könnte,
+was natürlich <i>nicht</i> durch solche Zugriffe verändert werden
+darf.
+<br>&nbsp;
+</p></li>
+<li><p> <b>Supervisor-Modus</b>
+<br>Seit den Multitasking-Betriebssystemen, wie MultiTOS und <a href="/historical/de/magic/">MagiC</a>,
+sollte kein Programm mehr den Supervisor-Stackpointer eigenmächtig
+umsetzen, z.B., um einen größeren Stack zu haben, weil sonst
+unabsehbare Abstürze passieren können (auf den PCI-Macs ist z.B. ein
+sehr großer Supervisor-Stack notwendig, mind. 8MB, u.U. aber auch
+24MB - dies kann nur das Betriebssystem wissen und korrekt
+installieren). <b>Wichtig:</b> Um in den Supervisor-Modus zu
+gelangen, <i>keinesfalls</i> die GEMDOS-Funktion <a href="/historical/de/super/">Super</a>() verwenden,
+sondern <a href="/historical/de/supexec/">Supexec</a>() aus dem <a href="/historical/de/xbios/">XBIOS</a>. Nur <a href="/historical/de/supexec/">Supexec</a>() kann sicherstellen,
+daß ein ausreichend großer Supervisor-Stack verwendet wird.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Querverweis:
+<br><a href="/historical/de/drei-wichtige-programmierregeln/">Programmier-Guidelines</a> &nbsp; <a href="/historical/de/style-guidelines/">Style-Guidelines</a> &nbsp; <a href="/historical/de/xbra-verfahren/">XBRA-Verfahren</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,140 @@
+<!--
+{
+  "title": "xFSL Returncodes",
+  "path": "protokol/xfsl.u",
+  "id": "xFSL_20Returncodes",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/die-xfsl-schnittstelle/",
+      "label": "Die xFSL–Schnittstelle"
+    },
+    {
+      "href": "/historical/de/die-fontflags/",
+      "label": "Die Fontflags"
+    },
+    {
+      "href": "/historical/de/die-pure-c-event-struktur/",
+      "label": "Die Pure-C-Event-Struktur"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Die xFSL–Schnittstelle",
+  "description": "xFSL Returncodes",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3700,
+  "parent": "die-xfsl-schnittstelle"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>Alle xFSL–Aufrufe liefern einheitliche Returncodes
+(Rückgabewerte) zurück. Dabei steht eine negative Zahl für einen
+Fehler, eine positive Zahl (oder Null) bedeutet Erfolg bzw. ein
+Ereignis.
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Name</td>
+  <td class="historical-align-right">Wert</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>xFS_PARERROR</td>
+  <td class="historical-align-right">-9</td>
+  <td>Parameterfehler, z.B. Aufruf nach Rev. 3</td>
+</tr>
+<tr>
+  <td>xFS_LOADERROR</td>
+  <td class="historical-align-right">-8</td>
+  <td>Fehler beim Nachladen des xFSL-Moduls</td>
+</tr>
+<tr>
+  <td>xFS_RES_<a href="/historical/de/bios-fehlermeldungen/#ERROR">ERROR</a></td>
+  <td class="historical-align-right">-7</td>
+  <td>Auflösung zu klein (mind. 640x400 Punkte)</td>
+</tr>
+<tr>
+  <td>xFS_NO_HANDLE</td>
+  <td class="historical-align-right">-6</td>
+  <td>Kein <a href="/historical/de/vdi/">VDI</a>-Handle frei</td>
+</tr>
+<tr>
+  <td>xFS_NO_WINDOW</td>
+  <td class="historical-align-right">-5</td>
+  <td>Kein Fenster(handle) frei</td>
+</tr>
+<tr>
+  <td>xFS_NO_FONTS</td>
+  <td class="historical-align-right">-4</td>
+  <td>Keine Fonts geladen</td>
+</tr>
+<tr>
+  <td>xFS_NO_FONTSIZE</td>
+  <td class="historical-align-right">-3</td>
+  <td>Fontgröße nicht identifizierbar</td>
+</tr>
+<tr>
+  <td>xFS_ACTIVE</td>
+  <td class="historical-align-right">-2</td>
+  <td>Fontselektor ist bereits aktiv</td>
+</tr>
+<tr>
+  <td>xFS_<a href="/historical/de/bios-fehlermeldungen/#ERROR">ERROR</a></td>
+  <td class="historical-align-right">-1</td>
+  <td>allgemeiner Fehler (Speichermangel o.ä.)</td>
+</tr>
+<tr>
+  <td>xFS_STOP</td>
+  <td class="historical-align-right">0</td>
+  <td>&lt;Abbruch&gt; gewählt</td>
+</tr>
+<tr>
+  <td>xFS_OK</td>
+  <td class="historical-align-right">1</td>
+  <td>&lt;Ok&gt; gewählt</td>
+</tr>
+<tr>
+  <td>xFS_HELP</td>
+  <td class="historical-align-right">2</td>
+  <td>Hilfe-Button angewählt</td>
+</tr>
+<tr>
+  <td>xFS_<a href="/historical/de/die-pure-c-event-struktur/#EVENT">EVENT</a></td>
+  <td class="historical-align-right">3</td>
+  <td><a href="/historical/de/aes/">AES</a>-Event aufgetreten</td>
+</tr>
+<tr>
+  <td>xFS_POPUP</td>
+  <td class="historical-align-right">4</td>
+  <td>Änderung am User-<a href="/historical/de/popup/">Popup</a></td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>Diese Werte wurden aufwärtskompatibel zum Fontselektor <a href="/historical/de/fontselektor-ubersicht/#UFSL">UFSL</a>
+gewählt (dieser kennt die Returncodes -4, -3, -2, -1, 0 und 1).
+</p>
+<p>Darüber hinaus können auch Gemdos-Fehlermeldungen (Werte
+kleiner oder gleich -32) auftreten, insbesondere kann
+<code><a href="/historical/de/xfsl-init/">xfsl_init</a></code> auch den Wert <code><a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a></code> (-32) liefern, wenn der
+Fontselektor den erweiterten Aufruf nicht unterstützt.
+</p>
+<p>Beim Aufruf <code><a href="/historical/de/xfsl-init/">xfsl_init</a></code> entsprechen positive
+Rückgabewerte dem Fensterhandle des Fontselektors (0 bedeutet, daß
+der Fontselektor als modaler Dialog geöffnet wurde).
+</p>
+<p>Es ist möglich, daß die Liste der Returncodes in Zukunft um
+weitere Fehler (Werte kleiner -9) oder Ereignisse (Werte größer 4)
+erweitert wird. Dies sollte beim Programmentwurf berücksichtigt
+werden: Bei unbekannten Fehlern sollte abgebrochen, unbekannte
+Ereignisse sollten ignoriert werden.
+</p>
+<!-- END_TOS.HYP -->
+</template>

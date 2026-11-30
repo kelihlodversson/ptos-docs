@@ -1,0 +1,79 @@
+<!--
+{
+  "title": "Die VDI–Workstation",
+  "path": "protokol/xfsl.u",
+  "id": "Die_20VDI_26ndash_3BWorkstation",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/der-erweiterte-aufruf/",
+      "label": "Der erweiterte Aufruf"
+    },
+    {
+      "href": "/historical/de/der-info-aufruf-xfsl-info/",
+      "label": "Der Info–Aufruf (xfsl_info)"
+    },
+    {
+      "href": "/historical/de/die-xfsl-par-struktur/",
+      "label": "Die xFSL_PAR-Struktur"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Der erweiterte Aufruf",
+  "description": "Die VDI–Workstation",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3694,
+  "parent": "der-erweiterte-aufruf"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>Bei den Aufrufen <code><a href="/historical/de/der-vereinfachte-aufruf-xfsl-input/#xfsl_input">xfsl_input</a></code> und <code><a href="/historical/de/xfsl-init/">xfsl_init</a></code> kann
+jeweils das Handle einer vom Aufrufer bereits geöffneten virtuellen
+<a href="/historical/de/vdi/">VDI</a>–Workstation übergeben werden. Davon, ob man tatsächlich
+ein Handle einer Workstation oder einfach eine Null übergibt, hängt
+das weitere Verhalten des Fontselektors ab:
+</p>
+<p>Übergibt man ein gültiges Handle, so wird der Fontselektor
+versuchen, den auf der entsprechenden Workstation gerade aktuellen
+Font zu ermitteln und diesen dann — sofern er zu den
+übergebenen Fontflags paßt — auch einstellen und zur Auswahl
+anbieten. Paßt der aktuelle Font nicht zu den Fontflags (wenn z.B.
+nur Vektorfonts angeboten werden sollen, der aktuelle Font aber ein
+Bitmapfont ist), so wird der Fontselektor einen Font aus den
+tatsächlich angebotenen auswählen und als aktuellen Font
+präsentieren.
+</p>
+<p>Wählt der Anwender nun einen Font aus und beendet den
+Fontselektor mit <q>OK</q>, so wird dieser Font auch gleich auf der
+übergebenen Workstation eingestellt, so daß das aufrufende Programm
+dies nicht mehr übernehmen muß.
+</p>
+<p>Dabei gilt es zu beachten, daß der Fontselektor ebenfalls eine
+eigene VDI–Workstation öffnet und diese intern und zur
+Auswahl der Fonts verwendet. U.a. wird er für diese Workstation auch
+<code><a href="/historical/de/vst-load-fonts/">vst_load_fonts</a>()</code> aufrufen (sofern ein GDOS installiert ist).
+Dies kann zu unerwarteten Resultaten führen, wenn auf der
+übergebenen Workstation noch kein <code><a href="/historical/de/vst-load-fonts/">vst_load_fonts</a>()</code> aufgerufen
+wurde und der Anwender im Fontselektor einen Font auswählt, der erst
+nach einem <code><a href="/historical/de/vst-load-fonts/">vst_load_fonts</a>()</code>–Aufruf zur Verfügung steht!
+</p>
+<br>
+<p>Statt eines Workstation–Handles kann man aber auch einfach
+eine Null übergeben. Der Fontselektor wird den aktuellen Font dann
+aus den übergebenen Parametern (beim <code><a href="/historical/de/der-vereinfachte-aufruf-xfsl-input/#xfsl_input">xfsl_input</a></code>–Aufruf)
+bzw. aus der <code><a href="/historical/de/die-xfsl-par-struktur/#xFSL_PAR">xFSL_PAR</a></code>–Struktur (beim
+<code><a href="/historical/de/xfsl-init/">xfsl_init</a></code>–Aufruf) ermitteln.
+</p>
+<p>Der ausgewählte Font wird dann (logischerweise) auch nur in den
+Parametern bzw. der <code><a href="/historical/de/die-xfsl-par-struktur/#xFSL_PAR">xFSL_PAR</a></code>–Struktur zurückgegeben und
+der Aufrufer muß ihn dann selbst einstellen.
+</p>
+<!-- END_TOS.HYP -->
+</template>

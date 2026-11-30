@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "Vsync",
+  "path": "xbios/bildscrm/vsync.ui",
+  "id": "Vsync",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/screen-functions/",
+      "label": "Screen functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-vsetsync/",
+      "label": "Bindings for VsetSync"
+    },
+    {
+      "href": "/historical/en/bindings-for-vsync/",
+      "label": "Bindings for Vsync"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Screen functions",
+  "description": "Hold process until next vertical sync signal.",
+  "prototype": "void Vsync( void );",
+  "operation": "Hold process until next vertical sync\nsignal.",
+  "function": true,
+  "order": 768,
+  "parent": "screen-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-vsync/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 37,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsync.ui -->
+»vertical sync« - Hold process until next vertical sync
+signal.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsync.ui -->
+37
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsync.ui -->
+The XBIOS routine Vsync holds up program execution until the
+next screen refresh (vertical blank interrupt). This makes it possible
+to synchronize screen operations with the operating system.
+<br>&nbsp;
+<br><b>Note:</b> For time-critical operations (scrolling) it is
+better to have recourse directly to the line counter in the Shifter.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsync.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsync.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsync.ui -->
+<a href="/historical/en/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsync.ui -->
+<a href="/historical/en/bindings-for-vsync/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsync.ui -->
+<br>&nbsp;
+<pre>move.w    #37,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

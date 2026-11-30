@@ -1,0 +1,144 @@
+<!--
+{
+  "title": "zerono",
+  "path": "xbios/startrac/zerono.ui",
+  "id": "zerono",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sound-routines/",
+      "label": "Sound routines"
+    },
+    {
+      "href": "/historical/en/bindings-for-peaksuch/",
+      "label": "Bindings for peaksuch"
+    },
+    {
+      "href": "/historical/en/bindings-for-zerono/",
+      "label": "Bindings for zerono"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Sound routines",
+  "description": "Zero value search in samplemem",
+  "prototype": "int32_t xbios ( 500, 302, int32_t anfmem, int32_t endmem,\nint16_t side, int16_t znvorweg );",
+  "operation": "Zero value search in samplemem",
+  "function": true,
+  "order": 1319,
+  "parent": "sound-routines",
+  "bindings": {
+    "href": "/historical/en/bindings-for-zerono/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#302"
+        },
+        {
+          "width": "L",
+          "operand": "anfmem"
+        },
+        {
+          "width": "L",
+          "operand": "endmem"
+        },
+        {
+          "width": "W",
+          "operand": "side"
+        },
+        {
+          "width": "W",
+          "operand": "znvorweg"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/zerono.ui -->
+»zerono« - Zero value search in samplemem
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/zerono.ui -->
+500, 302
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/zerono.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>anfmem</i></td>
+<td> Start address
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>endmem</i></td>
+<td> End address (first invalid value)
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>side</i></td>
+<td> Search direction (= 0 :forwards, &lt;&gt; 0 :backwards)
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>znvorweg</i></td>
+<td> What is this ???????????????????????????????????
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/zerono.ui -->
+Address of the found position
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/zerono.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/zerono.ui -->
+<a href="/historical/en/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/zerono.ui -->
+<a href="/historical/en/bindings-for-zerono/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/zerono.ui -->
+<br>&nbsp;
+<pre>move.w    znvorweg,-(sp)  ; Offset 14
+move.w    side,-(sp)      ; Offset 12
+move.l    endmem,-(sp)    ; Offset 8
+move.l    anfmem,-(sp)    ; Offset 4
+move.w    #302,-(sp)      ; Offset 2
+move.w    #500,-(sp)      ; Offset 0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       16(sp),sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

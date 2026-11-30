@@ -1,0 +1,145 @@
+<!--
+{
+  "title": "Bindings for pdlg_open",
+  "path": "gem/aes/pdlg_/pdlg_open.ui",
+  "id": "Bindings_20for_20pdlg_open",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/pdlg-open/",
+      "label": "pdlg_open"
+    },
+    {
+      "href": "/historical/en/pdlg-open/",
+      "label": "pdlg_open"
+    },
+    {
+      "href": "/historical/en/pdlg-remove-printers/",
+      "label": "pdlg_remove_printers"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "pdlg_open",
+  "description": "Bindings for pdlg_open",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2639,
+  "parent": "pdlg-open"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_open.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/historical/en/pdlg-open/">pdlg_open</a> ( <a href="/historical/en/prn-dialog/">PRN_DIALOG</a> *prn_dialog, <a href="/historical/en/prn-settings/">PRN_SETTINGS</a>
+*settings, int8_t *document_name, int16_t option_flags, int16_t x,
+int16_t y );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/pdlg-open/">pdlg_open</a> ( <a href="/historical/en/prn-dialog/">PRN_DIALOG</a> *prn_dialog,
+                    <a href="/historical/en/prn-settings/">PRN_SETTINGS</a> *settings,
+                    int8_t *document_name,
+                    int16_t option_flags,
+                    int16_t x, int16_t y)
+{
+   addr_in[0] = prn_dialog;
+   addr_in[1] = settings;
+   addr_in[2] = document_name;
+
+   int_in[0] = option_flags;
+   int_in[1] = x;
+   int_in[2] = y;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (202);
+
+   return ( int_out[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>202   # Function opcode</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>3     # Entry in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>1     # Entry in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>3     # Entry in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>0     # Entry in addr_out</td>
+</tr>
+<tr>
+  <td>addr_in</td>
+  <td>addr_in[0]</td>
+  <td>prn_dialog</td>
+</tr>
+<tr>
+  <td>addr_in+4</td>
+  <td>addr_in[1]</td>
+  <td>settings</td>
+</tr>
+<tr>
+  <td>addr_in+8</td>
+  <td>addr_in[2]</td>
+  <td>document_name</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>option_flags</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1]</td>
+  <td>x</td>
+</tr>
+<tr>
+  <td>int_in+4</td>
+  <td>int_in[2]</td>
+  <td>y</td>
+</tr>
+<tr>
+  <td>int_out</td>
+  <td>int_out[0]</td>
+  <td>Return value</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

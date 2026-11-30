@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "Bindings für ct60_rw_parameter",
+  "path": "xbios/ct60/rd_param.ui",
+  "id": "Bindings_20f_C3_BCr_20ct60_rw_parameter",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/ct60-rw-parameter/",
+      "label": "ct60_rw_parameter"
+    },
+    {
+      "href": "/historical/de/ct60-rw-parameter/",
+      "label": "ct60_rw_parameter"
+    },
+    {
+      "href": "/historical/de/ct60-vmalloc/",
+      "label": "ct60_vmalloc"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "ct60_rw_parameter",
+  "description": "Bindings für ct60_rw_parameter",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 840,
+  "parent": "ct60-rw-parameter"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rd_param.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/de/ct60-rw-parameter/">ct60_rw_parameter</a>( int16_t mode, int32_t type_param,
+int32_t value );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    value,-(sp)     ; Offset 8
+move.l    type_param,-(sp); Offset 4
+move.w    mode,-(sp)      ; Offset 2
+move.w    #$c60b,-(sp)    ; Offset 0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       12(sp),sp       ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

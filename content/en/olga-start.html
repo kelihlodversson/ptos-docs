@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "OLGA_START",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA_START",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/olga-protocol/",
+      "label": "OLGA protocol"
+    },
+    {
+      "href": "/historical/en/olga-renamelink/",
+      "label": "OLGA_RENAMELINK"
+    },
+    {
+      "href": "/historical/en/olga-start-response-to/",
+      "label": "OLGA_START, Response to"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "OLGA protocol",
+  "description": "Launch Server for a Client in parallel.",
+  "prototype": "",
+  "operation": "Launch Server for a Client in parallel.",
+  "function": false,
+  "order": 3589,
+  "parent": "olga-protocol"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »OLGA_START« - Launch <a href="/historical/en/olga-server/">Server</a> for a <a href="/historical/en/olga-client/">Client</a> in parallel.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Number:</td>
+<td> 0x1246
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> With this message a Client can start up a suitable Server.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>Word 0</td>
+  <td>Message number (0x1246)</td>
+</tr>
+<tr>
+  <td>Word 1</td>
+  <td>AES ID of the program</td>
+</tr>
+<tr>
+  <td>Word 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 3</td>
+  <td>One of the OLS values:</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0x0001 = <a href="/historical/en/ols-type/">OLS_TYPE</a></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0x0002 = <a href="/historical/en/ols-extension/">OLS_EXTENSION</a></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0x0003 = <a href="/historical/en/ols-name/">OLS_NAME</a></td>
+</tr>
+<tr>
+  <td>Word 4+5</td>
+  <td>Specification of program to be launched,</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>or program type (depending on WORD 3)</td>
+</tr>
+<tr>
+  <td>Word 6+7</td>
+  <td>Pointer to command line (actually only the</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>file to be loaded), or NULL</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> To launch the program, the configuration file
+'olga.inf' is evaluated (at OLS_TYPE and OLS_EXTENSION). The <a href="/historical/en/olga-server/">Server</a> found there
+is first looked for in memory, and if successful called with <a href="/historical/en/va-start/">VA_START</a>.
+Otherwise, in a multitasking environment such as MagiC or MultiTOS
+etc. it is launched in parallel with <a href="/historical/en/shel-write/">shel_write</a>.
+<br>&nbsp;
+<br>As confirmation one gets a simple <a href="/historical/en/olga-start-response-to/">reply</a>, as well as a further
+<a href="/historical/en/olga-start-response2-to/">message</a>, to make it easier to release the command line (if this was not
+NULL).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/olga-client/">OLGA-Client</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/historical/en/olga-closedoc/">OLGA_CLOSEDOC</a> &nbsp; <a href="/historical/en/olga-getinfo/">OLGA_GETINFO</a> &nbsp; <a href="/historical/en/olga-link/">OLGA_LINK</a> &nbsp; <a href="/historical/en/olga-linkbroken/">OLGA_LINKBROKEN</a> &nbsp;
+<a href="/historical/en/olga-linkrenamed/">OLGA_LINKRENAMED</a> &nbsp; <a href="/historical/en/olga-opendoc/">OLGA_OPENDOC</a> &nbsp; <a href="/historical/en/olga-renamelink/">OLGA_RENAMELINK</a> &nbsp; <a href="/historical/en/olga-updated/">OLGA_UPDATED</a> &nbsp;
+<a href="/historical/en/olga-unlink/">OLGA_UNLINK</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

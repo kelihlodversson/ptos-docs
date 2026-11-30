@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "Bindings for Ffstat64",
+  "path": "gemdos/file/ffstat64.ui",
+  "id": "Bindings_20for_20Ffstat64",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/ffstat64/",
+      "label": "Ffstat64"
+    },
+    {
+      "href": "/historical/en/ffstat64/",
+      "label": "Ffstat64"
+    },
+    {
+      "href": "/historical/en/fgetchar/",
+      "label": "Fgetchar"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Ffstat64",
+  "description": "Bindings for Ffstat64",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1464,
+  "parent": "ffstat64"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffstat64.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/en/ffstat64/">Ffstat64</a> ( int16_t fd, <a href="/historical/en/stat/">STAT</a> *stat );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       stat         ; Offset  4
+move.w    fd,-(sp)     ; Offset  2
+move.w    #349,-(sp)   ; Offset  0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+lea       8(sp),sp     ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

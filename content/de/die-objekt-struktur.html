@@ -1,0 +1,105 @@
+<!--
+{
+  "title": "Die Objekt-Struktur",
+  "path": "gem/aes/aes.u",
+  "id": "Die_20Objekt-Struktur",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/grundlagen-des-aes/",
+      "label": "Grundlagen des AES"
+    },
+    {
+      "href": "/historical/de/der-datenaustausch-uber-das-gem-klemmbrett/",
+      "label": "Der Datenaustausch über das GEM-Klemmbrett"
+    },
+    {
+      "href": "/historical/de/objektarten-des-aes/",
+      "label": "Objektarten des AES"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Grundlagen des AES",
+  "description": "Die Objekt-Struktur",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2548,
+  "parent": "grundlagen-des-aes"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/aes.u -->
+<p>Die Datenstruktur des Objektbaums ist zwar kein Baum im Sinne eines
+Binärbaums, besitzt jedoch innerhalb eines Zeigers die logischen
+Verkettungen eines Baums, mit Vorgängern und Nachfolgern. Die
+Spezifikation von Vorgängern und Nachfolgern wird durch Indizes auf
+ein Array vorgenommen.
+</p>
+<p>Die Baumstruktur der einzelnen Objekte kann man sich am
+leichtesten an Hand eines einfachen Beispiels veranschaulichen: Ein
+Menü setzt sich zunächst aus der Menüleiste zusammen. Diese
+enthält wiederum mehrere Titeltexte. Die Titeltexte sind also direkt
+in der Menüleiste enthalten, sie sind beide Nachfolger des Objekts
+'Menüleiste', bewegen sich also auf der selben hierarchischen Ebene.
+Das Objekt Menüleiste verweist mit <i>ob_head</i> auf den ersten
+Menütitel und mit <i>ob_tail</i> auf den letzten Menütitel. Im
+ersten Menütitel dient der Zeiger <i>ob_next</i> zur Adressierung
+des nächsten Menütitels. Die Verkettung weist also folgende Struktur
+auf:
+</p>
+<pre>      Menüleiste:
+   +---------+---------+--------+
+   | ob_head | ob_tail | ...    |
+   |    o    |    o    |        |
+   +----|----+----|----+--------+
+        |         +-------------------------+
+        V                                   V
+   +---------+---------+--------+       +---------+---------+--------+
+   | ...     | ob_next | ...    |  ...  | ...     | ...     | ...    |
+   |         |    o    |        |       |         |         |        |
+   +---------+----|----+--------+       +---------+---------+--------+
+      1.Menütitel |                         n-ter Menütitel
+                  +-----&gt; 2.Menütitel
+</pre>
+<p>Welche Aktionen mit einem Objekt durchgeführt werden dürfen,
+wird in <i>ob_flags</i> festgelegt. Der Zustand eines Objekts wird im
+Eintrag <i>ob_state</i> festgehalten. Der Eintrag <i>ob_type</i>
+legt den Objekttyp fest. Manche Objekte benötigen zur exakten
+Festlegung eine zusätzliche Datenstruktur, wie <a href="/historical/de/tedinfo/">TEDINFO</a> oder <a href="/historical/de/die-bit-block-struktur/#BITBLK">BITBLK</a>. In
+ob_spec wird dann ein Zeiger auf diese zusätzliche Struktur abgelegt.
+Zusammenfassend nochmals der Gesamtaufbau der <a href="/historical/de/datenstruktur/">Datenstruktur</a> für
+Objekte <a href="/historical/de/object/">OBJECT</a>:
+</p>
+<pre>         +-------------+
+         |  ob_next    |   <a href="/historical/de/index/">Index</a> für das nächste Objekt
+         +-------------+
+         |  ob_head    |   <a href="/historical/de/index/">Index</a> des ersten Kindes
+         +-------------+
+         |  ob_tail    |   <a href="/historical/de/index/">Index</a> des letzten Kindes
+         +-------------+
+         |  ob_type    |   Objektart
+         +-------------+
+         |  ob_flags   |   Manipulationsflags
+         +-------------+
+         |  ob_state   |   Objektstatus
+         +-------------+
+         |  ob_spec    |   siehe unter Objektart
+         +-------------+
+         |  ob_x       |   relative x-Koordiante zum Eltern-Objekt
+         +-------------+
+         |  ob_y       |   relative y-Koordinate zum Eltern-Objekt
+         +-------------+
+         |  ob_width   |   Breite des Objekts
+         +-------------+
+         |  ob_height  |   Höhe des Objekts
+         +-------------+
+</pre>
+<p>Querverweis: <a href="/historical/de/objektfarben-des-aes/">Objektfarben des AES</a> &nbsp; <a href="/historical/de/objektarten-des-aes/">Objektart</a> &nbsp; <a href="/historical/de/objektflags-des-aes/">Manipulationsflags</a> &nbsp; <a href="/historical/de/objektstati-des-aes/">Objektstatus</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

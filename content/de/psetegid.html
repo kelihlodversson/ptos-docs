@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "Psetegid",
+  "path": "gemdos/prozess/psetegid.ui",
+  "id": "Psetegid",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psetauid/",
+      "label": "Bindings für Psetauid"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psetegid/",
+      "label": "Bindings für Psetegid"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "sets the effective group id for the calling process.",
+  "prototype": "int32_t Psetegid ( int16_t egid );",
+  "operation": "sets the effective group id for the calling\nprocess.",
+  "function": true,
+  "order": 1577,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-psetegid/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 324,
+      "args": [
+        {
+          "width": "W",
+          "operand": "egid"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetegid.ui -->
+»Psetegid« - sets the effective group id for the calling
+process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetegid.ui -->
+324 (0x0144)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetegid.ui -->
+<i>egid</i> specifies the new effective group id for the
+calling process.
+<br>&nbsp;
+<br>Prior to MiNT version 1.12 this call contained a bug affecting
+its functionality. Setting effective group id needs root privileges.
+<br>&nbsp;
+<br>This call is often used by daemon processes to downgrade their
+privileges to user level.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetegid.ui -->
+Returns new egid on success or a negative <a href="/historical/de/gemdos/">GEMDOS</a> error code
+otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetegid.ui -->
+MiNT 1.11
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetegid.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetegid.ui -->
+<a href="/historical/de/bindings-fur-psetegid/">Binding</a> &nbsp; <a href="/historical/de/pseteuid/">Pseteuid</a> &nbsp; <a href="/historical/de/psetgid/">Psetgid</a> &nbsp; <a href="/historical/de/psetregid/">Psetregid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetegid.ui -->
+<br>&nbsp;
+<pre>move.w    egid,-(sp)   ; Offset 2
+move.w    #324,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

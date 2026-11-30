@@ -1,0 +1,62 @@
+<!--
+{
+  "title": "DRV_INFO",
+  "path": "gem/aes/structures/drv_info.ui",
+  "id": "DRV_INFO",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/aes-strukturen/",
+      "label": "AES-Strukturen"
+    },
+    {
+      "href": "/historical/de/drv-entry/",
+      "label": "DRV_ENTRY"
+    },
+    {
+      "href": "/historical/de/evnt/",
+      "label": "EVNT"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES-Strukturen",
+  "description": "DRV_INFO",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3136,
+  "parent": "aes-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/drv_info.ui -->
+<pre>typedef struct
+{
+   int32_t     magic;           /* 'pdnf'                           */
+   int32_t     length;          /* Strukturlänge                    */
+   int32_t     format;          /* Datenformat                      */
+   int32_t     reserved;        /* reserviert                       */
+   int16_t     driver_id;       /* Treibernummer fürs <a href="/historical/de/vdi/">VDI</a>           */
+   int16_t     driver_type;     /* Treibertyp                       */
+   int32_t     reserved1;       /* reserviert                       */
+   int32_t     reserved2;       /* reserviert                       */
+   int32_t     reserved3;       /* reserviert                       */
+   <a href="/historical/de/prn-entry/">PRN_ENTRY</a>   *printers;       /* zum Treiber gehörenden Drucker   */
+   <a href="/historical/de/dither-mode/">DITHER_MODE</a> *dither_modes;   /* unterstützte Rasterverfahren     */
+   int32_t     reserved4;       /* reserviert                       */
+   int32_t     reserved5;       /* reserviert                       */
+   int32_t     reserved6;       /* reserviert                       */
+   int32_t     reserved7;       /* reserviert                       */
+   int32_t     reserved8;       /* reserviert                       */
+   int32_t     reserved9;       /* reserviert                       */
+   int8_t      device[128];     /* Ausgabedatei des Druckertreibers */
+} DRV_INFO;
+</pre>
+<p>Querverweis: <a href="/historical/de/druckdialoge/">Druckdialoge</a> &nbsp; <a href="/historical/de/pdlg-add-printers/">pdlg_add_printers</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

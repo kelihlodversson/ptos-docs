@@ -1,0 +1,192 @@
+<!--
+{
+  "title": "fsel_boxinput",
+  "path": "gem/aes/fsel_/fsel_boxinput.ui",
+  "id": "fsel_boxinput",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dateiauswahl/",
+      "label": "Dateiauswahl"
+    },
+    {
+      "href": "/historical/de/dateiauswahl/",
+      "label": "Dateiauswahl"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fsel-boxinput/",
+      "label": "Bindings für fsel_boxinput"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Dateiauswahl",
+  "description": "selektiert Dateinamen.",
+  "prototype": "int16_t fsel_boxinput ( int16_t *global, int8_t *fs_einpath,\nint8_t *fs_einsel, int16_t *fs_eexbutton, int8_t *elabel,\nFSEL_CALLBACK callback );",
+  "operation": "selektiert Dateinamen.",
+  "function": true,
+  "order": 2608,
+  "parent": "dateiauswahl",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-fsel-boxinput/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_boxinput.ui -->
+»File Selection Extended Input« - selektiert Dateinamen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_boxinput.ui -->
+91
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_boxinput.ui -->
+Die Funktion stellt eine Dateiauswahlbox zur Verfügung, der
+auch ein Titel-String übergeben werden kann. Es handelt sich hierbei um
+eine erweiterte Version der <a href="/historical/de/dateiauswahl/">Dateiauswahl</a> BoxKite.
+<br>&nbsp;
+<br><b>Der Funktion werden folgende Parameter übergeben:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fs_einpath</td>
+<td> Name des Default-Zugriffspfades (absolut) mit angehängter
+Suchmaske. Enthält nach dem Aufruf den neuen Pfadnamen.
+</td></tr>
+
+<tr><td class="historical-nowrap">fs_einsel</td>
+<td> Name der Default-Datei. Enthält nach dem Aufruf den neuen
+Dateinamen.
+</td></tr>
+
+<tr><td class="historical-nowrap">fs_eexbutton</td>
+<td>
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>es wurde Abbruch gewählt</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>es wurde Ok gewählt</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">fs_elabel</td>
+<td> Titelzeile
+</td></tr>
+
+<tr><td class="historical-nowrap">callback</td>
+<td> Adresse einer Funktion, welche von BoxKite aufgerufen wird
+falls eine <a href="/historical/de/gem/">GEM</a>-<a href="/historical/de/glossary/#Message">Message</a> an die Hauptapplikation übergeben werden soll.
+<br>Es handelt sich dabei nicht nur um die <a href="/historical/de/glossary/#Message">Message</a> <a href="/historical/de/nachrichten/#WM_REDRAW">WM_REDRAW</a>. Sondern
+z.B. auch um <a href="/historical/de/nachrichten/#WM_MOVED">WM_MOVED</a>, da es immerhin Betriebssystemversionen gibt,
+die das Verschieben von hintenliegenden Fenstern ermöglichen. Messages,
+die implizit neue Fenster öffnen oder vorhandene nach oben bringen,
+sollten dagegen ignoriert oder aufgehoben und erst nach der Rückkehr
+aus dem Fileselector behandelt werden. <a href="/historical/de/nachrichten/#WM_TOPPED">WM_TOPPED</a>-Messages werden nicht
+an den <a href="/historical/de/glossary/#Message">Message</a>-Callback durchgereicht.
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> BoxKite stellt ab Version 2.00 auch die
+Funktionen der <a href="/historical/de/magic/">MagiC</a> 4 <a href="/historical/de/fileselektoren/">Dateiauswahl</a> zur Verfügung. Das Vorhandensein dieser
+Funktionen kann per <a href="/historical/de/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a> (Opcode 7) festgestellt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_boxinput.ui -->
+Der Rückgabewert der Funktion (0 = Fehler) sollte unbedingt
+beachtet werden, da z.B. bei Speichermangel kein Fileselektor mehr
+benutzt werden kann.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_boxinput.ui -->
+Wenn der BoxKite ab Version 1.71 installiert ist. Dazu kann der
+Cookie HBFS auf des vorhandensein geprüft werden. Allerdings ist
+dieser auch schon vor der Version 1.71 vorhanden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_boxinput.ui -->
+<a href="/historical/de/dateiauswahl/">Dateiauswahl</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_boxinput.ui -->
+<a href="/historical/de/bindings-fur-fsel-boxinput/">Binding</a> &nbsp; <a href="/historical/de/das-xfs-konzept-von-magic/">XFS-Konzept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fsel_/fsel_boxinput.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/fsel-boxinput/">fsel_boxinput</a> ( int16_t *global, int8_t *fs_einpath,
+                        int8_t *fs_einsel,
+                        int16_t *fs_eexbutton,
+                        int8_t *elabel,
+                        FSEL_CALLBACK callback )
+{
+  void *aespb[6], *addrin[6], *addrout[6];
+  int <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[5], <a href="/historical/de/vdi-bindings/#intin">intin</a>[16], <a href="/historical/de/vdi-bindings/#intout">intout</a>[7];
+
+  aespb[0] = <a href="/historical/de/vdi-bindings/#contrl">contrl</a>;
+  aespb[1] = global;
+  aespb[2] = <a href="/historical/de/vdi-bindings/#intin">intin</a>;
+  aespb[3] = <a href="/historical/de/vdi-bindings/#intout">intout</a>;
+  aespb[4] = addrin;
+  aespb[5] = addrout;
+
+  <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[0] = 91;
+  <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[1] = 0;
+  <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[2] = 2;
+  <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[3] = 4;
+  <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[4] = 0;
+
+   addr_in[0] = fs_einpath;
+   addr_in[1] = fs_einsel;
+   addr_in[2] = elabel;
+   addr_in[3] = callback;
+
+  _crystal((<a href="/historical/de/aespb/">AESPB</a> *)aespb);
+
+   *fs_eexbutton = int_out[1];
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

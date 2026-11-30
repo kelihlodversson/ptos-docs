@@ -1,0 +1,125 @@
+<!--
+{
+  "title": "setbuffer",
+  "path": "xbios/sound/setbuffe.ui",
+  "id": "setbuffer",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-locksnd/",
+      "label": "Bindings für locksnd"
+    },
+    {
+      "href": "/historical/de/bindings-fur-setbuffer/",
+      "label": "Bindings für setbuffer"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "Setzen des Aufnahme und Wiedergabepuffers",
+  "prototype": "int32_t setbuffer( int16_t reg, void *begaddr, void *endaddr );",
+  "operation": "Setzen des Aufnahme und Wiedergabepuffers",
+  "function": true,
+  "order": 1122,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-setbuffer/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 131,
+      "args": [
+        {
+          "width": "W",
+          "operand": "reg"
+        },
+        {
+          "width": "L",
+          "operand": "begaddr"
+        },
+        {
+          "width": "L",
+          "operand": "endaddr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+»setbuffer« - Setzen des Aufnahme und Wiedergabepuffers
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+131
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine setbuffer setzt den Puffer für die
+Wiedergabe- (<i>reg</i> = 0) bzw. Aufnahmedaten (<i>reg</i> = 1).
+Der Parameter <i>begaddr</i> zeigt auf den Anfang des Puffers und
+<i>endaddr</i> auf das letzte Byte + 1 des Puffers.
+<br>&nbsp;
+<br><b>Hinweis:</b> Der Speicher muß mit der Gemdos Funktion
+<a href="/historical/de/mxalloc/">Mxalloc</a>(size, 0) angefordert werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+Die Funktion liefert im positiven Fall den Wert 0 zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+Die Funktion ist nur auf Computern der Falcon-Serie verfügbar
+oder bei erweiterten XBiosroutinen (<a href="/historical/de/cookie-snd/">_SND</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+<a href="/historical/de/bindings-fur-setbuffer/">Binding</a> &nbsp; <a href="/historical/de/buffoper/">buffoper</a> &nbsp; <a href="/historical/de/buffptr/">buffptr</a> &nbsp; <a href="/historical/de/devconnect/">devconnect</a> &nbsp; <a href="/historical/de/dsptristate/">dsptristate</a> &nbsp; <a href="/historical/de/gpio/">gpio</a> &nbsp;
+<a href="/historical/de/locksnd/">locksnd</a> &nbsp; <a href="/historical/de/setinterrupt/">setinterrupt</a> &nbsp; <a href="/historical/de/setmontracks/">setmontracks</a> &nbsp; <a href="/historical/de/setmode/">setmode</a> &nbsp; <a href="/historical/de/settracks/">settracks</a> &nbsp;
+<a href="/historical/de/sndstatus/">sndstatus</a> &nbsp; <a href="/historical/de/soundcmd/">soundcmd</a> &nbsp; <a href="/historical/de/unlocksnd/">unlocksnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+<br>&nbsp;
+<pre>pea       endaddr      ; Offset 8
+pea       begaddr      ; Offset 4
+move.w    reg,-(sp)    ; Offset 2
+move.w    #131,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $C(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

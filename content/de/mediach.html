@@ -1,0 +1,156 @@
+<!--
+{
+  "title": "Mediach",
+  "path": "bios/function/mediach.u",
+  "id": "Mediach",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/das-bios/",
+      "label": "Das BIOS"
+    },
+    {
+      "href": "/historical/de/bindings-fur-kbshift/",
+      "label": "Bindings für Kbshift"
+    },
+    {
+      "href": "/historical/de/bindings-fur-mediach/",
+      "label": "Bindings für Mediach"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Das BIOS",
+  "description": "stellt fest ob der Datenträger gewechselt wurde.",
+  "prototype": "int32_t Mediach ( int16_t dev );",
+  "operation": "stellt fest ob der Datenträger gewechselt\nwurde.",
+  "function": true,
+  "order": 31,
+  "parent": "das-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-mediach/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 9,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dev"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+»media change« - stellt fest ob der Datenträger gewechselt
+wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Biosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+9
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+Die BIOS-Routine Mediach stellt fest, ob der Datenträger auf
+dem Gerät <i>dev</i> gewechselt wurde. Es gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td><i>dev</i></td>
+  <td>= 0</td>
+  <td>(Laufwerk-A)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>= 1</td>
+  <td>(Laufwerk-B)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>= 2</td>
+  <td>(Laufwerk-C, weitere Laufwerke analog)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Man sollte niemals davon ausgehen, daß ein
+Gerät nicht gewechselt werden kann (Wechselplatte, CD-ROM,
+Diskettenlaufwerk, ...). Die Erkennung eines Diskettenwechsels
+funktioniert i.a. nur dann zuverlässig, wenn die Diskette nicht
+schreibgeschützt ist. Außerdem sollte darauf geachtet werden, daß
+beim Formatieren einer Diskette unterschiedliche Seriennummern
+vergeben werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+Die Funktion liefert als Ergebnis einen Integer-Wert mit
+folgender Bedeutung:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Wert</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>Diskette wurde nicht gewechselt.</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>Diskette wurde vielleicht gewechselt.</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>Diskette wurde gewechselt.</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+In allen TOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+<a href="/historical/de/bindings-fur-mediach/">Binding</a> &nbsp; <a href="/historical/de/flopfmt/">Flopfmt</a> &nbsp; <a href="/historical/de/protobt/">Protobt</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+<br>&nbsp;
+<pre>move.w    dev,-(sp)    ; Offset 2
+move.w    #9,-(sp)     ; Offset 0
+trap      #13          ; <a href="/historical/de/bios/">BIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+Fehler%=Bios(9,W:dev%)
+<!-- END_TOS.HYP -->
+</template>

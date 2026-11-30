@@ -1,0 +1,65 @@
+<!--
+{
+  "title": "Memory-Treiber",
+  "path": "gem/vdi/vdi.u",
+  "id": "Memory-Treiber",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/gdos-treiber/",
+      "label": "GDOS-Treiber"
+    },
+    {
+      "href": "/historical/de/mindestfunktionsumfang-fur-kamera-treiber/",
+      "label": "Mindestfunktionsumfang für Kamera-Treiber"
+    },
+    {
+      "href": "/historical/de/metafile-treiber/",
+      "label": "Metafile-Treiber"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "GDOS-Treiber",
+  "description": "Memory-Treiber",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1861,
+  "parent": "gdos-treiber"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi.u -->
+<a id="GDOS-Treiber_2C_20Memory"></a>
+<a id="Treiber_2C_20Memory-"></a>
+<p>Ein Memory-Treiber ist im Prinzip ein Bildschirmtreiber, bei dem
+die Ausgaben nicht im Bildschirmspeicher, sondern in einem anderen
+Speicherbereich landen, und dort dann weiterverarbeitet werden
+können.
+</p>
+<p>Die z.Zt. verfügbaren Treiber unterstützen nur eine monochrome
+Bitmap, und besitzen eine logische Auflösung von 300dpi. Leider
+stimmt das Aspect-Ratio Verhältnis i.a. nicht mit der aktuellen
+Auflösung des Bildschirms überein, was zur Folge hat, daß Kreise
+beispielsweise als Ellipsen dargestellt werden.
+</p>
+<p>Die Auflösung der Bitmap kann per <a href="/historical/de/v-opnwk/">v_opnwk</a> gesetzt werden, indem
+in <a href="/historical/de/vdi-bindings/#ptsin">ptsin</a>[0..1] die Breite-1 bzw. Höhe-1 sowie in <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[1] der Wert 1
+geschrieben werden. Nach dem Aufruf der Funktion wird die Adresse der
+Bitmap in contrl[0..1] zurückgeliefert. Darüber hinaus ist es auch
+möglich, die Bitmap-Größe per <a href="/historical/de/vq-extnd/">vq_extnd</a> zu setzen. In diesem Fall
+ist es zusätzlich möglich, einen eigenen Buffer zu übergeben. Dazu
+setzt man contrl[3] auf den Wert 3 und übergibt in <a href="/historical/de/vdi-bindings/#intin">intin</a>[1..2] einen
+Zeiger auf den Buffer.
+</p>
+<p>Aufgrund der größeren Flexibilität sollte <a href="/historical/de/off-screen-bitmaps/">Off-Screen-Bitmaps</a>
+der Vorzug gegenüber Memory-Treibern gegeben werden.
+</p>
+<p>Querverweis: <a href="/historical/de/gdos-treiber/">GDOS-Treiber</a> &nbsp; <a href="/historical/de/der-aufbau-der-assign-sys-datei/">ASSIGN.SYS-Datei</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

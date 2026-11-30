@@ -1,0 +1,70 @@
+<!--
+{
+  "title": "Cookie, TALK",
+  "path": "bios/cookie/description/TALK.ui",
+  "id": "Cookie_2C_20TALK",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/cookie-and-xbra-list/",
+      "label": "Cookie and XBRA list"
+    },
+    {
+      "href": "/historical/en/cookie-t2gm/",
+      "label": "Cookie, T2GM"
+    },
+    {
+      "href": "/historical/en/cookie-tape/",
+      "label": "Cookie, TAPE"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Cookie and XBRA list",
+  "description": "Cookie, TALK",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 524,
+  "parent": "cookie-and-xbra-list"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/TALK.ui -->
+<p>MegaTalk
+</p>
+<p>Die Gadgets MegaTalk ist eine Karte für den Megabus und besitzt
+zwei serielle Schnittstellen. Sie sind kompatible mit den des
+Macintosh Puls und können vom Spectre 128/GCR genutzt werden. Im
+Atarimodus können sie als normale Schnittstellen genutzt werden.
+</p>
+<p>Der Cookie TALK zeigt auf folgenden Struktur:
+<br>
+</p>
+<pre>struct
+{
+  int16_t  version;     /* Driver version number in <a href="/historical/en/tos/">TOS</a> format (0x0100 = 1.0) */
+  int32_t *p_txbint;    /* Pointer Port B transmit interrupt handler    */
+  int32_t *p_exbint;    /* Pointer Port B ext/status interrupt handler  */
+  int32_t *p_rxbint;    /* Pointer Port B receive interrupt handler     */
+  int32_t *p_specb;     /* Pointer Port B special interrupt handler     */
+  int32_t *p_txaint;    /* Pointer Port A transmit interrupt handler    */
+  int32_t *p_exaint;    /* Pointer Port A ext/status interrupt handler  */
+  int32_t *p_rxaint;    /* Pointer Port A receive interrupt handler     */
+  int32_t *p_speca;     /* Pointer Port A special interrupt handler     */
+  int32_t *p_ahighin;   /* Pointer Port A high speed input routine      */
+  int32_t *p_bhighin;   /* Pointer Port B high speed input routine      */
+  int32_t *p_ahighout;  /* Pointer Port A high speed output routine     */
+  int32_t *p_bhighout;  /* Pointer Port B high speed output routine     */
+  int32_t  highbuf;     /* High speed I/O buffer address                */
+  int16_t  highlen;     /* High speed I/O buffer lenght                 */
+  int8_t   ack;         /* Optional transmitter ACK Byte                */
+  int8_t   res;         /* Unused/reserved                              */
+  int32_t  p_baudrate;  /* Pointer to baud rate table                   */
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

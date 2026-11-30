@@ -1,0 +1,147 @@
+<!--
+{
+  "title": "mon_type",
+  "path": "xbios/bildscrm/mon_type.ui",
+  "id": "mon_type",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bildschirmfunktionen/",
+      "label": "Bildschirmfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-logbase/",
+      "label": "Bindings für Logbase"
+    },
+    {
+      "href": "/historical/de/bindings-fur-mon-type/",
+      "label": "Bindings für mon_type"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Bildschirmfunktionen",
+  "description": "Typ des Monitors ermitteln",
+  "prototype": "int16_t mon_type( void );",
+  "operation": "Typ des Monitors ermitteln",
+  "function": true,
+  "order": 740,
+  "parent": "bildschirmfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-mon-type/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 89,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+»mon_type« - Typ des Monitors ermitteln
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+89
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+Die XBIOS-Funktion mon_type ermittelt den angeschlossenen
+Monitortyp anhand von Pin 18(M1) und 19(M0) des Video-Ports. Ein 0-Bit
+bedeutet Masse am entsprechenden Pin, 1-Bit bedeutet keine Verbindung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+Die Funktion liefert den angeschlossenen Monitortyp zurück.
+Dabei gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Wert</td>
+  <td>Bedeutung</td>
+  <td>Pin</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>ST-Monochrommonitor</td>
+  <td>M1:0 M0:0</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>ST-Farbmonitor</td>
+  <td>M1:0 M0:1</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>VGA-Monitor</td>
+  <td>M1:1 M0:0</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>TV-Gerät</td>
+  <td>M1:1 M0:1</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>LCD</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td>DVI</td>
+  <td>&nbsp;</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Die Werte vier und fünf sind nur verfügbar mit dem ct60 und
+Radeon Treiber.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+Die Funktion ist nur auf Computern der Falcon-Serie verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+<a href="/historical/de/bildschirmfunktionen/">Bildschirmfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+<a href="/historical/de/bindings-fur-mon-type/">Binding</a> &nbsp; <a href="/historical/de/vsetsync/">VsetSync</a> &nbsp; <a href="/historical/de/vsetmode/">VsetMode</a> &nbsp; <a href="/historical/de/vgetsize/">VgetSize</a> &nbsp; <a href="/historical/de/vgetrgb/">VgetRGB</a> &nbsp; <a href="/historical/de/vsetrgb/">VsetRGB</a> &nbsp;
+<a href="/historical/de/vsetmask/">VsetMask</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+<br>&nbsp;
+<pre>move.w    #89,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

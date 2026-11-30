@@ -1,0 +1,148 @@
+<!--
+{
+  "title": "Die Programmflags",
+  "path": "gemdos/gemdos.u",
+  "id": "Die_20Programmflags",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/das-programmformat/",
+      "label": "Das Programmformat"
+    },
+    {
+      "href": "/historical/de/das-programmformat/",
+      "label": "Das Programmformat"
+    },
+    {
+      "href": "/historical/de/programmstart-und-tpa/",
+      "label": "Programmstart und TPA"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Das Programmformat",
+  "description": "Die Programmflags",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1428,
+  "parent": "das-programmformat"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/gemdos.u -->
+<a id="Flags_20eines_20Programms"></a>
+<a id="ph_prgflags"></a>
+<p>Bei den Programmflags handelt es sich um einen Bitvektor
+innerhalb des Programmheaders, der wie folgt aufgebaut ist:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bits</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;0</td>
+<td> <b><a href="/historical/de/die-zusatzprogramme-fur-magic/#Fastload">Fastload</a>-Flag</b>. Wenn dieses Bit gesetzt ist, wird der
+Heap nicht gelöscht, sondern lediglich das BSS-Segment
+vorinitialisiert.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;1</td>
+<td> Wenn dieses Bit gesetzt ist, darf das Programm in das schnelle
+Alternate-RAM geladen werden.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;2</td>
+<td> Wenn dieses Bit gesetzt ist, dürfen Speicheranforderungen per
+<a href="/historical/de/malloc/">Malloc</a> aus dem Alternate-RAM bedient werden.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;3</td>
+<td> reserviert, sollte Null sein.
+<br>Wird für die <a href="/historical/de/wie-schreibe-ich-eine-shared-libraries/">Shared Library</a> benutzt.
+<a id="Memory-Protection"></a>
+<a id="Protection_2C_20Memory-"></a>
+<a id="Speicherschutz_2C_20Modi_20beim"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;4-7</td>
+<td> <b>Speicherschutz-Modus</b>
+<a id="Speicherschutz_2C_20Privat-"></a>
+<a id="Memory-Protection_2C_20Private-"></a>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 = Privat:</td>
+<td>
+<br>Nur der Prozess selbst, und das Betriebssystem kann auf den
+Speicher zugreifen.
+<a id="Speicherschutz_2C_20Global-"></a>
+<a id="Memory-Protection_2C_20Global-"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">1 = Global:</td>
+<td>
+<br>Der Speicher ist völlig ungeschützt, und daher kann von allen
+Programmen auf diesen zugegriffen werden.
+<a id="Speicherschutz_2C_20Super-"></a>
+<a id="Memory-Protection_2C_20Super-"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">2 = Super;</td>
+<td>
+<br>Auf den Speicher kann von allen Prozessen zugegriffen werden, die
+im Supervisor-Modus arbeiten.
+<a id="Speicherschutz_2C_20nur_20lesbar"></a>
+<a id="Memory-Protection_2C_20nur_20lesbar"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">3 = Nur lesbar;</td>
+<td>
+<br>Jeder Prozess kann aus dem Speicher lesen; das Schreiben ist
+jedoch nur dem Prozess selbst, sowie dem Betriebssystem erlaubt.
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">8-11</td>
+<td> reserviert, sollte Null sein.
+<a id="Shared-Text"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;12</td>
+<td> <b>Shared-Text</b>. Wenn dieses Bit gesetzt ist, darf das
+Text-Segment des Programms <i>geshared</i> werden. Wenn ein
+derartiges Programm beispielsweise 3-mal gestartet wird, dann
+existieren 3 verschiedene DATA- und BSS-Segmente, aber nur ein
+gemeinsames Text-Segment. <b>Achtung:</b> Das Bit sollte nur gesetzt
+werden, wenn das Programm keine absoluten Zugriffe auf das DATA- oder
+BSS-Segment durchführt.
+</td></tr>
+
+<tr><td class="historical-nowrap">13-27</td>
+<td> reserviert, sollte Null sein.
+<a id="TPA-Gr_C3_B6_C3_9Fenfeld"></a>
+<a id="Gr_C3_B6_C3_9Fenfeld_20der_20TPA"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">28-31</td>
+<td> <b>TPA-Größenfeld</b>. Hier kann in Schritten zu 128 Kbyte
+festgelegt werden, wieviel Speicher aus dem Alternate-RAM dem Programm
+maximal zugeteilt werden soll, wenn der Rechner über mehr ST-RAM als
+Alternate-RAM verfügt. Die 16 möglichen Werte stehen für Angaben
+zwischen 128 Kbyte und 2MByte.
+
+</td></tr>
+</tbody></table></div>
+
+<p>Querverweis: <a href="/historical/de/das-programmformat/#GEMDOS_2C_20Programmformat_20unter">Programmheader</a> &nbsp; <a href="/historical/de/programmstart-und-tpa/">Programmstart und TPA</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

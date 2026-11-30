@@ -1,0 +1,162 @@
+<!--
+{
+  "title": "Metaioctl",
+  "path": "xbios/laufwerk/metaioct.ui",
+  "id": "Metaioctl",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/drive-functions/",
+      "label": "Drive functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-metainit/",
+      "label": "Bindings for Metainit"
+    },
+    {
+      "href": "/historical/en/bindings-for-metaioctl/",
+      "label": "Bindings for Metaioctl"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Drive functions",
+  "description": "Send GEMDOS opcodes to a MetaDOS device.",
+  "prototype": "int32_t Metaioctl( int16_t drive, int32_t magic, int16_t\nopcode, void *buffer );",
+  "operation": "Send GEMDOS opcodes to a MetaDOS device.",
+  "function": true,
+  "order": 963,
+  "parent": "drive-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-metaioctl/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 55,
+      "args": [
+        {
+          "width": "W",
+          "operand": "drive"
+        },
+        {
+          "width": "L",
+          "operand": "magic"
+        },
+        {
+          "width": "W",
+          "operand": "opcode"
+        },
+        {
+          "width": "L",
+          "operand": "buffer"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaioct.ui -->
+»Metaioctl« - <a href="/historical/en/powerdos/#Send">Send</a> GEMDOS opcodes to a <a href="/historical/en/metados/">MetaDOS</a> device.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaioct.ui -->
+55
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaioct.ui -->
+The function permits opcodes of the GEMDOS routines Dcntl or
+Fcntl to be sent to a <a href="/historical/en/metados/">MetaDOS</a> device. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>drive</td>
+  <td>Desired drive</td>
+</tr>
+<tr>
+  <td>magic</td>
+  <td>Must have the value 'FCTL'</td>
+</tr>
+<tr>
+  <td>opcode</td>
+  <td>Opcode to be sent</td>
+</tr>
+<tr>
+  <td>buffer</td>
+  <td>Depends on opcode</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> The <a href="/historical/en/fcntl/#Fcntl_2C_20CD-ROM_20commands_20for">list of CD-ROM commands</a> is an itemization of all known opcodes
+that may occur when working with CD-ROMs.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaioct.ui -->
+The function returns the following values in case of error:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EINVFN">EINVFN</a>:</td>
+<td> The specified opcode is not supported.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/bios-error-messages/#EUNCMD">EUNCMD</a>:</td>
+<td> The function itself (!) is not supported.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaioct.ui -->
+This function is only available when <a href="/historical/en/metados/">MetaDOS</a> has been installed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaioct.ui -->
+<a href="/historical/en/drive-functions/">Drive functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaioct.ui -->
+<a href="/historical/en/bindings-for-metaioctl/">Binding</a> &nbsp; <a href="/historical/en/dcntl/">Dcntl</a> &nbsp; <a href="/historical/en/fcntl/">Fcntl</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaioct.ui -->
+<br>&nbsp;
+<pre>pea       buffer       ; Offset 10
+move.w    opcode,-(sp) ; Offset  8
+move.l    magic,-(sp)  ; Offset  4
+move.w    drive,-(sp)  ; Offset  2
+move.w    #55,-(sp)    ; Offset  0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $E(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

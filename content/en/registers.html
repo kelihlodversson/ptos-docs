@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "Registers",
+  "path": "xbios/dhs/register.ui",
+  "id": "Registers",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/hatari-dhs-xbios-extension/",
+      "label": "Hatari DHS XBIOS extension"
+    },
+    {
+      "href": "/historical/en/bindings-for-hatarioption/",
+      "label": "Bindings for HatariOption"
+    },
+    {
+      "href": "/historical/en/bindings-for-registers/",
+      "label": "Bindings for Registers"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Hatari DHS XBIOS extension",
+  "description": "Dump all registers to console.",
+  "prototype": "See Bindings for Registers",
+  "operation": "Dump all registers to console.",
+  "function": true,
+  "order": 934,
+  "parent": "hatari-dhs-xbios-extension",
+  "bindings": {
+    "href": "/historical/en/bindings-for-registers/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 250,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/register.ui -->
+»Dump Registers« - Dump all registers to console.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/register.ui -->
+250 (0x00fa)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/register.ui -->
+Dump all registers to console.
+<br>&nbsp;
+<br>Hatari can dump the CPU data+address registers to the console.
+This is useful for debugging.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/register.ui -->
+None.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/register.ui -->
+Hatari for Mac OS X with specific patches by DHS.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/register.ui -->
+<a href="/historical/en/hatari-dhs-xbios-extension/">Hatari DHS XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/register.ui -->
+<a href="/historical/en/bindings-for-registers/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/register.ui -->
+<br>&nbsp;
+<pre>move.w    #250,-(sp)      ; Offset 0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #2,sp           ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

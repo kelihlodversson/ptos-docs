@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "wdlg_redraw",
+  "path": "gem/aes/wdlg_/wdlg_redraw.ui",
+  "id": "wdlg_redraw",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/window-dialogs/",
+      "label": "Window-dialogs"
+    },
+    {
+      "href": "/historical/en/bindings-for-wdlg-open/",
+      "label": "Bindings for wdlg_open"
+    },
+    {
+      "href": "/historical/en/bindings-for-wdlg-redraw/",
+      "label": "Bindings for wdlg_redraw"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Window-dialogs",
+  "description": "Draw an object in a window-dialog.",
+  "prototype": "void wdlg_redraw ( DIALOG *dialog, GRECT *rect, int16_t obj,\nint16_t depth );",
+  "operation": "Draw an object in a window-dialog.",
+  "function": true,
+  "order": 2741,
+  "parent": "window-dialogs",
+  "bindings": {
+    "href": "/historical/en/bindings-for-wdlg-redraw/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+»Window-dialog redraw« - Draw an object in a window-dialog.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+167
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+The call wdlg_redraw draws an object in a window-dialog while
+respecting the rectangle list of the window. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>dialog</i></td>
+  <td>Pointer to the dialog structure</td>
+</tr>
+<tr>
+  <td><i>rect</i></td>
+  <td>Pointer to the bounding <a href="/historical/en/grect/">GRECT</a></td>
+</tr>
+<tr>
+  <td><i>obj</i></td>
+  <td><a href="/historical/en/index/">Index</a> of the start object</td>
+</tr>
+<tr>
+  <td><i>depth</i></td>
+  <td><a href="/historical/en/index/">Index</a> of the plane/depth</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> If one wants to draw an object within the dialog
+then one should always use wdlg_redraw and not <a href="/historical/en/objc-draw/">objc_draw</a>. Before
+calling wdlg_redraw, just as before and after objc_draw, a <a href="/historical/en/wind-update/">wind_update</a>
+call is necessary.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+<a href="/historical/en/window-dialogs/">Window-dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+<a href="/historical/en/bindings-for-wdlg-redraw/">Binding</a> &nbsp; <a href="/historical/en/objc-draw/">objc_draw</a> &nbsp; <a href="/historical/en/messages/#WM_REDRAW">WM_REDRAW</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+<br>&nbsp;
+<pre>void <a href="/historical/en/wdlg-redraw/">wdlg_redraw</a> ( <a href="/historical/en/dialog/">DIALOG</a> *dialog, <a href="/historical/en/grect/">GRECT</a> *rect, int16_t obj,
+                   int16_t depth )
+{
+   addr_in[0] = dialog;
+   addr_in[1] = rect;
+
+   int_in[0] = obj;
+   int_in[1] = depth;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (167);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,127 @@
+<!--
+{
+  "title": "A simple xFSL call",
+  "path": "protokol/xfsl.u",
+  "id": "A_20simple_20xFSL_20call",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xfsl-tips-and-notes/",
+      "label": "xFSL tips and notes"
+    },
+    {
+      "href": "/historical/en/xfsl-tips-and-notes/",
+      "label": "xFSL tips and notes"
+    },
+    {
+      "href": "/historical/en/xfsl-questions-and-answers/",
+      "label": "xFSL Questions and Answers"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "xFSL tips and notes",
+  "description": "A simple xFSL call",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3730,
+  "parent": "xfsl-tips-and-notes"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>In view of the multitude of parameters and setting options, the
+following note seems appropriate:
+</p>
+<div>
+<b>Don't panic!</b>
+</div>
+<p>An xFSL call is simpler than it appears at first. In particular
+one can adopt here the strategy of 'step-by-step refinement', since
+one can set (almost) all parameters to zero at first.
+</p>
+<p>A possible simple xFSL call can look like this, for instance:
+</p>
+<blockquote>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;<a href="/historical/en/aes-bindings/#aes">aes</a>.h&gt;
+#include &lt;<a href="/historical/en/vdi-bindings/#vdi">vdi</a>.h&gt;
+#include &lt;xfsl.h&gt;
+
+void call_xfsl (void)
+{
+  int xhandle, xret;
+  <a href="/historical/en/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a> xpar;
+  <a href="/historical/en/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a> pfont;
+  xFSL *xfsl;
+
+  memset (&amp;xpar, 0, sizeof (<a href="/historical/en/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a>));
+  memset (&amp;pfont, 0, sizeof (<a href="/historical/en/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a>));
+
+  xpar.par_size = sizeof (<a href="/historical/en/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a>);
+  xpar.pfi_size = sizeof (<a href="/historical/en/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a>);
+  xpar.font = &amp;pfont;
+  xpar.font-&gt;fontcol = BLACK;
+
+  if (get_cookie ('xFSL', &amp;xfsl))
+  {
+    xhandle = xfsl-&gt;<a href="/historical/en/xfsl-init/">xfsl_init</a> (0, &amp;xpar);
+    if (xhandle &gt;= 0)
+    {
+     do
+       xret = xfsl-&gt;<a href="/historical/en/xfsl-event/">xfsl_event</a> (xhandle, 0L);
+     while (xret &gt; xFS_OK);
+     xfsl-&gt;<a href="/historical/en/xfsl-exit/">xfsl_exit</a> (xhandle);
+     if (xret == xFS_STOP)
+       printf ("Cancel\n");
+     else if (xret == xFS_OK)
+       printf ("Font with ID %d selected\n", xpar.font-&gt;fontid);
+     else if (xret &lt; 0)
+       printf ("Error %d\n", xret);
+   }
+   else
+     printf ("Error %d\n", xhandle);
+  }
+  else
+    printf ("Cookie not found!\n");
+}
+</pre>
+</blockquote>
+<p>With the two memset calls all elements of the structures
+<a href="/historical/en/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a> and <a href="/historical/en/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a> are set to zero. Subsequently some absolutely
+necessary values are entered:
+</p>
+<ul>
+<li><p> The size of the two structures <a href="/historical/en/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a> and <a href="/historical/en/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a>
+<br>&nbsp;
+</p></li>
+<li><p> The address of the <a href="/historical/en/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a> structure is entered in the
+<a href="/historical/en/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a> structure
+<br>&nbsp;
+</p></li>
+<li><p> The font colour is set to black (one could also omit this, but
+normally one wants to write in black type on a white background)
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>MNo further preparation is required, and now the actual call
+follows. First the <a href="/historical/en/the-xfsl-cookie/#xFSL_20cookie">xFSL cookie</a> is searched for and on success the
+font-selector will be initialized by passing the <a href="/historical/en/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a> structure.
+If this call was successful (<i>xhandle</i> is greater or equal to
+zero), then the font-selector is already on the screen. In the main
+loop one now waits until the font-selector is terminated either with
+xFS_STOP or xFS_OK by the user, or until an error occurs (other
+positive return values are simply ignored here). With the call of
+<a href="/historical/en/xfsl-exit/">xfsl_exit</a> the font-selector is removed from the screen once more and
+subsequently the return value is evaluated.
+</p>
+<p>That wasn't too complicated, was it? From here on you can now
+continue experimenting with various parameters and flags.
+</p>
+<!-- END_TOS.HYP -->
+</template>

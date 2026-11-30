@@ -1,0 +1,85 @@
+<!--
+{
+  "title": "The PMMU functions-handler",
+  "path": "anhang/anhang/pmmu.u",
+  "id": "The_20PMMU_20functions-handler",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/contents/#UDOTOC",
+      "label": "Contents"
+    },
+    {
+      "href": "/historical/en/declaration-of-sources/",
+      "label": "Declaration of sources"
+    },
+    {
+      "href": "/historical/en/clearpagemode/",
+      "label": "ClearPageMode"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "tos.hyp",
+  "description": "The PMMU functions-handler",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3912
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/pmmu.u -->
+<p>The <b>P</b>aged <b>M</b>emory <b>M</b>anagement <b>U</b>nit
+functions-handler can be reached via the <a href="/historical/en/cookie-pmmu/">PMMU-Cookie</a>, and is created by
+programs such as <i>Outside</i> or <i>VRAM</i> that can swap blocks
+of memory to and from a hard drive when insufficient RAM is available
+for a given task. These memory blocks will then lie in so-called
+'virtual RAM' divided into 'pages' on the drive.
+</p>
+<p>The handler can only be called in supervisor-mode, and works via
+a function number that is stored in data register d0. Possible return
+values will be found in this register as well. Other processor
+registers are not altered.
+</p>
+<p>The following functions are available at present:
+</p>
+<ul>
+<li> <a href="/historical/en/clearpagemode/">ClearPageMode</a>
+</li>
+<li> <a href="/historical/en/gethdv-inuse/">GetHdv_inuse</a>
+</li>
+<li> <a href="/historical/en/getpagesize/">GetPageSize</a>
+</li>
+<li> <a href="/historical/en/pmem-size/">pmem_size</a>
+</li>
+<li> <a href="/historical/en/pmmuversion/">PMMUversion</a>
+</li>
+<li> <a href="/historical/en/setpagemode/">SetPageMode</a>
+</li>
+<li> <a href="/historical/en/vmem-size/">vmem_size</a>
+</li>
+</ul>
+
+<p><b>Important note:</b> These functions only have meaning for a
+few programs in the region of system software, an have <i>no
+place</i> in user programs.
+</p>
+<p>See also: <a href="/historical/en/super/">Super</a> &nbsp; <a href="/historical/en/supexec/">Supexec</a>
+</p>
+<ul>
+	<li> F.1 <a href="/historical/en/clearpagemode/">ClearPageMode</a>
+	</li><li> F.2 <a href="/historical/en/gethdv-inuse/">GetHdv_inuse</a>
+	</li><li> F.3 <a href="/historical/en/getpagesize/">GetPageSize</a>
+	</li><li> F.4 <a href="/historical/en/pmem-size/">pmem_size</a>
+	</li><li> F.5 <a href="/historical/en/pmmuversion/">PMMUversion</a>
+	</li><li> F.6 <a href="/historical/en/setpagemode/">SetPageMode</a>
+	</li><li> F.7 <a href="/historical/en/vmem-size/">vmem_size</a>
+</li>
+</ul>
+<br>
+<!-- END_TOS.HYP -->
+</template>

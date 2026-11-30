@@ -1,0 +1,60 @@
+<!--
+{
+  "title": "Bindings for Fsetdta",
+  "path": "gemdos/file/fsetdta.ui",
+  "id": "Bindings_20for_20Fsetdta",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/fsetdta/",
+      "label": "Fsetdta"
+    },
+    {
+      "href": "/historical/en/fsetdta/",
+      "label": "Fsetdta"
+    },
+    {
+      "href": "/historical/en/fsfirst/",
+      "label": "Fsfirst"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Fsetdta",
+  "description": "Bindings for Fsetdta",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1500,
+  "parent": "fsetdta"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsetdta.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/historical/en/fsetdta/">Fsetdta</a> ( <a href="/historical/en/dta/">DTA</a> *buf );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       buf          ; Offset 2
+move.w    #26,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap">GFA-Basic</td>
+<td> Fehler%=Gemdos(&amp;H1A,L:buf%)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

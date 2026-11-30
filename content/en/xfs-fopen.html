@@ -1,0 +1,162 @@
+<!--
+{
+  "title": "xfs_fopen",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "xfs_fopen",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-make-up-of-an-xfs/",
+      "label": "The make-up of an XFS"
+    },
+    {
+      "href": "/historical/en/xfs-flags/",
+      "label": "xfs_flags"
+    },
+    {
+      "href": "/historical/en/xfs-freedd/",
+      "label": "xfs_freeDD"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The make-up of an XFS",
+  "description": "Open or create a file.",
+  "prototype": "",
+  "operation": "Open or create a file.",
+  "function": false,
+  "order": 3314,
+  "parent": "the-make-up-of-an-xfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »xfs_fopen« - Open or create a file.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/historical/en/the-directory-descriptor-dd/">DD</a> *
+</td></tr>
+
+<tr><td class="historical-nowrap">a1 =</td>
+<td> char *name (for opening)
+</td></tr>
+
+<tr><td class="historical-nowrap">d0 =</td>
+<td> int omode (fürs Öffnen)
+</td></tr>
+
+<tr><td class="historical-nowrap">d1 =</td>
+<td> int attrib (for creating)
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; d0 =</td>
+<td> <a href="/historical/en/the-file-descriptor-fd/">FD</a> * <u>or</u> error-code
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; a0 =</td>
+<td> SYMLINK *
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> xfs_fopen is used by the functions <a href="/historical/en/fopen/">Fopen</a> and <a href="/historical/en/fcreate/">Fcreate</a>. The
+open-mode in the lower-value byte is different to MiNT, because the
+MiNT modes are unfavourable for the implementation of inquiries. When
+calling Fopen via TRAP #1, the MiNT modes are converted by the kernel
+to the internal modes.
+<br>&nbsp;
+<br>These are the internal modes which have to be handled by the
+<a href="/historical/en/magic-s-xfs-concept/">XFS</a> driver (NOINHERIT is <i>not</i> supported, because according
+to TOS convention only the handles 0..5 are inherited). Otherwise
+the high byte corresponds to the MiNT conventions:
+<br>&nbsp;
+<pre>OM_RPERM   EQU  1   // File is opened for reading
+OM_WPERM   EQU  2   // File is opened for writing
+OM_EXEC    EQU  4   // File is opened for execution
+OM_APPEND  EQU  8   // Write accesses at end (kernel!)
+OM_RDENY   EQU  16  // Others may not read at same time
+OM_WDENY   EQU  32  // Others may not write at same time
+OM_NOCHECK EQU  64  // No check by the kernel
+</pre>
+<br>The bit OM_APPEND is taken note of by the kernel at a <a href="/historical/en/fwrite/">Fwrite</a>
+call automatically; the kernel performs an <a href="/historical/en/fseek/">Fseek</a> before every write
+access.
+<br>&nbsp;
+<br>OM_NOCHECK is set by the kernel if a file is opened or
+redirected (<a href="/historical/en/fforce/">Fforce</a>) as a device, i.e. as handle -1, -2, -3 or -4. If
+this bit is set, then the <a href="/historical/en/magic-s-xfs-concept/">XFS</a> should not perform a check for
+multiple opening of the file (see also below for <a href="/historical/en/fd-mode/">fd_mode</a>), but leave
+this to the device driver.
+<br>&nbsp;
+<br>Here are the bits, which are used as in MiNT:
+<br>&nbsp;
+<pre>O_CREAT EQU  $200 // Create file, if it doesn't exist
+O_TRUNC EQU  $400 // Clear file, if it exists
+O_EXCL  EQU  $800 // Don't open file, if it exists
+</pre>
+<br>The kernel performs Fcreate as Fopen (O_CREAT +O_RDWR +
+O_TRUNC). O_COMPAT (i.e. specify only the TOS mode 0, 1 or 2), is
+in MagiC always equivalent to O_WDENY.
+<br>&nbsp;
+<br>The checking of the access rights is completely up to the XFS,
+the kernel does nothing; that would be fairly pointless anyway, since
+every filesystem has its own mechanisms and rights. The kernel is
+returned a pointer to an opened <a href="/historical/en/the-file-descriptor-fd/">FD</a>, i.e. the opening of the file
+driver must be performed by the XFS. The reference counter of the
+returned FD is to be incremented by the XFS, or initialized as 1 at
+the first opening. For symbolic links and disk media changes the same
+applies as for <a href="/historical/en/xfs-sfirst/">xfs_sfirst</a>.
+<br>&nbsp;
+<br><b>Fopen is implemented as follows under MiNT:</b>
+<br>&nbsp;
+
+<ol>
+<li> With &lt;lookup&gt; convert pathname-&gt;<a href="/historical/en/fcookie/">fcookie</a>
+</li>
+<li> With &lt;getxattr&gt; obtain the access rights
+</li>
+<li> Test of access rights by the kernel
+</li>
+<li> With &lt;getdev&gt; obtain the file driver
+</li>
+<li> With &lt;getdev-&gt;open&gt; open the file
+</li>
+</ol>
+
+<br>This procedure is very protracted. DOS returns a pointer to the
+32-byte directory entry already when searching for a file, which
+serves directly for the checking of the attributes and with that the
+access rights, and also for opening the file. Hence MagiC expects
+direct implementation of the <a href="/historical/en/fopen/">Fopen</a> call with all checks of the access
+rights. The return is an <a href="/historical/en/the-file-descriptor-fd/">FD</a> structure, in which the file driver
+was entered and opened.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/the-make-up-of-an-xfs/">Make-up of an XFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/historical/en/magic-s-xfs-concept/">MagiC's XFS-concept</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

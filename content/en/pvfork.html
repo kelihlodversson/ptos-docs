@@ -1,0 +1,128 @@
+<!--
+{
+  "title": "Pvfork",
+  "path": "gemdos/prozess/pvfork.ui",
+  "id": "Pvfork",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-pusrval/",
+      "label": "Bindings for Pusrval"
+    },
+    {
+      "href": "/historical/en/bindings-for-pvfork/",
+      "label": "Bindings for Pvfork"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Create copy of the current process.",
+  "prototype": "int16_t Pvfork ( void );",
+  "operation": "Create copy of the current process.",
+  "function": true,
+  "native": "/reference/pvfork/",
+  "order": 1627,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pvfork/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 275,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
+»Pvfork« - Create copy of the current process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
+275
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
+The function Pvfork creates a copy of the current process.
+Parent and child process share the same address and data space, i.e.
+every change that the child makes to variables will also affect the
+parent. The new process starts its work when the function Pvfork
+returns.
+<br>&nbsp;
+<br>Note that if the parent is in supervisor-mode when the call is
+made, the child is placed in user-mode anyway.
+<br>&nbsp;
+<br>As both processes share the same address space (and stack),
+problems would arise if both ran at the same time. For this reason the
+parent is paused until the child process is either terminated or uses
+<a href="/historical/en/pexec/">Pexec</a> (mode 200) to write itself as a new process to a new address
+space.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a>&nbsp; :</td>
+<td> In child process
+</td></tr>
+
+<tr><td class="historical-nowrap">&gt;0&nbsp;&nbsp;&nbsp; :</td>
+<td> New process ID in parent process
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#ENSMEM">ENSMEM</a>:</td>
+<td> Not enough memory available to create a new process
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
+<a href="/historical/en/bindings-for-pvfork/">Binding</a> &nbsp; <a href="/historical/en/pexec/">Pexec</a> &nbsp; <a href="/reference/pfork/">Pfork</a> &nbsp; <a href="/historical/en/threads-in-magic/">Threads</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
+<br>&nbsp;
+<pre>move.w    #275,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

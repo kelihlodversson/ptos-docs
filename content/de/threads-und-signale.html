@@ -1,0 +1,71 @@
+<!--
+{
+  "title": "Threads und Signale",
+  "path": "magic/threads/threads.u",
+  "id": "Threads_20und_20Signale",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/threads-in-magic/",
+      "label": "Threads in MagiC"
+    },
+    {
+      "href": "/historical/de/threads-in-magic/",
+      "label": "Threads in MagiC"
+    },
+    {
+      "href": "/historical/de/threads-und-aes-aufrufe/",
+      "label": "Threads und AES-Aufrufe"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Threads in MagiC",
+  "description": "Threads und Signale",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3255,
+  "parent": "threads-in-magic"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/threads/threads.u -->
+<p>Beim Zusammenspiel von Threads und Signalen ist folgendes zu
+beachten: wird ein Prozess (z.B. per SIGSTOP) angehalten, so werden
+auch alle zugehörigen Threads angehalten; durch das SIGCONT-Signal
+können alle Threads wieder aufgeweckt werden. Falls ein Prozess per
+<a href="/historical/de/signale/#SIGTERM">SIGTERM</a> oder <a href="/historical/de/signale/#SIGKILL">SIGKILL</a> beendet wird, werden auch alle betroffenen
+Threads automatisch terminiert.
+</p>
+<p>Die Signalbehandlung wird immer nur vom Haupt-Thread
+übernommen; dies ist derjenige, der mit <a href="/historical/de/pexec/">Pexec</a> gestartet worden ist.
+Während der Abarbeitung eines Signalhandlers wird deshalb auch nur
+der Haupt-Thread angehalten, und bei einem Aufruf von <a href="/historical/de/psigreturn/">Psigreturn</a> in
+diesen zurückgesprungen.
+</p>
+<p><b>Achtung:</b> Falls mehr als ein Thread die Signalmaske
+manipuliert, kann es zu Unstimmigkeiten kommen, falls die Maske nicht
+in der richtigen Reihenfolge wieder zurückgesetzt wird. Beispiel:
+</p>
+<pre>Thread-A rettet alte Maske
+Thread-A ändert Maske
+Thread-B rettet alte Maske
+Thread-A restauriert alte Maske
+Thread-B restauriert alte Maske
+</pre>
+<p>In diesem Fall wird die Signalmaske ungewollt verändert. Eine
+Lösung dieses Problems besteht darin, jedem Thread eine
+<i>eigene</i> Signalmaske zuzuteilen, und als <i>effektive</i>
+Signalmaske die Masken aller Threads durch eine Oder-Verknüpfung zu
+verbinden. Möglicherweise wird das in einer späteren Version von
+<a href="/historical/de/magic/">MagiC</a> tatsächlich der Fall sein.
+</p>
+<p>Querverweis: <a href="/historical/de/threads-in-magic/">Threads in MagiC</a> &nbsp; <a href="/historical/de/signale/">Signale</a> &nbsp; <a href="/historical/de/shel-write/">shel_write</a> &nbsp;
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

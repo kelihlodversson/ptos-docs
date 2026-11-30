@@ -1,0 +1,55 @@
+<!--
+{
+  "title": "minStackSize",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "minStackSize",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-magic-mac-cookie/",
+      "label": "The MagiC Mac cookie"
+    },
+    {
+      "href": "/historical/en/givetimetomac/",
+      "label": "giveTimeToMac"
+    },
+    {
+      "href": "/historical/en/ext/",
+      "label": "ext"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The MagiC Mac cookie",
+  "description": "minStackSize",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3473,
+  "parent": "the-magic-mac-cookie"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>This specifies the minimum size for the supervisor stack, in
+case a program has to reserve such stack space itself (for example
+when a callback routine is called from MacOS and this then wants to
+call a routine in Atari-mode, because one has to ensure there that the
+SP when switching to the Atari-mode lies within the Atari address
+space and this can only be effected with an own, local stack).
+</p>
+<p><b>Warning:</b> It is imperative that one keeps to this value,
+because though 5 kb suffice on the older 68k machines as a rule, on
+the newer PCI PowerMacs over 12 kb is required when the network
+(Ether-Talk) is active! However, it is best if one forgoes the
+creation of one's own supervisor stack completely, to avoid such
+problems in the future. In case of doubt one should contact the author
+of the MagiC Mac kernel!
+</p>
+<p>See also:<a href="/historical/en/cookie-mgmc/">The MagiC Mac cookie</a> &nbsp; <a href="/historical/en/cookie-and-xbra-list/">Cookie and XBRA list</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

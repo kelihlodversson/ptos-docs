@@ -1,0 +1,235 @@
+<!--
+{
+  "title": "v_opnbm",
+  "path": "gem/vdi/control/v_opnbm.ui",
+  "id": "v_opnbm",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/kontrollfunktionen/",
+      "label": "Kontrollfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-v-open-bm/",
+      "label": "Bindings für v_open_bm"
+    },
+    {
+      "href": "/historical/de/bindings-fur-v-opnbm/",
+      "label": "Bindings für v_opnbm"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Kontrollfunktionen",
+  "description": "öffnet eine Offscreen Bitmap",
+  "prototype": "void v_opnbm ( int16_t *work_in, MFDB *bitmap, int16_t *handle,\nint16_t *work_out );",
+  "operation": "öffnet eine Offscreen Bitmap",
+  "function": true,
+  "order": 2435,
+  "parent": "kontrollfunktionen"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+»Open Bitmap« - öffnet eine Offscreen Bitmap
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="VDI-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+100 (Unterfunktion 1)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+Die Funktion v_opnbm dient zur Erzeugung von Offscreen-Bitmaps.
+Man kann ihr entweder die Größe eines Bitmap angeben, die Sie
+allozieren soll, oder ihr eine Bitmap übergeben. Die Bitmap wird im
+gleichen Format wie die des Bildschirms verwaltet, wodurch schnelles
+Kopieren zwischen beiden möglich ist.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> <a href="/historical/de/graf-handle/">graf_handle</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[0..10]</td>
+<td> Wie bei <a href="/historical/de/v-opnwk/">v_opnwk</a>/<a href="/historical/de/v-opnvwk/">v_opnvwk</a> definiert
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[11]</td>
+<td> Breite -1 (z.B. 1279)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[12]</td>
+<td> Höhe -1 (z.B. 959)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[13]</td>
+<td> Breite eines Pixels in Mikrometern
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[14]</td>
+<td> Höhe eines Pixels in Mikrometern
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[15..19]</td>
+<td> Reserviert, sollte 0 enthalten
+
+</td></tr>
+</tbody></table></div>
+
+<br>Die Funktion steht ab <a href="/historical/de/nvdi/#EdDI">EdDI</a>-Version 1.00 zur Verfügung. Ab
+EdDI 1.1 kann v_opnbm mit zusätzlichen Parametern in
+<i>work_in[15..19]</i> aufgerufen werden. Es wird dann versucht, eine
+Bitmap in dem durch diese Parameter beschriebenen Format zu öffnen.
+Sollte für das angegebene Format kein Treiber vorhanden sein, kann
+die Bitmap nicht erzeugt werden. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">work_in[15..16]</td>
+<td> Anzahl der darstellbaren Farben
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[17]</td>
+<td> Anzahl der Planes
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[18]</td>
+<td> Pixelformat
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[19]</td>
+<td> Bitreihenfolge
+
+</td></tr>
+</tbody></table></div>
+
+<br>Pixelformat und Bitreihenfolge werden bei <a href="/historical/de/vq-scrninfo/">vq_scrninfo</a> genauer
+beschrieben. Mit den folgenden Parametern kann z.B. eine
+Offscreen-Bitmap mit 256 Farben und Interleaved Planes erzeugt werden:
+<br>&nbsp;
+<pre>work_in[15..16] = 256;  /* 256 Farben             */
+work_in[17] = 8;        /* 8 Farbebenen           */
+work_in[18] = 0;        /* Interleaved Planes     */
+work_in[19] = 1;        /* normale Bitreihenfolge */
+</pre>
+<br><b>Achtung:</b> Der Eintrag <i>work_in[11]</i> sollte bei
+Addition von 1 ohne Rest durch 16 teilbar sein. Andernfalls rundet der
+<a href="/historical/de/vdi/">VDI</a> Treiber auf den nächsthöheren ohne Rest teilbaren Wert.
+<br>&nbsp;
+<br>Wird für Pixelbreite und -Höhe 0 angegeben, so werden die
+Werte des Bildschirms benutzt. Nach erfolgreichem Aufruf enthält der
+Parameter <i>handle</i> die Kennung der erzeugten Bitmap.
+<br>&nbsp;
+<br><b>Hinweis:</b> Die Benutzung von Offscreen-Bitmaps bietet sich
+auch dann an, wenn man Effekte wie starkes Flackern vermeiden möchte.
+In diesem Fall baut man Teile der Grafik in der Bitmap auf und
+überträgt die Bitmap mit <a href="/historical/de/vrt-cpyfm/">vrt_cpyfm</a> oder <a href="/historical/de/vro-cpyfm/">vro_cpyfm</a> auf den
+Bildschirm.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+Informationen werden über das <i>work_out</i> Array bzw. den
+Memory-Form-Definiton-Block (<a href="/historical/de/mfdb/">MFDB</a>) nach außen gereicht:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[0..1]</td>
+<td> wie bei <a href="/historical/de/v-opnwk/">v_opnwk</a>/<a href="/historical/de/v-opnvwk/">v_opnvwk</a> definiert
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[2]</td>
+<td> 0
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[3..38]</td>
+<td> wie bei <a href="/historical/de/v-opnwk/">v_opnwk</a>/<a href="/historical/de/v-opnvwk/">v_opnvwk</a> definiert
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[39]</td>
+<td> 0 (keine Hardw.-Palette vorh., da Bitmap)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[39..56]</td>
+<td> wie bei <a href="/historical/de/v-opnwk/">v_opnwk</a>/<a href="/historical/de/v-opnvwk/">v_opnvwk</a> definiert
+</td></tr>
+
+<tr><td class="historical-nowrap">bitmap</td>
+<td> Zeiger auf einen <a href="/historical/de/mfdb/">MFDB</a>
+
+</td></tr>
+</tbody></table></div>
+
+<br>Falls bitmap-&gt;fd_addr gleich NULL ist, so wird anhand der
+Größenangaben in <i>work_in</i> Speicher für die Bitmap
+angefordert (die Bitmap wird im Gegensatz zu <a href="/historical/de/v-opnvwk/">v_opnvwk</a> gelöscht).
+<br>&nbsp;
+<br>Um eine Bitmap im gerätespezifischen Format zu öffnen, muß
+<i>bitmap-&gt;fd_nplanes</i> eine Null oder die Ebenenanzahl des
+Schirms enthalten (work_out[4] bei <a href="/historical/de/vq-extnd/">vq_extnd</a>). Ist
+bitmap-&gt;fd_nplanes 1, wird eine monochrome Bitmap angelegt.
+<br>&nbsp;
+<br>Die Einträge des MFDB (fd_addr, fd_w, fd_h, fd_wdwidth,
+fd_stand, fd_nplanes) werden vom VDI-Treiber gesetzt und an die
+aufrufende Applikation zurückgegeben. Wenn nicht genügend Speicher
+vorhanden ist, wird der Inhalt des MFDBs nicht verändert; ein
+Null-Handle wird zurückgegeben.
+<br>&nbsp;
+<br>Wenn <i>bitmap-&gt;fd_addr</i> ungleich NULL ist, wird dieser
+Eintrag als Zeiger auf eine Bitmap interpretiert. Wenn die Bitmap im
+Standardformat vorliegt, wird sie ins gerätespezifische Format
+umgewandelt. Liegt sie schon im gerätespezifischen Format vor, so
+wird sie nicht umgewandelt. Falls die Auflösung der Bitmap (d.h. die
+Anzahl der Farben und Planes) nicht unterstützt wird, gibt v_opnbm
+ein Null-Handle zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+Die Funktion steht ab <a href="/historical/de/nvdi/#EdDI">EdDI</a>-Version 1.00 zur Verfügung. Ab
+EdDI 1.1 kann v_opnbm mit zusätzlichen Parametern aufgerufen
+werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+<a href="/historical/de/kontrollfunktionen/">Kontrollfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnbm.ui -->
+<a href="/historical/de/bindings-fur-v-opnbm/">Binding</a> &nbsp; <a href="/historical/de/nvdi/">NVDI</a> &nbsp; <a href="/historical/de/off-screen-bitmaps/">Off-Screen-Bitmaps</a> &nbsp; <a href="/historical/de/v-clsbm/">v_clsbm</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

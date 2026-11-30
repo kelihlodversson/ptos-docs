@@ -1,0 +1,96 @@
+<!--
+{
+  "title": "AV-Protokoll",
+  "path": "protokol/AV/av_de.ui",
+  "id": "AV-Protokoll",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/protokolle/",
+      "label": "Protokolle"
+    },
+    {
+      "href": "/historical/de/protokolle/",
+      "label": "Protokolle"
+    },
+    {
+      "href": "/historical/de/quoting-im-av-protokoll/",
+      "label": "Quoting im AV-Protokoll"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Protokolle",
+  "description": "AV-Protokoll",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3896,
+  "parent": "protokolle"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/AV/av_de.ui -->
+<a id="Protokoll_2C_20AV-"></a>
+<a id="VA-Protokoll"></a>
+<p>Das AV-Protokoll (Accessory-Venus) wurde von <i>Stefan
+Eissing</i> entwickelt und zuerst im alternativen Desktop
+<i>Gemini</i> eingesetzt. Mittlerweile wird dieses Protokoll jedoch
+von vielen weiteren Shells (Ease, MagXDesk, Thing, ...) unterstützt.
+Dieser Abschnitt beschreibt die Version des Protokolls aus der
+Gemini-Distribution vom 29. Januar 1995 (Gemini 1.a).
+</p>
+<p>Die Kommunikation zwischen zwei Prozessen erfolgt beim
+AV-Protokoll über den Austausch von (erweiterten) AES-Nachrichten, die sich
+einer der folgenden Kategorien zuteilen lassen:
+</p>
+<ul>
+<li> <a href="/historical/de/av-funktionen/">AV-Funktionen</a> (Client –&gt; Server)
+</li>
+<li> <a href="/historical/de/va-funktionen/">VA-Funktionen</a> (Server –&gt; Client)
+</li>
+</ul>
+
+<p><b>Achtung:</b> An dieser Stelle sei darauf hingewiesen, daß
+im Hinblick auf zukünftige Betriebssystem-Versionen zur Kommunikation
+zwischen verschiedenen Programmen benutzte oder über Zeiger
+zugewiesene Speicherbereiche global sein müssen (<a href="/historical/de/mxalloc/">Mxalloc</a>-Funktion mit
+Global-Flag). Andernfalls wird es beim Einsatz auf Rechnern mit PMMU
+(z.B. Atari-TT oder Falcon) zu Speicherschutzverletzungen kommen.
+</p>
+<p>Sollten in Nachrichten Pfade oder Dateinamen vorkommen, so muß immer
+der <i>absolute</i> Pfad angegeben werden (also mit Laufwerk) und die
+Laufwerksbuchstaben <i>müssen</i> Großbuchstaben sein. Pfade
+sollten immer mit einem Backslash enden!
+</p>
+<p>Mit <a href="/historical/de/av-protokoll/">AV_PROTOKOLL</a> kann jede Applikation nachfragen, welche Nachrichten
+verstanden werden (nicht alle Shells unterstützen das vollständige
+Protokoll). Es wäre schön, wenn auch andere Programme auf dieses
+Protokoll reagieren würden. Zumindest AV_SENDKEY ist sicher leicht zu
+implementieren und ist die einzige Methode, wie über Nachrichten
+Tastaturdrücke simuliert werden können.
+</p>
+<p>Unter normalem <a href="/historical/de/tos/">TOS</a> fragt dazu ein Accessorie, wenn es eine
+<a href="/historical/de/nachrichten/#AC_CLOSE">AC_CLOSE</a>-Nachricht vom AES erhalten hat, die Applikation (mit ID) 0
+per AV_PROTOKOLL ob sie etwas davon versteht. In einer Multitasking-Umgebung
+(MultiTOS, MiNT/N.AES oder <a href="/historical/de/magic/">MagiC</a>) muß aber das Programm nicht mehr
+die ID 0 haben, zudem kommt es (fast) nicht mehr zu AC_CLOSE-Nachrichten.
+Außerdem können nicht nur <a href="/historical/de/accessories/">Accessories</a>, sondern auch normale
+Programme mit dem AV-Server kommunizieren wollen. Was tun?
+</p>
+<p>Wenn es mehr als eine Hauptapplikation geben kann, dann sollte
+das Programm bzw. Accessory versuchen, mit GEMINI <a href="/historical/de/kontakt/">Kontakt</a> aufzunehmen.
+Die ID kann ja mit <a href="/historical/de/appl-find/">appl_find</a> ermittelt werden. Scheitert dies, so kann
+noch nach AVSERVER oder dem Inhalt der (<a href="/historical/de/aes/">AES</a>)-Environmentvariable
+AVSERVER gesucht werden. Besonders die letzte Möglichkeit erlaubt
+eine leichte Konfiguration von außen. Die neuen Versionen der Library
+VAFUNC von <i>Stephan Gerle</i> (in gutsortierten Mailboxen
+erhältlich) verfahren fast genauso.
+</p>
+<p>Querverweis: <a href="/historical/de/nachrichten/">Nachrichten</a> <a href="/historical/de/drag-drop-protokoll/">Drag&amp;Drop-Protokoll</a> <a href="/historical/de/olga-protokoll/">OLGA-Protokoll</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

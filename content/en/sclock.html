@@ -1,0 +1,129 @@
+<!--
+{
+  "title": "sclock",
+  "path": "xbios/startrac/sclock.ui",
+  "id": "sclock",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sound-routines/",
+      "label": "Sound routines"
+    },
+    {
+      "href": "/historical/en/bindings-for-dspmode/",
+      "label": "Bindings for dspmode"
+    },
+    {
+      "href": "/historical/en/bindings-for-sclock/",
+      "label": "Bindings for sclock"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Sound routines",
+  "description": "Sample rate",
+  "prototype": "int32_t xbios ( 500, 23, int16_t srate );",
+  "operation": "Sample rate",
+  "function": true,
+  "order": 1153,
+  "parent": "sound-routines",
+  "bindings": {
+    "href": "/historical/en/bindings-for-sclock/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#23"
+        },
+        {
+          "width": "W",
+          "operand": "srate"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/sclock.ui -->
+»sclock« - Sample rate
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/sclock.ui -->
+500, 23
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/sclock.ui -->
+<i>srate</i>: Selection of the DSP output clock
+<br>0 - digital_pll - Use clock input at digital input
+<br>1 - 32kHz
+<br>2 - 44.1kHz
+<br>3 - 48kHz
+<br>4 - 8kHz
+<br>5 - 11kHz
+<br>6 - 16kHz
+<br>7 - 16.5kHz
+<br>8 - 22kHz
+<br>9 - 22kHz
+<br>10 - 24kHz
+<br>11 - 33kHz
+<br>12 - Ext/768
+<br>13 - Ext/512
+<br>14 - Ext/384
+<br>15 - Ext/256
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/sclock.ui -->
+0 - No error
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/sclock.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/sclock.ui -->
+<a href="/historical/en/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/sclock.ui -->
+<a href="/historical/en/bindings-for-sclock/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/sclock.ui -->
+<br>&nbsp;
+<pre>move.w    srate,-(sp)  ; Offset 4
+move.w    #23,-(sp)    ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

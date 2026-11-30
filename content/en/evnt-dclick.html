@@ -1,0 +1,136 @@
+<!--
+{
+  "title": "evnt_dclick",
+  "path": "gem/aes/evnt_/evnt_dclick.ui",
+  "id": "evnt_dclick",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/event-library/",
+      "label": "Event library"
+    },
+    {
+      "href": "/historical/en/bindings-for-evnt-button/",
+      "label": "Bindings for evnt_button"
+    },
+    {
+      "href": "/historical/en/bindings-for-evnt-dclick/",
+      "label": "Bindings for evnt_dclick"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Event library",
+  "description": "Obtain or set the time delay between the two clicks of a double-click.",
+  "prototype": "int16_t evnt_dclick ( int16_t ev_dnew, int16_t ev_dgetset );",
+  "operation": "Obtain or set the time delay between\nthe two clicks of a double-click.",
+  "function": true,
+  "order": 2706,
+  "parent": "event-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-evnt-dclick/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_dclick.ui -->
+»Event double-click« - Obtain or set the time delay between
+the two clicks of a double-click.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_dclick.ui -->
+26
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_dclick.ui -->
+The call evnt_dclick sets or obtains the speed with which the
+double-clicks of the mouse have to be made. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>ev_dnew</i></td>
+  <td>New speed from 0 (slow) to 4 (fast)</td>
+</tr>
+<tr>
+  <td><i>ev_dgetset</i></td>
+  <td>0 = Get current value (ignores <i>ev_dnew</i>)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>1 = Set new value</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> One should always bear in mind that there are
+people who have problems with too fast a speed, and can then no longer
+perform double-clicks!
+<br>&nbsp;
+<br>The function is also often named <i>evnt_dclicks</i> in older
+GEM documentation.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_dclick.ui -->
+The function returns the applicable response rate for
+double-clicks.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_dclick.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_dclick.ui -->
+<a href="/historical/en/event-library/">Event library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_dclick.ui -->
+<a href="/historical/en/bindings-for-evnt-dclick/">Binding</a> &nbsp; <a href="/historical/en/messages/">Messages</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_dclick.ui -->
+<a id="evnt_dclicks"></a>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_dclick.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/evnt-dclick/">evnt_dclick</a> (int16_t ev_dnew, int16_t ev_dgetset)
+{
+   int_in[0] = ev_dnew;
+   int_in[1] = ev_dgetset;
+
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(26) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,225 @@
+<!--
+{
+  "title": "AES-Bindings",
+  "path": "gem/aes/aes.u",
+  "id": "AES-Bindings",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/grundlagen-des-aes/",
+      "label": "Grundlagen des AES"
+    },
+    {
+      "href": "/historical/de/probleme-bei-wind-calc-in-toolbar-fenstern/",
+      "label": "Probleme bei wind_calc in Toolbar-Fenstern"
+    },
+    {
+      "href": "/historical/de/beispiel-binding-fur-aes-funktionen/",
+      "label": "Beispiel-Binding für AES-Funktionen"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Grundlagen des AES",
+  "description": "AES-Bindings",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2560,
+  "parent": "grundlagen-des-aes"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/aes.u -->
+<a id="Bindings_20des_20AES"></a>
+<p><a href="/historical/de/das-aes/">Das AES</a> wird über ein einziges Unterprogramm aufgerufen, dem 6
+Parameter übergeben werden; es handelt sich dabei um Adressen
+verschiedener Arrays, die zur Ein-/Ausgabe-Kommunikation benutzt
+werden. Um eine <a href="/historical/de/aes/">AES</a>-Funktion aufzurufen, muß der folgende
+Parameterblock mit den Adressen der unten beschriebenen Arrays bestückt
+werden:
+</p>
+<a id="AES-Parameterblock"></a>
+<a id="Parameterblock_20des_20AES"></a>
+<pre>typedef struct
+{
+    int16_t *cb_pcontrol;  /* Zeiger auf control-Array */
+    int16_t *cb_pglobal;   /* Zeiger auf global-Array  */
+    int16_t *cb_pintin;    /* Zeiger auf int_in-Array  */
+    int16_t *cb_pintout;   /* Zeiger auf int_out-Array */
+    int16_t *cb_padrin;    /* Zeiger auf adr_in-Array  */
+    int16_t *cb_padrout;   /* Zeiger auf adr_out-Array */
+} <a href="/historical/de/aespb/">AESPB</a>;
+</pre>
+<p>Die Adresse dieses Parameterblocks (der sich auf dem Stack
+befindet), muß dann im Register d1 vermerkt, und zusätzlich Register
+d0.w mit dem Wert 0xc8 (200) gefüllt werden. Durch einen TRAP #2
+Systemaufruf kann dann das AES direkt aufgerufen werden. Für den
+<b><i>Pure-Assembler</i></b> könnte das z.B. so aussehen:
+</p>
+<a id="aes"></a>
+<pre>                .EXPORT aes         ; Funktion exportieren
+                .CODE               ; Beginn des Code-Segments
+
+        aes:     MOVE.L 4(sp),D1    ; Adresse des Parameterblocks
+                 MOVE.W #200,D0     ; Opcode des <a href="/historical/de/aes/">AES</a>
+                 TRAP   #2          ; <a href="/historical/de/gem/">GEM</a> aufrufen
+                 RTS                ; raus hier
+
+                .END                ; Ende des Moduls
+</pre>
+<p>Darüber, welche Register verändert werden dürfen, gibt es
+keine klaren Informationen. Tatsache ist jedoch, daß die
+entsprechenden Routinen im ROM <i>alle</i> Register retten.
+</p>
+<p>Nun zu den einzelnen Arrays. Über jedes Feld können bestimmte
+Ein- bzw. Ausgaben getätigt werden; es gilt:
+</p>
+<a id="control"></a>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><b>int16_t control[5]</b></td>
+<td> Über dieses Feld werden Informationen über die aufgerufene
+Funktion und ihre Parameter festgelegt. Es gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">control[0]</td>
+<td> = Funktionsnummer
+</td></tr>
+
+<tr><td class="historical-nowrap">control[1]</td>
+<td> = Anzahl der Werte im int_in-Array
+</td></tr>
+
+<tr><td class="historical-nowrap">control[2]</td>
+<td> = Anzahl der Werte im int_out-Array
+</td></tr>
+
+<tr><td class="historical-nowrap">control[3]</td>
+<td> = Anzahl der Werte im addr_in-Array
+</td></tr>
+
+<tr><td class="historical-nowrap">control[4]</td>
+<td> = Anzahl der Werte im addr_out-Array
+
+</td></tr>
+</tbody></table></div>
+
+<br>Darüber, welche Informationen vor einem <a href="/historical/de/aes/">AES</a>-Aufruf gesetzt
+werden müssen, gibt es keine klaren Informationen. Nötig ist es auf
+jeden Fall für die Elemente [0],[1] und [3]. Wenig sinnvoll erscheint
+es für die Elemente [2] und [4] zu sein - schließlich wissen die
+AES-Funktionen ja selbst, wie viele Werte sie in den Ausgabefeldern
+zurückliefern.
+<a id="Globalfeld_20des_20AES"></a>
+<a id="global"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int16_t global[15]</b></td>
+<td> Dieses Feld enthält globale Daten für die Applikation und
+wird teils von <a href="/historical/de/appl-init/">appl_init</a>, teils von anderen AES-Funktionen benutzt,
+und automatisch gefüllt. Es gilt:
+<a id="AES-Versionsnummer"></a><a id="Versionsnummer_20des_20AES"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+
+
+<tbody><tr><td class="historical-nowrap">global[0]</td>
+<td> Versionsnummer der AES
+<a id="Multitasking_20vorhanden_3F"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">global[1]</td>
+<td> Anzahl der Applikationen, die gleichzeitig laufen können. Bei
+einem Wert von -1 gibt es keine Beschränkung.
+</td></tr>
+
+<tr><td class="historical-nowrap">global[2]</td>
+<td> Kennung (ID) der Applikation
+</td></tr>
+
+<tr><td class="historical-nowrap">global[3,4]</td>
+<td> Beliebige Information, die nur für die Applikation von
+Bedeutung ist und von dieser gesetzt und gelesen werden kann.
+</td></tr>
+
+<tr><td class="historical-nowrap">global[5,6]</td>
+<td> Zeiger auf eine Liste von Zeigern auf die Objektbäume der
+Applikation (wird von <a href="/historical/de/rsrc-load/">rsrc_load</a> gesetzt).
+</td></tr>
+
+<tr><td class="historical-nowrap">global[7,8]</td>
+<td> Adresse des für die Resource-Datei reservierten Speichers. Nur
+von Digital Research und <i>nicht</i> von Atari dokumentiert.
+</td></tr>
+
+<tr><td class="historical-nowrap">global[9]</td>
+<td> Länge des reservierten Speichers. Nur von Digital Research und
+<i>nicht</i> von Atari dokumentiert.
+</td></tr>
+
+<tr><td class="historical-nowrap">global[10]</td>
+<td> Anzahl der Farbebenen. Nur von Digital Research und
+<i>nicht</i> von Atari dokumentiert.
+</td></tr>
+
+<tr><td class="historical-nowrap">global[11,12]</td>
+<td> reserviert
+</td></tr>
+
+<tr><td class="historical-nowrap">global[13]</td>
+<td> Maximale Höhe eines Zeichens, die vom AES für den
+<a href="/historical/de/vst-height/">vst_height</a>-Aufruf benutzt wird. Dieser Eintrag ist erst ab
+AES-Version 4.0, und auch nur von Atari dokumentiert.
+<br>Ab PC-<a href="/historical/de/gem/">GEM</a> Version 2.0 wird dieser Wert als Bitvektor mit den auf
+dem Desktop angemeldeten Laufwerken interpretiert (Bit-15 =
+Laufwerk-A).
+</td></tr>
+
+<tr><td class="historical-nowrap">global[14]</td>
+<td> Minimale Höhe eines Zeichens, die vom AES für den
+<a href="/historical/de/vst-height/">vst_height</a>-Aufruf benutzt wird. Dieser Eintrag ist erst ab
+AES-Version 4.0, und auch nur von Atari dokumentiert.
+<br>Ab PC-<a href="/historical/de/gem/">GEM</a> Version 2.0 wird dieser Wert als Bitvektor
+interpretiert, der angibt, welche der in global[13] angegebenen
+Laufwerke als Festplatten betrachtet werden können.
+
+</td></tr>
+</tbody></table></div>
+
+<a id="int_in"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int16_t int_in[16]</b></td>
+<td> Über dieses Feld werden alle 16-Bit großen Eingabeparameter
+übergeben.
+<a id="int_out"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int16_t int_out[10]</b></td>
+<td> Über dieses Feld liefert das AES alle 16-Bit großen
+Rückgabewerte.
+<a id="addr_in"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int32_t addr_in[8]</b></td>
+<td> Dieses Feld dient zur Übermittlung von Zeigern (z.B. Zeiger
+auf Zeichenketten) an AES Funktionen.
+<a id="addr_out"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int32_t addr_out[2]</b></td>
+<td> Über dieses Feld werden 32-Bit große Werte vom AES
+zurückgeliefert.
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Achtung:</b> Wenn das Betriebssystem Threads unterstützt,
+muss unbedingt darauf geachtet werden, eine Multithread-sichere
+Bibliothek zu verwenden. Insbesondere muss sichergestellt werden, daß
+jeder Thread sein <i>eigenes</i> global-Feld (s.o) erhält.
+</p>
+<p>Querverweis: <a href="/historical/de/beispiel-binding-fur-aes-funktionen/">Beispiel-Binding</a> &nbsp; <a href="/historical/de/vdi-bindings/">VDI-Bindings</a> &nbsp; <a href="/historical/de/tos-liste/">TOS Liste</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

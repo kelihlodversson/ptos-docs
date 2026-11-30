@@ -1,0 +1,143 @@
+<!--
+{
+  "title": "How do I use a library?",
+  "path": "magic/sharelib.u",
+  "id": "How_20do_20I_20use_20a_20library_3F",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/shared-libraries/",
+      "label": "Shared libraries"
+    },
+    {
+      "href": "/historical/en/why-shared-libraries/",
+      "label": "Why shared libraries?"
+    },
+    {
+      "href": "/historical/en/how-do-i-write-a-library/",
+      "label": "How do I write a library?"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Shared libraries",
+  "description": "How do I use a library?",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3429,
+  "parent": "shared-libraries"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/sharelib.u -->
+<p>To start with, one needs the object module <a href="/historical/en/slb-bind/">SLB_BIND</a> for calling
+the two new DOS functions, for which one has to link the file <a href="/historical/en/slb-h/">SLB.H</a>.
+</p>
+<p>For each library used one declares a descriptor of the type
+SHARED_LIB and a function pointer of the type SLB_EXEC.
+</p>
+<p>Each library is opened with <a href="/historical/en/slbopen/">Slbopen</a> (opening and closing should
+only take place in user-mode), during which the following parameters
+are passed:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">char *name</td>
+<td> The name of the library, in capitals, including the extension
+(".SLB"). The library name is also the filename.
+</td></tr>
+
+<tr><td class="historical-nowrap">char *path</td>
+<td> If this parameter is not NULL, then first of all a search will
+be made for the library (the path must end with '\' in MagiC 5.20;
+this is no longer necessary in MagiC 6). The path should be an
+absolute one, so that the shared library knows where it lies. If the
+parameter is NULL or the library was not found in the specified path,
+then a search is made in the XTENSION folder.
+<br>From MagiC 6 onwards the environmental variable SLBPATH will be
+evaluated. Like PATH it contains a list of search-paths, each
+separated by ';'. If the variable is defined no additional search will
+be made in the XTENSION folder.
+</td></tr>
+
+<tr><td class="historical-nowrap">LONG min_ver</td>
+<td> Minimum required version number of the library.
+<br>If a program needs, say, version 3 but the library present is only
+version 2, then <a href="/historical/en/gemdos-error-messages/#ERANGE">ERANGE</a> will be returned. The return value will be the
+actual version number of the library.
+</td></tr>
+
+<tr><td class="historical-nowrap">SHARED_LIB *sl</td>
+<td> Pointer to the descriptor. When the library is opened the
+descriptor will be entered here.
+</td></tr>
+
+<tr><td class="historical-nowrap">SLB_EXEC *fn</td>
+<td> Pointer to the function pointer. When the library is opened the
+function pointer will be entered here.
+
+</td></tr>
+</tbody></table></div>
+
+<p>Return values can be:
+</p>
+<pre>  &gt;= 0        All OK, version number of the library
+  <a href="/historical/en/gemdos-error-messages/#ERANGE">ERANGE</a>      Version number too low
+  <a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a>      Library already opened by this process
+  <a href="/historical/en/gemdos-error-messages/#EFILNF">EFILNF</a>      Library not found
+  <a href="/historical/en/gemdos-error-messages/#ENSMEM">ENSMEM</a>      Insufficient memory free
+  ...         Other error-codes.
+</pre>
+<p>The library can now be used and finally closed again with
+<a href="/historical/en/slbclose/">Slbclose</a>. This is not absolutely necessary as all open libraries are
+closed automatically at program termination, but it is good
+programming practice. On no account may a library be closed more than
+once, since the kernel can not recognize such errors.
+</p>
+<p>Some libraries such as EDITOBJC.SLB, for instance, install new
+system calls, in this case the AES calls 210..217. For these
+libraries the function pointer is not needed. Otherwise all functions
+of the library are called via the function pointer. The library call
+function is declared in the following way:
+</p>
+<pre> typedef LONG cdecl (*SLB_EXEC)( SHARED_LIB sl, LONG fn,
+        WORD nargs, ... );
+</pre>
+<p>As regretably Pure-C has an error here, I was forced to declare
+this functions as 'typedef LONG (*SLB_EXEC)( void , ... );'.
+Unfortunately this inhibits all type checking. So take care!
+</p>
+<p>The call expects the following <b>parameters:</b>
+</p>
+<pre>     The descriptor of the library
+     A longword (!) for the function number
+     A WORD, that specifies the number of arguments in WORDs
+             (i.e. all "..." arguments)
+     Further arguments, depending on the function.
+</pre>
+<p>The best way is to make the call via a macro, which should be
+defined in a header file for the library, e.g.:
+</p>
+<p>JPEG.H:
+</p>
+<p>#define SLBJPEG_WANDELN (a,b) (*slbjpeg_exec)(slbjpeg, 7L, 4, a,
+b)
+</p>
+<p>With this <i>slbjpeg_exec</i> and <i>slbjpeg</i> will be
+ascertained at <a href="/historical/en/slbopen/">Slbopen</a>, 7L is the function number for the call WANDELN
+(convert), 4 describes the length of the following arguments
+(&lt;a&gt; and &lt;b&gt; are two pointers =&gt; 2*4 bytes =&gt; 4
+WORDs), and <i>a</i> and <i>b</i> are the arguments of the function
+WANDELN.
+</p>
+<p>If the function is not present (the library contains a
+NULL-pointer for this function, or the function number is higher than
+the number of functions actually present), one will receive <a href="/historical/en/gemdos-error-messages/#EINVFN">EINVFN</a> as
+the function result (in fact this only works correctly from MagiC 6
+onwards).
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,99 @@
+<!--
+{
+  "title": "Undraw sprite",
+  "path": "linea/udrsprit.ui",
+  "id": "Undraw_20sprite",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/de/bindings-fur-transform-mouse/",
+      "label": "Bindings für transform_mouse"
+    },
+    {
+      "href": "/historical/de/bindings-fur-undraw-sprite/",
+      "label": "Bindings für undraw_sprite"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Line-A",
+  "description": "»Undraw sprite«",
+  "prototype": "",
+  "operation": "»Undraw sprite«",
+  "function": true,
+  "order": 3846,
+  "parent": "line-a",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-undraw-sprite/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+»Undraw sprite«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+$A00C
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Binding:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+<a href="/historical/de/bindings-fur-undraw-sprite/">Bindings für undraw_sprite</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+Diese <a href="/historical/de/line-a/">Line-A</a> Funktion löscht ein Sprite und restauriert den
+Bildschirm. Der Funktion muß der Sprite-Save-Block übergeben werden,
+der auch an Draw Sprite übergeben wurde und in der <a href="/historical/de/draw-sprite/">Draw sprite</a> den
+Bildschirm unter dem Sprite sichert. Das Register A6 wird zerstört.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+Die Funktion liefert keinen Returnwert.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+Alle <a href="/historical/de/tos/">TOS</a>-Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+<a href="/historical/de/bindings-fur-undraw-sprite/">Binding</a> &nbsp; <a href="/historical/de/transform-mouse/">Transform mouse</a> &nbsp; <a href="/historical/de/draw-sprite/">Draw sprite</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/udrsprit.ui -->
+<br>&nbsp;
+<pre>movem.l   D0-D2/A0-A2/A6,-(A7) ; Register retten
+move.l    ssb,A2               ; Sprite-Save-Block nach A2
+dc.w      $A00C                ; <a href="/historical/de/line-a/">Line-A</a> Opcode
+movem.l   (A7)+,D0-D2/A0-A2/A6 ; Register restaurieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

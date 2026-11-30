@@ -1,0 +1,143 @@
+<!--
+{
+  "title": "vrq_valuator",
+  "path": "gem/vdi/input/vrq_valuator.ui",
+  "id": "vrq_valuator",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/input-functions/",
+      "label": "Input functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-vrq-string/",
+      "label": "Bindings for vrq_string"
+    },
+    {
+      "href": "/historical/en/bindings-for-vrq-valuator/",
+      "label": "Bindings for vrq_valuator"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Input functions",
+  "description": "Obtain value changes of input devices.",
+  "prototype": "void vrq_valuator ( int16_t handle, int16_t valuator_in,\nint16_t *valuator_out, int16_t *terminator );",
+  "operation": "Obtain value changes of\ninput devices.",
+  "function": true,
+  "order": 2169,
+  "parent": "input-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vrq_valuator.ui -->
+»Input valuator, Request mode« - Obtain value changes of
+input devices.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vrq_valuator.ui -->
+29
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vrq_valuator.ui -->
+The call vrq_valuator obtains a value change that is the result
+of various key presses (on the valuator device) until a terminating
+character is entered in <a href="/historical/en/vsin-mode/#REQUEST">REQUEST</a> mode. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">valuator_in</td>
+<td> Initial value of valuator device
+</td></tr>
+
+<tr><td class="historical-nowrap">valuator_out</td>
+<td> Output value of valuator
+</td></tr>
+
+<tr><td class="historical-nowrap">terminator</td>
+<td> Actuated key causing termination
+
+</td></tr>
+</tbody></table></div>
+
+<br>All values lie between 1 and 100. Typcal keys for value changes
+are cursor-up or cursor-down. With these one gets the following value
+changes to the value current at the time:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Keypress</td>
+  <td class="historical-align-right">Value</td>
+</tr>
+<tr>
+  <td>Cursor-up</td>
+  <td class="historical-align-right">+ 10</td>
+</tr>
+<tr>
+  <td>Cursor-down</td>
+  <td class="historical-align-right">- 10</td>
+</tr>
+<tr>
+  <td>Shift + Cursor-up</td>
+  <td class="historical-align-right">+ 01</td>
+</tr>
+<tr>
+  <td>Shift + Cursor-down</td>
+  <td class="historical-align-right">- 01</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vrq_valuator.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vrq_valuator.ui -->
+The function is <i>not</i> supported by all device drivers
+(also not in the ROM). The input functions of the VDI work only on
+the <i>physical</i> workstation, which is normally used by the
+AES.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vrq_valuator.ui -->
+<a href="/historical/en/input-functions/">Input functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vrq_valuator.ui -->
+<a href="/historical/en/bindings-for-vrq-valuator/">Binding</a> &nbsp; <a href="/historical/en/vsm-valuator/">vsm_valuator</a> &nbsp; <a href="/historical/en/vsin-mode/">vsin_mode</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

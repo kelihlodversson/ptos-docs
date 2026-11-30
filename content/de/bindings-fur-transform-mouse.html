@@ -1,0 +1,67 @@
+<!--
+{
+  "title": "Bindings für transform_mouse",
+  "path": "linea/trmouse.ui",
+  "id": "Bindings_20f_C3_BCr_20transform_mouse",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/transform-mouse/",
+      "label": "Transform mouse"
+    },
+    {
+      "href": "/historical/de/transform-mouse/",
+      "label": "Transform mouse"
+    },
+    {
+      "href": "/historical/de/undraw-sprite/",
+      "label": "Undraw sprite"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Transform mouse",
+  "description": "Bindings für transform_mouse",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1842,
+  "parent": "transform-mouse"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/trmouse.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Pure-C:</td>
+<td> void transform_mouse( <a href="/historical/de/mform/">MFORM</a> *mform );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>; Register retten
+movem.l   D0-D2/A0-A2,-(A7)
+; Zeiger Parameterblock <a href="/historical/de/linea/">LINEA</a>
+move.l    pParamblk,A0
+; alten Wert des <a href="/historical/de/vdi-bindings/#intin">intin</a> Feldes retten
+move.l    (8,A0),-(A7)
+; Feld mit Mausform in <a href="/historical/de/linea/">LINEA</a>.<a href="/historical/de/vdi-bindings/#intin">intin</a>
+move.l    mform,(8,A0)
+; <a href="/historical/de/line-a/">Line-A</a> Opcode
+dc.w      $A00B
+; Zeiger Parameterblock <a href="/historical/de/linea/">LINEA</a>
+move.l    pParamblk,A0
+; alten Wert des <a href="/historical/de/vdi-bindings/#intin">intin</a> Feldes restaurieren
+move.l    (A7)+,(8,A0)
+; Register restaurieren
+movem.l   (A7)+,D0-D2/A0-A2
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

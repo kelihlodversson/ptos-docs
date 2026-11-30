@@ -1,0 +1,202 @@
+<!--
+{
+  "title": "init_hplay",
+  "path": "xbios/startrac/init_hpl.ui",
+  "id": "init_hplay",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-init-hrec/",
+      "label": "Bindings für init_hrec"
+    },
+    {
+      "href": "/historical/de/bindings-fur-init-hplay/",
+      "label": "Bindings für init_hplay"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "HD-play im Interrupt",
+  "prototype": "int32_t xbios ( 500, 125, int32_t startadr, int32_t len,\nint32_t sectors, int32_t seek, int16_t handle, int16_t fileart,\nint16_t step, int16_t mode, int16_t midi );",
+  "operation": "HD-play im Interrupt",
+  "function": true,
+  "order": 1243,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-init-hplay/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#125"
+        },
+        {
+          "width": "L",
+          "operand": "startadr"
+        },
+        {
+          "width": "L",
+          "operand": "len"
+        },
+        {
+          "width": "L",
+          "operand": "sectors"
+        },
+        {
+          "width": "L",
+          "operand": "seek"
+        },
+        {
+          "width": "W",
+          "operand": "handle"
+        },
+        {
+          "width": "W",
+          "operand": "fileart"
+        },
+        {
+          "width": "W",
+          "operand": "step"
+        },
+        {
+          "width": "W",
+          "operand": "mode"
+        },
+        {
+          "width": "W",
+          "operand": "midi"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpl.ui -->
+»init_hplay« - HD-play im Interrupt
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpl.ui -->
+500, 125
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpl.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>startadr</i></td>
+<td> Playbuffer-Startadresse
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>len</i></td>
+<td> Playbuffer-Länge
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>sectors</i></td>
+<td> Anzahl der sektoren
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>seek</i></td>
+<td> Datei-Startposition
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>handle</i></td>
+<td> Handle der Playdatei
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>fileart</i></td>
+<td> 3 = WAV-Datei
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>step</i></td>
+<td> Geschwindigkeit der Wiedergabe
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>mode</i></td>
+<td> bit 0 -&gt; loop
+<br>bit 1 -&gt; crossplay
+<br>bit 2 -&gt; MIDI
+<br>bit 3 -&gt; break
+<br>
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>midi</i></td>
+<td> Midinote, bei der die Wiedergabe starten soll wird nur
+angegeben, wenn modebit2 gesetzt ist!
+
+</td></tr>
+</tbody></table></div>
+
+<br>Stürzt ab!
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpl.ui -->
+Adresse Rückgabewerte
+<br>int32_t 0 memposition
+<br>int32_t 4 Anzahl abgespielte sektoren
+<br>int32_t 8 break
+<br>int32_t 12 Fehler
+<br>int32_t 28 Anzahl loops
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpl.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpl.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpl.ui -->
+<a href="/historical/de/bindings-fur-init-hplay/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hpl.ui -->
+<br>&nbsp;
+<pre>move.w    midi,-(sp)      ; Offset 28
+move.w    mode,-(sp)      ; Offset 26
+move.w    step,-(sp)      ; Offset 24
+move.w    fileart,-(sp)   ; Offset 22
+move.w    handle,-(sp)    ; Offset 20
+move.l    seek,-(sp)      ; Offset 16
+move.l    sectors,-(sp)   ; Offset 12
+move.l    len,-(sp)       ; Offset 8
+move.l    startadr,-(sp)  ; Offset 4
+move.w    #125,-(sp)      ; Offset 2
+move.w    #500,-(sp)      ; Offset 0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       30(sp),sp       ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

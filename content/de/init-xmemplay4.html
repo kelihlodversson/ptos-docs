@@ -1,0 +1,226 @@
+<!--
+{
+  "title": "init_xmemplay4",
+  "path": "xbios/startrac/init_xp4.ui",
+  "id": "init_xmemplay4",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-init-xmemrec4/",
+      "label": "Bindings für init_xmemrec4"
+    },
+    {
+      "href": "/historical/de/bindings-fur-init-xmemplay4/",
+      "label": "Bindings für init_xmemplay4"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "memory-play im HalfBuffer-System von 4 Kanälen (analog/digital)",
+  "prototype": "int32_t xbios ( 500, 144, int32_t startadr1, int32_t startadr2,\nint32_t dstartadr1, int32_t dstartadr2, int32_t len, int32_t counter,\nint32_t endcount, int16_t fileart, int16_t step, int16_t mode, int16_t\nmidi );",
+  "operation": "memory-play im HalfBuffer-System von 4\nKanälen (analog/digital)",
+  "function": true,
+  "order": 1267,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-init-xmemplay4/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#144"
+        },
+        {
+          "width": "L",
+          "operand": "startadr1"
+        },
+        {
+          "width": "L",
+          "operand": "startadr2"
+        },
+        {
+          "width": "L",
+          "operand": "dstartadr1"
+        },
+        {
+          "width": "L",
+          "operand": "dstartadr2"
+        },
+        {
+          "width": "L",
+          "operand": "len"
+        },
+        {
+          "width": "L",
+          "operand": "counter"
+        },
+        {
+          "width": "L",
+          "operand": "endcount"
+        },
+        {
+          "width": "W",
+          "operand": "fileart"
+        },
+        {
+          "width": "W",
+          "operand": "step"
+        },
+        {
+          "width": "W",
+          "operand": "mode"
+        },
+        {
+          "width": "W",
+          "operand": "midi"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xp4.ui -->
+»init_xmemplay4« - memory-play im HalfBuffer-System von 4
+Kanälen (analog/digital)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xp4.ui -->
+500, 144
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xp4.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>startadr1</i></td>
+<td> FIFO Play-Startadresse Buffer 1
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>startadr2</i></td>
+<td> FIFO Play-Startadresse Buffer 2
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>dstartadr1</i></td>
+<td> DSP Play-Startadresse Buffer 1
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>dstartadr2</i></td>
+<td> DSP Play-Startadresse Buffer 2
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>dendadr2</i></td>
+<td> länge der Buffer
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>counter</i></td>
+<td> Zähler-Startwert
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>endcount</i></td>
+<td> Wiedergabelänge bzw. Zählerende (in Byte)
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>fileart</i></td>
+<td> 3 = WAV-Datei anlegen
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>step</i></td>
+<td> Geschwindigkeit der Wiedergabe
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>mode</i></td>
+<td> bit 0 -&gt; loop
+<br>bit 1 -&gt; crossplay
+<br>bit 2 -&gt; MIDI
+<br>bit 3 -&gt; break
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>midi</i></td>
+<td> Midinote, bei der die Wiedergabe starten soll wird nur
+angegeben, wenn <i>mode</i> bit2 gesetzt ist!
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xp4.ui -->
+Adresse Rückgabewerte
+<br>int32_t 0 memposition
+<br>int32_t 4 memflag
+<br>int32_t 8 break
+<br>int32_t 12 fehler
+<br>int32_t 16 peakwert
+<br>int32_t 24 zählerposition
+<br>
+<br>&nbsp;
+<br>int32_t 32 memposition DSP
+<br>int32_t 36 memflag DSP
+<br>int32_t 40 break DSP
+<br>int32_t 44 fehler DSP
+<br>int32_t 48 peakwert DSP
+<br>int32_t 56 zählerposition DSP
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xp4.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xp4.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xp4.ui -->
+<a href="/historical/de/bindings-fur-init-xmemplay4/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xp4.ui -->
+<br>&nbsp;
+<pre>move.w    midi,-(sp)        ; Offset 38
+move.w    mode,-(sp)        ; Offset 36
+move.w    step,-(sp)        ; Offset 34
+move.w    fileart,-(sp)     ; Offset 32
+move.l    endcount,-(sp)    ; Offset 28
+move.l    counter,-(sp)     ; Offset 24
+move.l    len,-(sp)         ; Offset 20
+move.l    dstartadr2,-(sp)  ; Offset 16
+move.l    dstartadr1,-(sp)  ; Offset 12
+move.l    startadr2,-(sp)   ; Offset 8
+move.l    startadr1,-(sp)   ; Offset 4
+move.w    #144,-(sp)        ; Offset 2
+move.w    #500,-(sp)        ; Offset 0
+trap      #14               ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       40(sp),sp         ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

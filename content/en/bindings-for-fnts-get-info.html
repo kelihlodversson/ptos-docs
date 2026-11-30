@@ -1,0 +1,135 @@
+<!--
+{
+  "title": "Bindings for fnts_get_info",
+  "path": "gem/aes/fnts_/fnts_get_info.ui",
+  "id": "Bindings_20for_20fnts_get_info",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/fnts-get-info/",
+      "label": "fnts_get_info"
+    },
+    {
+      "href": "/historical/en/fnts-get-info/",
+      "label": "fnts_get_info"
+    },
+    {
+      "href": "/historical/en/fnts-get-name/",
+      "label": "fnts_get_name"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "fnts_get_info",
+  "description": "Bindings for fnts_get_info",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3109,
+  "parent": "fnts-get-info"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_info.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/historical/en/fnts-get-info/">fnts_get_info</a> ( <a href="/historical/en/fnt-dialog/">FNT_DIALOG</a> *fnt_dialog, int32_t id,
+int16_t *mono, int16_t *outline );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/fnts-get-info/">fnts_get_info</a> ( <a href="/historical/en/fnt-dialog/">FNT_DIALOG</a> *fnt_dialog, int32_t id,
+                        int16_t *mono, int16_t *outline )
+{
+   addr_in[0] = fnt_dialog;
+
+   int_in[0]    = 3;
+   int_in[1..2] = id;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (184);
+
+   *mono    = int_out[1];
+   *outline = int_out[2];
+   return ( int_out[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>184   # Function opcode</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>3     # Entry in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>3     # Entry in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>1     # Entry in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>0     # Entry in addr_out</td>
+</tr>
+<tr>
+  <td>addr_in</td>
+  <td>addr_in[0]</td>
+  <td>fnt_dialog</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>3     # Sub-opcode</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1..2]</td>
+  <td>id</td>
+</tr>
+<tr>
+  <td>int_out</td>
+  <td>int_out[0]</td>
+  <td>Return value</td>
+</tr>
+<tr>
+  <td>int_out+2</td>
+  <td>int_out[1]</td>
+  <td>mono</td>
+</tr>
+<tr>
+  <td>int_out+4</td>
+  <td>int_out[2]</td>
+  <td>outline</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

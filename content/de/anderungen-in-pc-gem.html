@@ -1,0 +1,173 @@
+<!--
+{
+  "title": "Änderungen in PC-GEM",
+  "path": "gem/vdi/control/v_opnwk_pc_gem.ui",
+  "id": "UDO__C3_84nderungen_20in_20PC-GEM",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/kontrollfunktionen/",
+      "label": "Kontrollfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-v-opnwk/",
+      "label": "Bindings für v_opnwk"
+    },
+    {
+      "href": "/historical/de/v-pat-rotate/",
+      "label": "v_pat_rotate"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Kontrollfunktionen",
+  "description": "Änderungen in PC-GEM",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2443,
+  "parent": "kontrollfunktionen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_opnwk_pc_gem.ui -->
+<p>Ab PC-GEM/3 wurde das work_in-Feld bei <a href="/historical/de/v-opnwk/">v_opnwk</a> erweitert, um
+noch zur Laufzeit einige Einstellungen für den Treiber vornehmen zu
+können. Die folgenden Informationen sind jedoch <i>nicht</i>
+kompatibel zum Atari-GEM bzw. zu <a href="/historical/de/nvdi/">NVDI</a>. Es gilt:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Element</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[11]</td>
+<td> Im niederwertigen Byte wird die Ausgabe genauer spezifiziert.
+Es gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Datei
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> serieller Port
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> paralleler Port
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> gerätespezifisch (direkt)
+</td></tr>
+
+<tr><td class="historical-nowrap">255 =</td>
+<td> Default-Schnittstelle
+
+</td></tr>
+</tbody></table></div>
+
+<br>Im höherwertigen Byte wird die Seitengröße angegeben. Es
+gilt:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Letter Size ( 8.50 * 11.00 Zoll)
+</td></tr>
+
+<tr><td class="historical-nowrap">5 =</td>
+<td> Half Size ( 8.50 * 5.50 Zoll)
+</td></tr>
+
+<tr><td class="historical-nowrap">10 =</td>
+<td> B5 Size (18.20 * 25.00 cm)
+</td></tr>
+
+<tr><td class="historical-nowrap">20 =</td>
+<td> Letter Size ( 8.50 * 11.00 Zoll)
+</td></tr>
+
+<tr><td class="historical-nowrap">30 =</td>
+<td> A4 Size (21.00 * 29.70 cm)
+</td></tr>
+
+<tr><td class="historical-nowrap">40 =</td>
+<td> Legal Size ( 8.50 * 14.00 Zoll)
+</td></tr>
+
+<tr><td class="historical-nowrap">50 =</td>
+<td> Double Size (11.00 * 17.00 Zoll)
+</td></tr>
+
+<tr><td class="historical-nowrap">55 =</td>
+<td> Broad Sheet (14.00 * 11.00 Zoll)
+</td></tr>
+
+<tr><td class="historical-nowrap">255 =</td>
+<td> Benutzerspezifiziert (work_in[101,102])
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[12]</td>
+<td> Ausgabeport bzw. Dateiname
+</td></tr>
+
+<tr><td class="historical-nowrap">...</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">...</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[100]</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[101]</td>
+<td> Seitenbreite in 1/100 Zoll
+</td></tr>
+
+<tr><td class="historical-nowrap">work_in[102]</td>
+<td> Seitenhöhe in 1/100 Zoll
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[14]</td>
+<td> Hat den Wert 11, wenn Escapement-Text verfügbar ist.
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[24]</td>
+<td> Hat den Wert 11, wenn Escapement-Text der einzig verfügbare
+Text auf dem Ausgabegerät ist, und anderenfalls den Wert 10.
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[44]</td>
+<td> Ein Wert von -1 bedeutet, daß das Ausgabegerät im <a href="/historical/de/v-orient/#Querformat">Querformat</a>
+ausgeben kann, ohne daß die Applikation selbst die Grafik drehen
+muss. Das OUTPUT-Programm von PC-GEM übernimmt das Drehen
+allerdings selbst, da diese Möglichkeit in älteren GEM-Versionen
+noch nicht zur Verfügung stand.
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Hinweis:</b> Besitzt work_in[11] den Wert 1 oder 2, so muß
+work_in[12] auf die Port-Nummer gestellt werden (LPT1 = 0, LPT2 = 1,
+COM1 = 0, etc.). Besitzt work_in[11] hingegen den Wert 0, so muß sich
+ab work_in[12] der Name der Datei befinden, in die geschrieben werden
+soll; dieser wird Zeichen für Zeichen (16-Bit-Worte !) geschrieben,
+und muss mit dem Wert Null enden.
+</p>
+<p>Querverweis: <a href="/historical/de/kontrollfunktionen/">Kontrollfunktionen</a> &nbsp; <a href="/historical/de/v-opnwk/">v_opnwk</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

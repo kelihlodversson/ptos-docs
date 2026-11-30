@@ -1,0 +1,60 @@
+<!--
+{
+  "title": "Bindings for read_config_byte",
+  "path": "xbios/pci_bios/read_config_byte.ui",
+  "id": "Bindings_20for_20read_config_byte",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/read-config-byte/",
+      "label": "read_config_byte"
+    },
+    {
+      "href": "/historical/en/read-config-byte/",
+      "label": "read_config_byte"
+    },
+    {
+      "href": "/historical/en/read-config-longword/",
+      "label": "read_config_longword"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "read_config_byte",
+  "description": "Bindings for read_config_byte",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1038,
+  "parent": "read-config-byte"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_config_byte.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>int32_t <a href="/historical/en/fast-read-config-byte/">fast_read_config_byte</a> (int32_t handle, uint8_t reg,
+uint8_t *address);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       address       ; Offset 8
+move.w    reg,-(sp)     ; Offset 6
+move.l    handle,-(sp)  ; Offset 2
+move.w    #302,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       12(sp),sp     ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

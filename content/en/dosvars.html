@@ -1,0 +1,104 @@
+<!--
+{
+  "title": "DOSVARS",
+  "path": "gemdos/structures/DOSVARS.ui",
+  "id": "DOSVARS",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/gemdos-structures/",
+      "label": "GEMDOS structures"
+    },
+    {
+      "href": "/historical/en/dostime/",
+      "label": "DOSTIME"
+    },
+    {
+      "href": "/historical/en/dta/",
+      "label": "DTA"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "GEMDOS structures",
+  "description": "DOSVARS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1796,
+  "parent": "gemdos-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/structures/DOSVARS.ui -->
+<pre>typedef struct
+{
+   int8_t    *in_dos;                 /* Adress of the DOS semaphore  */
+   int16_t   *dos_time;               /* Adress of the DOS time       */
+   int16_t   *dos_date;               /* Adress of the DOS date       */
+   int32_t   res1;                    /*                              */
+   int32_t   res2;                    /*                              */
+   int32_t   res3;                    /* is 0L                        */
+   VOID      *act_pd;                 /* Running program              */
+   int32_t   res4;                    /*                              */
+   int16_t   res5;                    /*                              */
+   VOID      *res6;                   /*                              */
+   VOID      *res7;                   /* Internal DOS memory list     */
+   VOID      (*resv_intmem)();        /* Extend DOS memory            */
+   int32_t   (*<a href="/historical/en/the-system-variables/#etv_critic">etv_critic</a>)();         /* <a href="/historical/en/the-system-variables/#etv_critic">etv_critic</a> of the <a href="/historical/en/gemdos/">GEMDOS</a>     */
+   int8_t *  ((*err_to_str)(int8_t e)); /* Conversion code-&gt;plain text */
+   VOID      *xaes_appls;             /*                              */
+   VOID      *mem_root;               /*                              */
+   VOID      *ur_pd;                  /*                              */
+} DOSVARS;
+</pre>
+<p><b>Note:</b> These variables are READ-ONLY !
+</p>
+<p>With the aid of the function <i>resv_intmem</i> one can reserve
+memory for internal memory management (similar to using FOLDRnnnn). In
+contrast to TOS however this is stressed far less, so that
+extension is not usually necessary. If memory has to be extended,
+which also happens with <a href="/historical/en/additional-programs-for-magic/#ADDMEM">ADDMEM</a>, then one passes to the function
+<i>resv_intmem</i> the address in register A0, and the length of the
+memory block to be reserved in register D0.
+</p>
+<p><b>The prototype for the <i>Event Critic Handler</i> runs:</b>
+</p>
+<pre>int32_t <a href="/historical/en/the-system-variables/#etv_critic">etv_critic</a> (int16_t errcode, int16_t drvnr)
+</pre>
+<p>Note that the function expects the arguments on the stack, and
+hence in <i>Pure-C</i> must be declared as <i>cdecl</i>.
+</p>
+<p>The function <i>err_to_str</i> expects in register D0 a TOS
+error-code, and returns in registers D0 and A0 a pointer to the
+descriptive character string. With an invalid error-code one receives
+in D0 a NULL, and in A0 a pointer to the character string 'TOS
+error'.
+</p>
+<p>As seen by KAOS 1.4.2 the structure looks like this:
+</p>
+<pre>typedef struct
+{
+   int8_t    *in_dos;                 /* Address of the DOS semaphores */
+   int16_t   *dos_time;               /* Address of the DOS time       */
+   int16_t   *dos_date;               /* Address of the DOS date       */
+   int32_t   dos_stack;               /* Stack for DOS itself          */
+   int32_t   pgm_superset;            /* User-program super stack      */
+   <a href="/historical/en/md/">MD</a>        *menlist[3];             /* Address of the 3 <a href="/historical/en/md/">MD</a> lists     */
+   VOID      *act_pd;                 /* Running program               */
+   FCB       *fcbx;                   /* Files                         */
+   int16_t   fcbn;                    /* Length of fcbx[]              */
+   DMD       *dmdx;                   /* Pointer to 16 DMDs            */
+   IMB       *imbx;                   /* Internal DOS memory list      */
+   VOID      (*resv_intmem)();        /* Extend DOS memory             */
+   int32_t   (*<a href="/historical/en/the-system-variables/#etv_critic">etv_critic</a>)();         /* <a href="/historical/en/the-system-variables/#etv_critic">etv_critic</a> of the <a href="/historical/en/gemdos/">GEMDOS</a>      */
+   int8_t *  ((*err_to_str)(int8_t e)); /* Conversion code-&gt;clear text */
+} DOSVARS;
+</pre>
+<p>See also: <a href="/historical/en/aesvars/">AESVARS</a> &nbsp; <a href="/historical/en/cookie-magx/">Cookie of MagiC</a> &nbsp; <a href="/historical/en/sconfig/">Sconfig</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

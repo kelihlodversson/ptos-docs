@@ -1,0 +1,138 @@
+<!--
+{
+  "title": "objc_find",
+  "path": "gem/aes/objc_/objc_find.ui",
+  "id": "objc_find",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/object-library/",
+      "label": "Object library"
+    },
+    {
+      "href": "/historical/en/bindings-for-objc-edit/",
+      "label": "Bindings for objc_edit"
+    },
+    {
+      "href": "/historical/en/bindings-for-objc-find/",
+      "label": "Bindings for objc_find"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Object library",
+  "description": "Find which object that lies at the specified screen position.",
+  "prototype": "int16_t objc_find ( OBJECT *ob_ftree, int16_t ob_fstartob,\nint16_t ob_fdepth, int16_t ob_fmx, int16_t ob_fmy );",
+  "operation": "Find which object that lies at the specified\nscreen position.",
+  "function": true,
+  "order": 3004,
+  "parent": "object-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-objc-find/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_find.ui -->
+»Object find« - Find which object that lies at the specified
+screen position.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_find.ui -->
+43
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_find.ui -->
+The call objc_find determines which object is found at given
+screen coordinates. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_ftree</td>
+<td> Address of the relevant object tree
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_fstartob</td>
+<td> <a href="/historical/en/index/">Index</a> of the object at which the search is to start
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_fdepth</td>
+<td> Number of generations that are to be searched (0 = parent
+object only), 7 max.
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_fmx</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_fmy</td>
+<td> Y-coordinate of screen position to search
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_find.ui -->
+The object index found at the coordinates <i>ob_fmx</i>,
+<i>ob_fmy</i> (or -1 for 'no object found').
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_find.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_find.ui -->
+<a href="/historical/en/object-library/">Object library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_find.ui -->
+<a href="/historical/en/bindings-for-objc-find/">Binding</a> &nbsp; <a href="/historical/en/object/">OBJECT</a> &nbsp; <a href="/historical/en/objc-xfind/">objc_xfind</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_find.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/objc-find/">objc_find</a> (<a href="/historical/en/object/">OBJECT</a> *ob_ftree, int16_t ob_fstartob,
+                   int16_t ob_fdepth, int16_t ob_fmx,
+                   int16_t ob_fmy)
+{
+   int_in[0]  = ob_fstartob;
+   int_in[1]  = ob_fdepth;
+   int_in[2]  = ob_fmx;
+   int_in[3]  = ob_fmy;
+   addr_in[0] = ob_ftree;
+
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(43) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,128 @@
+<!--
+{
+  "title": "fnts_add",
+  "path": "gem/aes/fnts_/fnts_add.ui",
+  "id": "fnts_add",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/font-selection-fnts/",
+      "label": "Font selection"
+    },
+    {
+      "href": "/historical/en/font-selection-fnts/",
+      "label": "Font selection"
+    },
+    {
+      "href": "/historical/en/bindings-for-fnts-add/",
+      "label": "Bindings for fnts_add"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Font selection",
+  "description": "Add user's fonts for selection.",
+  "prototype": "int16_t fnts_add ( FNT_DIALOG *fnt_dialog, FNTS_ITEM\n*user_fonts );",
+  "operation": "Add user's fonts for\nselection.",
+  "function": true,
+  "order": 3096,
+  "parent": "font-selection-fnts",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fnts-add/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_add.ui -->
+»Font selector add user fonts« - Add user's fonts for
+selection.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_add.ui -->
+185 (sub-opcode 0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_add.ui -->
+The call fnts_add adds the user's fonts to those of those
+displayed by the font selector. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>fnt_dialog</i></td>
+  <td>Pointer to management structure</td>
+</tr>
+<tr>
+  <td><i>user_fonts</i></td>
+  <td>Pointer to user fonts</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hint:</b> The IDs of these fonts must be higher than 65535.
+In addition the pointer to a display function must be entered into the
+structure element <i>display.</i>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_add.ui -->
+On successful execution the function returns the value 1. A
+value of 0 on the other hand signals an error.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_add.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_add.ui -->
+<a href="/historical/en/font-selection-fnts/">Font selection</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_add.ui -->
+<a href="/historical/en/bindings-for-fnts-add/">Binding</a> &nbsp; <a href="/historical/en/fnts-delete/">fnts_delete</a> &nbsp; <a href="/historical/en/fnts-remove/">fnts_remove</a> &nbsp; <a href="/historical/en/about-the-xfsl-interface/">xFSL interface</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_add.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/fnts-add/">fnts_add</a> ( <a href="/historical/en/fnt-dialog/">FNT_DIALOG</a> *fnt_dialog,
+                   <a href="/historical/en/fnts-item/">FNTS_ITEM</a> *user_fonts )
+{
+   addr_in[0] = fnt_dialog;
+   addr_in[1] = user_fonts;
+
+   int_in[0] = 0;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (185);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

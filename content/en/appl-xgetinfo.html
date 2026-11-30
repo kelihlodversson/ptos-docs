@@ -1,0 +1,70 @@
+<!--
+{
+  "title": "appl_xgetinfo",
+  "path": "gem/aes/appl_/appl_getinfo.ui",
+  "id": "appl_xgetinfo",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/appl-getinfo/",
+      "label": "appl_getinfo"
+    },
+    {
+      "href": "/historical/en/bindings-for-appl-getinfo/",
+      "label": "Bindings for appl_getinfo"
+    },
+    {
+      "href": "/historical/en/appl-getinfo-str/",
+      "label": "appl_getinfo_str"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "appl_getinfo",
+  "description": "appl_xgetinfo",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2572,
+  "parent": "appl-getinfo"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_getinfo.ui -->
+<a id="appl_getinfo_2C_20Existence_20of"></a>
+<pre>/* The following code tests whether <a href="/historical/en/appl-getinfo/">appl_getinfo</a> is available in the
+   current system environment, and if positive calls the aforesaid
+   function.
+
+   It is suggested that instead of <a href="/historical/en/appl-getinfo/">appl_getinfo</a>, only appl_xgetinfo
+   be used in your own programs. */
+
+
+GLOBAL int16_t appl_xgetinfo ( int16_t type, int16_t *out1, int16_t *out2,
+                            int16_t *out3, int16_t *out4 )
+{
+
+   BOOLEAN has_agi = FALSE;
+
+   has_agi = ((_GemParBlk.global[0] == 0x399 &amp;&amp; (is_<a href="/historical/en/magic/">MagiC</a>() &gt;= 0x0200))
+             || (_GemParBlk.global[0] &gt;= 0x400)
+             || (<a href="/historical/en/appl-find/">appl_find</a> ("?AGI") == 0));
+
+   if (has_agi)
+      return (<a href="/historical/en/appl-getinfo/">appl_getinfo</a> (type, out1, out2, out3, out4));
+   else
+      return (0);
+} /* appl_xgetinfo */
+</pre>
+<p>The query 'is_<a href="/historical/en/magic/">MagiC</a>' is a function that evaluates the MagiC
+cookie and returns the version number. This is necessary as MagiC 2
+already knows the function appl_getinfo, but does not as yet permit interro
+gation with "?AGI".
+</p>
+<p>See also: <a href="/historical/en/application-library/">Applications</a> &nbsp; <a href="/historical/en/gem/">GEM</a> &nbsp; <a href="/historical/en/style-guidelines/">Style guidelines</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

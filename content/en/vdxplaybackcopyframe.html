@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "vdxPlaybackCopyFrame",
+  "path": "xbios/vidix/vdxplaybackcopyframe.ui",
+  "id": "vdxPlaybackCopyFrame",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/vidix-xbios-extension/",
+      "label": "VIDIX XBIOS extension"
+    },
+    {
+      "href": "/historical/en/bindings-for-vdxinit/",
+      "label": "Bindings for vdxInit"
+    },
+    {
+      "href": "/historical/en/bindings-for-vdxplaybackcopyframe/",
+      "label": "Bindings for vdxPlaybackCopyFrame"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "VIDIX XBIOS extension",
+  "description": "Copy frame with DMA.",
+  "prototype": "int32_t vdxPlaybackCopyFrame ( vidix_dma_t *dmai ) ;",
+  "operation": "Copy frame with DMA.",
+  "function": true,
+  "order": 1367,
+  "parent": "vidix-xbios-extension",
+  "bindings": {
+    "href": "/historical/en/bindings-for-vdxplaybackcopyframe/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 416,
+      "args": [
+        {
+          "width": "L",
+          "operand": "dma"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackcopyframe.ui -->
+»vdxPlaybackCopyFrame« - Copy frame with DMA.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackcopyframe.ui -->
+416 (0x01a0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackcopyframe.ui -->
+Function for copy frame with the DMA.
+<br>&nbsp;
+<br><b>Warning:</b> This function is optional.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackcopyframe.ui -->
+Driver should return 0 else <a href="/historical/en/gemdos-error-messages/#EINVAL">EINVAL</a>, <a href="/historical/en/gemdos-error-messages/#ERANGE">ERANGE</a>, <a href="/historical/en/gemdos-error-messages/#ENOMEM">ENOMEM</a>, <a href="/historical/en/gemdos-error-messages/#E2BIG">E2BIG</a> or
+<a href="/historical/en/gemdos-error-messages/#ENOSYS">ENOSYS</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackcopyframe.ui -->
+CT60/CTPCI hardware acceleration board and FireBee.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackcopyframe.ui -->
+<a href="/historical/en/vidix-xbios-extension/">VIDIX XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackcopyframe.ui -->
+<a href="/historical/en/bindings-for-vdxplaybackcopyframe/">Binding</a> &nbsp; <a href="/historical/en/vdxconfigplayback/">vdxConfigPlayback</a> &nbsp; <a href="/historical/en/vdxplaybackframeselect/">vdxPlaybackFrameSelect</a> &nbsp;
+<a href="/historical/en/vdxquerydmastatus/">vdxQueryDMAStatus</a> &nbsp; <a href="/historical/en/vdxqueryfourcc/">vdxQueryFourcc</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackcopyframe.ui -->
+<br>&nbsp;
+<pre>pea       dma          ; Offset 2
+move.w    #416,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

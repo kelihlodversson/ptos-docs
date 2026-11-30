@@ -1,0 +1,145 @@
+<!--
+{
+  "title": "wdlg_create",
+  "path": "gem/aes/wdlg_/wdlg_create.ui",
+  "id": "wdlg_create",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/window-dialogs/",
+      "label": "Window-dialogs"
+    },
+    {
+      "href": "/historical/en/bindings-for-wdlg-close/",
+      "label": "Bindings for wdlg_close"
+    },
+    {
+      "href": "/historical/en/bindings-for-wdlg-create/",
+      "label": "Bindings for wdlg_create"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Window-dialogs",
+  "description": "Create a window-dialog",
+  "prototype": "DIALOG *wdlg_create ( HNDL_OBJ handle_exit, OBJECT *tree, void\n*user_data, int16_t code, void *data, int16_t flags );",
+  "operation": "Create a window-dialog",
+  "function": true,
+  "order": 2725,
+  "parent": "window-dialogs",
+  "bindings": {
+    "href": "/historical/en/bindings-for-wdlg-create/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_create.ui -->
+»Window-dialog create« - Create a window-dialog
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_create.ui -->
+160
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_create.ui -->
+The function wdlg_create allocates memory for a dialog
+structure and initializes it. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle_exit</td>
+<td> Pointer to the service function
+</td></tr>
+
+<tr><td class="historical-nowrap">tree</td>
+<td> Pointer to the object tree
+</td></tr>
+
+<tr><td class="historical-nowrap">user_data</td>
+<td> Pointer to user info
+</td></tr>
+
+<tr><td class="historical-nowrap">code</td>
+<td> Passed to <i>handle_exit</i>in <a href="/historical/en/hndl-obj/">HNDL_OBJ</a> <i>clicks</i>
+</td></tr>
+
+<tr><td class="historical-nowrap">data</td>
+<td> Passed to <i>handle_exit</i>in <a href="/historical/en/hndl-obj/">HNDL_OBJ</a> <i>data</i>
+</td></tr>
+
+<tr><td class="historical-nowrap">flags</td>
+<td> Various flags:
+<br>1 = Enable background operation
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_create.ui -->
+Pointer to the dialog structure.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_create.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_create.ui -->
+<a href="/historical/en/window-dialogs/">Window-dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_create.ui -->
+<a href="/historical/en/bindings-for-wdlg-create/">Binding</a> &nbsp; <a href="/historical/en/wdlg-open/">wdlg_open</a> &nbsp; <a href="/historical/en/wdlg-close/">wdlg_close</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_create.ui -->
+<br>&nbsp;
+<pre><a href="/historical/en/dialog/">DIALOG</a> *<a href="/historical/en/wdlg-create/">wdlg_create</a> ( <a href="/historical/en/hndl-obj/">HNDL_OBJ</a> handle_exit, <a href="/historical/en/object/">OBJECT</a> *tree,
+                      void *user_data, int16_t code,
+                      void *data, int16_t flags )
+{
+   addr_in[0] = handle_exit;
+   addr_in[1] = tree;
+   addr_in[2] = user_data;
+   addr_in[3] = data;
+
+   int_in[0] = code
+   int_in[1] = flags;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (160);
+
+   return ( addr_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

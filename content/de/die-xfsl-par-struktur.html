@@ -1,0 +1,230 @@
+<!--
+{
+  "title": "Die xFSL_PAR-Struktur",
+  "path": "protokol/xfsl.u",
+  "id": "Die_20xFSL_PAR-Struktur",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/der-erweiterte-aufruf/",
+      "label": "Der erweiterte Aufruf"
+    },
+    {
+      "href": "/historical/de/die-vdi-workstation/",
+      "label": "Die VDI–Workstation"
+    },
+    {
+      "href": "/historical/de/die-kontrollflags/",
+      "label": "Die Kontrollflags"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Der erweiterte Aufruf",
+  "description": "Die xFSL_PAR-Struktur",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3695,
+  "parent": "der-erweiterte-aufruf"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<a id="xFSL_PAR"></a>
+<p>Über diese Struktur haben Sie weitgehenden Einfluß auf das
+Verhalten des Fontselektors und die Art der dargestellten Fonts. Daher
+fällt die Beschreibung der Möglichkeiten auch etwas länger aus
+…
+</p>
+<blockquote>
+<pre>typedef struct
+{
+ int            par_size;    /* Größe der xFSL_PAR-Struktur   */
+ int            pfi_size;    /* Größe der <a href="/historical/de/die-pfontinfo-struktur/#PFONTINFO">PFONTINFO</a>-Struktur  */
+ unsigned long  control;     /* Kontrollflags                 */
+ const char    *headline;    /* Überschrift oder 0L           */
+ const char    *example;     /* Beispieltext oder 0L          */
+ const char    *helptext;    /* Text des Hilfe-Buttons od. 0L */
+ <a href="/historical/de/die-pfontinfo-struktur/#PFONTINFO">PFONTINFO</a>     *font;        /* Zeiger auf Fontinfo-Struktur  */
+ unsigned int   fontflags;   /* erlaubte Fontarten            */
+ const char    *poptext;     /* Text vor dem <a href="/historical/de/popup/">Popup</a> oder 0L    */
+ int            num_entries; /* Anzahl der Einträge (0..n)    */
+ int            sel_entry;   /* Selektierter Eintrag (0..n-1) */
+ <a href="/historical/de/das-user-popup/#xFSL_PENTRY">xFSL_PENTRY</a>   *popup;       /* Zeiger auf ein <a href="/historical/de/popup/">Popup</a> oder 0L  */
+ char          *helpinfo;    /* Zeiger auf Hilfedatei/-seite  */
+} xFSL_PAR;
+</pre>
+</blockquote>
+<p>Trotz der Vielzahl der Einträge ist eigentlich alles ganz
+einfach, zumal Sie Felder, die Sie nicht benötigen oder deren
+Bedeutung Ihnen noch nicht klar ist, einfach mit Null ausfüllen
+können, worauf der Fontselektor dann sinnvolle Defaultwerte annehmen
+wird.
+</p>
+<p>Die Felder im einzelnen:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><code>par_size</code></td>
+<td> Dieses Feld darf nicht auf Null gesetzt werden, hier wird die
+Größe der <code>xFSL_PAR</code>–Struktur in Bytes eingetragen,
+weshalb man in C einfach schreiben kann
+<br>&nbsp;
+<blockquote>
+<pre>xpar.par_size=sizeof(xFSL_PAR);
+</pre>
+</blockquote>
+<br>Die Größe der Struktur beträgt z.Z. 42 Bytes. Sollte die
+Struktur erweitert werden, kann der Fontselektor an der Größenangabe
+erkennen, ob er es mit einer neuen oder einer alten Struktur zu tun
+hat.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>pfi_size</code></td>
+<td> Auch dieses Feld darf nicht Null sein, hier muß die Größe
+der <code><a href="/historical/de/die-pfontinfo-struktur/#PFONTINFO">PFONTINFO</a></code>–Struktur eingetragen werden, also
+<br>&nbsp;
+<blockquote>
+<pre>xpar.pfi_size=sizeof(<a href="/historical/de/die-pfontinfo-struktur/#PFONTINFO">PFONTINFO</a>);
+</pre>
+</blockquote>
+<br>Die aktuelle Größe der <code><a href="/historical/de/die-pfontinfo-struktur/#PFONTINFO">PFONTINFO</a></code>–Struktur
+beträgt 38 Bytes und könnte ebenfalls in Zukunft erweitert werden.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>control</code></td>
+<td> Dies sind die sogenannten Kontrollflags, über die das
+Verhalten des Fontselektors beeinflußt werden kann (z.B. ob er als
+Fenster oder als Dialog erscheinen soll).
+<br>&nbsp;
+<br>Diesen Flags wurde ein eigener Abschnitt gewidmet.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>headline</code></td>
+<td> Dies ist, wie schon vom einfachen Aufruf her bekannt, ein
+Zeiger auf eine Überschrift für den Fontselektor. Fehlt diese (d.h.
+`<code>headline</code>' enthält Null), dann wird der Fontselektor eine
+Default–Überschrift einsetzen.
+<br>&nbsp;
+<br>Die Länge der Überschrift sollte sich in dem noch vom <a href="/historical/de/fontselektor-ubersicht/#UFSL">UFSL</a>
+vorgegebenen Rahmen (34 Zeichen) bewegen, der Fontselektor wird
+längere Überschriften aber ggfs. kürzen.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>example</code></td>
+<td> Ein Zeiger auf einen Beispieltext. Der Fontselektor zeigt für
+den jeweils eingestellten Font ein Schriftbeispiel an, dessen Text
+hiermit vorgegeben werden kann. Fehlt dieser Text (d.h.
+`<code>example</code>' enthält Null), wird der Fontselektor einen
+Defaulttext anzeigen (z.B. den Namen des jeweiligen Zeichensatzes).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>helptext</code></td>
+<td> Dies ist der Text für einen Button, der links unten im
+Fontselektor eingeblendet werden kann. Im Normalfall wird man dort
+einen Button mit der Aufschrift <q>Hilfe</q> oder <q>Help</q>
+einblenden wollen, um dem Anwender die Funktion des Fontselektors zu
+erklären, und wofür der ausgewählte Font verwendet wird.
+<br>&nbsp;
+<br>Fehlt dieser Text (d.h. `<code>helptext</code>' enthält Null), wird
+auch kein Hilfe-Button eingeblendet. Dann wird <code><a href="/historical/de/xfsl-event/">xfsl_event</a></code> auch
+nicht den Rückgabewert <code>xFS_HELP</code> liefern.
+<br>&nbsp;
+<br>Man sollte einen kurzen Text wählen (etwa 8 Zeichen), der
+Fontselektor wird längere Texte aber ggfs. kürzen.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>font</code></td>
+<td> Dies ist ein Zeiger auf eine Struktur (<code><a href="/historical/de/die-pfontinfo-struktur/#PFONTINFO">PFONTINFO</a></code>), die
+einen Font beschreibt. Die Struktur wird sowohl zur Übergabe von
+Werten an den Fontselektor als auch zur Rückgabe des ausgewählten
+Fonts verwendet.
+<br>&nbsp;
+<br>Auch dieser Struktur ist ein eigener Abschnitt gewidmet.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>fontflags</code></td>
+<td> Dies sind wieder die vom einfachen Aufruf bekannten Fontflags,
+mit denen Sie die zur Auswahl gestellten Fonts beeinflußen können.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>poptext</code>, <code>num_entries</code>, <code>sel_entry</code>, <code>popup</code>:</td>
+<td> Mit diesen vier Parametern können Sie ein zusätzliches Popup
+in den Fontselektor einblenden lassen. Wegen der vielfältigen
+Möglichkeiten gibt's dafür auch wieder einen eigenen Abschnitt.
+<br>&nbsp;
+<br>Wollen Sie kein Popup, so setzen Sie diese vier Werte einfach
+auf Null.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>helpinfo</code></td>
+<td> Dies ist ein reiner Ausgabeparameter: Wenn der
+Hilfe–Button angewählt wurde (sofern vorhanden, siehe
+`<code>helptext</code>'), dann steht hier ein Zeiger auf einen Dateinamen
+einer Hilfedatei und den Namen einer Seite, die angezeigt werden kann.
+Der Dateiname wird ohne Pfad und Extension angegeben, der Seitenname
+folgt direkt dahinter, durch ein Komma getrennt.
+<br>&nbsp;
+<blockquote>
+<b>Der String darf nur gelesen, aber nicht verändert werden!</b>
+<br>&nbsp;
+</blockquote>
+<br>Wenn Sie bei <code>xFS_HELP</code> nicht selbst eine Hilfe anzeigen
+wollen, dann können Sie mit diesen Informationen ein Hilfesystem
+(z.B. ST–Guide) aufrufen.
+<br>&nbsp;
+<br><b>Beispiel:</b> <code><a href="/historical/de/xfsl-event/">xfsl_event</a></code> gibt <code>xFS_HELP</code>
+zurück, in `<code>helpinfo</code>' findet sich ein Zeiger auf den String
+<br>&nbsp;
+<blockquote>
+<pre>toll,Der tollste Fontselektor aller Zeiten
+</pre>
+</blockquote>
+<br>Daraus läßt sich dann folgender Aufruf für ST-Guide
+erstellen:
+<br>&nbsp;
+<blockquote>
+<pre>*:\toll.hyp Der tollste Fontselektor aller Zeiten
+</pre>
+</blockquote>
+<br>Man hängt also an den Dateinamen die Extension für das
+jeweilige Hilfesystem an und übergibt den Teil nach dem ersten Komma
+als Seitenname.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br>
+<p>Um es nochmals zu betonen: Felder, die sie nicht benötigen oder
+noch nicht verstehen, können Sie zunächst einfach auf Null setzen.
+Ausnahmen sind nur
+</p>
+<ul>
+<li><p> `<code>par_size</code>', die Größe der
+<code>xFSL_PAR</code>–Struktur selbst
+<br>&nbsp;
+</p></li>
+<li><p> `<code>pfi_size</code>', die Größe der
+<code><a href="/historical/de/die-pfontinfo-struktur/#PFONTINFO">PFONTINFO</a></code>–Struktur
+<br>&nbsp;
+</p></li>
+<li><p> `<code>font</code>', der Zeiger auf die
+<code><a href="/historical/de/die-pfontinfo-struktur/#PFONTINFO">PFONTINFO</a></code>–Struktur
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

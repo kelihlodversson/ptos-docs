@@ -1,0 +1,54 @@
+<!--
+{
+  "title": "Cookie, XFRB",
+  "path": "bios/cookie/description/XFRB.ui",
+  "id": "Cookie_2C_20XFRB",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/cookie-und-xbra-liste/",
+      "label": "Cookie- und XBRA-Liste"
+    },
+    {
+      "href": "/historical/de/cookie-xdsk/",
+      "label": "Cookie, XDsk"
+    },
+    {
+      "href": "/historical/de/cookie-xfs1/",
+      "label": "Cookie, XFS1"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Cookie- und XBRA-Liste",
+  "description": "Cookie, XFRB",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 607,
+  "parent": "cookie-und-xbra-liste"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/XFRB.ui -->
+<a id="Fast-RAM-Buffer_2C_20Extended"></a>
+<a id="Extended-Fast-RAM-Buffer"></a>
+<p><b>Extended-Fast-RAM-Buffer</b>
+</p>
+<p>Der Cookie wird u.a. vom Festplatten-Treiber HDDRIVER angelegt,
+und zeigt auf die folgende Struktur:
+</p>
+<pre>typedef struct xfrb
+{
+   int16_t version;   /* Versionsnummer im BCD-Format */
+   int8_t  *xflock;   /* <a href="/historical/de/powerdos/#Semaphore">Semaphore</a>                    */
+   int8_t  *buffer;   /* Pufferadresse                */
+   int32_t size;      /* Puffergröße                  */
+   xfrb    *next;     /* Zeiger auf nächsten XFRB     */
+} XFRB;
+</pre>
+<!-- END_TOS.HYP -->
+</template>

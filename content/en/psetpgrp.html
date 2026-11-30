@@ -1,0 +1,133 @@
+<!--
+{
+  "title": "Psetpgrp",
+  "path": "gemdos/prozess/psetpgrp.ui",
+  "id": "Psetpgrp",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-psetlimit/",
+      "label": "Bindings for Psetlimit"
+    },
+    {
+      "href": "/historical/en/bindings-for-psetpgrp/",
+      "label": "Bindings for Psetpgrp"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Get/Set process group number of a process.",
+  "prototype": "int16_t Psetpgrp ( int16_t pid, int16_t newgrp );",
+  "operation": "Get/Set process group number of a process.",
+  "function": true,
+  "order": 1587,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-psetpgrp/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 270,
+      "args": [
+        {
+          "width": "W",
+          "operand": "pid"
+        },
+        {
+          "width": "W",
+          "operand": "newgrp"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetpgrp.ui -->
+»Psetpgrp« - Get/Set process group number of a process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetpgrp.ui -->
+270
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetpgrp.ui -->
+The function Psetpgrp alters the group number of the process
+with the ID <i>pid</i> to the value <i>newgrp</i>, or inquires the
+group number if <i>newgrp</i> is negative. The process must have the
+same UID as the current process, or be the parent of it.
+<br>&nbsp;
+<br>If <i>pid</i> = 0, the process group of the current process
+will be set. If <i>newgrp</i> = 0, the process group will be set to
+the value of the PID of the current process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetpgrp.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&gt;= 0&nbsp; :</td>
+<td> No error (new or current process group number)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EFILNF">EFILNF</a>:</td>
+<td> The process <i>pid</i> does not exist
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a>:</td>
+<td> The process <i>pid</i> has a different UID, and is not a child
+of the calling process
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetpgrp.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetpgrp.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetpgrp.ui -->
+<a href="/historical/en/bindings-for-psetpgrp/">Binding</a> &nbsp; <a href="/historical/en/pkill/">Pkill</a> &nbsp; <a href="/historical/en/pgetpgrp/">Pgetpgrp</a> &nbsp; <a href="/historical/en/pgetpid/">Pgetpid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetpgrp.ui -->
+<br>&nbsp;
+<pre>move.w    newgrp,-(sp)  ; Offset 4
+move.w    pid,-(sp)     ; Offset 2
+move.w    #270,-(sp)    ; Offset 0
+trap      #1            ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

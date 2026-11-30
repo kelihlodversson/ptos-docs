@@ -1,0 +1,80 @@
+<!--
+{
+  "title": "FILESYS",
+  "path": "magic/XFS/xfs_de.ui",
+  "id": "FILESYS",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xfs-strukturen/",
+      "label": "XFS-Strukturen"
+    },
+    {
+      "href": "/historical/de/devdrv/",
+      "label": "DEVDRV"
+    },
+    {
+      "href": "/historical/de/fs-descr/",
+      "label": "fs_descr"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "XFS-Strukturen",
+  "description": "FILESYS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3425,
+  "parent": "xfs-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_de.ui -->
+<p>Diese Struktur ist wie folgt definiert:
+</p>
+<pre>typedef struct filesys
+{
+    struct  filesys *next;
+    LONG    fsflags;
+    LONG    (*root)       (WORD drv, <a href="/historical/de/fcookie/">fcookie</a> *fc);
+    LONG    (*lookup)     (<a href="/historical/de/fcookie/">fcookie</a> *dir, BYTE *name, <a href="/historical/de/fcookie/">fcookie</a> *fc);
+    LONG    (*creat)      (<a href="/historical/de/fcookie/">fcookie</a> *dir, BYTE *name, UWORD mode,
+                           WORD attrib, <a href="/historical/de/fcookie/">fcookie</a> *fc);
+    <a href="/historical/de/devdrv/">DEVDRV</a> *(*getdev)     (<a href="/historical/de/fcookie/">fcookie</a> *fc, LONG *devspecial);
+    LONG    (*getxattr)   (<a href="/historical/de/fcookie/">fcookie</a> *fc, <a href="/historical/de/xattr/">XATTR</a> *xattr);
+    LONG    (*chattr)     (<a href="/historical/de/fcookie/">fcookie</a> *fc, WORD attr);
+    LONG    (*chown)      (<a href="/historical/de/fcookie/">fcookie</a> *fc, WORD uid, WORD gid);
+    LONG    (*chmode)     (<a href="/historical/de/fcookie/">fcookie</a> *fc, UWORD mode);
+    LONG    (*mkdir)      (<a href="/historical/de/fcookie/">fcookie</a> *dir, BYTE *name, UWORD mode);
+    LONG    (*rmdir)      (<a href="/historical/de/fcookie/">fcookie</a> *dir, BYTE *name);
+    LONG    (*remove)     (<a href="/historical/de/fcookie/">fcookie</a> *dir, BYTE *name);
+    LONG    (*getname)    (<a href="/historical/de/fcookie/">fcookie</a> *relto, <a href="/historical/de/fcookie/">fcookie</a> *dir, BYTE *pathname,
+                           WORD size);
+    LONG    (*rename)     (<a href="/historical/de/fcookie/">fcookie</a> *olddir, BYTE *oldname,
+                           <a href="/historical/de/fcookie/">fcookie</a> *newdir, BYTE *newname);
+    LONG    (*opendir)    (DIR *dirh, WORD tosflag);
+    LONG    (*readdir)    (DIR *dirh, BYTE *nm, WORD nmlen, <a href="/historical/de/fcookie/">fcookie</a> *fc);
+    LONG    (*rewinddir)  (DIR *dirh);
+    LONG    (*closedir)   (DIR *dirh);
+    LONG    (*pathconf)   (<a href="/historical/de/fcookie/">fcookie</a> *dir, WORD which);
+    LONG    (*dfree)      (<a href="/historical/de/fcookie/">fcookie</a> *dir, LONG *buf);
+    LONG    (*writelabel) (<a href="/historical/de/fcookie/">fcookie</a> *dir, BYTE *name);
+    LONG    (*readlabel)  (<a href="/historical/de/fcookie/">fcookie</a> *dir, BYTE *name, WORD namelen);
+    LONG    (*symlink)    (<a href="/historical/de/fcookie/">fcookie</a> *dir, BYTE *name, BYTE *to);
+    LONG    (*readlink)   (<a href="/historical/de/fcookie/">fcookie</a> *dir, BYTE *buf, WORD len);
+    LONG    (*hardlink)   (<a href="/historical/de/fcookie/">fcookie</a> *fromdir, BYTE *fromname,
+                           <a href="/historical/de/fcookie/">fcookie</a> *todir, BYTE *toname);
+    LONG    (*fscntl)     (<a href="/historical/de/fcookie/">fcookie</a> *dir, BYTE *name, WORD cmd, LONG arg);
+    LONG    (*dskchng)    (WORD drv);
+    LONG    (*release)    (<a href="/historical/de/fcookie/">fcookie</a> *fc);
+    LONG    (*dupcookie)  (<a href="/historical/de/fcookie/">fcookie</a> *dest, <a href="/historical/de/fcookie/">fcookie</a> *src);
+} FILESYS;
+</pre>
+<p>Querverweis: <a href="/historical/de/dcntl/">Dcntl</a> &nbsp; <a href="/historical/de/fs-descr/">fs_descr</a> &nbsp; <a href="/historical/de/das-xfs-konzept-von-magic/">XFS-Konzept in MagiC</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

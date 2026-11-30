@@ -1,0 +1,149 @@
+<!--
+{
+  "title": "PUN_INFO",
+  "path": "bios/structures/pun_info.ui",
+  "id": "PUN_INFO",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/bios-structures/",
+      "label": "BIOS Structures"
+    },
+    {
+      "href": "/historical/en/patternrectdata/",
+      "label": "patternrectdata"
+    },
+    {
+      "href": "/historical/en/solidrectdata/",
+      "label": "solidrectdata"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "BIOS Structures",
+  "description": "PUN_INFO",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 714,
+  "parent": "bios-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/structures/pun_info.ui -->
+<pre>typedef struct
+{
+    WORD puns;               /* Number of devices               */
+    BYTE pun[16];            /* Various flags                   */
+    LONG part_start[16];     /* Partition starts                */
+    LONG P_cookie;           /* Must be "AHDI"                  */
+    LONG *P_cookptr;         /* Points to the previous element  */
+    UWORD P_version;         /* Version number (&gt;= 0x0300)      */
+    UWORD P_max_sector;      /* Maximum sector size             */
+    LONG  reserved[16];      /* Reserved                        */
+} PUN_INFO;
+</pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">puns</td>
+<td> Contains the number of hard drives found by the hard disk
+driver. With two dummy entries (0xFF) for drive A and B.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">pun</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit 0..2:</td>
+<td> Device number of the hard drive.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 3:</td>
+<td> With the bit set, this is a device on the SCSI port (otherwise
+ACSI): Though this bit is not yet officially documented, it can be
+used without reservation.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 4:</td>
+<td> Falcon IDE
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 5:</td>
+<td> USB
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 6:</td>
+<td> Removable media
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 7:</td>
+<td> If this bit is set, then the BIOS device is not controlled by
+the hard disk driver (applies e.g. for the two floppy disk drives on
+device numbers 0 and 1).
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">part_start</td>
+<td> Contains for each (supported) device number the number of the
+start sector on the corresponding hard drive. Again two dummy entries
+(0L) for drive A and B.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">P_cookie</td>
+<td> Magic value; always "AHDI"
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">P_cookptr</td>
+<td> Should always point to the previous structure element.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">P_version</td>
+<td> Version number e.g. 0x0300
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">P_max_sector</td>
+<td> Describes the largest occurring block size for BIOS sectors.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>Example of how one obtains the address of the structure:
+</p>
+<pre>PUN_INFO *GetPunPtr (void)
+{
+  PUN_INFO *P;
+  int32_t oldstack;
+
+  oldstack = <a href="/historical/en/super/">Super</a> (0L);
+  P = *((PUN_INFO **)(0x516L));
+  <a href="/historical/en/super/">Super</a> ((void *)oldstack);
+
+  if (P)
+    if (P-&gt;P_cookptr == &amp;(P-&gt;P_cookie)) /* Cookie ok? */
+      if (P-&gt;P_version &gt;= 0x300)
+        return P;
+
+  return 0L;
+}
+</pre>
+<p>See also: <a href="/historical/en/xhdi-extended-harddisk-interface-version-1-30/#XHDI">XHDI specification</a> &nbsp; <a href="/historical/en/the-system-variables/#pun_ptr">pun_ptr</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

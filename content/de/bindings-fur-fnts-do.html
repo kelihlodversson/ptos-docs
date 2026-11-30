@@ -1,0 +1,164 @@
+<!--
+{
+  "title": "Bindings für fnts_do",
+  "path": "gem/aes/fnts_/fnts_do.ui",
+  "id": "Bindings_20f_C3_BCr_20fnts_do",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fnts-do/",
+      "label": "fnts_do"
+    },
+    {
+      "href": "/historical/de/fnts-do/",
+      "label": "fnts_do"
+    },
+    {
+      "href": "/historical/de/fnts-evnt/",
+      "label": "fnts_evnt"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "fnts_do",
+  "description": "Bindings für fnts_do",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3105,
+  "parent": "fnts-do"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_do.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/historical/de/fnts-do/">fnts_do</a> ( <a href="/historical/de/fnt-dialog/">FNT_DIALOG</a> *fnt_dialog, int16_t button_flags,
+int32_t id_in, int32_t pt_in, int32_t ratio_in, int16_t *check_boxes,
+int32_t *id, <a href="/historical/de/fix31/">fix31</a> *pt, int32_t *ratio );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Umsetzung:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/fnts-do/">fnts_do</a> ( <a href="/historical/de/fnt-dialog/">FNT_DIALOG</a> *fnt_dialog,
+                  int16_t button_flags,
+                  int32_t id_in, int32_t pt_in,
+                  int32_t ratio_in, int16_t *check_boxes,
+                  int32_t *id, <a href="/historical/de/fix31/">fix31</a> *pt, int32_t *ratio )
+{
+   addr_in[0] = fnt_dialog;
+
+   int_in[0]    = button_flags;
+   int_in[1..2] = id_in;
+   int_in[3..4] = pt_in;
+   int_in[5..6] = ratio_in;
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (187);
+
+   *check_boxes = int_out[1];
+   *id          = int_out[2..3];
+   *pt          = int_out[4..5];
+   *ratio       = int_out[6..7];
+
+   return ( int_out[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Adresse</td>
+  <td>Feldelement</td>
+  <td>Belegung</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>187   # Opcode der Funktion</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>7     # Einträge in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>8     # Einträge in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>1     # Einträge in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>0     # Einträge in addr_out</td>
+</tr>
+<tr>
+  <td>addr_in</td>
+  <td>addr_in[0]</td>
+  <td>fnt_dialog</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>button_flags</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1..2]</td>
+  <td>id_in</td>
+</tr>
+<tr>
+  <td>int_in+6</td>
+  <td>int_in[3..4]</td>
+  <td>pt_in</td>
+</tr>
+<tr>
+  <td>int_in+10</td>
+  <td>int_in[5..6]</td>
+  <td>ratio_in</td>
+</tr>
+<tr>
+  <td>int_out</td>
+  <td>int_out[0]</td>
+  <td><a href="/historical/de/return/">Return</a>-Wert</td>
+</tr>
+<tr>
+  <td>int_out+2</td>
+  <td>int_out[1]</td>
+  <td>check_boxes</td>
+</tr>
+<tr>
+  <td>int_out+4</td>
+  <td>int_out[2..3]</td>
+  <td>id</td>
+</tr>
+<tr>
+  <td>int_out+8</td>
+  <td>int_out[4..5]</td>
+  <td>pt</td>
+</tr>
+<tr>
+  <td>int_out+12</td>
+  <td>int_out[6..7]</td>
+  <td>ratio</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

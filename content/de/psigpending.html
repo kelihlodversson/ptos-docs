@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "Psigpending",
+  "path": "gemdos/prozess/psigpend.ui",
+  "id": "Psigpending",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psigpause/",
+      "label": "Bindings für Psigpause"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psigpending/",
+      "label": "Bindings für Psigpending"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "feststellen welche Signale abgeschickt, aber nicht bearbeitet wurden.",
+  "prototype": "int32_t Psigpending ( void );",
+  "operation": "feststellen welche Signale abgeschickt, aber\nnicht bearbeitet wurden.",
+  "function": true,
+  "order": 1607,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-psigpending/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 291,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+»Psigpending« - feststellen welche Signale abgeschickt, aber
+nicht bearbeitet wurden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+291
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+Die Funktion liefert die <a href="/historical/de/signale/">Signale</a>, die dem aufrufenden Prozess
+zwar gesendet, aber nicht bearbeitet wurden. (z.B. weil sie per
+<a href="/historical/de/psigblock/">Psigblock</a> blockiert sind oder weil sie gerade in Bearbeitung sind).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+Die Funktion liefert die gewünschten Signale als Bitmaske in
+einem LONG zurück, für jedes gesetzte Bit <i>n</i> steht das Signal
+<i>n</i> zum Bearbeiten an.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+Seit der ersten in MultiTOS integrierten MiNT Version 1.04 und
+in <a href="/historical/de/magic/">MagiC</a> ab der Version 4.50.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+<a href="/historical/de/bindings-fur-psigpending/">Binding</a> &nbsp; <a href="/historical/de/psigblock/">Psigblock</a> &nbsp; <a href="/historical/de/psignal/">Psignal</a> &nbsp; <a href="/historical/de/psigsetmask/">Psigsetmask</a> &nbsp; <a href="/historical/de/signale/">Signale</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+<br>&nbsp;
+<pre>move.w    #291,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

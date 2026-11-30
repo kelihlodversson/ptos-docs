@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "Prtblk",
+  "path": "xbios/drucker/prtblk.ui",
+  "id": "Prtblk",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/druckerfunktionen/",
+      "label": "Druckerfunktionen"
+    },
+    {
+      "href": "/historical/de/druckerfunktionen/",
+      "label": "Druckerfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-prtblk/",
+      "label": "Bindings für Prtblk"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Druckerfunktionen",
+  "description": "Hardcopy-Ausdruck.",
+  "prototype": "int16_t Prtblk( PBDEF *par );",
+  "operation": "Hardcopy-Ausdruck.",
+  "function": true,
+  "order": 852,
+  "parent": "druckerfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-prtblk/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 36,
+      "args": [
+        {
+          "width": "L",
+          "operand": "par"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+»print screen dump« - Hardcopy-Ausdruck.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+36
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine Prtblk druckt einen bestimmten Bereich im
+Speicher aus. Der Zeiger <i>par</i> dient der Beschreibung der
+Struktur des Bildschirmaufbaus.
+<br>&nbsp;
+<br>Der Druckvorgang kann durch die Tastenkombination Alternate/Help
+abgebrochen werden.
+<br>&nbsp;
+<br><b>Hinweis:</b> Vor dem Aufruf dieser Funktion sollte die
+Systemvariable <a href="/historical/de/die-systemvariablen/#prt_cnt">prt_cnt</a> auf 1 gesetzt werden, damit überhaupt etwas
+passiert. Nach Rückkehr der Funktion sollte die Variable auf -1
+zurückgesetzt werden.
+<br>&nbsp;
+<br><b>Achtung:</b> Ab MagiC 3 ist diese Funktion nur noch als
+Dummy-Routine vorhanden; ggfs. ist durch ein externes Programm die
+gewünschte Funktionalität wieder herzustellen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+Die Funktion liefert als Ergebnis eine 0, wenn der Ausdruck
+erfolgreich war, ansonsten einen von 0 verschiedenen Wert.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+Alle TOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+<a href="/historical/de/druckerfunktionen/">Druckerfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+<a href="/historical/de/bindings-fur-prtblk/">Binding</a> &nbsp; <a href="/historical/de/die-zusatzprogramme-fur-magic/#HARDCOPY">HARDCOPY</a> &nbsp; <a href="/historical/de/magic/">MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+<br>&nbsp;
+<pre>pea       par          ; Offset 2
+move.w    #36,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

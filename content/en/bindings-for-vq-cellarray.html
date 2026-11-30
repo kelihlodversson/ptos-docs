@@ -1,0 +1,155 @@
+<!--
+{
+  "title": "Bindings for vq_cellarray",
+  "path": "gem/vdi/inquire/vq_cellarray.ui",
+  "id": "Bindings_20for_20vq_cellarray",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/inquire-functions/",
+      "label": "Inquire functions"
+    },
+    {
+      "href": "/historical/en/vq-cellarray/",
+      "label": "vq_cellarray"
+    },
+    {
+      "href": "/historical/en/vq-color/",
+      "label": "vq_color"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Inquire functions",
+  "description": "Bindings for vq_cellarray",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2120,
+  "parent": "inquire-functions"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vq_cellarray.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/historical/en/vq-cellarray/">vq_cellarray</a> ( int16_t handle, int16_t *<a href="/historical/en/pxyarray/">pxyarray</a>, int16_t
+row_length, int16_t num_rows, int16_t *el_used, int16_t *rows_used,
+int16_t *status, int16_t *colarray );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>void <a href="/historical/en/vq-cellarray/">vq_cellarray</a> (int16_t handle, int16_t *<a href="/historical/en/pxyarray/">pxyarray</a>,
+                   int16_t row_length, int16_t num_rows,
+                   int16_t *el_used, int16_t *rows_used,
+                   int16_t *status, int16_t *colarray)
+{
+   <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a>[0..3] = pxarray[0..3];
+
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0] = 27;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1] = 2;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6] = handle;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[7] = row_length;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[8] = num_rows;
+
+   <a href="/historical/en/vdi-bindings/#vdi">vdi</a> ();
+
+   *el_used   = <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[9];
+   *rows_used = <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[10];
+   *status    = <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[11];
+
+   colarray[0..n-1] = <a href="/historical/en/vdi-bindings/#intout">intout</a>[0..n-1];
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>27    # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>2     # Entry in <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>0     # Entry in <a href="/historical/en/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>n     # Entry in <a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+14</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[7]</td>
+  <td>row_length</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+16</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[8]</td>
+  <td>num_rows</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+18</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[9]</td>
+  <td>el_used</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+20</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[10]</td>
+  <td>rows_used</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+22</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[11]</td>
+  <td>status</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#ptsin">ptsin</a></td>
+  <td><a href="/historical/en/vdi-bindings/#ptsin">ptsin</a>[0..3]</td>
+  <td><a href="/historical/en/pxyarray/">pxyarray</a>[0..3]</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[0..n-1]</td>
+  <td>colarray[0..n-1]</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

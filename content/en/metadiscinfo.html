@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "Metadiscinfo",
+  "path": "xbios/laufwerk/metadinf.ui",
+  "id": "Metadiscinfo",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/drive-functions/",
+      "label": "Drive functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-metaclose/",
+      "label": "Bindings for Metaclose"
+    },
+    {
+      "href": "/historical/en/bindings-for-metadiscinfo/",
+      "label": "Bindings for Metadiscinfo"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Drive functions",
+  "description": "Obtain current status information.",
+  "prototype": "int32_t Metadiscinfo( int16_t drive, CD_DISC_INFO *p );",
+  "operation": "Obtain current status information.",
+  "function": true,
+  "order": 957,
+  "parent": "drive-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-metadiscinfo/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 63,
+      "args": [
+        {
+          "width": "W",
+          "operand": "drive"
+        },
+        {
+          "width": "L",
+          "operand": "p"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metadinf.ui -->
+»Metadiscinfo« - Obtain current status information.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metadinf.ui -->
+63
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metadinf.ui -->
+The function obtains information about the status of a <a href="/historical/en/metados/">MetaDOS</a>
+device. The following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>drive</td>
+  <td>Desired drive</td>
+</tr>
+<tr>
+  <td>p</td>
+  <td>Address of the receiving buffer</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> The position data within the structure are coded
+in BCD MSF format. The element <i>index</i> is not set by old BOS
+drivers, and the element <i>disctype</i> is not set by SCSI
+CD-ROMs.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metadinf.ui -->
+The function returns a value of the type int32_t.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metadinf.ui -->
+This function is only available when <a href="/historical/en/metados/">MetaDOS</a> has been installed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metadinf.ui -->
+<a href="/historical/en/drive-functions/">Drive functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metadinf.ui -->
+<a href="/historical/en/bindings-for-metadiscinfo/">Binding</a> &nbsp; <a href="/historical/en/metastatus/">Metastatus</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metadinf.ui -->
+<br>&nbsp;
+<pre>pea       p            ; Offset 4
+move.w    drive,-(sp)  ; Offset 2
+move.w    #63,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

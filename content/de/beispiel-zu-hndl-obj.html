@@ -1,0 +1,81 @@
+<!--
+{
+  "title": "Beispiel zu HNDL_OBJ",
+  "path": "gem/aes/structures/hndl_obj.ui",
+  "id": "Beispiel_20zu_20HNDL_OBJ",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/hndl-obj/",
+      "label": "HNDL_OBJ"
+    },
+    {
+      "href": "/historical/de/hndl-obj/",
+      "label": "HNDL_OBJ"
+    },
+    {
+      "href": "/historical/de/hndl-init/",
+      "label": "HNDL_INIT"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "HNDL_OBJ",
+  "description": "Beispiel zu HNDL_OBJ",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3142,
+  "parent": "hndl-obj"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/hndl_obj.ui -->
+<pre>/* Der folgende Code ist ein Beispiel für eine Implementation
+   der handle_exit Funktion, wie sie z.B. als Parameter bei
+   <a href="/historical/de/wdlg-create/">wdlg_create</a> vorkommt. */
+
+int16_t <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> handle_exit ( void *dialog, <a href="/historical/de/evnt/">EVNT</a> *events, int16_t obj,
+                         int16_t clicks, void *data )
+{
+    /*
+     * Ereignis oder Objektnummer?
+     * Alle Ereignisse außer <a href="/historical/de/hndl-clsd/">HNDL_CLSD</a> werden bei diesem Beispiel
+     * ignoriert
+     */
+
+    if ( obj &lt; 0 )
+    {
+        if ( obj == <a href="/historical/de/hndl-clsd/">HNDL_CLSD</a> )     /* Closer betätigt? */
+            return( 0 );            /* beenden */
+        if ( obj == <a href="/historical/de/hndl-edit/">HNDL_EDIT</a> )
+        {
+            /*  In Fensterdialogen kann es nützlich sein, Tasten-
+                kombinationen mit Control in Eingabefeldern zu igno-
+                rieren, damit Shortcuts wie z.B. Ctrl-U, Ctrl-W oder
+                Ctrl-Q in der Eventschleife des Programms abgearbei-
+                tet werden können. In diesem Fall sollte nach <a href="/historical/de/hndl-edit/">HNDL_EDIT</a>
+                eine 0 zurückgeliefert werden, damit die Taste nicht
+                von <a href="/historical/de/objc-edit/">objc_edit</a> bearbeitet wird.
+            */
+        }
+    }
+    else
+    {                         /* ein Objekt ist angewählt worden  */
+        switch ( obj )        /* Aktionen einleiten (falls nötig) */
+        {
+            case ...
+              .
+              .
+              .
+            case MY_<a href="/historical/de/objektflags-des-aes/#EXIT">EXIT</a>_<a href="/historical/de/object/">OBJECT</a>:    ..... return( 0 );  /* beenden */
+        }
+    }
+    return( 1 ); /* weitermachen */
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

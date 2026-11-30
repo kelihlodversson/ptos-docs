@@ -1,0 +1,68 @@
+<!--
+{
+  "title": "FNTS_ITEM",
+  "path": "gem/aes/structures/fnts_item.ui",
+  "id": "FNTS_ITEM",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/aes-structures/",
+      "label": "AES structures"
+    },
+    {
+      "href": "/historical/en/evnt/",
+      "label": "EVNT"
+    },
+    {
+      "href": "/historical/en/fnt-dialog/",
+      "label": "FNT_DIALOG"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES structures",
+  "description": "FNTS_ITEM",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3138,
+  "parent": "aes-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/fnts_item.ui -->
+<pre>typedef struct _fnts_item
+{
+  /* Pointer to next font, or 0L (end of list)  */
+  struct   _fnts_item  *next;
+  /* Pointer to display function for user fonts */
+  <a href="/historical/en/utxt-fn/">UTXT_FN</a>  display;
+  /* Font ID, &gt;= 65536 for user fonts */
+  int32_t  id;
+  /* Must be 0, as not a <a href="/historical/en/vdi/">VDI</a> font */
+  int16_t  index;
+  /* Flag for mono-spaced font */
+  int8_t   mono;
+  /* Flag for vector font */
+  int8_t   outline;
+  /* Number of predefined point sizes */
+  int16_t  npts;
+  /* Pointer to the complete name */
+  int8_t   *full_name;
+  /* Pointer to the family name */
+  int8_t   *family_name;
+  /* Pointer to the style name */
+  int8_t   *style_name;
+  /* Pointer to field with point sizes /
+  int8_t   *pts;
+  /* Reserved, must be 0 */
+  int32_t  reserved[4];
+} FNTS_ITEM;
+</pre>
+<p>See also: <a href="/historical/en/fnts-add/">fnts_add</a> &nbsp; <a href="/historical/en/font-selection-fnts/">Font selection</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

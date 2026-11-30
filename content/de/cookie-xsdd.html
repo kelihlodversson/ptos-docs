@@ -1,0 +1,614 @@
+<!--
+{
+  "title": "Cookie, XSDD",
+  "path": "bios/cookie/description/XSDD.ui",
+  "id": "Cookie_2C_20XSDD",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/cookie-und-xbra-liste/",
+      "label": "Cookie- und XBRA-Liste"
+    },
+    {
+      "href": "/historical/de/cookie-xrmt/",
+      "label": "Cookie, xRmt"
+    },
+    {
+      "href": "/historical/de/cookie-xsnd/",
+      "label": "Cookie, XSND"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Cookie- und XBRA-Liste",
+  "description": "Cookie, XSDD",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 618,
+  "parent": "cookie-und-xbra-liste"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/XSDD.ui -->
+<p>Extended Serial Device Driver
+</p>
+<p><u><a href="/historical/de/einleitung/">Einleitung</a></u>
+</p>
+<p>Bekanntlich sind die Möglichkeiten des <a href="/historical/de/tos/">TOS</a> zur Bedienung der
+seriellen Schnittstellen recht beschränkt:
+</p>
+<ul>
+<li> die Bedienung diverser Kontrolleitungen (wie DCD, DTR, RI usw.)
+ist nur durch Direktzugriff auf die Hardware möglich
+</li>
+<li> Es sind nur die von <a href="/historical/de/rsconf/">Rsconf</a> angebotenen Baudraten einstellbar,
+auch wenn die Hardware mehr erlaubt
+</li>
+<li> Der Zugriff auf eine Schnittstelle von mehreren Programmen kann
+nicht koordiniert werden
+</li>
+<li> Da mit <a href="/historical/de/bios/">BIOS</a> jedes Zeichen einzeln übertragen werden muß, ist
+die I/O-Performance nicht sehr hoch
+</li>
+</ul>
+
+<p>Im Rahmen der Entwicklung eines seriellen Treibers für MiNT,
+der diese Schwächen beheben sollte, kam die Idee auf, die erweiterte
+Funktionalität auch unter reinem <a href="/historical/de/tos/">TOS</a> zugänglich zu machen. Dies ist
+ein erster Vorschlag, wie das aussehen könnte. Im wesentlichen werden
+dabei die Low-Level-Routinen des MiNT-Treibers über einen Cookie von
+außen zugänglich gemacht. Denkbar wäre jedoch auch, die beiden
+Ebenen völlig zu trennen und den MiNT-Treiber auf einen separaten
+<a href="/historical/de/tos/">TOS</a>-Treiber aufzusetzen.
+</p>
+<a id="XSDD-Protokoll"></a>
+<p><u>Das XSDD-Protokoll</u>
+</p>
+<p>Das XSDD-Protokoll unterstützt die über <a href="/historical/de/bconmap/">Bconmap</a> verwalteten
+Devices 6 bis einschließlich &lt;maptabsize+5&gt; (soweit das
+zugrundeliegende <a href="/historical/de/tos/">TOS</a> sie zur Verfügung stellt), sowie das Device 1
+(AUX). Operationen auf AUX beziehen sich immer auf das zum Zeitpunkt
+des Aufrufs von XSDD gerade aktuelle <a href="/historical/de/bconmap/">Bconmap</a>-Device. In Zukunft wird
+AUX möglicherweise aus technischen Gründen nur noch dann
+unterstützt, wenn das zugrundeliegende <a href="/historical/de/tos/">TOS</a> kein <a href="/historical/de/bconmap/">Bconmap</a> hat.
+</p>
+<p>Der Treiber installiert einen Cookie "XSDD". Der
+Cookie zeigt auf den Einsprungpunkt des XSDD-Treibers. Unmittelbar vor
+der Routine (also an Offset -4 vor der Adresse aus dem Cookie) steht
+zur Absicherung nochmals die Long-Konstante "XSDD".
+</p>
+<p>Aufruf: Welche Funktion ausgeführt werden soll, wird durch
+einen Opcode (WORD) angegeben. Dieser Opcode ist bei jedem Aufruf das
+erste Argument. Wenn ein ungültiger Opcode angegeben wird, wird
+<a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> zurückgeliefert.
+</p>
+<p>Die Übergabe aller Parameter erfolgt nach <a href="/historical/de/gemdos/">GEMDOS</a>-Konvention,
+d.h. auf dem Stack. Der Rückgabewert wird in D0 geliefert. Außer D0
+werden keine Register verändert. Der Aufruf von XSDD darf
+AUSSCHLIESSLICH im Supervisor-Modus erfolgen.
+</p>
+<p>Zur Zeit sind die im folgenden aufgelisteten Funktionen
+vorgesehen (Opcodes müssen noch vergeben werden). Für die
+Parametertypen gilt folgende Vereinbarung:
+</p>
+<pre>BYTE:  8-Bit-Zeichen
+WORD:  16-Bit signed Integer
+UWORD: 16-Bit unsigned Integer
+LONG:  32-Bit signed Integer
+</pre>
+<dl>
+<dt><b>WORD XSVersion(void)</b></dt>
+<dd>
+<p>
+<br>Liefert die Versionsnummer des vom XSDD-Treibers implementierten
+Protokolls zurück, Major-Version im Hi-Byte, Minor-Version im
+Low-Byte (Beispiel: 0x0102 entspricht Version 1.2). Diese Nummer soll
+nicht etwa die Version des Treiber- programms wiederspiegeln, sondern
+nur die des implementierten Protokolls.
+<br>&nbsp;
+<br>Rückgabe:
+<br>Protokollversion.
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>WORD XSDriverInfo(BYTE *info, LONG *product, WORD *version)</b></dt>
+<dd>
+<p>
+<br>Dieser Aufruf liefert einen Info-String, eine Produktkennung,
+sowie die Version des jeweiligen Treiberprogramms zurück.
+<i>info</i> muß dabei auf einen mindestens 80 Bytes großen Puffer
+zeigen, in den der Info-String nullterminiert eingetragen wird (der
+String kann z.B. den Author und den Namen des Treibers enthalten). In
+den LONG, auf den <i>product</i> zeigt, wird die Produktkennung
+eingetragen, sowie in das WORD, auf das <i>version</i> zeigt, die
+Treiberversion.
+<br>&nbsp;
+<br>Rückgabe:
+<br>0
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>WORD XSDevName(WORD device, BYTE *name)</b></dt>
+<dd>
+<p>
+<br>Ermittelt den Namen des zum <a href="/historical/de/bios/">BIOS</a>-Device gehörigen Ports (z.B.
+"Modem1"). <i>name</i> muß auf ein mindestens 9 Bytes
+großes Array zeigen. Dort wird der Name nullterminiert eingetragen.
+<br>&nbsp;
+<br>Rückgabe:
+<br>0 bei Erfolg
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>WORD XSReserve(WORD device)</b></dt>
+<dd>
+<p>
+<br>Device reservieren. Es handelt sich hier um ein
+"advisory" Locking, d.h. es ist darauf angewiesen, daß
+jedes Programm den Lock abfragt und freiwillig auf weitere Zugriffe
+verzichtet, wenn das Device bereits belegt ist. Jedes Programm hat vor
+irgendeinem Zugriff auf das Device diesen Aufruf durchzuführen. Wenn
+das Device noch frei war, ist es nach dem Aufruf reserviert. Wenn es
+bereits reserviert war, wird ein Fehlercode zurückgeliefert. In
+diesem Fall sollte keinerlei Zugriff mehr auf das Device erfolgen.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>0 - das Device ist jetzt reserviert
+<br><a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a> - das Gerät war bereits reserviert
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>WORD XSRelease(WORD device)</b></dt>
+<dd>
+<p>
+<br>Device wieder freigeben. Dieser Aufruf darf NUR gemacht werden,
+wenn vorher ein erfolgreicher XSReserve durchgeführt werden konnte
+(mit Rückgabe 0).
+<br>&nbsp;
+<br>Falls auf dem Device noch eine XSCtlSig-Routine angemeldet war,
+wird sie automatisch freigegeben.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>0 bei Erfolg,
+<br><a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a> - wenn das Device nicht reserviert war.
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>LONG XSCapMap(WORD device)</b></dt>
+<dd>
+<p>
+<br>Fragt diverse Eigenschaften von Treiber und Device ab. Wenn kein
+Fehler vorliegt, wird ein Bitvektor zurückgeliefert. Folgende Bits
+sind z.Zt. definiert:
+<br>&nbsp;
+</p><pre>  #define XS_BREAK  0x01   /* Device kann Break
+                              senden */
+  #define XS_RTSCTS 0x02   /* Device beherrscht
+                              RTS/CTS-Handshaking */
+  #define XS_TANDEM 0x04   /* Device beherrscht
+                              XON/XOFF-Handshaking */
+  #define XS_IOBAUD 0x08   /* Device beherrscht verschiedene
+                              I- und O-Baudraten */
+
+  #define XS_BIOSRW 0x8000 /* Treiber benutzt
+                              <a href="/historical/de/bios/">BIOS</a> zum Lesen/Schreiben */
+</pre>
+<br>Alle anderen Bits sind reserviert und sollten bis auf weiteres
+ignoriert werden.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>&gt;=0 (LONG!) - Verfügbare Fähigkeiten
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+<p></p>
+
+</dd>
+<dt><b>LONG XSIBaud(WORD device, LONG baudrate)</b></dt>
+<dd>
+<p>
+<br>Eingabe-Baudrate (genauer: bps) des angegebenen Devices
+setzen/abfragen. Die Baud- rate wird unkodiert im "Klartext"
+angegeben (38400L entspricht z.B. 38400 bps). Wenn -1L angegeben wird,
+wird die Baudrate nicht verändert (nur Abfrage). Falls eine Baudrate
+angfordert wird, die auf dem Device nicht zur Verfügung steht, wird
+die nächst niedrigere verfügbare eingestellt und zurückgeliefert.
+<br>&nbsp;
+<br>Die meisten Devices unterstützen keine getrennten Baudraten
+für Ein- und Ausgabe. In diesem Fall wird mit einem XSIBaud
+gleichzeitig auch die Ausgabe- Baudrate verändert (dies kann mit
+XSCapMap abgefragt werden).
+<br>&nbsp;
+<br>Rückgabewert:
+<br>&gt;0 - eingestellte Baudrate
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+<br>Anmerkung: Durch die Rückgabe der nächst niedrigen
+verfügbaren Baudrate kann der Aufrufer alle für dieses Device
+verfügbaren Baudraten durch "Abklappern" von oben nach
+unten ermitteln.
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>LONG XSOBaud(WORD device, LONG baudrate)</b></dt>
+<dd>
+<p>
+<br>Ausgabe-Baudrate (genauer: bps) des angegebenen Devices
+setzen/abfragen. Die Funktionsweise ist ansonsten analog zu XSIBaud.
+<br>&nbsp;
+<br>Die meisten Devices unterstützen keine getrennten Baudraten
+für Ein- und Ausgabe. In diesem Fall wird mit einem XSOBaud
+gleichzeitig auch die Eingabe- Baudrate verändert (dies kann mit
+XSCapMap abgefragt werden).
+<br>&nbsp;
+<br>Rückgabewert:
+<br>&gt;0 - eingestellte Baudrate
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>WORD XSBreak(WORD device, WORD on)</b></dt>
+<dd>
+<p>
+<br>Ein BREAK auf dem Device setzen/löschen. Wenn <i>on</i> ungleich
+0 ist, wird BREAK gesetzt, ansonsten gelöscht. Wenn das Device BREAK
+nicht beherrscht, wird der Aufruf ignoriert.
+<br>&nbsp;
+<br>Rückgabe:
+<br>0 bei Erfolg
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>LONG XSSetFlags(WORD device, UWORD flags)</b></dt>
+<dd>
+<p>
+<br>Übertragungsparameter einstellen. Versuche, Einstellungen zu
+machen, die auf dem Device nicht möglich sind (d.h. solche, die
+XSCapMap als nicht verfügbar meldet), werden ignoriert. <i>flags</i>
+enthält die Einstellung in folgender Kodierung (entspricht der des
+<a href="/historical/de/fcntl/#TIOCGFLAGS">TIOCGFLAGS</a>-<a href="/historical/de/fcntl/">Fcntl</a> von MiNT):
+<br>&nbsp;
+<br>Maske: TF_STOPBITS 0x0003
+<br>Werte:
+<br>0x0000 Ungültig
+<br>0x0001 1 Stop-Bit
+<br>0x0002 1.5 Stop-Bits
+<br>0x0003 2 Stop-Bits
+<br>&nbsp;
+<br>Maske: TF_CHARBITS 0x000C
+<br>Werte:
+<br>0x0000 8 Bits pro Zeichen
+<br>0x0004 7 Bits
+<br>0x0008 6 Bits
+<br>0x000C 5 Bits
+<br>&nbsp;
+<br>Maske: TF_PARITY 0xc000
+<br>Werte:
+<br>0x0000 Keine Parität
+<br>0x4000 Gerade Parität
+<br>0x8000 Ungerade Parität
+<br>0xc000 Ungültig
+<br>&nbsp;
+<br>Weitere Bits:
+<br>T_TANDEM 0x1000 XON/XOFF Handshake
+<br>T_RTSCTS 0x2000 RTS/CTS Handshake
+<br>&nbsp;
+<br>Alle übrigen Bits sind reserviert und sollten 0 sein.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>&gt;=0 (LONG!) - die vor dem Aufruf eingestellten Flags
+<br><a href="/historical/de/gemdos-fehlermeldungen/#ERANGE">ERANGE</a> - es wurden ungültige Parameter festgestellt
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>LONG XSGetFlags(WORD device)</b></dt>
+<dd>
+<p>
+<br>Übertragungsparameter abfragen.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>&gt;=0 (LONG!) - Eingestellte Parameter (Kodierung siehe
+XSSetFlags).
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>LONG XSCtlMap(WORD device)</b></dt>
+<dd>
+<p>
+<br>Auf dem Device verfügbare Kontrolleitungen abfragen. Wenn kein
+Fehler vorliegt, wird ein Bitvektor zurückgeliefert, in dem für die
+verfügbaren Kontrolleitungen das entsprechende Bit 1 ist, für die
+nicht verfügbaren 0. Folgende Bits sind definiert:
+<br>&nbsp;
+</p><pre>  #define TIOCM_LE  0x01        /* line enable */
+  #define TIOCM_DTR 0x02        /* data terminal ready */
+  #define TIOCM_RTS 0x04        /* ready to send */
+  #define TIOCM_CTS 0x08        /* clear to send */
+  #define TIOCM_CAR 0x10        /* carrier detect */
+  #define TIOCM_RNG 0x20        /* ring */
+  #define TIOCM_DSR 0x40        /* data set ready */
+</pre>
+<br>Alle anderen Bits sind reserviert und sollten bis auf weiteres
+ignoriert werden.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>&gt;=0 (LONG!) - Verfügbare Kontrolleitungen
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+<br>Anmerkung: Die Werte werden möglicherweise noch geändert, um
+sie an die (hoffentlich bald festgelegten) Definitionen der
+entsprechenden MiNT-Fcntls anzupassen.
+<br>&nbsp;
+<p></p>
+
+</dd>
+<dt><b>LONG XSGetCtl(WORD device)</b></dt>
+<dd>
+<p>
+<br>Status der Kontrolleitungen abfragen (DCD, RI etc.). Falls kein
+Fehler auf- tritt, wird ein Bit-Vektor geliefert (Kodierung wie bei
+XSCtlMap beschrieben). Die Bits sind 1, wenn die entsprechende Leitung
+aktiviert ist, sonst 0.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>&gt;=0 (LONG!) - Status der Kontrolleitungen
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>WORD XSSetCtl(WORD device, UWORD ctl)</b></dt>
+<dd>
+<p>
+<br>Kontrolleitungen setzen. Kodierung wieder wie in XSCtlMap. Manche
+Leitungen (z.B. CTS) sind Read-only und können daher nicht
+beeinflußt werden (das sollte aus dem Kontext hervorgehen). Versuche,
+solche und Leitungen, die nicht von dem Device unterstützt werden
+(d.h. von XSCtlMap als nicht verfügbar gemeldet wurden), zu
+beeinflussen, werden ignoriert.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>0 bei Erfolg
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>WORD XSOnCtl(WORD device, UWORD on_mask)</b></dt>
+<dd>
+<p>
+<br>Die Kontrolleitungen, deren Bit in <i>on_mask</i> gesetzt ist,
+aktivieren, ohne die anderen zu beeiflussen. Ansonsten gelten
+dieselben Bedingungen, wie bei XSSetCtl.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>0 bei Erfolg
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>WORD XSOffCtl(WORD device, UWORD off_mask)</b></dt>
+<dd>
+<p>
+<br>Die Kontrolleitungen, deren Bit in <i>off_mask</i> gesetzt ist,
+ausschalten, ohne die anderen zu beeiflussen. Ansonsten gelten
+dieselben Bedingungen, wie beiXSSetCtl.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>0 bei Erfolg
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>LONG XSInStat(WORD device)</b></dt>
+<dd>
+<p>
+<br>Ermittelt Anzahl der Zeichen, die z.Zt. auf dem Device zum Lesen
+verfügbar sind. Der zurückgelieferte Wert muß nicht exakt sein. Es
+ist nur garantiert, daß mit dem nächsten Lesezugriff mindestens
+soviele Bytes gelesen werden können, es können aber auch mehr sein.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>&gt;=0 - Anzahl der verfügbaren Zeichen
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>LONG XSOutStat(WORD device)</b></dt>
+<dd>
+<p>
+<br>Ermittelt Anzahl der Zeichen, die z.Zt. auf das Device geschrieben
+werden können. Der zurückgelieferte Wert muß nicht exakt sein. Es
+ist nur garantiert, daß mit dem nächsten Schreibzugriff mindestens
+soviele Bytes ausgegeben werden können, es können aber auch mehr
+sein.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>&gt;=0 - Anzahl der Zeichen, die ausgegeben werden können
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>LONG XSRead(WORD device, LONG count, BYTE *buffer)</b></dt>
+<dd>
+<p>
+<br>Maximal <i>count</i> Zeichen in den durch <i>buffer</i>
+angegebenen Speicherbereich lesen. Wenn z. Zt. nicht soviele Zeichen
+verfügbar sind, kehrt XSRead sofort zurück (non-blocking).
+<br>&nbsp;
+<br>Rückgabewert:
+<br>&gt;=0 - Anzahl der Zeichen, die gelesen wurden
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>Weitere (negative) <a href="/historical/de/tos/">TOS</a>-Fehlernummern bei I/O-fehlern
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>LONG XSWrite(WORD device, LONG count, BYTE *buffer)</b></dt>
+<dd>
+<p>
+<br><i>count</i> Zeichen aus dem durch <i>buffer</i> angegebenen
+Speicherbereich auf das Device schreiben. Wenn z. Zt. nicht so viele
+Zeichen geschrieben werden können, kehrt XSWrite sofort zurück
+(non-blocking).
+<br>&nbsp;
+<br>Rückgabewert:
+<br>&gt;=0 - Anzahl der Zeichen, die geschrieben wurden
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>Weitere (negative) <a href="/historical/de/tos/">TOS</a>-Fehlernummern bei I/O-Fehlern
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>WORD XSFlush(WORD device, WORD mode)</b></dt>
+<dd>
+<p>
+<br>Verwerfe Zeichen, die noch im Puffer des Treibers stehen.
+<i>mode</i> gibt genauer an, was verworfen wird:
+<br>0: Verwerfe Zeichen, die empfangen, aber noch nicht ausgelesen
+wurden
+<br>1: Verwerfe Zeichen, die geschrieben, aber noch nicht gesendet
+wurden
+<br>2: Verwerfe alle noch gepufferten Zeichen
+<br>&nbsp;
+<br>Wenn die Operation auf dem Device nicht möglich ist, wird der
+Aufruf ignoriert.
+<br>&nbsp;
+<br>Rückgabewert:
+<br>0 bei Erfolg
+<br><a href="/historical/de/gemdos-fehlermeldungen/#ERANGE">ERANGE</a> - wenn <i>mode</i> nicht 0, 1 oder 2 ist
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>WORD XSInSig(WORD device, void (*func)(WORD device))</b></dt>
+<dd>
+<p>
+<br>Weist den Treiber an, die durch <i>func</i> angegebene Funktion
+anzuspringen, sobald ein neues Zeichen von dem Device eingetroffen
+ist. Der Routine wird dabei die Device-Nummer auf dem Stack
+übergeben. Die angegebene Routine wird sehr wahr- scheinlich aus
+einem Interrupt heraus aufgerufen. Dementsprechend darf sie keine
+Register verändern und sollte möglichst kurz sein. Die Routine wird
+nur genau einmal aufgerufen, danach wird der XSInSig automatisch
+wieder deaktiviert. Wenn vor dem Aufruf bereits ein XSInSig aktiv war,
+wird der neue nicht installiert und <a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a> zurückgeliefert.
+<br>&nbsp;
+<br>Wenn als <i>func</i> ein Null-Zeiger übergeben wird, wird ein
+vorher gesetzter XSInSig annuliert.
+<br>&nbsp;
+<br>XSInSig muß nicht auf jedem Device verfügbar sein; in diesem
+Fall wird <a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> zurückgeliefert.
+<br>&nbsp;
+<br>Rückgabe:
+<br>0 - bei Erfolg
+<br><a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> - Device unterstützt XSInSig nicht
+<br><a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a> - Es ist bereits ein XSInSig aktiv
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+<br>Anmerkung: Diese Funktion ist in der Hauptsache zur
+Implementation von MiNT- Treibern gedacht und sollte von
+Anwendungsprogrammen nicht verwendet werden.
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>WORD XSOutSig(WORD device, void (*func)(WORD device))</b></dt>
+<dd>
+<p>
+<br>Weist den Treiber an, die durch <i>func</i> angegebene Funktion
+anzuspringen, sobald ein neues Zeichen auf das Device ausgegeben
+werden kann. Die Funktionsweise ist ansonsten analog zu XSInSig.
+<br>&nbsp;
+<br>Wenn als <i>func</i> ein Null-Zeiger übergeben wird, wird ein
+vorher gesetzter XSOutSig annuliert.
+<br>&nbsp;
+<br>XSOutSig muß nicht auf jedem Device verfügbar sein; in diesem
+Fall wird <a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> zurückgeliefert.
+<br>&nbsp;
+<br>Rückgabe:
+<br>0 - bei Erfolg
+<br><a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> - Device unterstützt XSOutSig nicht
+<br><a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a> - Es ist bereits ein XSOutSig aktiv
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+<br>Anmerkung: Diese Funktion ist in der Hauptsache zur
+Implementation von MiNT- Treibern gedacht und sollte von
+Anwendungsprogrammen nicht verwendet werden.
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>LONG XSCtlSig(WORD device, UWORD ctl_mask, void (*func)(WORD device, UWORD ctl))</b></dt>
+<dd>
+<p>
+<br>Weist den Treiber an, die durch <i>func</i> angegebene Funktion
+anzuspringen, sobald sich der Zustand einer der in <i>ctl_mask</i>
+spezifizierten Kontrolleitungen ändert (Kodierung wie bei XSCtlMap
+angegeben). Der Routine wird dabei die Device-Nummer und ein
+Bitvektor, in dem das Bit der auslösenden Kontrolleitung gesetzt ist,
+auf dem Stack übergeben. Die angegebene Routine wird sehr
+wahrscheinlich aus einem Interrupt heraus aufgerufen. Dementsprechend
+darf sie keine Register verändern und sollte möglichst kurz sein.
+Die Routine wird nur genau einmal aufge- rufen, danach wird der
+XSCtlSig automatisch wieder deaktiviert. Wenn vor dem Aufruf bereits
+ein XSCtlSig aktiv war, wird der neue nicht installiert und <a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a>
+zurückgeliefert.
+<br>&nbsp;
+<br>Wenn als <i>func</i> ein Null-Zeiger übergeben wird, wird ein
+vorher gesetzter XSCtlSig annuliert.
+<br>&nbsp;
+<br>XSCtlSig muß nicht auf jedem Device verfügbar sein; in diesem
+Fall wird <a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> zurückgeliefert. Ebenso muß er nicht für alle
+verfügbaren Kontrolleitungen verfügbar sein. Wenn in
+<i>ctl_mask</i> Kontrolleitungen angegeben werden, die durch XSCtlSig
+nicht unterstützt werden, wird das ignoriert. Auf welche Leitungen
+tatsächlich reagiert wird, kann man aus dem Rückgabewert ersehen.
+<br>&nbsp;
+<br>Sobald ein Device mit XSRelease freigegeben wird, werden noch
+darauf installierte XCtlSig automatisch abgemeldet.
+<br>&nbsp;
+<br>Rückgabe:
+<br>&gt;0 (LONG!) - Maske mit den tatsächlich berücksichtigten
+Kontrolleitungen.
+<br><a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> - Device unterstützt XSCtlSig nicht
+<br><a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a> - Es ist bereits ein XSCtlSig aktiv
+<br><a href="/historical/de/bios-fehlermeldungen/#EUNDEV">EUNDEV</a> - Ungültiges Device
+<br>&nbsp;
+<br>Anmerkung: Diese Funktion kann z.B. verwendet werden, um
+effizient die RI- oder DCD-Leitungen zu überwachen (man installiert
+eine Routine, die im eigenen Programm ein Flag setzt und fragt dieses
+periodisch ab). ACHTUNG: Ein Programm, daß diese Funktion benutzt,
+darf keinesfalls vergessen, den XSCtlSig vor dem Beenden wieder zu
+annulieren.
+<br>&nbsp;
+</p>
+
+</dd>
+</dl>
+<!-- END_TOS.HYP -->
+</template>

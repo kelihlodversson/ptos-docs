@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "Bindings für appl_read",
+  "path": "gem/aes/appl_/appl_read.ui",
+  "id": "Bindings_20f_C3_BCr_20appl_read",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/appl-read/",
+      "label": "appl_read"
+    },
+    {
+      "href": "/historical/de/appl-read/",
+      "label": "appl_read"
+    },
+    {
+      "href": "/historical/de/appl-search/",
+      "label": "appl_search"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "appl_read",
+  "description": "Bindings für appl_read",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2582,
+  "parent": "appl-read"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_read.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/historical/de/appl-read/">appl_read</a> ( int16_t ap_rid, int16_t ap_rlength, void
+*ap_rpbuff );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Umsetzung:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/appl-read/">appl_read</a> (int16_t ap_rid, int16_t ap_rlength,
+                   void *ap_rpbuff)
+{
+   int_in[0]  = ap_rid;
+   int_in[1]  = ap_rlength;
+   addr_in[0] = ap_rpbuff;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(11) );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Adresse</td>
+  <td>Feldelement</td>
+  <td>Belegung</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>11    # Opcode der Funktion</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>2     # Einträge in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>1     # Einträge in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>1     # Einträge in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>0     # Einträge in addr_out</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>ap_rid</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1]</td>
+  <td>ap_rlength</td>
+</tr>
+<tr>
+  <td>addr_in</td>
+  <td>addr_in[0]</td>
+  <td>ap_rpbuff</td>
+</tr>
+<tr>
+  <td>int_out</td>
+  <td>int_out[0]</td>
+  <td><a href="/historical/de/return/">Return</a>-Wert</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

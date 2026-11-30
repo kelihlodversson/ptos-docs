@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "Dsp_Reserve",
+  "path": "xbios/dsp56001/reserve.ui",
+  "id": "Dsp_Reserve",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/dsp-programming/",
+      "label": "DSP programming"
+    },
+    {
+      "href": "/historical/en/bindings-for-dsp-requestuniqueability/",
+      "label": "Bindings for Dsp_RequestUniqueAbility"
+    },
+    {
+      "href": "/historical/en/bindings-for-dsp-reserve/",
+      "label": "Bindings for Dsp_Reserve"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP programming",
+  "description": "Reserve DSP memory for use by a program",
+  "prototype": "int16_t Dsp_Reserve( int32_t xreserve, int32_t yreserve );",
+  "operation": "Reserve DSP memory for use by a program",
+  "function": true,
+  "order": 912,
+  "parent": "dsp-programming",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dsp-reserve/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 107,
+      "args": [
+        {
+          "width": "L",
+          "operand": "xreserve"
+        },
+        {
+          "width": "L",
+          "operand": "yreserve"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/reserve.ui -->
+»Dsp_Reserve« - Reserve DSP memory for use by a program
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/reserve.ui -->
+107
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/reserve.ui -->
+The function Dsp_Reserve reserves <i>xreserve</i> words of
+X-memory and <i>yreserve</i> words of Y-memory space. The memory
+request must include all program and data space, and may not exceed
+the amount of available memory. This function is necessary to prevent
+DSP processes being overwritten by DSP subroutines. The reservation
+remains active up to the next call of Dsp_Reserve.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/reserve.ui -->
+The function returns the value 0 if memory reservation was
+successful, or -1 if not enough DSP memory was available (or some
+other error).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/reserve.ui -->
+The function is available only on computers with the DSP-56001
+signal processor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/reserve.ui -->
+<a href="/historical/en/dsp-programming/">DSP programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/reserve.ui -->
+<a href="/historical/en/bindings-for-dsp-reserve/">Binding</a> &nbsp; <a href="/historical/en/dsp-lock/">Dsp_Lock</a> &nbsp; <a href="/historical/en/dsp-unlock/">Dsp_Unlock</a> &nbsp; <a href="/historical/en/dsp-available/">Dsp_Available</a> &nbsp; <a href="/historical/en/dsp-loadprog/">Dsp_LoadProg</a> &nbsp;
+<a href="/historical/en/dsp-execprog/">Dsp_ExecProg</a> &nbsp; <a href="/historical/en/dsp-execboot/">Dsp_ExecBoot</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/reserve.ui -->
+<br>&nbsp;
+<pre>move.l    yreserve,-(sp)  ; Offset 6
+move.l    xreserve,-(sp)  ; Offset 2
+move.w    #107,-(sp)      ; Offset 0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $A(sp),sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

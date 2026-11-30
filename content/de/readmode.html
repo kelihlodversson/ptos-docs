@@ -1,0 +1,109 @@
+<!--
+{
+  "title": "ReadMode",
+  "path": "xbios/crazydot/readmode.ui",
+  "id": "ReadMode",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/crazy-dots-xbios-erweiterung/",
+      "label": "Crazy-Dots-XBIOS-Erweiterung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-getpmode/",
+      "label": "Bindings für GetPMode"
+    },
+    {
+      "href": "/historical/de/bindings-fur-readmode/",
+      "label": "Bindings für ReadMode"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Crazy-Dots-XBIOS-Erweiterung",
+  "description": "ReadMode",
+  "prototype": "",
+  "operation": "",
+  "function": true,
+  "order": 819,
+  "parent": "crazy-dots-xbios-erweiterung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-readmode/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+»ReadMode« -
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+198
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Binding:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+<a href="/historical/de/bindings-fur-readmode/">Bindings für ReadMode</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+List den durch (<a href="/historical/de/mod-desc/">MOD_DESC</a> *) <a href="/historical/de/getpmode/">GetPMode</a> beschriebenen Grafikmodus
+in einen Buffer (Struktur PMODE).
+<br>&nbsp;
+<br><i>n</i>: Nummer des Modes (0 &lt;= <i>n</i> &lt;=
+<a href="/historical/de/getnumberofpmodes/">GetNumberofPModes</a>)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+Pointer auf eine Struktur <a href="/historical/de/pmode/">PMODE</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Grafikkarte Crazy-Dots gestartet wurde. Es handelt sich
+<i>nicht</i> um dokumentierte Routinen des Betriebssystems.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+<a href="/historical/de/crazy-dots-xbios-erweiterung/">Crazy-Dots-XBIOS-Erweiterung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+<a href="/historical/de/bindings-fur-readmode/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+<br>&nbsp;
+<pre>move.w    n,-(sp)      ; Offset 2
+move.w    #198,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

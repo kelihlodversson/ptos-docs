@@ -1,0 +1,80 @@
+<!--
+{
+  "title": "Arbitration",
+  "path": "anhang/anhang/xhdi/xhdi_de.ui",
+  "id": "Arbitration",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xhdi-extended-harddisk-interface-version-1-30/",
+      "label": "XHDI - eXtended HardDisk Interface (Version 1.30)"
+    },
+    {
+      "href": "/historical/de/xhdi-terminologie/",
+      "label": "XHDI-Terminologie"
+    },
+    {
+      "href": "/historical/de/empfohlene-partitiontypen/",
+      "label": "Empfohlene Partitiontypen"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "XHDI - eXtended HardDisk Interface (Version 1.30)",
+  "description": "Arbitration",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3964,
+  "parent": "xhdi-extended-harddisk-interface-version-1-30"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_de.ui -->
+<p>Für Gerätetreiber, die den SCSI-Bus arbitrierend betreiben
+wollen, muß für den Rechner eine eigene Gerätekennung vergeben
+werden. Diese sollte natürlich einheitlich und nicht auf der
+Festplatte gespeichert sein. Atari hat dafür Byte 16 im NVM des Atari
+TT und Falcon reserviert. Die Bitbelegung ist:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit 0..2:</td>
+<td> Gerätenummer
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 7:</td>
+<td> Arbitration an (1) oder aus (0)
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Die Abfrage der Gerätenummer könnte zum Beispiel wie folgt
+geschehen:</b>
+</p>
+<pre>WORD arbitration_id (VOID)
+{
+   LONG ret = <a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a>;
+   UBYTE nvmdata = 0;
+   <a href="/historical/de/osheader/">OSHEADER</a> *Sys;
+   LONG oldstack = <a href="/historical/de/super/">Super</a>(0L);
+   Sys = *<a href="/historical/de/die-systemvariablen/#UDO__sysbase">_sysbase</a>;
+   <a href="/historical/de/super/">Super</a>((VOID *)oldstack);
+
+   host_id = -1;   /* no arbitration by default */
+
+   if (Sys-&gt;os_version &gt;= 0x300)
+      ret = <a href="/historical/de/nvmaccess/">NVMaccess</a> (0, 16, (WORD) sizeof (nvmdata), &amp;nvmdata);
+
+   if (ret == <a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a> &amp;&amp; (nvmdata &amp; 0x80))
+      host_id = nvmdata &amp; 7;
+
+   return host_id;
+}
+</pre>
+<p>Querverweis: <a href="/historical/de/xhdi-extended-harddisk-interface-version-1-30/#XHDI">XHDI-Spezifikation</a> &nbsp; SCSI-Spezifikation &nbsp; <a href="/historical/de/gemdos/">GEMDOS</a> &nbsp; <a href="/historical/de/bios/">BIOS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

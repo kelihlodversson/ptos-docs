@@ -1,0 +1,211 @@
+<!--
+{
+  "title": "vrt_cpyfm",
+  "path": "gem/vdi/raster/vrt_cpyfm.ui",
+  "id": "vrt_cpyfm",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/rasterfunktionen/",
+      "label": "Rasterfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vro-cpyfm/",
+      "label": "Bindings für vro_cpyfm"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vrt-cpyfm/",
+      "label": "Bindings für vrt_cpyfm"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Rasterfunktionen",
+  "description": "kopiert ein Monochromraster auf ein Farbraster.",
+  "prototype": "void vrt_cpyfm ( int16_t handle, int16_t vr_mode, int16_t\n*pxyarray, MFDB *psrcMFDB, MFDB *pdesMFDB, int16_t *color_index );",
+  "operation": "kopiert ein Monochromraster auf\nein Farbraster.",
+  "function": true,
+  "order": 2488,
+  "parent": "rasterfunktionen"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+»Copy Raster, Transparent« - kopiert ein Monochromraster auf
+ein Farbraster.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="VDI-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+121
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+Die Funktion kopiert ein monochromes, rechteckiges Raster unter
+Beachtung der Schreibmodi auf ein anderes (auch farbiges) rechteckiges
+Raster. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Kennung der Workstation
+</td></tr>
+
+<tr><td class="historical-nowrap">vr_mode</td>
+<td> <a href="/historical/de/vswr-mode/#Schreibmodus">Schreibmodus</a>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">1 =</td>
+<td> Replace
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Transparent
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> XOR
+</td></tr>
+
+<tr><td class="historical-nowrap">4 =</td>
+<td> Reverse Transparent
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/pxyarray/">pxyarray</a>[0]</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[1]</td>
+<td> y-Koordinate des Eckpunktes des Quellrasters
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[2]</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[3]</td>
+<td> y-Koordinate der diagonal gegenüber liegenden Ecke des
+Quellrasters
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[4]</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[5]</td>
+<td> y-Koordinate des Eckpunktes des Zielrasters
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[6]</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[7]</td>
+<td> y-Koordinate der diagonal gegenüber liegenden Ecke des
+Zielrasters
+</td></tr>
+
+<tr><td class="historical-nowrap">psrcMFDB</td>
+<td> Zeiger auf den <a href="/historical/de/mfdb/">MFDB</a> der Quelle
+</td></tr>
+
+<tr><td class="historical-nowrap">pdesMFDB</td>
+<td> Zeiger auf den MFDB des Ziels
+</td></tr>
+
+<tr><td class="historical-nowrap">color_index[0]</td>
+<td> Farbnummer der Farbe, die als gesetzt interpretiert werden soll
+</td></tr>
+
+<tr><td class="historical-nowrap">color_index[1]</td>
+<td> Farbnummer der Farbe, die als nicht gesetzt interpretiert
+werden soll
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Sollten die Größen beider Raster nicht
+übereinstimmen, so werden die Größe des Quellrasters und die obere
+linke Ecke des Zielrasters als Startpunkt benutzt. Der Bildschirm darf
+<i>niemals</i> als Quellraster angegeben werden.
+<br>&nbsp;
+<br>Normalerweise ignoriert die Funktion die Breite und Höhe des
+Zielrasters und geht von den Maßen des Quellrasters aus. Wenn ein
+Raster skaliert werden soll, muss daher das oberste Bit im
+<a href="/historical/de/vswr-mode/#Schreibmodus">Schreibmodus</a> gesetzt werden (<i>vr_mode</i>|0x8000). Die Funktion
+beachtet dann unterschiedliche Ausmaße und skaliert das Raster. Ob
+der jeweilige Treiber Raster skalieren kann, sollte per <a href="/historical/de/vq-extnd/">vq_extnd</a>
+(<i>work_out</i>[30]) ermittelt werden; das oberste Bit im Schreibmodus
+darf nur gesetzt werden, wenn der Treiber über diese Fähigkeit
+verfügt.
+<br>&nbsp;
+<br><b>Achtung:</b> In älteren <a href="/historical/de/nvdi/">NVDI</a>-Druckertreibern hat diese
+Funktion leider einen Fehler, der dazu führt, daß Bitmaps, die nur
+eine Zeile hoch sind, evtl. nicht ausgegeben werden. Aus diesem Grund
+sollte die übergebene Bitmap mindestens zwei Zeilen hoch sein.
+<br>&nbsp;
+<br><b>Note for TC-<a href="/historical/de/vdi/">VDI</a>:</b> TC-<a href="/historical/de/vdi/">VDI</a> has two new modes:
+<br>1 - Copy multi color raster to screen
+<br>Copy <i>psrcMFDB</i> (8bpp, packed pixels) to <i>pdesMFDB</i> (8
+or 32bpp, device-specific format). Convert <a href="/historical/de/vdi/">VDI</a> color numbers to pixel
+values, in 32bpp expand pixel through the software palette.
+<br>Valid modes are: REPLACE, <i>color_index</i> is not used, and
+TRANSPARENT, <i>color_index[0]</i> is the transparent color (source
+pixels with this color are not copied, destination is unchanged).
+<br>Others modes have no action.
+<br>&nbsp;
+<br>2 - Expand packed 24bpp raster to screen
+<br>Copy <i>psrcMFDB</i> (24bpp, packed pixels) to <i>pdesMFDB</i>
+(32bpp, device-specific format). Expand 24bpp source to 32bpp
+destination.
+<br>Valid mode is REPLACE, <i>color_index</i> is not used.
+<br>Others modes have no action.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+Supported by all screen drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+<a href="/historical/de/rasterfunktionen/">Rasterfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+<a href="/historical/de/bindings-fur-vrt-cpyfm/">Binding</a> &nbsp; <a href="/historical/de/vro-cpyfm/">vro_cpyfm</a> &nbsp; <a href="/historical/de/vswr-mode/">vswr_mode</a> &nbsp; <a href="/historical/de/rasterformate/">Rasterformate</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

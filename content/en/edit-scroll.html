@@ -1,0 +1,147 @@
+<!--
+{
+  "title": "edit_scroll",
+  "path": "gem/aes/edit_/edit_scroll.ui",
+  "id": "edit_scroll",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/editable-object-functions/",
+      "label": "Editable object functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-edit-resized/",
+      "label": "Bindings for edit_resized"
+    },
+    {
+      "href": "/historical/en/bindings-for-edit-scroll/",
+      "label": "Bindings for edit_scroll"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Editable object functions",
+  "description": "Alter settings: Scroll positions",
+  "prototype": "int16_t edit_scroll ( OBJECT *tree, int16_t obj, int16_t whdl,\nint32_t yscroll, int16_t xscroll );",
+  "operation": "Alter settings: Scroll positions",
+  "function": true,
+  "order": 2686,
+  "parent": "editable-object-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-edit-scroll/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_scroll.ui -->
+»Edit Object Scroll« - Alter settings: Scroll positions
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_scroll.ui -->
+217 (sub-opcode 9)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_scroll.ui -->
+The call edit_scroll is used for altering the scroll position
+in an editable object. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">tree</td>
+<td> RSC-tree of object
+</td></tr>
+
+<tr><td class="historical-nowrap">obj</td>
+<td> Object index
+</td></tr>
+
+<tr><td class="historical-nowrap">whdl</td>
+<td> Window handle or -1
+</td></tr>
+
+<tr><td class="historical-nowrap">yscroll</td>
+<td> Vertical scroll offset in lines
+</td></tr>
+
+<tr><td class="historical-nowrap">xscroll</td>
+<td> Horizontal scroll offset in pixels
+
+</td></tr>
+</tbody></table></div>
+
+<br>With this one scrolls horizontally and vertically absolutely.
+This call is required when a scroll bar or arrow has been clicked on.
+The window handle is required so that the rectangle list is taken into
+consideration during scrolling.
+<br>&nbsp;
+<br>An error-code will be returned if the number of lines has been
+exceeded.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_scroll.ui -->
+1 (OK) or 0 (Error)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_scroll.ui -->
+As of <a href="/historical/en/magic/">MagiC</a> 5.20 by means of a shared library.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_scroll.ui -->
+<a href="/historical/en/editable-object-functions/">Editable object functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_scroll.ui -->
+<a href="/historical/en/bindings-for-edit-scroll/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_scroll.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/edit-scroll/">edit_scroll</a> ( <a href="/historical/en/object/">OBJECT</a> *tree, int16_t obj, int16_t whdl,
+                      int32_t yscroll, int16_t xscroll )
+{
+   int_in[0]    = obj;
+   int_in[1]    = 9;      /* Sub-opcode for function */
+   int_in[2]    = whdl;
+   int_in[3..4] = yscroll;
+   int_in[5]    = xscroll;
+
+   addr_in[0] = tree;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>( 217 );
+
+   return ( int_out [0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

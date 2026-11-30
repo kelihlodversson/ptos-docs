@@ -1,0 +1,95 @@
+<!--
+{
+  "title": "About the XBIOS",
+  "path": "xbios/xbios.u",
+  "id": "About_20the_20XBIOS",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xbios/",
+      "label": "XBIOS"
+    },
+    {
+      "href": "/historical/en/xbios/",
+      "label": "XBIOS"
+    },
+    {
+      "href": "/historical/en/metados/",
+      "label": "MetaDOS"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "XBIOS",
+  "description": "About the XBIOS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3968,
+  "parent": "xbios"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/xbios.u -->
+<p>These functions enable ordered access to the various special
+chips in the Atari. They are called via the 680X0-trap #14 and should
+be used only if no routines of a higher level (<a href="/historical/en/gemdos/">GEMDOS</a>, <a href="/historical/en/bios/">BIOS</a>) are
+available that can be used instead of them. The XBIOS may be
+subdivided into the following function groups:
+</p>
+<ul>
+<li> <a href="/historical/en/centscreen-xbios-extension/">CENTScreen XBIOS extension</a>
+</li>
+<li> <a href="/historical/en/crazy-dots-xbios-extension/">Crazy-Dots XBIOS extension</a>
+</li>
+<li> <a href="/historical/en/ct60-xbios-extension/">CT60 XBIOS extension</a>
+</li>
+<li> <a href="/historical/en/date-time-and-timer/">Date, Time and Timer</a>
+</li>
+<li> <a href="/historical/en/drive-functions/">Drive functions</a>
+</li>
+<li> <a href="/historical/en/dsp-programming/">DSP programming</a>
+</li>
+<li> <a href="/historical/en/hatari-dhs-xbios-extension/">Hatari DHS XBIOS extension</a>
+</li>
+<li> <a href="/historical/en/interface-programming/">Interface programming</a>
+</li>
+<li> <a href="/historical/en/interrupt-functions/">Interrupt functions</a>
+</li>
+<li> <a href="/historical/en/keyboard-functions/">Keyboard functions</a>
+</li>
+<li> <a href="/historical/en/matrix-xbios-extension/">MATRIX XBIOS extension</a>
+</li>
+<li> <a href="/historical/en/overscan-xbios-extension/">OverScan XBIOS extension</a>
+</li>
+<li> <a href="/historical/en/pci-bios/">PCI-BIOS</a>
+</li>
+<li> <a href="/historical/en/printer-functions/">Printer functions</a>
+</li>
+<li> <a href="/historical/en/screen-functions/">Screen functions</a>
+</li>
+<li> <a href="/historical/en/sound-routines/">Sound routines</a>
+</li>
+<li> <a href="/historical/en/special-commands/">Special commands</a>
+</li>
+</ul>
+
+<p>The XBIOS is reentrant in <a href="/historical/en/magic/">MagiC</a>. This means that these
+functions can be called from interrupts as well (as long as the
+relevant supervisor stack does not overflow...).
+</p>
+<a id="XBIOS_2C_20Parameter_20passing_20in"></a>
+<a id="Parameter_20passing_20in_20XBIOS"></a>
+<p>The XBIOS takes its parameters from the stack, in reverse
+order; this means that the last argument from the parameter list is
+stored as the first on the stack. Function results are returned in the
+processor register d0. Only registers d3-d7 and a3-a7 are saved, all
+others may be altered by the call.
+</p>
+<p>See also: <a href="/historical/en/metados/">MetaDOS</a> &nbsp; <a href="/historical/en/xbios-function-list/">Function list</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

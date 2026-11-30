@@ -1,0 +1,65 @@
+<!--
+{
+  "title": "cdrom_tocentry",
+  "path": "gemdos/structures/cdrom_tocentry.ui",
+  "id": "cdrom_tocentry",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/gemdos-strukturen/",
+      "label": "GEMDOS-Strukturen"
+    },
+    {
+      "href": "/historical/de/cdrom-tisrc/",
+      "label": "cdrom_tisrc"
+    },
+    {
+      "href": "/historical/de/cdrom-tochdr/",
+      "label": "cdrom_tochdr"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "GEMDOS-Strukturen",
+  "description": "cdrom_tocentry",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1790,
+  "parent": "gemdos-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/structures/cdrom_tocentry.ui -->
+<p>Diese Struktur ist wie folgt definiert:
+</p>
+<pre>struct cdrom_tocentry
+{
+    /* Eingabe-Parameter */
+
+    int8_t cdte_track;             /* Track-Nummer oder <a href="/historical/de/cd-rom-definitionen/#CDROM_LEADOUT">CDROM_LEADOUT</a> */
+    int8_t cdte_format;            /* <a href="/historical/de/cd-rom-definitionen/#CDROM_LBA">CDROM_LBA</a> oder <a href="/historical/de/cd-rom-definitionen/#CDROM_MSF">CDROM_MSF</a>        */
+
+    /* Ausgabe-Parameter */
+
+    unsigned cdte_adr:4;           /* SUBQ Channel Encodes; es gilt:
+                                      0 = keine
+                                      1 = Positions-Daten
+                                      2 = MCN
+                                      3 = ISRC
+                                      (alle anderen Werte reserviert) */
+    unsigned cdte_ctrl:4;          /* Bit-0: Audio mit Pre-Emphasis
+                                      Bit-1: digitale Kopie möglich
+                                      Bit-2: Daten Track
+                                      Bit-3: 4-Kanal                  */
+    int8_t   cdte_datamode;        /* z.Zt. unbenutzt                 */
+    <a href="/historical/de/cd-ad/">cd_ad</a>    dte_addr;             /* Track-Start                     */
+};
+</pre>
+<p>Querverweis: <a href="/historical/de/fcntl/#Fcntl_2C_20CD-ROM-Kommandos_20f_C3_BCr">CD-ROM Opcodes für Fcntl</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

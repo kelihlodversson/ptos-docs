@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "Salert",
+  "path": "gemdos/system/salert.ui",
+  "id": "Salert",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/system-functions/",
+      "label": "System functions"
+    },
+    {
+      "href": "/historical/en/system-functions/",
+      "label": "System functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-salert/",
+      "label": "Bindings for Salert"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "System functions",
+  "description": "Output alert or error-message.",
+  "prototype": "void Salert ( int8_t *msg );",
+  "operation": "Output alert or error-message.",
+  "function": true,
+  "order": 1662,
+  "parent": "system-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-salert/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 316,
+      "args": [
+        {
+          "width": "L",
+          "operand": "msg"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/salert.ui -->
+»Salert« - Output alert or error-message.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/salert.ui -->
+316
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/salert.ui -->
+The function Salert outputs an alert or error-message that is
+written to the alert pipeline U:\PIPE\ALERT.
+<br>&nbsp;
+<br>The message <i>msg</i> should not contain any escape or control
+characters, linefeeds etc. It should be a simple one-line
+NULL-terminated character string alert- or error-message.
+<br>&nbsp;
+<br>The function formats the message itself and sends it to the
+user. The exact format of the output however depends on the system
+configuration in use.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/salert.ui -->
+The function has no direct result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/salert.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.98
+exists.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/salert.ui -->
+<a href="/historical/en/system-functions/">System functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/salert.ui -->
+<a href="/historical/en/bindings-for-salert/">Binding</a> &nbsp; <a href="/historical/en/cconws/">Cconws</a> &nbsp; <a href="/historical/en/pipes-test-for/">Test for pipes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/salert.ui -->
+<br>&nbsp;
+<pre>pea       msg          ; Offset 2
+move.w    #316,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,125 @@
+<!--
+{
+  "title": "Dgetcwd",
+  "path": "gemdos/dir/dgetcwd.ui",
+  "id": "Dgetcwd",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/verzeichnisfunktionen/",
+      "label": "Verzeichnisfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dfree/",
+      "label": "Bindings für Dfree"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dgetcwd/",
+      "label": "Bindings für Dgetcwd"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Verzeichnisfunktionen",
+  "description": "bestimmt das aktuelle Verzeichnis eines Prozesses.",
+  "prototype": "int32_t Dgetcwd ( int8_t *path, int16_t drv, int16_t size );",
+  "operation": "bestimmt das aktuelle Verzeichnis eines\nProzesses.",
+  "function": true,
+  "order": 1705,
+  "parent": "verzeichnisfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dgetcwd/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 315,
+      "args": [
+        {
+          "width": "L",
+          "operand": "path"
+        },
+        {
+          "width": "W",
+          "operand": "drv"
+        },
+        {
+          "width": "W",
+          "operand": "size"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetcwd.ui -->
+»Dgetcwd« - bestimmt das aktuelle Verzeichnis eines
+Prozesses.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetcwd.ui -->
+315
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetcwd.ui -->
+Es wird das aktuelle Arbeitsverzeichnis des aktiven Prozesses
+auf Laufwerk <i>drv</i> geliefert. Der Parameter <i>size</i> gibt
+die Größe des den Namen aufnehmenden Puffers an.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetcwd.ui -->
+<i>path</i>: Verzeichnis des aktuellen Prozesses.
+<br>&nbsp;
+<br>Der Rückgabewert der Funktion ist entweder 0 (alles ok), <a href="/historical/de/gemdos-fehlermeldungen/#ERANGE">ERANGE</a>
+(die Größe des Puffers reicht nicht aus, um die exakte Beschreibung
+des Verzeichnisses aufzunehmen), oder <a href="/historical/de/gemdos-fehlermeldungen/#EDRIVE">EDRIVE</a> (kein gültiges GEMDOS
+Laufwerk).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetcwd.ui -->
+Verfügbar, wenn ein 'MiNT' Cookie mit einer Versionsnummer von
+mindestens 0.96 existiert und in <a href="/historical/de/magic/">MagiC</a> ab Version 3.0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetcwd.ui -->
+<a href="/historical/de/verzeichnisfunktionen/">Verzeichnisfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetcwd.ui -->
+<a href="/historical/de/bindings-fur-dgetcwd/">Binding</a> &nbsp; <a href="/historical/de/dgetpath/">Dgetpath</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetcwd.ui -->
+<br>&nbsp;
+<pre>move.w    size,-(sp)   ; Offset 8
+move.w    drv,-(sp)    ; Offset 6
+pea       path         ; Offset 2
+move.w    #315,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $A(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

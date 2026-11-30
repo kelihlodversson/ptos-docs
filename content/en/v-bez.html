@@ -1,0 +1,146 @@
+<!--
+{
+  "title": "v_bez",
+  "path": "gem/vdi/output/v_bez.ui",
+  "id": "v_bez",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/output-functions/",
+      "label": "Output functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-bar/",
+      "label": "Bindings for v_bar"
+    },
+    {
+      "href": "/historical/en/bindings-for-v-bez/",
+      "label": "Bindings for v_bez"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Output functions",
+  "description": "Draw Bezier-spline path.",
+  "prototype": "void v_bez ( int16_t handle, int16_t count, int16_t *xyarr,\nint8_t *bezarr, int16_t *extent, int16_t *totpts, int16_t *totmoves );",
+  "operation": "Draw Bezier-spline path.",
+  "function": true,
+  "order": 2013,
+  "parent": "output-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_bez.ui -->
+»Output Bezier« - Draw Bezier-spline path.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_bez.ui -->
+6 (Sub-Opcode 13)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_bez.ui -->
+The call v_bez draws a Bezier-spline curve path. The following
+apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">count</td>
+<td> Number of vertices in path
+</td></tr>
+
+<tr><td class="historical-nowrap">xyarr</td>
+<td> Coordinates of vertices
+</td></tr>
+
+<tr><td class="historical-nowrap">bezarr</td>
+<td> <b>Point-type flags:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0 =</td>
+<td> First point in a 4-point Bezier curve (2 anchor points points
+and 2 control points)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-1 =</td>
+<td> Jump point - this point and the previous one will not be
+connected; useful for drawing enclaves or exclaves
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-2..7 =</td>
+<td> Reserved, set to 0
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">extent</td>
+<td> Coordinates of the bounding box
+</td></tr>
+
+<tr><td class="historical-nowrap">totpts</td>
+<td> Number of points in the resulting path
+</td></tr>
+
+<tr><td class="historical-nowrap">totmoves</td>
+<td> Number of moves in the path
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The last point of a Bezier-segment can be the
+first point of the next Bezier curve (or it can be a jump point). If
+bit 0 of <i>bezarr</i> is 0, v_bez works like <a href="/historical/en/v-pline/">v_pline</a> and draws a
+straight line between two points.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_bez.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_bez.ui -->
+As of GEM/3 Release 3.1, <a href="/historical/en/speedogdos/">SpeedoGDOS</a> 4.00 onwards, and <a href="/historical/en/nvdi/">NVDI</a>
+2.10 onwards.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_bez.ui -->
+<a href="/historical/en/output-functions/">Output functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_bez.ui -->
+<a href="/historical/en/bindings-for-v-bez/">Binding</a> &nbsp; <a href="/historical/en/v-bez-on/">v_bez_on</a> &nbsp; <a href="/historical/en/v-bez-off/">v_bez_off</a> &nbsp; <a href="/historical/en/v-bez-fill/">v_bez_fill</a> &nbsp; <a href="/historical/en/v-bez-qual/">v_bez_qual</a> &nbsp;
+<a href="/historical/en/v-set-app-buff/">v_set_app_buff</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

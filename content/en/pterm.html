@@ -1,0 +1,154 @@
+<!--
+{
+  "title": "Pterm",
+  "path": "gemdos/prozess/pterm.ui",
+  "id": "Pterm",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-psysctl/",
+      "label": "Bindings for Psysctl"
+    },
+    {
+      "href": "/historical/en/bindings-for-pterm/",
+      "label": "Bindings for Pterm"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Terminate a TOS program.",
+  "prototype": "void Pterm ( uint16_t retcode );",
+  "operation": "Terminate a TOS program.",
+  "function": true,
+  "native": "/reference/pterm/",
+  "order": 1615,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pterm/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 76,
+      "args": [
+        {
+          "width": "W",
+          "operand": "retcode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm.ui -->
+»Process termination« - Terminate a TOS program.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm.ui -->
+76
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm.ui -->
+The GEMDOS routine Pterm terminates a running process, and
+removes it from memory. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">retcode</td>
+<td> Status that is returned to the calling program.
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">-32 =</td>
+<td> Should not be used, as one obtains this value for programs
+terminated by Control-C
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;-1 =</td>
+<td> Should not be used, as one obtains this value from GEMDOS 0.15
+onwards if a process crashes
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;0 =</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;1 =</td>
+<td> General error
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;2 =</td>
+<td> Error in the parameters
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note about MagiC:</b> Before any steps are taken, the
+vector <a href="/historical/en/the-system-variables/#etv_term">etv_term</a> is located via <a href="/historical/en/setexc/">Setexc</a> and jumped over. Subsequently,
+the process is cleaned up properly (including VDI workstations,
+informing all XFSs via <a href="/historical/en/xfs-pterm/">xfs_pterm</a>, closing of all opened files and
+current paths, and deleting the process file in directory U:\PROC).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm.ui -->
+<a href="/historical/en/bindings-for-pterm/">Binding</a> &nbsp; <a href="/historical/en/pexec/">Pexec</a> &nbsp; <a href="/historical/en/pterm0/">Pterm0</a> &nbsp; <a href="/historical/en/ptermres/">Ptermres</a> &nbsp; <a href="/historical/en/magic-s-xfs-concept/">XFS-concept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm.ui -->
+<br>&nbsp;
+<pre>move.w    retcode,-(sp)  ; Offset 2
+move.w    #76,-(sp)      ; Offset 0
+trap      #1             ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #4,sp          ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

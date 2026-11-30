@@ -1,0 +1,61 @@
+<!--
+{
+  "title": "Bindings für Dsp_OutStream",
+  "path": "xbios/dsp56001/outstrea.ui",
+  "id": "Bindings_20f_C3_BCr_20Dsp_OutStream",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-outstream/",
+      "label": "Dsp_OutStream"
+    },
+    {
+      "href": "/historical/de/dsp-outstream/",
+      "label": "Dsp_OutStream"
+    },
+    {
+      "href": "/historical/de/dsp-removeinterrupts/",
+      "label": "Dsp_RemoveInterrupts"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Dsp_OutStream",
+  "description": "Bindings für Dsp_OutStream",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 907,
+  "parent": "dsp-outstream"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/outstrea.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>void <a href="/historical/de/dsp-outstream/">Dsp_OutStream</a>( int8_t *data_out, int32_t block_size,
+int32_t num_blocks, int32_t *blocks_done );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       blocks_done       ; Offset 14
+move.l    num_blocks,-(sp)  ; Offset 10
+move.l    block_size,-(sp)  ; Offset  6
+pea       data_out          ; Offset  2
+move.w    #100,-(sp)        ; Offset  0
+trap      #14               ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $12(sp),sp        ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

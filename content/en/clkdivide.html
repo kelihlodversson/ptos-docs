@@ -1,0 +1,159 @@
+<!--
+{
+  "title": "clkdivide",
+  "path": "xbios/startrac/clkdivid.ui",
+  "id": "clkdivide",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sound-routines/",
+      "label": "Sound routines"
+    },
+    {
+      "href": "/historical/en/bindings-for-dspmemory/",
+      "label": "Bindings for dspmemory"
+    },
+    {
+      "href": "/historical/en/bindings-for-clkdivide/",
+      "label": "Bindings for clkdivide"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Sound routines",
+  "description": "DSP clock divider",
+  "prototype": "int32_t xbios ( 500, 71, int16_t clkdiv );",
+  "operation": "DSP clock divider",
+  "function": true,
+  "order": 1205,
+  "parent": "sound-routines",
+  "bindings": {
+    "href": "/historical/en/bindings-for-clkdivide/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#71"
+        },
+        {
+          "width": "W",
+          "operand": "clkdiv"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/clkdivid.ui -->
+»clkdivide« - DSP clock divider
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/clkdivid.ui -->
+500, 71
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/clkdivid.ui -->
+<i>clkdiv</i>: DSP clock division factor
+<br>
+<br>&nbsp;
+<pre>Clock of CKOUT of the DSP (at 25.175 MHz DSP clock)
+Input -&gt; ICLK_output/Converter_prescaler -&gt; Sample rate
+clkdiv        -&gt; Output        -&gt; Sample rate
+------------------------------------------------
+0000=CKOUT/1  -&gt; 25.175MHz/512 -&gt; 49170 Hz
+0001=CKOUT/2  -&gt; 12.587MHz/256 -&gt; 49170 Hz
+0010=CKOUT/2  -&gt; 12.587MHz/256 -&gt; 49170 Hz
+0011=CKOUT/3  -&gt;  8.392MHz/256 -&gt; 32780 Hz
+0100=CKOUT/4  -&gt;  6.294MHz/256 -&gt; 24585 Hz
+0101=CKOUT/5  -&gt;  5.035MHz/256 -&gt; 19668 Hz
+0110=CKOUT/6  -&gt;  4.196MHz/256 -&gt; 16390 Hz
+0111=CKOUT/7  -&gt;  3.596MHz/256 -&gt; 14049 Hz
+1000=CKOUT/8  -&gt;  3.147MHz/256 -&gt; 12292 Hz
+1001=CKOUT/9  -&gt;  2.797MHz/256 -&gt; 10927 Hz
+1010=CKOUT/10 -&gt;  2.518MHz/256 -&gt;  9833 Hz
+1011=CKOUT/11 -&gt;  2.289MHz/256 -&gt;  8940 Hz
+1100=CKOUT/12 -&gt;  2.098MHz/256 -&gt;  8195 Hz
+1101=CKOUT/13 -&gt;  1.937MHz/256 -&gt;  7565 Hz
+1110=CKOUT/14 -&gt;  1.798MHz/256 -&gt;  7024 Hz
+1111=CKOUT/15 -&gt;  1.678MHz/256 -&gt;  6556 Hz
+
+Clock of CKOUT of the DSP (at 66.00 MHz DSP clock)
+Input -&gt; ICLK_output/Converter_prescaler -&gt; Sample rate
+clkdiv        -&gt; Output        -&gt; Sample rate
+----------------------------------------------------
+0000=CKOUT/1  -&gt; 66.000MHz/768 -&gt;  85938 Hz
+0001=CKOUT/2  -&gt; 33.000MHz/512 -&gt;  64453 Hz
+0010=CKOUT/2  -&gt; 33.000MHz/512 -&gt;  64453 Hz
+0011=CKOUT/3  -&gt; 22.000MHz/512 -&gt;  42969 Hz
+0100=CKOUT/4  -&gt; 16.500MHz/512 -&gt;  32227 Hz
+0101=CKOUT/5  -&gt; 13.200MHz/512 -&gt;  25781 Hz
+0110=CKOUT/6  -&gt; 11.000MHz/512 -&gt;  21484 Hz
+0111=CKOUT/7  -&gt;  9.428MHz/512 -&gt;  18415 Hz
+1000=CKOUT/8  -&gt;  8.250MHz/512 -&gt;  16113 Hz
+1001=CKOUT/9  -&gt;  7.333MHz/512 -&gt;  14323 Hz
+1010=CKOUT/10 -&gt;  6.600MHz/512 -&gt;  12891 Hz
+1011=CKOUT/11 -&gt;  6.000MHz/512 -&gt;  11719 Hz
+1100=CKOUT/12 -&gt;  5.500MHz/512 -&gt;  10742 Hz
+1101=CKOUT/13 -&gt;  5.077MHz/512 -&gt;   9916 Hz
+1110=CKOUT/14 -&gt;  4.714MHz/512 -&gt;   9208 Hz
+1111=CKOUT/15 -&gt;  4.400MHz/512 -&gt;   8594 Hz
+</pre>
+<br>Further clock rates are possible (Converter_prescaler /256,
+/384, /512 and /768 are usable, so in total 64 new clock rates with
+CLKDIV!)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/clkdivid.ui -->
+0 - No error
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/clkdivid.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/clkdivid.ui -->
+<a href="/historical/en/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/clkdivid.ui -->
+<a href="/historical/en/bindings-for-clkdivide/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/clkdivid.ui -->
+<br>&nbsp;
+<pre>move.w    clkdiv,-(sp) ; Offset 4
+move.w    #71,-(sp)    ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

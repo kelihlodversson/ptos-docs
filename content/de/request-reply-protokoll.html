@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "Request/Reply-Protokoll",
+  "path": "protokol/xacc/xacc_de.ui",
+  "id": "Request_2FReply-Protokoll",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/extended-xacc/",
+      "label": "Extended XAcc"
+    },
+    {
+      "href": "/historical/de/inquiry-protokoll/",
+      "label": "Inquiry-Protokoll"
+    },
+    {
+      "href": "/historical/de/example-no-link-s-xacc-protocol/",
+      "label": "Example: no|Link's XAcc protocol"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Extended XAcc",
+  "description": "Request/Reply-Protokoll",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3683,
+  "parent": "extended-xacc"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xacc/xacc_de.ui -->
+<p>Es werden zwei weitere <a href="/historical/de/glossary/#Message">Message</a>-Typen eingeführt, um einen
+allgemeinen Datenaustausch zu ermöglichen:
+</p>
+<a id="ACC_REQUEST"></a>
+<a id="ACC_REPLY"></a>
+<pre>#define ACC_REQUEST     0x480
+#define ACC_REPLY       0x481
+</pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><b>ACC_REQUEST</b></td>
+<td>
+<br>&nbsp;
+<br>Mittels dieser Nachricht fordert man bei einer anderen
+Applikation einen Dienst an. Der Aufbau dieser Nachricht ist
+folgendermaßen:
+<br>&nbsp;
+<pre>      msg[0]:     ACC_REQUEST (0x480)
+      msg[1]:     Application-ID des Senders
+      msg[2]:     0
+      msg[3]:     Das high-Byte ist frei für Applikationsspezifische
+                  Informationen und im low-Byte ist der Typ der
+                  Daten codiert, die mit dieser Nachricht verschickt
+                  werden:
+                  0x01  String, d.h. msg[4]+msg[5] ist
+                        ein Pointer auf den String
+                  0x02  Env-String, d.h
+                        msg[4]+msg[5] ist ein Pointer
+                        auf den Env-String (mehrere durch
+                        '\0' getrennte Strings mit
+                        abschließenden doppelten '\0'-Bytes)
+                  0x03  binär-Daten, d.h.
+                        msg[4]+msg[5] ist ein Pointer auf
+                        die binär-Daten. In diesem Fall muß der
+                        Empfänger natürlich über die Struktur
+                        Bescheid wissen! (lokale Typunterscheidung
+                        ist z.B. mittels des high-Bytes möglich)
+                  0x04  code, d.h. msg[4] bis msg[7]
+                        enthalten direkt die Daten (sinnvoll bei
+                        Übertragung von Datenmengen bis 8 Byte)
+      msg[4,5]:   Pointer auf die Daten (außer Typ 0x04)
+      msg[6,7]:   Länge des Datenbereichs incl. eventueller
+                  '\0'-Bytes (außer Typ 0x04)
+</pre>
+<br>Es existieren zwei verschiedene Möglichkeiten, diese Nachricht
+zu beantworten:
+<br>&nbsp;
+<ul>
+<li><p> <a href="/historical/de/message-group-1/#ACC_ACK">ACC_ACK</a> mit msg[3]=0, wenn die empfangende Applikation diese
+Nachricht nicht bearbeiten kann
+<br>&nbsp;
+</p></li>
+<li><p> ACC_REPLY, wenn die Nachricht bearbeitet werden konnte und eine
+Antwort zurückgeschickt wird
+<br>&nbsp;
+</p></li>
+</ul>
+
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>ACC_REPLY</b></td>
+<td>
+<br>&nbsp;
+<br>Mittels dieser Nachricht wird eine ACC_REQUEST Anforderung
+erfolgreich beantwortet. Der Aufbau dieser Nachricht ist
+folgendermaßen:
+<br>&nbsp;
+<pre>            msg[0]:     ACC_REPLY (0x481)
+            msg[1]:
+                .
+                .       siehe ACC_REQUEST!
+                .
+            msg[7]:
+</pre>
+
+</td></tr>
+</tbody></table></div>
+
+<p>Applikationen, die oben beschriebene Protokollelemente
+unterstützen, müssen in ihrer XDSC-Beschreibung das Extended-Feature
+"RQ" enthalten haben.
+</p>
+<!-- END_TOS.HYP -->
+</template>

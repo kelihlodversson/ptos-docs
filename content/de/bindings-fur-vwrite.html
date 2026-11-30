@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "Bindings für Vwrite",
+  "path": "xbios/centscrn/vwrite.ui",
+  "id": "Bindings_20f_C3_BCr_20Vwrite",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/vwrite/",
+      "label": "Vwrite"
+    },
+    {
+      "href": "/historical/de/vwrite/",
+      "label": "Vwrite"
+    },
+    {
+      "href": "/historical/de/crazy-dots-xbios-erweiterung/",
+      "label": "Crazy-Dots-XBIOS-Erweiterung"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Vwrite",
+  "description": "Bindings für Vwrite",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 810,
+  "parent": "vwrite"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vwrite.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td>
+<br>&nbsp;
+<br>int16_t <a href="/historical/de/vwrite/">Vwrite</a>( int16_t InitVDI, <a href="/historical/de/vdo-param/">VDO_PARAM</a> *In, <a href="/historical/de/vdo-param/">VDO_PARAM</a> *Out
+);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l   #OutParam,-(sp) ; Offset 6
+move.l   #InParam,-(sp)  ; Offset 2
+move.w   #66,-(sp)       ; Offset 0
+trap     #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea      10(sp),sp       ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

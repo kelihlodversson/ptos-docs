@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "Archivheader (ARHEADER)",
+  "path": "anhang/typedefs/ARHEADER.ui",
+  "id": "Archivheader_20_28ARHEADER_29",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/typdefinitionen/",
+      "label": "Typdefinitionen"
+    },
+    {
+      "href": "/historical/de/aesvars/",
+      "label": "AESVARS"
+    },
+    {
+      "href": "/historical/de/buffer-control-block-bcb/",
+      "label": "Buffer-Control-Block (BCB)"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Typdefinitionen",
+  "description": "Archivheader (ARHEADER)",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3716,
+  "parent": "typdefinitionen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/typedefs/ARHEADER.ui -->
+<a id="ARHEADER"></a>
+<pre>typedef struct
+{
+  int8_t  a_fname[14];  /* Dateiname                 */
+  int32_t a_modti;      /* Zeitpunkt letzter Zugriff */
+  int8_t  a_userid;     /* unbenutzt                 */
+  int8_t  a_gid;        /* unbenutzt                 */
+  int16_t a_fimode;     /* Filemodus                 */
+  int32_t a_fsize;      /* Dateilänge                */
+  int16_t reserved;     /* reserviert                */
+} ARHEADER;
+</pre>
+<p><b>Hinweis:</b> Eine Archivdatei im
+<i>Digital-Research-Format</i> besteht aus einem Dateikopf, beliebig
+vielen Dateien (jeweils durch eine ARHEADER-Struktur eingeleitet)
+sowie einer Ende-Kennung. Der Dateikopf besteht dabei lediglich aus
+dem Wort 0xff65, das Ende der Archivdatei wird durch den Wert 0x0000
+gekennzeichnet.
+</p>
+<p>Querverweis: <a href="/historical/de/oheader/">OHEADER</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,128 @@
+<!--
+{
+  "title": "Dsp_MultBlocks",
+  "path": "xbios/dsp56001/multbloc.ui",
+  "id": "Dsp_MultBlocks",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-lodtobinary/",
+      "label": "Bindings für Dsp_LodToBinary"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-multblocks/",
+      "label": "Bindings für Dsp_MultBlocks"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP-Programmierung",
+  "description": "Datentransfer vom und zum DSP",
+  "prototype": "void Dsp_MultBlocks( int32_t numsend, int32_t numreceive,\nDSPBLOCK *sendblocks, DSPBLOCK *receiveblocks );",
+  "operation": "Datentransfer vom und zum DSP",
+  "function": true,
+  "order": 904,
+  "parent": "dsp-programmierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsp-multblocks/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 127,
+      "args": [
+        {
+          "width": "L",
+          "operand": "numsend"
+        },
+        {
+          "width": "L",
+          "operand": "numreceive"
+        },
+        {
+          "width": "L",
+          "operand": "sendblocks"
+        },
+        {
+          "width": "L",
+          "operand": "receiveblocks"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+»Dsp_MultBlocks« - Datentransfer vom und zum DSP
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+127
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+Die Funktion Dsp_MultBlocks sendet und empfängt Daten vom DSP.
+<i>numsend</i> ist die Anzahl der zu sendenden und <i>numreceive</i>
+die Anzahl der zu empfangenden Blöcke. <i>sendblocks</i> und
+<i>receiveblocks</i> sind Zeiger auf Strukturen, die die Puffer und
+Blöcke beschreiben.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+Die Funktion ist nur auf Computern mit dem Signalprozessor
+DSP56001 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+<a href="/historical/de/dsp-programmierung/">DSP-Programmierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+<a href="/historical/de/bindings-fur-dsp-multblocks/">Binding</a> &nbsp; <a href="/historical/de/dsp-doblock/">Dsp_DoBlock</a> &nbsp; <a href="/historical/de/dsp-blkunpacked/">Dsp_BlkUnpacked</a> &nbsp; <a href="/historical/de/dsp-blkhandshake/">Dsp_BlkHandShake</a> &nbsp;
+<a href="/historical/de/dsp-blkwords/">Dsp_BlkWords</a> &nbsp; <a href="/historical/de/dsp-instream/">Dsp_InStream</a> &nbsp; <a href="/historical/de/dsp-outstream/">Dsp_OutStream</a> &nbsp; <a href="/historical/de/dsp-iostream/">Dsp_IOStream</a> &nbsp;
+<a href="/historical/de/dsp-getwordsize/">Dsp_GetWordSize</a> &nbsp; <a href="/historical/de/dsp-blkbytes/">Dsp_BlkBytes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+<br>&nbsp;
+<pre>pea       receiveblocks     ; Offset 14
+pea       sendblocks        ; Offset 10
+move.l    numreceive,-(sp)  ; Offset  6
+move.l    numsend,-(sp)     ; Offset  2
+move.w    #127,-(sp)        ; Offset  0
+trap      #14               ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $12(sp),sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

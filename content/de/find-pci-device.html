@@ -1,0 +1,137 @@
+<!--
+{
+  "title": "find_pci_device",
+  "path": "xbios/pci_bios/fpdevice.ui",
+  "id": "find_pci_device",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/pci-bios/",
+      "label": "PCI-BIOS"
+    },
+    {
+      "href": "/historical/de/bindings-fur-find-pci-classcode/",
+      "label": "Bindings für find_pci_classcode"
+    },
+    {
+      "href": "/historical/de/bindings-fur-find-pci-device/",
+      "label": "Bindings für find_pci_device"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "PCI-BIOS",
+  "description": "Liefert ein Devicehandle für ein Gerät, das dem angegebenen Gerät und der Hersteller ID entspricht.",
+  "prototype": "int32_t find_pci_device( int32_t id, int16_t index);",
+  "operation": "Liefert ein Devicehandle für ein Gerät,\ndas dem angegebenen Gerät und der Hersteller ID entspricht.",
+  "function": true,
+  "order": 1021,
+  "parent": "pci-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-find-pci-device/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 300,
+      "args": [
+        {
+          "width": "L",
+          "operand": "id"
+        },
+        {
+          "width": "W",
+          "operand": "index"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+»find_pci_device« - Liefert ein Devicehandle für ein Gerät,
+das dem angegebenen Gerät und der Hersteller ID entspricht.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+300
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+Die Funktion liefert ein Devicehandle für ein Gerät, das dem
+angegebenen Gerät und der Hersteller ID entspricht. Der Treiber kann
+diese Funktion mehrmals für eine Geräte und Hersteller ID aufrufen
+und den index = 0,1,2,... für jeden Aufruf hochzählen, bis die
+Funktion <a href="/historical/de/pci-bios-fehlercodes/#PCI_DEVICE_NOT_FOUND">PCI_DEVICE_NOT_FOUND</a> liefert.
+<br>&nbsp;
+<br>Als Spezialfall kann die Hersteller ID $FFFF benutzt weren, um
+alle Geräte abzufragen. Die Geräte ID wird in diesem Fall ignoriert.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">id</td>
+<td> Geräte ID in Bits 31..16 (0 - $FFFF)
+<br>Hersteller ID in Bits 15..0 (0 - $FFFE)
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">index</td>
+<td> Kartenindex (0 - Anzahl Karten mit diesen IDs)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+Devicehandle für das Gerät oder <a href="/historical/de/pci-bios-fehlercodes/#PCI_DEVICE_NOT_FOUND">PCI_DEVICE_NOT_FOUND</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+PCI-BIOS V2.00
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+<a href="/historical/de/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+<a href="/historical/de/bindings-fur-find-pci-device/">Binding</a> &nbsp; <a href="/historical/de/find-pci-classcode/">find_pci_classcode</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+<br>&nbsp;
+<pre>move.w    index,-(sp)  ; Offset 6
+move.l    id,-(sp)     ; Offset 2
+move.w    #300,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #8,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

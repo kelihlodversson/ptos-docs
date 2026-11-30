@@ -1,0 +1,234 @@
+<!--
+{
+  "title": "Bconmap",
+  "path": "xbios/intrface/bconmap.ui",
+  "id": "Bconmap",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/interface-programming/",
+      "label": "Interface programming"
+    },
+    {
+      "href": "/historical/en/interface-programming/",
+      "label": "Interface programming"
+    },
+    {
+      "href": "/historical/en/bindings-for-bconmap/",
+      "label": "Bindings for Bconmap"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Interface programming",
+  "description": "Select a default port.",
+  "prototype": "int32_t Bconmap( int16_t devno );",
+  "operation": "Select a default port.",
+  "function": true,
+  "order": 1086,
+  "parent": "interface-programming",
+  "bindings": {
+    "href": "/historical/en/bindings-for-bconmap/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 44,
+      "args": [
+        {
+          "width": "W",
+          "operand": "devno"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/bconmap.ui -->
+»Select serial port« - Select a default port.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/bconmap.ui -->
+44
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/bconmap.ui -->
+The XBIOS routine Bconmap selects one of the serial ports for
+Bios output. In addition one can inquire for a pointer to the <a href="/historical/en/bconmap-004018001/">BCONMAP</a>
+structure, with which one can query for the highest BIOS device
+number and also install new device drivers. <i>devno</i> can assume
+the following values:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">devno</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-402</td>
+  <td>Remove device / RSVF list (HSMODA)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-401</td>
+  <td>Append entry  (HSMODA)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-400</td>
+  <td>Overwrite selected entry (HSMODA)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-2</td>
+  <td>Return pointer to <a href="/historical/en/bconmap-004018001/">BCONMAP</a> structure</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-1</td>
+  <td>Only inquire current channel</td>
+</tr>
+<tr>
+  <td class="historical-align-right">0</td>
+  <td>Test whether Bconmap is present</td>
+</tr>
+<tr>
+  <td class="historical-align-right">6</td>
+  <td>ST-compatible RS-232 port (U:\dev\modem1)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">7</td>
+  <td>SCC Channel B  (U:\dev\modem2)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">8</td>
+  <td>TTMFP RS-232 port (U:\dev\serial1)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">9</td>
+  <td>SCC Channel A (U:\dev\serial2)</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&gt;10</td>
+  <td>Own driver</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>The function affects both the BIOS vector table in the <a href="/historical/en/the-system-variables/">system variables</a>,
+as well as the behaviour of the functions Rsconf and Iorec.
+<br>&nbsp;
+<br><b>Note:</b> In <a href="/historical/en/tos/">TOS</a> 4.04, and when no TT-MFP is present, SCC
+Channel A will be device #8.
+<br>&nbsp;
+<br><b>HSMODA</b>
+<br>These functions are only present if the HSMODA package is installed.
+<br>&nbsp;
+<br><u>int32_t Bconmap((int16_t)-400, (int16_t)dev_nr,
+(int32_t)ptr_to_6_longs)</u>
+<br>The constant MAPT_OVE is defined as -400. This function serves for
+overwriting already existing <a href="/historical/en/maptab/">MAPTAB</a> entries. <i>dev_nr</i> is a
+device number from 6 upwards that already has to exist in <a href="/historical/en/maptab/">MAPTAB</a>,
+otherwise the error-code -15 <a href="/historical/en/bios-error-messages/#EUNDEV">EUNDEV</a> will be returned.
+<i>ptr_to_6_longs</i> points to a structure that corresponds to a
+<a href="/historical/en/maptab/">MAPTAB</a> entry. This structure will be copied to the corresponding place
+in the <a href="/historical/en/maptab/">MAPTAB</a>. If the addressed device is the one currently set by
+Bconmap for AUX, then the newly hooked-in routines will also be copied
+to xco* and into the current <a href="/historical/en/rsconf/">Rsconf</a> and <a href="/historical/en/iorec/">Iorec</a> cells. This function
+serves only for hooking in <a href="/historical/en/magic/">MagiC</a>-friendly routines. If successful, the
+device number to which the entry refers will be returned, i.e.
+<i>dev_nr.</i>
+<br>&nbsp;
+<br>To install devices on the BIOS numbers that are permanently
+assigned to a computer, one should always use MAPT_OVE. For the ST
+this pertains for instance to number 6, for a MegaSTE to numbers 6 to
+8 and for a TT030 to numbers 6 to 9.
+<br>&nbsp;
+<br><u>int32_t Bconmap((int16_t)-401, (int32_t)ptr_to_6_longs)</u>
+<br>The constant MAPT_APP is defined as -401. This function serves for
+appending a channel to the <a href="/historical/en/maptab/">MAPTAB</a> or for writing to an empty channel.
+<i>ptr_to_6_longs</i> points to a structure that corresponds to a
+<a href="/historical/en/maptab/">MAPTAB</a> entry. The return is either the channel number selected by this
+function for the entry, or the error-code -12 <a href="/historical/en/bios-error-messages/#EGENRL">EGENRL</a> if there is no
+room for a <a href="/historical/en/maptab/">MAPTAB</a> augmentation. Here it cannot happen that the vectors
+are transferred immediately to xco*, as a previously absent channel,
+or one in use, can not have been set as AUX.
+<br>&nbsp;
+<br>MAPT_APP searches for the first free channel after those BIOS
+numbers that are permanently assigned to a computer and can therefore
+only be used for installing additional devices.
+<br>&nbsp;
+<br><u>int32_t Bconmap((int16_t)-402, (int16_t) dev_nr,
+(int32_t)ptr_to_listentry)</u>
+<br>The constant MAPT_DEL is defined as -402. This function serves for
+deleting a device from the <a href="/historical/en/maptab/">MAPTAB</a> and for unhooking a RSVF list from
+the RSVF daisy chain.
+<br>&nbsp;
+<br><i>dev_nr</i> is either the BIOS channel number of the device
+to be removed from the <a href="/historical/en/maptab/">MAPTAB</a>, or -1 for doing nothing. The
+corresponding <a href="/historical/en/maptab/">MAPTAB</a> entry is cleared by entering special
+dummy-routine pointers that point to the assembler command RTS. The
+<a href="/historical/en/iorec/">Iorec</a> pointer entry is set to 0. If the deleted channel was also set
+as the BIOS AUX device, then BIOS AUX will be reset as number 6,
+even if number 6 has just been deleted.
+<br>&nbsp;
+<br><i>ptr_to_listentry</i> is either the pointer to the RSVF list
+to be unhooked, or 0 for doing nothing. The pointer must refer to the
+start of a list, which is then removed completely, even if it contains
+more than one interface object and end or daisy-chain object.
+<br>&nbsp;
+<br>MAPT_DEL returns 1 if successful, or -1 in case of error.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/bconmap.ui -->
+Bconmap returns the old setting. If <i>devno</i> equals -2,
+then the function returns a pointer to <a href="/historical/en/bconmap-004018001/">BCONMAP</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/bconmap.ui -->
+According to Atari one should test one's TOS version for the
+presence of Bconmap in the following manner:
+<br>&nbsp;
+<pre>WORD has_bconmap ( VOID )
+{
+   return (0L == Bconmap (0));
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/bconmap.ui -->
+<a href="/historical/en/interface-programming/">Interface programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/bconmap.ui -->
+<a href="/historical/en/bindings-for-bconmap/">Binding</a> &nbsp; <a href="/historical/en/bconout/">Bconout</a> &nbsp; <a href="/historical/en/bconin/">Bconin</a> &nbsp; <a href="/historical/en/bcostat/">Bcostat</a> &nbsp; <a href="/historical/en/bconstat/">Bconstat</a> &nbsp; <a href="/historical/en/iorec/">Iorec</a> &nbsp; <a href="/historical/en/rsconf/">Rsconf</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/bconmap.ui -->
+<br>&nbsp;
+<pre>move.w    devno,-(sp)  ; Offset 2
+move.w    #44,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

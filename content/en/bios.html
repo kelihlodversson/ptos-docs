@@ -1,0 +1,64 @@
+<!--
+{
+  "title": "BIOS",
+  "path": "tos_hyp.u",
+  "id": "BIOS",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/contents/#UDOTOC",
+      "label": "Contents"
+    },
+    {
+      "href": "/historical/en/the-various-gem-versions/",
+      "label": "The various GEM versions"
+    },
+    {
+      "href": "/historical/en/about-the-bios/",
+      "label": "About the BIOS"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "tos.hyp",
+  "description": "BIOS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3800
+}
+-->
+
+<template data-part="introduction">
+<p id="BIOS_2C_20The">pTOS uses the Basic Input/Output System (BIOS) for low-level character I/O, device status,
+    disk sectors and system vectors. The target selector on each function page shows the calling convention.
+    Device availability depends on the hardware and build.
+    <a href="/subsystems/gemdos/">GEMDOS</a> provides higher-level file and device I/O.</p>
+  <p>On protected builds, use the documented <a href="/subsystems/bios/the-system-variables/">system variable access modes</a>.</p>
+  <p>Under <a href="/os-variants/magic/">MagiC</a>, the BIOS is reentrant. An interrupt handler can call these functions
+    when the supervisor stack has room. MagiC BIOS hooks should be reentrant and work independently of the contents
+    of the legacy <code>saveptr_area</code>.</p>
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 tos_hyp.u -->
+<ul>
+	<li> 3.1 <a href="/historical/en/about-the-bios/">About the BIOS</a>
+	</li><li> 3.2 <a href="/historical/en/the-input-output-channels-of-the-bios/">The input/output channels of the BIOS</a>
+	</li><li> 3.3 <a href="/historical/en/hooking-into-the-reset-vector/">Hooking into the reset vector</a>
+	</li><li> 3.4 <a href="/historical/en/the-system-variables/">The system variables</a>
+	</li><li> 3.5 <a href="/historical/en/the-system-vectors/">The system vectors</a>
+	</li><li> 3.6 <a href="/historical/en/bios-error-messages/">BIOS error-messages</a>
+	</li><li> 3.7 <a href="/historical/en/cookie-jar/">Cookie jar</a>
+	</li><li> 3.8 <a href="/historical/en/vt-52-terminal/">VT-52 terminal</a>
+	</li><li> 3.9 <a href="/historical/en/xbra-procedure/">XBRA procedure</a>
+	</li><li> 3.10 <a href="/historical/en/bsim-bios-extension/">BSIM-BIOS-Extension</a>
+	</li><li> 3.11 <a href="/historical/en/bios-function-list/">BIOS function list</a>
+	</li><li> 3.12 <a href="/historical/en/bios-structures/">BIOS Structures</a>
+</li>
+</ul>
+<br>
+<!-- END_TOS.HYP -->
+</template>

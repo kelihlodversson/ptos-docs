@@ -1,0 +1,129 @@
+<!--
+{
+  "title": "fast_read_config_word",
+  "path": "xbios/pci_bios/fast_read_config_word.ui",
+  "id": "fast_read_config_word",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/pci-bios/",
+      "label": "PCI-BIOS"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fast-read-config-longword/",
+      "label": "Bindings für fast_read_config_longword"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fast-read-config-word/",
+      "label": "Bindings für fast_read_config_word"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "PCI-BIOS",
+  "description": "»Read configuration word fast«",
+  "prototype": "int16_t fast_read_config_word (int32_t handle, uint8_t reg);",
+  "operation": "»Read configuration word fast«",
+  "function": true,
+  "order": 1005,
+  "parent": "pci-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-fast-read-config-word/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 306,
+      "args": [
+        {
+          "width": "L",
+          "operand": "handle"
+        },
+        {
+          "width": "W",
+          "operand": "reg"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_word.ui -->
+»Read configuration word fast«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_word.ui -->
+306
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_word.ui -->
+Diese Funktion erlaubt das Lesen von Registern im
+Konfigurationsbereich ohne aufwendige Fehler- und
+Plausibilitätschecks und ist daher auch etwas schneller als ihre
+Schwester (daher besonders geeignet für Interrupt-Routinen und wenn
+man ganz genau weiß, was man tut ;-).
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">handle</td>
+<td> Geräte-Handle des gewählten PCI-Gerätes
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">reg</td>
+<td> Adresse des Konfigurationsregisters (0,2,4,... für
+Wort-Zugriffe)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_word.ui -->
+<a href="/historical/de/pci-bios/">PCI-BIOS</a> Fehlercode
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_word.ui -->
+PCI-BIOS V2.00
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_word.ui -->
+<a href="/historical/de/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_word.ui -->
+<a href="/historical/de/bindings-fur-fast-read-config-word/">Binding</a> &nbsp; <a href="/historical/de/read-config-byte/">read_config_byte</a> &nbsp; <a href="/historical/de/fast-read-config-byte/">fast_read_config_byte</a> &nbsp;
+<a href="/historical/de/read-config-word/">read_config_word</a> &nbsp; <a href="/historical/de/read-config-longword/">read_config_longword</a> &nbsp; <a href="/historical/de/fast-read-config-longword/">fast_read_config_longword</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_word.ui -->
+<br>&nbsp;
+<pre>move.w    reg,-(sp)     ; Offset 6
+move.l    handle,-(sp)  ; Offset 2
+move.w    #306,-(sp)    ; Offset 0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #8,sp         ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

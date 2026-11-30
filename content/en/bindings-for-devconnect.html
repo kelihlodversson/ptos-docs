@@ -1,0 +1,62 @@
+<!--
+{
+  "title": "Bindings for devconnect",
+  "path": "xbios/sound/devconne.ui",
+  "id": "Bindings_20for_20devconnect",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/devconnect/",
+      "label": "devconnect"
+    },
+    {
+      "href": "/historical/en/devconnect/",
+      "label": "devconnect"
+    },
+    {
+      "href": "/historical/en/dsptristate/",
+      "label": "dsptristate"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "devconnect",
+  "description": "Bindings for devconnect",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1115,
+  "parent": "devconnect"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/devconne.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>int32_t <a href="/historical/en/devconnect/">devconnect</a>( int16_t src, int16_t dst, int16_t srcclk,
+int16_t prescale, int16_t protocol );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    protocol,-(sp)  ; Offset 10
+move.w    prescale,-(sp)  ; Offset  8
+move.w    srcclk,-(sp)    ; Offset  6
+move.w    dst,-(sp)       ; Offset  4
+move.w    src,-(sp)       ; Offset  2
+move.w    #139,-(sp)      ; Offset  0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $C(sp),sp       ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

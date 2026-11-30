@@ -1,0 +1,117 @@
+<!--
+{
+  "title": "OLGA_UNLINK",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA_UNLINK",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/olga-protocol/",
+      "label": "OLGA protocol"
+    },
+    {
+      "href": "/historical/en/olga-updated/",
+      "label": "OLGA_UPDATED"
+    },
+    {
+      "href": "/historical/en/olga-unlink-response-to/",
+      "label": "OLGA_UNLINK, Response to"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "OLGA protocol",
+  "description": "Terminate monitoring of a file.",
+  "prototype": "",
+  "operation": "Terminate monitoring of a file.",
+  "function": false,
+  "order": 3596,
+  "parent": "olga-protocol"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »OLGA_UNLINK« - Terminate monitoring of a file.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Number:</td>
+<td> 0x123e
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> This message must be sent from the <a href="/historical/en/olga-client/">Client</a> to the Manager when
+the monitoring of a given file is to be terminated.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>Word 0</td>
+  <td>Message number (0x123e)</td>
+</tr>
+<tr>
+  <td>Word 1</td>
+  <td>AES ID of the program</td>
+</tr>
+<tr>
+  <td>Word 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 3+4</td>
+  <td>Pointer to filename which is no longer to</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>be monitored, including absolute path</td>
+</tr>
+<tr>
+  <td>Word 5</td>
+  <td>Group ID of the document</td>
+</tr>
+<tr>
+  <td>Word 6</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 7</td>
+  <td>0</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> If the document is closed, then <a href="/historical/en/olga-closedoc/">OLGA_CLOSEDOC</a>
+should be sent instead. If the <a href="/historical/en/olga-client/">Client</a> terminates, then all the
+corresponding links will be deleted automatically with OLE_EXIT.
+<br>&nbsp;
+<br>The specified filename must correspond <i>exactly</i> with the
+character string passed at <a href="/historical/en/olga-link/">OLGA_LINK</a>. As confirmation the Client
+receives a suitable <a href="/historical/en/olga-unlink-response-to/">reply</a>.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/olga-client/">OLGA-Client</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/historical/en/olga-closedoc/">OLGA_CLOSEDOC</a> &nbsp; <a href="/historical/en/olga-getinfo/">OLGA_GETINFO</a> &nbsp; <a href="/historical/en/olga-link/">OLGA_LINK</a> &nbsp; <a href="/historical/en/olga-linkbroken/">OLGA_LINKBROKEN</a> &nbsp;
+<a href="/historical/en/olga-linkrenamed/">OLGA_LINKRENAMED</a> &nbsp; <a href="/historical/en/olga-opendoc/">OLGA_OPENDOC</a> &nbsp; <a href="/historical/en/olga-renamelink/">OLGA_RENAMELINK</a> &nbsp; <a href="/historical/en/olga-start/">OLGA_START</a> &nbsp;
+<a href="/historical/en/olga-updated/">OLGA_UPDATED</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

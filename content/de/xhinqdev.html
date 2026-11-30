@@ -1,0 +1,101 @@
+<!--
+{
+  "title": "XHInqDev",
+  "path": "anhang/anhang/xhdi/xhdi_de.ui",
+  "id": "XHInqDev",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xhdi-funktionen/",
+      "label": "XHDI-Funktionen"
+    },
+    {
+      "href": "/historical/de/xhdrvmap/",
+      "label": "XHDrvMap"
+    },
+    {
+      "href": "/historical/de/xhinqdriver/",
+      "label": "XHInqDriver"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "XHDI-Funktionen",
+  "description": "Major, Minor Device Number, Startsektor und Bios-Parameter-Block (BPB) eines BIOS-Geräts ermitteln",
+  "prototype": "LONG XHInqDev ( UWORD bios_device, UWORD *major, UWORD *minor,\nULONG *start_sector, BPB *bpb );",
+  "operation": "Major, Minor Device Number, Startsektor und\nBios-Parameter-Block (BPB) eines BIOS-Geräts ermitteln",
+  "function": true,
+  "order": 3748,
+  "parent": "xhdi-funktionen"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_de.ui -->
+»XHInqDev« - Major, Minor Device Number, Startsektor und
+Bios-Parameter-Block (BPB) eines BIOS-Geräts ermitteln
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_de.ui -->
+7
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_de.ui -->
+Liefert <a href="/historical/de/xhdi-terminologie/#Major_20Device_20Number">Major Device Number</a>, <a href="/historical/de/xhdi-terminologie/#Minor_20Device_20Number">Minor Device Number</a>, Startsektor
+und BPB eines BIOS-Geräts (im Gegensatz zu Getbpb() wird dadurch
+der Media-Change-Status des Geräts NICHT zurückgesetzt).
+<br>&nbsp;
+<br>Anmerkung: es wird ein Zeiger auf eine vom Aufrufer
+bereitgestellte BPB-Struktur übergeben, die vom XHDI-Treiber
+gefüllt wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_de.ui -->
+<a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a>, EDRVNR (Gerät kann zur Zeit nicht angesprochen werden,
+zum Beispiel Medium nicht eingelegt), EDRIVE (falsche Gerätenummer)
+oder eine andere Fehlernummer. Bei <a href="/historical/de/bios-fehlermeldungen/#EDRVNR">EDRVNR</a> darf man sich darauf
+verlassen, daß major und minor korrekt zurückgeliefert werden.
+<br>&nbsp;
+<br>Ein start_sector mit Wert $FFFFFFFF soll auf eine Partition
+hinweisen, die zur Zeit vom Treiber nicht bedient wird (zum Beispiel,
+wenn ein Wechselmedium mit 'zu wenig' Partitionen eingelegt ist).
+<br>&nbsp;
+<br>Der zurückgelieferte BPB ist ungültig, wenn das Element
+recsiz Null ist.
+<br>&nbsp;
+<br><b>Hinweis:</b> ein Dateisystem ist durch major- und minor
+Gerätenummer sowie Startsektor (mit der obigen Einschränkung) exakt
+spezifiziert. Über die Art des Dateisystems (FAT oder etwas anderes)
+ist damit nichts ausgesagt!
+<br>&nbsp;
+<br>Anmerkung: für major, minor, start_sector und bpb dürfen auch
+Nullzeiger übergeben werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_de.ui -->
+<a href="/historical/de/xhdi-funktionen/">XHDI-Funktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_de.ui -->
+<a href="/historical/de/arbitration/">Arbitration</a> &nbsp; <a href="/historical/de/die-systemvariablen/#UDO__drvbits">_drvbits</a> &nbsp; <a href="/historical/de/empfohlene-partitiontypen/">Partitiontypen</a> &nbsp; <a href="/historical/de/die-systemvariablen/">Systemvariablen</a> &nbsp; <a href="/historical/de/xhdi-cookie/">XHDI-Cookie</a> &nbsp;
+<a href="/historical/de/xhdi-funktionen/">XHDI-Funktionen</a> &nbsp; <a href="/historical/de/xhdi-terminologie/">XHDI-Terminologie</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

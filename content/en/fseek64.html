@@ -1,0 +1,193 @@
+<!--
+{
+  "title": "Fseek64",
+  "path": "gemdos/file/fseek64.ui",
+  "id": "Fseek64",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-fseek/",
+      "label": "Bindings for Fseek"
+    },
+    {
+      "href": "/historical/en/bindings-for-fseek64/",
+      "label": "Bindings for Fseek64"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Move 64-bit file position pointer.",
+  "prototype": "int32_t Fseek64 ( int32_t hioffset, uint32_t lowoffset, int16_t\nhandle, int16_t seekmode, int64_t *newpos );",
+  "operation": "Move 64-bit file position pointer.",
+  "function": true,
+  "order": 1495,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fseek64/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 332,
+      "args": [
+        {
+          "width": "L",
+          "operand": "hioffset"
+        },
+        {
+          "width": "L",
+          "operand": "lowoffset"
+        },
+        {
+          "width": "W",
+          "operand": "handle"
+        },
+        {
+          "width": "W",
+          "operand": "seekmode"
+        },
+        {
+          "width": "L",
+          "operand": "newpos"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek64.ui -->
+»file seek« - Move 64-bit file position pointer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek64.ui -->
+332 (0x014c)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek64.ui -->
+The GEMDOS routine Fseek64 permits the file pointer to be moved
+to a new position within a file. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">hioffset</td>
+<td> Upper 32 bits of the int64_t number of bytes that are to be
+skipped
+</td></tr>
+
+<tr><td class="historical-nowrap">lowoffset</td>
+<td> Lower 32 bits of the int64_t number of bytes that are to be
+skipped
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> GEMDOS file handle
+</td></tr>
+
+<tr><td class="historical-nowrap">seekmode</td>
+<td> Type of repositioning:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> From start of file
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> From current position
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> From end of file
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">newpos</td>
+<td> The 64-bit value pointed to by <i>newpos</i> is set to the new
+position if successful
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> Applied to pipes the function returns the value
+<a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a>; this way applications can differentiate between devices and
+pipes.
+<br>&nbsp;
+<br><b>Note:</b> At the moment Fseek64() is only a wrapper around
+<a href="/historical/en/fseek/">Fseek</a>() as there is no 64bit XFS/XDD support. If the specified offset
+is greater than 2147483647L (2^31-1), the call fails and returns
+<a href="/historical/en/gemdos-error-messages/#EBADARG">EBADARG</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek64.ui -->
+The function returns a positive value of the new absolute
+location of the file pointer from the start of the file, or a negative
+error-message.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek64.ui -->
+This function is available as of FreeMiNT 1.15.10.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek64.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek64.ui -->
+<a href="/historical/en/bindings-for-fseek64/">Binding</a> &nbsp; <a href="/historical/en/fread/">Fread</a> &nbsp; <a href="/historical/en/fseek/">Fseek</a> &nbsp; <a href="/historical/en/fwrite/">Fwrite</a> &nbsp; <a href="/historical/en/pipes-test-for/">Test for pipes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek64.ui -->
+<br>&nbsp;
+<pre>pea       newpos          ; Offset 14
+move.w    seekmode,-(sp)  ; Offset 12
+move.w    handle,-(sp)    ; Offset 10
+move.l    lowoffset,-(sp) ; Offset 6
+move.l    hioffset,-(sp)  ; Offset 2
+move.w    #332,-(sp)      ; Offset 0
+trap      #1              ; <a href="/historical/en/gemdos/">GEMDOS</a>
+lea       $12(sp),sp      ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek64.ui -->
+Fehler%=Gemdos(&H14C,L:hioffset%,L:lowoffset%,W:handle%,W:seekmode%,L:newpos%)
+<!-- END_TOS.HYP -->
+</template>

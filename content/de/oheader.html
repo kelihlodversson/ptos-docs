@@ -1,0 +1,53 @@
+<!--
+{
+  "title": "OHEADER",
+  "path": "anhang/typedefs/OHEADER.ui",
+  "id": "OHEADER",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/typdefinitionen/",
+      "label": "Typdefinitionen"
+    },
+    {
+      "href": "/historical/de/mrets/",
+      "label": "MRETS"
+    },
+    {
+      "href": "/historical/de/osheader/",
+      "label": "OSHEADER"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Typdefinitionen",
+  "description": "OHEADER",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3730,
+  "parent": "typdefinitionen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/typedefs/OHEADER.ui -->
+<p>Diese Struktur beschreibt den Header einer Objektdatei im
+<i>Digital-Research</i> Format:
+</p>
+<pre>typedef struct
+{
+   int16_t magic;         /* magischer Wert: 0x601a      */
+   int32_t tsize;         /* Größe des Text-Segments     */
+   int32_t dsize;         /* Größe des Data-Segments     */
+   int32_t bsize;         /* Größe der BSS               */
+   int32_t ssize;         /* Größe der <a href="/historical/de/das-programmformat/#Symboltabelle">Symboltabelle</a>     */
+   int8_t reserved[10];   /* reserviert, auf Null setzen */
+} OHEADER;
+</pre>
+<p>Querverweis: <a href="/historical/de/archivheader-arheader/#ARHEADER">ARHEADER</a> &nbsp; <a href="/historical/de/process-descriptor-pd-bzw-basepage/#BASEPAGE">BASEPAGE</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

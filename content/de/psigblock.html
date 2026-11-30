@@ -1,0 +1,127 @@
+<!--
+{
+  "title": "Psigblock",
+  "path": "gemdos/prozess/psigbloc.ui",
+  "id": "Psigblock",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psigaction/",
+      "label": "Bindings für Psigaction"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psigblock/",
+      "label": "Bindings für Psigblock"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "Signalmaske verändern.",
+  "prototype": "int32_t Psigblock ( int32_t mask );",
+  "operation": "Signalmaske verändern.",
+  "function": true,
+  "order": 1599,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-psigblock/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 278,
+      "args": [
+        {
+          "width": "L",
+          "operand": "mask"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigbloc.ui -->
+»Psigblock« - Signalmaske verändern.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigbloc.ui -->
+278
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigbloc.ui -->
+Die Funktion Psigblock blockiert den Empfang ausgewählter
+<a href="/historical/de/signale/">Signale</a>. Sie fügt die in <i>mask</i> angegebenen <a href="/historical/de/signale/">Signale</a> der Menge
+der aktuell blockierenden Signale hinzu. Dabei repräsentiert jedes Bit
+des Parameters <i>mask</i> ein Signal. Wenn Bit n in <i>mask</i>
+gesetzt ist, bedeutet dies, daß das Signal mit der Nummer n blockiert
+wird.
+<br>&nbsp;
+<br>Zu beachten ist, daß manche Signale (z.B. <a href="/historical/de/signale/#SIGKILL">SIGKILL</a>) nicht
+blockiert werden können. Der Kernel wird diese Signale aus
+<i>mask</i> löschen, bevor die jeweilige Änderung der Signalmengen
+vorgenommen wird.
+<br>&nbsp;
+<br>Ferner sei darauf hingewiesen, daß blockierte Signale auch über
+<a href="/reference/pfork/">Pfork</a>/<a href="/reference/pvfork/">Pvfork</a> Aufrufe hinweg blockiert bleiben. Nach einem <a href="/historical/de/pexec/">Pexec</a>-Aufruf
+startet der Child stets mit einer leeren Menge zu blockierender
+Signale, unabhängig davon, welche <a href="/historical/de/signale/">Signale</a> vom Parent blockiert wurden.
+<br>&nbsp;
+<br><b>Achtung:</b> Diese Funktion ist optional, daher darf ein
+Aufruf mit <a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> beantwortet werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigbloc.ui -->
+Die Funktion liefert die Menge der blockierten Signale zurück,
+die vor dem Aufruf gültig waren. Über einen Aufruf von Psigsetmask kann
+so die alte Menge wieder hergestellt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigbloc.ui -->
+Seit der ersten in MultiTOS integrierten MiNT Version 1.04 und
+sie steht in <a href="/historical/de/magic/">MagiC</a> ab Version 4.50 zur Verfügung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigbloc.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigbloc.ui -->
+<a href="/historical/de/bindings-fur-psigblock/">Binding</a> &nbsp; <a href="/historical/de/psigsetmask/">Psigsetmask</a> &nbsp; <a href="/historical/de/signale/">Signale</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigbloc.ui -->
+<br>&nbsp;
+<pre>move.l    mask,-(sp)   ; Offset 2
+move.w    #278,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,144 @@
+<!--
+{
+  "title": "Der Hintergrund-DMA von MagiC",
+  "path": "magic/magic.u",
+  "id": "Der_20Hintergrund-DMA_20von_20MagiC",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/magic/",
+      "label": "MagiC"
+    },
+    {
+      "href": "/historical/de/uberlauf-des-systemstapels/",
+      "label": "Überlauf des Systemstapels"
+    },
+    {
+      "href": "/historical/de/das-iconify-in-magic/",
+      "label": "Das Iconify in MagiC"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC",
+  "description": "Der Hintergrund-DMA von MagiC",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3857,
+  "parent": "magic"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/magic.u -->
+<a id="Hintergrund-DMA_20in_20MagiC"></a>
+<p>Ab <a href="/historical/de/magic/">MagiC</a> 3 ist das gesamte DOS einschließlich der Zugriffe auf
+DOS Dateisysteme reentrant und läuft im Hintergrund ab. So ist es
+möglich, auf Laufwerk A Dateien zu bearbeiten, ohne den Rechner bei
+den Diskettenzugriffen merklich zu bremsen. Voraussetzung hierfür
+sind jedoch Disketten- und Festplattenroutinen, die im Hintergrund
+arbeiten.
+</p>
+<p>Damit der Plattentreiber diese Funktionen nicht zur Verfügung
+zu stellen braucht, enthält das <a href="/historical/de/bios/">BIOS</a> von MagiC alle notwendigen
+Funktionen. Über den MagX-Cookie (Komponente <i>hddrv_functions</i>)
+erhält man Zugriff auf die folgende Struktur, die Zeiger auf wichtige
+Routinen des Hintergrund-DMAs enthält:
+</p>
+<pre>typedef struct
+{
+    LONG dma_begin ( VOID);
+    LONG dma_end   ( VOID );
+    LONG dma_wait  ( d0 = LONG ticks_200hz );
+    LONG ncr_begin ( VOID );
+    LONG ncr_end   ( VOID );
+    LONG ncr_wait  ( d0 = LONG ticks_200hz );
+} <a href="/historical/de/hdfuncs/">HDFUNCS</a>;
+</pre>
+<p><b>Hinweis:</b> Direkt vor der Struktur (2 Bytes vorher) liegt
+ein WORD, das die Tabellenlänge in LONGs angibt (in diesem Fall 6).
+Alle 6 Zeiger liegen im Systemvariablenbereich und dürfen notfalls
+verändert werden. Die internen Funktionen für die Floppy springen
+ebenfalls über die 6 Zeiger. <b>Wichtig:</b> Der Zeiger
+<i>hddrv_functions</i> im MagX-Cookie darf nicht verändert werden.
+</p>
+<p>Zur Bootzeit ist das präemptive Multitasking abgeschaltet
+(eigentlich ist auch das Multitasking abgeschaltet), aber die Routinen
+funktionieren auch vor Installation des <a href="/historical/de/aes/">AES</a>, wobei die Warteroutinen
+dann ein 'busy waiting' machen (wie auch beim Abschalten des
+präemptiven Multitasking), und die Semaphorenroutinen machen (bis auf
+das Setzen und Löschen von <a href="/historical/de/die-systemvariablen/#flock">flock</a>) einfach nichts.
+</p>
+<p>Dieser Hypertext enthält Auszüge aus dem BIOS von MagiC, die demonstrieren
+sollen, wie das ganze funktioniert; dazu einige Worte:
+</p>
+<ul>
+<li><p> die Routinen acsi_xxx sind gleichzeitig für ACSI und FDC, d.h.
+dma_begin setzt flock, dma_end löscht es wieder.
+<br>&nbsp;
+</p></li>
+<li><p> die Routinen ncr_xxx sind für TT-SCSI.
+<br>&nbsp;
+</p></li>
+<li><p> die Funktionen xxx_begin reservieren die jeweilige <a href="/historical/de/powerdos/#Semaphore">Semaphore</a>.
+Für die Rückgabwerte gilt:
+<br>&nbsp;
+<br><br>
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Wert</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>-1</td>
+  <td><a href="/historical/de/powerdos/#Semaphore">Semaphore</a> ist bereits im Besitz</td>
+</tr>
+<tr>
+  <td>&nbsp;0</td>
+  <td>Ok</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Die Routinen verändern mit Ausnahme von d0 keine Register.
+<br>&nbsp;
+<p></p></li>
+<li><p> die Funktionen xxx_end geben die <a href="/historical/de/powerdos/#Semaphore">Semaphore</a> wieder frei; auch
+hier wird kein Register verändert.
+<br>&nbsp;
+</p></li>
+<li><p> dma_wait wartet auf einen Interrupt des ACSI-DMA (bzw. FDC)
+Controllers; ncr_wait ist für den SCSI-Bus des Atari-TT. Für die
+Rückgabewerte gilt:
+<br>&nbsp;
+<br><br>
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Wert</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>-2</td>
+  <td>Busfehler (Interrupt vom TT-SCSI)</td>
+</tr>
+<tr>
+  <td>-1</td>
+  <td>Timeout</td>
+</tr>
+<tr>
+  <td>&nbsp;0</td>
+  <td>Ok</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p></p></li>
+</ul>
+
+<p>Querverweis: <a href="/historical/de/bios/">BIOS</a> &nbsp; <a href="/historical/de/gemdos/">GEMDOS</a> &nbsp; <a href="/historical/de/das-xfs-konzept-von-magic/">XFS-Konzept in MagiC</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

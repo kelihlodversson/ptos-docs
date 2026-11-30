@@ -1,0 +1,173 @@
+<!--
+{
+  "title": "ExtRsConf",
+  "path": "xbios/intrface/extrscon.ui",
+  "id": "ExtRsConf",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/interface-programming/",
+      "label": "Interface programming"
+    },
+    {
+      "href": "/historical/en/bindings-for-dosound/",
+      "label": "Bindings for Dosound"
+    },
+    {
+      "href": "/historical/en/bindings-for-extrsconf/",
+      "label": "Bindings for ExtRsConf"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Interface programming",
+  "description": "Configure the RS-232/RS-485-port.",
+  "prototype": "int32_t Xbios( 162, int16_t command, int16_t device, int32_t\nparam );",
+  "operation": "Configure the\nRS-232/RS-485-port.",
+  "function": true,
+  "order": 1090,
+  "parent": "interface-programming",
+  "bindings": {
+    "href": "/historical/en/bindings-for-extrsconf/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 162,
+      "args": [
+        {
+          "width": "W",
+          "operand": "command"
+        },
+        {
+          "width": "W",
+          "operand": "device"
+        },
+        {
+          "width": "L",
+          "operand": "param"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/extrscon.ui -->
+»RS-232/RS485 configuration« - Configure the
+RS-232/RS-485-port.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/extrscon.ui -->
+162
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/extrscon.ui -->
+The XBIOS routine ExtRsConf configures the serial port.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>command</td>
+  <td>0x0000 - Return 0 to check that ExtRsConf</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is present</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0x0001 - Set port driver mode:</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;param = 0 -&gt; RS232</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;param = 1 -&gt; RS422</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;param = 2 -&gt; RS485</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>device</td>
+  <td>BIOS device (6 = MFP serial, ...)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>param</td>
+  <td>See above.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> The function is only for the hardware of the Milan
+2.1. However, it only exists as a special version and is not freely
+available.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/extrscon.ui -->
+<a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a> (0) - OK
+<br><a href="/historical/en/bios-error-messages/#EUNCMD">EUNCMD</a> (-3) - Unknown command
+<br><a href="/historical/en/bios-error-messages/#ERROR">ERROR</a> (-1) - General error
+<br><a href="/historical/en/bios-error-messages/#EUNDEV">EUNDEV</a> (-15) - Unknown device
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/extrscon.ui -->
+The function is present as of the MilanTOS dated 2002-06-09.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/extrscon.ui -->
+<a href="/historical/en/interface-programming/">Interface programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/extrscon.ui -->
+<a href="/historical/en/bindings-for-extrsconf/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/extrscon.ui -->
+<br>&nbsp;
+<pre>move.l    param,-(sp)     ; Offset  6
+move.w    device,-(sp)    ; Offset  4
+move.w    command,-(sp)   ; Offset  2
+move.w    #162,-(sp)      ; Offset  0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       10(sp),sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

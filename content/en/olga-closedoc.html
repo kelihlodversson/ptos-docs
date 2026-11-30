@@ -1,0 +1,117 @@
+<!--
+{
+  "title": "OLGA_CLOSEDOC",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA_CLOSEDOC",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/olga-protocol/",
+      "label": "OLGA protocol"
+    },
+    {
+      "href": "/historical/en/olga-clientterminated/",
+      "label": "OLGA_CLIENTTERMINATED"
+    },
+    {
+      "href": "/historical/en/olga-closedoc-response-to/",
+      "label": "OLGA_CLOSEDOC, Response to"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "OLGA protocol",
+  "description": "Indicate closing of a document.",
+  "prototype": "",
+  "operation": "Indicate closing of a document.",
+  "function": false,
+  "order": 3580,
+  "parent": "olga-protocol"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »OLGA_CLOSEDOC« - Indicate closing of a document.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Number:</td>
+<td> 0x123c
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> This message should be sent by the <a href="/historical/en/olga-client/">Client</a> to the OLGA- Manager
+when a document is closed.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>Word 0</td>
+  <td>Message number (0x123c)</td>
+</tr>
+<tr>
+  <td>Word 1</td>
+  <td>AES ID of the program</td>
+</tr>
+<tr>
+  <td>Word 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 3</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 4</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 5</td>
+  <td>Group ID of the document</td>
+</tr>
+<tr>
+  <td>Word 6</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 7</td>
+  <td>0</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> The Manager can then delete all links with the
+corresponding group number. Although this could be done with
+individual <a href="/historical/en/olga-unlink/">OLGA_UNLINK</a> calls as well, this is a much simpler way for
+releasing the Manager-internal structures.
+<br>&nbsp;
+<br>The message must <i>not</i> be used at program termination, as
+OLE_EXIT already causes all the required actions to be taken. As a
+<a href="/historical/en/olga-closedoc-response-to/">reply</a>, the <a href="/historical/en/olga-client/">Client</a> receives a simple confirmation.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/olga-client/">OLGA-Client</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/historical/en/olga-getinfo/">OLGA_GETINFO</a> &nbsp; <a href="/historical/en/olga-link/">OLGA_LINK</a> &nbsp; <a href="/historical/en/olga-linkbroken/">OLGA_LINKBROKEN</a> &nbsp; <a href="/historical/en/olga-opendoc/">OLGA_OPENDOC</a> &nbsp;
+<a href="/historical/en/olga-linkrenamed/">OLGA_LINKRENAMED</a> &nbsp; <a href="/historical/en/olga-start/">OLGA_START</a> &nbsp; <a href="/historical/en/olga-updated/">OLGA_UPDATED</a> &nbsp; <a href="/historical/en/olga-unlink/">OLGA_UNLINK</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

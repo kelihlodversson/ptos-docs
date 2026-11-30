@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "EsetSmear",
+  "path": "xbios/bildscrm/esetsmea.ui",
+  "id": "EsetSmear",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bildschirmfunktionen/",
+      "label": "Bildschirmfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-esetshift/",
+      "label": "Bindings für EsetShift"
+    },
+    {
+      "href": "/historical/de/bindings-fur-esetsmear/",
+      "label": "Bindings für EsetSmear"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Bildschirmfunktionen",
+  "description": "Schaltet die Farbverwischung ein bzw. aus.",
+  "prototype": "int16_t EsetSmear( int16_t switch );",
+  "operation": "Schaltet die Farbverwischung\nein bzw. aus.",
+  "function": true,
+  "order": 732,
+  "parent": "bildschirmfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-esetsmear/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 87,
+      "args": [
+        {
+          "width": "W",
+          "operand": "switch"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+»Set/clear video smear mode« - Schaltet die Farbverwischung
+ein bzw. aus.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+87
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+Die XBIOS-Routine EsetSmear erlaubt die Umschaltung des
+Smear-Modus des TT-Videobausteins. Im Smear-Modus wird anstelle der
+Hintergrundfarbe (Farbe 0) die jeweils zuletzt dargestellte Farbe
+gezeichnet. Es gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">switch</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&lt;0</td>
+  <td>bisherigen Wert abfragen</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>Smear-Modus aus</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&gt;0</td>
+  <td>Smear-Modus ein</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+Die Funktion liefert die bisherige Einstellung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+Die Funktion steht nur im TOS des Atari-TT zur Verfügung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+<a href="/historical/de/bildschirmfunktionen/">Bildschirmfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+<a href="/historical/de/bindings-fur-esetsmear/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetsmea.ui -->
+<br>&nbsp;
+<pre>move.w    switch,-(sp)  ; Offset 2
+move.w    #87,-(sp)     ; Offset 0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp         ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

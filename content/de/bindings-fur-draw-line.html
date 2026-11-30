@@ -1,0 +1,81 @@
+<!--
+{
+  "title": "Bindings für draw_line",
+  "path": "linea/line.ui",
+  "id": "Bindings_20f_C3_BCr_20draw_line",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/arbitrary-line/",
+      "label": "Arbitrary line"
+    },
+    {
+      "href": "/historical/de/arbitrary-line/",
+      "label": "Arbitrary line"
+    },
+    {
+      "href": "/historical/de/horizontal-line/",
+      "label": "Horizontal line"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Arbitrary line",
+  "description": "Bindings für draw_line",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1834,
+  "parent": "arbitrary-line"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/line.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Pure-C:</td>
+<td> void draw_line(int16_t x1, int16_t y1, int16_t x2, int16_t y2);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>; Register retten
+movem.l   D0-D2/A0-A2,-(A7)
+; Zeiger Parameterblock <a href="/historical/de/linea/">LINEA</a>
+move.l    pParamblk,A0
+; erste X-Koordinate in <a href="/historical/de/linea/">LINEA</a>.x1
+move.w    x1,(38,A0)
+; erste Y-Koordinate in <a href="/historical/de/linea/">LINEA</a>.y1
+move.w    y1,(40,A0)
+; zweite X-Koordinate in <a href="/historical/de/linea/">LINEA</a>.x2
+move.w    x2,(42,A0)
+; zweite Y-Koordinate in <a href="/historical/de/linea/">LINEA</a>.y2
+move.w    y2,(44,A0)
+; Bit für erste Plane in <a href="/historical/de/linea/">LINEA</a>.fg_bp_1
+move.w    colbit0,(24,A0)
+; Bit für erste Plane in <a href="/historical/de/linea/">LINEA</a>.fg_bp_2
+move.w    colbit1,(26,A0)
+; Bit für erste Plane in <a href="/historical/de/linea/">LINEA</a>.fg_bp_3
+move.w    colbit2,(28,A0)
+; Bit für erste Plane in <a href="/historical/de/linea/">LINEA</a>.fg_bp_4
+move.w    colbit3,(30,A0)
+; Linestyle in <a href="/historical/de/linea/">LINEA</a>.ln_mask
+move.w    lnmask,(34,A0)
+; Writemode in <a href="/historical/de/linea/">LINEA</a>.wrt_mode
+move.w    wmode,(36,A0)
+; Linestyle in <a href="/historical/de/linea/">LINEA</a>.lstlin
+move.w    lstlin,(32,A0)
+; <a href="/historical/de/line-a/">Line-A</a> Opcode
+dc.w      $A003
+; Register restaurieren
+movem.l   (A7)+,D0-D2/A0-A2
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

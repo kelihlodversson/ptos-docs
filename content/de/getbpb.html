@@ -1,0 +1,132 @@
+<!--
+{
+  "title": "Getbpb",
+  "path": "bios/function/getbpb.u",
+  "id": "Getbpb",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/das-bios/",
+      "label": "Das BIOS"
+    },
+    {
+      "href": "/historical/de/bindings-fur-drvmap/",
+      "label": "Bindings für Drvmap"
+    },
+    {
+      "href": "/historical/de/bindings-fur-getbpb/",
+      "label": "Bindings für Getbpb"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Das BIOS",
+  "description": "Bios-Parameterblock eines Gerätes ermitteln.",
+  "prototype": "BPB *Getbpb ( int16_t dev );",
+  "operation": "Bios-Parameterblock eines\nGerätes ermitteln.",
+  "function": true,
+  "order": 25,
+  "parent": "das-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-getbpb/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 7,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dev"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+»Get Bios parameter block« - Bios-Parameterblock eines
+Gerätes ermitteln.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Biosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+7
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+Die <a href="/historical/de/bios/">BIOS</a>-Routine Getbpb ermittelt den BIOS-Parameterblock des
+Geräts <i>dev</i>, das wie folgt codiert wird:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center"><i>dev</i></td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>Laufwerk A</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>Laufwerk B</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>Laufwerk C</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Die weiteren Laufwerke ergeben sich analog. Durch den Aufruf
+dieser Funktion wird der Mediachange-Status im BIOS zurückgesetzt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+Die Funktion liefert als Ergebnis die Adresse des
+BIOS-Parameterblocks.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+In allen TOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+<a href="/historical/de/bindings-fur-getbpb/">Binding</a> &nbsp; <a href="/historical/de/getmpb/">Getmpb</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+<br>&nbsp;
+<pre>move.w    dev,-(sp)    ; Offset 2
+move.w    #7,-(sp)     ; Offset 0
+trap      #13          ; <a href="/historical/de/bios/">BIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+Fehler%=Bios(7,W:dev%)
+<!-- END_TOS.HYP -->
+</template>

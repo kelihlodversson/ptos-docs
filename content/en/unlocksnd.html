@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "unlocksnd",
+  "path": "xbios/sound/unlocksn.ui",
+  "id": "unlocksnd",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sound-routines/",
+      "label": "Sound routines"
+    },
+    {
+      "href": "/historical/en/bindings-for-fading/",
+      "label": "Bindings for fading"
+    },
+    {
+      "href": "/historical/en/bindings-for-unlocksnd/",
+      "label": "Bindings for unlocksnd"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Sound routines",
+  "description": "Unlock sound system for use by other applications",
+  "prototype": "int32_t unlocksnd( void );",
+  "operation": "Unlock sound system for use by other\napplications",
+  "function": true,
+  "order": 1323,
+  "parent": "sound-routines",
+  "bindings": {
+    "href": "/historical/en/bindings-for-unlocksnd/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 129,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/unlocksn.ui -->
+»unlocksnd« - Unlock sound system for use by other
+applications
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/unlocksn.ui -->
+129
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/unlocksn.ui -->
+The XBIOS routine unlocksnd unlocks the sound system for use
+by other applications, after it has been locked previously.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/unlocksn.ui -->
+The function returns the value 0 if it was successful. If the
+sound system was already available, then a negative value is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/unlocksn.ui -->
+The function is only available on computers of the Falcon
+series, or with extended XBIOS routines (<a href="/historical/en/cookie-snd/">_SND</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/unlocksn.ui -->
+<a href="/historical/en/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/unlocksn.ui -->
+<a href="/historical/en/bindings-for-unlocksnd/">Binding</a> &nbsp; <a href="/historical/en/buffoper/">buffoper</a> &nbsp; <a href="/historical/en/buffptr/">buffptr</a> &nbsp; <a href="/historical/en/devconnect/">devconnect</a> &nbsp; <a href="/historical/en/dsptristate/">dsptristate</a> &nbsp; <a href="/historical/en/gpio/">gpio</a> &nbsp;
+<a href="/historical/en/setbuffer/">setbuffer</a> &nbsp; <a href="/historical/en/setinterrupt/">setinterrupt</a> &nbsp; <a href="/historical/en/setmontracks/">setmontracks</a> &nbsp; <a href="/historical/en/setmode/">setmode</a> &nbsp; <a href="/historical/en/settracks/">settracks</a> &nbsp;
+<a href="/historical/en/sndstatus/">sndstatus</a> &nbsp; <a href="/historical/en/soundcmd/">soundcmd</a> &nbsp; <a href="/historical/en/locksnd/">locksnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/unlocksn.ui -->
+<br>&nbsp;
+<pre>move.w    #129,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

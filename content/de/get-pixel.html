@@ -1,0 +1,102 @@
+<!--
+{
+  "title": "Get pixel",
+  "path": "linea/getpixel.ui",
+  "id": "Get_20pixel",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/de/bindings-fur-put-pixel/",
+      "label": "Bindings für put_pixel"
+    },
+    {
+      "href": "/historical/de/bindings-fur-get-pixel/",
+      "label": "Bindings für get_pixel"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Line-A",
+  "description": "»Get pixel«",
+  "prototype": "",
+  "operation": "»Get pixel«",
+  "function": true,
+  "order": 3834,
+  "parent": "line-a",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-get-pixel/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/getpixel.ui -->
+»Get pixel«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/getpixel.ui -->
+$A002
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Binding:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/getpixel.ui -->
+<a href="/historical/de/bindings-fur-get-pixel/">Bindings für get_pixel</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/getpixel.ui -->
+Diese <a href="/historical/de/line-a/">Line-A</a> Funktion ermittelt die Farbe an den angegebenen
+Koordinaten.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/getpixel.ui -->
+Die Funktion liefert in D0 die Farbe der angegebenen
+Koordinaten.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/getpixel.ui -->
+Alle <a href="/historical/de/tos/">TOS</a>-Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/getpixel.ui -->
+<a href="/historical/de/bindings-fur-get-pixel/">Binding</a> &nbsp; <a href="/historical/de/linea/">LINEA</a> &nbsp; <a href="/historical/de/put-pixel/">Put Pixel</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/getpixel.ui -->
+<br>&nbsp;
+<pre>movem.l   D0-D2/A0-A2,-(A7)  ; Register retten
+move.l    pParamblk,A0       ; Zeiger Parameterblock <a href="/historical/de/linea/">LINEA</a>
+move.l    (12,A0),A1         ; Adresse <a href="/historical/de/vdi-bindings/#ptsin">ptsin</a>
+move.w    x,(A1)             ; X-Koordinate in <a href="/historical/de/vdi-bindings/#ptsin">ptsin</a>[0]
+move.w    y,(2,A1)           ; Y-Koordinate in <a href="/historical/de/vdi-bindings/#ptsin">ptsin</a>[1]
+dc.w      $A002              ; <a href="/historical/de/line-a/">Line-A</a> Opcode
+move.w    D0,color           ; D0 enthält Farbe
+movem.l   (A7)+,D0-D2/A0-A2  ; Register restaurieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

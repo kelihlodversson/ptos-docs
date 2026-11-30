@@ -1,0 +1,145 @@
+<!--
+{
+  "title": "Das Programmformat",
+  "path": "gemdos/gemdos.u",
+  "id": "Das_20Programmformat",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/gemdos/",
+      "label": "GEMDOS"
+    },
+    {
+      "href": "/historical/de/pipes-test-auf/",
+      "label": "Pipes, Test auf"
+    },
+    {
+      "href": "/historical/de/die-programmflags/",
+      "label": "Die Programmflags"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "GEMDOS",
+  "description": "Das Programmformat",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3810,
+  "parent": "gemdos"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/gemdos.u -->
+<a id="GEMDOS_2C_20Programmformat_20unter"></a>
+<p>Eine Programmdatei besteht unter <a href="/historical/de/gemdos/">GEMDOS</a> aus den folgenden
+Komponenten:
+</p>
+<ul>
+<li> Header
+</li>
+<li> Text-, DATA- und BSS-Segment
+</li>
+<li> Symboltabelle (optional)
+</li>
+<li> Relokationstabelle (optional)
+</li>
+</ul>
+
+<p><b>Der Header ist dabei wie folgt aufgebaut:</b>
+</p>
+<a id="PH"></a>
+<a id="Programmheader"></a>
+<a id="Header_20eines_20Programms"></a>
+<pre>typedef struct
+{
+   WORD  ph_branch;        /* Branch zum Anfang des Programms  */
+                           /* (muß 0x601a sein!)               */
+
+   LONG  ph_tlen;          /* Länge  des TEXT - Segments       */
+   LONG  ph_dlen;          /* Länge  des DATA - Segments       */
+   LONG  ph_blen;          /* Länge  des BSS  - Segments       */
+   LONG  ph_slen;          /* Länge  der Symboltabelle         */
+   LONG  ph_res1;          /* reserviert, sollte 0 sein        */
+                           /* wird von PureC benötigt          */
+   LONG  <a href="/historical/de/die-programmflags/#ph_prgflags">ph_prgflags</a>;      /* Programmflags                    */
+   WORD  ph_absflag;       /* 0 = Relozierungsinf. vorhanden   */
+} PH;
+</pre>
+<a id="Symboltabelle"></a>
+<p>Eine Symboltabelle im <i>Digital-Research-Format</i> besteht
+aus jeweils 14 Bytes langen Einträgen, die aus dem Symbolnamen
+(maximal 8 Bytes; lediglich kürzere Namen sind mit einer 0
+abgeschlossen!), einem 2 Bytes langen Symboltyp und dem eigentlichen
+Symbolwert (4 Bytes) bestehen. Die unterstützten Symboltypen sind in
+der folgenden Tabelle zusammengefaßt:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table"><caption>Digital-Research-Symboltypen</caption><thead><tr><th scope="col">Wert</th><th scope="col">Symboltyp</th></tr></thead><tbody><tr>
+  <td>0x0100</td>
+  <td>in der BSS</td>
+</tr><tr>
+  <td>0x0200</td>
+  <td>im Programmtext</td>
+</tr><tr>
+  <td>0x0280</td>
+  <td>Start eines Objektmoduls</td>
+</tr><tr>
+  <td>0x02c0</td>
+  <td>Start einer Library</td>
+</tr><tr>
+  <td>0x0400</td>
+  <td>im DATA-Bereich</td>
+</tr><tr>
+  <td>0x0800</td>
+  <td>External</td>
+</tr><tr>
+  <td>0x1000</td>
+  <td>Register</td>
+</tr><tr>
+  <td>0x2000</td>
+  <td>Globales Symbol</td>
+</tr><tr>
+  <td>0x4000</td>
+  <td>Equated</td>
+</tr><tr>
+  <td>0x8000</td>
+  <td>Defined</td>
+</tr></tbody></table></div>
+</div>
+
+<a id="Relokationstabelle"></a>
+<p>Viele <a href="/historical/de/entwicklungssysteme/">Entwicklungssysteme</a> (z.B. Pure-C) benutzen allerdings ein
+eigenes (i.d.R. leistungsfähigeres) Symbolformat. Da Programme unter
+<a href="/historical/de/tos/">TOS</a> an eine beliebige Stelle des Arbeitsspeichers geladen werden
+können (und dort ablauffähig sein müssen), enthält eine
+Programmdatei normalerweise eine <i>Relokationstabelle</i>, mit deren
+Hilfe die im Programmcode angegebenen Adressen auf die tatsächlich
+zugewiesenen Bereiche umgerechnet werden können.
+</p>
+<p>Ob Relokations-Informationen vorhanden sind oder nicht, kann der
+Komponente <i>ph_absflag</i> des Programmheaders (s.o.) entnommen
+werden. Es ist grundsätzlich nur eine Relozierung von 32-Bit-Werten
+(d.h. Adressen) möglich; vor <a href="/historical/de/gemdos/">GEMDOS</a>-Version 0.15 (bzw. <a href="/historical/de/tos/">TOS</a>-Version
+1.04) durften die Relozierungsinformationen nur maximal 32 Kbyte
+umfassen.
+</p>
+<p>Die Relokationstabelle selbst beginnt mit einem 32-Bit-Wert,
+welcher den Offset des ersten zu relozierenden Wertes <i>relativ</i>
+zum Beginn des Textsegmentes markiert. Für alle folgenden Offsets
+werden dann einzelne Bytes benutzt. <b>Um auch Abstände größer als
+255 korrekt handhaben zu können, wird dabei wie folgt verfahren:</b>
+Wird als Offset eine 1 gefunden (dies ist aufgrund der Charakteristika
+der MC-680x0 Prozessorfamilie unmöglich), wird automatisch zum Offset
+der Wert 254 addiert. Für besonders große Abstände kann dieser
+Vorgang natürlich auch wiederholt werden. Eine <i>leere</i>
+Relokationstabelle wird übrigens durch einen Long-Wert von 0
+gekennzeichnet.
+</p>
+<p>Querverweis: <a href="/historical/de/fcntl/">Fcntl</a> &nbsp; <a href="/historical/de/archivheader-arheader/">ARHEADER</a> &nbsp; <a href="/historical/de/oheader/">OHEADER</a> &nbsp; <a href="/historical/de/osheader/">OSHEADER</a> &nbsp; <a href="/historical/de/fcntl/#PSETFLAGS">PSETFLAGS</a> &nbsp;
+<a href="/historical/de/die-programmflags/">Die Programmflags</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

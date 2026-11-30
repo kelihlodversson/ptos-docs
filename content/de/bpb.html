@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "BPB",
+  "path": "bios/structures/bpb.ui",
+  "id": "BPB",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bios-strukturen/",
+      "label": "BIOS Strukturen"
+    },
+    {
+      "href": "/historical/de/bios-strukturen/",
+      "label": "BIOS Strukturen"
+    },
+    {
+      "href": "/historical/de/md/",
+      "label": "MD"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "BIOS Strukturen",
+  "description": "BPB",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 710,
+  "parent": "bios-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/structures/bpb.ui -->
+<pre>typedef struct
+{
+  WORD   recsiz;       /* Bytes pro Sektor                    */
+  WORD   clsiz;        /* Sektoren pro Cluster                */
+  WORD   clsizb;       /* Bytes pro Cluster                   */
+  WORD   rdlen;        /* Verzeichnislänge                    */
+  WORD   fsiz;         /* Länge der FAT in Sektoren           */
+  WORD   fatrec;       /* Start der 2. FAT                    */
+  WORD   datrec;       /* 1. freier Sektor                    */
+  WORD   numcl;        /* Gesamtzahl an Cluster               */
+  WORD   bflags;       /* Flags als Bitvektor                 */
+                       /* Bit 0: 0 (12-Bit-FAT), 1 16-Bit-FAT */
+                       /* Bit 1: 0 (zwei FATs), 1 (eine FAT)  */
+                       /*        erst ab <a href="/historical/de/tos/">TOS</a> 2.06 verfügbar   */
+} BPB ;
+</pre>
+<p>Querverweis: <a href="/historical/de/getbpb/">Getbpb</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

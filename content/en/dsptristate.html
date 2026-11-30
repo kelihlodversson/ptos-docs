@@ -1,0 +1,136 @@
+<!--
+{
+  "title": "dsptristate",
+  "path": "xbios/sound/dsptrist.ui",
+  "id": "dsptristate",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sound-routines/",
+      "label": "Sound routines"
+    },
+    {
+      "href": "/historical/en/bindings-for-devconnect/",
+      "label": "Bindings for devconnect"
+    },
+    {
+      "href": "/historical/en/bindings-for-dsptristate/",
+      "label": "Bindings for dsptristate"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Sound routines",
+  "description": "Coordinate external DSP hardware",
+  "prototype": "int32_t dsptristate( int16_t dspxmit, int16_t dsprec );",
+  "operation": "Coordinate external DSP hardware",
+  "function": true,
+  "order": 1116,
+  "parent": "sound-routines",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dsptristate/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 137,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dspxmit"
+        },
+        {
+          "width": "W",
+          "operand": "dsprec"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/dsptrist.ui -->
+»dsptristate« - Coordinate external DSP hardware
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/dsptrist.ui -->
+137
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/dsptrist.ui -->
+The XBIOS routine dsptristate uncouples connections from the
+multiplexer connection matrix when external hardware is connected to
+the SSI port of the DSP.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">dspxmit</td>
+<td> The value 0 disconnects the multiplexer from the corresponding
+connection, while 1 permits the connection.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">dsprec</td>
+<td> The value 0 disconnects the multiplexer from the corresponding
+connection, while 1 permits the connection.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/dsptrist.ui -->
+The function returns the value 0 if the operation was
+successfull, or non-zero otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/dsptrist.ui -->
+The function is only available on computers of the Falcon
+series.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/dsptrist.ui -->
+<a href="/historical/en/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/dsptrist.ui -->
+<a href="/historical/en/bindings-for-dsptristate/">Binding</a> &nbsp; <a href="/historical/en/buffoper/">buffoper</a> &nbsp; <a href="/historical/en/buffptr/">buffptr</a> &nbsp; <a href="/historical/en/devconnect/">devconnect</a> &nbsp; <a href="/historical/en/gpio/">gpio</a> &nbsp; <a href="/historical/en/locksnd/">locksnd</a> &nbsp;
+<a href="/historical/en/setbuffer/">setbuffer</a> &nbsp; <a href="/historical/en/setinterrupt/">setinterrupt</a> &nbsp; <a href="/historical/en/setmontracks/">setmontracks</a> &nbsp; <a href="/historical/en/setmode/">setmode</a> &nbsp; <a href="/historical/en/settracks/">settracks</a> &nbsp;
+<a href="/historical/en/sndstatus/">sndstatus</a> &nbsp; <a href="/historical/en/soundcmd/">soundcmd</a> &nbsp; <a href="/historical/en/unlocksnd/">unlocksnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/dsptrist.ui -->
+<br>&nbsp;
+<pre>move.w    dsprec,-(sp)   ; Offset 4
+move.w    dspxmit,-(sp)  ; Offset 2
+move.w    #137,-(sp)     ; Offset 0
+trap      #14            ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #6,sp          ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "Psigsetmask",
+  "path": "gemdos/prozess/psigsetm.ui",
+  "id": "Psigsetmask",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-psigreturn/",
+      "label": "Bindings for Psigreturn"
+    },
+    {
+      "href": "/historical/en/bindings-for-psigsetmask/",
+      "label": "Bindings for Psigsetmask"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Set/replace a signal mask.",
+  "prototype": "int32_t Psigsetmask ( int32_t mask );",
+  "operation": "Set/replace a signal mask.",
+  "function": true,
+  "order": 1611,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-psigsetmask/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 279,
+      "args": [
+        {
+          "width": "L",
+          "operand": "mask"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigsetm.ui -->
+»Psigsetmask« - Set/replace a signal mask.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigsetm.ui -->
+279
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigsetm.ui -->
+The function Psigsetmask replaces the set of signals that are
+currently to be blocked completely by the signals specified in the
+parameter <i>mask</i>.
+<br>&nbsp;
+<br>One should note that some signals (e.g. <a href="/historical/en/signals/#SIGKILL">SIGKILL</a>) can not be
+blocked. The kernel will delete these signals from <i>mask</i> before
+any change of the signal set is performed.
+<br>&nbsp;
+<br>Furthermore it should be pointed out that blocked signals also
+remain blocked via <a href="/reference/pfork/">Pfork</a>/<a href="/reference/pvfork/">Pvfork</a> calls. After a <a href="/historical/en/pexec/">Pexec</a> call the child
+always starts with an empty set of signals to be blocked, irrespective
+of which signals were blocked by its parent.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigsetm.ui -->
+The function returns the set of the blocked signals that were
+valid before the call.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigsetm.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04, and
+<a href="/historical/en/magic/">MagiC</a> as of Version 4.50.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigsetm.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigsetm.ui -->
+<a href="/historical/en/bindings-for-psigsetmask/">Binding</a> &nbsp; <a href="/historical/en/psigblock/">Psigblock</a> &nbsp; <a href="/historical/en/signals/">Signals</a> &nbsp; <a href="/historical/en/signal-handler-in-magic/">Signal-handler in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigsetm.ui -->
+<br>&nbsp;
+<pre>move.l    mask,-(sp)   ; Offset 2
+move.w    #279,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

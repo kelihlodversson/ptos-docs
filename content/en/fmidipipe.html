@@ -1,0 +1,144 @@
+<!--
+{
+  "title": "Fmidipipe",
+  "path": "gemdos/file/fmidipip.ui",
+  "id": "Fmidipipe",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-flock/",
+      "label": "Bindings for Flock"
+    },
+    {
+      "href": "/historical/en/bindings-for-fmidipipe/",
+      "label": "Bindings for Fmidipipe"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Redirect MIDI input/output.",
+  "prototype": "int32_t Fmidipipe ( int16_t pid, int16_t in, int16_t out );",
+  "operation": "Redirect MIDI input/output.",
+  "function": true,
+  "order": 1475,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fmidipipe/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 294,
+      "args": [
+        {
+          "width": "W",
+          "operand": "pid"
+        },
+        {
+          "width": "W",
+          "operand": "in"
+        },
+        {
+          "width": "W",
+          "operand": "out"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fmidipip.ui -->
+»Fmidipipe« - Redirect MIDI input/output.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fmidipip.ui -->
+294
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fmidipip.ui -->
+The function Fmidipipe alters the GEMDOS handles for MIDI inout
+and output for the process with the ID <i>pid</i>. The parameters
+<i>in</i> and <i>out</i> describe the GEMDOS handles that take on
+MIDI input and output respectively for the process.
+<br>&nbsp;
+<br>In the case <i>pid</i> = 0, the current process will be used.
+Then The function call is equivalent to the following two lines:
+<br>&nbsp;
+<pre><a href="/historical/en/fforce/">Fforce</a> (-4, in);
+<a href="/historical/en/fforce/">Fforce</a> (-5, out);
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fmidipip.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a> :</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EFILNF">EFILNF</a> :</td>
+<td> The process <i>pid</i> was not found
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a> :</td>
+<td> <i>in</i>/<i>out</i> are not open for reading or writing
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EBADF">EBADF</a> :</td>
+<td> <i>in</i>/<i>out</i> is not a valid handle
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fmidipip.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.90
+exists.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fmidipip.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fmidipip.ui -->
+<a href="/historical/en/bindings-for-fmidipipe/">Binding</a> &nbsp; <a href="/historical/en/fdup/">Fdup</a> &nbsp; <a href="/historical/en/fforce/">Fforce</a> &nbsp; <a href="/historical/en/pipes-test-for/">Test for pipes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fmidipip.ui -->
+<br>&nbsp;
+<pre>move.w    out,-(sp)    ; Offset 6
+move.w    in,-(sp)     ; Offset 4
+move.w    pid,-(sp)    ; Offset 2
+move.w    #294,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

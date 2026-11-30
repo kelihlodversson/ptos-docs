@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "vspl_load_d2d",
+  "path": "gem/vdi/escape/sound/vspl_load_d2d.ui",
+  "id": "vspl_load_d2d",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/sound-funktionen/",
+      "label": "Sound-Funktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vqspl-time-left-d2d/",
+      "label": "Bindings für vqspl_time_left_d2d"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vspl-load-d2d/",
+      "label": "Bindings für vspl_load_d2d"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Sound-Funktionen",
+  "description": "Loads an audio file",
+  "prototype": "int16_t vspl_load_d2d( int16_t handle, int8_t *fname, uint32_t\nposition );",
+  "operation": "Loads an audio file",
+  "function": true,
+  "order": 2300,
+  "parent": "sound-funktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-vspl-load-d2d/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+»Prepare D2D playback« - Loads an audio file
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="VDI-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+5 (3011)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+The call vspl_load_d2d loads the file <i>fname</i> from the
+position <i>position</i> into memory for D2D playback.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+<a href="/historical/de/speedogdos/">SpeedoGDOS</a> mit Sound-Treiber.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+<a href="/historical/de/sound-funktionen/">Sound-Funktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+<a href="/historical/de/bindings-fur-vspl-load-d2d/">Binding</a> &nbsp; <a href="/historical/de/vqspl-position-d2d/">vqspl_position_d2d</a> &nbsp; <a href="/historical/de/vqspl-status-d2d/">vqspl_status_d2d</a> &nbsp;
+<a href="/historical/de/vqspl-time-left-d2d/">vqspl_time_left_d2d</a> &nbsp; <a href="/historical/de/vspl-make-d2d/">vspl_make_d2d</a> &nbsp; <a href="/historical/de/vspl-pause-d2d/">vspl_pause_d2d</a> &nbsp; <a href="/historical/de/vspl-play-d2d/">vspl_play_d2d</a> &nbsp;
+<a href="/historical/de/vspl-stop-d2d/">vspl_stop_d2d</a> &nbsp; <a href="/historical/de/vspl-unload-d2d/">vspl_unload_d2d</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/vspl-load-d2d/">vspl_load_d2d</a>(int16_t handle, int8_t *fname, uint32_t position)
+{
+   int16_t tmp;
+
+   <a href="/historical/de/vdi-bindings/#intin">intin</a>[0..1] = position;
+
+   tmp = 2;
+   while (<a href="/historical/de/vdi-bindings/#intin">intin</a>[tmp++] = *fname++)
+      ;
+
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[0] = 5;
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[3] = --tmp;
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[5] = 3011;
+   <a href="/historical/de/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/historical/de/vdi-bindings/#vdi">vdi</a>();
+
+   return ( <a href="/historical/de/vdi-bindings/#intout">intout</a>[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

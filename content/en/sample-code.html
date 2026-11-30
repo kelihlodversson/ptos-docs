@@ -1,0 +1,91 @@
+<!--
+{
+  "title": "Sample code",
+  "path": "bios/cookie/example_en.ui",
+  "id": "Sample_20code",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/cookie-jar/",
+      "label": "Cookie jar"
+    },
+    {
+      "href": "/historical/en/cookie-jar/",
+      "label": "Cookie jar"
+    },
+    {
+      "href": "/historical/en/cookie-and-xbra-list/",
+      "label": "Cookie and XBRA list"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Cookie jar",
+  "description": "Sample code",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 40,
+  "parent": "cookie-jar"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/example_en.ui -->
+<pre>/* 'get_cookie':  Inquires the value of a cookie.
+                  The parameters passed for this are the ID of the
+                  cookie to be found, as well as a pointer to the
+                  found value.
+
+                  The routine returns the value FALSE if the
+                  specified cookie does not exist... */
+
+typedef struct
+{
+    LONG id;             /* Identification code */
+    LONG value;          /* Value of the cookie */
+} COOKJAR;
+
+
+WORD get_cookie( LONG cookie, void *value )
+{
+  static WORD use_ssystem = -1;
+  COOKJAR *cookiejar;
+  LONG    val = -1l;
+  WORD    i=0;
+
+  if( use_ssystem &lt; 0 )
+    use_ssystem = (<a href="/reference/ssystem/">Ssystem</a>(<a href="/reference/ssystem/#S_INQUIRE">S_INQUIRE</a>, 0l, 0)==<a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a>);
+
+  if(use_ssystem)
+  {
+    if( <a href="/reference/ssystem/">Ssystem</a>(<a href="/reference/ssystem/#S_GETCOOKIE">S_GETCOOKIE</a>, cookie, (LONG)&amp;val)==<a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a> )
+    {
+      if( value!=NULL )
+        *(LONG *)value = val;
+      return TRUE;
+    }
+  }
+  else
+  {
+    /* Get pointer to cookie jar */
+    cookiejar = (COOKJAR *)(<a href="/historical/en/setexc/">Setexc</a>(0x05A0/4,(const void (*)(void))-1));
+    if( cookiejar )
+    {
+      for( i=0 ; cookiejar[i].id ; i++ )
+        if( cookiejar[i].id==cookie )
+        {
+          if( value )
+            *(LONG *)value = cookiejar[i].value;
+          return TRUE;
+        }
+    }
+  }
+
+  return FALSE;
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

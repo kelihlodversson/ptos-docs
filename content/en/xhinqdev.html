@@ -1,0 +1,101 @@
+<!--
+{
+  "title": "XHInqDev",
+  "path": "anhang/anhang/xhdi/xhdi_en.ui",
+  "id": "XHInqDev",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xhdi-functions/",
+      "label": "XHDI functions"
+    },
+    {
+      "href": "/historical/en/xhdrvmap/",
+      "label": "XHDrvMap"
+    },
+    {
+      "href": "/historical/en/xhinqdriver/",
+      "label": "XHInqDriver"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "XHDI functions",
+  "description": "Obtain major and minor device number, start sector and Bios parameter block (BPB of a BIOS device.",
+  "prototype": "LONG XHInqDev ( UWORD bios_device, UWORD *major, UWORD *minor,\nULONG *start_sector, BPB *bpb );",
+  "operation": "Obtain major and minor device number, start\nsector and Bios parameter block (BPB of a BIOS device.",
+  "function": true,
+  "order": 3775,
+  "parent": "xhdi-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+»XHInqDev« - Obtain major and minor device number, start
+sector and Bios parameter block (BPB of a BIOS device.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+7
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+XHInqDev returns major device number, minor device number,
+starting sector and <a href="/historical/en/bpb/">BPB</a> of a given BIOS device. (<b>Note:</b>
+Getting the BPB this way will <i>not</i> reset the internal
+media-change state).
+<br>&nbsp;
+<br><b>Note 2:</b> The caller provides a pointer to the BPB
+structure, which is filled by the driver.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a>, EDRNVR (device not responding, e.g. medium not inserted),
+<a href="/historical/en/gemdos-error-messages/#EDRIVE">EDRIVE</a> (wrong BIOS device number) or some other applicable
+error-code. If the error-code is EDRVNR, <i>major</i> and
+<i>minor</i> contain the correct values anyway.
+<br>&nbsp;
+<br>If <i>start_sector</i> is 0xFFFFFFFF, the device is only
+temporarily inaccessible (example: you have inserted a cartridge with
+two partitions, but three drive bits have been reserved for the
+device).
+<br>&nbsp;
+<br>The BPB is invalid if the structure element <i>recsiz</i> is
+zero.
+<br>&nbsp;
+<br><b>Note:</b> A filesystem is fully described by major and minor
+device number and the starting block number. This does <i>not</i>
+mean that it is necessarily a FAT filesystem.
+<br>&nbsp;
+<br>The caller may pass a zero pointer for <i>major</i>,
+<i>minor</i>, <i>start_sector</i> and <i>bpb.</i>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/historical/en/xhdi-functions/">XHDI functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/historical/en/arbitration/">Arbitration</a> &nbsp; <a href="/historical/en/the-system-variables/#UDO__drvbits">_drvbits</a> &nbsp; <a href="/historical/en/recommended-partition-types/">Partition types</a> &nbsp; <a href="/historical/en/the-system-variables/">System variables</a> &nbsp; <a href="/historical/en/xhdi-cookie/">XHDI cookie</a> &nbsp; <a href="/historical/en/xhdi-extended-harddisk-interface-version-1-30/#XHDI">XHDI</a>
+terminology
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

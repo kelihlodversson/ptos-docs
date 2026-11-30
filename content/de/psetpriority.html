@@ -1,0 +1,158 @@
+<!--
+{
+  "title": "Psetpriority",
+  "path": "gemdos/prozess/psetprio.ui",
+  "id": "Psetpriority",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psetpgrp/",
+      "label": "Bindings für Psetpgrp"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psetpriority/",
+      "label": "Bindings für Psetpriority"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "sets the current priority value for a process.",
+  "prototype": "int32_t Psetpriority ( int16_t which, int16_t who, int16_t pri\n);",
+  "operation": "sets the current priority value for a\nprocess.",
+  "function": true,
+  "order": 1589,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-psetpriority/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 345,
+      "args": [
+        {
+          "width": "W",
+          "operand": "which"
+        },
+        {
+          "width": "W",
+          "operand": "who"
+        },
+        {
+          "width": "W",
+          "operand": "pri"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetprio.ui -->
+»Psetpriority« - sets the current priority value for a
+process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetprio.ui -->
+345 (0x0159)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetprio.ui -->
+This function sets the priority <i>pri</i> (not an increment
+but an absolute value) for the processes specified by <i>which</i>
+and <i>who</i>. The interpretation of parameter <i>who</i> depends
+on <i>which</i>:
+<br>&nbsp;
+<br><a href="/historical/de/pgetpriority/#PRIO_PROCESS">PRIO_PROCESS</a> (0) sets the priority of process with process id
+<i>who</i>. A <i>who</i> of 0 implies the process id of the calling
+process.
+<br>&nbsp;
+<br><a href="/historical/de/pgetpriority/#PRIO_PGRP">PRIO_PGRP</a> (1) sets the priority of the process group with
+process group id <i>who</i>. A <i>who</i> of 0 implies the process
+group id of the calling process.
+<br>&nbsp;
+<br><a href="/historical/de/pgetpriority/#PRIO_USER">PRIO_USER</a> (2) sets the priority of the process of the user with
+user id <i>who</i>. A <i>who</i> of 0 implies the user id of the
+calling process.
+<br>&nbsp;
+<a id="PRIO_MIN"></a>
+<a id="PRIO_MAX"></a>
+<br>The <i>pri</i> argument is silently changed to the maximum
+(resp. minimum) possible value if it is not in the range between
+PRIO_MIN (-20) and PRIO_MAX (+20).
+<br>&nbsp;
+<br>This call makes calls <a href="/historical/de/pnice/">Pnice</a> and <a href="/historical/de/prenice/">Prenice</a> obsolete.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetprio.ui -->
+The function returns <a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a> on success or a negative error code
+otherwise. The following error conditions are defined:
+<br>&nbsp;
+<br><a href="/historical/de/gemdos-fehlermeldungen/#EINVAL">EINVAL</a>, invalid argument for <i>who</i>, <i>which</i> or
+<i>pri</i>.
+<br>&nbsp;
+<br><a href="/historical/de/gemdos-fehlermeldungen/#EACCES">EACCES</a>, the calling process is not an owner of one or more of
+the selected processes. The other selected processes are still
+affected. <a href="/historical/de/gemdos-fehlermeldungen/#EPERM">EPERM</a>, the calling process does not have privileges to
+change the priority of one or more of the selected processes. This can
+only happen if an attempt was made to change the priority of a process
+to a positive value.
+<br>&nbsp;
+<br><a href="/historical/de/gemdos-fehlermeldungen/#ESRCH">ESRCH</a>, the combination of <i>which</i> and <i>who</i> does not
+match any existing process.
+<br>&nbsp;
+<br>The error condition reported is the last error condition
+encountered (in other words if both <a href="/historical/de/gemdos-fehlermeldungen/#EACCES">EACCES</a> and <a href="/historical/de/gemdos-fehlermeldungen/#EPERM">EPERM</a> occur the return
+value is arbitrary).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetprio.ui -->
+ab MiNT 1.15.0
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetprio.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetprio.ui -->
+<a href="/historical/de/bindings-fur-psetpriority/">Binding</a> &nbsp; <a href="/historical/de/pgetpriority/">Pgetpriority</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetprio.ui -->
+<br>&nbsp;
+<pre>move.w    pri,-(sp)    ; Offset 6
+move.w    who,-(sp)    ; Offset 4
+move.w    which,-(sp)  ; Offset 2
+move.w    #345,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #8,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

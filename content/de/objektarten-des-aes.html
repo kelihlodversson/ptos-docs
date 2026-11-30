@@ -1,0 +1,371 @@
+<!--
+{
+  "title": "Objektarten des AES",
+  "path": "gem/aes/aes.u",
+  "id": "Objektarten_20des_20AES",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/die-objekt-struktur/",
+      "label": "Die Objekt-Struktur"
+    },
+    {
+      "href": "/historical/de/die-objekt-struktur/",
+      "label": "Die Objekt-Struktur"
+    },
+    {
+      "href": "/historical/de/objektfarben-des-aes/",
+      "label": "Objektfarben des AES"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Die Objekt-Struktur",
+  "description": "Objektarten des AES",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2549,
+  "parent": "die-objekt-struktur"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/aes.u -->
+<a id="Objekttypen_20des_20AES"></a>
+<p>Folgende Objektarten stehen zur Auswahl:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Art</td>
+<td> Bedeutung
+<br>&nbsp;
+<a id="G_BOX"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_BOX (20)</td>
+<td> Rechteckiger Kasten. ob_spec enthält verschiedene
+Informationen über Rahmenstärke, Farbe und ähnliches.
+<br>&nbsp;
+<a id="G_TEXT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_TEXT (21)</td>
+<td> Grafiktext, ob_spec zeigt auf <a href="/historical/de/tedinfo/">TEDINFO</a>-Struktur.
+<br>&nbsp;
+<a id="G_BOXTEXT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_BOXTEXT (22)</td>
+<td> rechteckiger Kasten mit Grafiktext, ob_spec zeigt auf
+TEDINFO-Struktur.
+<br>&nbsp;
+<a id="G_IMAGE"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_IMAGE (23)</td>
+<td> Bild, ob_spec zeigt auf <a href="/historical/de/die-bit-block-struktur/#BITBLK">BITBLK</a>-Struktur.
+<br>&nbsp;
+<a id="USERDEF"></a>
+<a id="G_USERDEF"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_USERDEF (24)</td>
+<td> Benutzerdefinierte Funktion zum Zeichnen eines eigenen Objekts.
+ob_spec verweist auf eine <a href="/historical/de/userblk/">USERBLK</a> Struktur.
+<br>&nbsp;
+<a id="G_IBOX"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_IBOX (25)</td>
+<td> Transparentes Rechteck, das nur gesehen werden kann, wenn die
+Umrandung nicht die Dicke Null hat. ob_spec enthält weitere
+Informationen über das Aussehen.
+<br>&nbsp;
+<a id="G_BUTTON"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_BUTTON (26)</td>
+<td> Text mit Rahmen für Optionsauswahl. ob_spec zeigt auf eine
+Zeichenkette mit dem Text, der in dem Knopf erscheinen soll.
+<br>&nbsp;
+<br><b>Neu ab <a href="/historical/de/magic/">MagiC</a>-Version 3.0:</b>
+<br>Ist das Objektflag <a href="/historical/de/objektstati-des-aes/#WHITEBAK">WHITEBAK</a> gesetzt, und Bit-15 im Objektstatus =
+0, so wird der Button unterstrichen; dabei gilt: (Highbyte&amp;0xf)
+von ob_state ist die gewünschte Unterstreichposition. Falls hingegen
+Bit-15 = 1 ist, so handelt es sich um einen Sonderbutton (Radio-Button
+oder Checkbox).
+<br>&nbsp;
+<br>Weitere Besonderheiten: <a href="/historical/de/objektstati-des-aes/#WHITEBAK">WHITEBAK</a>=1, Bit-15 = 1 und in ob_state
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Highbyte = -2</td>
+<td> Gruppenrahmen
+</td></tr>
+
+<tr><td class="historical-nowrap">Highbyte = -1</td>
+<td> Sonderbutton, nicht unterstr.
+</td></tr>
+
+<tr><td class="historical-nowrap">Highbyte != -1,-2</td>
+<td> Sonderbutton, unterstr.
+
+</td></tr>
+</tbody></table></div>
+
+<br>(dabei ist wieder (Highbyte&amp;0xf) von ob_state die
+Unterstreichposition). Das Vorhandensein dieser Features sollte am
+besten über die Funktion <a href="/historical/de/appl-getinfo/#UDO__25apgi_13">appl_getinfo</a> (Opcode 13) ermittelt werden.
+<br>&nbsp;
+<a id="G_BOXCHAR"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_BOXCHAR (27)</td>
+<td> Rechteck, mit einem Zeichen. In ob_spec wird nicht nur das
+Aussehen der Umrandung, sondern auch das Zeichen definiert.
+<br>&nbsp;
+<a id="G_STRING"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_STRING (28)</td>
+<td> Zeichenkette, ob_spec zeigt auf den String.
+<br>&nbsp;
+<br><b>Neu ab <a href="/historical/de/magic/">MagiC</a>-Version 3.0:</b>
+<br>Ist das Objektflag <a href="/historical/de/objektstati-des-aes/#WHITEBAK">WHITEBAK</a> gesetzt, und das Highbyte von ob_state
+!= -1, so wird der String unterstrichen; die Unterstreich-Position
+wird dabei durch (Highbyte &amp; 0xf) von ob_state geregelt.
+<br>&nbsp;
+<br>Bei gesetztem WHITEBAK-Flag und Highbyte von ob_state = -1, wird
+der komplette String unterstrichen. Das Vorhandensein dieser Features
+sollte am besten per <a href="/historical/de/appl-getinfo/#UDO__25apgi_13">appl_getinfo</a> (Opcode 13) ermittelt werden.
+<br>&nbsp;
+<a id="G_FTEXT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_FTEXT (29)</td>
+<td> Formatierter Grafiktext, ob_spec zeigt auf <a href="/historical/de/tedinfo/">TEDINFO</a>-Struktur
+<br>&nbsp;
+<a id="G_FBOXTEXT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_FBOXTEXT (30)</td>
+<td> Rechteck mit formatiertem Grafiktext, ob_spec zeigt auf
+TEDINFO-Struktur.
+<br>&nbsp;
+<a id="G_ICON"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_ICON (31)</td>
+<td> Icon-Symbol, ob_spec zeigt auf die <a href="/historical/de/iconblk/">ICONBLK</a>-Struktur.
+<br>&nbsp;
+<a id="G_TITLE"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_TITLE (32)</td>
+<td> Titel eines Drop-Down-Menüs, ob_spec zeigt auf den String.
+<br>&nbsp;
+<br>Ab <a href="/historical/de/magic/">MagiC</a>-2 kann dabei auch ein Buchstabe unterstrichen werden.
+Dies geht wie folgt:
+<br>&nbsp;
+<br><a href="/historical/de/objektstati-des-aes/#WHITEBAK">WHITEBAK</a> in ob_state setzen
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">(ob_state &gt;&gt; 8) &amp; 0xf</td>
+<td> = Position des Unterstrichs
+</td></tr>
+
+<tr><td class="historical-nowrap">(ob_state &gt;&gt; 8) &amp; 0xf0</td>
+<td> ist 0
+
+</td></tr>
+</tbody></table></div>
+
+<a id="G_CICON"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_CICON (33)</td>
+<td> Farb-Icon, ob_spec zeigt auf die <a href="/historical/de/ciconblk/">CICONBLK</a>-Struktur.
+<br>&nbsp;
+<a id="G_CLRICN"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_CLRICN (33)</td>
+<td> Colour icon, ob_spec zeigt auf die <a href="/historical/de/iconblk/">ICONBLK</a>-Struktur. Supported
+in the <a href="/historical/de/die-verschiedenen-gem-versionen/#ViewMAX">ViewMAX</a>/3 beta and in FreeGEM
+<br>&nbsp;
+<a id="G_SWBUTTON"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_SWBUTTON (34)</td>
+<td> Cycle-Button (d.h. ein Button, der beim Anklicken seinen Text
+zyklisch ändert), ob_spec zeigt auf eine <a href="/historical/de/swinfo/">SWINFO</a>-Struktur. Das
+Vorhandensein dieses Objekttyps sollte per <a href="/historical/de/appl-getinfo/#UDO__25apgi_13">appl_getinfo</a> (Opcode 13) erfragt
+werden.
+<br>&nbsp;
+<a id="G_DTMFDB"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_DTMFDB (34)</td>
+<td> For internal <a href="/historical/de/aes/">AES</a> use only: desktop image. The ob_spec is a
+pointer to a <a href="/historical/de/mfdb/">MFDB</a> structure. Supported in the <a href="/historical/de/die-verschiedenen-gem-versionen/#ViewMAX">ViewMAX</a>/3 beta and in
+FreeGEM.
+<br>&nbsp;
+<a id="G_POPUP"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_POPUP (35)</td>
+<td> PopUp-Menü, ob_spec zeigt auf eine <a href="/historical/de/popinfo/">POPINFO</a>-Struktur. Falls das
+Menü mehr als 16 Einträge umfaßt, so ist dieses scrollbar. Das
+Vorhandensein dieses Objekttyps sollte per <a href="/historical/de/appl-getinfo/#UDO__25apgi_13">appl_getinfo</a> (Opcode 13) erfragt
+werden. Hinweis: G_POPUP sieht wie G_BUTTON aus, die Zeichenkette wird
+jedoch nicht zentriert, um möglichst mit den Zeichenketten im Menü
+auf einer Linie zu liegen.
+<br>&nbsp;
+<a id="G_WINTITLE"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_WINTITLE (36)</td>
+<td> Diese Objektnummer wird von <a href="/historical/de/magic/">MagiC</a> intern dazu verwendet,
+Fenstertitel darzustellen. Der Aufbau dieses Objekttyps kann sich
+jederzeit ändern und wird daher nicht dokumentiert.
+<br>&nbsp;
+<a id="G_EDIT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_EDIT (37)</td>
+<td> Ab <a href="/historical/de/magic/">MagiC</a> 5.20 steht ein in einer Shared-Library implementiertes
+Editobjekt zur Verfügung. ob_spec verweist auf das Objekt. Achtung:
+Dieser Typ wird von den Funktionen form_do, form_xdo, form_button, form_keybd,
+objc_edit, wdlg_evnt und wdlg_do z.Zt. noch <i>nicht</i> unterstützt, d.h.
+die entsprechenden Ereignisse müssen selbst (per <a href="/historical/de/edit-evnt/">edit_evnt</a>) an das
+Objekt weitergeleitet werden.
+<br>&nbsp;
+<a id="G_SHORTCUT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_SHORTCUT (38)</td>
+<td> Dieser Typ wird ähnlich wie G_STRING behandelt, ein
+vorhandenes Tastaturkürzel wird jedoch abgespalten und rechtsbündig
+ausgegeben. Das Vorhandensein dieses Objekttyps sollte per <a href="/historical/de/appl-getinfo/#UDO__25apgi_13">appl_getinfo</a>
+(Opcode 13) erfragt werden.
+<br>&nbsp;
+<br>Die Einführung proportionaler <a href="/historical/de/aes/">AES</a>-Zeichensätze machte eine
+neue Strategie für die <a href="/historical/de/die-pfontinfo-struktur/#Ausrichtung">Ausrichtung</a> der Menüeinträge erforderlich.
+Um Tastaturkürzel rechtsbündig ausrichten zu können, werden Objekte
+vom Typ G_STRING innerhalb eines Menüs entsprechend in Kommando und
+Kürzel aufgespalten. Diese Strategie versagt jedoch bei Menüs, die
+vom Programm selbst, z.B. innerhalb eines Fensters oder eines
+<a href="/historical/de/popup/">Popup</a>-Menüs, verwaltet werden. Um auch hier eine brauchbare
+<a href="/historical/de/die-pfontinfo-struktur/#Ausrichtung">Ausrichtung</a> zu erreichen, mußte dieser neue Objekttyp eingeführt
+werden.
+<br>&nbsp;
+<a id="G_SLIST"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">G_SLIST (39)</td>
+<td> <a href="/historical/de/xaaes/">XaAES</a> extended object - scrolling list
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Hinweis:</b> Für G_BOX, G_IBOX und G_BOXCHAR zeigt die
+Komponente <i>ob_spec</i> der <a href="/historical/de/object/">OBJECT</a>-Struktur <i>nicht</i> auf eine
+andere <a href="/historical/de/datenstruktur/">Datenstruktur</a>, sondern enthält weitere Informationen zum
+Aussehen des Objektes. Dabei gilt:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bits</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">24..31</td>
+<td> darzustellendes Zeichen (nur bei G_BOXCHAR)
+</td></tr>
+
+<tr><td class="historical-nowrap">16..23</td>
+<td>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&nbsp;0</td>
+<td> = Rahmendicke
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;1..128</td>
+<td> = Rahmen liegt 1..128 Pixel im inneren des Objekts
+</td></tr>
+
+<tr><td class="historical-nowrap">-1..-127</td>
+<td> = Rahmen liegt 1..127 Pixel außerhalb des Objekts
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">12..15</td>
+<td> Rahmenfarbe (0..15)
+</td></tr>
+
+<tr><td class="historical-nowrap">08..11</td>
+<td> Textfarbe (0..15)
+</td></tr>
+
+<tr><td class="historical-nowrap">7</td>
+<td> Text transparent (0) oder deckend (1)
+</td></tr>
+
+<tr><td class="historical-nowrap">04..06</td>
+<td>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0</td>
+<td> = hohl
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> = ansteigende Intensität
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">.</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">.</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">7</td>
+<td> = solide Fläche
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">00..03</td>
+<td> Innenfarbe (0..15)
+
+</td></tr>
+</tbody></table></div>
+
+<p>Das Hibyte wird vom <a href="/historical/de/aes/">AES</a> nur für Submenüs verwendet. Ist das
+höchste Bit von ob_type 0x8000, sowie das Bit <a href="/historical/de/objektflags-des-aes/#SUBMENU">SUBMENU</a> in ob_flags
+gesetzt, so geben die Bits 8..14 an, welches Submenü mit dem
+Menüeintrag gekoppelt ist. Jede Applikation kann daher maximal 128
+Submenüs haben. <a href="/historical/de/magic/">MagiC</a> liest aus ob_type stets nur das Lowbyte aus,
+außer für die Submenü-Behandlung. <a href="/historical/de/tos/">TOS</a> reagiert auf unbekannte
+Objekttypen (z.B. die reinen MagiC-Typen G_SWBUTTON usw.) sauber,
+d.h. die Objekte werden nicht gezeichnet.
+</p>
+<p>Querverweis: <a href="/historical/de/die-objekt-struktur/">Objektstruktur im AES</a> &nbsp; <a href="/historical/de/objektfarben-des-aes/">Objektfarben des AES</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

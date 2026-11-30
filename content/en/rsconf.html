@@ -1,0 +1,409 @@
+<!--
+{
+  "title": "Rsconf",
+  "path": "xbios/intrface/rsconf.ui",
+  "id": "Rsconf",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/interface-programming/",
+      "label": "Interface programming"
+    },
+    {
+      "href": "/historical/en/bindings-for-ongibit/",
+      "label": "Bindings for Ongibit"
+    },
+    {
+      "href": "/historical/en/bindings-for-rsconf/",
+      "label": "Bindings for Rsconf"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Interface programming",
+  "description": "Configure the RS-232 port.",
+  "prototype": "int32_t Rsconf( int16_t baud, int16_t ctr, int16_t ucr, int16_t\nrsr, int16_t tsr, int16_t scr );",
+  "operation": "Configure the RS-232 port.",
+  "function": true,
+  "order": 1108,
+  "parent": "interface-programming",
+  "bindings": {
+    "href": "/historical/en/bindings-for-rsconf/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 15,
+      "args": [
+        {
+          "width": "W",
+          "operand": "baud"
+        },
+        {
+          "width": "W",
+          "operand": "ctr"
+        },
+        {
+          "width": "W",
+          "operand": "ucr"
+        },
+        {
+          "width": "W",
+          "operand": "rsr"
+        },
+        {
+          "width": "W",
+          "operand": "tsr"
+        },
+        {
+          "width": "W",
+          "operand": "scr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/rsconf.ui -->
+»RS-232 configuration« - Configure the RS-232 port.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/rsconf.ui -->
+15
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/rsconf.ui -->
+The XBIOS routine Rsconf configures the serial port. Since
+different hardware components may be in use with various computers,
+the function has to be used with care, i.e.:
+<br>&nbsp;
+<ul>
+<li> Current settings should be established with Rsconf
+(-1,-1,-1,-1,-1,-1)
+</li>
+<li> Only manipulate the necessary bits
+</li>
+<li> Then set the new values.
+</li>
+</ul>
+
+<br>Due to the possibility that various components may be in use,
+the usable values have been restricted in the following way:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Restriction</td>
+</tr>
+<tr>
+  <td>ucr</td>
+  <td>Bit 1: <b>Type of parity</b></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 = Odd</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 = Even</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;2: <b>Parity</b></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 = No</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 = Yes</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;3+4: <b>Number of stop bits</b></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 = Invalid</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 = 1 stop bit</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2 = 1.5 stop bits</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3 = 2 stop bits</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;5+6: <b>Word length</b></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 = 8 bits</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 = 7 bits</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2 = 6 bits</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3 = 5 bits</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>rsr</td>
+  <td>Not usable</td>
+</tr>
+<tr>
+  <td>tsr</td>
+  <td>Bit 3: (1 = Break)</td>
+</tr>
+<tr>
+  <td>scr</td>
+  <td>Not usable</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Technically impossible values must therefore be ignored.
+Otherwise the following assignments apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>baud</td>
+  <td><b>Baud rate</b></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>-1: Don't change</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;0: 19200 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;1:  9600 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;2:  4800 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;3:  3600 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;4:  2400 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;5:  2000 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;6:  1800 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;7:  1200 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;8:   600 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;9:   300 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>10:   200 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>11:   150 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>12:   134 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>13:   110 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>14:    75 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>15:    50 Baud</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>ctr</td>
+  <td><b>Type of flow control</b></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>-1: Don't change</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;0: No flow control [powerup default]</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;1: XON/XOFF (Control-S, Control-Q)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;2: RTS/CTS</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;3: RTS/CTS and XON/XOFF</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>ucr</td>
+  <td>New value for register, or -1</td>
+</tr>
+<tr>
+  <td>tsr</td>
+  <td>New value for register, or -1</td>
+</tr>
+<tr>
+  <td>rsr</td>
+  <td>New value for register, or -1</td>
+</tr>
+<tr>
+  <td>scr</td>
+  <td>New value for register, or -1</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> As of TOS 1.04 the last Baud rate set can be
+established with Rsconf (-2,-1,-1,-1,-1). One should never rely on the
+fact that all the settings could actually be made as desired, and
+hence pay close attention to the return value of the function.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/rsconf.ui -->
+The function returns in packed form the values of the registers
+<i>ucr,</i> <i>rsr,</i> <i>scr</i> and <i>tsr</i> as follows:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Bits</td>
+  <td>0..7:</td>
+  <td>scr register</td>
+</tr>
+<tr>
+  <td>Bits</td>
+  <td>8..15:</td>
+  <td>tsr register</td>
+</tr>
+<tr>
+  <td>Bits</td>
+  <td>16..23:</td>
+  <td>rsr register</td>
+</tr>
+<tr>
+  <td>Bits</td>
+  <td>24..31:</td>
+  <td>ucr register</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/rsconf.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/rsconf.ui -->
+<a href="/historical/en/interface-programming/">Interface programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/rsconf.ui -->
+<a href="/historical/en/bindings-for-rsconf/">Binding</a> &nbsp; <a href="/historical/en/bconmap/">Bconmap</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/rsconf.ui -->
+<br>&nbsp;
+<pre>move.w    scr,-(sp)    ; Offset 12
+move.w    tsr,-(sp)    ; Offset 10
+move.w    rsr,-(sp)    ; Offset  8
+move.w    ucr,-(sp)    ; Offset  6
+move.w    ctr,-(sp)    ; Offset  4
+move.w    baud,-(sp)   ; Offset  2
+move.w    #15,-(sp)    ; Offset  0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $E(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

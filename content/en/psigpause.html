@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "Psigpause",
+  "path": "gemdos/prozess/psigpaus.ui",
+  "id": "Psigpause",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-psignal/",
+      "label": "Bindings for Psignal"
+    },
+    {
+      "href": "/historical/en/bindings-for-psigpause/",
+      "label": "Bindings for Psigpause"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Set a new signal mask and then suspend process until the arrival of a signal.",
+  "prototype": "void Psigpause ( int32_t mask );",
+  "operation": "Set a new signal mask and then suspend process\nuntil the arrival of a signal.",
+  "function": true,
+  "order": 1605,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-psigpause/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 310,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mask"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpaus.ui -->
+»Psigpause« - Set a new signal mask and then suspend process
+until the arrival of a signal.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpaus.ui -->
+310
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpaus.ui -->
+The function Psigpause sets a new signal mask <i>mask</i>, and
+suspends the called process until a signal arrives that is not masked
+or ignored.
+<br>&nbsp;
+<br>If a handler has been installed for this signal with <a href="/historical/en/psignal/">Psignal</a>, then
+this will be called before the function returns. If the handler
+executes a longjump to another part of the program, or the process
+terminates, then the function will never return.
+<br>&nbsp;
+<br><b>Note:</b> When the function returns, the signal mask will be
+reset to the value that applied before the call of Psigpause. Thus the
+signal mask set by the function is only valid temporarily. In <a href="/historical/en/magic/">MagiC</a>,
+problems may arise if several threads call this function at the same
+time, as the signal mask here is process-global.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpaus.ui -->
+The function returns always 0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpaus.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.95
+exists, and MagiC as of Version 4.50.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpaus.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpaus.ui -->
+<a href="/historical/en/bindings-for-psigpause/">Binding</a> &nbsp; <a href="/historical/en/pause/">Pause</a> &nbsp; <a href="/historical/en/psigblock/">Psigblock</a> &nbsp; <a href="/historical/en/psignal/">Psignal</a> &nbsp; <a href="/historical/en/psigsetmask/">Psigsetmask</a> &nbsp; <a href="/historical/en/signals/">Signals</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpaus.ui -->
+<br>&nbsp;
+<pre>move.w    mask,-(sp)   ; Offset 2
+move.w    #310,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

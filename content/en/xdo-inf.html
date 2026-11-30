@@ -1,0 +1,55 @@
+<!--
+{
+  "title": "XDO_INF",
+  "path": "gem/aes/structures/xdo_inf.ui",
+  "id": "XDO_INF",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/aes-structures/",
+      "label": "AES structures"
+    },
+    {
+      "href": "/historical/en/xaesmsg/",
+      "label": "XAESMSG"
+    },
+    {
+      "href": "/historical/en/xfontinfo/",
+      "label": "XFONTINFO"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES structures",
+  "description": "XDO_INF",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3193,
+  "parent": "aes-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/xdo_inf.ui -->
+<pre>typedef struct
+{
+    <a href="/historical/en/scanx/">SCANX</a> *unsh;    /* Tables for non-[Shift] combinations   */
+    <a href="/historical/en/scanx/">SCANX</a> *shift;   /* Tables for [Shift] combinations       */
+    <a href="/historical/en/scanx/">SCANX</a> *ctrl;    /* Tables for [Control] combinations     */
+    <a href="/historical/en/scanx/">SCANX</a> *alt;     /* Tables for [Alternate] combinations   */
+    void  *resvd;   /* Reserved   */
+} XDO_INF;
+</pre>
+<p><b>Note:</b> This structure contains pointers to tables that
+assign to a scancode an object index of the dialog box. This makes it
+simple to service dialogs completely via the keyboard. The parameter
+<i>resvd</i> is reserved for future use, and must always be NULL.
+</p>
+<p>See also:
+<br><a href="/historical/en/about-the-aes/">About the AES</a> &nbsp; <a href="/historical/en/form-keybd/">form_keybd</a> &nbsp; <a href="/historical/en/form-xdo/">form_xdo</a> &nbsp; <a href="/historical/en/magic/">MagiC</a> &nbsp; <a href="/historical/en/the-scancode/">Scancode table</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

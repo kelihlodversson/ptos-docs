@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "Bindings für Bconout",
+  "path": "bios/function/bconout.u",
+  "id": "Bindings_20f_C3_BCr_20Bconout",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bconout/",
+      "label": "Bconout"
+    },
+    {
+      "href": "/historical/de/bconout/",
+      "label": "Bconout"
+    },
+    {
+      "href": "/historical/de/bconstat/",
+      "label": "Bconstat"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Bconout",
+  "description": "Bindings für Bconout",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 18,
+  "parent": "bconout"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> VOID <a href="/historical/de/bconout/">Bconout</a> ( int16_t dev, int16_t c );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    c,-(sp)      ; Offset 4
+move.w    dev,-(sp)    ; Offset 2
+move.w    #3,-(sp)     ; Offset 0
+trap      #13          ; <a href="/historical/de/bios/">BIOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

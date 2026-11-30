@@ -1,0 +1,142 @@
+<!--
+{
+  "title": "wind_open",
+  "path": "gem/aes/wind_/wind_open.ui",
+  "id": "wind_open",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fensterverwaltung/",
+      "label": "Fensterverwaltung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wind-new/",
+      "label": "Bindings für wind_new"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wind-open/",
+      "label": "Bindings für wind_open"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Fensterverwaltung",
+  "description": "öffnet ein Fenster.",
+  "prototype": "int16_t wind_open ( int16_t wi_ohandle, int16_t wi_owx, int16_t\nwi_owy, int16_t wi_oww, int16_t wi_owh );",
+  "operation": "öffnet ein Fenster.",
+  "function": true,
+  "order": 2771,
+  "parent": "fensterverwaltung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-wind-open/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+»Open Window« - öffnet ein Fenster.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+101
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+Die Funktion stellt ein Fenster auf dem Bildschirm dar. Es
+gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td><i>wi_ohandle</i></td>
+  <td>Kennung des zu öffnenden Fensters</td>
+</tr>
+<tr>
+  <td><i>wi_owx</i></td>
+  <td>x-Koordinate</td>
+</tr>
+<tr>
+  <td><i>wi_owy</i></td>
+  <td>y-Koordinate</td>
+</tr>
+<tr>
+  <td><i>wi_oww</i></td>
+  <td>Breite</td>
+</tr>
+<tr>
+  <td><i>wi_owh</i></td>
+  <td>Höhe des Fensters</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Das Fenster muß vorher per <a href="/historical/de/wind-create/">wind_create</a> erzeugt
+worden sein. Die Komponenten Titelzeile, Infozeile und Slider müssen
+bereits vorher durch einen <a href="/historical/de/wind-set/">wind_set</a> Aufruf gesetzt worden sein.
+<br>&nbsp;
+<br>Bei Angabe der Koordinaten -1,-1,-1,-1 wird das Fenster ab <a href="/historical/de/magic/">MagiC</a>
+3 an die nächste freie Position für ikonifizierbare Fenster gelegt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+Ein Fehler ist nur dann aufgetreten, wenn als Ergebnis 0
+zurückgeliefert wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+<a href="/historical/de/fensterverwaltung/">Fensterverwaltung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+<a href="/historical/de/bindings-fur-wind-open/">Binding</a> &nbsp; <a href="/historical/de/wind-create/">wind_create</a> &nbsp; <a href="/historical/de/wind-close/">wind_close</a> &nbsp; <a href="/historical/de/wind-set/">wind_set</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/wind-open/">wind_open</a> (int16_t wi_ohandle, int16_t wi_owx,
+                   int16_t wi_owy, int16_t wi_oww,
+                   int16_t wi_owh)
+{
+   int_in[0]  = wi_ohandle;
+   int_in[1]  = wi_owx;
+   int_in[2]  = wi_owy;
+   int_in[3]  = wi_oww;
+   int_in[4]  = wi_owh;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(101) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

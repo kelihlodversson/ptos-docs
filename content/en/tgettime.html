@@ -1,0 +1,122 @@
+<!--
+{
+  "title": "Tgettime",
+  "path": "gemdos/datetime/tgettime.ui",
+  "id": "Tgettime",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/date-and-time/",
+      "label": "Date and Time"
+    },
+    {
+      "href": "/historical/en/bindings-for-tgetdate/",
+      "label": "Bindings for Tgetdate"
+    },
+    {
+      "href": "/historical/en/bindings-for-tgettime/",
+      "label": "Bindings for Tgettime"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Date and Time",
+  "description": "Obtain the time.",
+  "prototype": "uint32_t Tgettime ( void );",
+  "operation": "Obtain the time.",
+  "function": true,
+  "order": 1521,
+  "parent": "date-and-time",
+  "bindings": {
+    "href": "/historical/en/bindings-for-tgettime/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 44,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tgettime.ui -->
+»Get time« - Obtain the time.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tgettime.ui -->
+44
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tgettime.ui -->
+The GEMDOS routine Tgettime obtains the system time.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tgettime.ui -->
+The function returns the system time, coded as follows:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bits</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0-4</td>
+<td> Seconds in units of two (0-29)
+</td></tr>
+
+<tr><td class="historical-nowrap">5-10</td>
+<td> Minutes (0-59)
+</td></tr>
+
+<tr><td class="historical-nowrap">11-15</td>
+<td> Hours (0-23)
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tgettime.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tgettime.ui -->
+<a href="/historical/en/date-and-time/">Date and Time</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tgettime.ui -->
+<a href="/historical/en/bindings-for-tgettime/">Binding</a> &nbsp; <a href="/historical/en/tsettime/">Tsettime</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tgettime.ui -->
+<br>&nbsp;
+<pre>move.w    #44,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

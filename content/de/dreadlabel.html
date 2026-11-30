@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "Dreadlabel",
+  "path": "gemdos/dir/dreadlab.ui",
+  "id": "Dreadlabel",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/verzeichnisfunktionen/",
+      "label": "Verzeichnisfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dreaddir/",
+      "label": "Bindings für Dreaddir"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dreadlabel/",
+      "label": "Bindings für Dreadlabel"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Verzeichnisfunktionen",
+  "description": "Filesystem Label lesen.",
+  "prototype": "int32_t Dreadlabel ( CONST int8_t *path, int8_t *label, int16_t\nlength );",
+  "operation": "Filesystem Label lesen.",
+  "function": true,
+  "order": 1719,
+  "parent": "verzeichnisfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dreadlabel/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 338,
+      "args": [
+        {
+          "width": "L",
+          "operand": "path"
+        },
+        {
+          "width": "L",
+          "operand": "label"
+        },
+        {
+          "width": "W",
+          "operand": "length"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+»Dreadlabel« - Filesystem Label lesen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+338 (0x0152)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+Die Funktion liefert in <i>label</i> den Namen des auf
+<i>path</i> liegenden Filesystems zurück. Der Parameter
+<i>length</i> gibt die Größe des aufnehmendes Puffers <i>label</i>
+an.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+Die Funktion kann folgende Rückgabewerte liefern:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a> :</td>
+<td> kein Fehler aufgetreten
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#ENAMETOOLONG">ENAMETOOLONG</a> :</td>
+<td> Der Name des Filesystems ist länger als die Größe des
+aufnehmenden Puffers.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+MagiC ab Version 3.0, ab MiNT 1.12
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+<a href="/historical/de/verzeichnisfunktionen/">Verzeichnisfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+<a href="/historical/de/bindings-fur-dreadlabel/">Binding</a> &nbsp; <a href="/historical/de/dwritelabel/">Dwritelabel</a> &nbsp; <a href="/historical/de/das-xfs-konzept-von-magic/">XFS-Konzept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+<br>&nbsp;
+<pre>move.w    length,-(sp)  ; Offset 10
+pea       label         ; Offset  6
+pea       path          ; Offset  2
+move.w    #338,-(sp)    ; Offset  0
+trap      #1            ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $C(sp),sp     ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

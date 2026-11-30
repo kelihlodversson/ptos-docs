@@ -1,0 +1,146 @@
+<!--
+{
+  "title": "dstate",
+  "path": "bios/bsim/dstate.ui",
+  "id": "dstate",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bsim-bios-erweiterungen/",
+      "label": "BSIM-BIOS-Erweiterungen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-drvprotec/",
+      "label": "Bindings für drvprotec"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dstate/",
+      "label": "Bindings für dstate"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "BSIM-BIOS-Erweiterungen",
+  "description": "Get RAM-disk details.",
+  "prototype": "Bindings für dstate",
+  "operation": "Get RAM-disk details.",
+  "function": true,
+  "order": 702,
+  "parent": "bsim-bios-erweiterungen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dstate/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 306,
+      "args": [
+        {
+          "width": "L",
+          "operand": "pointer"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+»Drive status« - Get RAM-disk details.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Biosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+306 (0x0132)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+Die Funktion ermittelt den Deskriptorfeld für die RAM-Disk.
+Der <i>pointer</i> zeigt auf Deskriptorfeld.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Offset</td>
+<td> Beschreibung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0 (long)</td>
+<td> Startadresse der Disk im Speicher
+</td></tr>
+
+<tr><td class="historical-nowrap">4 (long)</td>
+<td> Länge der Disk
+</td></tr>
+
+<tr><td class="historical-nowrap">8 (short)</td>
+<td> Seiten (der eingelesenen Disk)
+</td></tr>
+
+<tr><td class="historical-nowrap">10 (short)</td>
+<td> Tracks
+</td></tr>
+
+<tr><td class="historical-nowrap">12 (short)</td>
+<td> Sektoren
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+Die Funktion kann folgende Rückgabewerte liefern in D0:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a>:</td>
+<td> OK
+</td></tr>
+
+<tr><td class="historical-nowrap">-1:</td>
+<td> Keine Disk im Speicher
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+Drive-B-Simulator.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+<a href="/historical/de/bindings-fur-dstate/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+<br>&nbsp;
+<pre>pea       pointer       ; Offset 2
+move.w    #$132,-(sp)   ; Offset 0
+trap      #13           ; <a href="/historical/de/bios/">BIOS</a> aufrufen
+addq.l    #6,sp         ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+Fehler%=Bios(306,L:pointer%)
+<!-- END_TOS.HYP -->
+</template>

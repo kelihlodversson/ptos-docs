@@ -1,0 +1,95 @@
+<!--
+{
+  "title": "RSDAEMON_MSG",
+  "path": "gem/aes/evnt_/messages/description/rsdaemon.ui",
+  "id": "RSDAEMON_MSG",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/nachrichten-liste/",
+      "label": "Nachrichten-Liste"
+    },
+    {
+      "href": "/historical/de/messages-from-geneva/",
+      "label": "Messages from Geneva"
+    },
+    {
+      "href": "/historical/de/fensterdialoge/",
+      "label": "Fensterdialoge"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Nachrichten-Liste",
+  "description": "RSDAEMON_MSG",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2722,
+  "parent": "nachrichten-liste"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/messages/description/rsdaemon.ui -->
+<p>Der RSDAEMON ist eine parallel laufende Applikation, die die
+Aufgabe des Resolvers per AES-<a href="/historical/de/glossary/#Message">Message</a> übernimmt. Sinn ist quasi
+ein nichtblockierendes gethostbyname(), allerdings liefert der
+RSDAEMON nur eine IP, kein ganzes hostent-struct.
+</p>
+<p>Der RSDAEMON wird normalerweise automatisch von IConnect
+gestartet und beendet.
+</p>
+<p>Nutzung:
+</p>
+<p>Per <a href="/historical/de/appl-find/">appl_find</a>("RSDAEMON") ist die App-ID zu ermitteln.
+Im Fehlerfall sollte man auf das blockierende gethostbyname()
+zurückgreifen und nur, wenn garnicht anders möglich, stattdessen mit
+Fehlermeldung abbrechen.
+</p>
+<p>Nun kann dem RSDAEMON eine AES-<a href="/historical/de/glossary/#Message">Message</a> geschickt werden:
+</p>
+<pre>#include &lt;rsdaemon.h&gt;
+
+pbuf[0]=RSDAEMON_MSG
+pbuf[1]=&lt;eigene App-ID&gt;
+pbuf[2]=0
+pbuf[3]=RSD_REQUEST_IP
+pbuf[4]=&lt;eigene frei wählbare ID, um die Antwort zuordnen zu können&gt;
+pbuf[5/6]=&lt;Zeiger auf den String, der den Namen des Hosts enthält&gt;
+           (Ggf. Speicherschutz beachten!)
+
+Der RSDAEMON liefert eine Antwort folgender Form:
+
+pbuf[0]=RSDAEMON_MSG
+pbuf[1]=&lt;RSDAEMON-ID&gt;
+pbuf[2]=0
+
+pbuf[3]=RSD_IP_UNKNOWN = IP konnte nicht ermittelt werden. Das kann
+                         verschiedene Ursachen haben (User hat keinen
+                         DNS eingetragen, DNS kenn den Host nicht etc.)
+pbuf[4]=&lt;hier wird die ID aus dem Request zurückgeliefert&gt;
+
+oder:
+
+pbuf[3]=RSD_IP_FOUND
+pbuf[4]=&lt;hier wird die ID aus dem Request zurückgeliefert&gt;
+pbuf[5/6]=&lt;IP des Hosts als ulong&gt;
+</pre>
+<p>Und hier noch die RSDAEMON.H:
+</p>
+<pre>#ifndef __RSDAEMON__
+#define __RSDAEMON__
+
+#define RSDAEMON_MSG    0x995
+
+#define RSD_REQUEST_IP  1
+#define RSD_IP_FOUND    2
+#define RSD_IP_UNKNOWN  3
+
+#endif
+</pre>
+<!-- END_TOS.HYP -->
+</template>

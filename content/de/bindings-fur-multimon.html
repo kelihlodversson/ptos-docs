@@ -1,0 +1,57 @@
+<!--
+{
+  "title": "Bindings für MultiMon",
+  "path": "xbios/centscrn/multimon.ui",
+  "id": "Bindings_20f_C3_BCr_20MultiMon",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/multimon/",
+      "label": "MultiMon"
+    },
+    {
+      "href": "/historical/de/multimon/",
+      "label": "MultiMon"
+    },
+    {
+      "href": "/historical/de/setmon/",
+      "label": "SetMon"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "MultiMon",
+  "description": "Bindings für MultiMon",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 772,
+  "parent": "multimon"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/multimon.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td>
+<br>&nbsp;
+<br>int16_t <a href="/historical/de/multimon/">MultiMon</a>( int16_t Cmd );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    #Cmd,-(sp)  ; Offset 2
+move.w    #82,-(sp)   ; Offset 0
+trap      #14         ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp       ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

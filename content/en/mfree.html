@@ -1,0 +1,125 @@
+<!--
+{
+  "title": "Mfree",
+  "path": "gemdos/memory/mfree.ui",
+  "id": "Mfree",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/memory-management/",
+      "label": "Memory management"
+    },
+    {
+      "href": "/historical/en/bindings-for-malloc/",
+      "label": "Bindings for Malloc"
+    },
+    {
+      "href": "/historical/en/bindings-for-mfree/",
+      "label": "Bindings for Mfree"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Memory management",
+  "description": "Release a block of memory.",
+  "prototype": "int32_t Mfree ( void *block );",
+  "operation": "Release a block of memory.",
+  "function": true,
+  "order": 1641,
+  "parent": "memory-management",
+  "bindings": {
+    "href": "/historical/en/bindings-for-mfree/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 73,
+      "args": [
+        {
+          "width": "L",
+          "operand": "block"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mfree.ui -->
+»memory free« - Release a block of memory.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mfree.ui -->
+73
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mfree.ui -->
+The GEMDOS routine Mfree releases a block of memory previously
+reserved with <a href="/historical/en/malloc/">Malloc</a>.
+<br>&nbsp;
+<br>The parameter <i>block</i> contains the start address of the
+memory block to be released.
+<br>&nbsp;
+<br><b>Note:</b> In almost all GEMDOS versions no check is made
+whether the block to be released really belongs to the relevant
+process. Hence particular care is needed, specially in multitasking
+systems.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mfree.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a></td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EIMBA">EIMBA</a></td>
+<td> Invalid memory block address
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mfree.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mfree.ui -->
+<a href="/historical/en/memory-management/">Memory management</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mfree.ui -->
+<a href="/historical/en/bindings-for-mfree/">Binding</a> &nbsp; <a href="/historical/en/malloc/">Malloc</a> &nbsp; <a href="/historical/en/mxalloc/">Mxalloc</a> &nbsp; <a href="/historical/en/maddalt/">Maddalt</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mfree.ui -->
+<br>&nbsp;
+<pre>pea       block        ; Offset 2
+move.w    #73,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,165 @@
+<!--
+{
+  "title": "Bconout",
+  "path": "bios/function/bconout.u",
+  "id": "Bconout",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/about-the-bios/",
+      "label": "About the BIOS"
+    },
+    {
+      "href": "/historical/en/bindings-for-bconin/",
+      "label": "Bindings for Bconin"
+    },
+    {
+      "href": "/historical/en/bindings-for-bconout/",
+      "label": "Bindings for Bconout"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "About the BIOS",
+  "description": "Bios console output",
+  "prototype": "VOID Bconout ( int16_t dev, int16_t c );",
+  "operation": "Bios console output",
+  "function": true,
+  "order": 17,
+  "parent": "about-the-bios",
+  "bindings": {
+    "href": "/historical/en/bindings-for-bconout/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 3,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dev"
+        },
+        {
+          "width": "W",
+          "operand": "c"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+Bios console output
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+3
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+The BIOS routine Bconout writes the character <i>c</i> to
+the peripheral device dev. The following devices can be specified for
+<i>dev</i>:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center"><i>dev</i></td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>prn: (Printer/Parallel port)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>aux: (Aux device, the RS-232 port)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>con: (Console, <a href="/historical/en/vt-52-terminal/">VT-52 terminal</a>)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>MIDI port</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>Keyboard port</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td>Screen</td>
+</tr>
+<tr>
+  <td class="historical-align-center">6</td>
+  <td>ST compatible RS-232 port (Modem 1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">7</td>
+  <td>SCC channel B (Modem 2)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">8</td>
+  <td>TTMFP serial port (Modem 3)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">9</td>
+  <td>SCC channel A (Modem 4)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Note that the device numbers from 6 up are only available from
+the TOS030 of the Atari-TT.
+<br>&nbsp;
+<br><b>Note:</b> The function only returns when the character has
+actually been output by the relevant device. A wrong declaration for
+<i>dev</i> can lead to a system crash. All codes from 0x00 to 0xFF
+for the character <i>c</i> are interpreted as printable characters.
+Output via (5) is, incidentally, faster than via (2), as the VT-52
+sequences do not have to be evaluated.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+<a href="/historical/en/bindings-for-bconout/">Binding</a> &nbsp; <a href="/historical/en/bconin/">Bconin</a> &nbsp; <a href="/historical/en/bconstat/">Bconstat</a> &nbsp; <a href="/historical/en/bconmap/">Bconmap</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconout.u -->
+<br>&nbsp;
+<pre>move.w    c,-(sp)      ; Offset 4
+move.w    dev,-(sp)    ; Offset 2
+move.w    #3,-(sp)     ; Offset 0
+trap      #13          ; Call <a href="/historical/en/bios/">BIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

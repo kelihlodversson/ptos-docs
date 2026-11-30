@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "Cauxout",
+  "path": "gemdos/chrinout/cauxout.ui",
+  "id": "Cauxout",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/zeichenweise-ein-ausgabe/",
+      "label": "Zeichenweise Ein-/Ausgabe"
+    },
+    {
+      "href": "/historical/de/bindings-fur-cauxos/",
+      "label": "Bindings für Cauxos"
+    },
+    {
+      "href": "/historical/de/bindings-fur-cauxout/",
+      "label": "Bindings für Cauxout"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Zeichenweise Ein-/Ausgabe",
+  "description": "schreibt ein Zeichen auf die serielle Schnittstelle.",
+  "prototype": "int32_t Cauxout ( int16_t c );",
+  "operation": "schreibt ein Zeichen auf die\nserielle Schnittstelle.",
+  "function": true,
+  "order": 1741,
+  "parent": "zeichenweise-ein-ausgabe",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-cauxout/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 4,
+      "args": [
+        {
+          "width": "W",
+          "operand": "c"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+»character auxiliary output« - schreibt ein Zeichen auf die
+serielle Schnittstelle.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+4
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Cauxout schreibt das Zeichen <i>c</i> auf
+Handle 2 - normalerweise die seriellen Schnittstelle aux:.
+<br>&nbsp;
+<br><b>Hinweis:</b> Die Funktion arbeitet bei Umlenkung der
+Ein-/Ausgabe erst ab GEMDOS-Version 0.15 korrekt. Atari empfiehlt,
+für diese Zwecke die <a href="/historical/de/bios/">BIOS</a>-Funktion <a href="/historical/de/bconout/">Bconout</a> zu verwenden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+Die Funktion liefert im Fehlerfall einen negativen Wert
+zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+Alle <a href="/historical/de/gemdos/">GEMDOS</a> Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+<a href="/historical/de/zeichenweise-ein-ausgabe/">Zeichenweise Ein-/Ausgabe</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+<a href="/historical/de/bindings-fur-cauxout/">Binding</a> &nbsp; <a href="/historical/de/cauxin/">Cauxin</a> &nbsp; <a href="/historical/de/bconout/">Bconout</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+<br>&nbsp;
+<pre>move.w    c,-(sp)      ; Offset 2
+move.w    #4,-(sp)     ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

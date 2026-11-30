@@ -1,0 +1,144 @@
+<!--
+{
+  "title": "objc_xfind",
+  "path": "gem/aes/objc_/objc_xfind.ui",
+  "id": "objc_xfind",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/object-library/",
+      "label": "Object library"
+    },
+    {
+      "href": "/historical/en/bindings-for-objc-xedit/",
+      "label": "Bindings for objc_xedit"
+    },
+    {
+      "href": "/historical/en/bindings-for-objc-xfind/",
+      "label": "Bindings for objc_xfind"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Object library",
+  "description": "Find which object lies at the specified screen position.",
+  "prototype": "int16_t objc_xfind ( OBJECT *ob_ftree, int16_t ob_fstartob,\nint16_t ob_fdepth, int16_t ob_fmx, int16_t ob_fmy );",
+  "operation": "Find which object lies at the specified\nscreen position.",
+  "function": true,
+  "order": 3020,
+  "parent": "object-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-objc-xfind/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_xfind.ui -->
+»Object xfind« - Find which object lies at the specified
+screen position.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_xfind.ui -->
+49
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_xfind.ui -->
+The call objc_xfind determines which object is found at given
+screen coordinates. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_ftree</td>
+<td> Address of the relevant object tree
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_fstartob</td>
+<td> <a href="/historical/en/index/">Index</a> of the object at which the search is to start
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_fdepth</td>
+<td> Number of generations that are to be searched (0 = parent
+object only), 7 max.
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_fmx</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_fmy</td>
+<td> Y-coordinate of the screen position
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The difference from objc_find is that this uses the
+bounding object rectangle instead of the normal object rectangle, so
+in this function the frame of the object will be respected as well.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_xfind.ui -->
+The object index found at the coordinates <i>ob_fmx</i>,
+<i>ob_fmy</i> (or -1 for 'no object found').
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_xfind.ui -->
+The presence of this function can be ascertained with a call of
+<a href="/historical/en/appl-getinfo/#UDO__25apgi_5">appl_getinfo</a> (opcode 5).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_xfind.ui -->
+<a href="/historical/en/object-library/">Object library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_xfind.ui -->
+<a href="/historical/en/bindings-for-objc-xfind/">Binding</a> &nbsp; <a href="/historical/en/object/">OBJECT</a> &nbsp; <a href="/historical/en/objc-find/">objc_find</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_xfind.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/objc-xfind/">objc_xfind</a> (<a href="/historical/en/object/">OBJECT</a> *ob_ftree, int16_t ob_fstartob,
+                    int16_t ob_fdepth, int16_t ob_fmx,
+                    int16_t ob_fmy)
+{
+   int_in[0]  = ob_fstartob;
+   int_in[1]  = ob_fdepth;
+   int_in[2]  = ob_fmx;
+   int_in[3]  = ob_fmy;
+   addr_in[0] = ob_ftree;
+
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(49) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

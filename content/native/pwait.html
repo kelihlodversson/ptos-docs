@@ -1,0 +1,67 @@
+<!--
+{
+  "name": "Pwait",
+  "title": "Wait for and reap a child process",
+  "opcode": 265,
+  "prototype": "long Pwait(void);",
+  "args": [],
+  "description": [
+    "Equivalent to Pwaitpid(-1, 2, NULL).",
+    "The caller can reap direct children once. A public wait cannot consume the child claimed by synchronous managed Pexecve(0) or native 68k Pexec(0). An optional CUIS notification keeps its independent completion."
+  ],
+  "result": "A successful reap consumes one completion. Bits 31–16 are PID, bits 15–8 are the fault signal, and bits 7–0 are the normal exit code. Failed usage copyout leaves the completion available. No matching unreaped child returns EFILNF.",
+  "config": "Requires a managed user process with CONF_WITH_MULTITHREADING. This option defaults on for eligible x32, ARMv7 and 68k builds with user address spaces.",
+  "paraTos": "The POSIX backend collects eligible staged and native children. Synchronous Pexec reserves its own child. Staged waits report zero resource usage. The pTOS-hosted guest dispatcher handles this call through its guest task wait path.",
+  "sources": [
+    [
+      "ptos",
+      "bdos/mintproc.c",
+      "GEMDOS process dispatcher"
+    ],
+    [
+      "ptos",
+      "doc/mint-calls.txt",
+      "Native PROCESS wait ABI"
+    ],
+    [
+      "ptos",
+      "tests/pclone/process_wait.h",
+      "Native wait regression"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "paratos",
+      "host/posix/README.md",
+      "ParaTOS POSIX backend contract"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "test_programs/syscalls/pfork_waitpid.c",
+      "ParaTOS guest fork and wait test"
+    ]
+  ],
+  "related": [
+    "Pexec",
+    "Pfork",
+    "Pvfork",
+    "Pwaitpid"
+  ]
+}
+-->
+
+<template data-part="historical-availability">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwait.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04, and
+<a href="/historical/en/magic/">MagiC</a> as of Version 5.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,80 @@
+<!--
+{
+  "title": "Der Datei-Deskriptor (FD)",
+  "path": "magic/XFS/xfs_de.ui",
+  "id": "Der_20Datei-Deskriptor_20_28FD_29",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/datenstrukturen-fur-ein-xfs/",
+      "label": "Datenstrukturen für ein XFS"
+    },
+    {
+      "href": "/historical/de/xfs-dta-drive/",
+      "label": "xfs_dta_drive"
+    },
+    {
+      "href": "/historical/de/fd-dmd/",
+      "label": "fd_dmd"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Datenstrukturen für ein XFS",
+  "description": "Der Datei-Deskriptor (FD)",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3348,
+  "parent": "datenstrukturen-fur-ein-xfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_de.ui -->
+<a id="Datei-Deskriptor"></a>
+<a id="File-Deskriptor"></a>
+<a id="Deskriptor_2C_20Datei-"></a>
+<p>Die Dateideskriptoren müssen vom XFS angelegt und verwaltet
+werden. Alle Deskriptoren, die dem Kernel bekannt sind, haben
+Referenzzähler ungleich Null. Für den Kernel sieht ein FD genauso
+aus wie ein <a href="/historical/de/der-verzeichnis-deskriptor-dd/">DD</a>, weshalb im DOS_XFS die gleiche <a href="/historical/de/datenstruktur/">Datenstruktur</a>
+verwendet wird.
+</p>
+<p>Für den Kernel sieht ein FD folgendermaßen aus, diese
+Einträge müssen vom XFS angelegt werden:
+</p>
+<pre><a href="/historical/de/fd-dmd/">fd_dmd</a>:      DS.L    1   /* 0x00: Zeiger auf DMD                       */
+<a href="/historical/de/fd-refcnt/">fd_refcnt</a>:   DS.W    1   /* 0x04: Ref.zähler fürs Schließen oder -1    */
+<a href="/historical/de/fd-mode/">fd_mode</a>:     DS.W    1   /* 0x06: Open- Modus und flags                */
+<a href="/historical/de/fd-dev/">fd_dev</a>:      DS.L    1   /* 0x08: Zeiger auf MX_DEV                    */
+</pre>
+<p>Die vom DOS_XFS abgeleitete Klasse (ein "DOS-FD") hat
+darüber hinaus noch die zusätzlichen Felder:
+</p>
+<pre><a href="/historical/de/fd-ddev/">fd_ddev</a>:     DS.L    1    /* 0x0c: Zeiger auf MX_DDEV                  */
+<a href="/historical/de/fd-name/">fd_name</a>:     DS.B   11    /* 0x10: DD_FD: Name im internen Format      */
+<a href="/historical/de/fd-attr/">fd_attr</a>:     DS.B    1    /* 0x1b: Attribut                            */
+<a href="/historical/de/fd-owner/">fd_owner</a>:    DS.L    1    /* 0x1c: DD_FD: Eigner eines FD oder NULL    */
+<a href="/historical/de/fd-parent/">fd_parent</a>:   DS.L    1    /* 0x20: Zeiger auf den Parent-DD_FD         */
+<a href="/historical/de/fd-children/">fd_children</a>: DS.L    1    /* 0x24: DD_FD: Liste aller Kinder           */
+<a href="/historical/de/fd-next/">fd_next</a>:     DS.L    1    /* 0x28: Zeiger auf FDs im selben Verzeichn. */
+<a href="/historical/de/fd-multi/">fd_multi</a>:    DS.L    1    /* 0x2c: Zeiger auf FD derselben Datei       */
+<a href="/historical/de/fd-multi1/">fd_multi1</a>:   DS.L    1    /* 0x30: Zeiger auf erstes Listenelement     */
+<a href="/historical/de/fd-fpos/">fd_fpos</a>:     DS.L    1    /* 0x34: Position des Dateizeigers           */
+<a href="/historical/de/fd-dirch/">fd_dirch</a>:    DS.B    1    /* 0x38: Bit0: "dirty"                       */
+<a href="/historical/de/fd-unused/">fd_unused</a>:   DS.B    1    /* 0x39:                                     */
+<a href="/historical/de/fd-time/">fd_time</a>:     DS.W    1    /* 0x3a: Zeit  (8086)                        */
+<a href="/historical/de/fd-date/">fd_date</a>:     DS.W    1    /* 0x3c: Datum (8086)                        */
+<a href="/historical/de/fd-stcl/">fd_stcl</a>:     DS.W    1    /* 0x3e: Start- Cluster                      */
+<a href="/historical/de/fd-len/">fd_len</a>:      DS.L    1    /* 0x40: Dateilänge in Bytes                 */
+<a href="/historical/de/fd-dirpos/">fd_dirpos</a>:   DS.L    1    /* 0x44: Pos. des zug. Eintrags im Directory */
+<a href="/historical/de/fd-user1/">fd_user1</a>:    DS.L    1    /* 0x48: zur freien Verfügung                */
+<a href="/historical/de/fd-user2/">fd_user2</a>:    DS.L    1    /* 0x4c: zur freien Verfügung                */
+</pre>
+<p>Querverweis: <a href="/historical/de/das-xfs-konzept-von-magic/">XFS-Konzept in MagiC</a> &nbsp; <a href="/historical/de/der-drive-medium-deskriptor-dmd/">DMD</a> &nbsp; <a href="/historical/de/der-geratetreiber-mx-ddev/">MX_DDEV</a> &nbsp; <a href="/historical/de/der-geratetreiber-mx-dev/">MX_DEV</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

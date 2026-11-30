@@ -1,0 +1,203 @@
+<!--
+{
+  "title": "init_xmemrec4",
+  "path": "xbios/startrac/init_xr4.ui",
+  "id": "init_xmemrec4",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sound-routines/",
+      "label": "Sound routines"
+    },
+    {
+      "href": "/historical/en/bindings-for-init-xmixplay/",
+      "label": "Bindings for init_xmixplay"
+    },
+    {
+      "href": "/historical/en/bindings-for-init-xmemrec4/",
+      "label": "Bindings for init_xmemrec4"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Sound routines",
+  "description": "Memory record in half-buffer system of 4 channels (analog/digital)",
+  "prototype": "int32_t xbios ( 500, 143, int32_t startadr1, int32_t startadr2,\nint32_t dstartadr1, int32_t dstartadr2, int32_t len, int32_t endcount,\nint16_t fileart, int32_t peakbuf, int32_t dpeakbuf );",
+  "operation": "Memory record in half-buffer system of 4\nchannels (analog/digital)",
+  "function": true,
+  "order": 1265,
+  "parent": "sound-routines",
+  "bindings": {
+    "href": "/historical/en/bindings-for-init-xmemrec4/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#143"
+        },
+        {
+          "width": "L",
+          "operand": "startadr1"
+        },
+        {
+          "width": "L",
+          "operand": "startadr2"
+        },
+        {
+          "width": "L",
+          "operand": "dstartadr1"
+        },
+        {
+          "width": "L",
+          "operand": "dstartadr2"
+        },
+        {
+          "width": "L",
+          "operand": "len"
+        },
+        {
+          "width": "L",
+          "operand": "endcount"
+        },
+        {
+          "width": "W",
+          "operand": "fileart"
+        },
+        {
+          "width": "L",
+          "operand": "peakpuf"
+        },
+        {
+          "width": "L",
+          "operand": "dpeakpuf"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xr4.ui -->
+»init_xmemrec4« - Memory record in half-buffer system of 4
+channels (analog/digital)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xr4.ui -->
+500, 143
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xr4.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>startadr1</i></td>
+<td> FIFO record start address buffer 1
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>startadr2</i></td>
+<td> FIFO record start address buffer 2
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>dstartadr1</i></td>
+<td> DSP record start address buffer 1
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>dstartadr2</i></td>
+<td> DSP record start address buffer 2
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>len</i></td>
+<td> Length of the buffers
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>endcount</i></td>
+<td> Recorded length or counter end (in bytes)
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>fileart</i></td>
+<td> 3 = Create WAV file
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>peakbuf</i></td>
+<td> FIFO address of temporary memory for peak values
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>dpeakbuf</i></td>
+<td> DSP address of temporary memory for peak values
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xr4.ui -->
+Address return values
+<br>int32_t 0 Memposition FIFO
+<br>int32_t 4 Memflag FIFO
+<br>int32_t 8 Break FIFO
+<br>int32_t 12 Error FIFO
+<br>int32_t 16 Peak value FIFO
+<br>int32_t 24 Counter position FIFO
+<br>&nbsp;
+<br>int32_t 32 Memposition DSP
+<br>int32_t 36 Memflag DSP
+<br>int32_t 40 Break DSP
+<br>int32_t 44 Error DSP
+<br>int32_t 48 Peak value DSP
+<br>int32_t 56 Counter position DSP
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xr4.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xr4.ui -->
+<a href="/historical/en/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xr4.ui -->
+<a href="/historical/en/bindings-for-init-xmemrec4/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xr4.ui -->
+<br>&nbsp;
+<pre>move.l    dpeakpuf,-(sp)    ; Offset 34
+move.l    peakpuf,-(sp)     ; Offset 30
+move.w    fileart,-(sp)     ; Offset 28
+move.l    endcount,-(sp)    ; Offset 24
+move.l    len,-(sp)         ; Offset 20
+move.l    dstartadr2,-(sp)  ; Offset 16
+move.l    dstartadr1,-(sp)  ; Offset 12
+move.l    startadr2,-(sp)   ; Offset 8
+move.l    startadr1,-(sp)   ; Offset 4
+move.w    #143,-(sp)        ; Offset 2
+move.w    #500,-(sp)        ; Offset 0
+trap      #14               ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       38(sp),sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

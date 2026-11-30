@@ -1,0 +1,61 @@
+<!--
+{
+  "title": "Iconification in MagiC",
+  "path": "magic/magic_en.u",
+  "id": "Iconification_20in_20MagiC",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/magic/",
+      "label": "MagiC"
+    },
+    {
+      "href": "/historical/en/the-background-dma-of-magic/",
+      "label": "The background-DMA of MagiC"
+    },
+    {
+      "href": "/historical/en/the-drive-u-in-magic/",
+      "label": "The drive U: in MagiC"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC",
+  "description": "Iconification in MagiC",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3889,
+  "parent": "magic"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/magic_en.u -->
+<p>MagiC (from Version 3.0 onwards), like MultiTOS, permits the
+iconification of windows. One should note the following for this:
+</p>
+<a id="Iconification_2C_20Algorithm_20during"></a>
+<p>The algorithm for setting the position of the iconified windows
+works in a different way to MultiTOS; MagiC searches through the
+current positions of already iconified windows and places the new
+window in a free position. A position is free <i>only</i> if it does
+not intersect with the new position.
+</p>
+<a id="Iconification_2C_20Elements_20after"></a>
+<a id="Iconification_2C_20Size_20after"></a>
+<p>The AES explicitly sends a redraw message during
+un-/iconification, even if the size has <i>not</i> altered. The
+iconified window has as its <a href="/historical/en/the-components-of-a-window/">components</a> only a Mover and a title. Its total
+size comprises (as under MultiTOS) 72x72 pixels in all. This size
+should however not be taken as fixed; it could possibly change in
+later versions. For this reason the size of an iconified window should
+be obtained from the WM_ICONIFY message, or with wind_get(WF_ICONIFY).
+</p>
+<p>See also: <a href="/historical/en/wind-get/">wind_get</a> &nbsp; <a href="/historical/en/wind-set/">wind_set</a> &nbsp; <a href="/historical/en/messages/#WM_ICONIFY">WM_ICONIFY</a> &nbsp; <a href="/historical/en/messages/#WM_ALLICONIFY">WM_ALLICONIFY</a> &nbsp;
+<a href="/historical/en/messages/#WM_UNICONIFY">WM_UNICONIFY</a> &nbsp; <a href="/historical/en/key-assignments/#Iconification_2C_20Shortcuts_20for">Shortcuts</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

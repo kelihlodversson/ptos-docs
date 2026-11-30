@@ -1,0 +1,141 @@
+<!--
+{
+  "title": "Dsp_BlkUnpacked",
+  "path": "xbios/dsp56001/blkunpac.ui",
+  "id": "Dsp_BlkUnpacked",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-blkhandshake/",
+      "label": "Bindings für Dsp_BlkHandShake"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-blkunpacked/",
+      "label": "Bindings für Dsp_BlkUnpacked"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP-Programmierung",
+  "description": "Datentransfer von maximal 4 Bytes langen DSP-Worten",
+  "prototype": "void Dsp_BlkUnpacked( int32_t *data_in, int32_t size_in,\nint32_t *data_out, int32_t size_out );",
+  "operation": "Datentransfer von maximal 4 Bytes langen\nDSP-Worten",
+  "function": true,
+  "order": 864,
+  "parent": "dsp-programmierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsp-blkunpacked/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 98,
+      "args": [
+        {
+          "width": "L",
+          "operand": "data_in"
+        },
+        {
+          "width": "L",
+          "operand": "size_in"
+        },
+        {
+          "width": "L",
+          "operand": "data_out"
+        },
+        {
+          "width": "L",
+          "operand": "size_out"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkunpac.ui -->
+»Dsp_BlkUnpacked« - Datentransfer von maximal 4 Bytes langen
+DSP-Worten
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkunpac.ui -->
+98
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkunpac.ui -->
+Diese Funktion arbeitet nur mit DSP-Worten, die höchstens 4
+Byte lang sind. Die Länge der DSP-Worte kann mit <a href="/historical/de/dsp-getwordsize/">Dsp_GetWordSize</a>
+bestimmt werden. <i>data_in</i> und <i>data_out</i> sind
+LONG-Felder. <i>size_in</i> und <i>size_out</i> beziehen sich auf
+die Größe der Felder in Langworten. Je nach DSP-Wortlänge werden
+nur die unteren Bytes LONGs übertragen. Die Funktion kopiert
+<i>size_in</i> DSP-Worte aus dem Puffer <i>data_in</i> zum DSP.
+Nachdem alle Daten übertragen wurden, wartet die Funktion bis die
+Daten verarbeitet wurden. Dann werden <i>size_out</i> DSP-Worte in
+den Puffer data_out zurückkopiert, unabhängig davon, wieviel Daten
+wirklich vorliegen. Sollen keine Daten gesendet werden, muß man
+<i>size_in</i> auf Null setzen. Gleiches gilt für das Empfangen, in
+diesem Fall wird <i>size_out</i> Null zugewiesen. <i>size_in</i> und
+<i>size_out</i> sind auf 64 KByte begrenzt.
+<br>Es wird nicht garantiert, daß die höherwertigen Bytes der
+empfangenen LONGs Null sind, wenn die DSP-Wortlänge kleiner als 4
+ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkunpac.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkunpac.ui -->
+Die Funktion ist nur auf Computern mit dem Signalprozessor
+DSP56001 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkunpac.ui -->
+<a href="/historical/de/dsp-programmierung/">DSP-Programmierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkunpac.ui -->
+<a href="/historical/de/bindings-fur-dsp-blkunpacked/">Binding</a> &nbsp; <a href="/historical/de/dsp-doblock/">Dsp_DoBlock</a> &nbsp; <a href="/historical/de/dsp-blkhandshake/">Dsp_BlkHandShake</a> &nbsp; <a href="/historical/de/dsp-blkwords/">Dsp_BlkWords</a> &nbsp;
+<a href="/historical/de/dsp-blkbytes/">Dsp_BlkBytes</a> &nbsp; <a href="/historical/de/dsp-instream/">Dsp_InStream</a> &nbsp; <a href="/historical/de/dsp-outstream/">Dsp_OutStream</a> &nbsp; <a href="/historical/de/dsp-iostream/">Dsp_IOStream</a> &nbsp;
+<a href="/historical/de/dsp-getwordsize/">Dsp_GetWordSize</a> &nbsp; <a href="/historical/de/dsp-multblocks/">Dsp_MultBlocks</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkunpac.ui -->
+<br>&nbsp;
+<pre>move.l    size_out,-(sp)  ; Offset 14
+pea       data_out        ; Offset 10
+move.l    size_in,-(sp)   ; Offset  6
+pea       data_in         ; Offset  2
+move.w    #98,-(sp)       ; Offset  0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $12(sp),sp      ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

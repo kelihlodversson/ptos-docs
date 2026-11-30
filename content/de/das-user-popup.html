@@ -1,0 +1,142 @@
+<!--
+{
+  "title": "Das User-Popup",
+  "path": "protokol/xfsl.u",
+  "id": "Das_20User-Popup",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/der-erweiterte-aufruf/",
+      "label": "Der erweiterte Aufruf"
+    },
+    {
+      "href": "/historical/de/die-pfontinfo-struktur/",
+      "label": "Die PFONTINFO-Struktur"
+    },
+    {
+      "href": "/historical/de/die-fontflags/",
+      "label": "Die Fontflags"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Der erweiterte Aufruf",
+  "description": "Das User-Popup",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3698,
+  "parent": "der-erweiterte-aufruf"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>Für das benutzerdefinierte Popup (kurz User-Popup) existieren
+die folgenden Felder in der <code><a href="/historical/de/die-xfsl-par-struktur/#xFSL_PAR">xFSL_PAR</a></code>–Struktur:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><code>poptext</code></td>
+<td> Zeiger auf einen Text, der vor dem Popup erscheinen soll oder
+0L. Dem Fontselektor steht es frei, diesen Text zu ignorieren.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>num_entries</code></td>
+<td> Anzahl Einträge (d.h. Zeilen) im Popup. Steht hier eine Null,
+so wird kein Popup angezeigt. Es sollten nicht mehr als 16 Einträge
+verwendet werden, auch wenn einzelne Fontselektoren u.U. auch mehr
+Einträge unterstützen.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>sel_entry</code></td>
+<td> Der selektierte Eintrag im Popup (gezählt wird ab 0). Der
+Fontselektor legt hier die Nummer des angewählten Popup-Eintrags ab
+und liest den Wert bei jedem Aufruf von <code><a href="/historical/de/xfsl-event/">xfsl_event</a></code> wieder neu
+aus. Somit können Sie den Fontselektor z.B. auch zwingen, statt dem
+angewählten Eintrag Nummer 3 den mit der Nummer 5 zu aktivieren (bei
+<code>xFS_POPUP</code> meldet der Fontselektor nur, welcher Eintrag
+angewählt wurde, aktiviert wird dieser erst beim Rücksprung in den
+Fontselektor).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>popup</code></td>
+<td> Dies ist ein Zeiger auf ein Array von
+<code>xFSL_PENTRY</code>-Elementen. An der angegebenen Adresse müssen
+genau so viele Elemente stehen, wie in `<code>num_entries</code>' angegeben
+wurden.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<a id="xFSL_PENTRY"></a>
+<p>Ein Eintrag im Popup ist wie folgt aufgebaut:
+</p>
+<blockquote>
+<pre>typedef struct
+{
+ char         *entry;      /* Text des <a href="/historical/de/popup/">Popup</a>-Eintrags       */
+ <a href="/historical/de/die-pfontinfo-struktur/#PFONTINFO">PFONTINFO</a>    *fontinfo;   /* Zeiger auf Fontinfo-Struktur  */
+ unsigned int  fontflags;  /* erlaubte Fontarten            */
+ long          funcflags;  /* Funktionsflags, nur für HuGo! */
+} xFSL_PENTRY;
+</pre>
+</blockquote>
+<p>Die Bedeutung der Elemente dieser Struktur sollte nach den
+vorangegangenen Ausführungen klar sein. Die Funktionsflags
+entsprechen den Kontrollflags, bis auf die Flags, die das globale
+Verhalten des Fontselektors beeinflußen (<code>CC_WINDOW</code> etc.).
+Diese werden hier ignoriert.
+</p>
+<p><b>Wichtig:</b> Der Zeiger auf die
+<code><a href="/historical/de/die-pfontinfo-struktur/#PFONTINFO">PFONTINFO</a></code>–Struktur darf nicht Null sein!
+</p>
+<p>Wenn der Text eines Eintrags mit einem `<code>-</code>' beginnt, wird
+der entsprechende Eintrag disabled (in heller Schrift und nicht
+anwählbar) dargestellt. Dies ist in erster Linie für Trennlinien
+zwischen den Einträgen gedacht.
+</p>
+<br>
+<p><u>Verwendung</u>
+</p>
+<p>Im Prinzip kann man drei Einsatzgebiete für das User-Popup
+sehen:
+</p>
+
+<ol>
+<li><p> Jeder Popup-Eintrag stellt den Font für einen bestimmten
+Programmteil ein. Beispielsweise könnte man in einem bestimmten
+Fenster eines Programms nur nicht–proportionale Fonts zulassen
+wollen, in einem anderen keine Vektorfonts, in einem dritten alle
+Fonts.
+<br>&nbsp;
+</p></li>
+<li><p> Jeder Eintrag stellt eine gewisse Gruppe von Fonts zur
+Verfügung. Braucht man beispielsweise oft Vektorfonts, könnte ein
+Popup mit den Einträgen <q>nur Vektorfonts</q> und <q>alle Fonts</q>
+konstruiert werden.
+<br>&nbsp;
+</p></li>
+<li><p> Das Popup kann aber auch für etwas ganz anderes verwendet
+werden. Man könnte hier noch eine Information unterbringen, die zwar
+nichts mit Fonts, aber mit dem Fenster zu tun hat, für das man einen
+Font einstellen will. Beispielsweise könnte für ein
+Consolen–Fenster die Art, wie inverse Zeichen darzustellen sind,
+in Form eines Popups mit den Einträgen <q>invers</q>, <q>fett</q>,
+<q>unterstrichen</q> zur Auswahl angeboten werden.
+<br>&nbsp;
+<br>Will man das Popup so zweckentfremden, so muß man bei der
+Meldung <code>xFS_POPUP</code> den geänderten Font (der sich am gesetzten
+<code>FF_CHANGED</code>–Flag erkennen läßt) in alle anderen
+Popup-Einträge übertragen, da sich sonst der im Fontselektor
+angezeigte Font ändern würde!
+<br>&nbsp;
+</p></li>
+</ol>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,68 @@
+<!--
+{
+  "title": "MagiC Mac und Power-Macs",
+  "path": "magic/MagiC_Mac/magicmac_de.ui",
+  "id": "MagiC_20Mac_20und_20Power-Macs",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/magic-mac-spezifika/",
+      "label": "MagiC Mac-Spezifika"
+    },
+    {
+      "href": "/historical/de/allgemeines-zu-magic-mac/",
+      "label": "Allgemeines zu MagiC Mac"
+    },
+    {
+      "href": "/historical/de/cookies-unter-magic-mac/",
+      "label": "Cookies unter MagiC Mac"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC Mac-Spezifika",
+  "description": "MagiC Mac und Power-Macs",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3448,
+  "parent": "magic-mac-spezifika"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_de.ui -->
+<p><a href="/historical/de/magic/">MagiC</a> Mac läuft natürlich auch auf den neuen PCI-Maschinen von
+Apple (Power Macintosh 7600, 8200, 8500 und 9500). <b>Beim Einsatz
+auf dieser Hardware sollten die folgenden Punkte beachtet werden:</b>
+</p>
+<ul>
+<li><p> Die von <a href="/historical/de/magic/">MagiC</a> nicht benutzten, aber im Mac-Adreßraum
+vorhandenen Adreßbereiche können <i>nicht</i> ausgeblendet und
+damit auch <i>nicht</i> zugriffsgeschützt werden. D.h., daß bei
+Zugriffen außerhalb der TPA und dem Programm- und Heap-Bereich von
+<a href="/historical/de/magic/">MagiC</a> Mac <i>keine</i> Bus-Errors gemeldet werden, wie es bei den
+68K-Rechnern der Fall ist.
+<br>&nbsp;
+</p></li>
+<li><p> Bei den PowerMac-Modellen seit Mitte 1995 wird der obere
+Adreßbereich für PCI- Karten und/oder ROM verwendet. So erhält man
+beim Zugriff auf den Atari-I/O-Bereich bei $FFFF8000-$FFFFFFFF
+<i>keinen</i> Bus-Error sondern <b>undefinierte Daten.</b> Dies ist
+leider nicht zu ändern. Es wird daher empfohlen, daß Programme nur
+auf den I/O-Bereich bei $00FF8000-$00FFFFFF zugreifen, um entweder das
+Vorhandensein von Bausteinen zu prüfen (indem ein Zugriff darauf
+gemacht wird und geprüft wird, ob dabei ein Bus-Error auftritt) oder
+mit der Hardware-Erweiterung <i>McSTout</i> arbeiten zu können für
+den Fall, daß sie auch für die PCI-Macs verfügbar gemacht wird.
+Programme können diesen Umstand ggf. an Bit 5 in <a href="/historical/de/der-cookie-von-magic-mac/#UDO__25mmcookie_flgs1">Cookie.flags1</a> erkennen.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Querverweis: <a href="/historical/de/programmstart-und-tpa/">Programmstart und TPA</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

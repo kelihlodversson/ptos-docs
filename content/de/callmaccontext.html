@@ -1,0 +1,63 @@
+<!--
+{
+  "title": "callMacContext",
+  "path": "magic/MagiC_Mac/magicmac_de.ui",
+  "id": "callMacContext",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/der-cookie-von-magic-mac/",
+      "label": "Der Cookie von MagiC Mac"
+    },
+    {
+      "href": "/historical/de/auxcontrol/",
+      "label": "auxControl"
+    },
+    {
+      "href": "/historical/de/configkernel/",
+      "label": "configKernel"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Der Cookie von MagiC Mac",
+  "description": "callMacContext",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3462,
+  "parent": "der-cookie-von-magic-mac"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_de.ui -->
+<p>... dient dazu, die notwendige Macintosh-Umgebung zum Aufruf
+beliebiger MacOS-Routinen herzustellen. <b>Die Routine muß im
+Mac-Modus aufgerufen werden, im Supervisor-Modus und nicht aus einem
+Interrupt heraus.</b>
+</p>
+<p>Dazu ist auf dem Stack die Adresse der Routine zu übergeben,
+die als Subroutine im Mac-Kontext aufzurufen ist. Für die aufgerufene
+Routine wird der normale User-Stack von <a href="/historical/de/magic/">MagiC</a> Mac verwendet, zudem
+wird das Register A5 mit macA5 geladen und im Falle, daß Virtual
+Memory aktiv ist, auch in den User-Modus geschaltet. Da diese Funktion
+den Stack wechselt, ist <i>keine</i> Parameterübergabe über den Stack möglich.
+Die Register D0-D2/A0/A1/A5/A7 werden sowohl beim Aufruf als auch bei
+der Rückkehr der Subroutine verändert (jedoch haben A5/A7 nach
+Rückkehr von 'callMacContext' die selben Werte wie vor dem Aufruf).
+Die anderen Register werden <i>nicht</i> verändert und können zur
+Parameterübergabe und -rückgabe benutzt werden.
+</p>
+<p>Die Ausführung dieser Subroutine bringt implizit den Aufruf von
+<a href="/historical/de/intrlock/">intrLock</a> und intrUnlock mit sich, das heißt, währenddessen werden
+keine Mac-Tasks bearbeitet, auch wenn dabei zeitweise in den
+Atari-Modus gewechselt wird. Um trotzdem die Bearbeitung von Mac-Tasks
+zu ermöglichen, kann die Funktion '<a href="/historical/de/givetimetomac/">giveTimeToMac</a>' aufgerufen werden.
+</p>
+<p>Querverweis: <a href="/historical/de/cookie-mgmc/">Cookie von MagiC Mac</a> &nbsp; <a href="/historical/de/cookie-und-xbra-liste/">Cookie- und XBRA-Liste</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,569 @@
+<!--
+{
+  "title": "Dcntl",
+  "path": "gemdos/dir/dcntl.ui",
+  "id": "Dcntl",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/directory-functions/",
+      "label": "Directory functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-dclosedir/",
+      "label": "Bindings for Dclosedir"
+    },
+    {
+      "href": "/historical/en/bindings-for-dcntl/",
+      "label": "Bindings for Dcntl"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Directory functions",
+  "description": "Execute a file-system-specific operation on a file or a directory.",
+  "prototype": "int32_t Dcntl ( int16_t cmd, int8_t *name, int32_t arg );",
+  "operation": "Execute a file-system-specific operation on a file\nor a directory.",
+  "function": true,
+  "order": 1697,
+  "parent": "directory-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dcntl/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 304,
+      "args": [
+        {
+          "width": "W",
+          "operand": "cmd"
+        },
+        {
+          "width": "L",
+          "operand": "name"
+        },
+        {
+          "width": "L",
+          "operand": "arg"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcntl.ui -->
+»Dcntl« - Execute a file-system-specific operation on a file
+or a directory.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcntl.ui -->
+304
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcntl.ui -->
+The function Dcntl executes the command <i>cmd</i> on the file
+or the directory <i>name</i>. Details depend on the file-system to
+which <i>name</i> refers. The meaning of the parameter <i>arg</i> is
+in turn dependent on <i>cmd</i>.
+<br>&nbsp;
+<br>Normally the Dcntl call is supported by the file-systems U:\\
+and U:\DEV.
+<br>&nbsp;
+<br><b>The unified file-system U:\ knows the following
+commands:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Command</td>
+<td> Description
+<br>&nbsp;
+<a id="FS_INSTALL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">FS_INSTALL (0xf001)</td>
+<td> Installs a new file-system
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> Must be U:\
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> Pointer to <a href="/historical/en/fs-descr/">fs_descr</a> structure
+
+</td></tr>
+</tbody></table></div>
+
+<a id="FS_MOUNT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">FS_MOUNT (0xf002)</td>
+<td> Mounts an already existing file-system in the unified system
+U:\
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> Name under which one can access the file-system
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> Pointer to fs_descr structure
+
+</td></tr>
+</tbody></table></div>
+
+<a id="FS_UNMOUNT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">FS_UNMOUNT (0xf003)</td>
+<td> Unmounts a file-system installed by FS_MOUNT
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> Name under which the file-system was mounted
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> Pointer to fs_descr structure
+
+</td></tr>
+</tbody></table></div>
+
+<a id="FS_UNINSTALL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">FS_UNINSTALL (0xf004)</td>
+<td> Removes a file-system completely from the kernel. This command
+is only allowed if no further references to the file-system exist, so
+that any mounts have been revoked, for instance.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> U:\\
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> Pointer to fs_descr structure
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/fcntl/#FUTIME">FUTIME</a> (0x4603)</td>
+<td> Is the complement to the <a href="/historical/en/fcntl/">Fcntl</a> function of the same name. It is
+supported by MiNT as well as DOS-XFS in <a href="/historical/en/magic/">MagiC</a>. A pointer to a <a href="/historical/en/mutimbuf/">mutimbuf</a>
+structure is passed as a parameter.
+<br>&nbsp;
+<a id="KER_GETINFO"></a>
+<a id="MX_KER_GETINFO"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">KER_GETINFO (0x0100)</td>
+<td> Obtains a pointer to the kernel functions of MagiC. The
+parameters <i>name</i> and <i>arg</i> must have NULL-values. The
+return is a pointer to a <a href="/historical/en/kernel-functions-for-an-xfs/#MX_KERNEL">MX_KERNEL</a> structure. (*)
+<br>&nbsp;
+<br>As of MagiC 6: MX_KER_GETINFO (0x6d00) (1)
+<br>&nbsp;
+<a id="KER_DOSLIMITS"></a>
+<a id="MX_KER_DOSLIMITS"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">KER_DOSLIMITS (0x0101)</td>
+<td> Invites the kernel of MagiC to obtain the limits for FAT
+file-systems. The parameter <i>name</i> and <i>arg</i> must be set
+to NULL. The return is a pointer to a pointer to a <a href="/historical/en/mx-doslimits/">MX_DOSLIMITS</a>
+structure; this can therefore be diverted to one's own structure if a
+new driver is installed. This opcode is normally used only by hard disk
+drivers (such as HDDRIVER). (*)
+<br>&nbsp;
+<br>As of MagiC 6: MX_KER_DOSLIMITS (0x6d01) (1)
+<br>&nbsp;
+<a id="KER_INTMAVAIL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">KER_INTMAVAIL (0x102)</td>
+<td> &nbsp;
+<br>&nbsp;
+<a id="KER_INTGARBC"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">KER_INTGARBC (0x103)</td>
+<td> These functions exist in versions of MagiC prior to Version
+4.01, and are converted to <a href="/historical/en/sconfig/">Sconfig</a> calls to avoid conflicts with
+drivers that have problems with unknown opcodes (*).
+<br>&nbsp;
+<a id="KER_DRVSTAT"></a>
+<a id="MX_KER_DRVSTAT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">KER_DRVSTAT (0x0104)</td>
+<td> Obtains simple information about a drive. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> Is ignored
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> Pointer to two int16_ts.
+
+</td></tr>
+</tbody></table></div>
+
+<br>The first int16_t here must hold a NULL, into the second a drive
+number from 0..25 (A..Z) will be written. The possible return values
+for this opcode are:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EDRIVE">EDRIVE</a> :</td>
+<td> Invalid drive number
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#ELOCKED">ELOCKED</a> :</td>
+<td> Drived locked at present
+
+</td></tr>
+</tbody></table></div>
+
+<br>A value of 0 or &gt;0 indicates that the drive is at present
+mounted or not mounted respectively. This opcode is only available
+from the MagiC Version of 09.09.95 onwards (*).
+<br>&nbsp;
+<br>As of MagiC 6: MX_KER_DRVSTAT (0x6d04) (1)
+<br>&nbsp;
+<a id="KER_XFSNAME"></a>
+<a id="MX_KER_XFSNAME"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">KER_XFSNAME (0x0105)</td>
+<td> Obtains the name of the driver that is responsible for a given
+directory.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> Pathname (not filename!)
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> Pointer to a buffer at least 9 characters long which has to lie
+at an even address.
+
+</td></tr>
+</tbody></table></div>
+
+<br>A return value &lt; 0 denotes no error; otherwise the name of
+the driver will be stored in the specified buffer; at present the
+following driver names are known:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">(a) "DOS_XFS":</td>
+<td> Old DOS-XFS
+</td></tr>
+
+<tr><td class="historical-nowrap">(b) "VDOS_XFS":</td>
+<td> DOS-XFS with VFAT
+</td></tr>
+
+<tr><td class="historical-nowrap">(c) "MMAC_HFS":</td>
+<td> MagiCMac-HFS
+
+</td></tr>
+</tbody></table></div>
+
+<br>This opcode is only available from the MagiC Version of
+15.06.1996 onwards (*).
+<br>&nbsp;
+<br>As of MagiC 6: MX_KER_XFSNAME (0x6d05) (1)
+<br>&nbsp;
+<a id="KER_INSTXFS"></a>
+<a id="MX_KER_INSTXFS"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">KER_INSTXFS (0x0200)</td>
+<td> Invites the kernel of MagiC to install an XFS (*)
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> NULL-pointer
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> Driver to install
+
+</td></tr>
+</tbody></table></div>
+
+<br>As of MagiC 6: MX_KER_INSTXFS (0x6d02) (1)
+<br>&nbsp;
+<a id="KER_SETWBACK"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">KER_SETWBACK (0x0300)</td>
+<td> Invites the kernel of MagiC to configure the WriteBack. As of
+MagiC Version 4.01, this opcode was converted to a <a href="/historical/en/sconfig/">Sconfig</a> call, to
+prevent conflicts with drivers that have problems with unknown opcodes
+(*).
+<br>&nbsp;
+<a id="DFS_GETINFO"></a>
+<a id="MX_DFS_GETINFO"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">DFS_GETINFO (0x1100)</td>
+<td> Obtains a pointer to the DOS_XFS functions of MagiC. The
+parameters <i>name</i> and <i>arg</i> must have NULL-values. The
+return is a pointer to a ??? structure. (*)
+<br>&nbsp;
+<br>As of MagiC 6: MX_DFS_GETINFO (0x6d40) (1)
+<br>&nbsp;
+<a id="DFS_INSTDFS"></a>
+<a id="MX_DFS_INSTDFS"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">DFS_INSTDFS (0x1200)</td>
+<td> Installs a DFS under <a href="/historical/en/magic/">MagiC</a> (*).
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> NULL-pointer
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> Driver to install
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/fcntl/#CDROMEJECT">CDROMEJECT</a> (0x4309)</td>
+<td> Takes charge of ejection of media.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> Path of the medium to be ejected
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> NULL
+
+</td></tr>
+</tbody></table></div>
+
+<br>The ejection function is supported for all drives that are
+accessed via an <a href="/historical/en/xhdi-extended-harddisk-interface-version-1-30/#XHDI">XHDI</a>-compatible driver, as well as for Macintosh
+volumes (under MagiCMac).
+<br>&nbsp;
+<br>As of MagiC 6: MX_DFS_INSTDFS (0x6d41) (1)
+<br>&nbsp;
+<a id="VFAT_CNFDFLN"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">VFAT_CNFDFLN (0x5600)</td>
+<td> Configures a VFAT file-system
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> U:\\
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> Bit-vector that determines which drives permit long filenames
+
+</td></tr>
+</tbody></table></div>
+
+<br>The setting only becomes active on mounting a file-system, so
+that already mounted file-systems can <i>not</i> be affected by it.
+This opcode is only available from the MagiC Version of 02.01.96
+onwards. (*).
+<br>&nbsp;
+<a id="VFAT_CNFLN"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">VFAT_CNFLN (0x5601)</td>
+<td> Serves for the configuration of a VFAT file-system. More
+exactly: Determines whether a mounted drive supports long filenames,
+or not. With this opcode therefore one can <i>supplant</i> the
+default value set by VFAT_CNFDFLN. So that the change becomes visible
+to the user, a <a href="/historical/en/messages/#SH_WDRAW">SH_WDRAW</a> message should be sent to the system shell.
+This opcode is only available as of the MagiC Version of 02.01.96
+(*).
+<br>&nbsp;
+<a id="PROC_CREATE"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">PROC_CREATE (0xcc00)</td>
+<td> This function is reserved in MagiC for future use (*). It is
+no longer used as of MagiC 6.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>The file-system U:\DEV knows the following commands:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Command</td>
+<td> Description
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+<br>&nbsp;
+<a id="DEV_INSTALL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">DEV_INSTALL (0xde02)</td>
+<td> Installs a new driver for a device.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> Complete pathname of the driver
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> Pointer to <a href="/historical/en/dev-descr/">dev_descr</a> structure
+
+</td></tr>
+</tbody></table></div>
+
+<br>The device installed in this way may only be accessed via GEMDOS
+operations.
+<br>&nbsp;
+<a id="DEV_M_INSTALL"></a>
+<a id="MX_DEV_INSTALL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">DEV_M_INSTALL (0xcd00)</td>
+<td> Corresponds to DEV_INSTALL and has to be used in MagiC due to
+the incompatible driver format to MultiTOS. (*)
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> Complete pathname of the driver
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> Pointer to MX_DDEV structure
+
+</td></tr>
+</tbody></table></div>
+
+<br>As of MagiC 6: MX_DEV_INSTALL (0x6d20) (1)
+<br>&nbsp;
+<a id="DEV_NEWTTY"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">DEV_NEWTTY (0xde00)</td>
+<td> Installs drivers for a new BIOS terminal
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> Name of the terminal (in the form 'U:\DEV\DEVNAME')
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> BIOS device number of the terminal
+
+</td></tr>
+</tbody></table></div>
+
+<br>The BIOS must have been informed about the device via <a href="/historical/en/bconmap/">Bconmap</a>,
+else any attempt to access the device will be punished with <a href="/historical/en/bios-error-messages/#EUNDEV">EUNDEV</a>.
+<br>&nbsp;
+<a id="DEV_NEWBIOS"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">DEV_NEWBIOS (0xde01)</td>
+<td> Installs a driver for a new BIOS non-terminal device (devices
+that must have their data transmitted raw, such as SCSI devices).
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">name:</td>
+<td> Complete name of the device
+</td></tr>
+
+<tr><td class="historical-nowrap">arg:</td>
+<td> Associated BIOS device number
+
+</td></tr>
+</tbody></table></div>
+
+<br>The BIOS must have been informed about the device via <a href="/historical/en/bconmap/">Bconmap</a>,
+else any attempt to access the device will be punished with <a href="/historical/en/bios-error-messages/#EUNDEV">EUNDEV</a>.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The opcodes marked with (*) here are only
+available under <a href="/historical/en/magic/">MagiC</a>, all others only under MiNT or MultiTOS.
+Exceptions: The opcodes <a href="/historical/en/fcntl/#FUTIME">FUTIME</a> and <a href="/historical/en/fcntl/#CDROMEJECT">CDROMEJECT</a> are avaiable both under
+MiNT/MultiTOS as well as under MagiC.
+<br>&nbsp;
+<br>(1): Unfortunately there were collisions between MagiC and the
+Minix-XFS for MiNT. Hence MagiC as of Version 6 contains new codes,
+though the old ones are still supported. The new codes have 0x6d in
+the upper WORD; this ID is reserved for MagiC.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcntl.ui -->
+The return value depends on the desired operation and the
+underlying file-system. With a value &gt;= 0 everything was
+successful. An exception is the value for DEV_INSTALL, which either
+points to an information structure of the kernel, or else has the
+value 0.
+<br>&nbsp;
+<br>For an invalid opcode, <a href="/historical/en/gemdos-error-messages/#EINVFN">EINVFN</a> will be returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcntl.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.90
+exists, and <a href="/historical/en/magic/">MagiC</a> as of Version 3.0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcntl.ui -->
+<a href="/historical/en/directory-functions/">Directory functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcntl.ui -->
+<a href="/historical/en/bindings-for-dcntl/">Binding</a> &nbsp; <a href="/historical/en/magic-s-xfs-concept/">XFS-concept in MagiC</a> &nbsp; <a href="/historical/en/bconmap/">Bconmap</a> &nbsp; <a href="/historical/en/fcntl/">Fcntl</a> &nbsp; <a href="/historical/en/magic/">MagiC</a> &nbsp; <a href="/historical/en/metaioctl/">Metaioctl</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcntl.ui -->
+<br>&nbsp;
+<pre>move.l    arg,-(sp)    ; Offset 8
+pea       name         ; Offset 4
+move.w    cmd,-(sp)    ; Offset 2
+move.w    #304,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+lea       $C(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "buffptr",
+  "path": "xbios/sound/buffptr.ui",
+  "id": "buffptr",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-buffoper/",
+      "label": "Bindings für buffoper"
+    },
+    {
+      "href": "/historical/de/bindings-fur-buffptr/",
+      "label": "Bindings für buffptr"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "Ermitteln der Aufnahme bzw. Wiedergabeposition",
+  "prototype": "int32_t buffptr( int32_t *ptr );",
+  "operation": "Ermitteln der Aufnahme bzw. Wiedergabeposition",
+  "function": true,
+  "order": 1112,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-buffptr/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 141,
+      "args": [
+        {
+          "width": "L",
+          "operand": "ptr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffptr.ui -->
+»buffptr« - Ermitteln der Aufnahme bzw. Wiedergabeposition
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffptr.ui -->
+141
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffptr.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine buffptr ermittelt die aktuelle Wiedergabe-
+und Aufnahmepositionen in den entsprechenden Puffern.
+<br>&nbsp;
+<br><i>ptr</i> zeigt auf einen mindestens 4 Langworte großen
+Puffer. In diesen werden die Positionszeiger angelegt. Der erste
+int32_t des Puffer enthält einen Zeiger auf die aktuelle
+Wiedergabeposition und der zweite int32_t einen Zeiger auf die
+aktuelle Aufnahmeposition.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffptr.ui -->
+Im Erfolgsfall liefert die Funktion den Wert 0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffptr.ui -->
+Die Funktion ist nur auf Computern der Falcon-Serie verfügbar
+oder bei erweiterten XBiosroutinen (<a href="/historical/de/cookie-snd/">_SND</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffptr.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffptr.ui -->
+<a href="/historical/de/bindings-fur-buffptr/">Binding</a> &nbsp; <a href="/historical/de/buffoper/">buffoper</a> &nbsp; <a href="/historical/de/devconnect/">devconnect</a> &nbsp; <a href="/historical/de/dsptristate/">dsptristate</a> &nbsp; <a href="/historical/de/gpio/">gpio</a> &nbsp; <a href="/historical/de/locksnd/">locksnd</a> &nbsp;
+<a href="/historical/de/setbuffer/">setbuffer</a> &nbsp; <a href="/historical/de/setinterrupt/">setinterrupt</a> &nbsp; <a href="/historical/de/setmontracks/">setmontracks</a> &nbsp; <a href="/historical/de/setmode/">setmode</a> &nbsp; <a href="/historical/de/settracks/">settracks</a> &nbsp;
+<a href="/historical/de/sndstatus/">sndstatus</a> &nbsp; <a href="/historical/de/soundcmd/">soundcmd</a> &nbsp; <a href="/historical/de/unlocksnd/">unlocksnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffptr.ui -->
+<br>&nbsp;
+<pre>pea       ptr          ; Offset 2
+move.w    #141,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

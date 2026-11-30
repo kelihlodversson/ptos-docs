@@ -1,0 +1,68 @@
+<!--
+{
+  "name": "Mprot",
+  "title": "Change permissions on a mapped range",
+  "opcode": 380,
+  "prototype": "long Mprot(uint32_t address, uint32_t length, uint32_t protection);",
+  "args": [
+    [
+      "address",
+      4,
+      "User virtual address. Exact ranges for Mprot and Munmap are page-aligned."
+    ],
+    [
+      "length",
+      4,
+      "Nonzero byte count, rounded up to the page size."
+    ],
+    [
+      "protection",
+      4,
+      "PROT_NONE (0), PROT_READ (1), PROT_WRITE (2) and PROT_EXEC (4). WRITE | EXEC is rejected."
+    ]
+  ],
+  "description": [
+    "Changes the permissions of an entire validated range of caller-owned mappings. Eligible PT_INTERP ELF image segment pages can also be protected in shared-ELF builds.",
+    "An unbacked reservation stays unbacked. Hardware execute-disable is absent on 68040, so readable or writable pages there can still be executable."
+  ],
+  "result": "Zero on success. Unknown protection bits return EINVAL, WRITE | EXEC returns EACCDN, and holes or ranges outside the caller’s mappings return EIMBA.",
+  "config": "Requires CONF_WITH_MMAP and isolated, demand-paged user address spaces. Verified configurations include x32, ARM MMU and 68040 MMU. Flat-address-space builds return EINVFN.",
+  "paraTos": "Neither the POSIX nor the pTOS-hosted 68k guest dispatcher exposes this opcode. The pTOS-hosted emulator uses native mappings internally.",
+  "sources": [
+    [
+      "ptos",
+      "include/mman.h",
+      "Mapping opcodes and flags"
+    ],
+    [
+      "ptos",
+      "doc/mmap.txt",
+      "Private mapping, byte widths and error rules"
+    ],
+    [
+      "ptos",
+      "bdos/bdosmain.c",
+      "GEMDOS mapping dispatch"
+    ],
+    [
+      "ptos",
+      "tests/mmap/mmap.c",
+      "Native mapping and protection regression"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "gemdos/gemdos_dispatch.c",
+      "POSIX guest GEMDOS dispatcher"
+    ]
+  ],
+  "related": [
+    "Mmap",
+    "Munmap"
+  ]
+}
+-->

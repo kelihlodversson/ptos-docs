@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "Bindings for Pgetgroups",
+  "path": "gemdos/prozess/pgetgrou.ui",
+  "id": "Bindings_20for_20Pgetgroups",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/pgetgroups/",
+      "label": "Pgetgroups"
+    },
+    {
+      "href": "/historical/en/pgetgroups/",
+      "label": "Pgetgroups"
+    },
+    {
+      "href": "/historical/en/pgetpgrp/",
+      "label": "Pgetpgrp"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Pgetgroups",
+  "description": "Bindings for Pgetgroups",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1552,
+  "parent": "pgetgroups"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetgrou.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/en/pgetgroups/">Pgetgroups</a>( int16_t len, int16_t *gidset);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       gidset       ; Offset 4
+move.w    len,-(sp)    ; Offset 2
+move.w    #327,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

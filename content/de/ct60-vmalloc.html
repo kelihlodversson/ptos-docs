@@ -1,0 +1,151 @@
+<!--
+{
+  "title": "ct60_vmalloc",
+  "path": "xbios/ct60/ct60_vmalloc.ui",
+  "id": "ct60_vmalloc",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/ct60-xbios-erweiterung/",
+      "label": "CT60-XBIOS-Erweiterung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-ct60-rw-parameter/",
+      "label": "Bindings für ct60_rw_parameter"
+    },
+    {
+      "href": "/historical/de/bindings-fur-ct60-vmalloc/",
+      "label": "Bindings für ct60_vmalloc"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "CT60-XBIOS-Erweiterung",
+  "description": "memory allocation (Radeon driver)",
+  "prototype": "int32_t ct60_vmalloc( int16_t mode, int32_t value )",
+  "operation": "memory allocation (Radeon driver)",
+  "function": true,
+  "order": 841,
+  "parent": "ct60-xbios-erweiterung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-ct60-vmalloc/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 50702,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mode"
+        },
+        {
+          "width": "L",
+          "operand": "value"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/ct60_vmalloc.ui -->
+»ct60_vmalloc« - memory allocation (Radeon driver)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/ct60_vmalloc.ui -->
+50702 (0xc60e)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/ct60_vmalloc.ui -->
+This function is used to allocate memory inside the offscreen
+area.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>mode</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>0</td>
+  <td><i>value</i> &lt;=&gt; malloc size, return address or null</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>if memory full</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td><i>value</i> = -1 =&gt; return bytes free ct60_vmalloc(0, -1L).</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td><i>value</i> &lt;=&gt; address of previous malloc to free.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>null <i>value</i> for init. (normally never used excepted</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>by radeon.sys or <a href="/historical/de/vsetscreen/">VsetScreen</a>)</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/ct60_vmalloc.ui -->
+Die Adresse oder null wenn der Speicher voll ist.
+<br>&nbsp;
+<br><b>Achtung!</b>
+<br>In allen Beschreibungen wird als Rückgabe ein int32_t angegeben.
+In Wirklichkeit kann der Wert aber auch größer sein. Deswegen ist
+ein uint32_t besser.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/ct60_vmalloc.ui -->
+Only valid with internal <a href="/historical/de/tos/">TOS</a> Radeon driver (PCI.HEX). <a href="/historical/de/tos/">TOS</a> 4.04
+mit Patch für CT60 Beschleunigerboard (2007-01-24).
+<br>Ist auch verfügbar wenn der <a href="/historical/de/cookie-supv/">Cookie SupV</a> vorhanden ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/ct60_vmalloc.ui -->
+<a href="/historical/de/ct60-xbios-erweiterung/">CT60-XBIOS-Erweiterung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/ct60_vmalloc.ui -->
+<a href="/historical/de/bindings-fur-ct60-vmalloc/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/ct60_vmalloc.ui -->
+<br>&nbsp;
+<pre>move.l    value,-(sp)     ; Offset 4
+move.w    mode,-(sp)      ; Offset 2
+move.w    #$c60e,-(sp)    ; Offset 0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #8,sp           ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

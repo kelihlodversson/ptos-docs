@@ -1,0 +1,140 @@
+<!--
+{
+  "title": "objc_wchange",
+  "path": "gem/aes/objc_/objc_wchange.ui",
+  "id": "objc_wchange",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/objektfunktionen/",
+      "label": "Objektfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-objc-sysvar/",
+      "label": "Bindings für objc_sysvar"
+    },
+    {
+      "href": "/historical/de/bindings-fur-objc-wchange/",
+      "label": "Bindings für objc_wchange"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Objektfunktionen",
+  "description": "verändert die Darstellung eines Objekts innerhalb der angegebenen Grenzen.",
+  "prototype": "void objc_wchange ( OBJECT *ob_ctree, int16_t ob_cobject,\nint16_t ob_cnewstate, GRECT *clip, int16_t whandle );",
+  "operation": "verändert die Darstellung eines\nObjekts innerhalb der angegebenen Grenzen.",
+  "function": true,
+  "order": 3012,
+  "parent": "objektfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-objc-wchange/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+»Object window change« - verändert die Darstellung eines
+Objekts innerhalb der angegebenen Grenzen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+61
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+Die Funktion ändert den Status eines Objektes und zeichnet es
+ggfs. neu. Es gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td><i>ob_ctree</i></td>
+  <td>Adresse des Objektbaumes</td>
+</tr>
+<tr>
+  <td><i>ob_cobject</i></td>
+  <td>Nummer des betreffenden Objektes</td>
+</tr>
+<tr>
+  <td><i>ob_cnewstate</i></td>
+  <td>neuer Status des Objektes</td>
+</tr>
+<tr>
+  <td><i>clip</i></td>
+  <td>begrenzendes <a href="/historical/de/clipping/">Clipping</a>-Rechteck</td>
+</tr>
+<tr>
+  <td><i>whandle</i></td>
+  <td>Kennung des Fensters</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Ein Aufruf dieser Funktion ist äquivalent zu
+<a href="/historical/de/objc-change/">objc_change</a> (ohne Neuzeichnen) mit einem anschließendem <a href="/historical/de/objc-wdraw/">objc_wdraw</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+Ein Fehler ist nur dann aufgetreten, wenn als Ergebnis 0
+zurückgegeben wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+Die Funktion steht in <a href="/historical/de/magic/">MagiC</a> ab Version 5.10 zur Verfügung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+<a href="/historical/de/objektfunktionen/">Objekte</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweise:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+<a href="/historical/de/bindings-fur-objc-wchange/">Binding</a> &nbsp; <a href="/historical/de/objc-change/">objc_change</a> &nbsp; <a href="/historical/de/object/">OBJECT</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+<br>&nbsp;
+<pre>void <a href="/historical/de/objc-wchange/">objc_wchange</a> (<a href="/historical/de/object/">OBJECT</a> *ob_ctree, int16_t ob_cobject,
+                   int16_t ob_cnewstate, <a href="/historical/de/grect/">GRECT</a> *clip,
+                   int16_t whandle)
+{
+   int_in[0]  = ob_cobject;
+   int_in[1]  = ob_cnewstate;
+   int_in[2]  = whandle;
+
+   addr_in[0] = ob_ctree;
+   addr_in[1] = clip;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(61);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

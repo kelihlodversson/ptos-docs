@@ -1,0 +1,69 @@
+<!--
+{
+  "title": "ddev_ioctl",
+  "path": "magic/DFS/dfs_de.ui",
+  "id": "ddev_ioctl",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/der-geratetreiber-mx-ddev/",
+      "label": "Der Gerätetreiber (MX_DDEV)"
+    },
+    {
+      "href": "/historical/de/ddev-datime/",
+      "label": "ddev_datime"
+    },
+    {
+      "href": "/historical/de/ddev-delete/",
+      "label": "ddev_delete"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Der Gerätetreiber (MX_DDEV)",
+  "description": "ddev_ioctl",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3288,
+  "parent": "der-geratetreiber-mx-ddev"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/DFS/dfs_de.ui -->
+<p>Siehe <a href="/historical/de/dev-ioctl/">dev_ioctl</a>. Es sollten zumindest die Funktionen <a href="/historical/de/fcntl/#FTRUNCATE">FTRUNCATE</a>,
+<a href="/historical/de/fcntl/#FIONREAD">FIONREAD</a> und <a href="/historical/de/fcntl/#FIONWRITE">FIONWRITE</a> unterstützt werden. Das DOS_XFS setzt
+<a href="/historical/de/fcntl/">Fcntl</a>(<a href="/historical/de/fcntl/#FUTIME">FUTIME</a>, ...) auf <a href="/historical/de/fdatime/">Fdatime</a>() und damit auf <a href="/historical/de/ddev-datime/">ddev_datime</a> um, d.h.
+<a href="/historical/de/fcntl/#FUTIME">FUTIME</a> braucht von ddev_ioctl <i>nicht</i> direkt unterstützt zu
+werden.
+</p>
+<p><b>Parameter-Übergabe:</b>
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">a0</td>
+  <td>=</td>
+  <td>FD *file</td>
+</tr>
+<tr>
+  <td class="historical-align-right">d0</td>
+  <td>=</td>
+  <td>int cmd</td>
+</tr>
+<tr>
+  <td class="historical-align-right">a1</td>
+  <td>=</td>
+  <td>void *buf</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-&gt; d0</td>
+  <td>=</td>
+  <td>long errcode</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>

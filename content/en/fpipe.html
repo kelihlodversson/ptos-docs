@@ -1,0 +1,139 @@
+<!--
+{
+  "title": "Fpipe",
+  "path": "gemdos/file/fpipe.ui",
+  "id": "Fpipe",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-foutstat/",
+      "label": "Bindings for Foutstat"
+    },
+    {
+      "href": "/historical/en/bindings-for-fpipe/",
+      "label": "Bindings for Fpipe"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Create a pipe.",
+  "prototype": "int32_t Fpipe ( int16_t usrh[2] );",
+  "operation": "Create a pipe.",
+  "function": true,
+  "order": 1481,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fpipe/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 256,
+      "args": [
+        {
+          "width": "L",
+          "operand": "usrh"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpipe.ui -->
+»Fpipe« - Create a pipe.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpipe.ui -->
+256
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpipe.ui -->
+The function Fpipe creates a pipe that may be used for
+inter-process communication (IPC). It is normally used by shells that
+wish to redirect the input and output of their child processes; prior
+to launching the child process, the shell redirects its input and
+output (as necessary) to the read and write ends of the newly created
+file. On a successful call, two GEMDOS handles will be returned in
+<i>usrh</i>.
+<br>&nbsp;
+<br><i>usrh</i>[0] denotes the handle for the read-end of the pipe,
+(read-only) while <i>usrh</i>[1] the handle for the write-end of the
+pipe (write-only).
+<br>&nbsp;
+<br>The pipe produced in this way will be created in the directory
+U:\PIPE as a pseudo-file and will be named 'sys$pipe.xxx', where 'xxx'
+represent a three-digit integer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpipe.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a> :</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#ENHNDL">ENHNDL</a> :</td>
+<td> No 2 handles free any more
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a> :</td>
+<td> No pipeline free any more (max. 999 available)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#ENSMEM">ENSMEM</a> :</td>
+<td> Not enough memory free to create the pipe
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpipe.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.90
+exists and in <a href="/historical/en/magic/">MagiC</a> as of Version 3.0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpipe.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpipe.ui -->
+<a href="/historical/en/bindings-for-fpipe/">Binding</a> &nbsp; <a href="/historical/en/fmidipipe/">Fmidipipe</a> &nbsp; <a href="/historical/en/pipes-test-for/">Test for pipes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpipe.ui -->
+<br>&nbsp;
+<pre>pea       usrh         ; Offset 2
+move.w    #256,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

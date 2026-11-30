@@ -1,0 +1,99 @@
+<!--
+{
+  "title": "ddev_open",
+  "path": "magic/DFS/dfs_en.ui",
+  "id": "ddev_open",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-device-driver-mx-ddev/",
+      "label": "The device driver (MX_DDEV)"
+    },
+    {
+      "href": "/historical/en/the-device-driver-mx-ddev/",
+      "label": "The device driver (MX_DDEV)"
+    },
+    {
+      "href": "/historical/en/ddev-close/",
+      "label": "ddev_close"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The device driver (MX_DDEV)",
+  "description": "»ddev_open«",
+  "prototype": "",
+  "operation": "»ddev_open«",
+  "function": false,
+  "order": 3281,
+  "parent": "the-device-driver-mx-ddev"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/DFS/dfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »ddev_open«
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">a0</td>
+  <td>=</td>
+  <td><a href="/historical/en/the-file-descriptor-fd/">FD</a> *file</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-&gt; d0</td>
+  <td>=</td>
+  <td>long errcode</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> The file is opened, the FD is already initialized. In open-mode
+(<a href="/historical/en/fd-mode/">fd_mode</a>), bit O_TRUNC has to be evaluated. If appropriate an
+error-code has been returned, for devices O_TRUNC can be confidently
+ignored.
+<br>&nbsp;
+<br>The field <a href="/historical/en/fd-fpos/">fd_fpos</a> is already initialized to 0L. Should this not
+suffice (say if the FAT_DFS always memorizes the current cluster),
+then the appropriate fields of the user area of the <a href="/historical/en/the-file-descriptor-fd/">FD</a> are to be
+initialized or other fields of the FD adapted. ddev_open is called
+both on the first opening of a file (after <a href="/historical/en/dfs-dir2fd/">dfs_dir2FD</a>) as well as on
+duplication of a file descriptor (say if several programs access a
+file or a directory simultaneously). The compatibility of the
+open-modes (perhaps a shared read) is guaranteed by the kernel. The
+device driver can, for instance, modify the open-mode in such a way
+that the <a href="/historical/en/the-file-descriptor-fd/">FD</a> is always opened as 'exclusive', or arrange with the
+bit OM_NOCHECK that it wants to oversee the open-mode itself. If
+ddev_open for the prototype FD is called, then fd-&gt;<a href="/historical/en/fd-multi1/">fd_multi1</a> == fd.
+<br>&nbsp;
+<br>If ddev_open returns an error-code, then the FD is simply
+released again by the DOS-XFS.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/the-device-driver-mx-ddev/">DOS device driver</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> —
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

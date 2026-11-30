@@ -1,0 +1,132 @@
+<!--
+{
+  "title": "Das BIOS",
+  "path": "bios/bios.u",
+  "id": "Das_20BIOS",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bios/",
+      "label": "BIOS"
+    },
+    {
+      "href": "/historical/de/bios/",
+      "label": "BIOS"
+    },
+    {
+      "href": "/historical/de/bios-trap/",
+      "label": "bios-Trap"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "BIOS",
+  "description": "Das BIOS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3717,
+  "parent": "bios"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bios.u -->
+<a id="BIOS_2C_20Das"></a>
+<p>Die <a href="/historical/de/bios/">BIOS</a>-Funktionen stellen die unterste Schnittstelle des
+Betriebssystems zur Hardware des Atari dar, und werden über den
+680X0-Trap#13 aufgerufen. Diese Funktionen sollten möglichst nicht
+von Applikationsprogrammen verwendet werden, da wesentlich
+leistungsfähigere Funktionen auf höherer Ebene als bessere
+Alternative verfügbar sind. Insgesamt sind die folgenden Funktionen
+verfügbar:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">• <a href="/historical/de/bconin/">Bconin</a></td>
+<td> Zeichen von Eingabegerät einlesen.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/bconout/">Bconout</a></td>
+<td> Zeichen auf Ausgabegerät ausgeben.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/bconstat/">Bconstat</a></td>
+<td> Status eines Eingabegeräts ermitteln.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/bcostat/">Bcostat</a></td>
+<td> Status eines Ausgabegeräts ermitteln.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/drvmap/">Drvmap</a></td>
+<td> Angeschlossene Laufwerke ermitteln.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/getbpb/">Getbpb</a></td>
+<td> BIOS-Parameterblock eines Geräts ermitteln.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/getmpb/">Getmpb</a></td>
+<td> Speicherparameterblock ermitteln.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/kbshift/">Kbshift</a></td>
+<td> Tastaturstatus ermitteln.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/mediach/">Mediach</a></td>
+<td> Ermitteln, ob die Diskette gewechselt wurde.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/rwabs/">Rwabs</a></td>
+<td> Sektoren auf Laufwerken lesen und schreiben.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/setexc/">Setexc</a></td>
+<td> Exceptionvektoren ermitteln und festlegen.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/tickcal/">Tickcal</a></td>
+<td> Timer-Konstante ermitteln.
+
+</td></tr>
+</tbody></table></div>
+
+<p>Das BIOS ist in <a href="/historical/de/magic/">MagiC</a> reentrant. Das heißt, diese Funktionen
+können (solange der jeweilge Supervisorstack nicht überläuft...)
+auch aus Interrupts mehrfach aufgerufen werden.
+</p>
+<p><b>Hinweis:</b>
+</p>
+<ul>
+<li><p> Die &lt;saveptr_area&gt; des BIOS ist (aus
+Kompatiblitätsgründen) noch vorhanden, wird jedoch vom System nicht
+benutzt.
+<br>&nbsp;
+</p></li>
+<li><p> Die Stacküberprüfung von Turbo C/Pure-C wird bei Routinen
+versagen, die im Supervisor-Modus ausgeführt werden (unter <a href="/historical/de/tos/">TOS</a> konnte
+das bisher nur bei <a href="/historical/de/objektarten-des-aes/#USERDEF">USERDEF</a>-Routinen im <a href="/historical/de/aes/">AES</a>, die ebenfalls im
+Supervisor-Modus ausgeführt werden, passieren).
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Falls Sie eigene Routinen ins BIOS hängen, dann achten Sie
+darauf, diese voll reentrant zu gestalten. Machen Sie keine Annahmen
+über den Inhalt der &lt;saveptr_area&gt; !
+</p>
+<a id="BIOS_2C_20Parameter_C3_BCbergabe_20im"></a>
+<a id="Parameter_C3_BCbergabe_20im_20BIOS"></a>
+<p>Das BIOS nimmt seine Parameter auf dem Stack entgegen; dabei
+wird das letzte Argument aus der Parameterliste als erstes auf dem
+Stack abgelegt. Funktionsergebnisse werden im Prozessorregister d0
+zurückgeliefert. Nur die Register d3-d7 und a3-a7 werden gerettet,
+alle anderen können durch den Aufruf verändert werden.
+</p>
+<p>Querverweis: <a href="/historical/de/gemdos/">GEMDOS</a> &nbsp; <a href="/historical/de/xbios/">XBIOS</a> &nbsp; <a href="/historical/de/einklinken-in-den-reset-vektor/">Reset-Vektor</a> &nbsp; <a href="/historical/de/vt-52-terminal/">VT-52-Terminal</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

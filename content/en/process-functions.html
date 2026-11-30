@@ -1,0 +1,254 @@
+<!--
+{
+  "title": "Process functions",
+  "path": "gemdos/prozess/prozess.u",
+  "id": "Process_20functions",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/gemdos/",
+      "label": "GEMDOS"
+    },
+    {
+      "href": "/historical/en/bindings-for-tsettimeofday/",
+      "label": "Bindings for Tsettimeofday"
+    },
+    {
+      "href": "/historical/en/pause/",
+      "label": "Pause"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "GEMDOS",
+  "description": "Process functions",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3836,
+  "parent": "gemdos"
+}
+-->
+
+<template data-part="introduction">
+<p>pTOS builds with native scheduling support process and thread creation
+  through <code>Pclone</code>, plus process waits and executable replacement. On eligible MMU
+  builds, <code>Pfork</code> and <code>Pvfork</code> create private copy-on-write
+  children. FreeMiNT’s <code>Pvfork</code> allows the child to share ordinary memory with the parent.</p>
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/prozess.u -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">• <a href="/historical/en/pause/">Pause</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Suspends a process until the arrival of a signal.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pdomain/">Pdomain</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sets or inquires the processes' execution domain.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pexec/">Pexec</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Loads and executes a further program.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/reference/pfork/">Pfork</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Creates a copy of the current process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pgetauid/">Pgetauid</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Gets the user ID of a process at the beginning.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pgetegid/">Pgetegid</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Gets the effective group ID of a process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pgeteuid/">Pgeteuid</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Gets the effective user ID of a process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pgetgid/">Pgetgid</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Gets the group ID of a process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pgetgroups/">Pgetgroups</a>&nbsp;&nbsp;</td>
+<td> gets the supplementary group ids for the calling process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pgetpgrp/">Pgetpgrp</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Gets current process group number.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pgetpid/">Pgetpid</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Gets current process ID.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pgetppid/">Pgetppid</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Gets process ID for parent process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pgetpriority/">Pgetpriority</a></td>
+<td> Gets the current priority value for a process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pgetuid/">Pgetuid</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Gets the user ID of a process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pkill/">Pkill</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sends a signal to a process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pmsg/">Pmsg</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sends and receives messages.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pnice/">Pnice</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Alters priority of the calling process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/prenice/">Prenice</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Adjusts priority of a specified process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/prusage/">Prusage</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Gets resource information about current process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psemaphore/">Psemaphore</a>&nbsp;&nbsp;</td>
+<td> Creates, uses or destroys a semaphore.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psetauid/">Psetauid</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sets user ID of a process at the start.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psetegid/">Psetegid</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sets effective group ID of a process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pseteuid/">Pseteuid</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sets effective user ID of a process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psetgid/">Psetgid</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Alters group ID of a process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psetgroups/">Psetgroups</a>&nbsp;&nbsp;</td>
+<td> Sets the supplementary group ids for the calling process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psetlimit/">Psetlimit</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Sets/gets limits of the system resources.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psetpgrp/">Psetpgrp</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sets/gets process group number of a process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psetpriority/">Psetpriority</a></td>
+<td> Sets the current priority value for a process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psetregid/">Psetregid</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Sets the real and/or effective group ID for the calling
+process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psetreuid/">Psetreuid</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Sets the real and/or effective user ID for the calling process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psetuid/">Psetuid</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Alters user ID of a process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psigaction/">Psigaction</a>&nbsp;&nbsp;</td>
+<td> Alters manner of signal handling.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psigblock/">Psigblock</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Alters signal mask.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psigintr/">Psigintr</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Assigns a signal to a particular exception vector.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psignal/">Psignal</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Alters manner of signal handling.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psigpause/">Psigpause</a>&nbsp;&nbsp;&nbsp;</td>
+<td> Sets a new signal mask and then suspends process until the
+arrival of a signal.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psigpending/">Psigpending</a>&nbsp;</td>
+<td> Checks which signals have been sent but not processed.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psigreturn/">Psigreturn</a>&nbsp;&nbsp;</td>
+<td> Prepares exit from a signal-handler.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psigsetmask/">Psigsetmask</a>&nbsp;</td>
+<td> Sets/replaces a signal mask.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/psysctl/">Psysctl</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Gets or sets system information.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pterm/">Pterm</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Terminates program and returns value to caller.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pterm0/">Pterm0</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Terminates program and returns 0 to caller.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/ptermres/">Ptermres</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Terminates program but leaves it in memory.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/ptrace/">Ptrace</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Process tracing and debugging.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pumask/">Pumask</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sets initial creation mask for files/directories.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pusrval/">Pusrval</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Sets/interrogates specific process information.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/reference/pvfork/">Pvfork</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Creates copy of the current process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pwait/">Pwait</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Tries to get the exit code of waiting or terminated child
+process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pwait3/">Pwait3</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Gets exit code of any waiting or terminated children of the
+calling process.
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/en/pwaitpid/">Pwaitpid</a>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td> Gets exit code information about one or more child processes.
+
+</td></tr>
+</tbody></table></div>
+
+<p>See also: <a href="/historical/en/memory-management/">Memory management</a> &nbsp; <a href="/historical/en/signals/">Signals</a> &nbsp; <a href="/historical/en/the-task-manager-of-magic/">Task-Manager</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

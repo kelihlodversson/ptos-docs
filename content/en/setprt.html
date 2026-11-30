@@ -1,0 +1,149 @@
+<!--
+{
+  "title": "Setprt",
+  "path": "xbios/drucker/setprt.ui",
+  "id": "Setprt",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/printer-functions/",
+      "label": "Printer functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-scrdmp/",
+      "label": "Bindings for Scrdmp"
+    },
+    {
+      "href": "/historical/en/bindings-for-setprt/",
+      "label": "Bindings for Setprt"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Printer functions",
+  "description": "Initialize the printer.",
+  "prototype": "int16_t Setprt( int16_t config );",
+  "operation": "Initialize the printer.",
+  "function": true,
+  "order": 856,
+  "parent": "printer-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-setprt/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 33,
+      "args": [
+        {
+          "width": "W",
+          "operand": "config"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/setprt.ui -->
+»Setprinter« - Initialize the printer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/setprt.ui -->
+33
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/setprt.ui -->
+The XBIOS routine Setprt sets or reads the current settings of
+the printer. The following bits can be specified in the parameter
+<i>config</i>:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Bit</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>Dot-matrix or daisywheel printer</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>Monochrome or colour</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>Epson, or Atari printer</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>NLQ or Draft print.</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>Centronics or RS-232 port.</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td>Continuous paper or single sheet.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>With <i>config</i> = -1 the current configuration will be
+returned. All further bits are reserved for future use.
+<br>&nbsp;
+<br><b>Note:</b> Unfortunately, the settings made by this function
+will be ignored by almost all parts of the operating system. So in
+one's own programs one ought to evaluate at least the choice of port
+as well as the type of paper.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/setprt.ui -->
+The function returns the old configuration.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/setprt.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/setprt.ui -->
+<a href="/historical/en/printer-functions/">Printer functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/setprt.ui -->
+<a href="/historical/en/bindings-for-setprt/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/setprt.ui -->
+<br>&nbsp;
+<pre>move.w    config,-(sp)  ; Offset 2
+move.w    #33,-(sp)     ; Offset 0
+trap      #14           ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #4,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

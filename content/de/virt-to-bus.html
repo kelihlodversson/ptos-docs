@@ -1,0 +1,161 @@
+<!--
+{
+  "title": "virt_to_bus",
+  "path": "xbios/pci_bios/virt_to_bus.ui",
+  "id": "virt_to_bus",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/pci-bios/",
+      "label": "PCI-BIOS"
+    },
+    {
+      "href": "/historical/de/bindings-fur-unhook-interrupt/",
+      "label": "Bindings für unhook_interrupt"
+    },
+    {
+      "href": "/historical/de/bindings-fur-virt-to-bus/",
+      "label": "Bindings für virt_to_bus"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "PCI-BIOS",
+  "description": "Convert virtual to PCI bus address",
+  "prototype": "int32_t virt_to_bus (int32_t handle, uint32_t address, uint32_t\n*pointer);",
+  "operation": "Convert virtual to PCI bus address",
+  "function": true,
+  "order": 1063,
+  "parent": "pci-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-virt-to-bus/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 339,
+      "args": [
+        {
+          "width": "L",
+          "operand": "handle"
+        },
+        {
+          "width": "L",
+          "operand": "address"
+        },
+        {
+          "width": "L",
+          "operand": "pointer"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_bus.ui -->
+»Virtual To Bus« - Convert virtual to PCI bus address
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_bus.ui -->
+339
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_bus.ui -->
+This function converts from virtual addresses (as the CPU uses
+them) to PCI bus addresses. This is necessary since the memory may be
+mapped non-linear by the PMMU even when not using virtual memory (it
+is on the MILAN).
+<br>&nbsp;
+<br>It is required that a resource (ie. a region of memory or IO
+space on a PCI card) is mapped contiguously, so that a simple offset
+can be used when copying to/from memory on a PCI card.
+<br>&nbsp;
+<br>This function might be limited to TOS or TOS-like
+operating systems. If an operating system uses a different memory
+layout, it may need to provide its own functions which drivers can
+use.
+<br>&nbsp;
+<br>When using this function, the driver does not need to care about
+DMA offsets at all.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">handle</td>
+<td> Device handle
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">address</td>
+<td> Address in virtual CPU space
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">pointer</td>
+<td> Pointer to mem-struct for results
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_bus.ui -->
+<a href="/historical/de/pci-bios-fehlercodes/">PCI-BIOS Fehlercodes</a>. If successful, mem-struct is filled as
+follows:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">uint32_t</td>
+<td> PCI bus address
+</td></tr>
+
+<tr><td class="historical-nowrap">uint32_t</td>
+<td> length of contiguous mapped area, 0 if no DMA is possible at
+this address
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_bus.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_bus.ui -->
+<a href="/historical/de/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_bus.ui -->
+<a href="/historical/de/bindings-fur-virt-to-bus/">Binding</a> &nbsp; <a href="/historical/de/bus-to-virt/">bus_to_virt</a> &nbsp; <a href="/historical/de/get-pagesize/">get_pagesize</a> &nbsp; <a href="/historical/de/phys-to-virt/">phys_to_virt</a> &nbsp;
+<a href="/historical/de/virt-to-phys/">virt_to_phys</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/virt_to_bus.ui -->
+<br>&nbsp;
+<pre>pea       pointer       ; Offset 10
+move.l    address,-(sp) ; Offset 6
+move.l    handle,-(sp)  ; Offset 2
+move.w    #339,-(sp)    ; Offset 0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       14(sp),sp     ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

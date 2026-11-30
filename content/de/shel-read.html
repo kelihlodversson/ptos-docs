@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "shel_read",
+  "path": "gem/aes/shel_/shel_read.ui",
+  "id": "shel_read",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/shellfunktionen/",
+      "label": "Shellfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-shel-rdef/",
+      "label": "Bindings für shel_rdef"
+    },
+    {
+      "href": "/historical/de/bindings-fur-shel-read/",
+      "label": "Bindings für shel_read"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Shellfunktionen",
+  "description": "liest die Kommandozeilen-Parameter der Applikation.",
+  "prototype": "int16_t shel_read ( int8_t *sh_rpcmd, int8_t *sh_rptail );",
+  "operation": "liest die Kommandozeilen-Parameter der\nApplikation.",
+  "function": true,
+  "order": 3076,
+  "parent": "shellfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-shel-read/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_read.ui -->
+»Shell read« - liest die Kommandozeilen-Parameter der
+Applikation.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_read.ui -->
+120
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_read.ui -->
+Die Funktion ermittelt den Namen und die Kommandozeile, mit der
+eine Applikation gestartet wurde. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">sh_rpcmd</td>
+<td> vollständiger Pfadname mit Programmname
+</td></tr>
+
+<tr><td class="historical-nowrap">sh_rptail</td>
+<td> Kommandozeile (gemäß <a href="/historical/de/pexec/">Pexec</a>, also nullterminiert und mit
+Längenangaben im ersten Byte)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Die Funktion arbeitet nur dann korrekt, wenn
+die Applikation per <a href="/historical/de/shel-write/">shel_write</a> gestartet worden ist. Daher sollte man
+im Zweifelsfall auf die Werte der Basepage zurückgreifen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_read.ui -->
+Ein Fehler ist nur dann aufgetreten, wenn als Ergebnis 0
+zurückgegeben wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_read.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_read.ui -->
+<a href="/historical/de/shellfunktionen/">Shell-Kommunikation</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_read.ui -->
+<a href="/historical/de/bindings-fur-shel-read/">Binding</a> &nbsp; <a href="/historical/de/shel-write/">shel_write</a> &nbsp; <a href="/historical/de/pexec/">Pexec</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_read.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/shel-read/">shel_read</a> (int8_t *sh_rpcmd, int8_t *sh_rptail)
+{
+   addr_in[0] = sh_rpcmd;
+   addr_in[1] = sh_rptail;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(120) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

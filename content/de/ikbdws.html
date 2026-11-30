@@ -1,0 +1,128 @@
+<!--
+{
+  "title": "Ikbdws",
+  "path": "xbios/intrface/ikbdws.ui",
+  "id": "Ikbdws",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/schnittstellenprogrammierung/",
+      "label": "Schnittstellenprogrammierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-giaccess/",
+      "label": "Bindings für Giaccess"
+    },
+    {
+      "href": "/historical/de/bindings-fur-ikbdws/",
+      "label": "Bindings für Ikbdws"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Schnittstellenprogrammierung",
+  "description": "programmiert den Tastatur-Chip.",
+  "prototype": "void Ikbdws( int16_t count, const int8_t *ptr );",
+  "operation": "programmiert den Tastatur-Chip.",
+  "function": true,
+  "order": 1094,
+  "parent": "schnittstellenprogrammierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-ikbdws/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 25,
+      "args": [
+        {
+          "width": "W",
+          "operand": "count"
+        },
+        {
+          "width": "L",
+          "operand": "ptr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+»write string to keyboard« - programmiert den Tastatur-Chip.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+25
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine Ikbdws übergibt einen String an die
+intelligente Tastatur. Es gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>count</td>
+  <td>Anzahl der auszugebenden Bytes - 1</td>
+</tr>
+<tr>
+  <td>ptr</td>
+  <td>Zeiger auf die Bytes im Speicher</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+Alle TOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+<a href="/historical/de/schnittstellenprogrammierung/">Schnittstellenprogrammierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+<a href="/historical/de/bindings-fur-ikbdws/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+<br>&nbsp;
+<pre>pea       ptr          ; Offset 4
+move.w    count,-(sp)  ; Offset 2
+move.w    #25,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #8,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

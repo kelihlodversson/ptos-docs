@@ -1,0 +1,135 @@
+<!--
+{
+  "title": "Metaopen",
+  "path": "xbios/laufwerk/metaopen.ui",
+  "id": "Metaopen",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/drive-functions/",
+      "label": "Drive functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-metaioctl/",
+      "label": "Bindings for Metaioctl"
+    },
+    {
+      "href": "/historical/en/bindings-for-metaopen/",
+      "label": "Bindings for Metaopen"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Drive functions",
+  "description": "Initialize a MetaDOS device.",
+  "prototype": "int32_t Metaopen( int16_t drive, META_DRVINFO *buffer );",
+  "operation": "Initialize a MetaDOS device.",
+  "function": true,
+  "order": 965,
+  "parent": "drive-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-metaopen/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 49,
+      "args": [
+        {
+          "width": "W",
+          "operand": "drive"
+        },
+        {
+          "width": "L",
+          "operand": "buffer"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaopen.ui -->
+»Metaopen« - Initialize a <a href="/historical/en/metados/">MetaDOS</a> device.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaopen.ui -->
+49
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaopen.ui -->
+The function initializes a <a href="/historical/en/metados/">MetaDOS</a> device. The following
+applies:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">drive</td>
+<td> Desired drive
+</td></tr>
+
+<tr><td class="historical-nowrap">buffer</td>
+<td> Pointer for receiving the name of the driver
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> If the driver name starts with 'CD', one may
+assume that this is a CD-ROM driver.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaopen.ui -->
+The function returns the value 0 if all was OK, or a negative
+error number.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaopen.ui -->
+This function is only available when <a href="/historical/en/metados/">MetaDOS</a> has been installed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaopen.ui -->
+<a href="/historical/en/drive-functions/">Drive functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaopen.ui -->
+<a href="/historical/en/bindings-for-metaopen/">Binding</a> &nbsp; <a href="/historical/en/metaclose/">Metaclose</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaopen.ui -->
+<br>&nbsp;
+<pre>pea       buffer       ; Offset 4
+move.w    drive,-(sp)  ; Offset 2
+move.w    #49,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

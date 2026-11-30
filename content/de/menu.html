@@ -1,0 +1,54 @@
+<!--
+{
+  "title": "MENU",
+  "path": "gem/aes/structures/menu.ui",
+  "id": "MENU",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/aes-strukturen/",
+      "label": "AES-Strukturen"
+    },
+    {
+      "href": "/historical/de/media-type/",
+      "label": "MEDIA_TYPE"
+    },
+    {
+      "href": "/historical/de/mform/",
+      "label": "MFORM"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES-Strukturen",
+  "description": "MENU",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3159,
+  "parent": "aes-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/menu.ui -->
+<pre>typedef struct
+{
+    <a href="/historical/de/object/">OBJECT</a>  *mn_tree;    /* Adresse des Menü-Objektbaumes  */
+    int16_t mn_menu;     /* <a href="/historical/de/index/">Index</a> des Parent-Objektes      */
+    int16_t mn_item;     /* Anfangs-Menüeintrag (bestimmt  */
+                         /* die Position des Menüs         */
+    int16_t mn_scroll;   /* 0 = nicht scrollen             */
+                         /* &gt;0 = scrollen (ohne scrollbar) */
+                         /* -1 = scrollen (mit scrollbar)  */
+                         /*     (<a href="/historical/de/aes/">AES</a> &gt;= 4.1)               */
+    int16_t mn_keystate; /* Tastaturstatus (Shift, Control */
+                         /* bzw. Alternate)                */
+} MENU;
+</pre>
+<p>Querverweis: <a href="/historical/de/aes/">AES</a> &nbsp; <a href="/historical/de/menu-attach/">menu_attach</a> &nbsp; <a href="/historical/de/menu-popup/">menu_popup</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

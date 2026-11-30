@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "fast_read_mem_word",
+  "path": "xbios/pci_bios/fast_read_mem_word.ui",
+  "id": "fast_read_mem_word",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/pci-bios/",
+      "label": "PCI-BIOS"
+    },
+    {
+      "href": "/historical/en/bindings-for-fast-read-mem-longword/",
+      "label": "Bindings for fast_read_mem_longword"
+    },
+    {
+      "href": "/historical/en/bindings-for-fast-read-mem-word/",
+      "label": "Bindings for fast_read_mem_word"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "PCI-BIOS",
+  "description": "»Read memory word fast«",
+  "prototype": "uint16_t fast_read_mem_word (int32_t handle, uint32_t offset);",
+  "operation": "»Read memory word fast«",
+  "function": true,
+  "order": 1017,
+  "parent": "pci-bios",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fast-read-mem-word/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 323,
+      "args": [
+        {
+          "width": "L",
+          "operand": "handle"
+        },
+        {
+          "width": "L",
+          "operand": "offset"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_mem_word.ui -->
+»Read memory word fast«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_mem_word.ui -->
+323
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_mem_word.ui -->
+This function is alternative for the normal memory read
+function. It returns the read value in D0 and returns no error code,
+which makes it easier to use in C.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>handle</i></td>
+<td> Device handle
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>offset</i></td>
+<td> Address to access (in PCI memory address space)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_mem_word.ui -->
+Read data.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_mem_word.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_mem_word.ui -->
+<a href="/historical/en/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_mem_word.ui -->
+<a href="/historical/en/bindings-for-fast-read-mem-word/">Binding</a> &nbsp; <a href="/historical/en/read-mem-byte/">read_mem_byte</a> &nbsp; <a href="/historical/en/fast-read-mem-byte/">fast_read_mem_byte</a> &nbsp; <a href="/historical/en/read-mem-word/">read_mem_word</a> &nbsp;
+<a href="/historical/en/read-mem-longword/">read_mem_longword</a> &nbsp; <a href="/historical/en/fast-read-mem-longword/">fast_read_mem_longword</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_mem_word.ui -->
+<br>&nbsp;
+<pre>move.l    offset,-(sp)  ; Offset 6
+move.l    handle,-(sp)  ; Offset 2
+move.w    #323,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       10(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

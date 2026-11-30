@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "OLGA_UPDATED",
+  "path": "protokol/olga/olga_de.ui",
+  "id": "OLGA_UPDATED",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/olga-protokoll/",
+      "label": "OLGA-Protokoll"
+    },
+    {
+      "href": "/historical/de/ols-name/",
+      "label": "OLS_NAME"
+    },
+    {
+      "href": "/historical/de/olga-unlink/",
+      "label": "OLGA_UNLINK"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "OLGA-Protokoll",
+  "description": "Server hat eine Datei verändert.",
+  "prototype": "",
+  "operation": "Server hat eine Datei verändert.",
+  "function": true,
+  "order": 3594,
+  "parent": "olga-protokoll"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+»OLGA_UPDATED« - Server hat eine Datei verändert.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+0x123f
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+Diese Nachricht erhält der Client vom Manager, wenn der Server
+eine Datei, auf die ein Link gesetzt ist, verän- dert hat.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>Word 0</td>
+  <td>Nachrichtennummer (0x123f)</td>
+</tr>
+<tr>
+  <td>Word 1</td>
+  <td>AES-Kennung des eigenen Programms</td>
+</tr>
+<tr>
+  <td>Word 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 3+4</td>
+  <td>Zeiger auf absoluten Dateinamen</td>
+</tr>
+<tr>
+  <td>Word 5</td>
+  <td>0 oder eine <a href="/historical/de/index/">Index</a>-Nummer, falls eine</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td><a href="/historical/de/olga-info-dateiformat/">Info-Datei</a> angefordert werden kann</td>
+</tr>
+<tr>
+  <td>Word 6</td>
+  <td>AES-Kennung des Servers</td>
+</tr>
+<tr>
+  <td>Word 7</td>
+  <td>Gruppenkennung des Dokumentes</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Wenn der Client diese Nachricht empfängt,
+sollte er also das zugehörige Dokument neu anzeigen. Der Zeiger ist
+übrigens solange gültig, wie der Link besteht.
+<br>&nbsp;
+<br>Die Kennung des Servers (Word 6) ist garantiert gesetzt, falls
+Word 5 einen Wert ungleich 0 besitzt. An diese ID (d.h. <i>direkt</i>
+an den Server) kann dann eine <a href="/historical/de/olga-getinfo/">OLGA_GETINFO</a> Nachricht geschickt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+<a href="/historical/de/olga-client/">OLGA-Client</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+<a href="/historical/de/olga-closedoc/">OLGA_CLOSEDOC</a> &nbsp; <a href="/historical/de/olga-getinfo/">OLGA_GETINFO</a> &nbsp; <a href="/historical/de/olga-link/">OLGA_LINK</a> &nbsp; <a href="/historical/de/olga-linkbroken/">OLGA_LINKBROKEN</a> &nbsp;
+<a href="/historical/de/olga-linkrenamed/">OLGA_LINKRENAMED</a> &nbsp; <a href="/historical/de/olga-opendoc/">OLGA_OPENDOC</a> &nbsp; <a href="/historical/de/olga-renamelink/">OLGA_RENAMELINK</a> &nbsp; <a href="/historical/de/olga-start/">OLGA_START</a> &nbsp;
+<a href="/historical/de/olga-unlink/">OLGA_UNLINK</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

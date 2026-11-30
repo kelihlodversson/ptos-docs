@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "Bindings for objc_wchange",
+  "path": "gem/aes/objc_/objc_wchange.ui",
+  "id": "Bindings_20for_20objc_wchange",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/objc-wchange/",
+      "label": "objc_wchange"
+    },
+    {
+      "href": "/historical/en/objc-wchange/",
+      "label": "objc_wchange"
+    },
+    {
+      "href": "/historical/en/objc-wdraw/",
+      "label": "objc_wdraw"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "objc_wchange",
+  "description": "Bindings for objc_wchange",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3013,
+  "parent": "objc-wchange"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/historical/en/objc-wchange/">objc_wchange</a> ( <a href="/historical/en/object/">OBJECT</a> *ob_ctree, int16_t ob_cobject,
+int16_t ob_cnewstate, <a href="/historical/en/grect/">GRECT</a> *clip, int16_t whandle );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>void <a href="/historical/en/objc-wchange/">objc_wchange</a> (<a href="/historical/en/object/">OBJECT</a> *ob_ctree, int16_t ob_cobject,
+                   int16_t ob_cnewstate, <a href="/historical/en/grect/">GRECT</a> *clip,
+                   int16_t whandle)
+{
+   int_in[0]  = ob_cobject;
+   int_in[1]  = ob_cnewstate;
+   int_in[2]  = whandle;
+
+   addr_in[0] = ob_ctree;
+   addr_in[1] = clip;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(61);
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>61    # Function opcode</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>3     # Entry in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>0     # Entry in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>2     # Entry in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>0     # Entry in addr_out</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>ob_cobject</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1]</td>
+  <td>ob_cnewstate</td>
+</tr>
+<tr>
+  <td>int_in+4</td>
+  <td>int_in[2]</td>
+  <td>whandle</td>
+</tr>
+<tr>
+  <td>addr_in</td>
+  <td>addr_in[0]</td>
+  <td>ob_ctree</td>
+</tr>
+<tr>
+  <td>addr_in+4</td>
+  <td>addr_in[1]</td>
+  <td>clip</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,79 @@
+<!--
+{
+  "title": "Seekrate for all TOS versions",
+  "path": "xbios/laufwerk/floprate.ui",
+  "id": "Seekrate_20for_20all_20TOS_20versions",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/floprate/",
+      "label": "Floprate"
+    },
+    {
+      "href": "/historical/en/bindings-for-floprate/",
+      "label": "Bindings for Floprate"
+    },
+    {
+      "href": "/historical/en/floprd/",
+      "label": "Floprd"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Floprate",
+  "description": "Seekrate for all TOS versions",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 948,
+  "parent": "floprate"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/floprate.ui -->
+<pre>/* Portable setting of the floppy seek rate for all <a href="/historical/en/tos/">TOS</a> versions
+   (except RAM-<a href="/historical/en/tos/">TOS</a> 1.00).
+   Parameters: As for the <a href="/historical/en/xbios/">XBIOS</a> function "<a href="/historical/en/floprate/">Floprate</a>" */
+
+int16_t SeekRate ( int16_t devno, int16_t newrate )
+{
+  int32_t stack;
+  int16_t version;
+  <a href="/historical/en/osheader/">OSHEADER</a> *sys;
+
+  /* Get pointer to OS-header */
+  stack = <a href="/historical/en/super/">Super</a> (0L);
+  sys = *((<a href="/historical/en/osheader/">OSHEADER</a> **) 0x4f2);
+  version = sys-&gt;os_version;
+  <a href="/historical/en/super/">Super</a> ((void *)stack);
+
+  /* With newer <a href="/historical/en/tos/">TOS</a> simply call "<a href="/historical/en/floprate/">Floprate</a>"  */
+  if ( version &gt;= 0x0104 )
+    return <a href="/historical/en/floprate/">Floprate</a> ( devno, newrate );
+  else
+  {
+    /* otherwise calculate pointer to internal <a href="/historical/en/gemdos/">GEMDOS</a> variables */
+    int16_t *sk, merk;
+
+    if ( version == 0x0102 )
+      sk = (int16_t *) 0x0a4e;
+    else
+      sk = (int16_t *) 0x0a08;
+
+    /* Drive B: 2 int16_t follows */
+    if ( devno ) sk = &amp;(sk[2]);
+
+    merk = *sk;
+    /* enter value only if not -1 */
+    if ( newrate != -1 ) *sk = newrate;
+
+    /* always return old value */
+    return merk;
+  }
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "MultiMon",
+  "path": "xbios/centscrn/multimon.ui",
+  "id": "MultiMon",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/centscreen-xbios-extension/",
+      "label": "CENTScreen XBIOS extension"
+    },
+    {
+      "href": "/historical/en/centscreen-xbios-extension/",
+      "label": "CENTScreen XBIOS extension"
+    },
+    {
+      "href": "/historical/en/bindings-for-multimon/",
+      "label": "Bindings for MultiMon"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "CENTScreen XBIOS extension",
+  "description": "Multisynchro mode",
+  "prototype": "int16_t MultiMon( int16_t Cmd );",
+  "operation": "Multisynchro mode",
+  "function": true,
+  "order": 771,
+  "parent": "centscreen-xbios-extension",
+  "bindings": {
+    "href": "/historical/en/bindings-for-multimon/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/multimon.ui -->
+»MultiMon« - Multisynchro mode
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/multimon.ui -->
+82
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/multimon.ui -->
+You can authorise the switch between RGB and VGA.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">Cmd</td>
+  <td>Description</td>
+</tr>
+<tr>
+  <td class="historical-align-right">0</td>
+  <td>Forbid the switch.</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&gt;0</td>
+  <td>Authorize the switch.</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-1</td>
+  <td>The current mode.</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/multimon.ui -->
+The old mode.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/multimon.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/multimon.ui -->
+<a href="/historical/en/centscreen-xbios-extension/">CENTScreen XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/multimon.ui -->
+<a href="/historical/en/bindings-for-multimon/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/multimon.ui -->
+<br>&nbsp;
+<pre>move.w    #Cmd,-(sp)  ; Offset 2
+move.w    #82,-(sp)   ; Offset 0
+trap      #14         ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #4,sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

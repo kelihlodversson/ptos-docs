@@ -1,0 +1,137 @@
+<!--
+{
+  "title": "fnts_get_info",
+  "path": "gem/aes/fnts_/fnts_get_info.ui",
+  "id": "fnts_get_info",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/zeichensatzauswahl/",
+      "label": "Zeichensatzauswahl"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fnts-evnt/",
+      "label": "Bindings für fnts_evnt"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fnts-get-info/",
+      "label": "Bindings für fnts_get_info"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Zeichensatzauswahl",
+  "description": "Informationen über einen Zeichensatz ermitteln.",
+  "prototype": "int16_t fnts_get_info ( FNT_DIALOG *fnt_dialog, int32_t id,\nint16_t *mono, int16_t *outline );",
+  "operation": "Informationen über einen\nZeichensatz ermitteln.",
+  "function": true,
+  "order": 3108,
+  "parent": "zeichensatzauswahl",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-fnts-get-info/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_info.ui -->
+»Font Selector - Get Font Info« - Informationen über einen
+Zeichensatz ermitteln.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_info.ui -->
+184 (Unterfunktion 3)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_info.ui -->
+Die Funktion ermittelt Informationen über einen Zeichensatz.
+Es gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td><i>fnt_dialog</i></td>
+  <td>Zeiger auf Verwaltungsstruktur</td>
+</tr>
+<tr>
+  <td><i>id</i></td>
+  <td>ID des Zeichensatzes</td>
+</tr>
+<tr>
+  <td><i>mono</i></td>
+  <td>Flag für Monospaced (Äquidistanz)</td>
+</tr>
+<tr>
+  <td><i>outline</i></td>
+  <td>Flag für Vektorfont</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Die Funktion ermittelt ob der angegebene Font
+ein äquidistanter oder ein Vektorzeichensatz ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_info.ui -->
+Die Funktion liefert die Nummer des Zeichensatzes (oder im
+Fehlerfall den Wert 0) zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_info.ui -->
+Das Vorhandensein dieser Funktion kann per <a href="/historical/de/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a> (Opcode 7)
+festgestellt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_info.ui -->
+<a href="/historical/de/zeichensatzauswahl/">Zeichensatzauswahl</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_info.ui -->
+<a href="/historical/de/bindings-fur-fnts-get-info/">Binding</a> &nbsp; <a href="/historical/de/fnts-get-name/">fnts_get_name</a> &nbsp; <a href="/historical/de/fnts-get-style/">fnts_get_style</a> &nbsp; <a href="/historical/de/xfsl-schnittstelle/">xFSL-Schnittstelle</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_info.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/fnts-get-info/">fnts_get_info</a> ( <a href="/historical/de/fnt-dialog/">FNT_DIALOG</a> *fnt_dialog, int32_t id,
+                        int16_t *mono, int16_t *outline )
+{
+   addr_in[0] = fnt_dialog;
+
+   int_in[0]    = 3;
+   int_in[1..2] = id;
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (184);
+
+   *mono    = int_out[1];
+   *outline = int_out[2];
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

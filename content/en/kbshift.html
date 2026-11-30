@@ -1,0 +1,125 @@
+<!--
+{
+  "title": "Kbshift",
+  "path": "bios/function/kbshift.u",
+  "id": "Kbshift",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/about-the-bios/",
+      "label": "About the BIOS"
+    },
+    {
+      "href": "/historical/en/bindings-for-getmpb/",
+      "label": "Bindings for Getmpb"
+    },
+    {
+      "href": "/historical/en/bindings-for-kbshift/",
+      "label": "Bindings for Kbshift"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "About the BIOS",
+  "description": "Keyboard shift status of the 'special' keys.",
+  "prototype": "int32_t Kbshift ( int16_t mode );",
+  "operation": "Keyboard shift status of the 'special' keys.",
+  "function": true,
+  "order": 29,
+  "parent": "about-the-bios"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/kbshift.u -->
+Keyboard shift status of the 'special' keys.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/kbshift.u -->
+11
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/kbshift.u -->
+The BIOS routine Kbshift establishes or alters the current
+state of the keyboard 'special' keys. If <i>mode</i> is negative,
+then only the state is established. If <i>mode</i> is 0 or greater
+than 0, then the corresponding status will be set.
+<br>The individual bits are defined as follows:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Bit</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>Right shift key</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>Left shift key</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>Control key</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>ALT key</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>Caps-lock</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td>Right mouse button</td>
+</tr>
+<tr>
+  <td class="historical-align-center">6</td>
+  <td>Left mouse button</td>
+</tr>
+<tr>
+  <td class="historical-align-center">7</td>
+  <td>Alt Gr since TOS 4.06 (Milan)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> The function simply inquires an internal system
+variable of the BIOS, whose address can be calculated via <a href="/historical/en/the-system-variables/#UDO__sysbase">_sysbase</a>
+if required.
+<br>For TOS 1.0 this system variable is at address 0xE1B.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/kbshift.u -->
+The function returns the set keyboard status.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/kbshift.u -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/kbshift.u -->
+<a href="/historical/en/bindings-for-kbshift/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

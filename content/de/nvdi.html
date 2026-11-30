@@ -1,0 +1,67 @@
+<!--
+{
+  "title": "NVDI",
+  "path": "gem/vdi/vdi.u",
+  "id": "NVDI",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/grundlagen-des-vdi/",
+      "label": "Grundlagen des VDI"
+    },
+    {
+      "href": "/historical/de/metafile-version/",
+      "label": "Metafile-Version"
+    },
+    {
+      "href": "/historical/de/is-eddi/",
+      "label": "is_EdDI"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Grundlagen des VDI",
+  "description": "NVDI",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1873,
+  "parent": "grundlagen-des-vdi"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi.u -->
+<a id="NVDIMac"></a>
+<p>NVDI (NewVDI) ist ein von den <i>Behne-Brüdern</i>
+entwickeltes <a href="/historical/de/vdi/">VDI</a>, welches das Original des Atari vollständig ersetzt.
+Dabei besticht neben der sehr hohen Geschwindigkeit vor allem die
+Möglichkeit, Vektorzeichensätze der Formate Speedo und TrueType (mit
+einem speziellen Modul auch Type-1) verwenden zu können. NVDI liegt
+auch in einer speziellen <i>Macintosh-Version</i> vor (NVDIMac), und
+ermöglicht es jedem Programm das über GDOS ausgeben kann (in
+Verbindung mit <a href="/historical/de/magic/">MagiC</a> Mac), seine Ausgaben auch auf Apple-Druckern und
+im <a href="/historical/de/netzwerk/">Netzwerk</a> tätigen zu können.
+</p>
+<p>Um herauszufinden, welche NVDI-Version man vor sich hat und
+welchen Funktionsumfang sie hat, muß der Cookie NVDI gesucht werden,
+der die Versionsnummer im BCD-Format enthält (z.B. 0x0410 für
+Version 4.10).
+</p>
+<a id="EdDI"></a>
+<p>Wer die Offscreen-Bitmaps nutzen möchte, sollte nach dem <a href="/historical/de/cookie-eddi/">'EdDI'-Cookie</a>
+suchen (z.B. per <a href="/historical/de/is-eddi/">is_EdDI</a>()). Das auf die Kennung folgende Langwort ist
+die Adresse eines Dispatchers, der mit der Funktionsnummer in Register
+d0.w aufgerufen wird. Für den Aufruf gelten die Pure C-Konventionen,
+d.h. Register d0-d2/a0-a1 und der Stack werden zur Parameterübergabe
+benutzt, d0-d2/a0-a1 können verändert werden. Die Funktion 0 liefert
+die EdDI-Versionsnummer im BCD-Format (z.B. 0x0110 für Version 1.10).
+</p>
+<p>Querverweis:
+<br><a href="/historical/de/off-screen-bitmaps/">Off-Screen-Bitmaps</a> &nbsp; <a href="/historical/de/v-opnbm/">v_opnbm</a> &nbsp; <a href="/historical/de/v-clsbm/">v_clsbm</a> &nbsp; <a href="/historical/de/grundlagen-des-vdi/">Grundlagen des VDI</a> &nbsp;
+<a href="/historical/de/vq-scrninfo/">vq_scrninfo</a> &nbsp; <a href="/historical/de/gem/">GEM</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

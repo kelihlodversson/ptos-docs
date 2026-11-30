@@ -1,0 +1,152 @@
+<!--
+{
+  "title": "menu_click",
+  "path": "gem/aes/menu_/menu_click.ui",
+  "id": "menu_click",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/menufunktionen/",
+      "label": "Menüfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-menu-bar/",
+      "label": "Bindings für menu_bar"
+    },
+    {
+      "href": "/historical/de/bindings-fur-menu-click/",
+      "label": "Bindings für menu_click"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Menüfunktionen",
+  "description": "Art der Menüsteuerung setzen bzw. erfragen",
+  "prototype": "int16_t menu_click ( int16_t click, int16_t setit );",
+  "operation": "Art der Menüsteuerung setzen bzw. erfragen",
+  "function": true,
+  "order": 2974,
+  "parent": "menufunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-menu-click/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_click.ui -->
+»Menu click« - Art der Menüsteuerung setzen bzw. erfragen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_click.ui -->
+37
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_click.ui -->
+Mit Hilfe dieser Funktion ist es möglich die Behandlung der
+Drop-Down-Menüs auf die vom <i>Macintosh</i> bekannten
+Pull-Down-Menüs umzustellen. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">click</td>
+<td>
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>Dropdown</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>Pulldown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">setit</td>
+<td>
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>Menüsteuerung abfragen</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>Menüsteuerung setzen</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_click.ui -->
+Die Funktion liefert die eingestellte Menüsteuerung zurück (0
+= Dropdown, 1 = Pulldown).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_click.ui -->
+Auf dem PC steht diese Funktion erst ab <a href="/historical/de/gem/">GEM</a>/3 und KAOS 1.4.2
+und <a href="/historical/de/magic/">MagiC</a> zur Verfügung; auf dem Atari sollte das Vorhandensein per
+<a href="/historical/de/appl-getinfo/#UDO__25apgi_5">appl_getinfo</a> (Opcode 5) ermittelt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_click.ui -->
+<a href="/historical/de/menufunktionen/">Menüs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_click.ui -->
+<a href="/historical/de/bindings-fur-menu-click/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_click.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/menu-click/">menu_click</a> (int16_t click, int16_t setit)
+{
+   int_in[0] = click;
+   int_in[1] = setit;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(37) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

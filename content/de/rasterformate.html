@@ -1,0 +1,403 @@
+<!--
+{
+  "title": "Rasterformate",
+  "path": "gem/vdi/vdi.u",
+  "id": "Rasterformate",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/grundlagen-des-vdi/",
+      "label": "Grundlagen des VDI"
+    },
+    {
+      "href": "/historical/de/das-out-dateiformat/",
+      "label": "Das OUT-Dateiformat"
+    },
+    {
+      "href": "/historical/de/speedogdos/",
+      "label": "SpeedoGDOS"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Grundlagen des VDI",
+  "description": "Rasterformate",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1877,
+  "parent": "grundlagen-des-vdi"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi.u -->
+<p>Bei der Arbeit mit Bildschirmen spielen die <a href="/historical/de/rasterfunktionen/">Rasterfunktionen</a>
+eine besondere Rolle; sie sind für all das zuständig, was mit der
+Bewegung oder Veränderung von Bildschirmausschnitten zu tun hat.
+Beispiel: Scrolling innerhalb eines Dokumentes oder das Darstellen von
+Icons.
+</p>
+<p>Die <a href="/historical/de/rasterfunktionen/">Rasterfunktionen</a> können ihre Aufgabe natürlich nur dann
+effizient ausführen, wenn als interne Darstellung das gleiche Format
+verwendet wird, wie es auch im Bildspeicher benutzt wird; anderenfalls
+müßten die Daten bei jedem einzelnen Aufruf einer Rasterfunktion
+konvertiert werden. Naturgemäß ist jedoch der interne Aufbau des
+Bildspeichers von der Hardware des benutzten Grafiksystems abhängig -
+mal davon abgesehen, daß der Bildspeicher gar nicht unbedingt direkt
+für den Prozessor zugänglich sein muß.
+</p>
+<p>Die Anzahl der pro Pixel benötigten Bits hängt natürlich von
+der Anzahl der gleichzeitig darstellbaren Farben ab; für monochrome
+Pixel reicht 1 Bit, bei 16 Farben sind schon vier Bits notwendig.
+Abhängig von der verwendeten <a href="/historical/de/cookie-vdo/#Videohardware">Videohardware</a> können diese Bits
+natürlich völlig verschieden angeordnet sein; daher verwundert es
+nicht, daß für diesen Zweck verschiedene Formate zur Verfügung
+stehen:
+</p>
+<a id="Bildformat_2C_20pixelorientiertes"></a>
+<a id="pixelorientiertes_20Bildformat"></a>
+<p><b>pixelorientiertes Format:</b> In diesem Fall werden alle zu
+einem Pixel gehörenden Bits zusammen in ein oder mehrere Bytes
+kodiert. In einem System mit 16 Farben würden also jeweils zwei Pixel
+gemeinsam in einem Byte abgespeichert; bei 256 Farben nimmt jeder
+Pixel ein Byte ein.
+</p>
+<a id="Bildformat_2C_20planeorientiertes"></a>
+<a id="planeorientiertes_20Bildformat"></a>
+<p><b>planeorientiertes Format:</b> In diesem Fall betrachtet man
+den Bildspeicher als eine Sammlung monochromer (d.h. einfarbiger)
+Bildebenen (Planes). Um zu einem Pixel die Farbe zu ermitteln,
+kombiniert man die zuständigen Bits aus den einzelnen Ebenen zu einem
+Farbwert. Damit ist natürlich noch nichts darüber ausgesagt, wie die
+einzelnen Ebenen im Bildspeicher angeordnet sind. Eine einfache (und
+im PC-Bereich durchaus übliche) Lösung ist es, eine Plane nach der
+anderen hintereinander im Bildspeicher abzulegen.
+</p>
+<p>Um nicht auf ein bestimmtes, Hardware-abhängiges Format
+angewiesen zu sein, unterscheidet das <a href="/historical/de/vdi/">VDI</a> zwischen dem
+<i>geräteabhängigen Format</i> (welches eben von der Hardware
+abhängt), und dem sogenannten Standardformat. Das Standardformat ist
+für alle VDI-Systeme gleich, und kann daher immer dann benutzt
+werden, wenn Rastergrafiken von außen in das System eingebracht
+werden sollen (Beispiel: Darstellung von Icons in einer
+Resource-Datei). Zur Umwandlung zwischen beiden Formaten steht die
+Funktion <a href="/historical/de/vr-trnfm/">vr_trnfm</a> zur Verfügung.
+</p>
+<a id="Standardformat_20des_20VDI"></a>
+<a id="VDI_2C_20Standardformat_20des"></a>
+<a id="Ger_C3_A4teunabh_C3_A4ngiges_20Format"></a>
+<a id="Format_2C_20ger_C3_A4teunabh_C3_A4ngiges"></a>
+<p><b>Das VDI-Standardformat ist wie folgt definiert:</b>
+</p>
+<ul>
+<li><p> das Format ist planeorientiert. Jede Bildebene belegt ein
+zusammenhängendes Stück Speicher, und besitzt die gleiche Anzahl von
+Bildpunkten.
+<br>&nbsp;
+</p></li>
+<li><p> das höchste Bit eines 16-Bit Wortes steht für den am
+weitesten links stehenden Pixel.
+<br>&nbsp;
+</p></li>
+<li><p> aufeinanderfolgende Worte im Bildspeicher bilden die einzelnen
+Zeilen. Das erste Wort einer solchen Zeile liegt am linken Bildrand;
+die erste Zeile der Plane kodiert die oberste Pixelzeile.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Die folgende Abbildung zeigt ein Beispiel für das
+geräteunabhängige Standardformat mit 3 Farbebenen (Planes):
+</p>
+<p><img src="/source/tos.hyp/bilder/gif/raster.gif" alt="raster" loading="lazy" width="514" height="383"></p>
+<p><b>Achtung:</b> In den monochromen Grafikmodi von ST und TT
+entspricht das geräteabhängige Format <i>zufällig (!)</i> dem
+geräteunabhängigen d.h. dem Standardformat. Das heißt natürlich
+nicht, daß man deshalb auf den Einsatz der Funktion <a href="/historical/de/vr-trnfm/">vr_trnfm</a>
+verzichten darf. Da man über das geräteabhängige Format im
+Normalfall keine Informationen besitzt, verbietet sich schon aus
+diesem Grund jede direkte Manipulation am Bildspeicher.
+</p>
+<a id="Color-Lookup-Table"></a>
+<a id="Lookup-Table"></a>
+<p><a href="/historical/de/das-vdi/">Das VDI</a> arbeitet prinzipiell Farbregister-orientiert
+(Color-Lookup-Table). Es geht also davon aus, daß es eine Maximalzahl
+von gleichzeitig darstellbaren Farben gibt, und daß man diesen
+Farbregistern bestimmte (relativ frei wählbare) Farbtöne zuordnen
+kann. Da diese Eigenschaft jedoch keinesfalls selbstverständlich ist,
+kann sie per <a href="/historical/de/vq-extnd/">vq_extnd</a> erfragt werden. Im folgenden zwei Beispiele für
+Grafikmodi <i>ohne</i> Color-Lookup-Table:
+</p>
+<ul>
+<li><p> Der TT-Grafikmodus 'TT-Hoch': es gibt nur zwei Farbregister und
+zwei Farbtöne (Schwarz und Weiß), die auch nicht vertauscht werden
+können.
+<br>&nbsp;
+</p></li>
+<li><p> Bei True-Color Grafikkarten wie der Crazy-Dots-II können
+'beliebig' viele Farben gleichzeitig dargestellt werden. Normalerweise
+werden 24 Bits pro Pixel benutzt, so daß etwa 16 Millionen Farben zur
+Verfügung stehen. Bei einer derartigen Anzahl von Farbnummern hat
+sich die Idee von Farbregistern erledigt: die Anzahl der prinzipiell
+gleichzeitig darstellbaren Farbtöne übersteigt die typische Zahl von
+Bildpunkten bei weitem.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<a id="Pixelwert_20und_20VDI-Farbnummer"></a>
+<a id="VDI-Farbnummer_20und_20Pixelwert"></a>
+<a id="Farbnummer_20und_20Pixelwert_2C_20VDI-"></a>
+<p><b>Bleibt die Frage auf welche Weise die Pixelwerte im
+Bildspeicher mit den <a href="/historical/de/vdi/">VDI</a>-Farbnummern zusammenhängen. Antwort:</b>
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">(a)</td>
+<td> aus historischen Gründen darf davon ausgegangen werden, daß
+bei einem Pixel in VDI-Farbe 0 (normal Weiß) alle Bits gelöscht,
+und bei schwarzen Bildpunkten (VDI-Farbe 1) alle Bits gesetzt sind.
+Dies ist schon deshalb logisch, da durch ein vollständiges
+Invertieren aller Bits der Pixeldarstellung Weiß und Schwarz
+vertauscht werden müssen.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">(b)</td>
+<td> Mit Hilfe der Funktion <a href="/historical/de/v-get-pixel/">v_get_pixel</a> kann für eine gegebene
+Bildkoordinate sowohl die VDI-Farbnummer, als auch der Pixelwert
+erfragt werden.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Darüber hinaus haben <i>Atari</i> und <i>Digital
+Research</i> für 4, 8 und 16-Farbgrafikstufen die Standardzuordnungen
+dokumentiert:</b>
+</p>
+<ul>
+<li><p> bei vier Farben gilt
+<br>&nbsp;
+<br><br>
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Pixelwert</td>
+  <td>Farbindex</td>
+  <td>Farbe</td>
+  <td>Name</td>
+</tr>
+<tr>
+  <td class="historical-align-center">00</td>
+  <td>0</td>
+  <td>weiß</td>
+  <td>WHITE</td>
+</tr>
+<tr>
+  <td class="historical-align-center">01</td>
+  <td>2</td>
+  <td>rot</td>
+  <td>RED</td>
+</tr>
+<tr>
+  <td class="historical-align-center">10</td>
+  <td>3</td>
+  <td>grün</td>
+  <td>GREEN</td>
+</tr>
+<tr>
+  <td class="historical-align-center">11</td>
+  <td>1</td>
+  <td>schwarz</td>
+  <td>BLACK</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p></p></li>
+<li><p> bei acht Farben gilt
+<br>&nbsp;
+<br><br>
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Pixelwert</td>
+  <td>Farbindex</td>
+  <td>Farbe</td>
+  <td>Name</td>
+</tr>
+<tr>
+  <td class="historical-align-center">000</td>
+  <td>0</td>
+  <td>weiß</td>
+  <td>WHITE</td>
+</tr>
+<tr>
+  <td class="historical-align-center">001</td>
+  <td>2</td>
+  <td>rot</td>
+  <td>RED</td>
+</tr>
+<tr>
+  <td class="historical-align-center">010</td>
+  <td>3</td>
+  <td>grün</td>
+  <td>GREEN</td>
+</tr>
+<tr>
+  <td class="historical-align-center">011</td>
+  <td>6</td>
+  <td>gelb</td>
+  <td>YELLOW</td>
+</tr>
+<tr>
+  <td class="historical-align-center">100</td>
+  <td>4</td>
+  <td>blau</td>
+  <td>BLUE</td>
+</tr>
+<tr>
+  <td class="historical-align-center">101</td>
+  <td>7</td>
+  <td>magenta</td>
+  <td>MAGENTA</td>
+</tr>
+<tr>
+  <td class="historical-align-center">110</td>
+  <td>5</td>
+  <td>cyan</td>
+  <td>CYAN</td>
+</tr>
+<tr>
+  <td class="historical-align-center">111</td>
+  <td>1</td>
+  <td>schwarz</td>
+  <td>BLACK</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p></p></li>
+<li><p> bei 16 Farben gilt
+<br>&nbsp;
+<br><br>
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Pixelwert</td>
+  <td>Farbindex</td>
+  <td>Farbe</td>
+  <td>Name</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0000</td>
+  <td>0</td>
+  <td>weiß</td>
+  <td>WHITE</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0001</td>
+  <td>2</td>
+  <td>rot</td>
+  <td>RED</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0010</td>
+  <td>3</td>
+  <td>grün</td>
+  <td>GREEN</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0011</td>
+  <td>6</td>
+  <td>gelb</td>
+  <td>YELLOW</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0100</td>
+  <td>4</td>
+  <td>blau</td>
+  <td>BLUE</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0101</td>
+  <td>7</td>
+  <td>magenta</td>
+  <td>MAGENTA</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0110</td>
+  <td>5</td>
+  <td>cyan</td>
+  <td>CYAN</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0111</td>
+  <td>8</td>
+  <td>hellgrau</td>
+  <td>LWHITE</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1000</td>
+  <td>9</td>
+  <td>dunkelgrau</td>
+  <td>LBLACK</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1001</td>
+  <td>10</td>
+  <td>dunkelrot</td>
+  <td>LRED</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1010</td>
+  <td>11</td>
+  <td>dunkelgrün</td>
+  <td>LGREEN</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1011</td>
+  <td>14</td>
+  <td>dunkelgelb</td>
+  <td>LYELLOW</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1100</td>
+  <td>12</td>
+  <td>dunkelblau</td>
+  <td>LBLUE</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1101</td>
+  <td>15</td>
+  <td>dunkelmagenta</td>
+  <td>LMAGENTA</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1110</td>
+  <td>13</td>
+  <td>dunkelcyan</td>
+  <td>LCYAN</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1111</td>
+  <td>1</td>
+  <td>schwarz</td>
+  <td>BLACK</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p></p></li>
+</ul>
+
+<p><b>Hinweis:</b> Für andere Farbtiefen existiert <i>keine</i>
+eindeutige Zuordnung. Da es auch keine allgemeine Formel zur
+Umrechnung gibt, muss im Bedarfsfall auf die Funktion <a href="/historical/de/v-get-pixel/">v_get_pixel</a>
+zurückgegriffen werden.
+</p>
+<p>Querverweis: <a href="/historical/de/objektfarben-des-aes/">Objektfarben des AES</a> &nbsp; <a href="/historical/de/rasterfunktionen/">Rasterfunktionen</a> &nbsp;
+<a href="/historical/de/vq-scrninfo/">vq_scrninfo</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

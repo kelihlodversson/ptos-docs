@@ -1,0 +1,86 @@
+<!--
+{
+  "title": "Why shared libraries?",
+  "path": "magic/sharelib.u",
+  "id": "Why_20shared_20libraries_3F",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/shared-libraries/",
+      "label": "Shared libraries"
+    },
+    {
+      "href": "/historical/en/what-are-shared-libraries/",
+      "label": "What are shared libraries?"
+    },
+    {
+      "href": "/historical/en/how-do-i-use-a-library/",
+      "label": "How do I use a library?"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Shared libraries",
+  "description": "Why shared libraries?",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3428,
+  "parent": "shared-libraries"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/sharelib.u -->
+<p>Compared to hard-linked libraries, using shared libraries
+results in a series of advantages:
+</p>
+<ul>
+<li> Saving of storage space on the hard disk. The more programs
+that use the same libraries, the greater the saving.
+</li>
+<li> Saving of storage space in main memory (RAM). This only comes
+into play when several programs that use the same library are loaded
+simultaneously.
+</li>
+<li> Systematic maintenance by the programmer: For an update it may
+suffice at times just to distribute a new library. All programs that
+use the library will then profit from the update. Additionally there
+will be fewer source texts to maintain. When a library has been
+altered there is no need to newly translate all of the programs using
+it.
+</li>
+</ul>
+
+<p>Naturally there are also disadvantages:
+</p>
+<ul>
+<li> Program loading takes somewhat longer; however this is so only
+if the library has not been loaded yet.
+</li>
+<li> There may be interaction between updates of various programs.
+When exchanging a library, several programs may be affected
+(positively or negatively).
+</li>
+<li> During installation of a program the files have to be copied to
+the XTENSION folder (normally in GEMSYS\MAGIC\ of the boot drive) or
+to the first folder specified in the searchlist SLBPATH (from MagiC
+6), so it is no longer possible to establish easily which shared
+library belongs to which program. Remedies, for instance:
+<ul>
+<li> Only place aliases in the XTENSION folder or the first folder
+specified by the environmental variable SLBPATH (see below)
+</li>
+<li> Leave the shared libraries in a subdirectory of the program and
+merely extend the environmental variable SLBPATH in MAGX.INF by this
+directory (possible from MagiC 6 onwards). If no SLBPATH variable
+exists as yet then one has to enter the XTENSION path in it first.
+</li>
+</ul>
+
+</li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,146 @@
+<!--
+{
+  "title": "Dosound",
+  "path": "xbios/intrface/dosound.ui",
+  "id": "Dosound",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/interface-programming/",
+      "label": "Interface programming"
+    },
+    {
+      "href": "/historical/en/bindings-for-bconmap/",
+      "label": "Bindings for Bconmap"
+    },
+    {
+      "href": "/historical/en/bindings-for-dosound/",
+      "label": "Bindings for Dosound"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Interface programming",
+  "description": "Program the sound generator (PSG).",
+  "prototype": "void *Dosound( const int8_t *buf );",
+  "operation": "Program the sound generator (PSG).",
+  "function": true,
+  "order": 1088,
+  "parent": "interface-programming",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dosound/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/dosound.ui -->
+»Dosound« - Program the sound generator (PSG).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/dosound.ui -->
+32
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/dosound.ui -->
+The XBIOS routine Dosound starts a process for control of the
+programmable sound generator. The buffer <i>buf</i> holds commands
+for the programming of the sound generator. The following commands are
+supported:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Command</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0x0x byte</td>
+<td> Write byte into register x of the sound chip
+</td></tr>
+
+<tr><td class="historical-nowrap">0x80 byte</td>
+<td> Load bytes into temporary register for use by command 0x81
+</td></tr>
+
+<tr><td class="historical-nowrap">0x81 byte1</td>
+<td> Number of the sound register into which the value of the
+temporary register is to be transferred.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;&nbsp; byte2</td>
+<td> Signed value to be added to the temporary register until value
+in third byte is met.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;&nbsp; byte3</td>
+<td> Value of the temporary register at which the loop is
+terminated.
+</td></tr>
+
+<tr><td class="historical-nowrap">0x82 byte</td>
+<td> The number of 50 Hz ticks (20 ms) to wait for the next command.
+If the byte holds the value 0 the processing is terminated.
+</td></tr>
+
+<tr><td class="historical-nowrap">...</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0xff byte</td>
+<td> &nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/dosound.ui -->
+The function returns the previous playing sound buffer, if any.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/dosound.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/dosound.ui -->
+<a href="/historical/en/interface-programming/">Interface programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/dosound.ui -->
+<a href="/historical/en/bindings-for-dosound/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/dosound.ui -->
+<br>&nbsp;
+<pre>pea       buf          ; Offset 2
+move.w    #32,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+move.l    d0,a0
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "Fsnext",
+  "path": "gemdos/file/fsnext.ui",
+  "id": "Fsnext",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dateifunktionen/",
+      "label": "Dateifunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fsfirst/",
+      "label": "Bindings für Fsfirst"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fsnext/",
+      "label": "Bindings für Fsnext"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Dateifunktionen",
+  "description": "nächsten Dateieintrag suchen.",
+  "prototype": "int16_t Fsnext ( void );",
+  "operation": "nächsten Dateieintrag suchen.",
+  "function": true,
+  "order": 1503,
+  "parent": "dateifunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-fsnext/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 79,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+»search next file« - nächsten Dateieintrag suchen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+79
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Fsnext sucht den nächsten Dateieintrag auf
+den die von <a href="/historical/de/fsfirst/">Fsfirst</a> gemachte Spezifizierung paßt. Die Funktion wird
+nach einem Aufruf von <a href="/historical/de/fsfirst/">Fsfirst</a> so oft aufgerufen, wie sie Dateien
+findet, die zur angegebenen Spezifizierung passen.
+<br>&nbsp;
+<br>Diese Funktion benutzt die DTA der Applikation, die nach dem
+Start in der Kommandozeile liegt. Fird diese Funktion benutzt, ohne
+eine neue DTA zu setzen, wird die Kommandozeile überschrieben.
+<br>&nbsp;
+<br><b>Hinweis:</b> Falls das Programm in der <a href="/historical/de/pdomain/#MiNT-Domain">MiNT-Domain</a> läuft,
+liefert Fsnext 'lower case' Filenamen. Da es <a href="/historical/de/unterstutzung-fremder-dateisysteme/#Filesysteme">Filesysteme</a> gibt die case
+sensitiv arbeiten, sollten Sie diese Umwandlung auf keinen Fall
+manuell durchführen. Wenn Sie hingegen unbedingt 'upper case'
+Filenamen benötigen, sollten Sie Ihr Programm per <a href="/historical/de/pdomain/">Pdomain</a> in der
+<a href="/historical/de/pdomain/#TOS-Domain">TOS-Domain</a> laufen lassen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+Die Funktion liefert als Ergebnis 0, wenn eine Datei gefunden
+werden konnte, ansonsten eine negative Fehlermeldung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+Alle <a href="/historical/de/gemdos/">GEMDOS</a> Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+<a href="/historical/de/dateifunktionen/">Dateifunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+<a href="/historical/de/bindings-fur-fsnext/">Binding</a> &nbsp; <a href="/historical/de/fgetdta/">Fgetdta</a> &nbsp; <a href="/historical/de/fsetdta/">Fsetdta</a> &nbsp; <a href="/historical/de/fsfirst/">Fsfirst</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+<br>&nbsp;
+<pre>move.w    #79,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+Fehler%=Gemdos(&H4F)
+<!-- END_TOS.HYP -->
+</template>

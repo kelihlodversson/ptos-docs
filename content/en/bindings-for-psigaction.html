@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "Bindings for Psigaction",
+  "path": "gemdos/prozess/psigacti.ui",
+  "id": "Bindings_20for_20Psigaction",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/psigaction/",
+      "label": "Psigaction"
+    },
+    {
+      "href": "/historical/en/psigaction/",
+      "label": "Psigaction"
+    },
+    {
+      "href": "/historical/en/psigblock/",
+      "label": "Psigblock"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Psigaction",
+  "description": "Bindings for Psigaction",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1598,
+  "parent": "psigaction"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigacti.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/en/psigaction/">Psigaction</a> ( int16_t sig, <a href="/historical/en/struct-sigaction/">struct sigaction</a> *act, struct
+<a href="/historical/en/struct-sigaction/#sigaction">sigaction</a> *oact );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       oact         ; Offset 8
+pea       act          ; Offset 4
+move.w    sig,-(sp)    ; Offset 2
+move.w    #311,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+lea       $C(sp),sp    ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

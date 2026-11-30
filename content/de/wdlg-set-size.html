@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "wdlg_set_size",
+  "path": "gem/aes/wdlg_/wdlg_set_size.ui",
+  "id": "wdlg_set_size",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fensterdialoge/",
+      "label": "Fensterdialoge"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wdlg-set-iconify/",
+      "label": "Bindings für wdlg_set_iconify"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wdlg-set-size/",
+      "label": "Bindings für wdlg_set_size"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Fensterdialoge",
+  "description": "Größe eines Dialogs verändern.",
+  "prototype": "int16_t wdlg_set_size ( DIALOG *dialog, GRECT *new_size );",
+  "operation": "Größe eines Dialogs verändern.",
+  "function": true,
+  "order": 2747,
+  "parent": "fensterdialoge",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-wdlg-set-size/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_size.ui -->
+»WindowDialog Set Size« - Größe eines Dialogs verändern.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_size.ui -->
+165 (Unterfunktion 2)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_size.ui -->
+Die Funktion ermöglicht es, die Größe eines Fensterdialogs
+zu verändern. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">dialog</td>
+<td> Zeiger auf den Dialog
+</td></tr>
+
+<tr><td class="historical-nowrap">new_size</td>
+<td> neue Position und Größe der Arbeitsfläche des Fensters
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Die Funktion ändert weder Position noch
+Größe des Wurzelobjektes. Soll dieses verschoben oder vergrößert
+werden, so müssen die Objektausmaße <i>vor</i> dem Aufruf der
+Funktion geändert werden.
+<br>&nbsp;
+<br><b>Achtung:</b> Die Buttons müssen sich immer vollständig
+innerhalb der Arbeitsfläche des Fensters befinden, da <a href="/historical/de/form-button/">form_button</a> die
+Rechteckliste <i>nicht</i> beachtet. Der normale Anwendungsfall für
+diese Funktion sind vergrößerbare Dialoge, die ein Sizer-Objekt in
+der rechten unteren Ecke enthalten.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_size.ui -->
+Die Funktion liefert stets den Wert 1 zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_size.ui -->
+Das Vorhandensein dieser Funktion kann per <a href="/historical/de/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a> (Opcode 7)
+festgestellt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_size.ui -->
+<a href="/historical/de/fensterdialoge/">Fensterdialoge</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_size.ui -->
+<a href="/historical/de/bindings-fur-wdlg-set-size/">Binding</a> &nbsp; <a href="/historical/de/wdlg-open/">wdlg_open</a> &nbsp; <a href="/historical/de/wdlg-close/">wdlg_close</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_set_size.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/wdlg-set-size/">wdlg_set_size</a> ( <a href="/historical/de/dialog/">DIALOG</a> *dialog, <a href="/historical/de/grect/">GRECT</a> *new_size )
+{
+   addr_in[0] = dialog;
+   addr_in[1] = new_size;
+
+   int_in[0] = 2;
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (165);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

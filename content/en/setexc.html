@@ -1,0 +1,129 @@
+<!--
+{
+  "title": "Setexc",
+  "path": "bios/function/setexc.u",
+  "id": "Setexc",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/about-the-bios/",
+      "label": "About the BIOS"
+    },
+    {
+      "href": "/historical/en/bindings-for-rwabs/",
+      "label": "Bindings for Rwabs"
+    },
+    {
+      "href": "/historical/en/bindings-for-setexc/",
+      "label": "Bindings for Setexc"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "About the BIOS",
+  "description": "Set exception vector",
+  "prototype": "int32_t Setexc ( int16_t number, VOID (*vec)() );",
+  "operation": "Set exception vector",
+  "function": true,
+  "order": 35,
+  "parent": "about-the-bios",
+  "bindings": {
+    "href": "/historical/en/bindings-for-setexc/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 5,
+      "args": [
+        {
+          "width": "W",
+          "operand": "number"
+        },
+        {
+          "width": "L",
+          "operand": "exchdlr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/setexc.u -->
+Set exception vector
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/setexc.u -->
+5
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/setexc.u -->
+The BIOS routine Setexc sets or reads the contents of
+exception vectors. Valid are:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>number</i></td>
+  <td>Number of the vector</td>
+</tr>
+<tr>
+  <td><i>vec</i></td>
+  <td>New address (or -1)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> If<i>vec</i> is -1L, then the vector's previous
+value is returned.
+<br>&nbsp;
+<br>The number of the exception vector to be set is, by the way,
+identical to the address to be set divided by 4.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/setexc.u -->
+The function returns the previous (or current) value of the
+vector.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/setexc.u -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/setexc.u -->
+<a href="/historical/en/bindings-for-setexc/">Binding</a> &nbsp; <a href="/historical/en/the-system-vectors/">System Vectors</a> &nbsp; <a href="/historical/en/the-system-variables/">System variables</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/setexc.u -->
+<br>&nbsp;
+<pre>pea       exchdlr      ; Offset 4
+move.w    number,-(sp) ; Offset 2
+move.w    #5,-(sp)     ; Offset 0
+trap      #13          ; Call <a href="/historical/en/bios/">BIOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

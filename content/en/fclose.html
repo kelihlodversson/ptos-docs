@@ -1,0 +1,128 @@
+<!--
+{
+  "title": "Fclose",
+  "path": "gemdos/file/fclose.ui",
+  "id": "Fclose",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-fchown16/",
+      "label": "Bindings for Fchown16"
+    },
+    {
+      "href": "/historical/en/bindings-for-fclose/",
+      "label": "Bindings for Fclose"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Close a specified file.",
+  "prototype": "int16_t Fclose ( int16_t handle );",
+  "operation": "Close a specified file.",
+  "function": true,
+  "native": "/reference/fclose/",
+  "order": 1441,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fclose/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 62,
+      "args": [
+        {
+          "width": "W",
+          "operand": "handle"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+»File close« - Close a specified file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+62
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+The GEMDOS routine Fclose closes a file with the file ID
+<i>handle</i>.
+<br>&nbsp;
+<br><b>Note:</b> In a network the active locking is lifted. During
+closing of standard channels, from GEMDOS Version 0.15 onwards the
+original channel will be reinstated.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+The function returns the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a></td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EBADF">EBADF</a></td>
+<td> Wrong file ID
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+<a href="/historical/en/bindings-for-fclose/">Binding</a> &nbsp; <a href="/historical/en/fopen/">Fopen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+<br>&nbsp;
+<pre>move.w    handle,-(sp)  ; Offset 2
+move.w    #62,-(sp)     ; Offset 0
+trap      #1            ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #4,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+ErrCode%=Gemdos(&H3E,W:handle%)
+<!-- END_TOS.HYP -->
+</template>

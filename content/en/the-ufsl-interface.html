@@ -1,0 +1,129 @@
+<!--
+{
+  "title": "The UFSL interface",
+  "path": "protokol/xfsl.u",
+  "id": "The_20UFSL_20interface",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xfsl-interface/",
+      "label": "xFSL interface"
+    },
+    {
+      "href": "/historical/en/programs-that-support-a-font-selector/",
+      "label": "Programs that support a font-selector"
+    },
+    {
+      "href": "/historical/en/notes-for-authors-of-other-font-selectors/",
+      "label": "Notes for authors of other font-selectors"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "xFSL interface",
+  "description": "The UFSL interface",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3740,
+  "parent": "xfsl-interface"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>For the sake of completeness, an English translation of the
+original description by Michael Thänitz of the original <a href="/historical/en/font-selector-overview/#UFSL">UFSL</a>
+interface follows here :
+</p>
+<p><u>Programming interface:</u>
+</p>
+<p><a href="/historical/en/font-selector-overview/#UFSL">UFSL</a> is a font-selector box for the AUTO folder. If offers a
+simple programming interface to the programmer via a cookie.
+</p>
+<p>The cookie is called: '<a href="/historical/en/font-selector-overview/#UFSL">UFSL</a>'.
+<br>The cookie returns a pointer to the following structure:
+</p>
+<pre> typedef struct
+ {
+  unsigned long  id;      /* <a href="/historical/en/font-selector-overview/#UFSL">UFSL</a> ID (<a href="/historical/en/font-selector-overview/#UFSL">UFSL</a>)       */
+  unsigned int   version; /* Version (BCD format) */
+  int dialtyp;            /* 0=Dialog, 1=Window   */
+  int cdecl (*font_selinit)(void);
+  int cdecl (*font_selinput)(
+              int vdihandle,
+              int dummy,
+              char *text,    /* Custom text, max. 34 characters  */
+              int ftype,     /* 1=Only monospaced fonts, 0=All   */
+              int *fretid,   /* Set Font ID                      */
+              int *fretsize  /* Set font size                    */
+              );
+  <a href="/historical/en/object/">OBJECT</a> *helpbutton;           /* Type: BOXTEXT                 */
+  void cdecl (*helpfunc)(void); /* User-defined Help function    */
+
+  /**** As of Version 0.91 ********************************************/
+  char *examplestr;            /* Sample text for font display     */
+
+  /**** As of Version 0.96 ********************************************/
+  void cdecl (*msgfunc)(int event, int msgbuf[]);/* Redraw function */
+
+  /**** As of Version 0.97 ********************************************/
+  int cdecl (*fontsel_exinput)(
+              int vdihandle,
+              int ftype,     /* 1=Only monospaced fonts, 0=All     */
+              char *text,    /* Custom text, masx. 34 characters   */
+              int *fretid,   /* Set font ID                        */
+              int *fretsize  /* Set font size                      */
+              );
+ } <a href="/historical/en/font-selector-overview/#UFSL">UFSL</a>;
+</pre>
+<p><u>Call:</u>
+</p>
+<pre><a href="/historical/en/font-selector-overview/#UFSL">UFSL</a> *ufsl;
+ufsl=(<a href="/historical/en/font-selector-overview/#UFSL">UFSL</a> *)get_cookie('<a href="/historical/en/font-selector-overview/#UFSL">UFSL</a>');
+ufsl-&gt;helpfunc= my_helpfunc;   /* Help function, or NULL */
+ufsl-&gt;msgfunc = my_msghandler; /* Redraw function, or NULL,
+                                  respect <i>dialtyp</i>       */
+ufsl-&gt;fontsel_input(vdihandle,"Please select a font",0,&amp;id,&amp;size);
+<u>or</u>
+ufsl-&gt;fontsel_input(vdihandle,NULL,0,&amp;id,&amp;size);
+</pre>
+<p><u>Return codes:</u>
+</p>
+<pre> 1 : All OK, values are valid
+ 0 : Cancel selected
+-1 : Out of memory
+-2 : Impermissible mutliple call
+-3 : Font size could not be identified
+-4 : Number of fonts must be greater than zero
+</pre>
+<p><u><a href="/historical/en/special-functions/">Special functions</a>:</u>
+</p>
+<pre>void cdecl (*helpfunc)(void); /* User-defined Help function      */
+</pre>
+<p><a href="/historical/en/font-selector-overview/#UFSL">UFSL</a> can call a user-defined Help function via the equally
+optional HELP button. <i>helpfunc</i> requires no parameters and also
+has no return value.
+</p>
+<pre>void cdecl (*msgfunc)(int event, int msgbuf[]); /* Redraw function */
+</pre>
+<p>When using the <a href="/historical/en/font-selector-overview/#UFSL">UFSL</a> as a window-dialog it is necessary to make a
+Redraw function available. It sends any received events back to the
+calling program, so that after moving the dialog one can restore the
+background windows. <i>msgfunc</i> returns the result of <a href="/historical/en/evnt-multi/">evnt_multi</a>
+as the first parameter and the MsgPipe as the second parameter. A
+return code is not required. The calling program must make available
+all the required routines for window handling. <a href="/historical/en/wind-update/">wind_update</a>(..._UPDATE)
+is not set by <a href="/historical/en/font-selector-overview/#UFSL">UFSL</a>, so this is the duty of the calling user program.
+On principle (?) the memory protection of MultiTOS should be switched
+off.
+</p>
+<p>Basically one should give some thought whether all events should
+be replied to appropriately. A <a href="/historical/en/messages/#WM_TOPPED">WM_TOPPED</a>, which tops other windows of
+the program, should not be answered, since <a href="/historical/en/font-selector-overview/#UFSL">UFSL</a> naturally can only be
+applications modal as <a href="/historical/en/font-selector-overview/#UFSL">UFSL</a> gyrates in its own <a href="/historical/en/form-do/">form_do</a> / <a href="/historical/en/evnt-multi/">evnt_multi</a>.
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,158 @@
+<!--
+{
+  "title": "Der xFSL–Cookie",
+  "path": "protokol/xfsl.u",
+  "id": "Der_20xFSL_26ndash_3BCookie",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/die-xfsl-schnittstelle/",
+      "label": "Die xFSL–Schnittstelle"
+    },
+    {
+      "href": "/historical/de/die-xfsl-schnittstelle/",
+      "label": "Die xFSL–Schnittstelle"
+    },
+    {
+      "href": "/historical/de/der-vereinfachte-aufruf-xfsl-input/",
+      "label": "Der vereinfachte Aufruf (xfsl_input)"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Die xFSL–Schnittstelle",
+  "description": "Der xFSL–Cookie",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3687,
+  "parent": "die-xfsl-schnittstelle"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<a id="xFSL-Cookie"></a>
+<p>Wenn ein Fontselektor installiert ist, der die
+xFSL–Schnittstelle unterstützt, dann existiert ein Cookie
+<q><code>xFSL</code></q>, dessen Wert ein Zeiger auf die folgende Struktur
+ist:
+</p>
+<blockquote>
+<pre>typedef struct
+{
+ unsigned long xfsl;       /* Magic 'xFSL'              */
+ unsigned int  revision;   /* Schnittstellen-Revision   */
+ unsigned long product;    /* Kennung des Fontselektors */
+ unsigned int  version;    /* Version des Fontselektors */
+ xFSL_INPUT    <a href="/historical/de/der-vereinfachte-aufruf-xfsl-input/#xfsl_input">xfsl_input</a>; /* einfacher Aufruf          */
+ xFSL_INIT     <a href="/historical/de/xfsl-init/">xfsl_init</a>;  /* Init-Aufruf               */
+ xFSL_<a href="/historical/de/die-pure-c-event-struktur/#EVENT">EVENT</a>    <a href="/historical/de/xfsl-event/">xfsl_event</a>; /* Event-Aufruf              */
+ xFSL_<a href="/historical/de/objektflags-des-aes/#EXIT">EXIT</a>     <a href="/historical/de/xfsl-exit/">xfsl_exit</a>;  /* Exit-Aufruf               */
+ xFSL_<a href="/historical/de/wind-create/#INFO">INFO</a>     <a href="/historical/de/der-info-aufruf-xfsl-info/#xfsl_info">xfsl_info</a>;  /* Info-Aufruf               */
+} xFSL;
+</pre>
+</blockquote>
+<p>Die Komponenten der Struktur im einzelnen:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>(xfsl</i></td>
+<td> Hier steht, nur zur Sicherheit, nochmals die
+ASCII–Zeichenfolge <q>xFSL</q> (entspricht hexadezimal
+$7846534C).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>revision</i></td>
+<td> Dies ist die Revisionsnummer der xFSL–Schnittstelle, sie
+enthält z.Z. den Wert 4. Sollte die Schnittstelle erweitert werden,
+so werden dort entsprechend höhere Werte zu finden sein.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>product</i></td>
+<td> Hier findet sich eine Kennung für den tatsächlich
+installierten Fontselektor. Diese Angabe ist jedoch nur als
+zusätzliche Information gedacht und sollte von Anwendungsprogrammen,
+die den Fontselektor aufrufen wollen, <i>nicht</i> ausgewertet
+werden!
+<br>&nbsp;
+<br>Bisher verwendete Kennungen:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Kennung</td>
+  <td>Fontselektor</td>
+</tr>
+<tr>
+  <td>CLVN</td>
+  <td>Calvino</td>
+</tr>
+<tr>
+  <td>FSEL</td>
+  <td>FontSel</td>
+</tr>
+<tr>
+  <td>HUGO</td>
+  <td>HuGo!</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Die Kennung (wie auch die folgende Versionsnummer) wurde nur
+für Programme eingeführt, die eine Information über den
+installierten Fontselektor ausgeben wollen (z.B. das Programm
+SysInfo).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>version</i></td>
+<td> Die Versionsnummer des installierten Fontselektors als
+BCD–Zahl (z.B. hexadezimal $100 für Version 1.00). Hier gelten
+sinngemäß die Anmerkungen zum Feld `<i>product</i>'.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i><a href="/historical/de/der-vereinfachte-aufruf-xfsl-input/#xfsl_input">xfsl_input</a></i></td>
+<td> Dies ist der Einsprungpunkt für einen vereinfachten Aufruf des
+Fontselektors. Der Fontselektor erscheint dann immer als modaler
+Dialog und die meisten zusätzlichen Features der
+xFSL–Schnittstelle können nicht angesprochen werden.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i><a href="/historical/de/xfsl-init/">xfsl_init</a>, <a href="/historical/de/xfsl-event/">xfsl_event</a>, <a href="/historical/de/xfsl-exit/">xfsl_exit</a></i></td>
+<td> Diese drei Funktionen bilden zusammen den erweiterten
+Fontselektor–Aufruf. Hierüber können alle neuen Features
+angesprochen werden. Die Vorgehensweise entspricht dem Darstellen
+eines GEM-Dialogs:
+<br>&nbsp;
+
+<ol>
+<li><p> Fontselektor darstellen (<i><a href="/historical/de/xfsl-init/">xfsl_init</a></i>)
+<br>&nbsp;
+</p></li>
+<li><p> Eventbehandlung in einer Schleife, bis <q>OK</q> oder
+<q>Abbruch</q> angewählt wurde (<i><a href="/historical/de/xfsl-event/">xfsl_event</a></i>)
+<br>&nbsp;
+</p></li>
+<li><p> Fontselektor vom Bildschirm entfernen (<i><a href="/historical/de/xfsl-exit/">xfsl_exit</a></i>
+<br>&nbsp;
+</p></li>
+</ol>
+
+</td></tr>
+
+<tr><td class="historical-nowrap"><i><a href="/historical/de/der-info-aufruf-xfsl-info/#xfsl_info">xfsl_info</a></i></td>
+<td> Über diese Aufruf können einige der Features des
+installierten Fontselektors abgefragt werden, z.B.
+Drag&amp;Drop–Unterstützung.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,162 @@
+<!--
+{
+  "title": "init_hrecpeak",
+  "path": "xbios/startrac/init_hrp.ui",
+  "id": "init_hrecpeak",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-init-mrppeak/",
+      "label": "Bindings für init_mrppeak"
+    },
+    {
+      "href": "/historical/de/bindings-fur-init-hrecpeak/",
+      "label": "Bindings für init_hrecpeak"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "HD-rec & peakausgabe im Interrupt",
+  "prototype": "int32_tG xbios ( 500, 133, int32_t startadr, int32_t len,\nint32_t sectors, int16_t handle, int16_t fileart );",
+  "operation": "HD-rec & peakausgabe im Interrupt",
+  "function": true,
+  "order": 1253,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-init-hrecpeak/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#133"
+        },
+        {
+          "width": "L",
+          "operand": "startadr"
+        },
+        {
+          "width": "L",
+          "operand": "len"
+        },
+        {
+          "width": "L",
+          "operand": "sectors"
+        },
+        {
+          "width": "W",
+          "operand": "handle"
+        },
+        {
+          "width": "W",
+          "operand": "fileart"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hrp.ui -->
+»init_hrecpeak« - HD-rec &amp; peakausgabe im Interrupt
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hrp.ui -->
+500, 133
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hrp.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>startadr</i></td>
+<td> Aufnahmebuffer-Startadresse
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>len</i></td>
+<td> Aufnahmebuffer-Länge
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>sectors</i></td>
+<td> Anzahl der Aufnahmesektoren
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>handle</i></td>
+<td> Handle der Aufnahmedatei
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>fileart</i></td>
+<td> 3 = WAV-Datei anlegen
+
+</td></tr>
+</tbody></table></div>
+
+<br>Aussetzer wegen zu kleinem FIFO!
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hrp.ui -->
+Adresse Rückgabewerte
+<br>int32_t 0 memposition
+<br>int32_t 4 Anzahl aufgenommene sektoren
+<br>int32_t 8 break
+<br>int32_t 12 Fehler
+<br>int32_t 16 peakwert
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hrp.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hrp.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hrp.ui -->
+<a href="/historical/de/bindings-fur-init-hrecpeak/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_hrp.ui -->
+<br>&nbsp;
+<pre>move.w    fileart,-(sp)   ; Offset 18
+move.w    handle,-(sp)    ; Offset 16
+move.l    sectors,-(sp)   ; Offset 12
+move.l    len,-(sp)       ; Offset 8
+move.l    startadr,-(sp)  ; Offset 4
+move.w    #133,-(sp)      ; Offset 2
+move.w    #500,-(sp)      ; Offset 0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       20(sp),sp       ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

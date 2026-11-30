@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "Dsp_TriggerHC",
+  "path": "xbios/dsp56001/triggerh.ui",
+  "id": "Dsp_TriggerHC",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/dsp-programming/",
+      "label": "DSP programming"
+    },
+    {
+      "href": "/historical/en/bindings-for-dsp-setvectors/",
+      "label": "Bindings for Dsp_SetVectors"
+    },
+    {
+      "href": "/historical/en/bindings-for-dsp-triggerhc/",
+      "label": "Bindings for Dsp_TriggerHC"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP programming",
+  "description": "Execute host command set aside for DSP programs",
+  "prototype": "void Dsp_TriggerHC( int16_t vector );",
+  "operation": "Execute host command set aside for DSP\nprograms",
+  "function": true,
+  "order": 918,
+  "parent": "dsp-programming",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dsp-triggerhc/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 112,
+      "args": [
+        {
+          "width": "W",
+          "operand": "vector"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+»Dsp_TriggerHC« - Execute host command set aside for DSP
+programs
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+112
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+The function Dsp_TriggerHC executes vector <i>vector.</i> Only
+the two vectors $13 and $14 are available for free use by DSP
+programs.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+The function is available only on computers with the DSP-56001
+signal processor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+<a href="/historical/en/dsp-programming/">DSP programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+<a href="/historical/en/bindings-for-dsp-triggerhc/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/triggerh.ui -->
+<br>&nbsp;
+<pre>move.w    vector,-(sp)  ; Offset 2
+move.w    #112,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #4,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

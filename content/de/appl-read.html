@@ -1,0 +1,142 @@
+<!--
+{
+  "title": "appl_read",
+  "path": "gem/aes/appl_/appl_read.ui",
+  "id": "appl_read",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/applikationsfunktionen/",
+      "label": "Applikationsfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-appl-options/",
+      "label": "Bindings für appl_options"
+    },
+    {
+      "href": "/historical/de/bindings-fur-appl-read/",
+      "label": "Bindings für appl_read"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Applikationsfunktionen",
+  "description": "empfängt eine Mitteilung einer anderen Applikation.",
+  "prototype": "int16_t appl_read ( int16_t ap_rid, int16_t ap_rlength, void\n*ap_rpbuff );",
+  "operation": "empfängt eine Mitteilung einer anderen\nApplikation.",
+  "function": true,
+  "order": 2581,
+  "parent": "applikationsfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-appl-read/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_read.ui -->
+»Application read« - empfängt eine Mitteilung einer anderen
+Applikation.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_read.ui -->
+11
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_read.ui -->
+Die Funktion liest eine Anzahl von Bytes aus der <a href="/historical/de/glossary/#Message">Message</a>-Pipe.
+Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_rid</td>
+<td> ID der Applikation, aus deren Ereignispuffer gelesen werden
+soll.
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_rlength</td>
+<td> Anzahl der zu lesenden Bytes
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_rpbuff</td>
+<td> Adresse des Puffers, in dem die Daten abgelegt werden sollen
+
+</td></tr>
+</tbody></table></div>
+
+<br>Die Funktion wartet ggfs. bis die angeforderte Anzahl an Bytes
+tatsächlich zur Verfügung steht. In <a href="/historical/de/magic/">MagiC</a> und MultiTOS ist die
+Funktion so erweitert worden, daß sie mit einer entsprechenden
+Meldung zurückkehrt, wenn keine Daten vorhanden sind (<i>ap_rid:</i>
+-1).
+<br>&nbsp;
+<br><b>Hinweis:</b> appl_read arbeitet destruktiv, d.h. daß
+<a href="/historical/de/nachrichten/">Nachrichten</a> nach dem Auslesen aus der <a href="/historical/de/glossary/#Message">Message</a>-Pipe entfernt werden.
+Dies macht es notwendig, die gelesene Nachricht so auszuwerten, wie es
+beispielsweise nach einem <a href="/historical/de/evnt-multi/">evnt_multi</a>-Aufruf geschieht.
+<br>&nbsp;
+<br>Das Vorhandensein des erweiterten Feature kann über <a href="/historical/de/appl-getinfo/#UDO__25apgi_6">appl_getinfo</a>
+(Opcode 6) abgefragt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_read.ui -->
+Wird eine Null zurückgegeben, so ist ein Fehler aufgetreten,
+sonst wird eine positive Zahl als Ergebnis zurückgegeben.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_read.ui -->
+In allen AES Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_read.ui -->
+<a href="/historical/de/applikationsfunktionen/">Applikationen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_read.ui -->
+<a href="/historical/de/bindings-fur-appl-read/">Binding</a> &nbsp; <a href="/historical/de/appl-init/">appl_init</a> &nbsp; <a href="/historical/de/appl-write/">appl_write</a> &nbsp; <a href="/historical/de/evnt-mesag/">evnt_mesag</a> &nbsp; <a href="/historical/de/evnt-multi/">evnt_multi</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_read.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/appl-read/">appl_read</a> (int16_t ap_rid, int16_t ap_rlength,
+                   void *ap_rpbuff)
+{
+   int_in[0]  = ap_rid;
+   int_in[1]  = ap_rlength;
+   addr_in[0] = ap_rpbuff;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(11) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

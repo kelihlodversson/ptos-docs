@@ -1,0 +1,128 @@
+<!--
+{
+  "title": "Dsp_Hf1",
+  "path": "xbios/dsp56001/hf1.ui",
+  "id": "Dsp_Hf1",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-hf0/",
+      "label": "Bindings für Dsp_Hf0"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-hf1/",
+      "label": "Bindings für Dsp_Hf1"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP-Programmierung",
+  "description": "Bit 4 des HSR setzen bzw. löschen",
+  "prototype": "int16_t Dsp_Hf1( int16_t flag );",
+  "operation": "Bit 4 des HSR setzen bzw. löschen",
+  "function": true,
+  "order": 882,
+  "parent": "dsp-programmierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsp-hf1/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 120,
+      "args": [
+        {
+          "width": "W",
+          "operand": "flag"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/hf1.ui -->
+»Dsp_Hf1« - Bit 4 des HSR setzen bzw. löschen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/hf1.ui -->
+120
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/hf1.ui -->
+Die Funktion Dsp_Hf1 ermittelt bzw. setzt den Wert des Bits 4
+des HSR. Der Parameter <i>flag</i> hat die folgende Bedeutung:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">flag</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;0</td>
+  <td>Bit 4 des HSR löschen</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;1</td>
+  <td>Bit 4 des HSR setzen</td>
+</tr>
+<tr>
+  <td class="historical-align-center">-1</td>
+  <td>Bit 4 des HSR unverändert lassen</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/hf1.ui -->
+Die Funktion liefert den Wert von Bit-4 des HSR zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/hf1.ui -->
+Die Funktion ist nur auf Computern mit dem Signalprozessor
+DSP56001 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/hf1.ui -->
+<a href="/historical/de/dsp-programmierung/">DSP-Programmierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/hf1.ui -->
+<a href="/historical/de/bindings-fur-dsp-hf1/">Binding</a> &nbsp; <a href="/historical/de/dsp-hf0/">Dsp_Hf0</a> &nbsp; <a href="/historical/de/dsp-hf2/">Dsp_Hf2</a> &nbsp; <a href="/historical/de/dsp-hf3/">Dsp_Hf3</a> &nbsp; <a href="/historical/de/dsp-hstat/">Dsp_HStat</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/hf1.ui -->
+<br>&nbsp;
+<pre>move.w    flag,-(sp)   ; Offset 2
+move.w    #120,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

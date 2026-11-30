@@ -1,0 +1,169 @@
+<!--
+{
+  "title": "Copy raster form",
+  "path": "linea/cpraster.ui",
+  "id": "Copy_20raster_20form",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/en/bindings-for-draw-sprite/",
+      "label": "Bindings for draw_sprite"
+    },
+    {
+      "href": "/historical/en/bindings-for-copy-raster/",
+      "label": "Bindings for copy_raster"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Line-A",
+  "description": "»Copy raster form«",
+  "prototype": "See 'Bindings for copy_raster'",
+  "operation": "»Copy raster form«",
+  "function": true,
+  "order": 3856,
+  "parent": "line-a",
+  "bindings": {
+    "href": "/historical/en/bindings-for-copy-raster/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/cpraster.ui -->
+»Copy raster form«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A number:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/cpraster.ui -->
+$A00E
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/cpraster.ui -->
+This Line-A function corresponds exactly to the VDI function
+<a href="/historical/en/vro-cpyfm/">vro_cpyfm</a> (Copy raster, Opaque). Merely some fields of the <a href="/historical/en/vdi-bindings/#contrl">contrl</a>
+field are not set, as no VDI workstation needs to be open.
+Therefore one should refer to the documentation of the VDI
+function. The following Line-A variables are used:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Variable</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">patptr</td>
+<td> Can contain a pointer to a pattern
+</td></tr>
+
+<tr><td class="historical-nowrap">multifill</td>
+<td> 0 if the pattern has only one plane, and 1 for several planes
+</td></tr>
+
+<tr><td class="historical-nowrap">copy_tran</td>
+<td> Set to 0 for opaque copying (source and destination have the
+same number of colour planes) or to 1 for transparent copying
+(destination is copied to one colour plane)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The binding from Turbo C does not support this
+function.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/cpraster.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/cpraster.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/cpraster.ui -->
+<a href="/historical/en/bindings-for-copy-raster/">Binding</a> &nbsp; <a href="/historical/en/vro-cpyfm/">vro_cpyfm</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/cpraster.ui -->
+<br>&nbsp;
+<pre>; Save registers
+movem.l   D0-D2/A0-A2,-(A7)
+; Pointer parameter block <a href="/historical/en/linea/">LINEA</a>
+move.l    pParamblk,A0
+; <a href="/historical/en/vdi-bindings/#contrl">contrl</a> to A1
+move.l    (4,A0),A1
+; Address source <a href="/historical/en/mfdb/">MFDB</a> to D0
+move.l    s_mfdb,D0
+; Lower WORD source <a href="/historical/en/mfdb/">MFDB</a> to <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[8]
+move.w    D0,(8,A1)
+; Move upper WORD of D0 ...
+lsr.l     #8,D0
+; ... onto lower WORD
+lsr.l     #8,D0
+; Upper WORD source <a href="/historical/en/mfdb/">MFDB</a> to <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[7]
+move.w    D0,(7,A1)
+; Address destination <a href="/historical/en/mfdb/">MFDB</a> to D0
+move.l    d_mfdb,D0
+; Lower WORD destination <a href="/historical/en/mfdb/">MFDB</a> to <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[10]
+move.w    D0,(10,A1)
+; Move upper WORD of D0 ...
+lsr.l     #8,D0
+; ... onto lower WORD
+lsr.l     #8,D0
+; Upper WORD destination <a href="/historical/en/mfdb/">MFDB</a> to <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[9]
+move.w    D0,(9,A1)
+; <a href="/historical/en/vdi-bindings/#contrl">contrl</a> in <a href="/historical/en/linea/">LINEA</a>.<a href="/historical/en/vdi-bindings/#contrl">contrl</a>
+move.l    <a href="/historical/en/vdi-bindings/#intin">intin</a>,(8,A0)
+; Save old value of the <a href="/historical/en/vdi-bindings/#intin">intin</a> field
+move.l    (8,A0),-(A7)
+; <a href="/historical/en/vdi-bindings/#intin">intin</a> in <a href="/historical/en/linea/">LINEA</a>.<a href="/historical/en/vdi-bindings/#intin">intin</a>
+move.l    <a href="/historical/en/vdi-bindings/#intin">intin</a>,(8,A0)
+; Save old value of the <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a> field
+move.l    (12,A0),-(A7)
+; <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a> in <a href="/historical/en/linea/">LINEA</a>.<a href="/historical/en/vdi-bindings/#ptsin">ptsin</a>
+move.l    <a href="/historical/en/vdi-bindings/#intin">intin</a>,(8,A0)
+; Line pattern in <a href="/historical/en/linea/">LINEA</a>.patptr
+move.w    patptr,(44,A0)
+; Plane flag in <a href="/historical/en/linea/">LINEA</a>.multifill
+move.w    multifill,(50,A0)
+; Copy mode in <a href="/historical/en/linea/">LINEA</a>.copy_tran
+move.w    copy_tran,(116,A0)
+; <a href="/historical/en/line-a/">Line-A</a> opcode
+dc.w      $A00E
+; Pointer parameter block <a href="/historical/en/linea/">LINEA</a>
+move.l    pParamblk,A0
+; Restore old value of the <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a> field
+move.l    (A7)+,(12,A0)
+; Restore old value of the <a href="/historical/en/vdi-bindings/#intin">intin</a> field
+move.l    (A7)+,(8,A0)
+; Restore registers
+movem.l   (A7)+,D0-D2/A0-A2
+</pre>
+<!-- END_TOS.HYP -->
+</template>

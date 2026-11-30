@@ -1,0 +1,68 @@
+<!--
+{
+  "title": "FNTS_ITEM",
+  "path": "gem/aes/structures/fnts_item.ui",
+  "id": "FNTS_ITEM",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/aes-strukturen/",
+      "label": "AES-Strukturen"
+    },
+    {
+      "href": "/historical/de/evnt/",
+      "label": "EVNT"
+    },
+    {
+      "href": "/historical/de/fnt-dialog/",
+      "label": "FNT_DIALOG"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES-Strukturen",
+  "description": "FNTS_ITEM",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3138,
+  "parent": "aes-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/fnts_item.ui -->
+<pre>typedef struct _fnts_item
+{
+  /* Zeiger auf den nächsten Font oder 0L */
+  struct   _fnts_item  *next;
+  /* Anzeige-Funktion für eigene Fonts */
+  <a href="/historical/de/utxt-fn/">UTXT_FN</a>  display;
+  /* ID des Fonts */
+  int32_t  id;
+  /* muß 0 sein, da kein <a href="/historical/de/vdi/">VDI</a>-Font */
+  int16_t  index;
+  /* Flag für äquidistante Fonts */
+  int8_t   mono;
+  /* Flag für Vektorfont */
+  int8_t   outline;
+  /* Anzahl der vordefinierten Punkthöhen */
+  int16_t  npts;
+  /* Zeiger auf den vollständigen Namen */
+  int8_t   *full_name;
+  /* Zeiger auf den Familiennamen */
+  int8_t   *family_name;
+  /* Zeiger auf den Stilnamen */
+  int8_t   *style_name;
+  /* Zeiger auf Feld mit Punkthöhen */
+  int8_t   *pts;
+  /* reserviert, müssen 0 sein */
+  int32_t  reserved[4];
+} FNTS_ITEM;
+</pre>
+<p>Querverweis: <a href="/historical/de/fnts-add/">fnts_add</a> &nbsp; <a href="/historical/de/zeichensatzauswahl/">Zeichensatzauswahl</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

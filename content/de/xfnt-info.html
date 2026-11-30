@@ -1,0 +1,92 @@
+<!--
+{
+  "title": "XFNT_INFO",
+  "path": "gem/vdi/structures/xfnt_info.ui",
+  "id": "XFNT_INFO",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/vdi-strukturen/",
+      "label": "VDI-Strukturen"
+    },
+    {
+      "href": "/historical/de/rect32/",
+      "label": "RECT32"
+    },
+    {
+      "href": "/historical/de/aes/",
+      "label": "AES"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "VDI-Strukturen",
+  "description": "XFNT_INFO",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2542,
+  "parent": "vdi-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/structures/xfnt_info.ui -->
+<p>Diese Struktur ist wie folgt definiert:
+</p>
+<pre>typedef struct
+{
+   int32_t  size;            /* Länge der Struktur (vor Aufruf setzen!)  */
+   int16_t  format;          /* Fontformat                               */
+   int16_t  id;              /* Font-ID                                  */
+   int16_t  index;           /* <a href="/historical/de/index/">Index</a>                                    */
+   int8_t  font_name[50];    /* vollständiger Fontname                   */
+   int8_t  family_name[50];  /* Name der Fontfamilie                     */
+   int8_t  style_name[50];   /* Name des Fontstils                       */
+   int8_t  file_name1[200];  /* Name der 1. Fontdatei                    */
+   int8_t  file_name2[200];  /* Name der optionalen 2. Fontdatei         */
+   int8_t  file_name3[200];  /* Name der optionalen 3. Fontdatei         */
+   int16_t  pt_cnt;          /* Anzahl der Punkthöhen für <a href="/historical/de/vst-point/">vst_point</a>      */
+   int16_t  pt_sizes[64];    /* verfügbare Punkthöhen                    */
+} XFNT_INFO;
+</pre>
+<p><b>Hinweis:</b> Damit die Informationen in die Struktur
+eingetragen werden, muß die Größe der Struktur in die Komponente
+<i>size</i> eingetragen werden.
+</p>
+<p>Für die Komponente <i>format</i> gilt:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>1</td>
+  <td>=</td>
+  <td>Bitmap-Font</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>=</td>
+  <td>Speedo-Font</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>=</td>
+  <td>TrueType-Font</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>=</td>
+  <td>Type 1-Font</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>Alle Zeichenketten sind null-terminierte Strings im C-Format.
+Strukturelemente die nicht angefordert wurden, haben <i>keinen</i>
+definierten Inhalt.
+</p>
+<p>Querverweis: <a href="/historical/de/gem/">GEM</a> &nbsp; <a href="/historical/de/nvdi/">NVDI</a> &nbsp; <a href="/historical/de/vqt-xfntinfo/">vqt_xfntinfo</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

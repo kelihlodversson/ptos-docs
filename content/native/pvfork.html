@@ -1,0 +1,141 @@
+<!--
+{
+  "name": "Pvfork",
+  "title": "Fork and suspend the calling parent thread",
+  "opcode": 275,
+  "prototype": "long Pvfork(void);",
+  "args": [],
+  "description": [
+    "Creates a distinct PROCESS and PID with a private copy-on-write address space and user stack. It inherits open file bindings with shared file positions, current directories, DTA and search state, environment and limits.",
+    "A shared-root or multithreaded caller receives EACCDN. The native caller needs a managed scheduler anchor and an admitted user-return context.",
+    "The calling parent THREAD resumes only after the exact child completes or commits Pexec(200) in the same PROCESS. Failed replacement or another child’s exit leaves it suspended. Ordinary private child writes are isolated from the parent."
+  ],
+  "result": "Parent receives the child PID, child receives zero, and failure returns a negative GEMDOS error.",
+  "config": "CONF_WITH_FORK defaults on for eligible MMU builds with eager allocation or demand paging and requires CONF_WITH_EXEC_REPLACE. The saved-return path admits x32 with default segments and no FS/GS bases, ARMv7 A32 with idle VFP, or a 68040 format-0 trap frame with idle FPU on a stack-ABI build. Classic 68k ROM-window builds, fastcall builds and unsupported CPU return contexts return EINVFN.",
+  "paraTos": "POSIX Pvfork calls Pfork, so the parent does not wait for exact-child exit or committed replacement. With shared guest RAM, it still waits for the child to acknowledge its private snapshot. The pTOS-hosted guest dispatcher does not expose Pvfork.",
+  "sources": [
+    [
+      "ptos",
+      "bdos/mintproc.h",
+      "MiNT opcode constants"
+    ],
+    [
+      "ptos",
+      "doc/freemint-compatibility.txt",
+      "Native fork compatibility and admitted CPU state"
+    ],
+    [
+      "ptos",
+      "tools/test-native-process-config.py",
+      "Eager MMU, loader and ROM-window configuration tests"
+    ],
+    [
+      "ptos",
+      "tests/pclone/fork_parent_native.c",
+      "Native fork and exact-child synchronization tests"
+    ],
+    [
+      "ptos",
+      "bdos/Kconfig",
+      "Configuration gates"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "paratos",
+      "host/posix/README.md",
+      "ParaTOS POSIX backend contract"
+    ],
+    [
+      "paratos",
+      "tests/posix/pexec.py",
+      "ParaTOS POSIX execution and fork tests"
+    ],
+    [
+      "paratos",
+      "host/posix/proc.c",
+      "POSIX guest fork, exit and residency"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ]
+  ],
+  "related": [
+    "Pfork",
+    "Pexec",
+    "Pwaitpid"
+  ],
+  "legacy": {
+    "id": "Pvfork",
+    "prototype": "int16_t Pvfork ( void );",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 275,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="historical-availability">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-description">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
+The function Pvfork creates a copy of the current process.
+Parent and child process share the same address and data space, i.e.
+every change that the child makes to variables will also affect the
+parent. The new process starts its work when the function Pvfork
+returns.
+<br>&nbsp;
+<br>Note that if the parent is in supervisor-mode when the call is
+made, the child is placed in user-mode anyway.
+<br>&nbsp;
+<br>As both processes share the same address space (and stack),
+problems would arise if both ran at the same time. For this reason the
+parent is paused until the child process is either terminated or uses
+<a href="/historical/en/pexec/">Pexec</a> (mode 200) to write itself as a new process to a new address
+space.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-returns">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a>&nbsp; :</td>
+<td> In child process
+</td></tr>
+
+<tr><td class="historical-nowrap">&gt;0&nbsp;&nbsp;&nbsp; :</td>
+<td> New process ID in parent process
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#ENSMEM">ENSMEM</a>:</td>
+<td> Not enough memory available to create a new process
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
+<br>&nbsp;
+<pre>move.w    #275,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

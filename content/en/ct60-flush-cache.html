@@ -1,0 +1,104 @@
+<!--
+{
+  "title": "ct60_flush_cache",
+  "path": "xbios/ct60/fl_cache.ui",
+  "id": "ct60_flush_cache",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/ct60-xbios-extension/",
+      "label": "CT60 XBIOS extension"
+    },
+    {
+      "href": "/historical/en/bindings-for-ct60-cache/",
+      "label": "Bindings for ct60_cache"
+    },
+    {
+      "href": "/historical/en/bindings-for-ct60-flush-cache/",
+      "label": "Bindings for ct60_flush_cache"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "CT60 XBIOS extension",
+  "description": "Flush 68060 Caches.",
+  "prototype": "int32_t ct60_flush_cache( void );",
+  "operation": "Flush 68060 Caches.",
+  "function": true,
+  "order": 835,
+  "parent": "ct60-xbios-extension",
+  "bindings": {
+    "href": "/historical/en/bindings-for-ct60-flush-cache/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 50701,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/fl_cache.ui -->
+»ct60_flush_cache« - Flush 68060 Caches.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/fl_cache.ui -->
+50701 (0xc60d)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/fl_cache.ui -->
+This XBIOS function is used to flush the instruction and data
+caches inside the patched version of Xcontrol.
+<br>&nbsp;
+<br><b>Important:</b>
+<br>Please use the <a href="/historical/en/cachectrl/">CacheCtrl</a> function.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/fl_cache.ui -->
+<a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a> (0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/fl_cache.ui -->
+TOS 4.04 patched for CT60 hardware acceleration board
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/fl_cache.ui -->
+<a href="/historical/en/ct60-xbios-extension/">CT60 XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/fl_cache.ui -->
+<a href="/historical/en/bindings-for-ct60-flush-cache/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/fl_cache.ui -->
+<br>&nbsp;
+<pre>move.w    #$c60d,-(sp)    ; Offset 0
+trap      #14             ; call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #2,sp           ; correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

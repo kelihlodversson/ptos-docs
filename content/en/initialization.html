@@ -1,0 +1,105 @@
+<!--
+{
+  "title": "Initialization",
+  "path": "linea/init.ui",
+  "id": "Initialization",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/en/bitblt/",
+      "label": "BITBLT"
+    },
+    {
+      "href": "/historical/en/bindings-for-linea-init/",
+      "label": "Bindings for linea_init"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Line-A",
+  "description": "»Line-A initialization«",
+  "prototype": "See 'Bindings for linea_init'",
+  "operation": "»Line-A initialization«",
+  "function": true,
+  "order": 3864,
+  "parent": "line-a",
+  "bindings": {
+    "href": "/historical/en/bindings-for-linea-init/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/init.ui -->
+»Line-A initialization«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A number:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/init.ui -->
+$A000
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/init.ui -->
+This Line-A function serves to inquire the address of the
+Line-A parameter block.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/init.ui -->
+The function returns in d0 and a0 a pointer to the parameter
+block. In a1 a pointer to a field with 3 addresses of the system fonts
+will be returned, and in a2 a pointer to the start addresses of the
+Line-A routines.
+<br>&nbsp;
+<br><b>Note:</b> Some bindings, as that from TC, for instance, do
+not return the addresses to the caller, but set the parameters for the
+call of the Line-A functions themselves internally.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/init.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/init.ui -->
+<a href="/historical/en/bindings-for-linea-init/">Binding</a> &nbsp; <a href="/historical/en/linea/">LINEA</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/init.ui -->
+<br>&nbsp;
+<pre>; Save registers
+movem.l   D0-D2/A0-A2,-(A7)
+; <a href="/historical/en/line-a/">Line-A</a> opcode
+dc.w      $A000
+; Pointer parameter block <a href="/historical/en/linea/">LINEA</a>
+move.l    A0,pParamblk
+; Pointer system fonts
+move.l    A1,pFnthdr
+; Pointer start addr. <a href="/historical/en/line-a/">Line-A</a> routines
+move.l    a2,pFktadr
+; Restore registers
+movem.l   (a7)+,d0-d2/a0-a2
+</pre>
+<!-- END_TOS.HYP -->
+</template>

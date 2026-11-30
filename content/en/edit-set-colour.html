@@ -1,0 +1,140 @@
+<!--
+{
+  "title": "edit_set_colour",
+  "path": "gem/aes/edit_/edit_set_colour.ui",
+  "id": "edit_set_colour",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/editable-object-functions/",
+      "label": "Editable object functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-edit-set-buf/",
+      "label": "Bindings for edit_set_buf"
+    },
+    {
+      "href": "/historical/en/bindings-for-edit-set-colour/",
+      "label": "Bindings for edit_set_colour"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Editable object functions",
+  "description": "Alter settings: Colours",
+  "prototype": "void edit_set_colour ( OBJECT *tree, int16_t obj, int16_t\ntcolour, int16_t bcolour );",
+  "operation": "Alter settings: Colours",
+  "function": true,
+  "order": 2690,
+  "parent": "editable-object-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-edit-set-colour/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_colour.ui -->
+»Edit Object Set Colour« - Alter settings: Colours
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_colour.ui -->
+217 (sub-opcode 2)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_colour.ui -->
+The call edit_set_colour is used to alter the colours in an
+editable object. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">tree</td>
+<td> Object tree
+</td></tr>
+
+<tr><td class="historical-nowrap">obj</td>
+<td> Object index
+</td></tr>
+
+<tr><td class="historical-nowrap">tcolour</td>
+<td> Text colour
+</td></tr>
+
+<tr><td class="historical-nowrap">bcolour</td>
+<td> Background colour
+
+</td></tr>
+</tbody></table></div>
+
+<br>If one of the two attributes is to remain unchanged then -1 can
+be passed.
+<br>&nbsp;
+<br>If the editable object was opened previously, then one should
+generally trigger a redraw when changing one of the attributes.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_colour.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_colour.ui -->
+As of <a href="/historical/en/magic/">MagiC</a> 5.20 by means of a shared library.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_colour.ui -->
+<a href="/historical/en/editable-object-functions/">Editable object functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_colour.ui -->
+<a href="/historical/en/bindings-for-edit-set-colour/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_colour.ui -->
+<br>&nbsp;
+<pre>void <a href="/historical/en/edit-set-colour/">edit_set_colour</a> ( <a href="/historical/en/object/">OBJECT</a> *tree, int16_t obj,
+                       int16_t tcolour, int16_t bcolour )
+{
+   int_in[0]  = obj;
+   int_in[1]  = 2;      /* Sub-opcode for function */
+   int_in[2]  = tcolour;
+   int_in[3]  = bcolour;
+
+   addr_in[0] = tree;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>( 217 );
+
+   return;
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

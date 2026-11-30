@@ -1,0 +1,158 @@
+<!--
+{
+  "title": "Bconin",
+  "path": "bios/function/bconin.u",
+  "id": "Bconin",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/das-bios/",
+      "label": "Das BIOS"
+    },
+    {
+      "href": "/historical/de/bios-trap/",
+      "label": "bios-Trap"
+    },
+    {
+      "href": "/historical/de/bindings-fur-bconin/",
+      "label": "Bindings für Bconin"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Das BIOS",
+  "description": "Zeichen einlesen.",
+  "prototype": "int32_t Bconin ( int16_t dev );",
+  "operation": "Zeichen einlesen.",
+  "function": true,
+  "order": 15,
+  "parent": "das-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-bconin/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 2,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dev"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+»Bios console input« - Zeichen einlesen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Biosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+2
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+Die <a href="/historical/de/bios/">BIOS</a>-Routine Bconin liest ein Zeichen von einem
+Peripheriegerät ein. Für <i>dev</i> können folgende Geräte
+angegeben werden:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center"><i>dev</i></td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>prn: (Drucker)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>aux: (serielle Schnittstelle)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>con: (Console)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>MIDI-Schnittstelle</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>intelligente Tastatur</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td>Bildschirm</td>
+</tr>
+<tr>
+  <td class="historical-align-center">6</td>
+  <td>ST kompatible RS232-Port (Modem 1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">7</td>
+  <td>SCC Kanal B (Modem 2)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">8</td>
+  <td>TTMFP serial Port (Modem 3)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">9</td>
+  <td>SCC Kanal A (Modem 4)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Dabei sind Gerätenummern ab 6 erst ab dem TOS030 des Atari-TT
+verfügbar. Eine falsche Angabe für <i>dev</i> kann zum Absturz des
+Systems führen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+Die Funktion liefert als Ergebnis das eingelesene Zeichen in
+den Bits 0..7 zurück. Beim Lesen von der Console enthalten die Bits
+16 bis 23 den <a href="/historical/de/der-scan-code/">Scancode</a> der betreffenden Taste. Ist zusätzlich das
+entsprechende Bit der Systemvariablen <a href="/historical/de/die-systemvariablen/#conterm">conterm</a> gesetzt, so befindet
+sich in den Bits 24 bis 31 der aktuelle Wert von <a href="/historical/de/kbshift/">Kbshift</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+In allen <a href="/historical/de/tos/">TOS</a> Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+<a href="/historical/de/bindings-fur-bconin/">Binding</a> &nbsp; <a href="/historical/de/bconout/">Bconout</a> &nbsp; <a href="/historical/de/keytbl/">Keytbl</a> &nbsp; <a href="/historical/de/bconmap/">Bconmap</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+<br>&nbsp;
+<pre>move.w    dev,-(sp)    ; Offset 2
+move.w    #2,-(sp)     ; Offset 0
+trap      #13          ; <a href="/historical/de/bios/">BIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

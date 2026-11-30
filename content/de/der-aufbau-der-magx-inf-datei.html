@@ -1,0 +1,539 @@
+<!--
+{
+  "title": "Der Aufbau der MAGX.INF-Datei",
+  "path": "magic/magicinf.u",
+  "id": "Der_20Aufbau_20der_20MAGX.INF-Datei",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/magic/",
+      "label": "MagiC"
+    },
+    {
+      "href": "/historical/de/das-verzeichnis-u-shm/",
+      "label": "Das Verzeichnis U:\\SHM"
+    },
+    {
+      "href": "/historical/de/beispiel-einer-magx-inf-datei/",
+      "label": "Beispiel einer MAGX.INF-Datei"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC",
+  "description": "Der Aufbau der MAGX.INF-Datei",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3863,
+  "parent": "magic"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/magicinf.u -->
+<a id="MAGX.INF-Datei_20von_20MagiC"></a>
+<p>Über die MAGX.INF-Datei können Einstellungen vorgenommen
+werden, die das Verhalten von <a href="/historical/de/magic/">MagiC</a> beeinflussen. Es gilt:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Eintrag</td>
+<td> Bedeutung
+<br>&nbsp;
+<a id="UDO__23_ACC"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_ACC</td>
+<td> Von dem in dieser Zeile angegebenen Pfad werden die <a href="/historical/de/accessories/">Accessories</a>
+geladen; fehlt diese Zeile, werden sie vom aktuellen Verzeichnis des
+Bootlaufwerks geladen, also i.a. vom Wurzelverzeichnis.
+<br>&nbsp;
+<a id="UDO__23_APP"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_APP</td>
+<td> Über diese Zeile kann das Verzeichnis zum Starten der
+'Auto-Applikationen' angegeben werden. Die hier vorhandenen Programme
+werden dann noch vor dem Start der Shell geladen, und stehen quasi
+sofort zur Verfügung. Die Programme werden dabei im Grafik-Modus
+gestartet. <b>Achtung:</b> Hier sollten nur Programme abgelegt
+werden, die sich maßvoll in Bezug auf den Speicher verhalten; lädt
+man etwa WORDPLUS auf diese Weise, so kann kein anderes Programm mehr
+geladen werden, wenn man den Speicherhunger nicht mit LIMITMEM
+begrenzt hat.
+<br>&nbsp;
+<a id="UDO__23_AUT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_AUT</td>
+<td> Legt ein Programm fest, daß beim Systemstart automatisch und
+anstelle des Desktops bzw. der Default-Shell geladen und (im
+Grafikmodus) gestartet werden soll. Erst wenn sich die hier angegebene
+Applikation beendet, und keinen Nachfolger per <a href="/historical/de/shel-write/">shel_write</a> bestimmt
+hat, wird das Desktop bzw. die Default-Shell gestartet; der Eintrag
+ist somit besonders praktisch für ein 'Login-Programm' in Netzwerken.
+<br>&nbsp;
+<a id="UDO__23_BKG"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_BKG</td>
+<td> Mit diesem Eintrag kann man Farbe und Füllmuster des
+Default-Desktop- Hintergrunds einstellen. Es wird eine Zahl
+&lt;num&gt; angegeben. &lt;num&gt; = 120 (== 0x78) ergibt
+beispielsweise Hellgrau. Dabei ist 0x70 das Füllmuster (7=ganz
+gefüllt) und 8 die Farbe. Der Code entspricht also dem Wert, der im
+<a href="/historical/de/aes/">AES</a>-Objekt <a href="/historical/de/objektarten-des-aes/#G_BOX">G_BOX</a> das Aussehen eines gefüllten Rechtecks festlegt.
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 5.20
+<br>&nbsp;
+<a id="UDO__23_BUF"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_BUF</td>
+<td> Legt die Größe des Shell-Puffers fest; dieser muß variabel
+sein, damit alle beliebigen Shells ihren Daten unterbringen können.
+Die Zahl darf nicht größer als 65535 sein; es werden immer
+mindestens 4192 Bytes reserviert. Die Größe dieses Puffers kann von
+einem Programm per <a href="/historical/de/shel-get/">shel_get</a> ermittelt werden. Ein zu kleiner Wert
+sorgt dafür, daß nicht alle Daten abgespeichert werden können.
+<br>&nbsp;
+<a id="UDO__23_CTR"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_CTR</td>
+<td> Dieser Eintrag kennzeichnet das Ende der <a href="/historical/de/magic/">MagiC</a>-Variablen, und
+dient als Kennzeichnung dafür, daß die folgenden Daten (des
+Kontrollfelds bzw. Desktops) direkt in den Shellpuffer übernommen
+werden.
+<br>&nbsp;
+<a id="UDO__23_DEV"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_DEV</td>
+<td> Legt die Gerätenummer für das <a href="/historical/de/vdi/">VDI</a> fest; die Gerätenummer
+wird nicht ausgewertet, wenn das System für einen <a href="/historical/de/shel-write/#Aufl_C3_B6sungswechsel">Auflösungswechsel</a>
+gerade neu gestartet wird. Gibt das <a href="/historical/de/vdi/">VDI</a> beim Öffnen der Workstation
+einen Fehlercode zurück, so wird es noch einmal mit Gerätenummer 1
+(aktuelle Auflösung) gestartet. Die üblichen Auflösungen von ST/TT
+sind:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>2 = ST niedrig,</td>
+  <td>3 = ST mittel,</td>
+  <td>4 = ST hoch</td>
+</tr>
+<tr>
+  <td>6 = TT mittel,</td>
+  <td>8 = TT hoch,</td>
+  <td>9 = TT niedrig</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Weitere sind von den Gerätetreibern abhängig, die in der Datei
+ASSIGN.SYS angemeldet wurden. Ab <a href="/historical/de/magic/">MagiC</a> 4 muß hinter der o.g. Ziffer
+eine weitere angegeben werden, die den Falcon-Auflösungsmodus
+beschreibt. Diese zweite Zahl muß zwingend angegeben werden, da sonst
+die MAGX.INF-Datei nicht gelesen wird.
+<br>&nbsp;
+<a id="UDO__23_DRV"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_DRV</td>
+<td> Nicht mehr vorhanden ab ab Mag!X 2.0.
+<br>&nbsp;
+<a id="UDO__23_ENV"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_ENV</td>
+<td> Über diesen Eintrag können Environment-Variablen definiert
+werden. Da die Zeichenketten bis zum Zeilenende übernommen werden,
+darf kein Kommentar hinter einer #_ENV-Zeile stehen (dies ist
+notwendig, um z.B. auch Semikolons oder Leerstellen im
+Environment-String zuzulassen). Das vom <a href="/historical/de/bios/">BIOS</a> übermittelte Environment
+wird genau dann vom <a href="/historical/de/aes/">AES</a> benutzt, und weitergegeben, wenn keine
+#_ENV-Zeile angegeben wurde.
+<br>&nbsp;
+<a id="UDO__23_FLG"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_FLG</td>
+<td> Legt verschiedene Einstellungen von <a href="/historical/de/magic/">MagiC</a> fest. Der hier
+stehende Wert wird als Bitvektor aufgefaßt, und wie folgt
+interpretiert:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0 =</td>
+<td> Position des <a href="/historical/de/magic/">MagiC</a>-Logos (gesetzt ==&gt; links)
+<br>ab Mag!X 2.0
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-1 =</td>
+<td> Aktivierung des 3D-Looks (gesetzt ==&gt; 3D aus)
+<br>ab <a href="/historical/de/magic/">MagiC</a> 3.0
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-2 =</td>
+<td> Backdrop Button zeigen ? (gesetzt ==&gt; nein)
+<br>ab <a href="/historical/de/magic/">MagiC</a> 3.0
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-3 =</td>
+<td> Fensternamen im 3D-Look? (gesetzt ==&gt; nein)
+<br>ab <a href="/historical/de/magic/">MagiC</a> 4.0
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-4 =</td>
+<td> 3D-Schrift im Fenstertitel? (gesetzt ==&gt; nein)
+<br>ab <a href="/historical/de/magic/">MagiC</a> 4.0
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-5 =</td>
+<td> Echzeit-Scrolling benutzen? (gesetzt ==&gt; nein)
+<br>ab <a href="/historical/de/magic/">MagiC</a> 4.02
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-6 =</td>
+<td> Echzeitvergößern und -verschieben benutzen? (gesetzt ==&gt;
+nein)
+<br>ab <a href="/historical/de/magic/">MagiC</a> 5.10
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-7 =</td>
+<td> 3D-Menüs benutzen? (gesetzt ==&gt; ja)
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.00
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Fehlt dieser Eintrag, so werden alle Flags als
+0 angenommen. Ist Bit-2 gesetzt, so kann ein Backdrop durch einen
+kurzen Klick auf das Namensfeld eines <i>aktiven</i> Fensters
+ausgelöst werden.
+<br>&nbsp;
+<a id="UDO__23_FSL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_FSL</td>
+<td> Hier kann man Einstellungen an der <a href="/historical/de/dateiauswahl/">Dateiauswahl</a> "file
+selector" vornehmen. Dabei kommt zunächst ein Flag, das zur Zeit
+noch ignoriert wird und daher immer Null sein sollte. Es folgt eine
+Zeichenkette möglicher Dateitypen, die durch ';' getrennt sind.
+Doppelmuster werden voneinander durch ',' getrennt (z.B.
+"*.PRG,*.APP" oder "*.JPG,*.JPEG").
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 5.10
+<br>&nbsp;
+<a id="UDO__23_HDV"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_HDV</td>
+<td> Nicht mehr vorhanden ab 2.0.
+<br>&nbsp;
+<a id="UDO__23_INW"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_INW</td>
+<td> Hiermit kann man das Aussehen der <a href="/historical/de/wind-create/#INFO">INFO</a>-Zeile aller Fenster
+ändern
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">lineh</td>
+<td> Zeilenhöhe. Eine Höhe von 0 bedeutet: Standardhöhe
+</td></tr>
+
+<tr><td class="historical-nowrap">fontID</td>
+<td> Zeichensatz-ID für die <a href="/historical/de/wind-create/#INFO">INFO</a>-Zeile. Eine 0 bedeutet: derselbe
+Zeichensatz wie für den großen <a href="/historical/de/aes/">AES</a>-Text
+</td></tr>
+
+<tr><td class="historical-nowrap">monoFlag</td>
+<td> 1 (äquidistant) oder 0 (proportional)
+</td></tr>
+
+<tr><td class="historical-nowrap">fontH</td>
+<td> Zeichensatzhöhe für <a href="/historical/de/vst-height/">vst_height</a>()
+
+</td></tr>
+</tbody></table></div>
+
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.00
+<br>&nbsp;
+<a id="UDO__23_MAG"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_MAG</td>
+<td> Dieser Eintrag ist reserviert, und dient z.Zt. lediglich als
+reiner Kommentar.
+<br>&nbsp;
+<a id="UDO__23_OBS"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_OBS</td>
+<td> Die Höhe einer Ressource-Einheit läßt sich ab <a href="/historical/de/magic/">MagiC</a> 5.20
+unabhängig vom großen <a href="/historical/de/aes/">AES</a>-Zeichensatz festlegen. Insbesondere bei
+Vektorfonts sollte hier ein festes Raster von 8*16 eingetragen werden,
+um Anwenderprogramme nicht zu verwirren.
+<br>Syntax: #_OBS &lt;horiz.Raster&gt; &lt;vertik.Raster&gt; 0 0
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 5.20
+<br>&nbsp;
+<a id="UDO__23_SCP"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_SCP</td>
+<td> Legt das Verzeichnis für das <a href="/historical/de/gem/">GEM</a>-Klemmbrett (Clipboard) fest;
+hier sollte immer ein existierendes Verzeichnis angegeben werden, da
+es anderenfalls undefiniert ist.
+<br>&nbsp;
+<a id="UDO__23_SHL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_SHL</td>
+<td> Enthält das Verzeichnis der Default-Shell, die ggfs. erst nach
+einer Abarbeitung des #_AUT-Eintrags gestartet wird. Die Shell wird
+immer im Grafikmodus gestartet; fehlt dieser Eintrag, so wird MAGXDESK
+gestartet.
+<br>&nbsp;
+<a id="UDO__23_SLB"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_SLB</td>
+<td> Hier kann man beliebig viele SharedLibraries laden. Sie werden
+beim Start des <a href="/historical/de/aes/">AES</a> geladen und beim Beenden bzw. <a href="/historical/de/shel-write/#Aufl_C3_B6sungswechsel">Auflösungswechsel</a>
+wieder freigegeben.
+<br>Einige davon (WINFRAME) ändern Eigenschaften des AES (quasi
+als Systemerweiterung), andere (PDLG, EDITOBJC) können
+"vorgehalten" werden, d.h. wenn ein Programm <a href="/historical/de/slbopen/">Slbopen</a>()
+aufruft, brauchen die Bibliotheken nicht extra nachgeladen zu werden.
+Sinnvoll, wenn man genügend Speicher oder ein langsames
+Speichermedium hat (das Nachladen einer SLB kostet Zeit).
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.00
+<br>&nbsp;
+<a id="UDO__23_TRM"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_TRM</td>
+<td> Enthält den Programmnamen und vollständigen Pfad für das
+Programm, das die Umlenkung von <a href="/historical/de/tos/">TOS</a>-Programmen in Fenster durchführt.
+Beim Start des ersten <a href="/historical/de/tos/">TOS</a>-Programms wird das hier angegebene Programm
+automatisch vorher in den Speicher geladen, falls es noch nicht
+geladen ist.
+<br>&nbsp;
+<br>ab Mag!X 2.0
+<br>&nbsp;
+<a id="UDO__23_TSL"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_TSL</td>
+<td> Steuert die Verteilung der Rechenzeit zwischen Vorder- und
+Hintergrundprozeß. Der erste Wert gibt die Länge einer Zeitscheibe
+in 5ms-Einheiten an, der zweite die Hintergrundpriorität. Ein Wert
+von 32 für letztere bedeutet eine Priorität von 1:32 für
+Hintergrundprozesse. Fehlt der Eintrag, so wird kein preemptives
+Multitasking sondern kooperatives Multitasking aktiviert. Den hierduch
+definierte Wert kann auch über das beiliegende Konfigurations ACC/CPX
+eingestellt werden. <b>Tip:</b> Bei Bootproblemen empfiehlt es sich,
+dieses Kommando aus der Datei 'magx.inf' zu entfernen, und die
+Einstellung erst durch das CPX-Modul vornehmen zu lassen; in diesem
+Fall läuft die Bootphase kooperativ ab, wodurch Timing-Probleme
+zumeist vermieden werden können.
+<br>&nbsp;
+<br>ab Mag!X 2.0
+<br>&nbsp;
+<a id="UDO__23_TXB"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_TXB</td>
+<td>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">#_TXS</td>
+<td> Zeichensatz und -höhe lassen sich ab <a href="/historical/de/magic/">MagiC</a> 5.20 für den
+kleinen und den großen <a href="/historical/de/aes/">AES</a>-Zeichensatz getrennt einstellen. Hier muß
+unbedingt angegeben werden, ob der Zeichensatz proportional oder
+äquidistant ist. Proportionale Zeichensätze funktionieren ab <a href="/historical/de/magic/">MagiC</a>
+6. Syntax
+<br>für den großen Zeichensatz: #_TXB &lt;fontID&gt;
+&lt;monoFlag&gt; &lt;pixelHöhe&gt;
+<br>für den kleinen Zeichensatz: #_TXS &lt;fontID&gt;
+&lt;monoFlag&gt; &lt;pixelHöhe&gt;
+<br>
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 5.20
+<br>&nbsp;
+<a id="UDO__23_TXT"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_TXT</td>
+<td> Legt den Font und die Texthöhe des AES-Zeichensatzes fest;
+das Format lautet: &lt;Höhe großer Font&gt; &lt;Höhe kleiner
+Font&gt; &lt;Font-ID&gt; Die Zeichenhöhe wird vom <a href="/historical/de/aes/">AES</a> per <a href="/historical/de/vst-height/">vst_height</a>
+gesetzt; Höhen von 0 bedeuten Standardeinstellungen; Font-ID 1 ist
+der Systemzeichensatz.
+<br>&nbsp;
+<br>ab Mag!X 2.0, zusätzlicher Parameter; nicht mehr vorhanden ab
+<a href="/historical/de/magic/">MagiC</a> 6.00
+<br>&nbsp;
+<a id="UDO__23_WND"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">#_WND</td>
+<td> Legt die Anzahl der Fenster fest, die maximal verwaltet werden
+können. Gültige Werte liegen im Bereich zwischen 0 und 64; es
+sollten jedoch keine Werte &lt; 16 eingetragen werden. Fehlt dieser
+Eintrag, so wird von einem Wert von 16 ausgegangen.
+<br>&nbsp;
+<br>ab Mag!X 2.0
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">#[<a href="/historical/de/aes-bindings/#aes">aes</a>]</td>
+<td> Mit der auf diesen Befehl folgenden Zeile beginnen die
+Informationen für das AES. Die für das AES relevanten Zeilen
+beginnen alle mit #_???. Wird diese Abschnittskennung nicht gefunden,
+so wird implizit eine solche vor der ersten Zeile angenommen.
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 5.01
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">#[boot]</td>
+<td> Dier Werte ab dieser Abschnittkennung werden vor den Start des
+AES ausgewertet.
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.00
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">#[shelbuf]</td>
+<td> Mit dieser Abschnittkennung endet der <a href="/historical/de/aes/">AES</a>-Abschnitt.
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.00
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">#[vfat]</td>
+<td> Mit diesem Eintrag können diejenigen Laufwerke festgelegt
+werden, die lange Dateinamen im Windows95-Format unterstützen sollen;
+er ist daher als Alternative zum Programm <a href="/historical/de/die-zusatzprogramme-fur-magic/#VFATCONF">VFATCONF</a> anzusehen. Die auf
+diesen Eintrag folgende Zeile muss mit dem Schlüsselwort
+<i>drives</i> beginnen, und enthält eine Auflistung der Laufwerke,
+die die langen Dateinamen unterstützen sollen. <b>Beispiel:</b>
+drives=cdef. Für jedes so angegebene Laufwerk wird zuerst ein Unmount
+durchgeführt, so daß es möglich ist, die langen Dateinamen auch auf
+dem Bootlaufwerk zu benutzen.
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 5.01
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">aux</td>
+<td> Die <a href="/historical/de/gemdos/">GEMDOS</a>-Standarddateien lassen sich jetzt auch auf
+<a href="/historical/de/bios/">BIOS</a>-Geräte umlenken, die in u:\dev liegen: aux=u:\dev\modem
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.20
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">biosdev</td>
+<td> Festlegung der <a href="/historical/de/bios/">BIOS</a>-Geräte. Da ohne Änderungen an der
+MAGX.INF ab <a href="/historical/de/magic/">MagiC</a> 6.20 ein paar Dateinamen in u:/dev fehlen werden,
+hier einige Beispiele für verschiedene Rechnertypen, die zu ergänzen
+sind:
+<br>&nbsp;
+<pre>Atari ST:
+biosdev=3,u:\dev\midi
+biosdev=6,u:\dev\modem1
+
+Atari Mega-STE:
+biosdev=3,u:\dev\midi
+biosdev=6,u:\dev\modem1
+biosdev=7,u:\dev\modem2
+biosdev=8,u:\dev\serial2
+
+Atari TT:
+biosdev=3,u:\dev\midi
+biosdev=6,u:\dev\modem1
+biosdev=7,u:\dev\modem2
+biosdev=8,u:\dev\serial1
+biosdev=9,u:\dev\serial2
+
+Atari Falcon:
+biosdev=3,u:\dev\midi
+biosdev=6,u:\dev\modem1
+biosdev=7,u:\dev\lan
+
+Mac:
+(keine)
+</pre>
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.20
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">cookie</td>
+<td> Legt die Anzahl der Cookies im <a href="/historical/de/cookie-jar/">Cookie-Jar</a> fest. Standardmäßig
+werden immer mindestens 20 Cookies angelegt.
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.00
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">con</td>
+<td> Die GEMDOS-Standarddateien lassen sich jetzt auch auf
+BIOS-Geräte umlenken, die in u:\dev liegen: con=u:\dev\console
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.20
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">image</td>
+<td> Ausgabe eines Logos, das zentriert dargestellt wird.
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.00
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">log</td>
+<td> Die BIOS-Ausgaben des AUTO-Ordners werden abgefangen in und
+die angegebe Datei geschrieben.
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.00
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">prn</td>
+<td> Die GEMDOS-Standarddateien lassen sich jetzt auch auf
+BIOS-Geräte umlenken, die in u:\dev liegen: prn=u:\dev\prn
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.20
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">titel</td>
+<td> Vor Ausführen des AUTO Ordners kann der Bildschirm zunächst
+gekachelt werden.
+<br>&nbsp;
+<br>ab <a href="/historical/de/magic/">MagiC</a> 6.00
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Hinweis:</b> Zeilen die mit einem Semikolon beginnen werden
+ignoriert, und können deshalb für <i>Kommentarzwecke</i> benutzt
+werden. Ab <a href="/historical/de/magic/">MagiC</a> 5 wird eine fehlerhafte Zeile beim Auswerten der
+'magx.inf'-Datei auf dem Bildschirm dargestellt; da das AES zu
+diesem Zeitpunkt aber noch nicht initialisiert ist, kann die Ausgabe
+nicht in einer Dialogbox erfolgen.
+</p>
+<p>Querverweis: <a href="/historical/de/beispiel-einer-magx-inf-datei/">Beispielhafter Aufbau</a> &nbsp; <a href="/historical/de/magic/">MagiC</a> &nbsp; <a href="/historical/de/style-guidelines/">Style-Guidelines</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

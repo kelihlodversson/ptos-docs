@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "Bindings für Midiws",
+  "path": "xbios/intrface/midiws.ui",
+  "id": "Bindings_20f_C3_BCr_20Midiws",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/midiws/",
+      "label": "Midiws"
+    },
+    {
+      "href": "/historical/de/midiws/",
+      "label": "Midiws"
+    },
+    {
+      "href": "/historical/de/offgibit/",
+      "label": "Offgibit"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Midiws",
+  "description": "Bindings für Midiws",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1103,
+  "parent": "midiws"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/midiws.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>void <a href="/historical/de/midiws/">Midiws</a>( int16_t cnt, void *ptr );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       ptr          ; Offset 4
+move.w    cnt,-(sp)    ; Offset 2
+move.w    #12,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #8,sp        ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

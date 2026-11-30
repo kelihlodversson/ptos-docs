@@ -1,0 +1,112 @@
+<!--
+{
+  "name": "S_PROCIDENT",
+  "title": "Read a process identity snapshot",
+  "opcode": 340,
+  "mode": -8,
+  "prototype": "long Ssystem(short mode, long identity, long size);",
+  "args": [
+    [
+      "mode",
+      2,
+      "S_PROCIDENT (−8)."
+    ],
+    [
+      "identity",
+      4,
+      "Address of a writable PROCESS_IDENTITY."
+    ],
+    [
+      "size",
+      4,
+      "Exactly 16 bytes."
+    ]
+  ],
+  "description": [
+    "Select current PROCESS (selector 0, number and PID zero), a nonzero PROCESS number (selector 1, PID zero), or a PID 1–32767 (selector 2, number zero). The copyout contains the number, PID and zero selector.",
+    "The PROCESS number is non-recycled. Its two 32-bit words are low then high in both byte orders. The snapshot grants no ownership or wait rights and can describe a retained, retired identity."
+  ],
+  "result": "Zero on success. ESRCH indicates an unknown identity, EINVAL a malformed key or wrong size, and EIMBA a copy fault.",
+  "config": "Requires CONF_WITH_SSYSTEM and CONF_WITH_KPROC. S_INQUIRE discovers the mode.",
+  "paraTos": "This native Ssystem mode is unsupported in the POSIX and pTOS-hosted 68k guest dispatchers.",
+  "sources": [
+    [
+      "ptos",
+      "bdos/ssystem.c",
+      "Ssystem dispatch and discovery"
+    ],
+    [
+      "ptos",
+      "bdos/ssystem.h",
+      "Mode constants and structure declarations"
+    ],
+    [
+      "ptos",
+      "include/process_identity.h",
+      "Fixed layout and query selectors"
+    ],
+    [
+      "ptos",
+      "tests/process_identity_layout.c",
+      "ABI layout checks"
+    ],
+    [
+      "ptos",
+      "tests/pclone/process_search.h",
+      "Native identity probes"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "host/posix/sys.c",
+      "POSIX guest Ssystem mode dispatch"
+    ]
+  ],
+  "related": [
+    "Ssystem",
+    "S_PROCNAME",
+    "S_PROCEXEC",
+    "appl_init"
+  ],
+  "layout": {
+    "caption": "PROCESS_IDENTITY",
+    "bytes": 16,
+    "alignment": 4,
+    "fields": [
+      {
+        "name": "number_low",
+        "offset": 0,
+        "bytes": 4,
+        "detail": "Low 32 bits of the PROCESS number."
+      },
+      {
+        "name": "number_high",
+        "offset": 4,
+        "bytes": 4,
+        "detail": "High 32 bits of the PROCESS number."
+      },
+      {
+        "name": "pid",
+        "offset": 8,
+        "bytes": 4,
+        "detail": "Recyclable signed MiNT PID."
+      },
+      {
+        "name": "selector",
+        "offset": 12,
+        "bytes": 4,
+        "detail": "Selects input key. The returned selector is zero."
+      }
+    ]
+  }
+}
+-->

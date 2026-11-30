@@ -1,0 +1,337 @@
+<!--
+{
+  "title": "VT-52-Terminal",
+  "path": "bios/vt52.u",
+  "id": "VT-52-Terminal",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bios/",
+      "label": "BIOS"
+    },
+    {
+      "href": "/historical/de/cookie-nf/",
+      "label": "Cookie, __NF"
+    },
+    {
+      "href": "/historical/de/bell/",
+      "label": "Bell"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "BIOS",
+  "description": "VT-52-Terminal",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3738,
+  "parent": "bios"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/vt52.u -->
+<p>Die Ausgabefunktionen des <a href="/historical/de/gemdos/">GEMDOS</a> bzw. <a href="/historical/de/bios/">BIOS</a> können ein VT-52 Videoterminal
+emulieren. Alle Steuersequenzen werden durch das ESC Zeichen des
+<a href="/historical/de/ascii-tabelle/">ASCII-Codes</a> eingeleitet, dem weitere Zeichen für die gewünschte Funktion
+folgen. Deshalb spricht man auch von <i>Escape-Sequenzen</i>.
+Zusätzlich stehen auch die Steuerzeichen des ASCII-Codes zur
+Verfügung.
+</p>
+<p>Der VT-52 Emulator stellt die folgenden Steuercodes zur
+Verfügung:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Code</td>
+  <td>Name</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>BEL</td>
+  <td><a href="/historical/de/bell/">Bell</a></td>
+  <td>Systemglocke.</td>
+</tr>
+<tr>
+  <td>BS</td>
+  <td><a href="/historical/de/escapesequenzen/">Backspace</a></td>
+  <td>Zeichen links vom Cursor löschen</td>
+</tr>
+<tr>
+  <td>HT</td>
+  <td><a href="/historical/de/escapesequenzen/">Tabulator</a></td>
+  <td>horizontaler Tabulator</td>
+</tr>
+<tr>
+  <td>LF</td>
+  <td><a href="/historical/de/line-feed/">Line feed</a></td>
+  <td>Zeilenvorschub</td>
+</tr>
+<tr>
+  <td>VT</td>
+  <td><a href="/historical/de/escapesequenzen/">Tabulator</a></td>
+  <td>vertikaler Tabulator</td>
+</tr>
+<tr>
+  <td>FF</td>
+  <td><a href="/historical/de/escapesequenzen/">Formfeed</a></td>
+  <td>Seitenvorschub</td>
+</tr>
+<tr>
+  <td>CR</td>
+  <td><a href="/historical/de/return/">Carriage Return</a></td>
+  <td>Cursor zum Anfang der Zeile.</td>
+</tr>
+<tr>
+  <td>ESC A</td>
+  <td><a href="/historical/de/cur-up/">Cursor up</a></td>
+  <td>Cursor eine Zeile nach oben.</td>
+</tr>
+<tr>
+  <td>ESC B</td>
+  <td><a href="/historical/de/cur-down/">Cursor down</a></td>
+  <td>Cursor eine Zeile nach unten.</td>
+</tr>
+<tr>
+  <td>ESC C</td>
+  <td><a href="/historical/de/cur-right/">Cursor right</a></td>
+  <td>Cursor eine Spalte nach rechts.</td>
+</tr>
+<tr>
+  <td>ESC D</td>
+  <td><a href="/historical/de/cur-left/">Cursor left</a></td>
+  <td>Cursor eine Spalte nach links.</td>
+</tr>
+<tr>
+  <td>ESC E</td>
+  <td><a href="/historical/de/clear-home/">Clear screen</a></td>
+  <td>Bildschirm löschen.</td>
+</tr>
+<tr>
+  <td>ESC H</td>
+  <td><a href="/historical/de/cur-home/">Cursor home</a></td>
+  <td>Cursor in die obere linke Ecke.</td>
+</tr>
+<tr>
+  <td>ESC I</td>
+  <td><a href="/historical/de/scroll-up/">Cursor up and insert</a></td>
+  <td>Cursor eine Zeile nach oben und scrollen.</td>
+</tr>
+<tr>
+  <td>ESC J</td>
+  <td><a href="/historical/de/clear-down/">Clear to end of screen</a></td>
+  <td>Bildschirm ab Cursor löschen.</td>
+</tr>
+<tr>
+  <td>ESC K</td>
+  <td><a href="/historical/de/clear-eol/">Clear to end of line</a></td>
+  <td>Aktuelle Zeile ab Cursor löschen.</td>
+</tr>
+<tr>
+  <td>ESC L</td>
+  <td><a href="/historical/de/ins-line/">Insert line</a></td>
+  <td>Zeile einfügen.</td>
+</tr>
+<tr>
+  <td>ESC M</td>
+  <td><a href="/historical/de/del-line/">Delete line</a></td>
+  <td>Zeile entfernen.</td>
+</tr>
+<tr>
+  <td>ESC Y &lt;x&gt; &lt;y&gt;</td>
+  <td><a href="/historical/de/goto-pos/">Set cursor position</a></td>
+  <td>Cursor positionieren.</td>
+</tr>
+<tr>
+  <td>ESC b &lt;c&gt;</td>
+  <td><a href="/historical/de/ink/">Foreground color</a></td>
+  <td>Textfarbe setzen.</td>
+</tr>
+<tr>
+  <td>ESC c &lt;c&gt;</td>
+  <td><a href="/historical/de/paper/">Background color</a></td>
+  <td>Hintergrundfarbe setzen.</td>
+</tr>
+<tr>
+  <td>ESC d</td>
+  <td><a href="/historical/de/clear-up/">Clear to start of screen</a></td>
+  <td>Bildschirm bis Cursor löschen.</td>
+</tr>
+<tr>
+  <td>ESC j</td>
+  <td><a href="/historical/de/save-pos/">Save cursor position</a></td>
+  <td>Cursor "merken".</td>
+</tr>
+<tr>
+  <td>ESC k</td>
+  <td><a href="/historical/de/load-pos/">Restore cursor position</a></td>
+  <td>Cursor restaurieren.</td>
+</tr>
+<tr>
+  <td>ESC l</td>
+  <td><a href="/historical/de/clear-line/">Clear line</a></td>
+  <td>Aktuelle Zeile löschen.</td>
+</tr>
+<tr>
+  <td>ESC o</td>
+  <td><a href="/historical/de/clear-sol/">Clear to start of line</a></td>
+  <td>Aktuelle Zeile bis Cursor löschen.</td>
+</tr>
+<tr>
+  <td>ESC p</td>
+  <td><a href="/historical/de/rev-on/">Reverse video</a></td>
+  <td>Reverse Schrift einschalten.</td>
+</tr>
+<tr>
+  <td>ESC q</td>
+  <td><a href="/historical/de/rev-off/">Normal video</a></td>
+  <td>Reverse Schrift ausschalten.</td>
+</tr>
+<tr>
+  <td>ESC v</td>
+  <td><a href="/historical/de/wrap-on/">Wrap on</a></td>
+  <td>Zeilenumbruch einschalten.</td>
+</tr>
+<tr>
+  <td>ESC w</td>
+  <td><a href="/historical/de/wrap-off/">Wrap off</a></td>
+  <td>Zeilenumbruch ausschalten.</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>ESC e</td>
+  <td><a href="/historical/de/cur-on/">Cur_on</a></td>
+  <td>Cursor zeigen</td>
+</tr>
+<tr>
+  <td>ESC f</td>
+  <td><a href="/historical/de/cur-off/">Cur_off</a></td>
+  <td>Cursor verstecken</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td><a href="/historical/de/blink-on/">Blink_on</a></td>
+  <td>Cursor-Blinken einschalten</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td><a href="/historical/de/blink-off/">Blink_off</a></td>
+  <td>Cursor-Blinken ausschalten</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td><a href="/historical/de/set-blink/">Set_blink</a></td>
+  <td>Blinkrate setzen</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td><a href="/historical/de/get-blink/">Get_blink</a></td>
+  <td>Blinkrate abfragen</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>Die VT52 Emulation von TosWin2 unterstützt ausserdem folgende
+Steuercodes:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Code</td>
+  <td>Name</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>ESC 3 &lt;c&gt;</td>
+  <td>ANSI foreground color</td>
+  <td>ANSI Vordergrundfarbe setzen.</td>
+</tr>
+<tr>
+  <td>ESC 4 &lt;c&gt;</td>
+  <td>ANSI background color</td>
+  <td>ANSI Hintergrundfarbe setzen.</td>
+</tr>
+<tr>
+  <td>ESC F</td>
+  <td>Enter graphics mode</td>
+  <td>Alternativen Zeichensatz benutzen.</td>
+</tr>
+<tr>
+  <td>ESC G</td>
+  <td>Exit graphics mode</td>
+  <td>Normalen Zeichensatz benutzen.</td>
+</tr>
+<tr>
+  <td>ESC R &lt;cols,rows&gt; CR</td>
+  <td>Set window size</td>
+  <td>Fenstergröße setzen.</td>
+</tr>
+<tr>
+  <td>ESC S &lt;s&gt; CR</td>
+  <td>Set title bar</td>
+  <td>Fenstertitel setzen.</td>
+</tr>
+<tr>
+  <td>ESC Z</td>
+  <td>Identify</td>
+  <td>Antwortet mit ESC / Z</td>
+</tr>
+<tr>
+  <td>ESC a</td>
+  <td>Delete character</td>
+  <td>Zeichen unter Cursor löschen.</td>
+</tr>
+<tr>
+  <td>ESC h</td>
+  <td>Enter insert mode</td>
+  <td>Einfügemodus starten.</td>
+</tr>
+<tr>
+  <td>ESC i</td>
+  <td>Exit insert mode</td>
+  <td>Einfügemodus beenden.</td>
+</tr>
+<tr>
+  <td>ESC u</td>
+  <td>Original colors</td>
+  <td>Originalfarben wieder herstellen.</td>
+</tr>
+<tr>
+  <td>ESC y &lt;c&gt;</td>
+  <td>Set text effects</td>
+  <td>Text-Effekte setzen.</td>
+</tr>
+<tr>
+  <td>ESC z &lt;c&gt;</td>
+  <td>Clear text effects</td>
+  <td>Text-Effekte löschen.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p><b>Hinweis:</b> Programme die VT-52-Sequenzen für den
+Bildschirmaufbau verwenden, sollten natürlich die gesamte verfügbare
+Fläche nutzen. Da diese Fläche jedoch <i>nicht</i> mit <a href="/historical/de/gemdos/">GEMDOS</a>, <a href="/historical/de/bios/">BIOS</a>
+oder <a href="/historical/de/xbios/">XBIOS</a>-Funktionen ermittelt werden kann gilt die folgende
+Konvention:
+</p>
+<p>Wenn die Environmentvariablen LINES (ROWS) und COLUMNS
+existieren, enthalten sie die maximal mögliche Zeilen- bzw.
+Spaltenzahl.
+</p>
+<p>Als Beispiel für die im folgenden vorgestellten
+Escape-Sequenzen wird ein C Makro gezeigt. Da der Aufruf der
+Escape-Sequenzen in einer Ausgabe der entsprechenden Zeichen besteht,
+sollte sich das C Beispiel leicht auf andere Sprachen portieren
+lassen.
+</p>
+<p>Querverweis: <a href="/historical/de/ascii-tabelle/">ASCII-Tabelle</a> &nbsp; <a href="/historical/de/der-scan-code/">Scan-Code Tabelle</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

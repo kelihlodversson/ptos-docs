@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "client_exit",
+  "path": "xaaes/function/client_exit.ui",
+  "id": "client_exit",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/veraltete-xaaes-funktionen/",
+      "label": "Veraltete XaAES-Funktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-appl-pipe/",
+      "label": "Bindings für appl_pipe"
+    },
+    {
+      "href": "/historical/de/bindings-fur-client-exit/",
+      "label": "Bindings für client_exit"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Veraltete XaAES-Funktionen",
+  "description": "Unregisters an AES client.",
+  "prototype": "void client_exit ( void );",
+  "operation": "Unregisters an AES client.",
+  "function": true,
+  "order": 3439,
+  "parent": "veraltete-xaaes-funktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-client-exit/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/client_exit.ui -->
+»Client exit« - Unregisters an AES client.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/client_exit.ui -->
+252
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/client_exit.ui -->
+The call client_exit closes the client's reply pipe in response
+to a XA_CLIENT_EXIT message. client_exit releases all resources belonging to
+the client (windows, pending messages, menu bar, custom desktop...).
+<br>&nbsp;
+<br>Applications should NEVER send this message to the XaAES
+kernel, it is used internally to pass crucial information from the
+client pid trap handler to the XaAES kernel.
+<br>&nbsp;
+<br>The XA_CLIENT_EXIT message is only sent from XaAES itself when a client
+calls <a href="/historical/de/appl-exit/">appl_exit</a>.
+<br>&nbsp;
+<br><b>Hinweis:</b> This function is deprecated. XaAES doesn't
+rely anymore on pipes to exchange AES messages.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/client_exit.ui -->
+The function does not return a value.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/client_exit.ui -->
+Up to XaAES v0.963.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/client_exit.ui -->
+<a href="/historical/de/veraltete-xaaes-funktionen/">XaAES-Funktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/client_exit.ui -->
+<a href="/historical/de/bindings-fur-client-exit/">Binding</a> &nbsp; <a href="/historical/de/appl-pipe/">appl_pipe</a> &nbsp; <a href="/historical/de/new-client/">new_client</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/client_exit.ui -->
+<br>&nbsp;
+<pre>void <a href="/historical/de/client-exit/">client_exit</a> (void)
+{
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (252);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

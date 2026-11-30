@@ -1,0 +1,151 @@
+<!--
+{
+  "title": "Oscantab",
+  "path": "xbios/overscan/oscantab.ui",
+  "id": "Oscantab",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/overscan-xbios-extension/",
+      "label": "OverScan XBIOS extension"
+    },
+    {
+      "href": "/historical/en/bindings-for-oscanswitch/",
+      "label": "Bindings for Oscanswitch"
+    },
+    {
+      "href": "/historical/en/bindings-for-oscantab/",
+      "label": "Bindings for Oscantab"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "OverScan XBIOS extension",
+  "description": "Get pointer to data structure of a screen resolution.",
+  "prototype": "SCREEN *Oscantab( int16_t res );",
+  "operation": "Get pointer to data structure of a screen\nresolution.",
+  "function": true,
+  "order": 995,
+  "parent": "overscan-xbios-extension",
+  "bindings": {
+    "href": "/historical/en/bindings-for-oscantab/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 4201,
+      "args": [
+        {
+          "width": "W",
+          "operand": "res"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscantab.ui -->
+»Oscantab« - Get pointer to data structure of a screen
+resolution.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscantab.ui -->
+4201 (old: 85)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscantab.ui -->
+The function returns a pointer to a structure for a description
+of the screen. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">res</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">-1</td>
+  <td>=</td>
+  <td>Current setting</td>
+</tr>
+<tr>
+  <td class="historical-align-right">0</td>
+  <td>=</td>
+  <td>Low resolution</td>
+</tr>
+<tr>
+  <td class="historical-align-right">1</td>
+  <td>=</td>
+  <td>Medium resolution</td>
+</tr>
+<tr>
+  <td class="historical-align-right">2</td>
+  <td>=</td>
+  <td>High resolution</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br>The data structure of the current setting is updated at each
+call of the function.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscantab.ui -->
+The function returns a pointer to the corresponding structure
+for the description of the screen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscantab.ui -->
+If the <a href="/historical/en/cookie-over/">cookie</a> 'OVER is present and since the version 1.8.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscantab.ui -->
+<a href="/historical/en/overscan-xbios-extension/">OverScan XBIOS functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscantab.ui -->
+<a href="/historical/en/bindings-for-oscantab/">Binding</a> &nbsp; <a href="/historical/en/oscanis/">Oscanis</a> &nbsp; <a href="/historical/en/oscanpatch/">Oscanpatch</a> &nbsp; <a href="/historical/en/oscanphy/">Oscanphy</a> &nbsp; <a href="/historical/en/oscanscr/">Oscanscr</a> &nbsp;
+<a href="/historical/en/oscanswitch/">Oscanswitch</a> &nbsp; <a href="/historical/en/oscanvb/">Oscanvb</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscantab.ui -->
+<br>&nbsp;
+<pre>move.w    res,-(sp)    ; Offset 2
+move.w    #4201,-(sp)  ; Offset 0
+trap      #14          ; <a href="/historical/en/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

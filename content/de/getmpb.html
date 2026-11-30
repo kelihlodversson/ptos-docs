@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "Getmpb",
+  "path": "bios/function/getmpb.u",
+  "id": "Getmpb",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/das-bios/",
+      "label": "Das BIOS"
+    },
+    {
+      "href": "/historical/de/bindings-fur-getbpb/",
+      "label": "Bindings für Getbpb"
+    },
+    {
+      "href": "/historical/de/bindings-fur-getmpb/",
+      "label": "Bindings für Getmpb"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Das BIOS",
+  "description": "Speicherparameter-Block kopieren.",
+  "prototype": "",
+  "operation": "Speicherparameter-Block\nkopieren.",
+  "function": true,
+  "order": 27,
+  "parent": "das-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-getmpb/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 0,
+      "args": [
+        {
+          "width": "L",
+          "operand": "ptr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+»Get memory parameter block« - Speicherparameter-Block
+kopieren.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Biosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+0
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Binding:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+VOID Getmpb ( <a href="/historical/de/mpb/">MPB</a> *ptr );
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+Die <a href="/historical/de/bios/">BIOS</a>-Routine Getmpb dient zur Initialisierung der
+<a href="/historical/de/speicherverwaltung/">Speicherverwaltung</a> und wird beim Systemstart vom <a href="/historical/de/gemdos/">GEMDOS</a> aufgerufen, um
+die Ursprungs-TPA zu erzeugen. Danach darf Getmbp <i>nicht</i> mehr
+benutzt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+In allen TOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+<a href="/historical/de/bindings-fur-getmpb/">Binding</a> &nbsp; <a href="/historical/de/getbpb/">Getbpb</a> &nbsp; <a href="/historical/de/programmstart-und-tpa/">Programmstart und TPA</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+<br>&nbsp;
+<pre>pea       ptr          ; Offset 2
+move.w    #0,-(sp)     ; Offset 0
+trap      #13          ; <a href="/historical/de/bios/">BIOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

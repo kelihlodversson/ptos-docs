@@ -1,0 +1,84 @@
+<!--
+{
+  "title": "View data from memory",
+  "path": "protokol/view.u",
+  "id": "View_20data_20from_20memory",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/the-view-xxx-messages/",
+      "label": "The VIEW_XXX messages"
+    },
+    {
+      "href": "/historical/de/further-communication/",
+      "label": "Further communication"
+    },
+    {
+      "href": "/historical/de/the-view-protocol-messages/",
+      "label": "The View protocol messages"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The VIEW_XXX messages",
+  "description": "View data from memory",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3666,
+  "parent": "the-view-xxx-messages"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/view.u -->
+<p>In Version 1.04 of the <a href="/historical/de/view-protocol/">View protocol</a> a new message (VIEW_DATA) has
+been added, which is used to view data that has already been read into
+memory.
+</p>
+<p>To indicate the support of this new message, the string
+'XViewData' must be within the viewer's <a href="/historical/de/extended-xacc/">Extended XAcc</a> name.
+</p>
+<pre>msg[0]   = <a href="/historical/de/the-view-protocol-messages/#VIEW_DATA">VIEW_DATA</a>
+msg[3/4] = data     // Pointer to data, incl. header (see below)
+msg[5/6] = length   // Total length of header + data
+msg[7]   = wid      // Same as with <a href="/historical/de/the-view-protocol-messages/#VIEW_FILE">VIEW_FILE</a> (see above)
+</pre>
+<p>where <i>data</i> points to:
+</p>
+<pre>LONG  type;         // eg '.IMG'
+WORD  head_length;  // Offset to beginning of data, word alligned!
+CHAR[]  name;       // 0-terminated name of variable length
+</pre>
+<p>If the <i>type</i> is 0, the viewer should try to figure it out
+itself. Other possible value for <i>type</i> are all file-types
+listed in '<a href="/historical/de/what-kinds-of-files-can-be-displayed/">What kinds of files can be displayed?</a>' but without the 'X'
+at the beginning (e.g. 'Dump' means that starting at '<i>data</i> +
+<i>head_length</i>', '<i>length - head_length</i>' bytes should be
+displayed as a hex-dump).
+</p>
+<p>Please note that:
+</p>
+<ul>
+<li> <i>data</i> has to point to an even adress,
+</li>
+<li> <i>data</i> has to point to global readable memory,
+</li>
+<li> <i>head_length</i> is even,
+</li>
+<li> the data of the file is found at <i>data</i> +
+<i>head_length</i> and is in the same form, as it would be in a file
+of type <i>type.</i>
+</li>
+</ul>
+
+<p>The viewer receiving VIEW_DATA answers the same way as <a href="/historical/de/the-view-protocol-messages/#VIEW_FILE">VIEW_FILE</a>,
+but <i>filename</i> (= msg[3/4]) should be set to the value of
+<i>data.</i> The application <b>must not</b> free the memory pointed
+to by <i>data</i> before receiving the answer from the viewer; in
+case of a timeout it should ask the user what to do.
+</p>
+<!-- END_TOS.HYP -->
+</template>

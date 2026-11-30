@@ -1,0 +1,60 @@
+<!--
+{
+  "title": "Shutdown in MultiTOS",
+  "path": "magic/shutdown/shutdown_en.ui",
+  "id": "Shutdown_20in_20MultiTOS",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/general-remarks-about-shutdown/",
+      "label": "General remarks about shutdown"
+    },
+    {
+      "href": "/historical/en/general-remarks-about-shutdown/",
+      "label": "General remarks about shutdown"
+    },
+    {
+      "href": "/historical/en/shutdown-in-magic/",
+      "label": "Shutdown in MagiC"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "General remarks about shutdown",
+  "description": "Shutdown in MultiTOS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3251,
+  "parent": "general-remarks-about-shutdown"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/shutdown/shutdown_en.ui -->
+<p>Under MultiTOS, programs must do the following to support the
+Shutdown mechanism:
+</p>
+<ul>
+<li><p> Call <a href="/historical/en/shel-write/">shel_write</a> (with <i>sh_wdoex</i>= 9), to inform the
+AES that they understand the <a href="/historical/en/messages/#AP_TERM">AP_TERM</a> message
+<br>&nbsp;
+</p></li>
+<li><p> Terminate on receipt of an AP_TERM message, or send <a href="/historical/en/messages/#AP_TFAIL">AP_TFAIL</a>
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>Note:</b> MultiTOS sends the AP_TERM message here only to
+those processes that explicitly understand AP_TERM. As hardly any
+programs exist at present that dismiss a corresponding shel_write, an
+implementation such as this in MagiC would not give the desired
+result. Hence a different procedure was chosen, in which the AP_TERM
+message is sent to <i>all</i> running applications.
+</p>
+<p>See also: <a href="/historical/en/shutdown-in-magic/">Shutdown in MagiC</a> &nbsp; <a href="/historical/en/shel-write/">shel_write</a> &nbsp; <a href="/historical/en/shutdown-as-seen-by-the-application/">Shutdown at the receiver</a> &nbsp; <a href="/historical/en/shutdown-as-seen-by-the-initiator/">Shutdown at the initiator</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

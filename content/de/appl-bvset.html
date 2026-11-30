@@ -1,0 +1,124 @@
+<!--
+{
+  "title": "appl_bvset",
+  "path": "gem/aes/appl_/appl_bvset.ui",
+  "id": "appl_bvset",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/applikationsfunktionen/",
+      "label": "Applikationsfunktionen"
+    },
+    {
+      "href": "/historical/de/applikationsfunktionen/",
+      "label": "Applikationsfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-appl-bvset/",
+      "label": "Bindings für appl_bvset"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Applikationsfunktionen",
+  "description": "setzt die angeschlossenen logischen Laufwerke für die Dateiauswahlbox",
+  "prototype": "int16_t appl_bvset ( uint16_t bvdisk, uint16_t bvhard );",
+  "operation": "setzt die angeschlossenen\nlogischen Laufwerke für die Dateiauswahlbox",
+  "function": true,
+  "order": 2562,
+  "parent": "applikationsfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-appl-bvset/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_bvset.ui -->
+»Application Bitvektor-Set« - setzt die angeschlossenen
+logischen Laufwerke für die Dateiauswahlbox
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_bvset.ui -->
+16
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_bvset.ui -->
+Die Funktion informiert das <a href="/historical/de/gem/">GEM</a> über die vorhandenen logischen
+Laufwerke, die u.a. für die <a href="/historical/de/dateiauswahl/">Dateiauswahl</a>-box (Fileselector) benötigt
+werden. Es gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td><i>bvdisk</i></td>
+  <td>Bitvektor der vorhandenen Diskettenlaufwerke (Bit-15 = Laufwerk-A etc).</td>
+</tr>
+<tr>
+  <td><i>bvhard</i></td>
+  <td>Bitvektor der vorhandenen Festplattenlaufwerke (Bit-15 = Laufwerk-A etc).</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Die Werte stehen der Applikation in global[13] und global[14]
+zur Verfügung.
+<br>&nbsp;
+<br>In <a href="/historical/de/die-verschiedenen-gem-versionen/#GEM_2F4">GEM/4</a> and <a href="/historical/de/die-verschiedenen-gem-versionen/#GEM_2F5">GEM/5</a>, use <a href="/historical/de/appl-xbvset/">appl_xbvset</a> to access drives beyond P.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_bvset.ui -->
+Der Rückgabewert der Funktion ist z.Zt. nicht bekannt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_bvset.ui -->
+Die Funktion steht erst ab PC-<a href="/historical/de/gem/">GEM</a> Version 2.0, KAOS 1.4.2 und
+<a href="/historical/de/magic/">MagiC</a> zur Verfügung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_bvset.ui -->
+<a href="/historical/de/applikationsfunktionen/">Applikationen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_bvset.ui -->
+<a href="/historical/de/bindings-fur-appl-bvset/">Binding</a> &nbsp; <a href="/historical/de/appl-xbvset/">appl_xbvset</a> &nbsp; <a href="/historical/de/dsetdrv/">Dsetdrv</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_bvset.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/appl-bvset/">appl_bvset</a> (uint16_t bvdisk, uint16_t bvhard)
+{
+   int_in[0]  = bvdisk;
+   int_in[1]  = bvhard;
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(16) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

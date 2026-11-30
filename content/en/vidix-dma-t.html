@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "vidix_dma_t",
+  "path": "xbios/structures/vidix_dma.ui",
+  "id": "vidix_dma_t",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xbios-structures/",
+      "label": "XBIOS Structures"
+    },
+    {
+      "href": "/historical/en/vidix-deinterlace-t/",
+      "label": "vidix_deinterlace_t"
+    },
+    {
+      "href": "/historical/en/vidix-fourcc-t/",
+      "label": "vidix_fourcc_t"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "XBIOS Structures",
+  "description": "vidix_dma_t",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1422,
+  "parent": "xbios-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/vidix_dma.ui -->
+<pre>typedef struct vidix_dma_s
+{
+   void *src;               /* app -&gt; driver: Virtual address of source */
+   unsigned dest_offset;    /* app -&gt; driver: Destination offset within of video memory */
+   unsigned size;           /* app -&gt; driver: <a href="/historical/en/cbdraw/#Size">Size</a> of transaction */
+#define BM_DMA_NOSYNC      0
+#define BM_DMA_SYNC        1 /* wait previous dma transfer completion */
+#define BM_DMA_FIXED_BUFFS 2 /* app uses buffers witch are fixed in memory */
+#define BM_DMA_BLOCK       4 /* block until the transfer is complete */
+   unsigned flags;          /* app -&gt; driver */
+   unsigned idx;            /* app -&gt; driver: index of the src buffer */
+   unsigned src_incr;       /* app -&gt; driver: if src_incr &amp; dest_incr are */
+   unsigned dest_incr;      /*                different, else 0 */
+   void *internal[VID_PLAY_MAXFRAMES];    /* for internal use by driver */
+}vidix_dma_t;
+</pre>
+<p>See also: <a href="/historical/en/vidix-xbios-extension/">VIDIX XBIOS extension</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

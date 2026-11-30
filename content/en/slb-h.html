@@ -1,0 +1,65 @@
+<!--
+{
+  "title": "SLB.H",
+  "path": "magic/sharelib.u",
+  "id": "SLB.H",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/shared-libraries/",
+      "label": "Shared libraries"
+    },
+    {
+      "href": "/historical/en/slb-bind/",
+      "label": "SLB_BIND"
+    },
+    {
+      "href": "/historical/en/n-aes/",
+      "label": "N.AES"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Shared libraries",
+  "description": "SLB.H",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3436,
+  "parent": "shared-libraries"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/sharelib.u -->
+<pre>/*
+*
+* Binding for the use of "shared libraries"
+*
+* Andreas Kromke
+* 22.10.97
+* Last change 19.2.99  - SLB_EXEC with cdecl corrected
+*
+* 19.2.99
+* - SLB_EXEC mit cdecl korrigiert
+* 20.8.99
+* - <a href="/historical/en/slbclose/">Slbclose</a> korrigiert
+*/
+
+#ifndef LONG
+#include &lt;portab.h&gt;
+#endif
+
+typedef void *SHARED_LIB;
+
+/* old Version: typedef LONG (*SLB_EXEC)( void , ... ); */
+typedef LONG cdecl (*SLB_EXEC)( SHARED_LIB sl, LONG fn, WORD nargs, ... );
+
+extern LONG <a href="/historical/en/slbopen/">Slbopen</a>( char *name, char *path, LONG min_ver,
+        SHARED_LIB *sl, SLB_EXEC *fn );
+extern LONG <a href="/historical/en/slbclose/">Slbclose</a>( SHARED_LIB sl );
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,213 @@
+<!--
+{
+  "title": "Horizontal line",
+  "path": "linea/hline.ui",
+  "id": "Horizontal_20line",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/de/bindings-fur-draw-line/",
+      "label": "Bindings für draw_line"
+    },
+    {
+      "href": "/historical/de/bindings-fur-horizontal-line/",
+      "label": "Bindings für horizontal_line"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Line-A",
+  "description": "»Horizontal line«",
+  "prototype": "",
+  "operation": "»Horizontal line«",
+  "function": true,
+  "order": 3836,
+  "parent": "line-a",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-horizontal-line/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hline.ui -->
+»Horizontal line«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hline.ui -->
+$A004
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Binding:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hline.ui -->
+<a href="/historical/de/bindings-fur-horizontal-line/">Bindings für horizontal_line</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hline.ui -->
+Diese <a href="/historical/de/line-a/">Line-A</a> Funktion zeichnet eine horizontale Line. Die
+folgenden <a href="/historical/de/line-a/">Line-A</a> Variablen werden benutzt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Variable</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">x1</td>
+<td> X-Koordinate des ersten Endpunkts.
+</td></tr>
+
+<tr><td class="historical-nowrap">y1</td>
+<td> Y-Koordinate der Linie.
+</td></tr>
+
+<tr><td class="historical-nowrap">x2</td>
+<td> X-Koordinate des zweiten Endpunkts.
+</td></tr>
+
+<tr><td class="historical-nowrap">fg_bp_1</td>
+<td> Bitwert der ersten Plane für die Farbe, mit der gefüllt
+werden soll.
+</td></tr>
+
+<tr><td class="historical-nowrap">fg_bp_2</td>
+<td> Bitwert der zweiten Plane (nur niedrige oder mittlere
+Auflösung).
+</td></tr>
+
+<tr><td class="historical-nowrap">fg_bp_3</td>
+<td> Bitwert der dritten Plane (nur niedrige Auflösung).
+</td></tr>
+
+<tr><td class="historical-nowrap">fg_bp_4</td>
+<td> Bitwert der vierten Plane (nur niedrige Auflösung).
+</td></tr>
+
+<tr><td class="historical-nowrap">patptr</td>
+<td> Zeiger auf ein Feld mit 16 Bit Linienmustern.
+</td></tr>
+
+<tr><td class="historical-nowrap">patmsk</td>
+<td> Anzahl Linienmuster - 1. In Abhängigkeit von der y-Koordinate
+wird nun aus dem Feld mit den Linienmustern eines ausgewählt. Der
+<a href="/historical/de/index/">Index</a> des verwendeten Linienmusters läßt sich durch (y mod (patmsk +
+1)) berechnen. Durch die Angabe mehrerer Linienmuster und mehrmaliges
+Aufrufen dieser Funktion für aufeinanderfolgende Zeilen lassen sich
+leicht auch komplexe Muster zeichnen.
+</td></tr>
+
+<tr><td class="historical-nowrap">wrt_mode</td>
+<td> Schreibmodes, es sind die folgenden Modie möglich:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">REPLACE 0</td>
+<td> Replace
+</td></tr>
+
+<tr><td class="historical-nowrap">TRANS 1</td>
+<td> Transparent (OR)
+</td></tr>
+
+<tr><td class="historical-nowrap">XOR 2</td>
+<td> Inverse (XOR)
+</td></tr>
+
+<tr><td class="historical-nowrap">INVERS 3</td>
+<td> Inverse Transparent (XOR mit not(LN_MASK))
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">multifill</td>
+<td> 0 gibt an, das nur die erste Farbebene gezeichnet werden soll,
+ein Wert &gt;0 daß alle Farbebenen gezeichnet werden sollen.
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Diese Funktion wird intern für die
+Flächenfüllroutinen benutzt.
+<br>&nbsp;
+<br>Das Binding von TC übergibt Linienmuster, <a href="/historical/de/vswr-mode/#Schreibmodus">Schreibmodus</a> und
+Farbe nicht an die horizontal_line Funktion, sondern benutzt separate
+Funktionen set_fg_bp(), set_wrt_mode() und set_pattern() zum Setzen
+der Parameter in dem <a href="/historical/de/line-a/">Line-A</a> Parameterblock.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hline.ui -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hline.ui -->
+Alle <a href="/historical/de/tos/">TOS</a>-Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hline.ui -->
+<a href="/historical/de/bindings-fur-horizontal-line/">Binding</a> &nbsp; <a href="/historical/de/linea/">LINEA</a> &nbsp; <a href="/historical/de/filled-rectangle/">Filled rectangle</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hline.ui -->
+<br>&nbsp;
+<pre>; Register retten
+movem.l   D0-D2/A0-A2,-(A7)
+; Zeiger Parameterblock <a href="/historical/de/linea/">LINEA</a>
+move.l    pParamblk,A0
+; erste X-Koordinate in <a href="/historical/de/linea/">LINEA</a>.x1
+move.w    x1,(38,A0)
+; erste Y-Koordinate in <a href="/historical/de/linea/">LINEA</a>.y1
+move.w    y1,(40,A0)
+; zweite X-Koordinate in <a href="/historical/de/linea/">LINEA</a>.x2
+move.w    x2,(42,A0)
+; Bit für erste Plane in <a href="/historical/de/linea/">LINEA</a>.fg_bp_1
+move.w    colbit0,(24,A0)
+; Bit für erste Plane in <a href="/historical/de/linea/">LINEA</a>.fg_bp_2
+move.w    colbit1,(26,A0)
+; Bit für erste Plane in <a href="/historical/de/linea/">LINEA</a>.fg_bp_3
+move.w    colbit2,(28,A0)
+; Bit für erste Plane in <a href="/historical/de/linea/">LINEA</a>.fg_bp_4
+move.w    colbit3,(30,A0)
+; Writemode in <a href="/historical/de/linea/">LINEA</a>.wrt_mode
+move.w    wmode,(36,A0)
+; Linienmuster in <a href="/historical/de/linea/">LINEA</a>.patptr
+move.w    patptr,(44,A0)
+; Anzahl Muster in <a href="/historical/de/linea/">LINEA</a>.patmsk
+move.w    patmsk,(48,A0)
+; Writemode in <a href="/historical/de/linea/">LINEA</a>.multifill
+move.w    mfill,(52,A0)
+; <a href="/historical/de/line-a/">Line-A</a> Opcode
+dc.w      $A004
+; Register restaurieren
+movem.l   (A7)+,D0-D2/A0-A2
+</pre>
+<!-- END_TOS.HYP -->
+</template>

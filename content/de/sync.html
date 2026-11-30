@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "Sync",
+  "path": "gemdos/system/sync.ui",
+  "id": "Sync",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/systemfunktionen/",
+      "label": "Systemfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-syield/",
+      "label": "Bindings für Syield"
+    },
+    {
+      "href": "/historical/de/bindings-fur-sync/",
+      "label": "Bindings für Sync"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Systemfunktionen",
+  "description": "synchronisiert alle gemounteten Dateisysteme.",
+  "prototype": "void Sync ( void );",
+  "operation": "synchronisiert alle gemounteten Dateisysteme.",
+  "function": true,
+  "order": 1689,
+  "parent": "systemfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-sync/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 336,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sync.ui -->
+»Sync« - synchronisiert alle gemounteten Dateisysteme.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sync.ui -->
+336 (0x0150)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sync.ui -->
+Die Funktion synchronisiert alle gemounteten Dateisysteme.
+<br>&nbsp;
+<br><b>Achtung:</b> In <a href="/historical/de/magic/">MagiC</a> wird diese Funktion mit Ssync
+bezeichnet.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sync.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sync.ui -->
+<a href="/historical/de/magic/">MagiC</a> ab Version 4.01 und seit der ersten in MultiTOS
+integrierten MiNT Version 1.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sync.ui -->
+<a href="/historical/de/systemfunktionen/">Systemfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sync.ui -->
+<a href="/historical/de/bindings-fur-sync/">Binding</a> &nbsp; <a href="/historical/de/shutdown/">Shutdown</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sync.ui -->
+<a id="Ssync"></a>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sync.ui -->
+<br>&nbsp;
+<pre>move.w    #336,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

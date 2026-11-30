@@ -1,0 +1,192 @@
+<!--
+{
+  "title": "Example: no|Link's XAcc protocol",
+  "path": "protokol/xacc/xacc_en.ui",
+  "id": "Example:_20no_7CLink_27s_20XAcc_20protocol",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xacc/",
+      "label": "XAcc"
+    },
+    {
+      "href": "/historical/en/request-reply-protocol/",
+      "label": "Request/Reply protocol"
+    },
+    {
+      "href": "/historical/en/xacc-h/",
+      "label": "XACC.H"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "XAcc",
+  "description": "Example: no|Link's XAcc protocol",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3711,
+  "parent": "xacc"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xacc/xacc_en.ui -->
+<p>The <i>no|Link</i> accessory was conceived for the control of
+infra-red devices and contains an XAcc communication layer for the
+control by special applications. At present the <i>Media-Link</i>
+interface of Catch Computer is supported. A further adaptation for the
+<i>no|Remote</i> interface of no|Software is in preparation (at the
+time this was written).
+</p>
+<p>The <i>no|Link</i> accessory administers all information
+required for the control of the infra-red or other hardware. Each
+hardware-dependent code (e.g. an infra-red signal) is assigned a
+command, and for each device (e.g. a video recorder) there exists a
+list of such commands.
+</p>
+<p>For example, if an application for the remote control of a video
+recorder wants to send an infra-red signal for the 'Play' key, then it
+sends <i>no|Link</i> an XAcc message, in which the command 'send',
+the device &lt;VIDEORECORDER&gt; and the command &lt;PLAY&gt; are
+coded.
+</p>
+<p>So that an application can communicate completely with
+<i>no|Link</i>, it must support the <a href="/historical/en/request-reply-protocol/">Request/Reply protocol</a>, which is
+made known by an <a href="/historical/en/extended-names/#Extended_20feature">Extended feature</a> 'RQ' in the XDSC description. Only
+in this way is it possible to maintain the list of the <i>no|Link</i>
+registered devices.
+</p>
+<p>If the application also wants to receive codes from the
+accessory (only possible with suitable hardware), then the XDSC
+description must contain additionally an <a href="/historical/en/extended-names/#Extended_20feature">Extended feature</a> 'RR' (Remote
+Receive). All applications that want to work with <i>no|Link</i> have
+to support the XAcc Level/<a href="/historical/en/message-group-1/">Message group 1</a>.
+</p>
+<p>As application type the <i>no|Link</i> accessory receives in
+XDSC '\2RC' (Remote Control).
+</p>
+<p>The complete XAcc identification of <i>no|Link</i> at present
+is as follows (in C-syntax, using the original German):
+</p>
+<pre>    char xaccNoLinkIdent[] =    "Infrarot Manager\0"
+                                "XDSC\0"
+                                "1Fernsteuerschnittstelle\0"
+                                "2RC\0"
+                                "XRQ\0"
+                                "NnoRci\0";
+</pre>
+<p>A possible XAcc identification for a <i>no|Link</i>
+application could look like this:
+</p>
+<pre>    char xaccIdentstring[] =    "VideoControl\0"
+                                "XDSC\0"
+                                "1Video Fernbedienung\0"
+                                "XRQ\0"
+                                "Nno|Video ACC\0";
+</pre>
+<p>The communication between the application and the
+<i>no|Link</i> accessory is mainly via ACC_TEXT messages.
+</p>
+<p>The accessory at present understands the following commands,
+which have to be sent as a string by means of an <a href="/historical/en/message-group-1/#ACC_TEXT">ACC_TEXT</a> message
+(where &lt;X&gt; := &lt;device&gt;:&lt;command&gt;):
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><b>"S &lt;X&gt;"</b></td>
+<td> Sending of a command, e.g: 'S VIDEO:PLAY'.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>"P &lt;X&gt;"</b></td>
+<td> Preparation of a command, e.g: 'P VIDEO:PLAY'. With this the
+infra red hardware is informed of the code for this command, but it is
+not yet sent
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>"S"</b></td>
+<td> Sending of the last prepared command
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>"T &lt;X&gt;"</b></td>
+<td> Test of the existence of a command
+<br>&nbsp;
+<br>Particularly at a new installation of a remote control
+application, all devices and commands that this application uses
+should be communicated to the accessory!
+<br>&nbsp;
+<br>If <i>no|Link</i> does not know the supplied command, the user
+is invited to activate the required 'learning procedure', or to assign
+the new command to one already present.
+<br>&nbsp;
+<br>Each remote control application should contain a function that
+allows the user to 'test' all supported commands - preferably via an
+'<a href="/historical/en/c-task-royal/#Install">Install</a>' button.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>The test function is the only one that may lead to interaction
+with the user in some circumstances. All others issue no output.
+</p>
+<p>As reply the application receives an <a href="/historical/en/message-group-1/#ACC_ACK">ACC_ACK</a> message, in which
+the success or otherwise of handling the command is noted in msg[3]:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><b>1</b></td>
+<td> Operation was successful
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>0</b></td>
+<td> Device/command is not present, or error in the handling
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>Device and command names may be up to 32 characters long and may
+<i>not</i> contain a ':'. No regard is paid to case, i.e. capitals
+and lower case characters are not differentiated.
+</p>
+<p>An application can request a list of registered devices from the
+accessory. For this the application has to understand the new <a href="/historical/en/xacc/">XAcc</a>
+<a href="/historical/en/request-reply-protocol/">Request/Reply protocol</a> (see above, or <a href="/historical/en/xacc-h/">XACC.H</a>).
+</p>
+<p>To request the list, the application sends a ACC_REQUEST to the
+accessory, where the message must be constructed as follows:
+</p>
+<pre>    msg[0] = <a href="/historical/en/request-reply-protocol/#ACC_REQUEST">ACC_REQUEST</a> (0x480)
+    msg[1] = apid
+    msg[2] = 0
+    msg[3] = 0x04       /* Data-type: Code */
+    msg[4] = 'D'        /* 'D' represents 'devices' */
+    msg[5] = 0
+    msg[6] = 0
+    msg[7] = 0
+</pre>
+<p>As reply the application receives an <a href="/historical/en/message-group-1/#ACC_ACK">ACC_ACK</a> message with msg[3]
+== 0 if an error has occured, or on success an ACC_REPLY message:
+</p>
+<pre>    msg[0] = <a href="/historical/en/request-reply-protocol/#ACC_REPLY">ACC_REPLY</a> (0x481)
+    msg[1] = apID of no|Link
+    msg[2] = 0
+    msg[3] = 0x02       /* Data-type: Environment string */
+    msg[4]+msg[5] = Pointer to globally accessible memory containing the
+                    list of the devices in the following format:
+                           "DEVICEINFOS:\0device1\0device2\0"
+    msg[6]+msg[7] = LONG value, specifying the size of the buffer
+                    (inclusive of the terminating two NULL-bytes)
+
+</pre>
+<p>The receipt of an <a href="/historical/en/request-reply-protocol/#ACC_REPLY">ACC_REPLY</a> message must be confirmed
+subsequently with an <a href="/historical/en/message-group-1/#ACC_ACK">ACC_ACK</a> message, so that the <i>no|Link</i>
+accessory can release its resources again!
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,173 @@
+<!--
+{
+  "title": "Fselect",
+  "path": "gemdos/file/fselect.ui",
+  "id": "Fselect",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dateifunktionen/",
+      "label": "Dateifunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fseek64/",
+      "label": "Bindings für Fseek64"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fselect/",
+      "label": "Bindings für Fselect"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Dateifunktionen",
+  "description": "Abfrage des Dateistatus mit Timeout.",
+  "prototype": "int32_t Fselect ( uint16_t timeout, int32_t *rfds, int32_t\n*wfds, ((int32_t) 0) );",
+  "operation": "Abfrage des Dateistatus mit Timeout.",
+  "function": true,
+  "order": 1497,
+  "parent": "dateifunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-fselect/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 285,
+      "args": [
+        {
+          "width": "W",
+          "operand": "timeout"
+        },
+        {
+          "width": "L",
+          "operand": "rfds"
+        },
+        {
+          "width": "L",
+          "operand": "wfds"
+        },
+        {
+          "width": "L",
+          "operand": "dummy"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+»Fselect« - Abfrage des Dateistatus mit Timeout.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+285
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+Die Funktion kontrolliert, welche geöffneten Dateien zum Lesen
+bzw. Schreiben bereit sind. Der Parameter <i>rfds</i> zeigt auf ein
+Langwort, welches eine Menge von <a href="/historical/de/gemdos/">GEMDOS</a> File-Deskriptoren
+repräsentiert.
+<br>&nbsp;
+<br>In diesem Langwort ist das Bit n gesetzt, wenn der
+<a href="/historical/de/der-datei-deskriptor-fd/#File-Deskriptor">File-Deskriptor</a> n auf Eingabe überprüft werden soll. Eine leere
+Menge kann optional auch durch einen Nullzeiger dargestellt werden.
+<br>&nbsp;
+<br>Analog zeigt <i>wfds</i> auf eine Menge von File-Deskriptoren,
+deren Ausgabestatus überprüft werden soll.
+<br>&nbsp;
+<br>Bei Rückkehr der Funktion werden in <i>rfds</i> und
+<i>wfds</i> die Handles der Dateien übergeben, die zum Lesen bzw.
+Schreiben bereit sind, und auch überprüft werden sollten.
+<br>&nbsp;
+<br>Zur Zeit ist das einzige <a href="/historical/de/bios/">BIOS</a> Gerät, das mit Fselect abgefragt
+werden kann, die Tastatur.
+<br>&nbsp;
+<br>Unter <i>timeout</i> kann angegeben werden, wieviele
+Millisekunden gewartet werden soll, bevor die Funktion zurückkehrt.
+Ein Wert von 0 bedeutet in diesem Zusammenhang, daß die Funktion
+wartet, bis eine der angegebenen Dateien zum Lesen bzw. Schreiben
+bereit ist.
+<br>&nbsp;
+<br>Beispiel:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Fselect (0, 0L, 0L, 0L)</td>
+<td> wartet für immer.
+</td></tr>
+
+<tr><td class="historical-nowrap">Fselect (1, 0L, 0L, 0L)</td>
+<td> wartet für eine Millisekunde.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+Die Funktion kann folgende Rückgabewerte liefern:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 :</td>
+<td> in der angegebenen Zeit wurde keine der Dateien zum Lesen bzw.
+Schreiben bereit (Timeout).
+</td></tr>
+
+<tr><td class="historical-nowrap">&gt;0 :</td>
+<td> Summe der gesetzten Bits von <i>rfds</i> und <i>wfds</i>.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#EBADF">EBADF</a> :</td>
+<td> mindestens eine der Handles ist keiner geöffneten Datei
+zuzuordnen.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+Seit der ersten in MultiTOS integrierten MiNT Version 1.04
+sowie <a href="/historical/de/magic/">MagiC</a> seit Version 3.00.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+<a href="/historical/de/dateifunktionen/">Dateifunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+<a href="/historical/de/bindings-fur-fselect/">Binding</a> &nbsp; <a href="/historical/de/finstat/">Finstat</a> &nbsp; <a href="/historical/de/foutstat/">Foutstat</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+<br>&nbsp;
+<pre>move.l    dummy,-(sp)    ; Offset 12
+pea       wfds           ; Offset  8
+pea       rfds           ; Offset  4
+move.w    timeout,-(sp)  ; Offset  2
+move.w    #285,-(sp)     ; Offset  0
+trap      #1             ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $10(sp),sp     ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,136 @@
+<!--
+{
+  "title": "Janus",
+  "path": "xbios/spezial/janus.ui",
+  "id": "Janus",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/spezialbefehle/",
+      "label": "Spezialbefehle"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dbmsg/",
+      "label": "Bindings für Dbmsg"
+    },
+    {
+      "href": "/historical/de/bindings-fur-janus/",
+      "label": "Bindings für Janus"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Spezialbefehle",
+  "description": "Janus",
+  "prototype": "void Janus( int16_t mode )",
+  "operation": "",
+  "function": true,
+  "order": 1335,
+  "parent": "spezialbefehle",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-janus/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 43,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/janus.ui -->
+»Janus« -
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/janus.ui -->
+43
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/janus.ui -->
+Diese Funktion stellt der Hardware-Emulator Janus zur
+Verfügung. Laut einem Artikel in der ST-Computer 1996-04, S. 44 kann
+man damit folgendes erzielt werden.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">mode</td>
+  <td>Beschreibung</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-1</td>
+  <td>Ermitteln der aktiven parallele Schnittstelle</td>
+</tr>
+<tr>
+  <td class="historical-align-right">1</td>
+  <td>Umschaltung auf die erste parallele Schnittstelle</td>
+</tr>
+<tr>
+  <td class="historical-align-right">2</td>
+  <td>Umschaltung auf die zweite parallele Schnittstelle</td>
+</tr>
+<tr>
+  <td class="historical-align-right">256</td>
+  <td>Verlassen von Janus</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Alle Angabe ohne Gewähr, da der Artikel nicht
+sehr ausführlich ist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/janus.ui -->
+Unbekannt bzw. siehe oben.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/janus.ui -->
+Nur unter dem Hardware-Emulator Janus.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/janus.ui -->
+<a href="/historical/de/spezialbefehle/">Spezialbefehle</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/janus.ui -->
+<a href="/historical/de/bindings-fur-janus/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/janus.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)    ; Offset 2
+move.w    #43,-(sp)     ; Offset 0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp         ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

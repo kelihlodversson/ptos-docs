@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "Bindings for Ptermres",
+  "path": "gemdos/prozess/ptermres.ui",
+  "id": "Bindings_20for_20Ptermres",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/ptermres/",
+      "label": "Ptermres"
+    },
+    {
+      "href": "/historical/en/ptermres/",
+      "label": "Ptermres"
+    },
+    {
+      "href": "/historical/en/ptrace/",
+      "label": "Ptrace"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Ptermres",
+  "description": "Bindings for Ptermres",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1620,
+  "parent": "ptermres"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/ptermres.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/historical/en/ptermres/">Ptermres</a> ( int32_t keepcnt, int16_t retcode );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    retcode,-(sp)  ; Offset 6
+move.l    keepcnt,-(sp)  ; Offset 2
+move.w    #49,-(sp)      ; Offset 0
+trap      #1             ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #8,sp          ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

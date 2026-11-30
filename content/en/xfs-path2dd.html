@@ -1,0 +1,214 @@
+<!--
+{
+  "title": "xfs_path2DD",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "xfs_path2DD",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-make-up-of-an-xfs/",
+      "label": "The make-up of an XFS"
+    },
+    {
+      "href": "/historical/en/xfs-next/",
+      "label": "xfs_next"
+    },
+    {
+      "href": "/historical/en/xfs-pterm/",
+      "label": "xfs_pterm"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The make-up of an XFS",
+  "description": "Return a directory descriptor (DD) to a pathname.",
+  "prototype": "",
+  "operation": "Return a directory descriptor (DD) to a pathname.",
+  "function": false,
+  "order": 3321,
+  "parent": "the-make-up-of-an-xfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »xfs_path2DD« - Return a <a href="/historical/en/the-directory-descriptor-dd/">directory descriptor (DD)</a> to a pathname.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">mode =</td>
+<td> 0: The name is a file
+</td></tr>
+
+<tr><td class="historical-nowrap">=</td>
+<td> 1: The name is itself a directory
+</td></tr>
+
+<tr><td class="historical-nowrap">d0 =</td>
+<td> int mode
+</td></tr>
+
+<tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/historical/en/the-directory-descriptor-dd/">DD</a> *reldir current directory
+</td></tr>
+
+<tr><td class="historical-nowrap">a1 =</td>
+<td> char *pathname
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; d0 =</td>
+<td> <a href="/historical/en/the-directory-descriptor-dd/">DD</a> *
+</td></tr>
+
+<tr><td class="historical-nowrap">d1 =</td>
+<td> char *restpfad
+</td></tr>
+
+<tr><td class="historical-nowrap">oder</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; d0 =</td>
+<td> ELINK
+</td></tr>
+
+<tr><td class="historical-nowrap">d1 =</td>
+<td> Restpath without leading '\'
+</td></tr>
+
+<tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/historical/en/the-file-descriptor-fd/">FD</a> of the path in which the symbolic link lies; this is
+important for relative path specifications in the link
+</td></tr>
+
+<tr><td class="historical-nowrap">a1 =</td>
+<td> NULL, the path represents the parent of the root directory
+</td></tr>
+
+<tr><td class="historical-nowrap">oder</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">a1 =</td>
+<td> Path of the symbolic link
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> The kernel differentiates between two different types of
+descriptors, file descriptors (FD) and directory descriptors (DD),
+which can have an identical structure however. The xfs_path2DD
+function returns a descriptor for a path.
+<br>The reference counter of the <a href="/historical/en/the-directory-descriptor-dd/">DD</a> must be incremented by 1 each
+time it is returned as a function value, as it is referenced by the
+kernel. The xfs_path2DD function corresponds to an 'opening' of the
+path; a kind of 'file handle' is returned to the kernel, which the
+kernel has to close again. The parsing of the path must always be
+taken care of by the XFS.
+<br>&nbsp;
+<br><b>Input parameters:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&lt;mode&gt;</td>
+<td> Determines whether the last path element is itself a directory
+(<i>mode</i> == 1), or whether the path is to be obtained in which
+this file lies
+</td></tr>
+
+<tr><td class="historical-nowrap">&lt;reldir&gt;</td>
+<td> Directory from which the search is to start
+</td></tr>
+
+<tr><td class="historical-nowrap">&lt;pathname&gt;</td>
+<td> The pathname, without drive letter and without leading '\'
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Output parameters:</b>
+<br>&nbsp;
+<br><u>1st case: An error has arisen</u>
+<br>&nbsp;
+<br>d0 contains the error-code
+<br>&nbsp;
+<br><u>2nd case: A directory descriptor (DD) could not be
+obtained</u>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&lt;d0&gt;</td>
+<td> Pointer to the <a href="/historical/en/the-directory-descriptor-dd/">DD</a>; the <a href="/historical/en/magic-s-xfs-concept/">XFS</a> has incremented the reference
+counter of the DD by 1
+</td></tr>
+
+<tr><td class="historical-nowrap">&lt;d1&gt;</td>
+<td> Pointer to the remaining filenames without leading '\' or '/';
+if the end of the path was reached, this pointer points to the
+terminating NULL-byte
+
+</td></tr>
+</tbody></table></div>
+
+<br><u>3rd case: The XFS hit on a symbolic link during the )path
+evaluation</u>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&lt;d0&gt;</td>
+<td> Contains the internal MagiC error-code ELINK
+</td></tr>
+
+<tr><td class="historical-nowrap">&lt;d1&gt;</td>
+<td> Pointer to the remaining path without the leading '\' or '/'
+</td></tr>
+
+<tr><td class="historical-nowrap">&lt;a0&gt;</td>
+<td> Contains the <a href="/historical/en/the-directory-descriptor-dd/">DD</a> of the path in which the symbolic link
+lies; the XFS has incremented the reference counter of the DD by 1
+</td></tr>
+
+<tr><td class="historical-nowrap">&lt;a1&gt;</td>
+<td> This is the pointer to the link itself; a link starts with a
+WORD (16 bits) for the length of the path, followed by the path itself
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Warning:</b> The length must <i>include</i> the terminating
+NULL-byte and also be even. The link has to lie at an even memory
+address.
+<br>&nbsp;
+<br>The buffer for the link may be static or volatile since the
+kernel immediately copies the data elsewhere, with no possibility of a
+context change happening inbetween.
+<br>&nbsp;
+<br>If a1 == NULL is passed, a signal is sent to the kernel that the
+parent of the root directory was selected. If the path resides, say,
+on U:\A, then the kernel can fall back to U:\. The value of the return
+register a0 is ignored by the kernel, so no reference counter may be
+incremented.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/the-make-up-of-an-xfs/">Make-up of an XFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/historical/en/magic-s-xfs-concept/">MagiC's XFS-concept</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

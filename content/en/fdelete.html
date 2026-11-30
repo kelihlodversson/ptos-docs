@@ -1,0 +1,133 @@
+<!--
+{
+  "title": "Fdelete",
+  "path": "gemdos/file/fdelete.ui",
+  "id": "Fdelete",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-fdatime/",
+      "label": "Bindings for Fdatime"
+    },
+    {
+      "href": "/historical/en/bindings-for-fdelete/",
+      "label": "Bindings for Fdelete"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Delete a file.",
+  "prototype": "int16_t Fdelete ( const int8_t *fname );",
+  "operation": "Delete a file.",
+  "function": true,
+  "order": 1449,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fdelete/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 65,
+      "args": [
+        {
+          "width": "L",
+          "operand": "fname"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdelete.ui -->
+»File delete« - Delete a file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdelete.ui -->
+65
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdelete.ui -->
+The GEMDOS routine Fdelete deletes the file designated by
+<i>fname</i>.
+<br>&nbsp;
+<br><b>Note:</b> The function should not be applied to opened
+files. As of <a href="/historical/en/magic/">MagiC</a> 4, deletion also works for files with the 'Hidden'
+and 'System' attributes. In MagiC, furthermore, <i>no</i> symbolic
+links will be dereferenced, i.e. the link will be deleted and
+<i>not</i> the file or the folder to which the link points.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdelete.ui -->
+The function returns the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a></td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EFILNF">EFILNF</a></td>
+<td> File not found
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a></td>
+<td> Access denied
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdelete.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdelete.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdelete.ui -->
+<a href="/historical/en/bindings-for-fdelete/">Binding</a> &nbsp; <a href="/historical/en/fcreate/">Fcreate</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdelete.ui -->
+<br>&nbsp;
+<pre>pea       fname        ; Offset 2
+move.w    #65,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdelete.ui -->
+Fehler%=Gemdos(&H41,L:fname%)
+<!-- END_TOS.HYP -->
+</template>

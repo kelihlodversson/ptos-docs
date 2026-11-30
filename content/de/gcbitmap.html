@@ -1,0 +1,72 @@
+<!--
+{
+  "title": "GCBITMAP",
+  "path": "gem/vdi/structures/gcbitmap.ui",
+  "id": "GCBITMAP",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/vdi-strukturen/",
+      "label": "VDI-Strukturen"
+    },
+    {
+      "href": "/historical/de/font-hdr/",
+      "label": "FONT_HDR"
+    },
+    {
+      "href": "/historical/de/mfdb/",
+      "label": "MFDB"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "VDI-Strukturen",
+  "description": "GCBITMAP",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2535,
+  "parent": "vdi-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/structures/gcbitmap.ui -->
+<pre>/*
+ * öffentliche Bitmapbeschreibung (Struktur
+ * mit Versionsheader)
+ */
+typedef struct _gcbitmap
+{
+   LONG       magic;      /* Strukturkennung 'cbtm' */
+   LONG       length;     /* Strukturlänge */
+   LONG       format;     /* Strukturformat (0) */
+   LONG       reserved;   /* reserviert (0) */
+   BYTE       *addr;      /* Adresse der Bitmap */
+   LONG       width;      /* Breite einer Zeile in Bytes */
+   LONG       bits;       /* Bittiefe */
+   ULONG      px_format;  /* Pixelformat */
+   LONG       xmin;       /* minimale diskrete
+                             x-Koordinate der Bitmap */
+   LONG       ymin;       /* minimale diskrete
+                             y-Koordinate der Bitmap */
+   LONG       xmax;       /* maximale diskrete
+                             x-Koordinate der Bitmap + 1 */
+   LONG       ymax;       /* maximale diskrete
+                             y-Koordinate der Bitmap + 1 */
+   CTAB_REF   ctab;       /* Verweis auf die Farbtabelle
+                             oder 0L */
+   ITAB_REF   itab;       /* Verweis auf die inverse Farbtabelle
+                             oder 0L */
+   LONG       reserved0;  /* reserviert
+                             (muß auf 0 gesetzt werden) */
+   LONG       reserved1;  /* reserviert
+                             (muß auf 0 gesetzt werden) */
+} GCBITMAP;
+</pre>
+<p>Querverweis: <a href="/historical/de/nvdi/">NVDI</a> &nbsp; <a href="/historical/de/v-open-bm/">v_open_bm</a> &nbsp; <a href="/historical/de/vr-transfer-bits/">vr_transfer_bits</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

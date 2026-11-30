@@ -1,0 +1,138 @@
+<!--
+{
+  "title": "Dsp_RemoveInterrupts",
+  "path": "xbios/dsp56001/removein.ui",
+  "id": "Dsp_RemoveInterrupts",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-outstream/",
+      "label": "Bindings für Dsp_OutStream"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-removeinterrupts/",
+      "label": "Bindings für Dsp_RemoveInterrupts"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP-Programmierung",
+  "description": "Generierung von DSP Interrupts unterbinden",
+  "prototype": "void Dsp_RemoveInterrupts( int16_t mask );",
+  "operation": "Generierung von DSP Interrupts\nunterbinden",
+  "function": true,
+  "order": 908,
+  "parent": "dsp-programmierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsp-removeinterrupts/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 102,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mask"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+»Dsp_RemoveInterrupts« - Generierung von DSP Interrupts
+unterbinden
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+102
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+Die Funktion Dsp_RemoveInterrupts unterbindet die Generierung
+von DSP-Interrupts. Der Parameter <i>mask</i> bestimmt, welche
+Interrupts betroffen sind:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">mask</td>
+<td> Bedeutung
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Keine Interrupts zum Senden von Daten durch den DSP
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> Keine Interrupts zum Empfangen von Daten durch den DSP
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> Keine Interrupts zum Senden oder Empfangen von Daten durch den
+DSP
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br>Die Funktion entfernt ebenfalls Routinen, die mit Dsp_SetVectors
+installiert wurden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+Die Funktion ist nur auf Computern mit dem Signalprozessor
+DSP56001 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+<a href="/historical/de/dsp-programmierung/">DSP-Programmierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+<a href="/historical/de/bindings-fur-dsp-removeinterrupts/">Binding</a> &nbsp; <a href="/historical/de/dsp-instream/">Dsp_InStream</a> &nbsp; <a href="/historical/de/dsp-outstream/">Dsp_OutStream</a> &nbsp; <a href="/historical/de/dsp-iostream/">Dsp_IOStream</a> &nbsp;
+<a href="/historical/de/dsp-setvectors/">Dsp_SetVectors</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+<br>&nbsp;
+<pre>move.w    mask,-(sp)   ; Offset 2
+move.w    #102,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

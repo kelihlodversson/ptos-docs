@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "Pnice",
+  "path": "gemdos/prozess/pnice.ui",
+  "id": "Pnice",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-pmsg/",
+      "label": "Bindings for Pmsg"
+    },
+    {
+      "href": "/historical/en/bindings-for-pnice/",
+      "label": "Bindings for Pnice"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Alter priority of the calling process.",
+  "prototype": "int16_t Pnice ( int16_t delta );",
+  "operation": "Alter priority of the calling process.",
+  "function": true,
+  "order": 1567,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pnice/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 266,
+      "args": [
+        {
+          "width": "W",
+          "operand": "delta"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pnice.ui -->
+»Pnice« - Alter priority of the calling process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pnice.ui -->
+266
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pnice.ui -->
+The function Pnice alters the priority of the process calling
+it by the value <i>delta</i>. A higher priority means that the
+process receives a larger time-slice, i.e. it is not switched over so
+often. In the same way, a lower priority means that the time-slice of
+the process is reduced, and so it must yield time to the CPU more
+often.
+<br>&nbsp;
+<br>For the parameter <i>delta</i> the following must apply:
+<br>- 20 &lt;= delta &lt;= 20.
+<br>&nbsp;
+<br>The function Pnice corresponds to <a href="/historical/en/prenice/">Prenice</a> (<a href="/historical/en/pgetpid/">Pgetpid</a>, delta) and
+is implemented for backwards compatibility.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pnice.ui -->
+The function returns the current process switching priority.
+This is set to 0 by default. Higher or lower values mean that the
+process is allocated respectively a larger or smaller time-slice.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pnice.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04 and
+<a href="/historical/en/magic/">MagiC</a> since Version 6.20 (2000-01-02).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pnice.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pnice.ui -->
+<a href="/historical/en/bindings-for-pnice/">Binding</a> &nbsp; <a href="/historical/en/prenice/">Prenice</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pnice.ui -->
+<br>&nbsp;
+<pre>move.w    delta,-(sp)  ; Offset 2
+move.w    #266,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

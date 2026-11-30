@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "Bindings für Scookie",
+  "path": "gemdos/system/scookie.ui",
+  "id": "Bindings_20f_C3_BCr_20Scookie",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/scookie/",
+      "label": "Scookie"
+    },
+    {
+      "href": "/historical/de/scookie/",
+      "label": "Scookie"
+    },
+    {
+      "href": "/historical/de/shutdown/",
+      "label": "Shutdown"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Scookie",
+  "description": "Bindings für Scookie",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1667,
+  "parent": "scookie"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/scookie.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/de/scookie/">Scookie</a> ( int16_t action, COOKIE *cookie );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       cookie       ; Offset 4
+move.w    action,-(sp) ; Offset 2
+move.w    #330,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #8,sp        ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

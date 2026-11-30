@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "mxk_evnt_mIO",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "mxk_evnt_mIO",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/kernel-functions-for-an-xfs/",
+      "label": "Kernel functions for an XFS"
+    },
+    {
+      "href": "/historical/en/mxk-evnt-io/",
+      "label": "mxk_evnt_IO"
+    },
+    {
+      "href": "/historical/en/mxk-appl-iocomplete/",
+      "label": "mxk_appl_IOcomplete"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Kernel functions for an XFS",
+  "description": "»evnt_mIO«",
+  "prototype": "",
+  "operation": "»evnt_mIO«",
+  "function": false,
+  "order": 3399,
+  "parent": "kernel-functions-for-an-xfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »evnt_mIO«
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">d0 =</td>
+<td> long ticks_50hz
+</td></tr>
+
+<tr><td class="historical-nowrap">a0 =</td>
+<td> void *unsel
+</td></tr>
+
+<tr><td class="historical-nowrap">d1 =</td>
+<td> int cnt
+
+</td></tr>
+</tbody></table></div>
+
+<br><u>or</u>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">a0 =</td>
+<td> APPL *ap
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> mxk_evnt_mIO makes it possible to wait for <i>several</i>
+external events; this function is used by <a href="/historical/en/fselect/">Fselect</a> (several files!) for
+instance.
+<br>&nbsp;
+<br><b>Procedure:</b>
+<br>&nbsp;
+
+<ol>
+<li> Create a LONGword table for n events with a length of 2*n.
+</li>
+<li> Enter the clean-up routine (unselect routine) for each event
+(followed by an optional LONGword parameter) and set up the interrupt.
+The order is important: one must prevent the unselect address
+overwriting the return value of an already arrived interrupt - if
+necessary block interrupts.
+</li>
+<li> Call evnt_mIO. The parameters are the same as in evnt_IO: in
+d1.w the number of events is passed, a0 is the start of the table.
+</li>
+<li> evnt_mIO offers no return value. The table must be searched
+through and the interrupts deinstalled (e.g. call the unselect
+routines); during this one can check which interrupts have arrived
+already.
+</li>
+<li> Call evnt_emIO with the current application. This call ensures
+that after deinstallation of all the interrupts their now useless
+messages to the application are deleted.
+</li>
+</ol>
+
+<br>Applications waiting for evnt_(m)IO events appear in the program
+manager as waiting for 'io' (input/output) or 'io ti' (input/output
+with timeout).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/kernel-functions-for-an-xfs/">Kernel functions</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> —
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

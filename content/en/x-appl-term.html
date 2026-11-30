@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "x_appl_term",
+  "path": "gem/aes/appl_/x_appl_term.ui",
+  "id": "x_appl_term",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/application-library/",
+      "label": "Application library"
+    },
+    {
+      "href": "/historical/en/bindings-for-x-appl-sleep/",
+      "label": "Bindings for x_appl_sleep"
+    },
+    {
+      "href": "/historical/en/bindings-for-x-appl-term/",
+      "label": "Bindings for x_appl_term"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Application library",
+  "description": "Terminate an application and remove it from memory (Geneva).",
+  "prototype": "int16_t x_appl_term( int16_t apid, int16_t retrn, int16_t\nset_me );",
+  "operation": "Terminate an application and remove\nit from memory (Geneva).",
+  "function": true,
+  "order": 2605,
+  "parent": "application-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-x-appl-term/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_term.ui -->
+»Terminate application« - Terminate an application and remove
+it from memory (Geneva).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_term.ui -->
+28931
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_term.ui -->
+The call x_appl_term will cause an application to terminate. It
+is similar to <a href="/historical/en/shel-write/">shel_write</a> mode 4, except that it allows for just one
+application to be terminated.
+<br>&nbsp;
+<ul>
+<li> <i>apid</i> is the application ID of the application to be
+terminated.
+</li>
+<li> <i>retrn</i> is a value which is returned to the program which
+launched the application; this should usually correspond to a GEMDOS
+error number, or 0 for no error.
+</li>
+<li> The <i>set_me</i> parameter must always be non-zero.
+</li>
+</ul>
+
+<br>If the application to be terminated does not recognize the
+<a href="/historical/en/messages/#AP_TERM">AP_TERM</a> message, the user will first be presented with an alert box
+confirming that he wants to terminate.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_term.ui -->
+0 = The application was not found
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_term.ui -->
+The function is available only under Geneva.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_term.ui -->
+<a href="/historical/en/application-library/">Application library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_term.ui -->
+<a href="/historical/en/bindings-for-x-appl-term/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_term.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/x-appl-term/">x_appl_term</a>( int16_t apid, int16_t retrn,
+                     int16_t set_me )
+{
+   int_in[0]  = apid;
+   int_in[1]  = retrn;
+   int_in[2]  = set_me;
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(28931) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

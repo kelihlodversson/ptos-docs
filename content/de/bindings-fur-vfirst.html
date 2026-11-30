@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "Bindings für Vfirst",
+  "path": "xbios/centscrn/vfirst.ui",
+  "id": "Bindings_20f_C3_BCr_20Vfirst",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/vfirst/",
+      "label": "Vfirst"
+    },
+    {
+      "href": "/historical/de/vfirst/",
+      "label": "Vfirst"
+    },
+    {
+      "href": "/historical/de/vload/",
+      "label": "Vload"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Vfirst",
+  "description": "Bindings für Vfirst",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 786,
+  "parent": "vfirst"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vfirst.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td>
+<br>&nbsp;
+<br>int16_t <a href="/historical/de/vfirst/">Vfirst</a>( <a href="/historical/de/vdo-param/">VDO_PARAM</a> *Mask, <a href="/historical/de/vdo-param/">VDO_PARAM</a> *Mode );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    #Mode,-(sp)    ; Offset 6
+move.l    #Mask,-(sp)    ; Offset 2
+move.w    #70,-(sp)      ; Offset 0
+trap      #14            ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       10(sp),sp      ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

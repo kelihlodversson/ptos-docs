@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "VsetRGB",
+  "path": "xbios/bildscrm/vsetrgb.ui",
+  "id": "VsetRGB",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bildschirmfunktionen/",
+      "label": "Bildschirmfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vsetmode/",
+      "label": "Bindings für VsetMode"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vsetrgb/",
+      "label": "Bindings für VsetRGB"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Bildschirmfunktionen",
+  "description": "RGB Wert einer Farbe setzen",
+  "prototype": "void VsetRGB( int16_t index, int16_t count, int32_t *array );",
+  "operation": "RGB Wert einer Farbe setzen",
+  "function": true,
+  "order": 764,
+  "parent": "bildschirmfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-vsetrgb/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 93,
+      "args": [
+        {
+          "width": "W",
+          "operand": "index"
+        },
+        {
+          "width": "W",
+          "operand": "count"
+        },
+        {
+          "width": "L",
+          "operand": "array"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetrgb.ui -->
+»VsetRGB« - RGB Wert einer Farbe setzen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetrgb.ui -->
+93
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetrgb.ui -->
+Die XBIOS-Funktion VsetRGB setzt die RGB-Werte für
+<i>count</i> Farben ab dem Farbindex <i>index</i>. Die Farbwerte
+sind in <i>array</i> abgelegt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetrgb.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetrgb.ui -->
+Die Funktion ist nur auf Computern der Falcon-Serie verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetrgb.ui -->
+<a href="/historical/de/bildschirmfunktionen/">Bildschirmfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetrgb.ui -->
+<a href="/historical/de/bindings-fur-vsetrgb/">Binding</a> &nbsp; <a href="/historical/de/mon-type/">mon_type</a> &nbsp; <a href="/historical/de/vsetmode/">VsetMode</a> &nbsp; <a href="/historical/de/vsetsync/">VsetSync</a> &nbsp; <a href="/historical/de/vgetsize/">VgetSize</a> &nbsp; <a href="/historical/de/vgetrgb/">VgetRGB</a> &nbsp;
+<a href="/historical/de/vsetmask/">VsetMask</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetrgb.ui -->
+<br>&nbsp;
+<pre>move.l    array,-(sp)  ; Offset 6
+move.w    count,-(sp)  ; Offset 4
+move.w    index,-(sp)  ; Offset 2
+move.w    #93,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $A(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

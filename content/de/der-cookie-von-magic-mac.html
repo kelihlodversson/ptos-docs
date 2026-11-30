@@ -1,0 +1,151 @@
+<!--
+{
+  "title": "Der Cookie von MagiC Mac",
+  "path": "magic/MagiC_Mac/magicmac_de.ui",
+  "id": "Der_20Cookie_20von_20MagiC_20Mac",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/magic-mac-spezifika/",
+      "label": "MagiC Mac-Spezifika"
+    },
+    {
+      "href": "/historical/de/die-zusammenarbeit-von-magic-und-macos/",
+      "label": "Die Zusammenarbeit von MagiC und MacOS"
+    },
+    {
+      "href": "/historical/de/magic-mac-typvereinbarungen/",
+      "label": "MagiC Mac-Typvereinbarungen"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC Mac-Spezifika",
+  "description": "Der Cookie von MagiC Mac",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3457,
+  "parent": "magic-mac-spezifika"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_de.ui -->
+<p>Das Betriebssystem <a href="/historical/de/magic/">MagiC</a> Mac [eine Portierung von MagiC auf die
+Hardware des Apple (Power) Macintosh] legt einen Cookie <a href="/historical/de/cookie-mgmc/">MgMc</a> an, der
+auf die folgende Struktur zeigt:
+</p>
+<a id="UDO__25mmcookie_flgs1"></a>
+<a id="MgMcCookie"></a>
+<pre>typedef struct
+{
+  SHORT   vers;                 /* Versionskennung im BCD-Format       */
+  SHORT   size;                 /* Größe der Struktur in Bytes         */
+  LONG    flags1;               /* verschiedene Flags:                 */
+                                /*                                     */
+                                /* Bit-0: 640*400-Emulation aktiv      */
+                                /* Bit-1: Rechts-Shift möglich         */
+                                /* Bit-2: 2-Tasten-Maus                */
+                                /* Bit-3: 68K-Emulation auf Power-PC   */
+                                /* Bit-4: u. I/O-Bereich nicht vorh.   */
+                                /* Bit-5: o. I/O-Bereich nicht vorh.   */
+                                /*                                     */
+                                /* Hinweis: Bit-2 steht erst ab        */
+                                /* der Version 1.01, Bit-3 ab Version  */
+                                /* 1.05 und die folgenden erst ab Ver- */
+                                /* sion 1.10 zur Verfügung.            */
+  PixMap  *scrnPMPtr;           /* Zeiger auf Screen-Beschreibung      */
+  BOOLEAN *updatePalette;       /* Ist zu setzen, um Farbtabellen      */
+                                /* zu restaurieren                     */
+  ProcPtr <a href="/historical/de/modemac/">modeMac</a>;              /* MMU-Umschaltung auf Mac-Modus       */
+  ProcPtr <a href="/historical/de/modeatari/">modeAtari</a>;            /* MMU-Umschaltung auf Atari-Modus     */
+  ProcPtr <a href="/historical/de/getbasemode/">getBaseMode</a>;          /* Liefert in D0.W den MMU-Modus.      */
+                                /* Es gilt:                            */
+                                /*                                     */
+                                /*    0 = Macintosh                    */
+                                /* &lt;&gt; 0 = Atari                        */
+  ProcPtr getIntrCount;         /* Liefert in D0.L Intr-<a href="/historical/de/powerdos/#Semaphore">Semaphore</a>-     */
+                                /* Zähler (0 = frei)                   */
+  ProcPtr <a href="/historical/de/intrlock/">intrLock</a>;             /* Erhöht Interrupt-<a href="/historical/de/powerdos/#Semaphore">Semaphore</a>-Zähler   */
+  ProcPtr intrUnlock;           /* Erniedrigt Inter.-<a href="/historical/de/powerdos/#Semaphore">Semaphore</a>-Zähler  */
+  ProcPtr <a href="/historical/de/callmaccontext/">callMacContext</a>;       /* Führt Routine im Mac-Kontext aus;   */
+                                /* Proc-Adr auf Stack.                 */
+                                /*                                     */
+                                /* Achtung: Die RegisterD0-D2/A0/A1    */
+                                /* A5 und A7 werden zerstört.          */
+  Ptr     atariZeroPage;        /* Zeiger auf Atari-Speicherbereich    */
+                                /* $0-$800 im Macintosh-Adreßraum      */
+  Ptr     macA5;                /* Wert des A5-Regist. im Mac-Kontext  */
+  ProcPtr <a href="/historical/de/macappswitch/">macAppSwitch</a>;         /* Aufruf durch <a href="/historical/de/magic/">MagiC</a>-Kernel (D0/4(A7).*/
+                                /* Es gilt:                            */
+                                /*                                     */
+                                /*   0 = <a href="/historical/de/powerdos/#Suspend">Suspend</a>                       */
+                                /*   1 = Resume                        */
+                                /*   2 = Quit                          */
+                                /* 3/4 = atariModePossbile wechselt    */
+  ProcPtr <a href="/historical/de/controlswitch/">controlSwitch</a>;        /* Aufruf durch <a href="/historical/de/magic/">MagiC</a>-Kernel (D0/4(A7) */
+                                /* Es gilt:                            */
+                                /*                                     */
+                                /* 0 = Atari-Screen verstecken         */
+                                /* 1 = Atari-Screen zeigen             */
+  LONG    hardwareAttr1;        /* z.Zt. undefiniert.                  */
+  LONG    hardwareAttr2;        /* z.Zt. undefiniert.                  */
+  Ptr     magiC_BP;             /* <a href="/historical/de/process-descriptor-pd-bzw-basepage/#BASEPAGE">BASEPAGE</a> des <a href="/historical/de/magic/">MagiC</a> OS.              */
+  Ptr     auxOutName;           /* Pascal-String für AUX-Ausg.-Device  */
+  Ptr     auxInName;            /* Pascal-String für AUX-Eing.-Device  */
+  ProcPtr <a href="/historical/de/auxcontrol/">auxControl</a>;           /* Aufruf durch <a href="/historical/de/magic/">MagiC</a>-Kernel (D0/4(A7) */
+                                /* Es gilt:                            */
+                                /*                                     */
+                                /* 0 = <a href="/historical/de/powerdos/#Suspend">Suspend</a>                         */
+                                /* 1 = Resume                          */
+                                /* 2 = Quit                            */
+  <a href="/historical/de/printdesc/">PrintDesc</a> *printDescPtr;
+  GenProc   <a href="/historical/de/configkernel/">configKernel</a>;       /* Aufruf (C-Konvention) Atari-Modus   */
+  BOOLEAN   *<a href="/historical/de/atarimodepossible/">atariModePossible</a>; /* Zeiger auf ein Flag das anzeigt, ob */
+                                /* der Aufruf von <a href="/historical/de/modeatari/">modeAtari</a> z.Zt. er-  */
+                                /* laubt ist.                          */
+  <a href="/historical/de/macversion/">MacVersion</a> *<a href="/historical/de/versionofmacappl/">versionOfMacAppl</a>; /* Version der <a href="/historical/de/magic/">MagiC</a> Mac-Applikation   */
+                                /* (ab Version 1.06)                   */
+  VOID       *hwEmulSupport;    /* interner Gebrauch (ab Version 1.07) */
+  <a href="/historical/de/flpdrvinfo/">FlpDrvInfo</a> *floppyDrvInfoPtr; /* zeigt auf Infos für Laufwerke A und */
+                                /* B (ab Version 1.07)                 */
+  XCMDgrRec *xcmdMgrPtr;        /* XCMD-Interface (ab Version 1.08)    */
+  ProcPtr   <a href="/historical/de/givetimetomac/">giveTimeToMac</a>;      /* Aufrufen im Mac-Kontext falls idle  */
+  LONG      <a href="/historical/de/minstacksize/">minStackSize</a>;       /* Mindest-Supervisor-Stackgröße       */
+  GenProc   ext;                /* Hilfsroutinen, Aufr. aus Atari-Mode */
+  GenProc   <a href="/historical/de/extmac/">extMac</a>;             /* analog 'ext'; Aufruf aus Mac-Modus  */
+  ProcPtr   <a href="/historical/de/stackload/">stackLoad</a>;          /* (ab 1.11 / <a href="/historical/de/magic/">MagiC</a> Mac 2.0)           */
+  ProcPtr   <a href="/historical/de/stackunload/">stackUnload</a>;        /* (ab 1.11 / <a href="/historical/de/magic/">MagiC</a> Mac 2.0)           */
+  LONG      reserved[3];        /* z.Zt. undefiniert                   */
+} MgMcCookie;
+</pre>
+<p><b>Hinweise:</b>
+</p>
+<ul>
+<li><p> Die Komponenten <i>giveTimeToMac</i> und <i>minStackSize</i> stehen erst
+ab Version 1.09 zur Verfügung; alle weiteren Komponenten erst ab
+Version 1.10.
+<br>&nbsp;
+</p></li>
+<li><p> Unbenutzte Bits und undefinierte Werte sind stets Null!
+<br>&nbsp;
+</p></li>
+<li><p> Alle Zeiger bleiben konstant, d.h., es ist erlaubt, sich einmal
+die Zeigerinhalte zu kopieren und damit dann zu arbeiten.
+<br>&nbsp;
+</p></li>
+<li><p> Aufruf nach C-Konvention bedeutet, daß Parameter auf dem Stack
+übergeben werden und daß Register D0-D2/A0-A2 zerstört werden
+können.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Querverweis:
+<br><a href="/historical/de/magic-mac-typvereinbarungen/">MagiC Mac-Typvereinbarungen</a> &nbsp; <a href="/historical/de/cookie-und-xbra-liste/">Cookie- und XBRA-Liste</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

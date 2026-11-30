@@ -1,0 +1,90 @@
+<!--
+{
+  "title": "VA_PATH_UPDATE",
+  "path": "protokol/AV/av_en.ui",
+  "id": "VA_PATH_UPDATE",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/va-functions/",
+      "label": "VA functions"
+    },
+    {
+      "href": "/historical/en/va-object/",
+      "label": "VA_OBJECT"
+    },
+    {
+      "href": "/historical/en/va-progstart/",
+      "label": "VA_PROGSTART"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "VA functions",
+  "description": "»VA_PATH_UPDATE«",
+  "prototype": "",
+  "operation": "»VA_PATH_UPDATE«",
+  "function": false,
+  "order": 3529,
+  "parent": "va-functions"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/AV/av_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »VA_PATH_UPDATE«
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Number:</td>
+<td> 0x4760
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> With this message the AV-Server informs a Client that the
+contents of a directory have changed.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>WORD 3+4</td>
+  <td>Pointer to the directory</td>
+</tr>
+<tr>
+  <td>WORD 5-7</td>
+  <td>Reserved, always 0</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>The specified directory always includes a trailing backslash '\'
+character. The Client has to first establish via <a href="/historical/en/av-protokoll/">AV_PROTOKOLL</a> that the
+Server supports this message, and informs the Server whenever it
+changes the contents of a directory or subdirectory. The Client should
+then re-read all affected directories and subdirectories, closing any
+subdirectories which no longer exist if necessary.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/va-functions/">VA functions</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/historical/en/av-protokoll/">AV_PROTOKOLL</a> &nbsp; <a href="/historical/en/av-protocol/">AV protocol</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

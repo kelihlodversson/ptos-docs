@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "Cnecin",
+  "path": "gemdos/chrinout/cnecin.ui",
+  "id": "Cnecin",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/zeichenweise-ein-ausgabe/",
+      "label": "Zeichenweise Ein-/Ausgabe"
+    },
+    {
+      "href": "/historical/de/bindings-fur-cconws/",
+      "label": "Bindings für Cconws"
+    },
+    {
+      "href": "/historical/de/bindings-fur-cnecin/",
+      "label": "Bindings für Cnecin"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Zeichenweise Ein-/Ausgabe",
+  "description": "liest ein Zeichen vom Standardeingabegerät.",
+  "prototype": "int32_t Cnecin ( void );",
+  "operation": "liest ein Zeichen vom\nStandardeingabegerät.",
+  "function": true,
+  "order": 1755,
+  "parent": "zeichenweise-ein-ausgabe",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-cnecin/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 8,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+»character no echo input« - liest ein Zeichen vom
+Standardeingabegerät.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+8
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Cnecin liest ein Zeichen direkt vom GEMDOS
+Handle 0 - normalerweise der Standardeingabe con: (üblicherweise die
+Tastatur), ohne daß das Zeichen auf dem Standardausgabegerät
+ausgegeben wird.
+<br>&nbsp;
+<br><b>Hinweis:</b> Flußkontrolle kann durch die
+Tastenkombinationen Control-S (Ausgabe stoppen) bzw. Control-Q
+(Ausgabe fortsetzen) erreicht werden. Bei GEMDOS Versions kleiner 0.30
+hängt sich die Funktion auf, wenn das Handle umgeleitet wurde un ein
+End-of-File erkannt wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+Die Funktion liefert als Ergebnis das eingelesene Zeichen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+Alle <a href="/historical/de/gemdos/">GEMDOS</a> Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+<a href="/historical/de/zeichenweise-ein-ausgabe/">Zeichenweise Ein-/Ausgabe</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+<a href="/historical/de/bindings-fur-cnecin/">Binding</a> &nbsp; <a href="/historical/de/cconin/">Cconin</a> &nbsp; <a href="/historical/de/crawcin/">Crawcin</a> &nbsp; <a href="/historical/de/crawio/">Crawio</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+<br>&nbsp;
+<pre>move.w    #8,-(sp)     ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,143 @@
+<!--
+{
+  "title": "Data exchange via the GEM clipboard",
+  "path": "gem/aes/aes_en.u",
+  "id": "Data_20exchange_20via_20the_20GEM_20clipboard",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/aes-fundamentals/",
+      "label": "AES fundamentals"
+    },
+    {
+      "href": "/historical/en/the-desktop-window/",
+      "label": "The desktop window"
+    },
+    {
+      "href": "/historical/en/the-object-structure/",
+      "label": "The object structure"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES fundamentals",
+  "description": "Data exchange via the GEM clipboard",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2547,
+  "parent": "aes-fundamentals"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/aes_en.u -->
+<a id="Data_20exchange_20via_20clipboard"></a>
+<a id="Clipboard_2C_20Data_20exchange_20via"></a>
+<p>To store files in the clipboard, one should proceed as follows:
+</p>
+<ul>
+<li> Delete all clipboard files that match the mask 'scrap.*' and
+'SCRAP.*'. <i>Note:</i> The mask 'SCRAP.*' must be allowed for
+because old programs knew nothing of alternative and case-sensitive
+file-systems.
+</li>
+<li> Save the data to be stored in one or several formats.
+</li>
+<li> <a href="/historical/en/powerdos/#Send">Send</a> the message <a href="/historical/en/messages/#SC_CHANGED">SC_CHANGED</a> to <i>all</i> applications in the
+system and <a href="/historical/en/messages/#SH_WDRAW">SH_WDRAW</a> to the system shell.
+</li>
+</ul>
+
+<p>The filename is <i>always</i> 'scrap.', the extension (suffix)
+depends on the selected format here; if possible one should
+<i>always</i> support one of the following standard formats:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Suffix</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>gem</td>
+  <td>Vector graphics in metafile format</td>
+</tr>
+<tr>
+  <td>img</td>
+  <td>Pixel images in XIMG format</td>
+</tr>
+<tr>
+  <td>txt</td>
+  <td>ASCII text file, each line terminated with CR/LF</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>In addition one can support one or more of the following formats
+(the receiver then has the option of using the option with the
+greatest amount of information):
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Suffix</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>asc</td>
+  <td>ASCII text file, each paragraph terminated with CR/LF</td>
+</tr>
+<tr>
+  <td>csv</td>
+  <td>ASCII file with comma-separated numbers</td>
+</tr>
+<tr>
+  <td>cvg</td>
+  <td>Calamus vector graphic format</td>
+</tr>
+<tr>
+  <td>dif</td>
+  <td>Export file of spreadsheets</td>
+</tr>
+<tr>
+  <td>eps</td>
+  <td>Encapsulated PostScript</td>
+</tr>
+<tr>
+  <td>1wp</td>
+  <td>Wordplus format</td>
+</tr>
+<tr>
+  <td>rtf</td>
+  <td>Microsoft Rich Text Format</td>
+</tr>
+<tr>
+  <td>tex</td>
+  <td>TeX</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>The receiving program should first check which of the available
+files contains the most information, and then use this file.
+</p>
+<p><b>Important:</b> Each of the files in the clipboard contains
+the same information on principle, just in different formats. The text
+processor <i>Papyrus</i>, for instance, imports 'scrap.rtf' only if
+its own format 'scrap.pap' could not be found.
+</p>
+<p>It should be clear from the above explanation that only
+<i>one</i> data object (though in different formats) can be present
+in the clipboard at any time.
+</p>
+<p><i>Note:</i> A few old programs, such as First Word and First
+Word Plus, are promiscuous and the clipoards they create automatically
+are scattered all over the place - usually the directory they are
+launched from. Some other applications may then use this clipboard
+rather than the 'official' one on the boot drive!
+</p>
+<p>See also: <a href="/historical/en/scrap-library/">Clipboard functions</a> &nbsp; <a href="/historical/en/scrp-clear/">scrp_clear</a> &nbsp; <a href="/historical/en/style-guidelines/">Style guidelines</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "Cprnout",
+  "path": "gemdos/chrinout/cprnout.ui",
+  "id": "Cprnout",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/zeichenweise-ein-ausgabe/",
+      "label": "Zeichenweise Ein-/Ausgabe"
+    },
+    {
+      "href": "/historical/de/bindings-fur-cprnos/",
+      "label": "Bindings für Cprnos"
+    },
+    {
+      "href": "/historical/de/bindings-fur-cprnout/",
+      "label": "Bindings für Cprnout"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Zeichenweise Ein-/Ausgabe",
+  "description": "schreibt ein Zeichen auf die Druckerschnittstelle.",
+  "prototype": "int32_t Cprnout ( int16_t c );",
+  "operation": "schreibt ein Zeichen auf die\nDruckerschnittstelle.",
+  "function": true,
+  "order": 1759,
+  "parent": "zeichenweise-ein-ausgabe",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-cprnout/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 5,
+      "args": [
+        {
+          "width": "W",
+          "operand": "c"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+»character printer output« - schreibt ein Zeichen auf die
+Druckerschnittstelle.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+5
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Cprnout schreibt das Zeichen <i>c</i> auf
+das GEMDOS Handle 3 - normalerweise die Druckerschnittstelle prn:.
+<br>&nbsp;
+<br>Das auszugebende Zeichen belegt dabei die Bits 0..7, alle
+anderen Bits müssen 0 sein.
+<br>&nbsp;
+<br><b>Hinweis:</b> Vor der Druckausgabe sollte per <a href="/historical/de/cprnos/">Cprnos</a>
+überprüft werden, ob der Drucker zur Ausgabe bereit ist. Die mit
+Hilfe der Funktion <a href="/historical/de/setprt/">Setprt</a> vorgenommenen Einstellungen werden beim
+Druck von quasi allen <a href="/historical/de/tos/">TOS</a> Versionen <i>nicht</i> beachtet. Die
+Funktion arbeitet bei Umlenkung der Ein-/Ausgabe erst ab
+GEMDOS-Version 0.15 korrekt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+Die Funktion liefert im Fehlerfall den Wert 0 zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+Alle <a href="/historical/de/gemdos/">GEMDOS</a> Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+<a href="/historical/de/zeichenweise-ein-ausgabe/">Zeichenweise Ein-/Ausgabe</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+<a href="/historical/de/bindings-fur-cprnout/">Binding</a> &nbsp; <a href="/historical/de/cprnos/">Cprnos</a> &nbsp; <a href="/historical/de/setprt/">Setprt</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnout.ui -->
+<br>&nbsp;
+<pre>move.w    c,-(sp)      ; Offset 2
+move.w    #5,-(sp)     ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

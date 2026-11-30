@@ -1,0 +1,152 @@
+<!--
+{
+  "title": "Dsetdrv",
+  "path": "gemdos/dir/dsetdrv.ui",
+  "id": "Dsetdrv",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/verzeichnisfunktionen/",
+      "label": "Verzeichnisfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-drewinddir/",
+      "label": "Bindings für Drewinddir"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsetdrv/",
+      "label": "Bindings für Dsetdrv"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Verzeichnisfunktionen",
+  "description": "legt das aktuelle Laufwerk fest und liefert eine Bitmap sämtlicher gemounteter Laufwerke.",
+  "prototype": "int32_t Dsetdrv ( int16_t drv );",
+  "operation": "legt das aktuelle Laufwerk fest und\nliefert eine Bitmap sämtlicher gemounteter Laufwerke.",
+  "function": true,
+  "order": 1723,
+  "parent": "verzeichnisfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsetdrv/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 14,
+      "args": [
+        {
+          "width": "W",
+          "operand": "drv"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dsetdrv.ui -->
+»disk set drive« - legt das aktuelle Laufwerk fest und
+liefert eine Bitmap sämtlicher gemounteter Laufwerke.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dsetdrv.ui -->
+14
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dsetdrv.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Dsetdrv macht das Laufwerk <i>drv</i> zum
+aktuellen Laufwerk. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">drv</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Laufwerk A
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Laufwerk B
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> Laufwerk C (usw.)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Eine falsche Laufwerksnummer kann zu schweren
+Schäden in GEMDOS-internen Strukturen führen. Die vom GEMDOS
+unterstützten Laufwerke erfragt man am besten wie folgt:
+<br>&nbsp;
+<pre>Dsetdrv (<a href="/historical/de/dgetdrv/">Dgetdrv</a> ());
+</pre>
+<br>Ab <a href="/historical/de/magic/">MagiC</a> 3 sind Laufwerke von A bis Z, d.h. Werte von 0 bis 25
+zulässig. Es wird nicht überprüft, ob das angegebene Laufwerk
+überhaupt existiert.
+<br>&nbsp;
+<br><a href="/historical/de/gemdos/">GEMDOS</a> 0.30 (<a href="/historical/de/tos/">TOS</a> 4.00-4.04) gibt für Laufwerke über P
+fälschlich <a href="/historical/de/gemdos-fehlermeldungen/#EDRIVE">EDRIVE</a> zurück!
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dsetdrv.ui -->
+Die Funktion liefert als Ergebnis eine Bit-Tabelle mit allen
+angeschlossenen Laufwerken. Jedes angeschlossene Laufwerk wird mit
+einem gesetzten Bit angezeigt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dsetdrv.ui -->
+Alle <a href="/historical/de/gemdos/">GEMDOS</a> Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dsetdrv.ui -->
+<a href="/historical/de/verzeichnisfunktionen/">Verzeichnisfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dsetdrv.ui -->
+<a href="/historical/de/bindings-fur-dsetdrv/">Binding</a> &nbsp; <a href="/historical/de/dgetdrv/">Dgetdrv</a> &nbsp; <a href="/historical/de/die-systemvariablen/#UDO__drvbits">_drvbits</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dsetdrv.ui -->
+<br>&nbsp;
+<pre>move.w    drv,-(sp)    ; Offset 2
+move.w    #14,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dsetdrv.ui -->
+Fehler%=Gemdos(&H0E,W:drv%)
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,132 @@
+<!--
+{
+  "title": "wdlg_get_tree",
+  "path": "gem/aes/wdlg_/wdlg_get_tree.ui",
+  "id": "wdlg_get_tree",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/window-dialogs/",
+      "label": "Window-dialogs"
+    },
+    {
+      "href": "/historical/en/bindings-for-wdlg-get-handle/",
+      "label": "Bindings for wdlg_get_handle"
+    },
+    {
+      "href": "/historical/en/bindings-for-wdlg-get-tree/",
+      "label": "Bindings for wdlg_get_tree"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Window-dialogs",
+  "description": "Obtain object tree of the window",
+  "prototype": "int16_t wdlg_get_tree ( DIALOG *dialog, OBJECT **tree, GRECT *r\n);",
+  "operation": "Obtain object tree of the window",
+  "function": true,
+  "order": 2735,
+  "parent": "window-dialogs",
+  "bindings": {
+    "href": "/historical/en/bindings-for-wdlg-get-tree/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_tree.ui -->
+»Window-dialog get tree« - Obtain object tree of the window
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_tree.ui -->
+164 (sub-opcode 0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_tree.ui -->
+The call wdlg_get_tree obtains the address of the object-tree
+displayed in the window. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>dialog</i></td>
+  <td>Pointer to the dialog structure</td>
+</tr>
+<tr>
+  <td><i>tree</i></td>
+  <td>Pointer to object tree</td>
+</tr>
+<tr>
+  <td><i>r</i></td>
+  <td>Pointer to <a href="/historical/en/grect/">GRECT</a></td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> In addition, the function returns the size of the
+working area of the window. If the dialog size has not been altered
+with <a href="/historical/en/wdlg-set-size/">wdlg_set_size</a>, then the working area corresponds to the <a href="/historical/en/grect/">GRECT</a> of
+the root object.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_tree.ui -->
+The function always returns the value 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_tree.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_tree.ui -->
+<a href="/historical/en/window-dialogs/">Window-dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_tree.ui -->
+<a href="/historical/en/bindings-for-wdlg-get-tree/">Binding</a> &nbsp; <a href="/historical/en/wdlg-get-handle/">wdlg_get_handle</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_tree.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/wdlg-get-tree/">wdlg_get_tree</a> ( <a href="/historical/en/dialog/">DIALOG</a> *dialog, <a href="/historical/en/object/">OBJECT</a> **tree,
+                        <a href="/historical/en/grect/">GRECT</a> *r )
+{
+   addr_in[0] = dialog;
+   addr_in[1] = tree;
+   addr_in[2] = r;
+
+   int_in[0] = 0;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (164);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

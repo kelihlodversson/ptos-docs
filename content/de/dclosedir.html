@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "Dclosedir",
+  "path": "gemdos/dir/dclosedi.ui",
+  "id": "Dclosedir",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/verzeichnisfunktionen/",
+      "label": "Verzeichnisfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dchroot/",
+      "label": "Bindings für Dchroot"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dclosedir/",
+      "label": "Bindings für Dclosedir"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Verzeichnisfunktionen",
+  "description": "schließt ein Verzeichnis.",
+  "prototype": "int32_t Dclosedir ( int32_t dirhandle );",
+  "operation": "schließt ein Verzeichnis.",
+  "function": true,
+  "order": 1695,
+  "parent": "verzeichnisfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dclosedir/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 299,
+      "args": [
+        {
+          "width": "L",
+          "operand": "dirhandle"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dclosedi.ui -->
+»Dclosedir« - schließt ein Verzeichnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dclosedi.ui -->
+299
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dclosedi.ui -->
+Die Funktion schließt das Verzeichnis mit dem Handle
+<i>dirhandle</i>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dclosedi.ui -->
+Die Funktion liefert den Wert 0, falls das Verzeichnis korrekt
+geschlossen werden konnte. Wenn <i>dirhandle</i> ungültig ist, wird
+der Wert <a href="/historical/de/gemdos-fehlermeldungen/#EBADF">EBADF</a> zurückgegeben.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dclosedi.ui -->
+Verfügbar, wenn ein 'MiNT' Cookie mit einer Versionsnummer von
+mindestens 0.90 existiert und in <a href="/historical/de/magic/">MagiC</a> ab Version 3.0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dclosedi.ui -->
+<a href="/historical/de/verzeichnisfunktionen/">Verzeichnisfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dclosedi.ui -->
+<a href="/historical/de/bindings-fur-dclosedir/">Binding</a> &nbsp; <a href="/historical/de/dopendir/">Dopendir</a> &nbsp; <a href="/historical/de/dreaddir/">Dreaddir</a> &nbsp; <a href="/historical/de/magic/">MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dclosedi.ui -->
+<br>&nbsp;
+<pre>move.l    dirhandle,-(sp)  ; Offset 2
+move.w    #299,-(sp)       ; Offset 0
+trap      #1               ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #6,sp            ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

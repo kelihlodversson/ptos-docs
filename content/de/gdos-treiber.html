@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "GDOS-Treiber",
+  "path": "gem/vdi/vdi.u",
+  "id": "GDOS-Treiber",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/grundlagen-des-vdi/",
+      "label": "Grundlagen des VDI"
+    },
+    {
+      "href": "/historical/de/der-aufbau-der-assign-sys-datei/",
+      "label": "Der Aufbau der ASSIGN.SYS-Datei"
+    },
+    {
+      "href": "/historical/de/bildschirm-treiber/",
+      "label": "Bildschirm-Treiber"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Grundlagen des VDI",
+  "description": "GDOS-Treiber",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1850,
+  "parent": "grundlagen-des-vdi"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi.u -->
+<a id="Treiber_2C_20GDOS-"></a>
+<a id="Treiber_2C_20VDI-"></a>
+<a id="VDI-Treiber"></a>
+<p>Ein GDOS-Treiber ist im wesentlichen eine normale Programmdatei
+ohne Startup-Code, die als erste Routine einen Dispatcher für die
+eingehenden <a href="/historical/de/vdi/">VDI</a>-Aufrufe enthält. Alle Treiber müssen in der
+ASSIGN.SYS-Datei angemeldet sein, die vom GDOS beim Start ausgewertet
+wird.
+</p>
+<p>Die folgende Liste nennt die wichtigsten Treiber mit ihren
+jeweiligen Gerätenummern:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/de/bildschirm-treiber/">Bildschirm-Treiber</a></td>
+<td> (01-10)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/plotter-treiber/">Plotter-Treiber</a></td>
+<td> (11-20)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/drucker-treiber/">Drucker-Treiber</a></td>
+<td> (21-30)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/metafile-treiber/">Metafile-Treiber</a></td>
+<td> (31-40)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/kamera-treiber/">Kamera-Treiber</a></td>
+<td> (41-50)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/grafiktablett-treiber/">Grafiktablett-Treiber</a></td>
+<td> (51-60)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/memory-treiber/">Memory-Treiber</a></td>
+<td> (61-70)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/fax-treiber/">Fax-Treiber</a></td>
+<td> (81-90)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/bit-image-treiber/">Bit-Image Treiber</a></td>
+<td> (91-100)
+</td></tr>
+
+<tr><td class="historical-nowrap">Multimedia Treiber</td>
+<td> (101-110)
+</td></tr>
+
+<tr><td class="historical-nowrap">Sound Treiber</td>
+<td> (111-120)
+</td></tr>
+
+<tr><td class="historical-nowrap">Lade und Zeichnen <a href="/historical/de/bit-image-treiber/">Bit-Image Treiber</a></td>
+<td> (121-130)
+
+</td></tr>
+</tbody></table></div>
+
+<p>Bei der Implementierung des Dispatchers sollte folgendes
+beachtet werden:
+</p>
+<ul>
+<li> die Adresse des VDI-Parameterblocks wird im Register D1
+übergeben
+</li>
+<li> die Funktion selbst wird mit einer RTS-Anweisung abgeschlossen
+</li>
+</ul>
+
+<p>Ein GDOS-Treiber arbeitet immer im <a href="/historical/de/koordinatensysteme-des-vdi/#Rasterkoordinaten">Rasterkoordinaten</a>-System; die
+Konvertierung der Werte im <a href="/historical/de/vdi-bindings/#ptsin">ptsin</a>- und <a href="/historical/de/vdi-bindings/#ptsout">ptsout</a>-Feld wird vom GDOS
+übernommen. Darüber hinaus muß beachtet werden, daß nicht alle
+Funktionen den eigentlichen Treiber exakt so erreichen, wie sie
+abgeschickt wurden, da sie vom GDOS teilweise vorverarbeitet werden.
+</p>
+<p>Querverweis: <a href="/historical/de/das-gdos/">GDOS</a> &nbsp; <a href="/historical/de/grundlagen-des-vdi/">Grundlagen des VDI</a> &nbsp; <a href="/historical/de/vdi-bindings/#Bindings_20des_20VDI">Bindings des VDI</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

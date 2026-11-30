@@ -1,0 +1,169 @@
+<!--
+{
+  "title": "Sysconf",
+  "path": "gemdos/system/sysconf.ui",
+  "id": "Sysconf",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/system-functions/",
+      "label": "System functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-sync/",
+      "label": "Bindings for Sync"
+    },
+    {
+      "href": "/historical/en/bindings-for-sysconf/",
+      "label": "Bindings for Sysconf"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "System functions",
+  "description": "Obtain information about the operating system configuration.",
+  "prototype": "int32_t Sysconf ( int16_t n );",
+  "operation": "Obtain information about the operating system\nconfiguration.",
+  "function": true,
+  "order": 1691,
+  "parent": "system-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-sysconf/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 290,
+      "args": [
+        {
+          "width": "W",
+          "operand": "n"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sysconf.ui -->
+»Sysconf« - Obtain information about the operating system
+configuration.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sysconf.ui -->
+290
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sysconf.ui -->
+The function Sysconf returns information about the capabilities
+(or the configuration) of the operating system. With the parameter
+<i>n</i> various values can be interrogated:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">n</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">-1</td>
+<td> Max. legal value for n itself
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;0</td>
+<td> Max. value of memory regions per process
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;1</td>
+<td> Max. length of command line string for <a href="/historical/en/pexec/">Pexec</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;2</td>
+<td> Max. number of open files per process
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;3</td>
+<td> Max. number of supplementary groups per process
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;4</td>
+<td> Max. number of processes per user
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;5</td>
+<td> HZ (CLK_TCK)
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;6</td>
+<td> Pagesize
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;7</td>
+<td> Available physical pages
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;8</td>
+<td> Password buffer size
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;9</td>
+<td> Group buffer size.
+
+</td></tr>
+</tbody></table></div>
+
+<br>A return value of 0x7fffffff (2^31 - 1) means that the
+corresponding value is unlimited.
+<br>Note: <a href="/historical/en/magic/">MagiC</a> may return -1 for unlimited values.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sysconf.ui -->
+<b>Return value:</b> The function returns the information
+specified by the parameter <i>n</i>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sysconf.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sysconf.ui -->
+<a href="/historical/en/system-functions/">System functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sysconf.ui -->
+<a href="/historical/en/bindings-for-sysconf/">Binding</a> &nbsp; <a href="/historical/en/dpathconf/">Dpathconf</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/sysconf.ui -->
+<br>&nbsp;
+<pre>move.w    n,-(sp)      ; Offset 2
+move.w    #290,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

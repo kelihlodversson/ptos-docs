@@ -1,0 +1,196 @@
+<!--
+{
+  "title": "menu_bar",
+  "path": "gem/aes/menu_/menu_bar.ui",
+  "id": "menu_bar",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/menufunktionen/",
+      "label": "Menüfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-menu-attach/",
+      "label": "Bindings für menu_attach"
+    },
+    {
+      "href": "/historical/de/bindings-fur-menu-bar/",
+      "label": "Bindings für menu_bar"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Menüfunktionen",
+  "description": "Menüleiste zeigen, löschen bzw. installieren.",
+  "prototype": "int16_t menu_bar ( OBJECT *me_btree, int16_t me_bshow );",
+  "operation": "Menüleiste zeigen, löschen bzw. installieren.",
+  "function": true,
+  "order": 2972,
+  "parent": "menufunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-menu-bar/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_bar.ui -->
+»Menu Bar« - Menüleiste zeigen, löschen bzw. installieren.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_bar.ui -->
+30
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_bar.ui -->
+Die Funktion führt abhängig vom Parameter me_bshow
+verschiedenen Operationen aus:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">me_bshow</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">-3</td>
+<td> Low-Word der Menüleiste einer Applikation erfragen.
+</td></tr>
+
+<tr><td class="historical-nowrap">-2</td>
+<td> High-Word der Menüleiste einer Applikation erfragen.
+</td></tr>
+
+<tr><td class="historical-nowrap">-1</td>
+<td> den Besitzer (Applikation) der Menüzeile erfragen. Da diese
+laufend wechseln kann, muß zur sicheren Abfrage der Bildschirm per
+<a href="/historical/de/wind-update/">wind_update</a> gesperrt werden.
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Menüzeile löschen
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Menüzeile zeichnen
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> Menüleistenmodus abfragen (<a href="/historical/de/n-aes/">N.AES</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">4</td>
+<td> Menüleistenmodus setzen (<a href="/historical/de/n-aes/">N.AES</a>, nicht implementiert)
+</td></tr>
+
+<tr><td class="historical-nowrap">5</td>
+<td> Update des Systemteils d. Menüleiste (<a href="/historical/de/n-aes/">N.AES</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">100</td>
+<td> Menüzeile installieren, ohne eine Umschaltung der obersten
+Applikation zu erzwingen.
+
+</td></tr>
+</tbody></table></div>
+
+<br>Definitionen:
+<br>&nbsp;
+<a id="MENU_HIDE"></a>
+<a id="MENU_SHOW"></a>
+<a id="MENU_GETMODE"></a>
+<a id="MENU_SETMODE"></a>
+<a id="MENU_UPDATE"></a>
+<a id="MENU_INSTL"></a>
+<br>MENU_HIDE = 0
+<br>MENU_SHOW = 1
+<br>MENU_GETMODE = 3
+<br>MENU_SETMODE = 4
+<br>MENU_UPDATE = 5
+<br>MENU_INSTL = 100
+<br>&nbsp;
+<br>Menüleistenmodus:
+<br>&nbsp;
+<a id="MENU_HIDDEN"></a>
+<a id="MENU_PULLDOWN"></a>
+<a id="MENU_SHADOWED"></a>
+<br>MENU_HIDDEN = 0x0001 Menüleiste nur bei Bedarf sichtbar
+<br>MENU_PULLDOWN = 0x0002 Pulldown-Menüs
+<br>MENU_SHADOWED = 0x0004 Menüleistenboxen mit Schatten
+<br>&nbsp;
+<br><b>Hinweis:</b> Der Parameter <i>me_btree</i> ist ein Zeiger
+auf den Objektbaum des entsprechenden Menüs. Am Ende des Programms
+darf nicht vergessen werden, die Menüzeile wieder abzumelden.
+<br>&nbsp;
+<br>Mit menu_bar(-2/-3) kann die Baumadresse der Menüleiste einer
+Applikation erfragen. menu_bar(-2) liefert das High-Word und
+menu_bar(-3) das Low-Word. Nur Verfügbar wenn der Cookie 'MbAr' oder
+'AmAN' vorhanden ist.
+<br>&nbsp;
+<pre><a href="/historical/de/object/">OBJECT</a> *get_menu(int apid)
+{
+  unsigned int hi = menu_bar((<a href="/historical/de/object/">OBJECT</a> *)apid, -2);
+  unsigned int lo = menu_bar((<a href="/historical/de/object/">OBJECT</a> *)apid, -3);
+  <a href="/historical/de/object/">OBJECT</a> *tree = (<a href="/historical/de/object/">OBJECT</a> *)(((unsigned long)hi &lt;&lt; 16) | lo);
+  return tree;
+}
+</pre>
+<br>Das Vorhandensein der erweiterten Möglichkeiten ist über die
+Funktion <a href="/historical/de/appl-getinfo/#UDO__25apgi_6">appl_getinfo</a> (Opcode 6) abfragbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_bar.ui -->
+Ein Fehler ist nur dann aufgetreten, wenn als Ergebnis 0
+zurückgegeben wird. Ein Wert von -1 signalisiert, daß es keinen
+Eigner der Menüzeile gibt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_bar.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_bar.ui -->
+<a href="/historical/de/menufunktionen/">Menüs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_bar.ui -->
+<a href="/historical/de/bindings-fur-menu-bar/">Binding</a> &nbsp; <a href="/historical/de/object/">OBJECT</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_bar.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/menu-bar/">menu_bar</a> (<a href="/historical/de/object/">OBJECT</a> *me_btree, int16_t me_bshow)
+{
+   int_in[0]  = me_bshow;
+   addr_in[0] = me_btree;
+
+   return ( <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(30) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

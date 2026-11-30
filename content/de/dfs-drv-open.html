@@ -1,0 +1,105 @@
+<!--
+{
+  "title": "dfs_drv_open",
+  "path": "magic/DFS/dfs_de.ui",
+  "id": "dfs_drv_open",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/der-aufbau-eines-dfs/",
+      "label": "Der Aufbau eines DFS"
+    },
+    {
+      "href": "/historical/de/dfs-drv-close/",
+      "label": "dfs_drv_close"
+    },
+    {
+      "href": "/historical/de/dfs-ext-fd/",
+      "label": "dfs_ext_fd"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Der Aufbau eines DFS",
+  "description": "»dfs_drv_open«",
+  "prototype": "",
+  "operation": "»dfs_drv_open«",
+  "function": false,
+  "order": 3265,
+  "parent": "der-aufbau-eines-dfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/DFS/dfs_de.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »dfs_drv_open«
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameter:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">a0</td>
+  <td>=</td>
+  <td><a href="/historical/de/der-drive-medium-deskriptor-dmd/">DMD</a> *d</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-&gt; d0</td>
+  <td>=</td>
+  <td>long errcode</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Beschreibung:</td>
+<td> <a href="/historical/de/magic/">MagiC</a> unterstützt genau 26 gleichzeitig aktive Dateisysteme
+denen die Buchstaben 'A'..'Z' zugeordnet sind. Dieser Eintrag hat zwei
+Aufgaben:
+<br>&nbsp;
+
+<ol>
+<li><p> Beim ersten Zugriff auf ein Laufwerk (etwa D:) legt der Kernel
+einen DMD (drive media descriptor) an und "bietet" diesen
+den XFSs an. Der DOS_XFS bietet diesen wiederum der Reihe nach allen
+DFS-Treibern an. Der Eintrag <a href="/historical/de/d-dfs/">d_dfs</a> ist noch ein Nullzeiger, <a href="/historical/de/d-drive/">d_drive</a>
+ist initialisiert (zwischen 0 und 25, entsprechend 'A'..'Z'). Die
+DFS-Treiber versuchen nun, auf dem Laufwerk "ihr"
+Dateisystem zu erkennen. Falls dies gelingt, müssen d_dfs und <a href="/historical/de/d-root/">d_root</a>
+initialisiert werden, der Rückgabewert ist dann <a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a>. Andernfalls
+wird <a href="/historical/de/gemdos-fehlermeldungen/#EDRIVE">EDRIVE</a> gemeldet, und das DOS_XFS probiert das nächste DFS.
+<br>&nbsp;
+</p></li>
+<li><p> Beim wiederholten Zugriff ist d_dfs bereits initialisiert, und
+das DFS hat die Gelegenheit, auf Mediumwechsel zu testen. Ist alles in
+Ordnung, muß E_OK zurückgegeben werden. Ansonsten muß die
+Diskwechselroutine des Kernels aufgerufen und <a href="/historical/de/bios-fehlermeldungen/#E_CHNG">E_CHNG</a> zurückgegeben
+werden. Den Zeiger auf die Diskwechselroutine des Kernels erhält man
+dabei per <a href="/historical/de/dcntl/">Dcntl</a>.
+<br>&nbsp;
+</p></li>
+</ol>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Gruppe:</td>
+<td> <a href="/historical/de/der-aufbau-eines-dfs/">Aufbau eines DFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Querverweis:</td>
+<td> <a href="/historical/de/das-dfs-konzept-von-magic/">DFS-Konzept in MagiC</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,183 @@
+<!--
+{
+  "title": "Workstations des VDI",
+  "path": "gem/vdi/vdi.u",
+  "id": "Workstations_20des_20VDI",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/grundlagen-des-vdi/",
+      "label": "Grundlagen des VDI"
+    },
+    {
+      "href": "/historical/de/vektor-oder-bitmap-font/",
+      "label": "Vektor- oder Bitmap-Font?"
+    },
+    {
+      "href": "/historical/de/das-ximg-format-fur-pixelbilder/",
+      "label": "Das XIMG-Format für Pixelbilder"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Grundlagen des VDI",
+  "description": "Workstations des VDI",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1887,
+  "parent": "grundlagen-des-vdi"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi.u -->
+<p>Eine <i>Workstation</i> ist ein allgemeiner Begriff für ein
+Ein- oder Ausgabegerät; dies können Bildschirme, Drucker, Plotter,
+Kameras, Grafiktabletts und viele andere Geräte sein.
+</p>
+<p>Um auf ein bestimmtes <a href="/historical/de/vdi/">VDI</a>-Gerät zugreifen zu können, muß
+daher zunächst die Workstation <i>geöffnet</i> werden. Je nach
+Sachlage erhält man als Resultat entweder eine Fehlermeldung oder die
+Workstation-Kennung (Handle) des betreffenden Gerätes.
+</p>
+<p>Zu jeder Workstation gehört eine Menge von <i>Merkmalen</i>,
+die unveränderlich sind und über die Fähigkeiten des Gerätes
+Auskunft geben. Dazu gehören u.a. Gerätetyp, Koordinatensystem und
+Farbfähigkeit. Neben den beim Öffnen der Workstation
+zurückgelieferten Daten ist es über eine erweiterte
+Auskunftsfunktion möglich, noch mehr Daten über ein Gerät zu
+ermitteln. Dies erlaubt es einem Anwendungsprogramm, die Fähigkeiten
+des Gerätes optimal auszunutzen (z.B. dadurch, daß sie ihren
+Bildschirmaufbau an die Anzahl der darstellbaren Bildschirmpunkte
+anpassen).
+</p>
+<p>Neben den unveränderlichen besitzt eine Workstation auch noch
+veränderliche Merkmale; man spricht in diesem Zusammenhang von
+<i>Attributen</i>. Sie beschreiben den <i>aktuellen Zustand</i> des
+Gerätes. Ein gutes Beispiel ist die Linienfarbe, die man nur ein
+einziges mal (und nicht etwa bei jedem einzelnen Aufruf von
+Zeichenfunktionen) setzen muß. Die aktuellen Attribute werden vom
+VDI in internen Strukturen für jede einzelne Workstation getrennt
+gespeichert; so kann eine Applikation beispielsweise für den
+Bildschirm und den Drucker unbesorgt verschiedene Linienfarben
+einstellen. Das VDI erkennt am Workstation-Handle, welches
+Ausgabegerät gemeint ist.
+</p>
+<p><b>Die folgende Tabelle nennt einige Attribute mit ihren
+Standardwerten:</b>
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Attribut</td>
+  <td>Standardwert</td>
+  <td>einzustellen per</td>
+</tr>
+<tr>
+  <td>Basislinienwinkel</td>
+  <td>0 Grad</td>
+  <td><a href="/historical/de/vst-rotation/">vst_rotation</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/de/clipping/">Clipping</a></td>
+  <td>ausgeschaltet</td>
+  <td><a href="/historical/de/vs-clip/">vs_clip</a></td>
+</tr>
+<tr>
+  <td>Cursor</td>
+  <td>versteckt</td>
+  <td><a href="/historical/de/v-show-c/">v_show_c</a>, <a href="/historical/de/v-hide-c/">v_hide_c</a></td>
+</tr>
+<tr>
+  <td>Eingabemodus</td>
+  <td>Request</td>
+  <td><a href="/historical/de/vsin-mode/">vsin_mode</a></td>
+</tr>
+<tr>
+  <td>Füllmuster, frei</td>
+  <td>Logo des Herstellers</td>
+  <td><a href="/historical/de/vsf-udpat/">vsf_udpat</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/de/kerning/">Kerning</a></td>
+  <td>ausgeschaltet</td>
+  <td><a href="/historical/de/vst-kern/">vst_kern</a></td>
+</tr>
+<tr>
+  <td>Linienenden</td>
+  <td>rechteckig</td>
+  <td><a href="/historical/de/vsl-ends/">vsl_ends</a></td>
+</tr>
+<tr>
+  <td>Linienmuster, frei</td>
+  <td>durchgehend</td>
+  <td><a href="/historical/de/vsl-udsty/">vsl_udsty</a></td>
+</tr>
+<tr>
+  <td>Linienstärke</td>
+  <td>nominelle Linienstärke</td>
+  <td><a href="/historical/de/vst-width/">vst_width</a></td>
+</tr>
+<tr>
+  <td>Markergröße</td>
+  <td>nominelle Markergröße</td>
+  <td><a href="/historical/de/vsm-height/">vsm_height</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/de/vswr-mode/#Schreibmodus">Schreibmodus</a></td>
+  <td>Replace</td>
+  <td><a href="/historical/de/vswr-mode/">vswr_mode</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/de/die-pfontinfo-struktur/#Textausrichtung">Textausrichtung</a></td>
+  <td>links, Basislinie</td>
+  <td><a href="/historical/de/vst-alignment/">vst_alignment</a></td>
+</tr>
+<tr>
+  <td>Texteffekt</td>
+  <td>normal</td>
+  <td><a href="/historical/de/vst-effects/">vst_effects</a></td>
+</tr>
+<tr>
+  <td>Umrahmung</td>
+  <td>sichtbar</td>
+  <td><a href="/historical/de/vsf-perimeter/">vsf_perimeter</a></td>
+</tr>
+<tr>
+  <td>Zeichenhöhe</td>
+  <td>nominelle Zeichenhöhe</td>
+  <td><a href="/historical/de/vst-height/">vst_height</a></td>
+</tr>
+</tbody></table></div>
+</div>
+
+<a id="Workstations_2C_20virtuelle"></a>
+<a id="virtuelle_20Workstations"></a>
+<p>Eine Sonderstellung nimmt dabei der Bildschirm ein, da dieser
+für mehrere Prozesse gleichzeitig zur Verfügung stehen muß. Aus
+diesem Grund bietet das <a href="/historical/de/vdi/">VDI</a> sogenannte virtuelle Workstations an, die
+immer nur im Zusammenhang mit einer bereits geöffneten
+<i>physikalischen</i> Bildschirm-Workstation benutzt werden können.
+Jede virtuelle Workstation verfügt natürlich über einen eigenen
+Satz von Attributen, damit sich die Progamme bei der Bildschirmausgabe
+nicht gegenseitig in die Quere kommen.
+</p>
+<p><b>Achtung:</b> Nicht alle Eigenschaften der physikalischen
+Bildschirm-Workstation sind auf die virtuellen Workstations
+übertragbar. Tastatur und Maus können auch weiterhin immer nur von
+einem Programm gleichzeitig benutzt werden. Die <a href="/historical/de/eingabefunktionen/">Eingabefunktionen</a>
+dürfen daher <i>nur</i> von dem Programm benutzt werden, welches die
+physikalische Bildschirm-Workstation geöffnet hat (dies sind im
+Normalfall die <a href="/historical/de/aes/">AES</a>).
+</p>
+<p>Ein letzter Hinweis: Da die Verwaltung der Workstation-Attribute
+Speicherplatz erfordert, der i.d.R. dynamisch angefordert wird, sollte
+man nie davon ausgehen, daß das Öffnen einer Workstation immer
+klappen muß!
+</p>
+<p>Querverweis: <a href="/historical/de/gdos-treiber/">GDOS-Treiber</a> &nbsp; <a href="/historical/de/v-opnwk/">v_opnwk</a> &nbsp; <a href="/historical/de/v-opnvwk/">v_opnvwk</a> &nbsp; <a href="/historical/de/vq-extnd/">vq_extnd</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

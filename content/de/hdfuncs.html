@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "HDFUNCS",
+  "path": "anhang/typedefs/HDFUNCS.ui",
+  "id": "HDFUNCS",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/typdefinitionen/",
+      "label": "Typdefinitionen"
+    },
+    {
+      "href": "/historical/de/grect/",
+      "label": "GRECT"
+    },
+    {
+      "href": "/historical/de/macversion/",
+      "label": "MacVersion"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Typdefinitionen",
+  "description": "HDFUNCS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3726,
+  "parent": "typdefinitionen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/typedefs/HDFUNCS.ui -->
+<pre>typedef struct
+{
+    int32_t dma_begin ( void);
+    int32_t dma_end   ( void );
+    int32_t dma_wait  ( d0 = int32_t ticks_200hz );
+    int32_t ncr_begin ( void );
+    int32_t ncr_end   ( void );
+    int32_t ncr_wait  ( d0 = int32_t ticks_200hz );
+} HDFUNCS;
+</pre>
+<p><b>Hinweis:</b> Direkt vor der Struktur (2 Bytes vorher) liegt
+ein int16_t, das die Tabellenlänge in int32_ts angibt (in diesem Fall
+6). Alle 6 Zeiger liegen im Systemvariablenbereich und dürfen
+notfalls verändert werden. Die internen Funktionen für die Floppy
+springen ebenfalls über die 6 Zeiger. <b>Wichtig:</b> Der Zeiger
+<i>hddrv_functions</i> im MagX-Cookie darf <i>nicht</i> verändert
+werden.
+</p>
+<p>Querverweis: <a href="/historical/de/der-hintergrund-dma-von-magic/#Hintergrund-DMA_20in_20MagiC">Hintergrund-DMA in MagiC</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

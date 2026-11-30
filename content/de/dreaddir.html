@@ -1,0 +1,152 @@
+<!--
+{
+  "title": "Dreaddir",
+  "path": "gemdos/dir/dreaddir.ui",
+  "id": "Dreaddir",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/verzeichnisfunktionen/",
+      "label": "Verzeichnisfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dpathconf/",
+      "label": "Bindings für Dpathconf"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dreaddir/",
+      "label": "Bindings für Dreaddir"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Verzeichnisfunktionen",
+  "description": "Verzeichnis Informationen lesen.",
+  "prototype": "int32_t Dreaddir ( int16_t len, int32_t dirhandle, int8_t *buf\n);",
+  "operation": "Verzeichnis Informationen lesen.",
+  "function": true,
+  "order": 1717,
+  "parent": "verzeichnisfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dreaddir/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreaddir.ui -->
+»Dreaddir« - Verzeichnis Informationen lesen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreaddir.ui -->
+297
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreaddir.ui -->
+Die Funktion liefert die nächste Datei im Verzeichnis
+<i>dirhandle</i> zurück. Der Dateiname und ein optionaler 4Byte
+<a href="/historical/de/index/">Index</a> für die Datei, werden in <i>buf</i> geschrieben.
+<br>&nbsp;
+<br>Der Dateiindex wird weggelassen, wenn das Verzeichnis im
+Kompatibilitätsmodus geöffnet wurde, anderenfalls erscheint er als
+erstes in <i>buf</i>, gefolgt von einem (nullterminierten)
+Dateinamen.
+<br>&nbsp;
+<br>(Ggfs. unterschiedliche) Namen mit gleichem <a href="/historical/de/index/">Index</a>, gehören zur
+selben Datei. (Ggfs gleiche) Namen mit unterschiedlichem <a href="/historical/de/index/">Index</a>
+gehören zu verschiedenen Dateien.
+<br>&nbsp;
+<br><b>Hinweis für MagiC:</b> Für FAT-Dateisysteme liefert die
+Funktion die folgenden <a href="/historical/de/index/">Index</a>-Daten:
+<br>&nbsp;
+<ul>
+<li> Verzeichnisse: Startcluster im Motorola-Format
+</li>
+<li> sonstige Dateien:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Hiword =</td>
+<td> Startcluster des Verzeichnisses
+</td></tr>
+
+<tr><td class="historical-nowrap">Loword =</td>
+<td> Position innerhalb des Verzeichnisses &gt;&gt; 5
+
+</td></tr>
+</tbody></table></div>
+
+</li>
+</ul>
+
+<br>Dieses Verfahren ist ähnlich wie das, welches Linux und Solaris
+verwenden. Nachteil ist, daß Dateien beim Verschieben ihren <a href="/historical/de/index/">Index</a>
+ändern.
+<br>&nbsp;
+<br>In <i>len</i> muß die Größe des aufnehmenden Puffers
+angegeben werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreaddir.ui -->
+Die Funktion kann folgende Rückgabewerte liefern:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a> :</td>
+<td> kein Fehler aufgetreten.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#ENMFIL">ENMFIL</a> :</td>
+<td> keine weiteren Dateien vorhanden.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#ERANGE">ERANGE</a> :</td>
+<td> Die Pufferlänge ist nicht ausreichend.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreaddir.ui -->
+Verfügbar, wenn ein 'MiNT' Cookie mit einer Versionsnummer von
+mindestens 0.90 existiert und in <a href="/historical/de/magic/">MagiC</a> ab Version 3.0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreaddir.ui -->
+<a href="/historical/de/verzeichnisfunktionen/">Verzeichnisfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreaddir.ui -->
+<a href="/historical/de/bindings-fur-dreaddir/">Binding</a> &nbsp; <a href="/historical/de/dclosedir/">Dclosedir</a> &nbsp; <a href="/historical/de/dopendir/">Dopendir</a> &nbsp; <a href="/historical/de/drewinddir/">Drewinddir</a> &nbsp; <a href="/historical/de/dxreaddir/">Dxreaddir</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreaddir.ui -->
+<br>&nbsp;
+<pre>pea       buf          ; Offset 8
+move.l    dirhandle    ; Offset 4
+move.w    len          ; Offset 2
+move.w    #297,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $C(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

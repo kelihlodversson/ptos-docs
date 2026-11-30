@@ -1,0 +1,82 @@
+<!--
+{
+  "title": "Toolbars und der Window-Manager",
+  "path": "gem/aes/toolbar.ui",
+  "id": "Toolbars_20und_20der_20Window-Manager",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/toolbar-support/",
+      "label": "Toolbar-Support"
+    },
+    {
+      "href": "/historical/de/redraw-und-updating-von-toolbars/",
+      "label": "Redraw und Updating von Toolbars"
+    },
+    {
+      "href": "/historical/de/probleme-bei-wind-calc-in-toolbar-fenstern/",
+      "label": "Probleme bei wind_calc in Toolbar-Fenstern"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Toolbar-Support",
+  "description": "Toolbars und der Window-Manager",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2558,
+  "parent": "toolbar-support"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/toolbar.ui -->
+<p>Zur Handhabung von Toolbars kann eine Applikation auf den
+Window-Manager des AES zurückgreifen. Im einzelnen:
+</p>
+<a id="Toolbar_2C_20Anheften_20einer"></a>
+<p><b>Um eine Toolbar an ein Fenster anzuheften</b>, genügt ein
+Aufruf von <a href="/historical/de/wind-set/">wind_set</a>(handle, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_TOOLBAR">WF_TOOLBAR</a>, ...) mit der Adresse des
+Toolbar-Objektbaumes. Falls dieser Aufruf durchgeführt wird während
+das Fenster geöffnet ist, so ist dieses selbst für die korrekte
+Berechnung der Höhe der Toolbar verantwortlich.
+</p>
+<a id="Toolbar_2C_20Austauschen_20einer"></a>
+<p><b>Um eine Toolbar gegen eine andere auszutauschen</b>, kann
+auf einen Aufruf von <a href="/historical/de/wind-set/">wind_set</a>(handle, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_TOOLBAR">WF_TOOLBAR</a>, ...) mit der Adresse
+der neuen Toolbar zurückgegriffen werden. Falls dieser Aufruf
+durchgeführt wird während das Fenster geöffnet ist, so ist dieses
+selbst für die korrekte Berechnung der Höhe der (neuen) Toolbar
+verantwortlich.
+</p>
+<a id="Toolbar_2C_20Entfernen_20einer"></a>
+<p><b>Um eine Toolbar aus einem Fenster zu lösen</b>, ist ein
+Aufruf von <a href="/historical/de/wind-set/">wind_set</a>(handle, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_TOOLBAR">WF_TOOLBAR</a>, ...) mit NULL Parametern
+erforderlich. Falls dieser Aufruf durchgeführt wird während das
+Fenster geöffnet ist, so ist dieses selbst für die korrekte weitere
+Bearbeitung verantwortlich.
+</p>
+<p><b>Darüber hinaus sind die folgenden Punkte zu beachten:</b>
+</p>
+<ul>
+<li> Wird ein Fenster per <a href="/historical/de/wind-close/">wind_close</a> geschlossen, so wird eine evtl.
+vorhandene Toolbar <i>nicht</i> entfernt. Bei einem späteren Öffnen
+ist die Toolbar also weiterhin vorhanden.
+</li>
+<li> Wird ein Fenster per <a href="/historical/de/wind-delete/">wind_delete</a> entfernt, so wird auch die
+Verbindung zur Toolbar aufgelöst.
+</li>
+<li> Um Mausklicks auf Toolbar-Objekte erkennen zu können, müssen
+diese den Status <a href="/historical/de/objektflags-des-aes/#TOUCHEXIT">TOUCHEXIT</a> besitzen. Bei einem Klick auf ein solches
+Objekt wird vom AES eine <a href="/historical/de/nachrichten/#WM_TOOLBAR">WM_TOOLBAR</a>-Nachricht erzeugt, und an die
+betreffende Applikation geschickt.
+</li>
+</ul>
+
+<p>Querverweis: <a href="/historical/de/aes/">AES</a> &nbsp; <a href="/historical/de/gem/">GEM</a> &nbsp; <a href="/historical/de/toolbar-support/">Toolbar-Support</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

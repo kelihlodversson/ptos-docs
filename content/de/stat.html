@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "STAT",
+  "path": "gemdos/structures/STAT.ui",
+  "id": "STAT",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/gemdos-strukturen/",
+      "label": "GEMDOS-Strukturen"
+    },
+    {
+      "href": "/historical/de/sockaddr/",
+      "label": "sockaddr"
+    },
+    {
+      "href": "/historical/de/stat-dev-komponente/",
+      "label": "STAT, dev-Komponente"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "GEMDOS-Strukturen",
+  "description": "STAT",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1812,
+  "parent": "gemdos-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/structures/STAT.ui -->
+<pre>struct time
+{
+   int32_t high_time;
+   int32_t time;
+   uint32_t nanoseconds;
+};
+
+typedef struct STAT
+{
+   uint64_t   dev;               /* Gerätenummer               */
+   uint32_t   ino;               /* Dateinummer                */
+   uint32_t   mode;              /* Dateimodus, Angaben zu     */
+                                 /* - möglichen Filetypen      */
+                                 /* - speziellen Bits          */
+                                 /* - Zugriffsrechten          */
+   uint32_t   nlink;             /* Anzahl der Links           */
+   uint32_t   uid;               /* Benutzernummer             */
+   uint32_t   gid;               /* Gruppennummer              */
+   uint64_t   rdev;              /* tatsächliches Gerät        */
+                                 /* (z.B. bei <a href="/historical/de/bios/">BIOS</a>-Files)      */
+   struct time atime;            /* Datum des letzten Zugriffs */
+   struct time mtime;            /* Datum der letzten Änderung */
+   struct time ctime;            /* Datum der letzten Status-Änderung */
+   int64_t    size;              /* Dateilänge                 */
+   int64_t    blocks;            /* belegte Blocks             */
+   int32_t    blksize;           /* Blockgröße                 */
+   uint32_t   flags;             /* Benutzer-definierte Flags  */
+   uint32_t   gen;               /* file generation number     */
+   int32_t    reserved[7];       /* reserviert                 */
+} STAT;
+</pre>
+<p><b>Hinweis:</b> <a href="/historical/de/magic/">MagiC</a> liefert für FAT-Dateisysteme folgende
+<a href="/historical/de/index/">Index</a>-Daten:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">• Verzeichnisse:</td>
+<td> Startcluster im Motorola-Format
+</td></tr>
+
+<tr><td class="historical-nowrap">• sonstige Dateien:</td>
+<td>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Hiword =</td>
+<td> Startcluster des Verzeichnisses
+</td></tr>
+
+<tr><td class="historical-nowrap">Loword =</td>
+<td> Position innerhalb des Verzeichnisses &gt;&gt; 5
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<p>Dieses Verfahren ist ähnlich wie das, welches Linux und Solaris
+verwenden. Nachteil ist, daß Dateien beim Verschieben ihren <a href="/historical/de/index/">Index</a>
+ändern.
+</p>
+<p>Die Komponente <i>index</i> ist also ein Langwort zur
+eindeutigen Identifizierung einer Datei bzw. eines Ordners. Der <a href="/historical/de/index/">Index</a>
+muß innerhalb eines Dateisystems eindeutig sein; zusammen mit dem
+folgenden Feld (<i>dev</i>) ist damit eine Datei oder ein Ordner
+systemglobal vollständig festgelegt.
+</p>
+<p>Unter UNIX-ähnlichen Dateisystemen ist <i>index</i> die Nummer
+des Inode.
+</p>
+<p>Auf Macintosh-Partitionen wird die hard file ID bzw. die hard
+dir ID verwendet, die vom MacOS zur Verfügung gestellt wird. Das
+MacOS verwendet als Standard-Deskriptoren aber das FSSpec. Für
+Verzeichnisse, d.h. für Directory IDs, gibt es Funktionen des MacOS,
+um einen FSSpec zu berechnen. Leider lassen sich die hard file IDs
+für normale Dateien (d.h. nicht Unterverzeichnisse) <i>nicht</i>
+weiter verwenden, da sie von keiner Funktion des MacOS verarbeitet
+werden.
+</p>
+<p>Querverweis: <a href="/historical/de/das-xfs-konzept-von-magic/">XFS-Konzept in MagiC</a> &nbsp; <a href="/historical/de/fxattr/">Fxattr</a> &nbsp; <a href="/historical/de/dxreaddir/">Dxreaddir</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

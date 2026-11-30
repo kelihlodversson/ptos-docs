@@ -1,0 +1,128 @@
+<!--
+{
+  "title": "Setcolor",
+  "path": "xbios/bildscrm/setcolor.ui",
+  "id": "Setcolor",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bildschirmfunktionen/",
+      "label": "Bildschirmfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-physbase/",
+      "label": "Bindings für Physbase"
+    },
+    {
+      "href": "/historical/de/bindings-fur-setcolor/",
+      "label": "Bindings für Setcolor"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Bildschirmfunktionen",
+  "description": "legt eine von 16 Farben fest.",
+  "prototype": "int16_t Setcolor( int16_t colornum, int16_t color );",
+  "operation": "legt eine von 16 Farben fest.",
+  "function": true,
+  "order": 744,
+  "parent": "bildschirmfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-setcolor/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 7,
+      "args": [
+        {
+          "width": "W",
+          "operand": "colornum"
+        },
+        {
+          "width": "W",
+          "operand": "color"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setcolor.ui -->
+»Setcolor« - legt eine von 16 Farben fest.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setcolor.ui -->
+7
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setcolor.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine Setcolor erfragt den Wert eines Farbregisters
+bzw. setzt dieses auf einen neuen Wert. Es gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>colornum</td>
+  <td>Nummer des Farbregisters (0..15)</td>
+</tr>
+<tr>
+  <td>color</td>
+  <td>neuer Farbwert (-1 = nicht ändern)</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setcolor.ui -->
+Die Funktion liefert den bisherigen Wert des Farbregisters.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setcolor.ui -->
+Alle TOS Versionen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setcolor.ui -->
+<a href="/historical/de/bildschirmfunktionen/">Bildschirmfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setcolor.ui -->
+<a href="/historical/de/bindings-fur-setcolor/">Binding</a> &nbsp; <a href="/historical/de/setpalette/">Setpalette</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setcolor.ui -->
+<br>&nbsp;
+<pre>move.w    color,-(sp)    ; Offset 4
+move.w    colornum,-(sp) ; Offset 2
+move.w    #7,-(sp)       ; Offset 0
+trap      #14            ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp          ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,82 @@
+<!--
+{
+  "title": "Memory-Deskriptor (MD) in TOS",
+  "path": "anhang/typedefs/MD.ui",
+  "id": "Memory-Deskriptor_20_28MD_29_20in_20TOS",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/typdefinitionen/",
+      "label": "Typdefinitionen"
+    },
+    {
+      "href": "/historical/de/memory-control-block-mcb-in-magic/",
+      "label": "Memory-Control-Block (MCB) in MagiC"
+    },
+    {
+      "href": "/historical/de/mrets/",
+      "label": "MRETS"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Typdefinitionen",
+  "description": "Memory-Deskriptor (MD) in TOS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3727,
+  "parent": "typdefinitionen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/typedefs/MD.ui -->
+<a id="Speicherverwaltung_20in_20TOS"></a>
+<a id="TOS_2C_20Speicherverwaltung_20in"></a>
+<pre>typedef struct md
+{
+    struct md *m_link;      /* Zeiger auf nächsten <a href="/historical/de/md/">MD</a>    */
+    int32_t      m_start;   /* Anfangsadresse des Blocks */
+    int32_t      m_length;  /* Länge des Blocks          */
+    <a href="/historical/de/process-descriptor-pd-bzw-basepage/#BASEPAGE">BASEPAGE</a>  *m_own;       /* Zeiger auf die Basepage   */
+} <a href="/historical/de/md/">MD</a>;
+</pre>
+<p><b>Hinweis:</b> Die Komponente <i>m_own</i> zeigt dabei auf
+die Basepage des Prozesses, dem der Speicherblock gehört.
+</p>
+<p>Diese Strukturen werden in der internen <a href="/historical/de/speicherverwaltung/">Speicherverwaltung</a> von
+<a href="/historical/de/tos/">TOS</a> (aber <i>nicht</i> von <a href="/historical/de/magic/">MagiC</a>!) verwaltet. Diese Deskriptoren,
+soweit benutzt, hängen in drei Speicherlisten, und zwar für freie
+Blöcke, belegte Blöcke und für den nächsten zu belegenden Block
+(mem_rover). Mit dem mem_rover-Konzept sollte erreicht werden, daß
+aufeinanderfolgende <a href="/historical/de/malloc/">Malloc</a>-Aufrufe möglichst aufeinanderfolgenden
+Speicher anfordern (wurde an anderer Stelle schon als Fehler
+bezeichnet). Damit sollte die Segmentierung verringert werden.
+</p>
+<p><b>Diese Idee ist jedoch unbrauchbar, wenn mehrere Programme
+gleichzeitig laufen und abwechselnd Mallocs machen</b>. Das von Atari
+implementierte Konzept hat den Vorteil, daß es unempfindlich gegen
+amoklaufende Programme ist, da die MDs im Systemspeicher liegen, weit
+weg vom Benutzerspeicher. Ein bekannter Nachteil des beschriebenen
+Konzepts ist, daß nur eine sehr begrenzte Anzahl von Malloc-Aufrufen
+möglich sind, da jeder Aufruf einen <a href="/historical/de/md/">MD</a> des begrenzten Systemspeichers
+aufzehrt; dieser wird außerdem noch massiv von geöffneten Ordnern
+und Dateien belastet. Ein weiterer Nachteil der <a href="/historical/de/speicherverwaltung/">Speicherverwaltung</a> des
+<a href="/historical/de/tos/">TOS</a>: Wenn ein Programm einen Speicherblock überlaufen läßt, d.h.
+über dessen Ende hinausschreibt, bleibt dies i.a. völlig unbemerkt.
+</p>
+<p>Besonders im Multitaskingsystem ist die Gefahr eines
+überschriebenen Speicherblocks ungleich höher als im <a href="/historical/de/tos/">TOS</a>. Ferner ist
+die Anzahl der benötigten Speicherblöcke sowie auch die der Ordner
+(jedes Programm hat eigene Dateien und Standardverzeichnisse)
+wesentlich höher. Aus diesem Grund hat MagiC ein völlig anderes
+Konzept; dort gibt es nur noch eine Speicherliste deren Zeiger auf den
+ersten <a href="/historical/de/memory-control-block-mcb-in-magic/#MCB">MCB</a> zeigt.
+</p>
+<p>Querverweis: <a href="/historical/de/gemdos/">GEMDOS</a> &nbsp; <a href="/historical/de/memory-control-block-mcb-in-magic/#MCB">MCB</a> &nbsp; <a href="/historical/de/mpb/">MPB</a> &nbsp; <a href="/historical/de/speicherverwaltung/">Speicherverwaltung</a> &nbsp; <a href="/historical/de/die-systemvariablen/#themd">themd</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "Bindings for bypass",
+  "path": "xbios/startrac/bypass.ui",
+  "id": "Bindings_20for_20bypass",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/bypass/",
+      "label": "bypass"
+    },
+    {
+      "href": "/historical/en/bypass/",
+      "label": "bypass"
+    },
+    {
+      "href": "/historical/en/recmode/",
+      "label": "recmode"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "bypass",
+  "description": "Bindings for bypass",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1158,
+  "parent": "bypass"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/bypass.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/en/xbios-trap/#xbios">xbios</a> ( 500, 25, int16_t bypass );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    <a href="/historical/en/bypass/">bypass</a>,-(sp) ; Offset 4
+move.w    #25,-(sp)    ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

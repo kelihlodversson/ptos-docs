@@ -1,0 +1,341 @@
+<!--
+{
+  "title": "vro_cpyfm",
+  "path": "gem/vdi/raster/vro_cpyfm.ui",
+  "id": "vro_cpyfm",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/rasterfunktionen/",
+      "label": "Rasterfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vr-trnfm/",
+      "label": "Bindings für vr_trnfm"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vro-cpyfm/",
+      "label": "Bindings für vro_cpyfm"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Rasterfunktionen",
+  "description": "kopiert einen Speicherbereich.",
+  "prototype": "void vro_cpyfm ( int16_t handle, int16_t vr_mode, int16_t\n*pxyarray, MFDB *psrcMFDB, MFDB *pdesMFDB );",
+  "operation": "kopiert einen Speicherbereich.",
+  "function": true,
+  "order": 2486,
+  "parent": "rasterfunktionen"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vro_cpyfm.ui -->
+»Copy Raster, Opaque« - kopiert einen Speicherbereich.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="VDI-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vro_cpyfm.ui -->
+109
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vro_cpyfm.ui -->
+Die Funktion kopiert einen Quellspeicherbereich an ein Ziel und
+verknüpft dabei die Quelle und das Ziel durch die in <i>vr_mode</i>
+decodierte logische Verknüpfung. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Kennung der Workstation
+</td></tr>
+
+<tr><td class="historical-nowrap">vr_mode</td>
+<td> eine von 16 logischen Verknüpfungen zwischen den Pixeln des
+Quell- und Zielraster
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>ALL_WHITE</td>
+  <td>0</td>
+  <td>D := 0</td>
+</tr>
+<tr>
+  <td>S_AND_D</td>
+  <td>1</td>
+  <td>D := S AND D</td>
+</tr>
+<tr>
+  <td>S_AND_NOTD</td>
+  <td>2</td>
+  <td>D := S AND (NOT D)</td>
+</tr>
+<tr>
+  <td>S_ONLY</td>
+  <td>3</td>
+  <td>D := S</td>
+</tr>
+<tr>
+  <td>NOTS_AND_D</td>
+  <td>4</td>
+  <td>D := (NOT S) AND D</td>
+</tr>
+<tr>
+  <td>D_ONLY</td>
+  <td>5</td>
+  <td>D := D</td>
+</tr>
+<tr>
+  <td>S_XOR_D</td>
+  <td>6</td>
+  <td>D := S XOR D</td>
+</tr>
+<tr>
+  <td>S_OR_D</td>
+  <td>7</td>
+  <td>D := S OR D</td>
+</tr>
+<tr>
+  <td>NOT_SORD</td>
+  <td>8</td>
+  <td>D := NOT (S OR D)</td>
+</tr>
+<tr>
+  <td>NOT_SXORD</td>
+  <td>9</td>
+  <td>D := NOT (S XOR D)</td>
+</tr>
+<tr>
+  <td>D_INVERT</td>
+  <td>10</td>
+  <td>D := NOT D</td>
+</tr>
+<tr>
+  <td>NOT_D</td>
+  <td>11</td>
+  <td>D := S OR (NOT D)</td>
+</tr>
+<tr>
+  <td>S_OR_NOTD</td>
+  <td>12</td>
+  <td>D := NOT S</td>
+</tr>
+<tr>
+  <td>NOTS_OR_D</td>
+  <td>13</td>
+  <td>D := (NOT S) OR D</td>
+</tr>
+<tr>
+  <td>NOT_SANDD</td>
+  <td>14</td>
+  <td>D := NOT (S AND D)</td>
+</tr>
+<tr>
+  <td>ALL_BLACK</td>
+  <td>15</td>
+  <td>D := 1</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> <b>MATRIX TC-<a href="/historical/de/vdi/">VDI</a>:</b> One pixel treated as unit (long value)
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>S_ADD_D</td>
+  <td>16</td>
+  <td>D := S + D</td>
+</tr>
+<tr>
+  <td>S_ADDS_D</td>
+  <td>17</td>
+  <td>D := MIN ( S + D, 1...1 )</td>
+</tr>
+<tr>
+  <td>S_SUB_D</td>
+  <td>18</td>
+  <td>D := S - D</td>
+</tr>
+<tr>
+  <td>S_SUBS_D</td>
+  <td>19</td>
+  <td>D := MAX ( S + D, 0...0 )</td>
+</tr>
+<tr>
+  <td>S_MAX_D</td>
+  <td>20</td>
+  <td>D := MAX ( S, D )</td>
+</tr>
+<tr>
+  <td>S_MIN_D</td>
+  <td>21</td>
+  <td>D := MIN ( S, D )</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> <b>MATRIX TC-<a href="/historical/de/vdi/">VDI</a>:</b> Pixels components calc'd separate
+(a,R,G,B). S_xyz == CS_xyz for bpp up to 8.
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>CS_ADD_D</td>
+  <td>22</td>
+  <td>D := S + D</td>
+</tr>
+<tr>
+  <td>CS_ADDS_D</td>
+  <td>23</td>
+  <td>D := MIN ( S + D, 1...1 )</td>
+</tr>
+<tr>
+  <td>CS_SUB_D</td>
+  <td>24</td>
+  <td>D := S - D</td>
+</tr>
+<tr>
+  <td>CS_SUBS_D</td>
+  <td>25</td>
+  <td>D := MAX ( S + D, 0...0 )</td>
+</tr>
+<tr>
+  <td>CS_MAX_D</td>
+  <td>26</td>
+  <td>D := MAX ( S, D )</td>
+</tr>
+<tr>
+  <td>CS_MIN_D</td>
+  <td>27</td>
+  <td>D := MIN ( S, D )</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/pxyarray/">pxyarray</a>[0]</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[1]</td>
+<td> y-Koordinate eines Eckpunktes des Quellrasters
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[2]</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[3]</td>
+<td> y-Koordinate des diagonal gegenüberliegenden Eckpunktes des
+Quellrasters
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[4]</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[5]</td>
+<td> y-Koordinate eines Eckpunktes des Zielrasters
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[6]</td>
+<td> x-Koordinate
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[7]</td>
+<td> y-Koordinate des diagonal gegenüberliegenden Eckpunktes des
+Zielrasters
+</td></tr>
+
+<tr><td class="historical-nowrap">psrcMFDB</td>
+<td> Zeiger auf den <a href="/historical/de/mfdb/">MFDB</a> der Quelle
+</td></tr>
+
+<tr><td class="historical-nowrap">pdesMFDB</td>
+<td> Zeiger auf den MFDB des Ziels
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Falls die Größen beider Raster nicht
+übereinstimmen, wird die Größe des Quellrasters benutzt. Die
+Adresse des Zielrasters dient in diesem Fall lediglich als Zeiger.
+Stimmen die Adressen von Quell- und Zielbereich überein (und sind
+diese ungleich 0), und überlappen sich die beiden Bereiche, so wird
+das Quellrechteck nicht verändert bis das Zielrechteck fertig kopiert
+ist.
+<br>&nbsp;
+<br>Normalerweise ignoriert die Funktion die Breite und Höhe des
+Zielrasters und geht von den Maßen des Quellrasters aus. Wenn ein
+Raster skaliert werden soll, muss daher das oberste Bit im
+Verknüpfungsmodus gesetzt werden (<i>vr_mode</i>|0x8000). Die
+Funktion beachtet dann unterschiedliche Ausmaße und skaliert das
+Raster. Ob der jeweilige Treiber Raster skalieren kann, sollte per
+<a href="/historical/de/vq-extnd/">vq_extnd</a> (<i>work_out</i>[30]) ermittelt werden; das oberste Bit im
+Verknüpfungsmodus darf nur gesetzt werden, wenn der Treiber über
+diese Fähigkeit verfügt.
+<br>&nbsp;
+<br><b>Wichtig:</b> Raster im Standardformat <i>können und
+dürfen</i> nicht kopiert werden, da man im allgemeinen keine
+Informationen über das gerätespezifische Format hat. Daher sollte
+ggfs. die Funktion <a href="/historical/de/vr-trnfm/">vr_trnfm</a> benutzt werden.
+<br>&nbsp;
+<br><b>Hinweis zu <a href="/historical/de/nvdi/">NVDI</a>:</b> In älteren Druckertreibern hat diese
+Funktion leider einen Fehler, der dazu führt, daß Bitmaps, die nur
+eine Zeile hoch sind, evtl. nicht ausgegeben werden. Aus diesem Grund
+sollte die übergebene Bitmap mindestens zwei Zeilen hoch sein.
+<br>&nbsp;
+<br><b>Hinweis zu TC-<a href="/historical/de/vdi/">VDI</a>:</b> <i>vr_mode</i> from 16 to 27 are
+supported only by MATRIX graphic boards.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vro_cpyfm.ui -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vro_cpyfm.ui -->
+Supported by all screen drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vro_cpyfm.ui -->
+<a href="/historical/de/rasterfunktionen/">Rasterfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vro_cpyfm.ui -->
+<a href="/historical/de/bindings-fur-vro-cpyfm/">Binding</a> &nbsp; <a href="/historical/de/vrt-cpyfm/">vrt_cpyfm</a> &nbsp; <a href="/historical/de/vr-trnfm/">vr_trnfm</a> &nbsp; <a href="/historical/de/rasterformate/">Rasterformate</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

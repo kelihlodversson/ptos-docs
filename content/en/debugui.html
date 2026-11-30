@@ -1,0 +1,104 @@
+<!--
+{
+  "title": "DebugUI",
+  "path": "xbios/dhs/debugui.ui",
+  "id": "DebugUI",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/hatari-dhs-xbios-extension/",
+      "label": "Hatari DHS XBIOS extension"
+    },
+    {
+      "href": "/historical/en/bindings-for-debug/",
+      "label": "Bindings for Debug"
+    },
+    {
+      "href": "/historical/en/bindings-for-debugui/",
+      "label": "Bindings for DebugUI"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Hatari DHS XBIOS extension",
+  "description": "Enter Hatari Debug UI.",
+  "prototype": "See bindings for Debug UI",
+  "operation": "Enter Hatari Debug UI.",
+  "function": true,
+  "order": 930,
+  "parent": "hatari-dhs-xbios-extension",
+  "bindings": {
+    "href": "/historical/en/bindings-for-debugui/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 251,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debugui.ui -->
+»Enter Debug UI« - Enter Hatari Debug UI.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debugui.ui -->
+251 (0x00fb)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debugui.ui -->
+Debugger with instruction stepping.
+<br>&nbsp;
+<br>Step through the code from the OSX console. By calling <a href="/historical/en/xbios/">XBIOS</a>,
+Hatari will enter the debugger. A new command <i>i</i> will then step
+the emulator one (1) instruction and then return to the debugger.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debugui.ui -->
+None.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debugui.ui -->
+Hatari for Mac OS X with specific patches by DHS.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debugui.ui -->
+<a href="/historical/en/hatari-dhs-xbios-extension/">Hatari DHS XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debugui.ui -->
+<a href="/historical/en/bindings-for-debugui/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debugui.ui -->
+<br>&nbsp;
+<pre>move.w    #251,-(sp)      ; Offset 0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #2,sp           ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

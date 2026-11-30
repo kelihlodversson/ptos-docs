@@ -1,0 +1,311 @@
+<!--
+{
+  "title": "Fpoll",
+  "path": "gemdos/file/fpoll.ui",
+  "id": "Fpoll",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-fpipe/",
+      "label": "Bindings for Fpipe"
+    },
+    {
+      "href": "/historical/en/bindings-for-fpoll/",
+      "label": "Bindings for Fpoll"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Enquiry of the file status with timeout.",
+  "prototype": "int32_t Fpoll (POLLFD *fds, uint32_t nfds, uint32_t timeout );",
+  "operation": "Enquiry of the file status with timeout.",
+  "function": true,
+  "notes": {
+    "id": "ptos-file-notes",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "bdos/bdosmain.c",
+        "GEMDOS dispatch"
+      ],
+      [
+        "ptos",
+        "doc/fpoll-time64.txt",
+        "Legacy polling behavior and build requirements"
+      ],
+      [
+        "libcmini",
+        "include/mint/mintbind.h",
+        "68k macros and ARM and x32 declarations"
+      ],
+      [
+        "libcmini",
+        "sources/fpoll_time64.c",
+        "libcmini compatibility adapters"
+      ],
+      [
+        "libcmini",
+        "tests/fpoll_time64/test.c",
+        "Legacy timeout and bitmap regression tests"
+      ],
+      [
+        "paratos",
+        "host/posix/file.c",
+        "ParaTOS POSIX file operations"
+      ],
+      [
+        "paratos",
+        "host/ptos/dispatch.c",
+        "ParaTOS pTOS-hosted GEMDOS dispatch"
+      ]
+    ]
+  },
+  "order": 1483,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-fpoll/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 346,
+      "args": [
+        {
+          "width": "L",
+          "operand": "fds"
+        },
+        {
+          "width": "L",
+          "operand": "nfds"
+        },
+        {
+          "width": "L",
+          "operand": "timeout"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpoll.ui -->
+»Fpoll« - Enquiry of the file status with timeout.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpoll.ui -->
+346
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpoll.ui -->
+Fpoll() performs a similar task to <a href="/historical/en/fselect/">Fselect</a>: it waits for one of
+a set of file descriptors to become ready to perform I/O.
+<br>&nbsp;
+<br>The set of file descriptors to be monitored is specified in the
+fds argument, which is an array of structures of the following form:
+<br>&nbsp;
+<pre>typedef struct pollfd
+{
+        int32_t  fd;            /* file descriptor */
+        uint16_t events;        /* requested events */
+        uint16_t revents;       /* returned events */
+} <a href="/historical/en/poll-descriptor/#POLLFD">POLLFD</a>;
+</pre>
+<br>The caller should specify the number of items in the fds array
+in nfds.
+<br>&nbsp;
+<br>The field fd contains a file descriptor for an open file. If
+this field is negative, then the corresponding events field is ignored
+and the revents field returns zero. (This provides an easy way of
+ignoring a file descriptor for a single poll() call: simply negate the
+fd field.)
+<br>&nbsp;
+<br>The field events is an input parameter, a bit mask specifying
+the events the application is interested in for the file descriptor
+fd. If this field is specified as zero, then all events are ignored
+for fd and revents returns zero.
+<br>&nbsp;
+<br>The field revents is an output parameter, filled by the kernel
+with the events that actually occurred. The bits returned in revents
+can include any of those specified in events, or one of the values
+POLLERR, POLLHUP, or POLLNVAL. (These three bits are meaningless in
+the events field, and will be set in the revents field whenever the
+corresponding condition is true.)
+<br>&nbsp;
+<br>If none of the events requested (and no error) has occurred for
+any of the file descriptors, then poll() blocks until one of the
+events occurs.
+<br>&nbsp;
+<br>The timeout argument specifies the minimum number of
+milliseconds that poll() will block. (This interval will be rounded up
+to the system clock granularity, and kernel scheduling delays mean
+that the blocking interval may overrun by a small amount.) Specifying
+a negative value in timeout means an infinite timeout. Specifying a
+timeout of zero causes poll() to return immediately, even if no file
+descriptors are ready.
+<br>&nbsp;
+<br>The bits that may be set/returned in events and revents are
+defined in &lt;poll.h&gt;:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">POLLIN</td>
+<td> There is data to read.
+</td></tr>
+
+<tr><td class="historical-nowrap">POLLPRI</td>
+<td> There is urgent data to read (e.g., out-of-band data on TCP
+socket; pseudoterminal master in packet mode has seen state change in
+slave).
+</td></tr>
+
+<tr><td class="historical-nowrap">POLLOUT</td>
+<td> Writing now will not block.
+</td></tr>
+
+<tr><td class="historical-nowrap">POLLRDHUP</td>
+<td> Stream socket peer closed connection, or shut down writing half
+of connection. The _GNU_SOURCE feature test macro must be defined
+(before including any header files) in order to obtain this
+definition.
+</td></tr>
+
+<tr><td class="historical-nowrap">POLLERR</td>
+<td> Error condition (output only).
+</td></tr>
+
+<tr><td class="historical-nowrap">POLLHUP</td>
+<td> Hang up (output only).
+</td></tr>
+
+<tr><td class="historical-nowrap">POLLNVAL</td>
+<td> Invalid request: fd not open (output only).
+
+</td></tr>
+</tbody></table></div>
+
+<br>When compiling with _XOPEN_SOURCE defined, one also has the
+following, which convey no further information beyond the bits listed
+above:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">POLLRDNORM</td>
+<td> Equivalent to POLLIN.
+</td></tr>
+
+<tr><td class="historical-nowrap">POLLRDBAND</td>
+<td> Priority band data can be read (generally unused on MiNT).
+</td></tr>
+
+<tr><td class="historical-nowrap">POLLWRNORM</td>
+<td> Equivalent to POLLOUT.
+</td></tr>
+
+<tr><td class="historical-nowrap">POLLWRBAND</td>
+<td> Priority data may be written.
+
+</td></tr>
+</tbody></table></div>
+
+<br>MiNT(Lib) also knows about, but does not use POLLMSG.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpoll.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 :</td>
+<td> The call timed out and no file descriptors were ready.
+</td></tr>
+
+<tr><td class="historical-nowrap">&gt;0 :</td>
+<td> The number of structures which have nonzero revents fields (in
+other words, those descriptors with events or errors reported).
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EBADF">EBADF</a> :</td>
+<td> At least one of the handles is not assigned to an open file.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EFAULT">EFAULT</a> :</td>
+<td> The array given as argument was not contained in the calling
+program's address space.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EINTR">EINTR</a> :</td>
+<td> A signal occurred before any requested event; see <a href="/historical/en/psignal/">Psignal</a>.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EINVAL">EINVAL</a> :</td>
+<td> The nfds value exceeds the RLIMIT_NOFILE value.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#ENOMEM">ENOMEM</a> : </td>
+<td> There was no space to allocate file descriptor tables.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpoll.ui -->
+This function is available as of FreeMiNT 1.15.12.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpoll.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpoll.ui -->
+<a href="/historical/en/bindings-for-fpoll/">Binding</a> &nbsp; <a href="/historical/en/fselect/">Fselect</a> &nbsp; <a href="/historical/en/finstat/">Finstat</a> &nbsp; <a href="/historical/en/foutstat/">Foutstat</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p><code>Fpoll</code> uses the eight-byte <code>POLLFD</code> record and a signed 32-bit timeout in milliseconds.
+        Zero polls immediately. Every negative value means an indefinite wait. The return value counts entries with a
+        nonzero <code>revents</code> field. Use <a href="/reference/fpoll-time64/">Fpoll_time64</a> for the record, event flags and a 64-bit timeout.</p>
+
+<pre class="prm-code"><code>long Fpoll(void *fds, unsigned long nfds, long timeout_ms);</code></pre>
+
+<p>These C declarations describe the ARM and x32 libcmini adapters. They call the native <code>0x194</code> trap.
+      On 68k, libcmini uses the original <code>TRAP #1</code> opcode shown on this page. Both paths require
+<code>CONF_WITH_FPOLL_TIME64</code> and a supported managed caller.</p>
+
+<p>ParaTOS supports this legacy call through its POSIX backend. The pTOS-hosted guest dispatcher leaves it unimplemented.</p>
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fpoll.ui -->
+<br>&nbsp;
+<pre>move.l    timeout,-(sp)  ; Offset  10
+move.l    nfds,-(sp)     ; Offset  6
+pea       fds            ; Offset  2
+move.w    #346,-(sp)     ; Offset  0
+trap      #1             ; <a href="/historical/en/gemdos/">GEMDOS</a>
+lea       14(sp),sp      ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

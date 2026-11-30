@@ -1,0 +1,161 @@
+<!--
+{
+  "title": "Fdup",
+  "path": "gemdos/file/fdup.ui",
+  "id": "Fdup",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dateifunktionen/",
+      "label": "Dateifunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fdirfd/",
+      "label": "Bindings für Fdirfd"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fdup/",
+      "label": "Bindings für Fdup"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Dateifunktionen",
+  "description": "Datei-Handle duplizieren.",
+  "prototype": "int16_t Fdup ( int16_t handle );",
+  "operation": "Datei-Handle duplizieren.",
+  "function": true,
+  "order": 1453,
+  "parent": "dateifunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-fdup/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 69,
+      "args": [
+        {
+          "width": "W",
+          "operand": "handle"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+»file duplicate« - Datei-Handle duplizieren.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+69
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Fdup erzeugt für einen Standardkanal (0-5)
+eine Kopie und liefert eine neue Kennung (&gt;6) für einen
+Standardkanal. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">handle</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Tastatur (stdin)
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Bildschirm (stdout)
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> serielle Schnittstelle (stdaux)
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> parallele Schnittstelle (stdprn)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> In allen bekannten GEMDOS-Versionen (bis
+einschließlich 0.19) treten Fehler auf, wenn nach einem Fdup, ein
+Programm per <a href="/historical/de/pexec/">Pexec</a> gestartet wird. Ab <a href="/historical/de/magic/">MagiC</a> 4 kann man mit Hilfe
+dieser Funktion auch die Gerätedateien -1,-2, -3 (systemglobal) und
+-4 (NULL Device) ermitteln.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+Die Funktion liefert folgende Resultate:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#ENHNDL">ENHNDL</a> :</td>
+<td> keine Kennung mehr frei
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#EBADF">EBADF</a> :</td>
+<td> falsche Kennung
+</td></tr>
+
+<tr><td class="historical-nowrap">sonst :</td>
+<td> die gewünschte neue Kennung
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+Alle <a href="/historical/de/gemdos/">GEMDOS</a> Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+<a href="/historical/de/dateifunktionen/">Dateifunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+<a href="/historical/de/bindings-fur-fdup/">Binding</a> &nbsp; <a href="/historical/de/fforce/">Fforce</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+<br>&nbsp;
+<pre>move.w    handle,-(sp)  ; Offset 2
+move.w    #69,-(sp)     ; Offset 0
+trap      #1            ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #4,sp         ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+Phys_channel%=Gemdos(&H45,W:handle%)
+<!-- END_TOS.HYP -->
+</template>

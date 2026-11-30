@@ -1,0 +1,136 @@
+<!--
+{
+  "title": "Dgetdrv",
+  "path": "gemdos/dir/dgetdrv.ui",
+  "id": "Dgetdrv",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/directory-functions/",
+      "label": "Directory functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-dgetcwd/",
+      "label": "Bindings for Dgetcwd"
+    },
+    {
+      "href": "/historical/en/bindings-for-dgetdrv/",
+      "label": "Bindings for Dgetdrv"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Directory functions",
+  "description": "Obtain the current drive.",
+  "prototype": "int16_t Dgetdrv ( VOID );",
+  "operation": "Obtain the current drive.",
+  "function": true,
+  "order": 1707,
+  "parent": "directory-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dgetdrv/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 25,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetdrv.ui -->
+»Disk get drive« - Obtain the current drive.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetdrv.ui -->
+25
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetdrv.ui -->
+The GEMDOS routine Dgetdrv obtains the current drive.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetdrv.ui -->
+The function returns a number, which is coded as follows:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Value</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Drive A:
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Drive B:
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> Drive C:
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> Drive D: (etc.)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> As of MagiC 3, drives from A: to Z:, i.e. values
+from 0 to 25, are permissible.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetdrv.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetdrv.ui -->
+<a href="/historical/en/directory-functions/">Directory functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetdrv.ui -->
+<a href="/historical/en/bindings-for-dgetdrv/">Binding</a> &nbsp; <a href="/historical/en/dsetdrv/">Dsetdrv</a> &nbsp; <a href="/historical/en/the-system-variables/#UDO__drvbits">_drvbits</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetdrv.ui -->
+<br>&nbsp;
+<pre>move.w    #25,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetdrv.ui -->
+Fehler%=Gemdos(&H19)
+<!-- END_TOS.HYP -->
+</template>

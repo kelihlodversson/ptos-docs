@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "Bindings für Metaopen",
+  "path": "xbios/laufwerk/metaopen.ui",
+  "id": "Bindings_20f_C3_BCr_20Metaopen",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/metaopen/",
+      "label": "Metaopen"
+    },
+    {
+      "href": "/historical/de/metaopen/",
+      "label": "Metaopen"
+    },
+    {
+      "href": "/historical/de/metaread/",
+      "label": "Metaread"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Metaopen",
+  "description": "Bindings für Metaopen",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 966,
+  "parent": "metaopen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaopen.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/de/metaopen/">Metaopen</a>( int16_t drive, <a href="/historical/de/meta-drvinfo/">META_DRVINFO</a> *buffer );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       buffer       ; Offset 4
+move.w    drive,-(sp)  ; Offset 2
+move.w    #49,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #8,sp        ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

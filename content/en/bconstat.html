@@ -1,0 +1,155 @@
+<!--
+{
+  "title": "Bconstat",
+  "path": "bios/function/bconstat.u",
+  "id": "Bconstat",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/about-the-bios/",
+      "label": "About the BIOS"
+    },
+    {
+      "href": "/historical/en/bindings-for-bconout/",
+      "label": "Bindings for Bconout"
+    },
+    {
+      "href": "/historical/en/bindings-for-bconstat/",
+      "label": "Bindings for Bconstat"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "About the BIOS",
+  "description": "Bios console status",
+  "prototype": "int16_t Bconstat ( int16_t dev );",
+  "operation": "Bios console status",
+  "function": true,
+  "order": 19,
+  "parent": "about-the-bios",
+  "bindings": {
+    "href": "/historical/en/bindings-for-bconstat/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 1,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dev"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconstat.u -->
+Bios console status
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconstat.u -->
+1
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconstat.u -->
+The BIOS routine Bconstat establishes the input status of a
+standard peripheral device dev. The following devices can be specified
+for <i>dev</i>:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center"><i>dev</i></td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>prn: (Printer/Parallel port)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>aux: (Aux device, the RS-232 port)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>con: (Console)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>MIDI port</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>Keyboard port</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td>Screen</td>
+</tr>
+<tr>
+  <td class="historical-align-center">6</td>
+  <td>ST compatible RS-232 port (Modem 1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">7</td>
+  <td>SCC channel B (Modem 2)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">8</td>
+  <td>TTMFP serial port (Modem 3)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">9</td>
+  <td>SCC channel A (Modem 4)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Note that the device numbers from 6 up are only available from
+the TOS030 of the Atari-TT. A wrong declaration for <i>dev</i> can
+lead to a system crash.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconstat.u -->
+The function returns -1 when there are characters waiting in
+the buffer, and 0 if this is not the case.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconstat.u -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconstat.u -->
+<a href="/historical/en/bindings-for-bconstat/">Binding</a> &nbsp; <a href="/historical/en/bconin/">Bconin</a> &nbsp; <a href="/historical/en/bconout/">Bconout</a> &nbsp; <a href="/historical/en/bconmap/">Bconmap</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconstat.u -->
+<br>&nbsp;
+<pre>move.w    dev,-(sp)    ; Offset 2
+move.w    #1,-(sp)     ; Offset 0
+trap      #13          ; Call <a href="/historical/en/bios/">BIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

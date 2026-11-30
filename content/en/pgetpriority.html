@@ -1,0 +1,138 @@
+<!--
+{
+  "title": "Pgetpriority",
+  "path": "gemdos/prozess/pgetprio.ui",
+  "id": "Pgetpriority",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-pgetppid/",
+      "label": "Bindings for Pgetppid"
+    },
+    {
+      "href": "/historical/en/bindings-for-pgetpriority/",
+      "label": "Bindings for Pgetpriority"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Get the current priority value for a process.",
+  "prototype": "int32_t Pgetpriority ( int16_t which, int16_t who);",
+  "operation": "Get the current priority value for a\nprocess.",
+  "function": true,
+  "order": 1559,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pgetpriority/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 344,
+      "args": [
+        {
+          "width": "W",
+          "operand": "which"
+        },
+        {
+          "width": "W",
+          "operand": "who"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetprio.ui -->
+»Pgetpriority« - Get the current priority value for a
+process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetprio.ui -->
+344 (0x0158)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetprio.ui -->
+The function Pgetpriority obtains the priority of the processes
+specified by <i>which</i> and <i>who</i>. The interpretation of
+parameter <i>who</i> depends on <i>which</i>:
+<br>&nbsp;
+<a id="PRIO_PROCESS"></a>
+<br>PRIO_PROCESS (0) reads the priority of process with process ID
+<i>who</i>. A <i>who</i> of 0 implies the process id of the calling
+process.
+<br>&nbsp;
+<a id="PRIO_PGRP"></a>
+<br>PRIO_PGRP (1) reads the priority of the process group with
+process group ID <i>who</i>. If the priorities of the process differ,
+the lowest valued priority (i.e. the highest CPU usage priority) is
+returned. A <i>who</i> of 0 implies the process group id of the
+calling process.
+<br>&nbsp;
+<a id="PRIO_USER"></a>
+<br>PRIO_USER (2) reads the priority of the process of the user with
+user ID <i>who</i>. For multiple processes the lowest valued priority
+is returned. A <i>who</i> of 0 implies the user id of the calling
+process.
+<br>&nbsp;
+<br>Library functions should first check for an error condition and
+then decrement the returned value by 20.
+<br>&nbsp;
+<br>This call makes calls <a href="/historical/en/pnice/">Pnice</a> and <a href="/historical/en/prenice/">Prenice</a> obsolete.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetprio.ui -->
+Return value is either a negative error number in case of
+failure or the requested priority + 20 on success.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetprio.ui -->
+MiNT 1.15.0
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetprio.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetprio.ui -->
+<a href="/historical/en/bindings-for-pgetpriority/">Binding</a> &nbsp; <a href="/historical/en/psetpriority/">Psetpriority</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetprio.ui -->
+<br>&nbsp;
+<pre>move.w    who,-(sp)    ; Offset 4
+move.w    which,-(sp)  ; Offset 2
+move.w    #344,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

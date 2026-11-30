@@ -1,0 +1,277 @@
+<!--
+{
+  "title": "The CAB protocol",
+  "path": "gem/aes/evnt_/messages/description/cab.ui",
+  "id": "The_20CAB_20protocol",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/message-list/",
+      "label": "Message-list"
+    },
+    {
+      "href": "/historical/en/message-list/",
+      "label": "Message-list"
+    },
+    {
+      "href": "/historical/en/messages-from-geneva/",
+      "label": "Messages from Geneva"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Message-list",
+  "description": "The CAB protocol",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2720,
+  "parent": "message-list"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/messages/description/cab.ui -->
+<p>The CAB protocol consists of a series of AES messages with
+whose aid any GEM programs can devolve certain tasks to CAB, or
+coordinate certain actions with CAB.
+</p>
+<p>The contents of the environmental variable BROWSER= (if defined)
+holds CAB's access path. If CAB is not already in memory, then a
+program can launch CAB subsequently via this variable.
+</p>
+<p>A possible application: If one offers further current
+information or updates for one's own programs on the internet, one
+could use the CAB protocol to provide access to this information from
+within these programs with little effort. CAB then takes care of the
+download of the data and its presentation.
+</p>
+<p><b>Description of the messages</b>
+</p>
+<a id="CAB_HELLO"></a>
+<p><u>CAB_HELLO (0xCAB8) (message from CAB)</u>
+<br>CAB transmits after its launch the following message to all
+running programs:
+</p>
+<pre>msg[0] = 0xCAB8
+msg[1] = Id von CAB
+msg[2] = 0
+msg[3] = Version of the CAB protocol (0x0100 corresponds to V1.00)
+msg[4] = Bit-vector with the internet protocols supported by CAB
+         (CAB.OVL):
+             Bit 0: HTTP
+             Bit 1: FTP
+             Bit 2: GOPHER
+             Bit 3: WAIS
+             Bit 4: MAILTO
+             Bit 5: NNTP
+             Bit 6: TELNET
+             Bit 7-15: 0 (reserved)
+msg[5] = Bit-vector with the CAB protocol messages supported by CAB:
+             Bit 0: CAB_VIEW
+             Bit 1: CAB_MAIL, CAB_MAILSENT
+             Bit 2: CAB_REQUESTSTATUS, CAB_RELEASESTATUS, CAB_STATUS,
+                    CAB_EXIT
+             Bit 3-15: 0 (reserved)
+msg[6] = 0
+msg[7] = 0
+</pre>
+<a id="CAB_SUPPORT"></a>
+<p><u>CAB_SUPPORT (0xCABB) (message to CAB)</u>
+<br>If this message is sent to CAB, then CAB sends back the message
+CAB_HELLO. If CAB_HELLO is not returned, then an old version of CAB is
+being used that does not yet support the CAB protocol. All programs
+that are interested in the information that CAB_HELLO delivers should
+send CAB_SUPPORT to CAB after their launch. If CAB is only launched
+later, then CAB_HELLO is sent automatically to the program.
+</p>
+<pre>msg[0] = 0xCABB
+msg[1] = Id des PRGs
+msg[2] = 0
+msg[3] = 0
+msg[4] = 0
+msg[5] = 0
+msg[6] = 0
+msg[7] = 0
+</pre>
+<a id="CAB_VIEW"></a>
+<p><u>CAB_VIEW (0xCAB3) (message to CAB)</u>
+<br>Similar to <a href="/historical/en/va-start/">VA_START</a>, but instead of a fielname a URL is passed.
+CAB then displays this file.
+</p>
+<pre>msg[0] = 0xCAB3
+msg[1] = ID of the PRG
+msg[2] = 0
+msg[3] = \ Pointer to the URL
+msg[4] = /
+msg[5] = If a 1 was entered here CAB displays the URL in a new window;
+         if a 0 was entered, the top CAB window will be used
+msg[6] = 0
+msg[7] = 0
+</pre>
+<a id="CAB_REQUESTSTATUS"></a>
+<p><u>CAB_REQUESTSTATUS (0xCAB5) (message to CAB)</u>
+<br>This can be sent to CAB to check whether CAB is currently online
+or offline. CAB subsequently sends the message CAB_STATUS at each
+change of the online/offline state.
+</p>
+<pre>msg[0] = 0xCAB5
+msg[1] = ID of the PRG
+msg[2] = 0
+msg[3] = 0
+msg[4] = 0
+msg[5] = 0
+msg[6] = 0
+msg[7] = 0
+</pre>
+<a id="CAB_RELEASESTATUS"></a>
+<p><u>CAB_RELEASESTATUS (0xCAB7) (message to CAB)</u>
+<br>This should be sent to CAB when a program is no longer interested
+in the on/offline information that was requested with
+CAB_REQUESTSTATUS (e.g. because it terminates itself).
+</p>
+<pre>msg[0] = 0xCAB7
+msg[1] = ID of the PRG
+msg[2] = 0
+msg[3] = 0
+msg[4] = 0
+msg[5] = 0
+msg[6] = 0
+msg[7] = 0
+</pre>
+<a id="CAB_STATUS"></a>
+<p><u>CAB_STATUS (0xCAB6) (message from CAB)</u>
+<br>This is sent by CAB to all programs that have registered
+themselves with CAB_REQUESTSTATUS.
+</p>
+<pre>msg[0] = 0xCAB6
+msg[1] = ID of the PRG
+msg[2] = 0
+msg[3] = 1 if CAB online; 0 if CAB offline
+msg[4] = 0
+msg[5] = 0
+msg[6] = 0
+msg[7] = 0
+</pre>
+<a id="CAB_EXIT"></a>
+<p><u>CAB_EXIT (0xCAB1) (message from CAB)</u>
+<br>This is sent by CAB as soon as CAB terminates to all programs that
+have registered themselves with CAB_REQUESTSTATUS. Before this a
+CAB_STATUS is sent in which the offline state is reported.
+</p>
+<pre>msg[0] = 0xCAB1
+msg[1] = ID of the PRG
+msg[2] = 0
+msg[3] = 0
+msg[4] = 0
+msg[5] = 0
+msg[6] = 0
+msg[7] = 0
+</pre>
+<a id="CAB_MAIL"></a>
+<p><u>CAB_MAIL (0xCAB9) (message to CAB)</u>
+<br>This can be sent to CAB to transmit mails.
+</p>
+<pre>msg[0] = 0xCAB9
+msg[1] = ID of the PRG
+msg[2] = 0
+
+msg[3] = \ Pointer to the URL; a subject can be appended directly to
+msg[4] = / the URL, separated by a question mark
+
+msg[5] = \ Pointer to a file holding the mail contents, or NULL (in
+msg[6] = / which case CAB opens an editor into which the mail can be
+           entered)
+
+msg[7] = Bit-vector with further options:
+             Bit 0: 0 if the mail file is to be sent immediately, or 1
+                    if the mail file is still to be edited/altered in
+                    CAB by the user
+             Bit 1: With 1 the mail file will be deleted after it has
+                    been sent, while 0 means it will be retained
+             Bit 2-15: 0 (reserved)
+</pre>
+<a id="CAB_MAILSENT"></a>
+<p><u>CAB_MAILSENT (0xCABA) (message from CAB)</u>
+<br>This is sent by CAB to the program that has sent CAB_MAIL and
+contains infomation whether sending of the mail worked correctly or
+not.
+</p>
+<pre>msg[0] = 0xCABA
+msg[1] = ID of CAB
+msg[2] = 0
+msg[3] = 1 if the mail was sent without error; 0 if an error occurred
+         (in which case one can find the cause of the error in msg[4])
+msg[4] = Contains an error number if msg[3]=0
+              0: No URL specified
+              1: Offline, net connection failed, server not accessible
+              2: User has aborted the action (if the mail is to be
+                 modified in CAB, the user has the option of aborting
+                 the action)
+              3: <a href="/historical/en/gemdos/">GEMDOS</a> error on accessing the mail file
+              4: Editor for modifying the file could not be called
+msg[5] = 0
+msg[6] = 0
+msg[7] = 0
+</pre>
+<p><b>Special messages for 'Cache-Tools'</b>
+<br>
+</p>
+<a id="CAB_CHANGED"></a>
+<p><u>CAB_CHANGED (0xCAB0) (message to/from CAB)</u>
+<br>The cache (or CACHE.CAB) has been changed and should be read in
+anew.
+</p>
+<pre>msg[0] = 0xCAB0
+msg[1] = ID of CAB/the PRG
+msg[2] = 0
+msg[3] = 0
+msg[4] = 0
+msg[5] = 0
+msg[6] = 0
+msg[7] = 0
+</pre>
+<p><u>CAB_EXIT (0xCAB1) (message to/from CAB)</u>
+<br>CAB or the Cache-Tool terminates itself (as information for the
+other PRG in each case).
+</p>
+<pre>msg[0] = 0xCAB1
+msg[1] = ID of CAB/the PRG
+msg[2] = 0
+msg[3] = 0
+msg[4] = 0
+msg[5] = 0
+msg[6] = 0
+msg[7] = 0
+</pre>
+<a id="CAB_PATH"></a>
+<p><u>CAB_PATH (0xCAB2) (message from CAB)</u>
+<br>The local HTML directory and/or the cache directory was altered.
+Further information is available in the Cache-Tools documentation.
+</p>
+<pre>msg[0] = 0xCAB2
+msg[1] = ID of CAB
+msg[2] = 0
+msg[3] = 0
+msg[4] = 0
+msg[5] = 0
+msg[6] = 0
+msg[7] = 0
+</pre>
+<a id="CAB_TERM"></a>
+<p><u>CAB_TERM (0xCAB4) (message from CAB)</u>
+<br>The Cache-Tool should terminate itself.
+</p>
+<pre>msg[0] = 0xCAB4
+msg[1] = ID of CAB
+msg[2] = 0
+msg[3] = 0
+msg[4] = 0
+msg[5] = 0
+msg[6] = 0
+msg[7] = 0
+</pre>
+<!-- END_TOS.HYP -->
+</template>

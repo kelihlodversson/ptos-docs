@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "Message group 1",
+  "path": "protokol/xacc/xacc_de.ui",
+  "id": "Message_20group_201",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xacc-messages/",
+      "label": "XAcc messages"
+    },
+    {
+      "href": "/historical/de/extended-names/",
+      "label": "Extended names"
+    },
+    {
+      "href": "/historical/de/message-group-2/",
+      "label": "Message group 2"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "XAcc messages",
+  "description": "Message group 1",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3676,
+  "parent": "xacc-messages"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xacc/xacc_de.ui -->
+<a id="ACC_ACK"></a>
+<a id="ACC_TEXT"></a>
+<a id="ACC_KEY"></a>
+<pre>ACC_ACK  = 0x500
+ACC_TEXT = 0x501
+ACC_KEY  = 0x502
+</pre>
+
+<ol>
+<li><p> Transmitting text data:
+<br>&nbsp;
+</p><pre>     msg[0]:  ACC_TEXT (0x501)
+     msg[4] and msg[5]:   pointer to text
+</pre>
+<br>The text may contain all printable ASCII characters (code &gt;=
+32) and the following control codes:
+<br>&nbsp;
+<br>0x09 TAB (may be interpreted as a space by the receiver)
+<br>0x0A LF (usually ignored by receiver)
+<br>0x0D CR (used to mark an end-of-line (or end-of paragraph)
+<br>&nbsp;
+<br>Other control codes may only be used if the receiver is known to
+understand them. The text is terminated by a zero byte. After the text
+has been interpreted completely, the receiver acknowledges by sending
+<br>&nbsp;
+<pre>     msg[0]:  ACC_ACK (0x500)
+     msg[3]:  0 if the text was simply ignored
+              1 if it was used in some sensible way
+</pre>
+<br>The sender of a text message may not change the text nor send
+any other text messages to the same receiver until is has received the
+acknowledgement.
+<br>&nbsp;
+<br>The sender must make sure that the memory used to store the text
+is globally accessible.
+<br>&nbsp;
+<br>The receiver should normally interpret the text as if it were
+typed from the keyboard. A word processor would for example insert it
+into the currently edited document (this implies using CR as an
+end-of- paragraph mark), a command line interpreter would interpret
+the text as a command (which implies using CR as an end-of-line mark).
+<br>&nbsp;
+<p></p></li>
+<li><p> Simulation of a key press:
+<br>&nbsp;
+</p><pre>     msg[0]:  ACC_KEY (0x502)
+     msg[3]:  scancode of the simulated key and corresponding
+              ASCII-code (as returned by <a href="/historical/de/evnt-keybd/">evnt_keybd</a>)
+     msg[4]:  state of the SHIFT keys (as returned by <a href="/historical/de/kbshift/">Kbshift</a>)
+</pre>
+<br>This message should be regarded identical to a keyboard
+event<a>(1)</a>. It can be used to send control commands to a receiver
+which might have been issued from the keyboard. Of course this
+requires a knowledge of the receiver, as no standard keyboard command
+sets exist. It should be noted that the receiver is free to use only
+the ASCII-code or only the scan code, or both of them.
+<br>&nbsp;
+<br>This message is acknowledged after its interpretation with:
+<br>&nbsp;
+<pre>     msg[0]:  ACC_ACK (0x500)
+     msg[3]:  0 if ACC_KEY was ignored or a given command was not
+              understood, 1 if some action was taken.
+</pre>
+<p></p></li>
+</ol>
+
+<p>To prevent a deadlock if a program does not properly acknowledge
+a message, the sender should have some way to recover. An accessory
+could for example stop waiting for an acknowledgement after the next
+<a href="/historical/de/nachrichten/#AC_OPEN">AC_OPEN</a>, a main application might time out after a sufficiently long
+period.
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,171 @@
+<!--
+{
+  "title": "Pkill",
+  "path": "gemdos/prozess/pkill.ui",
+  "id": "Pkill",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-pgetuid/",
+      "label": "Bindings for Pgetuid"
+    },
+    {
+      "href": "/historical/en/bindings-for-pkill/",
+      "label": "Bindings for Pkill"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Send a signal to one or more processes.",
+  "prototype": "int32_t Pkill ( int16_t pid, int16_t sig );",
+  "operation": "Send a signal to one or more processes.",
+  "function": true,
+  "order": 1563,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pkill/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 273,
+      "args": [
+        {
+          "width": "W",
+          "operand": "pid"
+        },
+        {
+          "width": "W",
+          "operand": "sig"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pkill.ui -->
+»Pkill« - <a href="/historical/en/powerdos/#Send">Send</a> a signal to one or more processes.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pkill.ui -->
+273
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pkill.ui -->
+The function Pkill sends the signal <i>sig</i> to one or more
+processes. The following apply for the parameter <i>pid</i>:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">pid</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">&gt; 0</td>
+<td> The signal will be sent to the process with the specified
+<i>pid</i>
+</td></tr>
+
+<tr><td class="historical-nowrap">= 0</td>
+<td> The signal will be sent to all processes of the corresponding
+process group (this includes the caller itself too!)
+</td></tr>
+
+<tr><td class="historical-nowrap">&lt; 0</td>
+<td> The signal will be sent to all processes with the group number
+<i>-pid</i>
+
+</td></tr>
+</tbody></table></div>
+
+<br>The signal <a href="/historical/en/signals/#SIGNULL">SIGNULL</a> is not handled by Pkill in the usual way. It
+can be used to test the existence of a process. For this one sends it
+a SIGNULL, and checks whether Pkill returns with the value 0.
+<br>&nbsp;
+<br>Since <a href="/historical/en/magic/">MagiC</a> 6.01 (1998.10.10) are also PIDs &lt; 0 supported.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pkill.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a>&nbsp; :</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EFILNF">EFILNF</a>:</td>
+<td> If <i>pid</i> &gt; 0 and the specified process no longer
+exists, or if <i>pid</i> &lt; 0 and the specified process group has
+no members any more
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a>:</td>
+<td> If <i>pid</i> &gt; 0, and the sending process has no EUID of 0
+and in addition if the UID of the receiving process differs from the
+sending one
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#ERANGE">ERANGE</a>:</td>
+<td> <i>sig</i> is an invalid signal
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> If the current process receives the signal iself
+and is terminated, the function does not return!
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pkill.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04 and
+<a href="/historical/en/magic/">MagiC</a> as of Version 4.50.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pkill.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pkill.ui -->
+<a href="/historical/en/bindings-for-pkill/">Binding</a> &nbsp; <a href="/historical/en/psetpgrp/">Psetpgrp</a> &nbsp; <a href="/historical/en/psignal/">Psignal</a> &nbsp; <a href="/historical/en/signals/">Signals</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pkill.ui -->
+<br>&nbsp;
+<pre>move.w    sig,-(sp)    ; Offset 4
+move.w    pid,-(sp)    ; Offset 2
+move.w    #273,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

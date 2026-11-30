@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "lbox_get_tree",
+  "path": "gem/aes/lbox_/lbox_get_tree.ui",
+  "id": "lbox_get_tree",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/list-boxes/",
+      "label": "List boxes"
+    },
+    {
+      "href": "/historical/en/bindings-for-lbox-get-slct-item/",
+      "label": "Bindings for lbox_get_slct_item"
+    },
+    {
+      "href": "/historical/en/bindings-for-lbox-get-tree/",
+      "label": "Bindings for lbox_get_tree"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "List boxes",
+  "description": "Obtain object tree of the list box dialog.",
+  "prototype": "OBJECT *lbox_get_tree ( LIST_BOX *box );",
+  "operation": "Obtain object tree of the list box\ndialog.",
+  "function": true,
+  "order": 2940,
+  "parent": "list-boxes",
+  "bindings": {
+    "href": "/historical/en/bindings-for-lbox-get-tree/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_tree.ui -->
+»List box get tree« - Obtain object tree of the list box
+dialog.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_tree.ui -->
+174 (sub-opcode 1)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_tree.ui -->
+The call lbox_get_tree obtains a pointer to the object tree of
+the list box dialog. The following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>Pointer to the list box structure</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_tree.ui -->
+The function returns a pointer to the object tree of the list
+box dialog.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_tree.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_tree.ui -->
+<a href="/historical/en/list-boxes/">List boxes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_tree.ui -->
+<a href="/historical/en/bindings-for-lbox-get-tree/">Binding</a> &nbsp; <a href="/historical/en/lbox-get-udata/">lbox_get_udata</a> &nbsp; <a href="/historical/en/lbox-get-afirst/#lbox_get_first">lbox_get_first</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_tree.ui -->
+<br>&nbsp;
+<pre><a href="/historical/en/object/">OBJECT</a> *<a href="/historical/en/lbox-get-tree/">lbox_get_tree</a> ( <a href="/historical/en/list-box/">LIST_BOX</a> *box )
+{
+   addr_in[0] = box;
+   int_in[0]  = 1;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (174);
+
+   return ( addr_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

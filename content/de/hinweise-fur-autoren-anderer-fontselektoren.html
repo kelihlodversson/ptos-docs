@@ -1,0 +1,124 @@
+<!--
+{
+  "title": "Hinweise für Autoren anderer Fontselektoren",
+  "path": "protokol/xfsl.u",
+  "id": "Hinweise_20f_C3_BCr_20Autoren_20anderer_20Fontselektoren",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/xfsl-schnittstelle/",
+      "label": "xFSL-Schnittstelle"
+    },
+    {
+      "href": "/historical/de/die-ufsl-schnittstelle/",
+      "label": "Die UFSL–Schnittstelle"
+    },
+    {
+      "href": "/historical/de/xssi-protokoll/",
+      "label": "XSSI-Protokoll"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "xFSL-Schnittstelle",
+  "description": "Hinweise für Autoren anderer Fontselektoren",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3714,
+  "parent": "xfsl-schnittstelle"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>Autoren anderer Fontselektoren sind dazu eingeladen, sich der
+xFSL–Schnittstelle anzuschließen. Im Prinzip kann jeder
+Fontselektor, der als TSR konzipiert ist, mit der
+xFSL–Schnittstelle ausgerüstet werden.
+</p>
+<p>Damit keine Mißverständnisse entstehen: Die
+Overlay–Technik und die Reentranz, wie sie Calvino und HuGo!
+bieten, sind nicht Teil der eigentlichen Schnittstelle und müssen von
+anderen Fontselektoren daher auch nicht unterstützt werden.
+Allerdings ist auch die Schnittstelle zwischen dem residenten Teil
+(<q>Shell</q>) und dem nachgeladenen Teil (<q>Overlay</q>) genormt und
+kann daher auch von anderen Fontselektoren verwendet werden. Eine
+Beschreibung dieser internen Schnittstelle ist auf Anfrage
+erhältlich, siehe <q>Kontaktadressen</q>.
+</p>
+<p>Da bereits eine Reihe von Programmen die alte
+<a href="/historical/de/fontselektor-ubersicht/#UFSL">UFSL</a>–Schnittstelle unterstützen, erscheint es ratsam, auch in
+neuen Fontselektoren diese Schnittstelle noch zur Verfügung zu
+stellen. Jedoch zeigt ein kurzer Blick auf diese Programme, daß sie
+fast ausschließlich den Fontselektor als modalen Dialog aufrufen. Die
+Empfehlung lautet daher, eine minimale <a href="/historical/de/fontselektor-ubersicht/#UFSL">UFSL</a>–Unterstützung
+einzubauen (nur als modaler Dialog) und dafür die
+xFSL–Schnittstelle möglichst weitgehend zu implementieren, da
+zu erwarten steht, daß gerade die — nun endlich genormten
+— Erweiterungen gegenüber der <a href="/historical/de/fontselektor-ubersicht/#UFSL">UFSL</a>-Schnittstelle von den
+Programmen verwendet werden sollen.
+</p>
+<p>Ein Fontselektor sollte möglichst die folgenden zusätzlichen
+Features bieten:
+</p>
+<ul>
+<li><p> Größenänderung möglich
+<br>Insbesondere ist damit gemeint, daß nicht nur eine Größe
+ausgewählt, sondern bei Vektorfonts auch die Zwischengrößen
+eingestellt werden können.
+<br>&nbsp;
+</p></li>
+<li><p> <a href="/historical/de/fix31/">fix31</a>–Unterstützung
+<br>Für einige Anwendungen reicht die Einstellung der Fontgröße in
+Punkt nicht aus, daher sollte auch eine Einstellung in 1/65536 Punkt
+möglich sein.
+<br>&nbsp;
+</p></li>
+<li><p> User–Popup
+<br>Durch das zusätzliche Popup wird der Fontselektor flexibler
+einsetzbar.
+<br>&nbsp;
+</p></li>
+<li><p> Drag&amp;Drop–Unterstützung
+<br>Neben dem <q>traditionellen</q> Aufruf über den Cookie kommen
+Lösungen auf Drag&amp;Drop–Basis immer mehr in Mode. Wenn der
+Fontselektor von sich aus schon Drag&amp;Drop unterstützt, läßt er
+sich leicht durch ein kleines <q>Frontend</q>-Programm in einen
+vollwertigen Drag&amp;Drop–Selektor verwandeln.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Folgende Konventionen wurden für einen xFSL–Fontselektor
+vereinbart:
+</p>
+<ul>
+<li><p> Wenn der Fontselektor über einen Closer verfügt, so wird
+dieser als <q>Abbruch</q> interpretiert, d.h. es wird <code>xFS_STOP</code>
+zurückgegeben. Ist das Kontrollflag <code>CC_<a href="/historical/de/wind-create/#CLOSER">CLOSER</a></code> gesetzt, wird
+der gerade aktuelle Font aber trotzdem zurückgegeben (in der
+<code><a href="/historical/de/die-pfontinfo-struktur/#PFONTINFO">PFONTINFO</a></code>–Struktur in <code><a href="/historical/de/die-xfsl-par-struktur/#xFSL_PAR">xFSL_PAR</a></code>).
+<br>&nbsp;
+</p></li>
+<li><p> Wenn der erweiterte Aufruf (<code><a href="/historical/de/xfsl-init/">xfsl_init</a></code>,
+<code><a href="/historical/de/xfsl-event/">xfsl_event</a></code> und <code><a href="/historical/de/xfsl-exit/">xfsl_exit</a></code>) nicht unterstützt wird,
+muß zumindest eine Dummy–Funktion für <code><a href="/historical/de/xfsl-init/">xfsl_init</a></code>
+installiert werden, die immer -32 (Gemdos–Fehlermeldung
+<code><a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a></code>, ungültige Funktionsnummer) zurückgibt.
+<br>&nbsp;
+<br>Es wird aber dringend empfohlen, den erweiterten Aufruf
+anzubieten, da dieser am häufigsten verwendet wird.
+<br>&nbsp;
+</p></li>
+<li><p> Es ist legal, daß der Fontselektor beim erweiterten Aufruf nur
+als modaler Dialog erscheint. Bei gesetztem <code>CC_WINDOW</code> sollte
+<code><a href="/historical/de/xfsl-init/">xfsl_init</a></code> dann aber <code>xFS_NO_WINDOW</code> zurückgeben, damit
+sich der Aufrufer darauf einstellen kann.
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

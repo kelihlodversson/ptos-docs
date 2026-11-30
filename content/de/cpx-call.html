@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "cpx_call",
+  "path": "gem/cpxdoku.u",
+  "id": "cpx_call",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/cpx-funktionen/",
+      "label": "CPX-Funktionen"
+    },
+    {
+      "href": "/historical/de/cpx-button/",
+      "label": "cpx_button"
+    },
+    {
+      "href": "/historical/de/cpx-close/",
+      "label": "cpx_close"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "CPX-Funktionen",
+  "description": "Aufruf des CPX Moduls",
+  "prototype": "int16_t cdecl (*cpx_call) ( GRECT *work );\n\n\n\nint16_t cdecl (*cpx_call) ( GRECT *work, DIALOG *dialog );",
+  "operation": "Aufruf des CPX Moduls",
+  "function": true,
+  "order": 3202,
+  "parent": "cpx-funktionen"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/cpxdoku.u -->
+»cpx_call« - Aufruf des CPX Moduls
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/cpxdoku.u -->
+Die Funktion wird aufgerufen, wenn der Anwender das
+entsprechende Modul ausgewählt hat. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">work</td>
+<td> Rechteck mit den Koordinaten des XControl-Fensters
+</td></tr>
+
+<tr><td class="historical-nowrap">dialog</td>
+<td> Zeiger auf einen Fensterdialog
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Die zweite Aufrufform steht nur unter <a href="/historical/de/das-xcontrol/#COPS">COPS</a> zur
+Verfügung. Der Parameter <i>dialog</i> enthält in diesem Fall einen
+Zeiger auf die Fensterdialogstruktur. Der Dialog wird von <a href="/historical/de/das-xcontrol/#COPS">COPS</a> nach
+dem <a href="/historical/de/cpx-init/">cpx_init</a> mit Hilfe von <a href="/historical/de/wdlg-create/">wdlg_create</a> und <a href="/historical/de/wdlg-open/">wdlg_open</a> geöffnet. Der
+Parameter <i>work</i> und der Objektbaum liegen bis zum ersten Aufruf
+von <a href="/historical/de/xform-do/">Xform_do</a> bzw. bis zur Rückkehr aus der Funktion cpx_call
+außerhalb des sichtbaren Bildschirms.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/cpxdoku.u -->
+Die Funktion liefert einen der folgenden Werte zurück:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">0</td>
+  <td>=</td>
+  <td>Ende der Bearbeitung</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&lt;&gt; 0</td>
+  <td>=</td>
+  <td>CPX soll weiterbearbeitet werden</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/cpxdoku.u -->
+<a href="/historical/de/cpx-funktionen/">CPX-Funktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/cpxdoku.u -->
+<a href="/historical/de/xcontrol/">XCONTROL</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

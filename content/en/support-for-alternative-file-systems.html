@@ -1,0 +1,192 @@
+<!--
+{
+  "title": "Support for alternative file-systems",
+  "path": "gemdos/filesys.u",
+  "id": "Support_20for_20alternative_20file-systems",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/gemdos/",
+      "label": "GEMDOS"
+    },
+    {
+      "href": "/historical/en/about-the-gemdos/",
+      "label": "About the GEMDOS"
+    },
+    {
+      "href": "/historical/en/gemdos-error-messages/",
+      "label": "GEMDOS error-messages"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "GEMDOS",
+  "description": "Support for alternative file-systems",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "sectionSources": [
+    [
+      "ptos",
+      "doc/xfs-source-compatibility.txt",
+      "XFS source contract, scope and verification"
+    ],
+    [
+      "ptos",
+      "include/ptos_xfs.h",
+      "FreeMiNT-compatible declarations"
+    ],
+    [
+      "ptos",
+      "fs/xfs.h",
+      "pTOS extension tables and registration"
+    ],
+    [
+      "ptos",
+      "fs/Kconfig",
+      "Filesystem build options"
+    ],
+    [
+      "ptos",
+      "bios/Kconfig",
+      "virtio-9p targets and drive configuration"
+    ],
+    [
+      "ptos",
+      "fs/virtio_9p_xfs.c",
+      "virtio-9p mount and callbacks"
+    ],
+    [
+      "ptos",
+      "tests/pclone/xfs_bridge.h",
+      "Native XFS and file-control regression"
+    ],
+    [
+      "ptos",
+      "tools/test-process-directory-xfs.py",
+      "Hosted namespace and driver regression"
+    ]
+  ],
+  "order": 3829,
+  "parent": "gemdos"
+}
+-->
+
+<template data-part="section">
+<p>pTOS provides GEMDOS file and directory services on its built-in FAT filesystem. With <code>CONF_WITH_XFS=y</code>,
+  GEMDOS can also dispatch to filesystem drivers linked into the kernel using FreeMiNT’s <code>FILESYS</code> and
+<code>DEVDRV</code> source interfaces. Applications use the same GEMDOS calls and drive letters on these mounts.</p>
+
+<h2 id="xfs-builds" class="prm-section-heading ruled">Build configuration and available drivers</h2>
+
+<p><code>CONF_WITH_XFS</code> can be enabled for 68k, ARM and x86-64, on builds with or without an MMU.
+  In custom configurations, replace <code>CONF_WITH_PLUGGABLE_FS</code> with <code>CONF_WITH_XFS</code>.
+  Small ROMs can omit XFS and use the direct FAT path. <code>CONF_WITH_XFS_TEST</code> adds test fixtures for kernel development.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="pTOS filesystem drivers">  <table class="prm-rule-table"> <caption>pTOS filesystem drivers</caption> <thead><tr><th scope="col">Driver</th><th scope="col">Availability</th><th scope="col">GEMDOS behavior</th></tr></thead> <tbody> <tr><th scope="row">FAT</th><td>Built-in on all targets.</td><td>Handles unclaimed block drives. With XFS, the FAT driver uses the common namespace and keeps its native file ownership, media-change and mapping behavior.</td></tr> <tr><th scope="row">virtio-9p</th><td>QEMU <code>virt-arm</code> and <code>virt-m68k</code> with XFS and <code>CONF_WITH_VIRTIO_9P</code>.</td><td>Exposes one host directory as a GEMDOS drive, <code>Q:</code> by default. Lookup is case-insensitive with DOS 8.3 names. Directory scans use <code>Fsfirst</code> and <code>Fsnext</code>.</td></tr> </tbody> </table>  </div>
+
+<h3 id="virtio-9p" class="prm-section-heading">Access a host directory in QEMU</h3>
+
+<p>On a supported virtual board, add a host directory export and a <code>virtio-9p-device</code> to the QEMU command line.
+  Replace <code>/path/to/share</code> with the directory to expose.</p>
+
+<pre class="prm-code"><code>-fsdev local,id=host0,path=/path/to/share,security_model=none \
+-device virtio-9p-device,fsdev=host0,mount_tag=host</code></pre>
+
+<p>Access the directory as <code>Q:\</code> in GEMDOS. To change the letter, set <code>CONF_VIRTIO_9P_DRIVE</code> in the kernel
+  configuration, using 0 for A: through 25 for Z:. The driver binds the first virtio-9p device it finds.</p>
+
+<h2 id="xfs-driver-abi" class="prm-section-heading ruled">Port and register a driver</h2>
+
+<p>Build the driver from source with the target kernel compiler and flags. <code>include/ptos_xfs.h</code> supplies
+  the compatible <code>FILESYS</code>, <code>DEVDRV</code>, <code>fcookie</code>, <code>DIR</code> and <code>FILEPTR</code> declarations.
+  Prebuilt FreeMiNT modules and dynamic driver loading are outside the current interface.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Native XFS driver data models">  <table class="prm-rule-table"> <caption>Native XFS driver data models</caption> <thead><tr><th scope="col">Kernel target</th><th scope="col"><code>int</code></th><th scope="col"><code>long</code></th><th scope="col">Pointer</th><th scope="col">Byte order</th><th scope="col">Callback ABI</th></tr></thead> <tbody> <tr><th scope="row">68k</th><td>32 bits</td><td>32 bits</td><td>32 bits</td><td>Big endian</td><td>GCC stack, including <code>_cdecl</code> in fastcall kernels</td></tr> <tr><th scope="row">ARMv7</th><td>32 bits</td><td>32 bits</td><td>32 bits</td><td>Little endian</td><td>AAPCS</td></tr> <tr><th scope="row">x86-64</th><td>32 bits</td><td>64 bits</td><td>64 bits</td><td>Little endian</td><td>SysV AMD64</td></tr> </tbody> </table>  </div>
+
+<p>x32 programs keep their 32-bit user pointers. Their filesystem callbacks run inside the 64-bit kernel.
+  Driver fields such as <code>fcookie.index</code> and <code>FILEPTR.devinfo</code> use native <code>long</code>.
+  GEMDOS file offsets and sizes retain their 32-bit interface.</p>
+
+<ol> <li>For a FreeMiNT-style initializer, call <code>ptos_xfs_init_driver(entry)</code>. Its <code>kerinfo</code> prefix supplies
+<code>kmalloc</code>, <code>kfree</code> and <code>default_perm</code>. Other service pointers in that prefix are null.</li> <li>Call <code>ptos_xfs_mount_drive(drive, mount, driver, extensions)</code> at boot with a persistent, zero-initialized
+<code>struct ptos_xfs_mount</code> and a <code>FILESYS</code> table. Registration checks the root cookie and rejects a duplicate drive claim.</li> <li>Pass null for no extensions. Otherwise use <code>struct ptos_xfs_extensions</code> from <code>fs/xfs.h</code>, set
+<code>version</code> to <code>PTOS_XFS_EXT_VERSION</code> and <code>size</code> to the structure size, and keep the tables live for the mount’s lifetime.</li> </ol>
+
+<p>A mount supplies <code>root</code>, <code>lookup</code>, <code>getxattr</code> and <code>getdev</code>. Built-in drivers can
+  provide <code>open_native</code> in place of <code>getdev</code>. GEMDOS walks the path through <code>lookup</code> and
+  uses the returned <code>DEVDRV</code> for file I/O. Directory searches use <code>opendir</code>, <code>readdir</code> and
+<code>closedir</code> with the <code>TOS_SEARCH</code> flag.</p>
+
+<p>Kernel allocations use the heap where available. The non-heap implementation uses the BDOS kernel pool with a
+  128-byte payload per allocation. Callbacks return GEMDOS status codes directly and must return through their caller.
+  FreeMiNT sleep/wake, timeout, locking, TTY and buffer-cache services are outside this interface.</p>
+
+<h2 id="xfs-file-semantics" class="prm-section-heading ruled">Open files, searches and file controls</h2>
+
+<p>Ordinary XFS files use one <code>FILEPTR</code> per open description. Duplicated, forced and inherited handles share
+  that description and its file position. The final release calls the driver’s <code>close</code> with <code>links = 0</code>.
+  Owning directory cookies need paired <code>dupcookie</code> and <code>release</code> callbacks. A driver that supports
+  inheriting an active search provides <code>clone_dir</code> and gives the child an independent iterator.</p>
+
+<p>The optional <code>ready</code> callback reports readiness without blocking. Drivers can notify a waiting poll after
+  publishing a change via <code>fpoll_notify()</code>. With no callback, pTOS reports synchronous readiness for supported
+  read and write operations. The virtio-9p driver explicitly declines readiness, so a poll on a 9p file reports <code>POLLERR</code>.
+<a href="/reference/fpoll-time64/">Fpoll_time64</a></p>
+
+<p>On user-address-space builds, an XFS driver can declare file control commands through <code>ioctl_spec</code> and
+  execute them through the sized <code>ioctl</code> callback. The kernel validates caller data and transfers it through
+  kernel-owned buffers. <a href="/historical/en/fcntl/#ptos-xfs-controls">Fcntl file controls</a></p>
+
+<p>The current driver contract covers GEMDOS directory searches, file I/O and drive operations. Dynamic mount teardown,
+  cross-filesystem redirects, link resolution, <code>Dcntl</code> dispatch, the public <code>Dopendir</code>/<code>Dreaddir</code>
+API and FreeMiNT stat64 dispatch remain outside it. File-backed mappings remain available through FAT.</p>
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/filesys.u -->
+<a id="File-systems_2C_20alternative"></a>
+<a id="File-systems"></a>
+<p>The MiNT project of the Canadian <i>Eric Smith</i> made
+possible for the first time the use of alternative file-systems, and
+with that the use of long filenames under TOS. This was achieved
+through the introduction of new GEMDOS functions.
+</p>
+<p>These new functions however do not have to be present only when
+MiNT is installed: MagiC as of Version 3.0 possesses some
+<a href="/historical/en/about-the-gemdos/#MiNT-compatible_20functions">MiNT-compatible functions</a>; also <a href="/historical/en/metados/">MetaDOS</a> drivers with corresponding
+functionality have been spotted. For this reason it is imperative that
+interrogation for the MiNT cookie should be removed from all programs.
+The presence of a GEMDOS function can be recognized by the fact that
+the function does <i>not</i> return the value <a href="/historical/en/gemdos-error-messages/#EINVFN">EINVFN</a>.
+</p>
+<p>To obtain information about the underlying file-system, one
+should use the GEMDOS function <a href="/historical/en/dpathconf/">Dpathconf</a>.
+</p>
+<p><img src="/source/tos.hyp/bilder/gif/filesys.gif" alt="filesys" loading="lazy" width="522" height="308"></p>
+<p>The above illustration shows the limitations of a pure TOS
+file system for the various drives. The column <i>files</i> specifies
+the maximum number of files that may be opened per process (apart from
+process-internal limits). Under <i>links</i> one can see the maximum
+number of links to a file that may exist. <i>path_max</i> shows how
+long complete filenames (including the path) may be on the
+file-system. The column <i>name_max</i> shows the maximum length of a
+filename, and under <i>atomic</i> is specified how many bytes may be
+written per write operation. The column <i>trunc</i> is specially
+important, showing how over-length filenames will be truncated.
+Finally, under <i>case</i> one can tell whether and how filenames
+with mixed capitals and lower case will be supported.
+</p>
+<a id="File-systems_2C_20Rule_20of_20thumb_20for"></a>
+<p><b>The rule of thumb is:</b> Always continue using filenames
+and paths exactly as they were presented by the operating system;
+basically, write filenames in lower case, as even on systems with
+mixed capitals and lower case, filenames in capitals are rather the
+exception!
+</p>
+<p>See also: <a href="/historical/en/magic-s-xfs-concept/">XFS-concept in MagiC</a> &nbsp; <a href="/historical/en/dpathconf/">Dpathconf</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

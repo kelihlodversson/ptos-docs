@@ -1,0 +1,136 @@
+<!--
+{
+  "title": "write_io_longword",
+  "path": "xbios/pci_bios/write_io_longword.ui",
+  "id": "write_io_longword",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/pci-bios/",
+      "label": "PCI-BIOS"
+    },
+    {
+      "href": "/historical/en/bindings-for-write-io-byte/",
+      "label": "Bindings for write_io_byte"
+    },
+    {
+      "href": "/historical/en/bindings-for-write-io-longword/",
+      "label": "Bindings for write_io_longword"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "PCI-BIOS",
+  "description": "»Write IO longword«",
+  "prototype": "int32_t write_io_longword (int32_t handle, uint32_t offset,\nuint32_t val);",
+  "operation": "»Write IO longword«",
+  "function": true,
+  "order": 1075,
+  "parent": "pci-bios",
+  "bindings": {
+    "href": "/historical/en/bindings-for-write-io-longword/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 336,
+      "args": [
+        {
+          "width": "L",
+          "operand": "handle"
+        },
+        {
+          "width": "L",
+          "operand": "offset"
+        },
+        {
+          "width": "L",
+          "operand": "val"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_io_longword.ui -->
+»Write IO longword«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_io_longword.ui -->
+336
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_io_longword.ui -->
+This function writes 32-bit values to a IO region and take care
+of the byte ordering - ie. the data and address are converted as if
+Motorola byte ordering was in use.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>handle</i></td>
+<td> Device handle
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>offset</i></td>
+<td> Address to access (in PCI IO address space)
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>val</i></td>
+<td> Data to write (32 bits)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_io_longword.ui -->
+<a href="/historical/en/pci-bios-error-codes/">PCI-BIOS Error codes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_io_longword.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_io_longword.ui -->
+<a href="/historical/en/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_io_longword.ui -->
+<a href="/historical/en/bindings-for-write-io-longword/">Binding</a> &nbsp; <a href="/historical/en/write-io-byte/">write_io_byte</a> &nbsp; <a href="/historical/en/write-io-word/">write_io_word</a> &nbsp; <a href="/historical/en/read-io-byte/">read_io_byte</a> &nbsp;
+<a href="/historical/en/read-io-word/">read_io_word</a> &nbsp; <a href="/historical/en/read-io-longword/">read_io_longword</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_io_longword.ui -->
+<br>&nbsp;
+<pre>move.l    val,-(sp)     ; Offset 10
+move.l    offset,-(sp)  ; Offset 6
+move.l    handle,-(sp)  ; Offset 2
+move.w    #336,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       14(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

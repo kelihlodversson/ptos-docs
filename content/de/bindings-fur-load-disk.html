@@ -1,0 +1,55 @@
+<!--
+{
+  "title": "Bindings für load_disk",
+  "path": "bios/bsim/load_disk.ui",
+  "id": "Bindings_20f_C3_BCr_20load_disk",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/load-disk/",
+      "label": "load_disk"
+    },
+    {
+      "href": "/historical/de/load-disk/",
+      "label": "load_disk"
+    },
+    {
+      "href": "/historical/de/save-disk/",
+      "label": "save_disk"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "load_disk",
+  "description": "Bindings für load_disk",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 707,
+  "parent": "load-disk"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/load_disk.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    #magic,-(sp)  ; Offset 2, magic:$12345678
+move.w    #$12D,-(sp)   ; Offset 0
+trap      #13           ; <a href="/historical/de/bios/">BIOS</a> aufrufen
+addq.l    #6,sp         ; Stack korrigieren
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap">GFA-Basic:</td>
+<td> Fehler%=Bios(301,L:magic%)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

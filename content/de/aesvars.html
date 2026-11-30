@@ -1,0 +1,67 @@
+<!--
+{
+  "title": "AESVARS",
+  "path": "anhang/typedefs/AESVARS.ui",
+  "id": "AESVARS",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/typdefinitionen/",
+      "label": "Typdefinitionen"
+    },
+    {
+      "href": "/historical/de/typdefinitionen/",
+      "label": "Typdefinitionen"
+    },
+    {
+      "href": "/historical/de/archivheader-arheader/",
+      "label": "Archivheader (ARHEADER)"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Typdefinitionen",
+  "description": "AESVARS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3715,
+  "parent": "typdefinitionen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/typedefs/AESVARS.ui -->
+<pre>typedef struct
+{
+     int32_t magic;                 /* muß $87654321 sein         */
+     void *membot;                  /* Ende der <a href="/historical/de/aes/">AES</a>- Variablen    */
+     void *<a href="/historical/de/aes-bindings/#aes">aes</a>_start;               /* Startadresse               */
+     int32_t magic2;                /* ist 'MAGX' oder 'KAOS'     */
+     int32_t date;                  /* Erstelldatum               */
+     void (*chgres)(int16_t res, int16_t txt);  /* Auflösung ändern    */
+     int32_t (**shel_vector)(void); /* residentes Desktop         */
+     int8_t *<a href="/historical/de/aes-bindings/#aes">aes</a>_bootdrv;           /* von hieraus wurde gebootet */
+     int16_t *<a href="/historical/de/vdi-bindings/#vdi">vdi</a>_device;           /* vom <a href="/historical/de/aes/">AES</a> benutzter Treiber  */
+     void *reservd1;                /* reserviert                 */
+     void *reservd2;                /* reserviert                 */
+     void *reservd3;                /* reserviert                 */
+     int16_t version;               /* Version ($0201 ist V2.1)   */
+     int16_t release;               /* 0=alpha..3=release         */
+} AESVARS;
+</pre>
+<p><b>Hinweis:</b> Diese Variablen sind READ-ONLY!
+</p>
+<p>Die ersten drei Variablen sind auch unter <a href="/historical/de/tos/">TOS</a> vorhanden, und
+können dort über den Betriebssystem-Header ermittelt werden. Die
+Komponente <i><a href="/historical/de/vdi-bindings/#vdi">vdi</a>_device</i> ist ab <a href="/historical/de/magic/">MagiC</a> 2.0 überflüssig, weil man
+die Gerätenummer Multi-<a href="/historical/de/tos/">TOS</a> kompatibel über <a href="/historical/de/appl-getinfo/">appl_getinfo</a> (Opcode 2)
+erhält. Die Routine zum Ändern der Auflösung (<i>chgres</i>)
+erwartet im Register d2 einen optionalen Falcon-Modus (als int16_t).
+</p>
+<p>Querverweis: <a href="/historical/de/cookie-magx/">Cookie von MagiC</a> &nbsp; <a href="/historical/de/aesvars-zeiger-auf-aesvars/#DOMagixAESVars">DOMagixAESVars</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

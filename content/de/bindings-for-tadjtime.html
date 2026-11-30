@@ -1,0 +1,57 @@
+<!--
+{
+  "title": "Bindings for Tadjtime",
+  "path": "gemdos/datetime/tadjtime.ui",
+  "id": "Bindings_20for_20Tadjtime",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/tadjtime/",
+      "label": "Tadjtime"
+    },
+    {
+      "href": "/historical/de/tadjtime/",
+      "label": "Tadjtime"
+    },
+    {
+      "href": "/historical/de/talarm/",
+      "label": "Talarm"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Tadjtime",
+  "description": "Bindings for Tadjtime",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1516,
+  "parent": "tadjtime"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tadjtime.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int <a href="/historical/de/tadjtime/">Tadjtime</a> ( const struct <a href="/historical/de/timeval/">timeval</a> *delta, struct <a href="/historical/de/timeval/">timeval</a>
+*olddelta );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    olddelta,-(sp)   ; Offset 6
+move.l    delta,-(sp)  ; Offset 2
+move.w    #343,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a>
+lea       10(sp),sp    ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

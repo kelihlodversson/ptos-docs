@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "Bindings for Metaioctl",
+  "path": "xbios/laufwerk/metaioct.ui",
+  "id": "Bindings_20for_20Metaioctl",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/metaioctl/",
+      "label": "Metaioctl"
+    },
+    {
+      "href": "/historical/en/metaioctl/",
+      "label": "Metaioctl"
+    },
+    {
+      "href": "/historical/en/metaopen/",
+      "label": "Metaopen"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Metaioctl",
+  "description": "Bindings for Metaioctl",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 964,
+  "parent": "metaioctl"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaioct.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/en/metaioctl/">Metaioctl</a>( int16_t drive, int32_t magic, int16_t
+opcode, void *buffer );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       buffer       ; Offset 10
+move.w    opcode,-(sp) ; Offset  8
+move.l    magic,-(sp)  ; Offset  4
+move.w    drive,-(sp)  ; Offset  2
+move.w    #55,-(sp)    ; Offset  0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $E(sp),sp    ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

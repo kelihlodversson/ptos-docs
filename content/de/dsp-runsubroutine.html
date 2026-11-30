@@ -1,0 +1,111 @@
+<!--
+{
+  "title": "Dsp_RunSubroutine",
+  "path": "xbios/dsp56001/runsubro.ui",
+  "id": "Dsp_RunSubroutine",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-reserve/",
+      "label": "Bindings für Dsp_Reserve"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-runsubroutine/",
+      "label": "Bindings für Dsp_RunSubroutine"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP-Programmierung",
+  "description": "Unterprogramm ausführen",
+  "prototype": "int16_t Dsp_RunSubroutine( int16_t handle );",
+  "operation": "Unterprogramm ausführen",
+  "function": true,
+  "order": 914,
+  "parent": "dsp-programmierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsp-runsubroutine/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 118,
+      "args": [
+        {
+          "width": "W",
+          "operand": "handle"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/runsubro.ui -->
+»DspRunSubroutine« - Unterprogramm ausführen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/runsubro.ui -->
+118
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/runsubro.ui -->
+Die Funktion Dsp_RunSubroutine führt das Unterprogramm mit der
+Kennung <i>handle</i> aus. Die Kennung für ein Unterprogramm findet
+man mittels Dsp_InqSubrAbility oder <a href="/historical/de/dsp-loadsubroutine/">Dsp_LoadSubroutine</a> heraus.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/runsubro.ui -->
+Die Funktion liefert im positiven Fall den Wert 0, und im
+Fehlerfall eine negative Zahl zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/runsubro.ui -->
+Die Funktion ist nur auf Computern mit dem Signalprozessor
+DSP56001 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/runsubro.ui -->
+<a href="/historical/de/dsp-programmierung/">DSP-Programmierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/runsubro.ui -->
+<a href="/historical/de/bindings-fur-dsp-runsubroutine/">Binding</a> &nbsp; <a href="/historical/de/dsp-inqsubrability/">Dsp_InqSubrAbility</a> &nbsp; <a href="/historical/de/dsp-flushsubroutines/">Dsp_FlushSubroutines</a> &nbsp;
+<a href="/historical/de/dsp-loadsubroutine/">Dsp_LoadSubroutine</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/runsubro.ui -->
+<br>&nbsp;
+<pre>move.w    handle,-(sp)  ; Offset 2
+move.w    #118,-(sp)    ; Offset 0
+trap      #14           ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp         ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

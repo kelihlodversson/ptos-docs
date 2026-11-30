@@ -1,0 +1,192 @@
+<!--
+{
+  "title": "Inquiry-Protokoll",
+  "path": "protokol/xacc/xacc_de.ui",
+  "id": "Inquiry-Protokoll",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/extended-xacc/",
+      "label": "Extended XAcc"
+    },
+    {
+      "href": "/historical/de/remote-mailmerge-protokoll/",
+      "label": "Remote-Mailmerge-Protokoll"
+    },
+    {
+      "href": "/historical/de/request-reply-protokoll/",
+      "label": "Request/Reply-Protokoll"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Extended XAcc",
+  "description": "Inquiry-Protokoll",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3682,
+  "parent": "extended-xacc"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xacc/xacc_de.ui -->
+<a id="ACC_GETDSI"></a>
+<a id="ACC_DSINFO"></a>
+<a id="ACC_FILEINFO"></a>
+<p>Im Prinzip läuft das ganze Inquiry-Protokoll in 2 Stufen ab.
+Zuerst werden die Daten der verfügbaren Datenbanken ermittelt, und
+anschließend (zeitlich voneinander völlig unabhängig) werden die
+einzelnen Felder einer ausgewählten Datenbank erfragt.
+</p>
+<p>Also Part 1 (am Beispiel von TA und TW):
+</p>
+<pre>            TA                  |                   TW
+--------------------------------+------------------------------------
+                            ACC_GETDSI
+            &lt;----------------------------------------
+
+                            ACC_DSINFO
+            ----------------------------------------&gt;
+
+                            <a href="/historical/de/message-group-1/#ACC_ACK">ACC_ACK</a>
+            &lt;----------------------------------------
+
+    {
+                            ACC_FILEINFO
+            ----------------------------------------&gt;
+
+                            <a href="/historical/de/message-group-1/#ACC_ACK">ACC_ACK</a>
+            &lt;----------------------------------------
+
+    }   /* &lt;n&gt; mal, wobei &lt;n&gt; bei ACC_DSINFO übertragen wurde */
+</pre>
+<p>Erklärung der einzelnen Protokollelemente:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><b>ACC_GETDSI</b></td>
+<td>
+<br>&nbsp;
+<br>Hiermit wird das Inquiry-Protokoll initiiert. Diese <a href="/historical/de/glossary/#Message">Message</a>
+enthält einen Pointer auf eine Variable des Typs <a href="/historical/de/xacc-h/#Xacc_Dsi_Request">Xacc_Dsi_Request</a>, in
+dem codiert wird, welche Felder welchen Typs gewünscht sind.
+<br>&nbsp;
+<pre>        msg[0]            = ACC_GETDSI (0x510)
+        msg[1]            = application id
+        msg[4] und msg[5] = Pointer auf die gewünschten Feld-Typen
+                            (siehe <a href="/historical/de/xacc-h/">XACC.H</a>)
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>ACC_DSINFO</b></td>
+<td>
+<br>&nbsp;
+<br>Auf ein ACC_GETDSI antwortet die angefragte Applikation mit
+dieser <a href="/historical/de/glossary/#Message">Message</a>. Hierbei wird ein Pointer auf eine Variable des Typs
+<a href="/historical/de/xacc-h/#Xacc_Dsinfo">Xacc_Dsinfo</a>, wenn die Anfrage beantwortet werden kann, oder ein
+NULL-Pointer, wenn die Anfrage nicht beantwortet werden kann, der
+anfragenden Applikation übergeben.
+<br>&nbsp;
+<pre>        msg[0]            = ACC_DSINFO (0x511)
+        msg[4] und msg[5] = Pointer auf <a href="/historical/de/xacc-h/#Xacc_Dsinfo">Xacc_Dsinfo</a> Struktur
+                            (siehe <a href="/historical/de/xacc-h/">XACC.H</a>) oder NULL
+</pre>
+<br>Die anfragende Applikation beantwortet alle Replys seinerseits
+mit einer ACC_ACK= <a href="/historical/de/glossary/#Message">Message</a>: <a href="/historical/de/message-group-1/#ACC_ACK">ACC_ACK</a>:
+<br>&nbsp;
+<pre>        msg[0]            = <a href="/historical/de/message-group-1/#ACC_ACK">ACC_ACK</a>
+        msg[3]            = 1     wenn alles OK ist
+                          = 0     wenn ein Fehler aufgetreten ist
+                                  (Abbruch des Protokolls)
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>ACC_FILEINFO</b></td>
+<td>
+<br>&nbsp;
+<br>Wenn die ACC_DSINFO <a href="/historical/de/glossary/#Message">Message</a> von der anfragenden Applikation
+bestätigt wurde, so wird für jede verfügbare Datei eine
+ACC_FILEINFO-<a href="/historical/de/glossary/#Message">Message</a> mit einem Pointer auf eine Variable des Typs
+<a href="/historical/de/xacc-h/#Xacc_File_Info">Xacc_File_Info</a>, oder ein NULL-Pointer bei einem Fehler, an die
+anfragende Applikation gesendet.
+<br>&nbsp;
+<br>Jede dieser Messages muß, wie oben erwähnt, mit einer <a href="/historical/de/message-group-1/#ACC_ACK">ACC_ACK</a>
+von der anfragenden Applikation bestätigt werden.
+<br>&nbsp;
+<pre>        msg[0]            = ACC_FILEINFO (0x512)
+        msg[4] und msg[5] = Pointer auf <a href="/historical/de/xacc-h/#Xacc_File_Info">Xacc_File_Info</a> Struktur
+                            (siehe <a href="/historical/de/xacc-h/">XACC.H</a>) oder NULL
+</pre>
+
+</td></tr>
+</tbody></table></div>
+
+<a id="ACC_GETFIELDS"></a>
+<a id="ACC_FIELDINFO"></a>
+<p>Wenn dieser erste Teil des Inquiry-Protokolls erfolgreich
+beendet wurde, dann kann die anfragende Applikation dem Anwender die
+Liste der verfügbaren Datenbanken und deren Information 'auf die Nase
+knallen' und ihn eine Auswahl treffen lassen.
+</p>
+<p>Tut der Anwender dies, so läuft der 2. Part des
+Inquiry-Protokolls los (wieder am Beispiel von TA und TW):
+</p>
+<pre>            TA                  |                   TW
+--------------------------------+------------------------------------
+                            ACC_GETFIELDS
+            &lt;----------------------------------------
+
+    {
+                            ACC_FIELDINFO
+            ----------------------------------------&gt;
+
+                            <a href="/historical/de/message-group-1/#ACC_ACK">ACC_ACK</a>
+            &lt;----------------------------------------
+
+    }   /* &lt;n&gt; mal, wobei &lt;n&gt; bei ACC_FILEINFO übertragen wurde */
+</pre>
+<p>Erklärung der einzelnen Protokollelemente:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><b>ACC_GETFIELDS</b></td>
+<td>
+<br>&nbsp;
+<br>Hiermit wird von der anfragenden Applikation eine Datenbank
+ausgewählt (die entsprechende Datenbank-ID hat sie ja bei der
+ACC_FILEINFO <a href="/historical/de/glossary/#Message">Message</a> in der Struktur <a href="/historical/de/xacc-h/#Xacc_File_Info">Xacc_File_Info</a> empfangen) und
+gibt der angefragten Applikation bekannt, daß nun die einzelnen
+Feldinformationen übertragen werden sollen.
+<br>&nbsp;
+<pre>        msg[0]            = ACC_GETFIELDS (0x513)
+        msg[1]            = application id
+        msg[3]            = ID der gewünschte Datenbank
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>ACC_FIELDINFO</b></td>
+<td>
+<br>&nbsp;
+<br>Wenn die ACC_GETFIELDS <a href="/historical/de/glossary/#Message">Message</a> von der anfragenden Applikation
+bestätigt wurde, so wird für jedes Feld eine ACC_FIELDINFO <a href="/historical/de/glossary/#Message">Message</a>
+mit einem Pointer auf eine Variable des Typs <a href="/historical/de/xacc-h/#Xacc_Field_Info">Xacc_Field_Info</a>, oder ein
+NULL-Pointer bei einem Fehler, an die anfragende Applikation gesendet.
+<br>&nbsp;
+<br>Jede dieser Messages muß, wie oben erwähnt, mit einer <a href="/historical/de/message-group-1/#ACC_ACK">ACC_ACK</a>
+von der anfragenden Applikation bestätigt werden.
+<br>&nbsp;
+<pre>        msg[0]            = ACC_FIELDINFO (0x514)
+        msg[4] und msg[5] = Pointer auf <a href="/historical/de/xacc-h/#Xacc_Field_Info">Xacc_Field_Info</a> Struktur
+                            (siehe <a href="/historical/de/xacc-h/">XACC.H</a>) oder NULL
+</pre>
+
+</td></tr>
+</tbody></table></div>
+
+<p>In That's / no| Address wurden im Moment die Feldtypen FT_CHAR,
+FT_DATE und FT_TIME implementiert.
+</p>
+<!-- END_TOS.HYP -->
+</template>

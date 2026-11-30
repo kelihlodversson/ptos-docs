@@ -1,0 +1,109 @@
+<!--
+{
+  "title": "vdxGetGrKeys",
+  "path": "xbios/vidix/vdxgetgrkeys.ui",
+  "id": "vdxGetGrKeys",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/vidix-xbios-erweiterung/",
+      "label": "VIDIX-XBIOS-Erweiterung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vdxgetcapability/",
+      "label": "Bindings für vdxGetCapability"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vdxgetgrkeys/",
+      "label": "Bindings für vdxGetGrKeys"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "VIDIX-XBIOS-Erweiterung",
+  "description": "Get graphic keys.",
+  "prototype": "int32_t vdxGetGrKeys ( vidix_grkey_t *grkey );",
+  "operation": "Get graphic keys.",
+  "function": true,
+  "order": 1361,
+  "parent": "vidix-xbios-erweiterung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-vdxgetgrkeys/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 410,
+      "args": [
+        {
+          "width": "L",
+          "operand": "grkey"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxgetgrkeys.ui -->
+»vdxGetGrKeys« - Get graphic keys.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxgetgrkeys.ui -->
+410 (0x019a)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxgetgrkeys.ui -->
+This interface should be tuned but introduced for overlapped
+playback and video effects (TYPE_FX).
+<br>&nbsp;
+<br><b>Achtung:</b> Diese Funktion ist optional.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxgetgrkeys.ui -->
+Driver should return 0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxgetgrkeys.ui -->
+CT60/CTPCI hardware acceleration board and FireBee.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxgetgrkeys.ui -->
+<a href="/historical/de/vidix-xbios-erweiterung/">VIDIX-XBIOS-Erweiterung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxgetgrkeys.ui -->
+<a href="/historical/de/bindings-fur-vdxgetgrkeys/">Binding</a> &nbsp; <a href="/historical/de/vdxsetgrkeys/">vdxSetGrKeys</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxgetgrkeys.ui -->
+<br>&nbsp;
+<pre>pea       grkey        ; Offset 2
+move.w    #410,-(sp)   ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,166 @@
+<!--
+{
+  "title": "Fwrite",
+  "path": "gemdos/file/fwrite.ui",
+  "id": "Fwrite",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dateifunktionen/",
+      "label": "Dateifunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-for-fsync/",
+      "label": "Bindings for Fsync"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fwrite/",
+      "label": "Bindings für Fwrite"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Dateifunktionen",
+  "description": "auf Datei schreiben.",
+  "prototype": "int32_t Fwrite ( int16_t handle, int32_t count, void *buf );",
+  "operation": "auf Datei schreiben.",
+  "function": true,
+  "order": 1511,
+  "parent": "dateifunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-fwrite/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 64,
+      "args": [
+        {
+          "width": "W",
+          "operand": "handle"
+        },
+        {
+          "width": "L",
+          "operand": "count"
+        },
+        {
+          "width": "L",
+          "operand": "buf"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fwrite.ui -->
+»file write« - auf Datei schreiben.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fwrite.ui -->
+64
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fwrite.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Fwrite schreibt eine Anzahl von Bytes in
+eine Datei. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Dateikennung
+</td></tr>
+
+<tr><td class="historical-nowrap">count</td>
+<td> Anzahl der zu schreibenden Bytes
+</td></tr>
+
+<tr><td class="historical-nowrap">buf</td>
+<td> Anfangsadresse des Puffers
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis zu <a href="/historical/de/magic/">MagiC</a>:</b> Übergibt man als Anzahl der zu
+schreibenden Bytes den Wert 0, und in <i>buf</i> den Wert -1, so wird
+die Datei auf die aktuelle Position des Dateizeigers
+<i>geschrumpft</i>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fwrite.ui -->
+Die Funktion liefert die Anzahl der tatsächlich geschriebenen
+Bytes, oder eine der folgenden Fehlermeldungen:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a> :</td>
+<td> Zugriff verwehrt
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#EBADF">EBADF</a> :</td>
+<td> falsche Dateikennung
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#ELOCKED">ELOCKED</a> :</td>
+<td> Datei-Abschnitt ist markiert
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fwrite.ui -->
+Alle GEMDOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fwrite.ui -->
+<a href="/historical/de/dateifunktionen/">Dateifunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fwrite.ui -->
+<a href="/historical/de/bindings-fur-fwrite/">Binding</a> &nbsp; <a href="/historical/de/fread/">Fread</a> &nbsp; <a href="/historical/de/fcntl/#FIONWRITE">FIONWRITE</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fwrite.ui -->
+<br>&nbsp;
+<pre>pea       buf           ; Offset 8
+move.l    count,-(sp)   ; Offset 4
+move.w    handle,-(sp)  ; Offset 2
+move.w    #64,-(sp)     ; Offset 0
+trap      #1            ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $C(sp),sp     ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fwrite.ui -->
+Fehler%=Gemdos(&H40,W:handle,L:count%,L:buf%)
+<!-- END_TOS.HYP -->
+</template>

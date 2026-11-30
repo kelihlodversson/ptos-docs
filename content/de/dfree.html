@@ -1,0 +1,163 @@
+<!--
+{
+  "title": "Dfree",
+  "path": "gemdos/dir/dfree.ui",
+  "id": "Dfree",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/verzeichnisfunktionen/",
+      "label": "Verzeichnisfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-ddelete/",
+      "label": "Bindings für Ddelete"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dfree/",
+      "label": "Bindings für Dfree"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Verzeichnisfunktionen",
+  "description": "ermittelt die Kapazitätsauslastung eines Laufwerks.",
+  "prototype": "int16_t Dfree ( DISKINFO *buf, int16_t driveno );",
+  "operation": "ermittelt die Kapazitätsauslastung eines\nLaufwerks.",
+  "function": true,
+  "order": 1703,
+  "parent": "verzeichnisfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dfree/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 54,
+      "args": [
+        {
+          "width": "L",
+          "operand": "buf"
+        },
+        {
+          "width": "W",
+          "operand": "driveno"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+»free disk space« - ermittelt die Kapazitätsauslastung eines
+Laufwerks.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+54
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Dfree ermittelt die Kapazität und Belegung
+eines Laufwerks. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">buf</td>
+<td> Adresse des Informations-Puffers
+</td></tr>
+
+<tr><td class="historical-nowrap">driveno</td>
+<td>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> aktuelles Laufwerk
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Laufwerk-A
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Laufwerk-B (usw.)
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> In GEMDOS-Versionen &lt; 0.15 ist diese
+Funktion unglaublich langsam.
+<br>&nbsp;
+<br>Auf das Verzeichnis U:\PROC angewandt, liefert diese Funktion ab
+<a href="/historical/de/magic/">MagiC</a> 3 die minimale, tatsächliche Blocklänge (als Sektoren pro
+Cluster). Zur Zeit wird der Speicher wortweise belegt, d.h. die
+'Sektorgröße' ist 1 int8_t, und die Clustergröße beträgt 2
+Sektoren (also 2 int8_ts).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+Die Funktion liefert bei korrekter Ausführung eine 0, und eine
+negative Zahl, wenn es zu einem Fehler kam.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+Alle GEMDOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+<a href="/historical/de/verzeichnisfunktionen/">Verzeichnisfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+<a href="/historical/de/bindings-fur-dfree/">Binding</a> &nbsp; <a href="/historical/de/fdelete/">Fdelete</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+<br>&nbsp;
+<pre>move.w    driveno,-(sp)  ; Offset 6
+pea       buf            ; Offset 2
+move.w    #54,-(sp)      ; Offset 0
+trap      #1             ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #8,sp          ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+Fehler%=Gemdos(&H36,L:buf%,W:driveno%)
+<!-- END_TOS.HYP -->
+</template>

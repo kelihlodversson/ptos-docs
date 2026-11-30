@@ -1,0 +1,72 @@
+<!--
+{
+  "title": "AESVARS, Zeiger auf AESVARS",
+  "path": "magic/magic.u",
+  "id": "AESVARS_2C_20Zeiger_20auf_20AESVARS",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/magic/",
+      "label": "MagiC"
+    },
+    {
+      "href": "/historical/de/magic/",
+      "label": "MagiC"
+    },
+    {
+      "href": "/historical/de/magx-cookie-status-bits/",
+      "label": "MAGX_COOKIE, status_bits"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC",
+  "description": "AESVARS, Zeiger auf AESVARS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3852,
+  "parent": "magic"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/magic.u -->
+<a id="DOMagixAESVars"></a>
+<pre>/* Der folgende Code ermittelt auf zuverlässige Art und Weise den
+   Zeiger auf die <a href="/historical/de/aesvars/">AESVARS</a>-Struktur von <a href="/historical/de/magic/">MagiC</a>.
+
+   Die Routine ist deshalb besonders wichtig, weil die entsprechende
+   Komponente im MagX-Cookie zur Bootzeit noch keinen gültigen Wert
+   besitzt. */
+
+
+<a href="/historical/de/aesvars/">AESVARS</a>* DOMagixAESVars (VOID)
+{
+    LOCAL WORD have_it = 0;
+    LOCAL <a href="/historical/de/aesvars/">AESVARS</a> *ap = 0;
+
+    if (!have_it)
+    {
+        <a href="/historical/de/osheader/">OSHEADER</a> *O;
+
+        have_it = 1;
+
+        O = (<a href="/historical/de/osheader/">OSHEADER</a> *) <a href="/historical/de/supexec/">Supexec</a> (get_osheader);
+        ap = (<a href="/historical/de/aesvars/">AESVARS</a> *) O-&gt;os_magic;
+
+        if (!get_cookie ('MagX', NULL) ||
+            ap-&gt;magic != 0x87654321L || ap-&gt;magic2 != 'MAGX')
+              ap = 0;
+    }
+
+    return (ap);
+
+} /* DOMagixAESVars */
+</pre>
+<p>Querverweis: <a href="/historical/de/test-auf-magic/">Test auf MagiC</a> &nbsp; <a href="/historical/de/beispiel-code/">get_cookie</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

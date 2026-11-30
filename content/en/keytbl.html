@@ -1,0 +1,147 @@
+<!--
+{
+  "title": "Keytbl",
+  "path": "xbios/tastatur/keytbl.ui",
+  "id": "Keytbl",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/keyboard-functions/",
+      "label": "Keyboard functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-kbrate/",
+      "label": "Bindings for Kbrate"
+    },
+    {
+      "href": "/historical/en/bindings-for-keytbl/",
+      "label": "Bindings for Keytbl"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Keyboard functions",
+  "description": "Define the mapping table for the keyboard scancodes to key-codes.",
+  "prototype": "KEYTAB *Keytbl( void *unshift, void *shift, void *capslock );",
+  "operation": "Define the mapping table for the keyboard\nscancodes to key-codes.",
+  "function": true,
+  "order": 1353,
+  "parent": "keyboard-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-keytbl/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 16,
+      "args": [
+        {
+          "width": "L",
+          "operand": "unshift"
+        },
+        {
+          "width": "L",
+          "operand": "shift"
+        },
+        {
+          "width": "L",
+          "operand": "capslock"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/tastatur/keytbl.ui -->
+»key table« - Define the mapping table for the keyboard
+scancodes to key-codes.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/tastatur/keytbl.ui -->
+16
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/tastatur/keytbl.ui -->
+Keytbl is an XBIOS function with whose aid a new keyboard
+table for the mapping of scancodes to key-codes can be constructed.
+The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">unshift</td>
+<td> Pointer to unshift table, or -1
+</td></tr>
+
+<tr><td class="historical-nowrap">shift</td>
+<td> Pointer to Shift table, or -1
+</td></tr>
+
+<tr><td class="historical-nowrap">capslock</td>
+<td> Pointer to Capslock table, or -1
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> A code is converted by using the scancode of the
+relevant key as an index in an array forming a table (of <a href="/historical/en/ascii-table/">ASCII</a>
+characters). Each of the tables has space for 128 entries, although
+key combinations with higher scancodes exist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/tastatur/keytbl.ui -->
+The function returns a pointer to the <a href="/historical/en/keytab/">KEYTAB</a> structure.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/tastatur/keytbl.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/tastatur/keytbl.ui -->
+<a href="/historical/en/keyboard-functions/">Keyboard functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/tastatur/keytbl.ui -->
+<a href="/historical/en/bindings-for-keytbl/">Binding</a> &nbsp; <a href="/historical/en/bioskeys/">Bioskeys</a> &nbsp; <a href="/historical/en/ascii-table/">ASCII table</a> &nbsp; <a href="/historical/en/the-scancode/">Scancodes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/tastatur/keytbl.ui -->
+<br>&nbsp;
+<pre>pea       capslock     ; Offset 10
+pea       shift        ; Offset  6
+pea       unshift      ; Offset  2
+move.w    #16,-(sp)    ; Offset  0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $E(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

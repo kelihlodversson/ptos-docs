@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "FONT_HDR",
+  "path": "gem/vdi/structures/font_hdr.ui",
+  "id": "FONT_HDR",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/vdi-strukturen/",
+      "label": "VDI-Strukturen"
+    },
+    {
+      "href": "/historical/de/fix31/",
+      "label": "fix31"
+    },
+    {
+      "href": "/historical/de/gcbitmap/",
+      "label": "GCBITMAP"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "VDI-Strukturen",
+  "description": "FONT_HDR",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2534,
+  "parent": "vdi-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/structures/font_hdr.ui -->
+<a id="Bitmap-Fonts_2C_20Header_20bei"></a>
+<p>Die folgende Struktur beschreibt den Datei-Header für einen
+Bitmap Zeichensatz im <i>Digital Research</i> Standardformat. In
+diesem Format wird der Font als breites, monochromes Rasterbild
+organisiert; die Breite des Rasters ist die Summe aller
+Zeichenbreiten, die Rasterhöhe entspricht der Höhe eines einzelnen
+Zeichens. <b>Daraus folgt:</b> Der linke Rand eines Zeichens muss
+<i>nicht</i> unbedingt auf eine Bytegrenze fallen; nur am Ende jeder
+Rasterzeile wird soweit mit Null-Bits aufgefüllt, bis der nächste
+Zeilenbeginn wieder auf eine Wortgrenze fällt.
+</p>
+<pre>typedef struct font_hdr
+{
+   int16_t     font_id;        /* Zeichensatz-Nummer                    */
+   int16_t     point;          /* Größe in Punkten                      */
+   int8_t      name[32];       /* Name des Zeichensatzes                */
+   uint16_t    first_ade;      /* erstes Zeichen im Zeichensatz         */
+   uint16_t    last_ade;       /* letztes Zeichen im Zeichensatz        */
+   uint16_t    top;            /* Abstand: Topline     &lt;-&gt; Baseline     */
+   uint16_t    ascent;         /* Abstand: Ascentline  &lt;-&gt; Baseline     */
+   uint16_t    half;           /* Abstand: Halfline    &lt;-&gt; Baseline     */
+   uint16_t    descent;        /* Abstand: Descentline &lt;-&gt; Baseline     */
+   uint16_t    bottom;         /* Abstand: Bottomline  &lt;-&gt; Baseline     */
+   uint16_t    max_char_width; /* größte Zeichenbreite                  */
+   uint16_t    max_cell_width; /* größte Zeichenzellenbreite            */
+   uint16_t    left_offset;    /* linker Offset für Kursivschrift       */
+   uint16_t    right_offset;   /* rechter Offset für Kursivschrift      */
+   uint16_t    thicken;        /* Verbreiterungsfaktor für Fettschrift  */
+   uint16_t    ul_size;        /* Dicke der Unterstreichung             */
+   uint16_t    lighten;        /* Maske für helle Schrift (0x5555)      */
+   uint16_t    skew;           /* Maske für Kursivschrift (0x5555)      */
+   uint16_t    flags;          /* verschiedene Flags:
+                                  gesetzt falls System-Font
+                                  Bit-1: gesetzt falls Horizontal
+                                         Offset-Table benutzt wird
+                                  Bit-2: gesetzt falls Motorola-Format
+                                  Bit-3: gesetzt falls nicht proport.   */
+   uint8_t    *hor_table;      /* Zeiger auf Horizontal-Offset-Table    */
+   uint16_t    *off_table;     /* Zeiger auf Character-Offset-Table     */
+   uint16_t    *dat_table;     /* Zeiger auf Fontimage                  */
+   uint16_t    form_width;     /* Breite des Zeichensatz-Image          */
+   uint16_t    form_height;    /* Höhe des Zeichensatz-Image            */
+   font_hdr *next_font;        /* Zeiger auf nächsten Font-Header       */
+} FONT_HDR;
+</pre>
+<p><b>Hinweis:</b> Da das GEM ursprünglich auf dem PC
+entwickelt wurde, liegen alle Daten normalerweise im
+<i>Intel-Format</i> vor, so daß auf Maschinen mit
+Motorola-Prozessoren bei allen Wörtern oberes und unteres Byte
+vertauscht werden müssen. <b>Achtung:</b> Um das Motorola/Intel-Flag
+(Bit-2 der Komponente <i>flags</i>) abfragen zu können, muss
+eigentlich schon bekannt sein, in welchem Format der Zeichensatz
+vorliegt. Die Lösung des Problems: Davon ausgehen, dass Bit-10 der
+Flags niemals benutzt sein wird, und testen, ob Bit-2 im 67-ten Byte
+des Headers gesetzt ist (denn dann liegt der Zeichensatz im
+Motorola-Format vor).
+</p>
+<a id="Character-Offset-Table"></a>
+<p><b>Die Character-Offset-Table</b> besitzt Einträge von
+16-Bit-Werten, die den horizontalen Pixeloffset für jedes Zeichen
+innerhalb des Fontrasters angibt. Als <a href="/historical/de/index/">Index</a> muss man also den
+ASCII-Code abzüglich des ASCII-Codes des ersten Zeichens im
+Zeichensatz benutzen (Komponente <i>first_ade</i>). Die Breite eines
+Zeichens ergibt sich aus der Differenz zum Offsetwert des
+nächsthöheren Zeichens; damit diese Formel auch für das letzte
+Zeichen funktioniert, enthält die Tabelle übrigens stets einen
+Eintrag mehr, als Zeichen verfügbar sind.
+</p>
+<a id="Horizontal-Offset-Table"></a>
+<p><b>Die Horizontal-Offset-Table</b> enthält positive oder
+negative Offsetwerte die vor der Ausgabe eines Zeichens auf die
+x-Position addiert werden; sie wird allerdings nur bei wenigen
+Zeichensätzen unterstützt.
+</p>
+<p>Last but not least sei darauf hingewiesen, daß sich eine
+normale Anwendung niemals mit diesem Format befassen muß; lediglich
+für Entwickler von Zeichensatzeditoren oder GDOS-Versionen sind diese
+Informationen wichtig.
+</p>
+<p>Querverweis:
+<br><a href="/historical/de/das-gdos/">GDOS</a> &nbsp; <a href="/historical/de/nvdi/">NVDI</a> &nbsp; <a href="/historical/de/speedogdos/">SpeedoGDOS</a> &nbsp; <a href="/historical/de/details-zu-vektorschriften/">Vektorfonts</a> &nbsp; <a href="/historical/de/vst-alignment/">vst_alignment</a> &nbsp;
+<a href="/historical/de/vst-load-fonts/">vst_load_fonts</a> &nbsp; <a href="/historical/de/vst-unload-fonts/">vst_unload_fonts</a> &nbsp; <a href="/historical/de/vqt-fontheader/">vqt_fontheader</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

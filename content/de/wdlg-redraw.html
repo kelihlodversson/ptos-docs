@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "wdlg_redraw",
+  "path": "gem/aes/wdlg_/wdlg_redraw.ui",
+  "id": "wdlg_redraw",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fensterdialoge/",
+      "label": "Fensterdialoge"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wdlg-open/",
+      "label": "Bindings für wdlg_open"
+    },
+    {
+      "href": "/historical/de/bindings-fur-wdlg-redraw/",
+      "label": "Bindings für wdlg_redraw"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Fensterdialoge",
+  "description": "Objekt in einem Dialog zeichnen.",
+  "prototype": "void wdlg_redraw ( DIALOG *dialog, GRECT *rect, int16_t obj,\nint16_t depth );",
+  "operation": "Objekt in einem Dialog zeichnen.",
+  "function": true,
+  "order": 2741,
+  "parent": "fensterdialoge",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-wdlg-redraw/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+»WindowDialog Redraw« - Objekt in einem Dialog zeichnen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+167
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+Die Funktion zeichnet ein Objekt in einem Dialog, unter
+Beachtung der Rechteckliste des Fensters. Es gilt:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td><i>dialog</i></td>
+  <td>Zeiger auf den Dialog</td>
+</tr>
+<tr>
+  <td><i>rect</i></td>
+  <td>Zeiger auf das begrenzende Rechteck</td>
+</tr>
+<tr>
+  <td><i>obj</i></td>
+  <td>Nummer des Startobjektes</td>
+</tr>
+<tr>
+  <td><i>depth</i></td>
+  <td>Anzahl der zu zeichnenden Ebenen</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Um ein Objekt innerhalb des Dialogs zu
+zeichnen, sollte immer diese Funktion und <i>nicht</i> <a href="/historical/de/objc-draw/">objc_draw</a>
+verwendet werden. Vor Anwendung der Funktion ist wie üblich ein
+Aufruf von <a href="/historical/de/wind-update/">wind_update</a> nötig.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+Das Vorhandensein dieser Funktion kann per <a href="/historical/de/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a> (Opcode 7)
+festgestellt werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+<a href="/historical/de/fensterdialoge/">Fensterdialoge</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+<a href="/historical/de/bindings-fur-wdlg-redraw/">Binding</a> &nbsp; <a href="/historical/de/objc-draw/">objc_draw</a> &nbsp; <a href="/historical/de/nachrichten/#WM_REDRAW">WM_REDRAW</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_redraw.ui -->
+<br>&nbsp;
+<pre>void <a href="/historical/de/wdlg-redraw/">wdlg_redraw</a> ( <a href="/historical/de/dialog/">DIALOG</a> *dialog, <a href="/historical/de/grect/">GRECT</a> *rect, int16_t obj,
+                   int16_t depth )
+{
+   addr_in[0] = dialog;
+   addr_in[1] = rect;
+
+   int_in[0] = obj;
+   int_in[1] = depth;
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a> (167);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

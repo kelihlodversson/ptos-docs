@@ -1,0 +1,86 @@
+<!--
+{
+  "title": "xfs_freeDD",
+  "path": "magic/XFS/xfs_de.ui",
+  "id": "xfs_freeDD",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/der-aufbau-eines-xfs/",
+      "label": "Der Aufbau eines XFS"
+    },
+    {
+      "href": "/historical/de/xfs-fopen/",
+      "label": "xfs_fopen"
+    },
+    {
+      "href": "/historical/de/xfs-garbcoll/",
+      "label": "xfs_garbcoll"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Der Aufbau eines XFS",
+  "description": "gibt einen DD frei.",
+  "prototype": "",
+  "operation": "gibt einen DD frei.",
+  "function": false,
+  "order": 3315,
+  "parent": "der-aufbau-eines-xfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_de.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »xfs_freeDD« - gibt einen DD frei.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameter:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/historical/de/der-verzeichnis-deskriptor-dd/">DD</a> *
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt;</td>
+<td> void
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Beschreibung:</td>
+<td> Der Kernel hat den Referenzzähler eines DD auf 0
+dekrementiert, der DD wird also vom Kernel nicht mehr referenziert.
+Die Funktion wird z.B. aufgerufen, wenn der Kernel nach dem <a href="/historical/de/fopen/">Fopen</a>()
+den Pfad, in dem die geöffnete Datei liegt und der an <a href="/historical/de/xfs-fopen/">xfs_fopen</a>
+übergeben worden war, nicht mehr benötigt. XFSs, die keine garbage
+collection machen, können über diese Funktion ihre DDs freigeben.
+<br>&nbsp;
+<br>Es muss sichergestellt werden, daß die root nie freigegeben
+wird. Entweder baut man hier eine spezielle Abfrage ein, oder
+(eleganter) setzt den Referenzzähler der root bei drv_open bereits
+auf 1.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Gruppe:</td>
+<td> <a href="/historical/de/der-aufbau-eines-xfs/">Aufbau eines XFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Querverweis:</td>
+<td> <a href="/historical/de/das-xfs-konzept-von-magic/">XFS-Konzept in MagiC</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

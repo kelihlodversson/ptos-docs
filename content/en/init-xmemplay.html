@@ -1,0 +1,213 @@
+<!--
+{
+  "title": "init_xmemplay",
+  "path": "xbios/startrac/init_xmp.ui",
+  "id": "init_xmemplay",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/sound-routines/",
+      "label": "Sound routines"
+    },
+    {
+      "href": "/historical/en/bindings-for-init-xmemrec/",
+      "label": "Bindings for init_xmemrec"
+    },
+    {
+      "href": "/historical/en/bindings-for-init-xmemplay/",
+      "label": "Bindings for init_xmemplay"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Sound routines",
+  "description": "Memory playback in half-buffer system",
+  "prototype": "int32_t xbios ( 500, 141, int16_t select, int32_t startadr1,\nint32_t startadr2, int32_t len, int32_t counter, int32_t endcount,\nint16_t fileart, int16_t step, int16_t mode, int16_t midi );",
+  "operation": "Memory playback in half-buffer system",
+  "function": true,
+  "order": 1261,
+  "parent": "sound-routines",
+  "bindings": {
+    "href": "/historical/en/bindings-for-init-xmemplay/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#141"
+        },
+        {
+          "width": "W",
+          "operand": "select"
+        },
+        {
+          "width": "L",
+          "operand": "startadr1"
+        },
+        {
+          "width": "L",
+          "operand": "startadr2"
+        },
+        {
+          "width": "L",
+          "operand": "len"
+        },
+        {
+          "width": "L",
+          "operand": "counter"
+        },
+        {
+          "width": "L",
+          "operand": "endcount"
+        },
+        {
+          "width": "W",
+          "operand": "fileart"
+        },
+        {
+          "width": "W",
+          "operand": "step"
+        },
+        {
+          "width": "W",
+          "operand": "mode"
+        },
+        {
+          "width": "W",
+          "operand": "midi"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmp.ui -->
+»init_xmemplay« - Memory playback in half-buffer system
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmp.ui -->
+500, 141
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmp.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>select</i></td>
+<td> Abspielart
+<br>0 = Playback with 16 bits via FIFO
+<br>1 = Playback with 16 bits via DSP
+<br>2 = 8-channel playback with 16 bits via FIFO
+<br>3 = 16-channel playback with 16 bits via FIFO
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>startadr1</i></td>
+<td> Playback start address buffer 1
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>startadr2</i></td>
+<td> Playback start address buffer 2
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>len</i></td>
+<td> Block length of the buffers
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>counter</i></td>
+<td> Counter start value
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>endcount</i></td>
+<td> Playback length or counter end (in bytes)
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>fileart</i></td>
+<td> 3 = Create WAV file
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>step</i></td>
+<td> Playback speed
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>mode</i></td>
+<td> bit 0 -&gt; Loop
+<br>bit 1 -&gt; Crossplay
+<br>bit 2 -&gt; MIDI
+<br>bit 3 -&gt; Break
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>midi</i></td>
+<td> MIDI note, at which playback is to start, is only specified
+when <i>mode</i> bit 2 is set!
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmp.ui -->
+Address return values
+<br>int32_t 0 Memposition
+<br>int32_t 4 Memflag
+<br>int32_t 8 Break
+<br>int32_t 12 Error (not for select = 1))
+<br>int32_t 16 Peak value (only for select = 0)
+<br>int32_t 24 Counter position
+<br>int32_t 40 Last block
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmp.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmp.ui -->
+<a href="/historical/en/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmp.ui -->
+<a href="/historical/en/bindings-for-init-xmemplay/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmp.ui -->
+<br>&nbsp;
+<pre>move.w    midi,-(sp)       ; Offset 32
+move.w    mode,-(sp)       ; Offset 30
+move.w    step,-(sp)       ; Offset 28
+move.w    fileart,-(sp)    ; Offset 26
+move.l    endcount,-(sp)   ; Offset 22
+move.l    counter,-(sp)    ; Offset 18
+move.l    len,-(sp)        ; Offset 14
+move.l    startadr2,-(sp)  ; Offset 10
+move.l    startadr1,-(sp)  ; Offset 6
+move.w    select,-(sp)     ; Offset 4
+move.w    #141,-(sp)       ; Offset 2
+move.w    #500,-(sp)       ; Offset 0
+trap      #14              ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       34(sp),sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

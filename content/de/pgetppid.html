@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "Pgetppid",
+  "path": "gemdos/prozess/pgetppid.ui",
+  "id": "Pgetppid",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-pgetpid/",
+      "label": "Bindings für Pgetpid"
+    },
+    {
+      "href": "/historical/de/bindings-fur-pgetppid/",
+      "label": "Bindings für Pgetppid"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "Prozess ID für Vater Prozess erfragen.",
+  "prototype": "int16_t Pgetppid ( void );",
+  "operation": "Prozess ID für Vater Prozess erfragen.",
+  "function": true,
+  "order": 1557,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-pgetppid/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 268,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetppid.ui -->
+»Pgetppid« - Prozess ID für Vater Prozess erfragen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetppid.ui -->
+268 (0x010c)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetppid.ui -->
+Die Funktion liefert die PID des Parent-Prozesses, des z.Zt.
+aktiven Prozesses.
+<br>&nbsp;
+<br>In the FreeMiNT kernel, processes are represented as a tree. The
+root of the tree is the kernel itself (PID 0). At boot time, the
+kernel launches another process (which can be 'init' in case of a
+Unix-like setup, or an <a href="/historical/de/aes/">AES</a>, a shell or whatever) specified by the INIT
+or <a href="/historical/de/gem/">GEM</a> keyword in the mint.cnf file. This process will launch other
+processes (daemons, accessories, programs etc) that are its so-called
+children.
+<br>&nbsp;
+<br>Therefore, every process (but the kernel, obviously) is created
+by its so-called parent. The Pgetppid() (get parent's PID) call allows
+to determine the PID of the parent of the calling process. To have a
+good illustration of this, you can use the 'ps' command in your shell.
+You will see that all accessories's parent is the AES, and that the
+daemons are started by the 'init' program.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetppid.ui -->
+Prozess-ID des Parent (positiv). Wenn der aktuelle Prozess
+direkt vom Kernel gestartet wurde, wird 0 zurück geliefert. Ein
+Rückgabewert von -1 signalisiert, daß der Prozess keinen Parent
+besitzt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetppid.ui -->
+Seit der ersten in MultiTOS integrierten MiNT Version 1.04 und
+MagiC ab Version 3.0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetppid.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetppid.ui -->
+<a href="/historical/de/bindings-fur-pgetppid/">Binding</a> &nbsp; <a href="/historical/de/pgetpgrp/">Pgetpgrp</a> &nbsp; <a href="/historical/de/pgetpid/">Pgetpid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetppid.ui -->
+<br>&nbsp;
+<pre>move.w    #268,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

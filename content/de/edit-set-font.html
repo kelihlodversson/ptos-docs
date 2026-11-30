@@ -1,0 +1,158 @@
+<!--
+{
+  "title": "edit_set_font",
+  "path": "gem/aes/edit_/edit_set_font.ui",
+  "id": "edit_set_font",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/editobjekt-funktionen/",
+      "label": "Editobjekt-Funktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-edit-set-dirty/",
+      "label": "Bindings für edit_set_dirty"
+    },
+    {
+      "href": "/historical/de/bindings-fur-edit-set-font/",
+      "label": "Bindings für edit_set_font"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Editobjekt-Funktionen",
+  "description": "ändert den Zeichensatz eines Editobjektes.",
+  "prototype": "void edit_set_font ( OBJECT *tree, int16_t obj, int16_t fontID,\nint16_t fontH, int16_t fontPix, int16_t mono );",
+  "operation": "ändert den Zeichensatz eines\nEditobjektes.",
+  "function": true,
+  "order": 2696,
+  "parent": "editobjekt-funktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-edit-set-font/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+»Edit Object Set Font« - ändert den Zeichensatz eines
+Editobjektes.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+217 (Unterfunktion 3)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">tree</td>
+<td> RSC-Baum des Objekts
+</td></tr>
+
+<tr><td class="historical-nowrap">obj</td>
+<td> Objektnummer
+</td></tr>
+
+<tr><td class="historical-nowrap">fontID</td>
+<td> Zeichensatz-ID
+</td></tr>
+
+<tr><td class="historical-nowrap">fontH</td>
+<td> Zeichenhöhe in "Punkt"
+</td></tr>
+
+<tr><td class="historical-nowrap">fontPix</td>
+<td> 0=Punkt 1=Pixel (ab 3.5.98)
+</td></tr>
+
+<tr><td class="historical-nowrap">mono</td>
+<td> Flag "äquidistant"
+
+</td></tr>
+</tbody></table></div>
+
+<br>Wenn das Editobjekt bereits geöffnet wurde, ist bei Änderung
+des Zeichensatzes i.a. ein Redraw auszulösen.
+<br>&nbsp;
+<br>Das Flag <i>mono</i> wird benötigt, um dem Editobjekt die
+Möglichkeit zu geben, äquidistante Zeichensätze (mono = 1)
+wesentlich schneller zu bearbeiten als proportionale Zeichensätze
+(mono = 0).
+<br>&nbsp;
+<br><i>fontPix</i> steht erst ab Version 8 der SLB zur Verfügung.
+Ältere Versionen nehmen immer fontPix=0 an, d.h. verwenden
+ausschließlich <a href="/historical/de/vst-point/">vst_point</a> zum Einstellen der Zeichenhöhe. Die SLB
+erkennt an contrl[1], ob fontPix übergeben wurde. Wenn nicht, wird 0
+angenommen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+ab <a href="/historical/de/magic/">MagiC</a> 5.20 mittels SharedLibrary
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+<a href="/historical/de/editobjekt-funktionen/">Editobjekt-Funktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+<a href="/historical/de/bindings-fur-edit-set-font/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+<br>&nbsp;
+<pre>void <a href="/historical/de/edit-set-font/">edit_set_font</a> ( <a href="/historical/de/object/">OBJECT</a> *tree, int16_t obj,
+                     int16_t fontID, int16_t fontH,
+                     int16_t fontPix, int16_t mono )
+{
+   int_in[0]  = obj;
+   int_in[1]  = 3;      /* Subcode für Funktion */
+   int_in[2]  = fontID;
+   int_in[3]  = fontH;
+   int_in[4]  = mono;
+   int_in[5]  = fontPix;
+
+   addr_in[0] = tree;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>( 217 );
+
+   return;
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

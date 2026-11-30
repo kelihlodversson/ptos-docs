@@ -1,0 +1,144 @@
+<!--
+{
+  "title": "Metastartaudio",
+  "path": "xbios/laufwerk/metastar.ui",
+  "id": "Metastartaudio",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/drive-functions/",
+      "label": "Drive functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-metasetsongtime/",
+      "label": "Bindings for Metasetsongtime"
+    },
+    {
+      "href": "/historical/en/bindings-for-metastartaudio/",
+      "label": "Bindings for Metastartaudio"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Drive functions",
+  "description": "Start audio playback of one or more songs.",
+  "prototype": "int32_t Metastartaudio( int16_t drive, int16_t flag, uint8_t\n*bytearray);",
+  "operation": "Start audio playback of one or more songs.",
+  "function": true,
+  "order": 973,
+  "parent": "drive-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-metastartaudio/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 59,
+      "args": [
+        {
+          "width": "W",
+          "operand": "drive"
+        },
+        {
+          "width": "W",
+          "operand": "flag"
+        },
+        {
+          "width": "L",
+          "operand": "bytearray"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metastar.ui -->
+»Metastartaudio« - Start audio playback of one or more songs.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metastar.ui -->
+59
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metastar.ui -->
+The function starts audio playback of a specified song or
+songs. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">drive</td>
+<td> Desired drive
+</td></tr>
+
+<tr><td class="historical-nowrap">flag</td>
+<td> Mode
+</td></tr>
+
+<tr><td class="historical-nowrap">bytearray</td>
+<td> Dependent on parameter flag
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> On SCSI devices only one mode exists (flag = 0).
+In that case one passes in <i>bytearray[0]</i> the number of songs to
+be played, and in <i>bytearray[1]</i> the number of the first song.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metastar.ui -->
+The function returns a value of the type int32_t.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metastar.ui -->
+This function is only available when <a href="/historical/en/metados/">MetaDOS</a> has been installed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metastar.ui -->
+<a href="/historical/en/drive-functions/">Drive functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metastar.ui -->
+<a href="/historical/en/bindings-for-metastartaudio/">Binding</a> &nbsp; <a href="/historical/en/metasetsongtime/">Metasetsongtime</a> &nbsp; <a href="/historical/en/metastopaudio/">Metastopaudio</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metastar.ui -->
+<br>&nbsp;
+<pre>pea       bytearray    ; Offset 6
+move.w    flag,-(sp)   ; Offset 4
+move.w    drive,-(sp)  ; Offset 2
+move.w    #59,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/en/drive-functions/">Drive functions</a>
+lea       $A(sp),sp    ; Call <a href="/historical/en/xbios/">XBIOS</a>
+</pre>
+<!-- END_TOS.HYP -->
+</template>

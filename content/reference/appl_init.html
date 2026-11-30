@@ -1,0 +1,194 @@
+<!--
+{
+  "name": "appl_init",
+  "subsystem": "AES",
+  "title": "Application initialization",
+  "operation": "Registers the application under AES.",
+  "path": "gem/aes/appl_/appl_init.ui",
+  "syntax": "int16_t appl_init ( void );\nint16_t appl_init ( X_BUF_V2 *xbuf );",
+  "opcode": "10",
+  "group": "Application library",
+  "availabilityText": "All AES versions.",
+  "related": [
+    {
+      "label": "Binding",
+      "href": "#calling-convention"
+    },
+    {
+      "label": "appl_find",
+      "href": "/historical/en/appl-find/"
+    },
+    {
+      "label": "appl_search",
+      "href": "/historical/en/appl-search/"
+    },
+    {
+      "label": "appl_exit",
+      "href": "/historical/en/appl-exit/"
+    },
+    {
+      "label": "CUIS",
+      "href": "/subsystems/cuis/"
+    },
+    {
+      "label": "ELF program and accessory startup",
+      "href": "/os-variants/ptos/elf-entry/#startup-role"
+    }
+  ],
+  "translation": "verified",
+  "params": [
+    [
+      "void",
+      "The standard GEMlib call takes no arguments. The historical X_BUF_V2 form is a FreeGEM extension."
+    ]
+  ],
+  "targets": {
+    "68k": {
+      "status": "implemented",
+      "scope": "Single-address-space pTOS with CONF_WITH_AES",
+      "detail": "The GEM binding supplies an AES parameter block. The control array begins with 10, and int_out[0] receives the application ID. Builds with CONF_WITH_USER_ASPACE or CONF_WITH_PROCESS_ASPACES exclude kernel AES. Native libaes ports to those configurations are architecture follow-ups. Enter TRAP #2 with D0 = 0xC8 and D1 pointing to AESPB.",
+      "registers": [
+        [
+          "D0",
+          "GEM AES selector 0xC8"
+        ],
+        [
+          "D1",
+          "32-bit AESPB pointer"
+        ],
+        [
+          "int_out[0]",
+          "Application ID or failure"
+        ]
+      ]
+    },
+    "arm": {
+      "status": "implemented",
+      "scope": "Single-address-space pTOS with CONF_WITH_AES",
+      "detail": "The GEM binding supplies an AES parameter block. The control array begins with 10, and int_out[0] receives the application ID. Builds with CONF_WITH_USER_ASPACE or CONF_WITH_PROCESS_ASPACES exclude kernel AES. Native libaes ports to those configurations are architecture follow-ups. The traditional ARM binding uses SVC #2.",
+      "registers": [
+        [
+          "R0",
+          "AES selector 0xC8"
+        ],
+        [
+          "R1",
+          "AESPB pointer"
+        ],
+        [
+          "int_out[0]",
+          "Application ID or failure"
+        ]
+      ]
+    },
+    "x32": {
+      "status": "experimental",
+      "scope": "Native x32 GEMlib and CONF_WITH_LIBAES",
+      "detail": "GEMlib appl_init() calls the userspace libaes mt_appl_init(AESGLOBAL *). libaes manages caller-owned initialization state and invokes kernel services through the CUIS syscall ABI. It classifies the client as APP_APPLICATION or APP_ACCESSORY from the runtime startup role. The returned application ID identifies the GUI client. It is distinct from the PROCESS identity, MiNT PID and CUIS session handle. Ring-3 generic GEM class 2 is unsupported."
+    }
+  },
+  "sources": [
+    [
+      "ptos",
+      "aes/Kconfig",
+      "Kernel AES and experimental libaes configuration"
+    ],
+    [
+      "ptos",
+      "doc/libaes-compatibility.md",
+      "Supported library and architecture configurations"
+    ],
+    [
+      "ptos",
+      "desk/gembind.c",
+      "Legacy GEM binding"
+    ],
+    [
+      "ptos",
+      "bios/arch/arm/vectorsasm.S",
+      "ARM AES/VDI trap dispatcher"
+    ],
+    [
+      "ptos",
+      "bios/arch/x86_64/trap.c",
+      "Ring-3 class 2 rejection"
+    ],
+    [
+      "gemlib",
+      "ptos/a_appl_init.c",
+      "Public appl_init wrapper"
+    ],
+    [
+      "ptos",
+      "lib/aes/application.c",
+      "Userspace mt_appl_init implementation"
+    ],
+    [
+      "ptos",
+      "tests/cuis/application.c",
+      "Runtime role and AES classification regression"
+    ],
+    [
+      "ptos",
+      "tests/x32_desktop/cuis_client.c",
+      "Native desktop client regression"
+    ]
+  ],
+  "paraTos": "ParaTOS appl_init coverage is unverified in this edition."
+}
+-->
+
+<template data-part="description">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+<p>The call appl_init registers the program with the AES, and initializes the internal parameter passing fields. It should be the first function called by any application that wants to use GEM calls. As first prototyped, the function accepted no parameters; however all 'C' compilers use this call to set up internal information as well as to update the application's global array.</p><p>The extra parameter to an X_BUF_V2 is an extension in the FreeGEM AES. If addr_in[0] is set to 1 and an initialized X_BUF_V2 structure is passed in, then on return its <em>arch</em> member will be 0 for DRI GEM or ViewMAX, and 16 or 32 for FreeGEM.</p><p><strong>Note:</strong> The version number of the AES can be inquired after this call via the global field (global[0]).</p><span id="auto-folder-start-from-the"></span><p>To test whether a program has been started from the AUTO folder, the following procedure is suggested:</p><ul class="udo-list"><li><p>Write the value 0 in global[0]</p></li><li><p>Call function appl_init</p></li><li><p>Inspect global field (global[0]): If there is still a zero there, then the AES is not yet ready for operation and the program was started from the AUTO folder.</p></li></ul><p>Although this procedure is not documented officially, it is used by the mouse accelerator MACCEL by Atari in this way.</p><p>KAOS-GEM 1.4.2 returns 'KA' in int_in[0] and 'OS' in int_in[1].</p>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="returns">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+<p>The function returns the ID of the application. In case of an error the value -1 is returned.</p>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="availability">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+<p>All AES versions.</p>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="legacyBinding">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+<pre class="prm-code"><code>EXTERN AESPB c;
+
+int16_t appl_init (void)
+{
+   c.cb_pcontrol = control;
+   c.cb_pglobal  = global;
+   c.cb_pintin   = int_in;
+   c.cb_pintout  = int_out;
+   c.cb_padrin   = addr_in;
+   c.cb_padrout  = addr_out;
+
+   control[4] = 0;
+   crys_if (10);
+
+   return (int_out[0]);
+}
+</code></pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="arrays">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
+<div class="table-scroll"><table class="prm-rule-table"><thead><tr><th scope="col">Address</th><th scope="col">Element</th><th scope="col">Contents</th></tr></thead><tbody><tr><td>control</td><td>control[0]</td><td>10    # Function opcode</td></tr><tr><td>control+2</td><td>control[1]</td><td>0     # Entry in int_in</td></tr><tr><td>control+4</td><td>control[2]</td><td>1     # Entry in int_out</td></tr><tr><td>control+6</td><td>control[3]</td><td>0     # Entry in addr_in</td></tr><tr><td>control+8</td><td>control[4]</td><td>0     # Entry in addr_out</td></tr><tr><td>int_out</td><td>int_out[0]</td><td>Return value</td></tr></tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="availability-note">
+<p>ARM and 68k builds with per-process address spaces lack kernel AES at this revision. Native libaes ports for those configurations are <strong>planned</strong> follow-ups.</p>
+</template>
+
+<template data-part="x32-note">
+<p><a href="/subsystems/cuis/#calling-convention">CUIS calling conventions</a> describe
+          the syscall ABI that userspace <code>libaes.so</code> uses to invoke the kernel.</p>
+</template>

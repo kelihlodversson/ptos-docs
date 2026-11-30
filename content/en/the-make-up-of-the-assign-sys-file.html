@@ -1,0 +1,114 @@
+<!--
+{
+  "title": "The make-up of the ASSIGN.SYS file",
+  "path": "gem/vdi/assign_sys.ui",
+  "id": "The_20make-up_20of_20the_20ASSIGN.SYS_20file",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/vdi-fundamentals/",
+      "label": "VDI fundamentals"
+    },
+    {
+      "href": "/historical/en/about-the-gdos/",
+      "label": "About the GDOS"
+    },
+    {
+      "href": "/historical/en/gdos-drivers/",
+      "label": "GDOS drivers"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "VDI fundamentals",
+  "description": "The make-up of the ASSIGN.SYS file",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1849,
+  "parent": "vdi-fundamentals"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/assign_sys.ui -->
+<p>The declaration of fonts and drivers in the ASSIGN.SYS file is
+made according to the following scheme:
+</p>
+<pre>&lt;Device number&gt; &lt;Option&gt; &lt;Name of the driver&gt; &lt;Comment&gt;
+</pre>
+<p><u>Example:</u>
+</p>
+<pre>; ASSIGN.SYS file
+path = C:\gemsys
+
+01p screen.sys    ; Screen driver (ROM)
+monaco10.fnt      ; Font (10 point)
+monaco12.fnt      ; Font (12 point)
+monaco18.fnt      ; Font (18 point)
+monaco24.fnt      ; Font (24 point)
+
+21r laserjet.sys  ; HP Laserjet   (resident)
+22r necp.sys      ; NEC Pinwriter (resident)
+
+31 meta.sys       ; <a href="/historical/en/metafile-drivers/">Metafile drivers</a>
+81 t_office.sys   ; Tele-Office
+</pre>
+<p>The variable <i>path</i> sets the directory in which drivers
+and fonts will be looked for by GDOS. Comments are always preceded by
+a semi- colon.
+</p>
+<p>Under <i>Option</i> one can add a flag for each driver that
+specifies some further particulars; the following apply:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Option</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">'p'</td>
+<td> If <a href="/historical/en/nvdi/">NVDI</a> is active, then the matching <a href="/historical/en/nvdi/">NVDI</a> screen driver is
+loaded automatically; otherwise the driver of the Atari VDI that is
+present in ROM will be used
+</td></tr>
+
+<tr><td class="historical-nowrap">'r'</td>
+<td> The driver will be loaded on booting the system, and remains
+permanently in memory
+</td></tr>
+
+<tr><td class="historical-nowrap">'r '</td>
+<td> The specified <i>font</i> will be loaded on booting the
+system, and remains resident in memory
+</td></tr>
+
+<tr><td class="historical-nowrap">'s '</td>
+<td> Incorporates the specified <i>font</i> as the system font.
+<br><b>Note:</b> In this way the real system fonts may be replaced;
+the new font must have the same size and number of characters as the
+old font.
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Warning:</b> If there is <i>no</i> letter after a device
+identifier, then the driver will be loaded on demand, and later
+removed from the system again. Only bitmap (pixel) fonts but
+<i>no</i> vector fonts can be declared in the ASSIGN.SYS file.
+</p>
+<a id="ASSIGN.SYS_20file_20as_20of_20GEM_2F3"></a>
+<p>Incidentally, as of PC-GEM/3 the file ASSIGN.SYS no longer
+exists. There the drivers of the devices as well as fonts that are to
+be <a href="/historical/en/installed/">installed</a> are simply copied to the folder \GEMAPPS\GEMSYS or to the
+folder \GEMAPPS\FONTS.
+</p>
+<p>See also: <a href="/historical/en/gdos-drivers/">GDOS drivers</a> &nbsp; <a href="/historical/en/vdi-fundamentals/">VDI fundamentals</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,125 @@
+<!--
+{
+  "title": "Pumask",
+  "path": "gemdos/prozess/pumask.ui",
+  "id": "Pumask",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-functions/",
+      "label": "Process functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-ptrace/",
+      "label": "Bindings for Ptrace"
+    },
+    {
+      "href": "/historical/en/bindings-for-pumask/",
+      "label": "Bindings for Pumask"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Process functions",
+  "description": "Set initial creation mask for files and directories.",
+  "prototype": "int16_t Pumask ( int16_t mode );",
+  "operation": "Set initial creation mask for files and\ndirectories.",
+  "function": true,
+  "order": 1623,
+  "parent": "process-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pumask/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 307,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pumask.ui -->
+»Pumask« - Set initial creation mask for files and
+directories.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pumask.ui -->
+307
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pumask.ui -->
+The function Pumask alters the file/directory creation mask of
+the current process to <i>mode</i>, which is a WORD bitmask of
+various access permission flags as defined in <a href="/historical/en/fchmod/">Fchmod</a>. The new value of
+the mask is inherited by child processes.
+<br>&nbsp;
+<br>When a new file or a new directory is created (with <a href="/historical/en/fcreate/">Fcreate</a> or
+<a href="/historical/en/dcreate/">Dcreate</a> respectively), the access rights are normally set so that full
+access is permitted. (Exception: New files are normally not
+executable.)
+<br>&nbsp;
+<br>With the aid of Pumask one can specify which access rights
+during creation of a file are not (!) to be permitted.
+<br>&nbsp;
+<br>Explicit <a href="/historical/en/fchmod/">Fchmod</a> calls are not affected by Pumask.
+<br>&nbsp;
+<br><b>Warning:</b> In <a href="/historical/en/magic/">MagiC</a> however the mask is not evaluated by
+any internal XFS of MagiC, and finds use exclusively in UNIX-like
+file-systems.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pumask.ui -->
+The function returns the value of the old creation mask.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pumask.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.92
+exists, and <a href="/historical/en/magic/">MagiC</a> as of Version 5.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pumask.ui -->
+<a href="/historical/en/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pumask.ui -->
+<a href="/historical/en/bindings-for-pumask/">Binding</a> &nbsp; <a href="/historical/en/dcreate/">Dcreate</a> &nbsp; <a href="/historical/en/fchmod/">Fchmod</a> &nbsp; <a href="/historical/en/fcreate/">Fcreate</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pumask.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)   ; Offset 2
+move.w    #307,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

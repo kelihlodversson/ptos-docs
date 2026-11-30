@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "xfs_sfirst",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "xfs_sfirst",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/the-make-up-of-an-xfs/",
+      "label": "The make-up of an XFS"
+    },
+    {
+      "href": "/historical/en/xfs-rlabel/",
+      "label": "xfs_rlabel"
+    },
+    {
+      "href": "/historical/en/xfs-snext/",
+      "label": "xfs_snext"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The make-up of an XFS",
+  "description": "Search for first matching file.",
+  "prototype": "",
+  "operation": "Search for first matching file.",
+  "function": false,
+  "order": 3325,
+  "parent": "the-make-up-of-an-xfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »xfs_sfirst« - Search for first matching file.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/historical/en/the-directory-descriptor-dd/">DD</a> * srchdir
+</td></tr>
+
+<tr><td class="historical-nowrap">a1 =</td>
+<td> char *name (ohne Pfad)
+</td></tr>
+
+<tr><td class="historical-nowrap">d0 =</td>
+<td> <a href="/historical/en/dta/">DTA</a> *
+</td></tr>
+
+<tr><td class="historical-nowrap">d1 =</td>
+<td> int attrib
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; d0 =</td>
+<td> long errcode
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; a0 =</td>
+<td> SYMLINK * (or Symlink if appropriate)
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> xfs_sfirst is required for <a href="/historical/en/fsfirst/">Fsfirst</a>. MiNT uses instead of this
+function a combination of <a href="/historical/en/dreaddir/">Dreaddir</a> and <a href="/historical/en/fxattr/">Fxattr</a>, which however makes
+very many calls of the <a href="/historical/en/magic-s-xfs-concept/">XFS</a> driver necessary. The reserved area of
+the DTA can be used freely by the XFS; if this is too small, one
+has to proceed with similar heuristic methods to MiNT, i.e. pointers
+must be entered in the DTA that point to fixed descriptors.
+<br>&nbsp;
+<br>These descriptors however can be released again only with
+heuristic methods, because one never knows whether another <a href="/historical/en/fsnext/">Fsnext</a> is
+coming or not. The kernel already gets the complete path with
+<a href="/historical/en/xfs-path2dd/">xfs_path2DD</a>, so that only the pure pathname is passed in a1. As with
+all DOS calls that process a path, the XFS must ensure that the <a href="/historical/en/the-directory-descriptor-dd/">DD</a>
+is protected for the duration of the processing. This is particularly
+critical if the filesystem is reentrant.
+<br>&nbsp;
+<br>If a file searched for is a symbolic link, then one has to pass
+ELINK as error-code in d0 and the pointer to the link in a0. The
+kernel then simply calls Fxattr} to fill the DTA. If a disk media
+change has occurred, then <a href="/historical/en/bios-error-messages/#E_CHNG">E_CHNG</a> is to be returned; the kernel then
+automatically repeats the function. This also applies for all other
+functions.
+<br>&nbsp;
+<br>In every case <a href="/historical/en/xfs-dta-drive/">xfs_dta_drive</a> has to be initialized correctly,
+e.g. with:
+<br>dta.dta_drive = srchdir-&gt;<a href="/historical/en/dd-dmd/">dd_dmd</a>-&gt;<a href="/historical/en/d-drive/">d_drive</a>. If E_OK or ELINK
+is returned without <a href="/historical/en/xfs-dta-drive/">xfs_dta_drive</a> being initialized, then the result
+is indeterminate.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/historical/en/the-make-up-of-an-xfs/">Make-up of an XFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/historical/en/magic-s-xfs-concept/">MagiC's XFS-concept</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

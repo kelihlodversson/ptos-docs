@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "DOSTIME",
+  "path": "gemdos/structures/DOSTIME.ui",
+  "id": "DOSTIME",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/gemdos-structures/",
+      "label": "GEMDOS structures"
+    },
+    {
+      "href": "/historical/en/diskinfo/",
+      "label": "DISKINFO"
+    },
+    {
+      "href": "/historical/en/dosvars/",
+      "label": "DOSVARS"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "GEMDOS structures",
+  "description": "DOSTIME",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1795,
+  "parent": "gemdos-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/structures/DOSTIME.ui -->
+<pre>typedef struct
+{
+   uint16_t     time;  /* Time like <a href="/historical/en/tgettime/">Tgettime</a> */
+   uint16_t     date;  /* Date like <a href="/historical/en/tgetdate/">Tgetdate</a> */
+} DOSTIME;
+</pre>
+<p>The structure of both integer values is arranged as follows:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit</td>
+<td> Time
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0-4</td>
+<td> Seconds in units of two (0-29)
+</td></tr>
+
+<tr><td class="historical-nowrap">5-10</td>
+<td> Minutes (0-59)
+</td></tr>
+
+<tr><td class="historical-nowrap">11-15</td>
+<td> Hours (0-23)
+
+</td></tr>
+</tbody></table></div>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit</td>
+<td> Date
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0-4</td>
+<td> Day of month (1-31)
+</td></tr>
+
+<tr><td class="historical-nowrap">5-8</td>
+<td> Month (1-12)
+</td></tr>
+
+<tr><td class="historical-nowrap">9-15</td>
+<td> Year (0-119, 0=1980)
+
+</td></tr>
+</tbody></table></div>
+
+<p>See also: <a href="/historical/en/fdatime/">Fdatime</a> &nbsp; <a href="/historical/en/gemdos/">GEMDOS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,70 @@
+<!--
+{
+  "title": "appl_xgetinfo",
+  "path": "gem/aes/appl_/appl_getinfo.ui",
+  "id": "appl_xgetinfo",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/appl-getinfo/",
+      "label": "appl_getinfo"
+    },
+    {
+      "href": "/historical/de/bindings-fur-appl-getinfo/",
+      "label": "Bindings für appl_getinfo"
+    },
+    {
+      "href": "/historical/de/appl-getinfo-str/",
+      "label": "appl_getinfo_str"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "appl_getinfo",
+  "description": "appl_xgetinfo",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2572,
+  "parent": "appl-getinfo"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_getinfo.ui -->
+<a id="appl_getinfo_2C_20Existenz_20von"></a>
+<pre>/* Der folgende Code testet, ob <a href="/historical/de/appl-getinfo/">appl_getinfo</a> in der aktuellen
+   Systemumgebung zur Verfuegung steht, und ruft im positiven
+   Fall die besagte Funktion auf.
+
+   Es bietet sich an, statt <a href="/historical/de/appl-getinfo/">appl_getinfo</a> nur appl_xgetinfo
+   in eigenen Programmen zu verwenden. */
+
+
+GLOBAL int16_t appl_xgetinfo ( int16_t type, int16_t *out1, int16_t *out2,
+                            int16_t *out3, int16_t *out4 )
+{
+
+   BOOLEAN has_agi = FALSE;
+
+   has_agi = ((_GemParBlk.global[0] == 0x399 &amp;&amp; (is_<a href="/historical/de/magic/">MagiC</a>() &gt;= 0x0200))
+             || (_GemParBlk.global[0] &gt;= 0x400)
+             || (<a href="/historical/de/appl-find/">appl_find</a> ("?AGI") == 0));
+
+   if (has_agi)
+      return (<a href="/historical/de/appl-getinfo/">appl_getinfo</a> (type, out1, out2, out3, out4));
+   else
+      return (0);
+} /* appl_xgetinfo */
+</pre>
+<p>Die Abfrage is_<a href="/historical/de/magic/">MagiC</a> ist eine Funktion, welche den MagiC-Cookie
+auswertet und die Versionsnummer zurückliefert. Dies ist notwendig da
+bereits MagiC 2 die Funktion appl_getinfo kennt, allerdings noch nicht die
+Abfrage per "?AGI" erlaubt.
+</p>
+<p>Querverweis: <a href="/historical/de/applikationsfunktionen/">Applikationen</a> &nbsp; <a href="/historical/de/gem/">GEM</a> &nbsp; <a href="/historical/de/style-guidelines/">Style-Guidelines</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

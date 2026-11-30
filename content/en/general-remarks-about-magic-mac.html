@@ -1,0 +1,91 @@
+<!--
+{
+  "title": "General remarks about MagiC Mac",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "General_20remarks_20about_20MagiC_20Mac",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/magic-mac-specifics/",
+      "label": "MagiC Mac specifics"
+    },
+    {
+      "href": "/historical/en/magic-mac-specifics/",
+      "label": "MagiC Mac specifics"
+    },
+    {
+      "href": "/historical/en/magic-mac-and-power-macs/",
+      "label": "MagiC Mac and Power-Macs"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC Mac specifics",
+  "description": "General remarks about MagiC Mac",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3447,
+  "parent": "magic-mac-specifics"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>The core of the 'emulation' of the Atari environment on the
+Macintosh lies in the reprogramming of the PMMU. Both Atari as well as
+Macintosh programs assume that they will find certain variables (the
+so-called <a href="/historical/en/the-system-variables/">system variables</a>) in the lowest 2 kB of the address space. However,
+when an Atari program is running it expects other values there than,
+say, the Mac operating system. The so-called kernel of MagiC Mac
+makes sure that - depending on whether a Mac or an Atari routine is
+running at the time - suitable system variables are present in that
+lower address space. This is done with appropriate programming of the
+PMMU, a coprocessor for memory management.
+</p>
+<p><b>So there are two MMU modes:</b> The Mac- and the Atari-mode.
+By means of two routines one can switch back and forth between them.
+Starting from taking the Mac-mode as the normal mode, the following
+changes occur when switching to the Atari-mode:
+</p>
+<ul>
+<li><p> A memory block that was allocated somewhere on the Macintosh
+heap is inserted from address $0 into the Atari address space. This
+block is between 4 and 32 kB long and is guaranteed to hold only the
+exception vector table and the documented <a href="/historical/en/the-system-variables/">system variables</a>.
+<br>&nbsp;
+</p></li>
+<li><p> Address space from $00FF8000 to $00FFFFFF (and correspondingly
+$FFFF8000 to $FFFFFFFF) is blanked out. On the Atari this is the I/O
+address space, which is not normally available on the Macintosh (which
+at most has RAM there).
+<br>&nbsp;
+<br>So that programs do not erroneously address this space as RAM,
+if the Macintosh has some there, this blanking out leads to a bus
+error at each access. It is however possible that special
+Atari-compatible hardware has been <a href="/historical/en/installed/">installed</a> in the Macintosh,
+whereupon this hardware then blends in this address space at the
+relevant positions. <b>This means:</b> A program that recognizes that
+it is running under MagiC on the Mac should <i>not</i> automatically
+assume that no Atari hardware is present in the I/O area, but should
+continue to check with a test access (by diversion of the bus error
+vector) whether access to the module is possible.
+<br>&nbsp;
+</p></li>
+<li><p> RAM that belongs neither to the TPA of MagiC, nor to the
+MagiC OS or the kernel data and routines is not present in the Atari
+address space, i.e. accesses outside the area specially reserved for
+Atari programs lead to a bus error. This protects other Macintosh
+applications better from faulty Atari programs. This protection
+however works <i>only</i> with 68k machines, <i>not</i> with
+PowerPCs!
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>See also: <a href="/historical/en/program-launch-and-tpa/">Program launch and TPA</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Slbclose",
+  "path": "gemdos/system/slbclose.ui",
+  "id": "Slbclose",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/system-functions/",
+      "label": "System functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-shutdown/",
+      "label": "Bindings for Shutdown"
+    },
+    {
+      "href": "/historical/en/bindings-for-slbclose/",
+      "label": "Bindings for Slbclose"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "System functions",
+  "description": "Close a shared library",
+  "prototype": "int32_t Slbclose( SHARED_LIB *sl );",
+  "operation": "Close a shared library",
+  "function": true,
+  "order": 1670,
+  "parent": "system-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-slbclose/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 23,
+      "args": [
+        {
+          "width": "L",
+          "operand": "sl"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/slbclose.ui -->
+»Slbclose« - Close a <a href="/historical/en/shared-libraries/">shared library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/slbclose.ui -->
+23 (0x017)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/slbclose.ui -->
+The function Slbclose closes a shared library.
+<br>&nbsp;
+<br>The parameter <i>sl</i> is the descriptor that is obtained with
+<a href="/historical/en/slbopen/">Slbopen</a>.
+<br>&nbsp;
+<br>Since <a href="/historical/en/magic/">MagiC</a> 6: Is <i>sl</i>=-1, then <b>all</b> shared library
+will be closed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/slbclose.ui -->
+<a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a> = All OK else a negative GEMDOS error-number.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/slbclose.ui -->
+As of MagiC 5.20 and FreeMiNT 1.15.4.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/slbclose.ui -->
+<a href="/historical/en/system-functions/">System functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/slbclose.ui -->
+<a href="/historical/en/bindings-for-slbclose/">Binding</a> &nbsp; <a href="/historical/en/slbopen/">Slbopen</a> &nbsp; <a href="/historical/en/shared-libraries/">Shared libraries</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/slbclose.ui -->
+<br>&nbsp;
+<pre>pea       sl           ; Offset 2
+move.w    #23,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,111 @@
+<!--
+{
+  "title": "Scrdmp",
+  "path": "xbios/drucker/scrdmp.ui",
+  "id": "Scrdmp",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/printer-functions/",
+      "label": "Printer functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-prtblk/",
+      "label": "Bindings for Prtblk"
+    },
+    {
+      "href": "/historical/en/bindings-for-scrdmp/",
+      "label": "Bindings for Scrdmp"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Printer functions",
+  "description": "Print out the screen contents.",
+  "prototype": "void Scrdmp( void );",
+  "operation": "Print out the screen contents.",
+  "function": true,
+  "order": 854,
+  "parent": "printer-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-scrdmp/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 20,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/scrdmp.ui -->
+»Screen dump« - Print out the screen contents.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/scrdmp.ui -->
+20
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/scrdmp.ui -->
+The XBIOS routine Scrdmp prints out the contents of the screen
+as hardcopy.
+<br>&nbsp;
+<br>The print process can be terminated with the key combination
+Alternate/Help.
+<br>&nbsp;
+<br><b>Note:</b> The function jumps via the <a href="/historical/en/the-system-variables/#scr_dump">scr_dump</a> system vector,
+and unfortunately does not work with all available printers.
+<br>&nbsp;
+<br><b>Warning:</b> As of <a href="/historical/en/magic/">MagiC</a> 3, this function is only present as
+a dummy routine; possibly the desired functionality may be restored by
+an external program.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/scrdmp.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/scrdmp.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/scrdmp.ui -->
+<a href="/historical/en/printer-functions/">Printer functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/scrdmp.ui -->
+<a href="/historical/en/bindings-for-scrdmp/">Binding</a> &nbsp; <a href="/historical/en/additional-programs-for-magic/#HARDCOPY">HARDCOPY</a> &nbsp; <a href="/historical/en/magic/">MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/scrdmp.ui -->
+<br>&nbsp;
+<pre>move.w    #20,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

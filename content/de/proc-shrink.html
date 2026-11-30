@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "proc_shrink",
+  "path": "gem/aes/proc_/proc_shrink.ui",
+  "id": "proc_shrink",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessverwaltung/",
+      "label": "Prozessverwaltung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-proc-setblock/",
+      "label": "Bindings für proc_setblock"
+    },
+    {
+      "href": "/historical/de/bindings-fur-proc-shrink/",
+      "label": "Bindings für proc_shrink"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Prozessverwaltung",
+  "description": "Shrink channel",
+  "prototype": "int16_t proc_shrink ( int16_t pr_shid, int16_t createswap, void\n*address, int32_t *size );",
+  "operation": "Shrink channel",
+  "function": true,
+  "order": 3038,
+  "parent": "prozessverwaltung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-proc-shrink/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_shrink.ui -->
+»Process shrink« - Shrink channel
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="AES-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_shrink.ui -->
+68
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_shrink.ui -->
+The call proc_shrink reduces the size of the channel allocated
+to the process <i>pr_shid</i> to what it is using now by eliminating
+its free memory, and optionally creates the swap file used to page it
+out if <i>createswap</i> is set to 1.
+<br>&nbsp;
+<br><b>Note:</b> This function is not used by FreeGEM/XM Desktop.
+On this environment, the function with opcode 67 is called proc_shrink
+and there is no binding for opcode 68.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_shrink.ui -->
+An error has arisen only if the value 0 is returned. On
+success, this function returns the new <i>size</i> and
+<i>address</i> of the channel.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_shrink.ui -->
+The function is only available under GEM XM.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_shrink.ui -->
+<a href="/historical/de/prozessverwaltung/">Prozessverwaltung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_shrink.ui -->
+<a href="/historical/de/bindings-fur-proc-shrink/">Binding</a> &nbsp; <a href="/historical/de/proc-malloc/">proc_malloc</a> &nbsp; <a href="/historical/de/proc-mfree/">proc_mfree</a> &nbsp; <a href="/historical/de/proc-setblock/">proc_setblock</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_shrink.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/de/proc-shrink/">proc_shrink</a> (int16_t pr_shid, int16_t createswap, void *address, int32_t *size)
+{
+   int_in[0]  = pr_shid;
+   int_in[1]  = createswap;
+
+   <a href="/historical/de/beispiel-binding-fur-aes-funktionen/#crys_if">crys_if</a>(68);
+
+   *address = addr_out[0];
+   *size    = addr_out[1];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

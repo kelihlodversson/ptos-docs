@@ -1,0 +1,56 @@
+<!--
+{
+  "title": "META_INFO_2",
+  "path": "xbios/structures/META_INFO_2.ui",
+  "id": "META_INFO_2",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xbios-structures/",
+      "label": "XBIOS Structures"
+    },
+    {
+      "href": "/historical/en/meta-info-1/",
+      "label": "META_INFO_1"
+    },
+    {
+      "href": "/historical/en/mod-desc/",
+      "label": "MOD_DESC"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "XBIOS Structures",
+  "description": "META_INFO_2",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1402,
+  "parent": "xbios-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/META_INFO_2.ui -->
+<pre>typedef struct
+{
+   /* Version number (0x230 = '02.30') */
+   uint16_t     mi_version;
+   /* Magic constant '_MET' */
+   int32_t      mi_magic;
+   /* Maps DOS IDs to <a href="/historical/en/metados/">MetaDOS</a> <a href="/historical/en/xbios/">XBIOS</a> device numbers */
+   const int8_t *mi_log2phys;
+} META_INFO_2;
+</pre>
+<p><b>Note:</b> This structure exists only as of <a href="/historical/en/metados/">MetaDOS</a> Version
+2.30. The parameter <i>mi_log2phys</i> is a pointer to a field that
+holds for each GEMDOS device the associated <a href="/historical/en/metados/">MetaDOS</a> drive letter or
+Null. So with the aid of this information one can determine which
+MetaDOS drive letter belongs to which GEMDOS drive.
+</p>
+<p>See also: <a href="/historical/en/metainit/">Metainit</a> &nbsp; <a href="/historical/en/meta-info-1/">META_INFO_1</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

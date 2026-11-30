@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "OLGA_START",
+  "path": "protokol/olga/olga_de.ui",
+  "id": "OLGA_START",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/olga-protokoll/",
+      "label": "OLGA-Protokoll"
+    },
+    {
+      "href": "/historical/de/olga-renamelink/",
+      "label": "OLGA_RENAMELINK"
+    },
+    {
+      "href": "/historical/de/olga-start-antwort-auf/",
+      "label": "OLGA_START, Antwort auf"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "OLGA-Protokoll",
+  "description": "Server für einen Client nachstarten.",
+  "prototype": "",
+  "operation": "Server für einen Client nachstarten.",
+  "function": true,
+  "order": 3588,
+  "parent": "olga-protokoll"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+»OLGA_START« - Server für einen Client nachstarten.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+0x1246
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+Mit dieser Nachricht kann ein Client einen für sich passenden
+Server nachstarten lassen.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>Word 0</td>
+  <td>Nachrichtennummer (0x1246)</td>
+</tr>
+<tr>
+  <td>Word 1</td>
+  <td>AES-Kennung des eigenen Programms</td>
+</tr>
+<tr>
+  <td>Word 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 3</td>
+  <td>Konstanten</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0x0001 = <a href="/historical/de/ols-type/">OLS_TYPE</a></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0x0002 = <a href="/historical/de/ols-extension/">OLS_EXTENSION</a></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0x0003 = <a href="/historical/de/ols-name/">OLS_NAME</a></td>
+</tr>
+<tr>
+  <td>Word 4+5</td>
+  <td>Angaben über zu startendes Programm</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>bzw. Programmtyp (von Word[3] abhängig)</td>
+</tr>
+<tr>
+  <td>Word 6+7</td>
+  <td>Zeiger auf die Kommandozeile, oder NULL</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hinweis:</b> Um das Programm zu starten wird (bei OLS_TYPE und
+OLS_EXTENSION) die Konfigurations-Datei 'olga.inf' ausgewertet. Zunächst
+wird der darin gefundene Server im Speicher gesucht, und bei Erfolg
+mit <a href="/historical/de/va-start/">VA_START</a> aufgerufen. Anderenfalls wird das Programm in einer
+Multitaskingumgebung wie MagiC oder MultiTOS per <a href="/historical/de/shel-write/">shel_write</a>
+nachgestartet.
+<br>&nbsp;
+<br>Als Bestätigung erhält man eine einfache <a href="/historical/de/olga-start-antwort-auf/">Antwort</a>, sowie eine
+weitere <a href="/historical/de/olga-start-antwort2-auf/">Nachricht</a>, um die Kommandozeile leichter freigeben zu können
+(falls diese nicht NULL war).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+<a href="/historical/de/olga-client/">OLGA-Client</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_de.ui -->
+<a href="/historical/de/olga-closedoc/">OLGA_CLOSEDOC</a> &nbsp; <a href="/historical/de/olga-getinfo/">OLGA_GETINFO</a> &nbsp; <a href="/historical/de/olga-link/">OLGA_LINK</a> &nbsp; <a href="/historical/de/olga-linkbroken/">OLGA_LINKBROKEN</a> &nbsp;
+<a href="/historical/de/olga-linkrenamed/">OLGA_LINKRENAMED</a> &nbsp; <a href="/historical/de/olga-opendoc/">OLGA_OPENDOC</a> &nbsp; <a href="/historical/de/olga-renamelink/">OLGA_RENAMELINK</a> &nbsp; <a href="/historical/de/olga-updated/">OLGA_UPDATED</a> &nbsp;
+<a href="/historical/de/olga-unlink/">OLGA_UNLINK</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

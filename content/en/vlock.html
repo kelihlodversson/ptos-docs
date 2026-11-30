@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Vlock",
+  "path": "xbios/centscrn/vlock.ui",
+  "id": "Vlock",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/centscreen-xbios-extension/",
+      "label": "CENTScreen XBIOS extension"
+    },
+    {
+      "href": "/historical/en/bindings-for-vload/",
+      "label": "Bindings for Vload"
+    },
+    {
+      "href": "/historical/en/bindings-for-vlock/",
+      "label": "Bindings for Vlock"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "CENTScreen XBIOS extension",
+  "description": "Lock the virtual screen",
+  "prototype": "int16_t Vlock( int16_t cmd );",
+  "operation": "Lock the virtual screen",
+  "function": true,
+  "order": 789,
+  "parent": "centscreen-xbios-extension",
+  "bindings": {
+    "href": "/historical/en/bindings-for-vlock/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vlock.ui -->
+»Vlock« - Lock the virtual screen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vlock.ui -->
+80
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vlock.ui -->
+Locks the virtual screen.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">cmd</td>
+  <td>Description</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>The mouse can move the virtual screen</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>The mouse can not move the virtual screen</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vlock.ui -->
+The old configuration.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vlock.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vlock.ui -->
+<a href="/historical/en/centscreen-xbios-extension/">CENTScreen XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vlock.ui -->
+<a href="/historical/en/bindings-for-vlock/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vlock.ui -->
+<br>&nbsp;
+<pre>move.w    #cmd,-(sp)   ; Offset 2
+move.w    #80,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/historical/en/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

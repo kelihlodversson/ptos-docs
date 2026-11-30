@@ -1,0 +1,561 @@
+<!--
+{
+  "title": "wind_get und wind_set mode von Geneva",
+  "path": "gem/aes/wind_/wind_get_set_geneva.ui",
+  "id": "wind_get_20und_20wind_set_20mode_20von_20Geneva",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fensterverwaltung/",
+      "label": "Fensterverwaltung"
+    },
+    {
+      "href": "/historical/de/ubersicht-der-wind-get-set-unterfunktionen/",
+      "label": "Übersicht der wind_get/set Unterfunktionen"
+    },
+    {
+      "href": "/historical/de/fileselektoren/",
+      "label": "Fileselektoren"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Fensterverwaltung",
+  "description": "wind_get und wind_set mode von Geneva",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2795,
+  "parent": "fensterverwaltung"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_get_set_geneva.ui -->
+<p>In all cases, the <a href="/historical/de/wind-get/">wind_get</a> function can be used to retrieve the
+following information for a particular window. <a href="/historical/de/wind-set/">wind_set</a> can be used to
+set the values.
+</p>
+<dl>
+<dd><a id="X_WF_MENU_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_MENU_2C_20wind_set"></a></dd>
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_MENU">X_WF_MENU</a> (0x1100)</b></dt>
+<dd>
+<p>
+<br>
+<br>&nbsp;
+<br>Setting this attribute causes a menu bar to appear below the
+window's name and information bars. The <i>wi_sw1</i> parameter
+should have the high-WORD of the address of the object tree containing
+the menu. <i>wi_sw2</i> contains the low-WORD of the address. If a
+NULL pointer is passed, the menu bar will be blank.
+<br>&nbsp;
+<br>Example:
+<br>&nbsp;
+</p><pre>int handle;
+<a href="/historical/de/object/">OBJECT</a> *menu;
+
+handle = <a href="/historical/de/x-wind-create/">x_wind_create</a>( <a href="/historical/de/wind-create/#MOVER">MOVER</a>, <a href="/historical/de/x-wind-create/#X_MENU">X_MENU</a>, 20, 20, 200, 200 );
+if( handle&gt;0 ) {
+  <a href="/historical/de/wind-set/">wind_set</a>( handle, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_MENU">X_WF_MENU</a>, menu );
+  <a href="/historical/de/wind-open/">wind_open</a>( handle, 20, 20, 200, 200 );
+}
+</pre>
+</dd><dd><a id="X_WF_DIALOG_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_DIALOG_2C_20wind_set"></a></dd>
+<p></p>
+
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALOG">X_WF_DIALOG</a> (0x1200)</b></dt>
+<dd>
+<p>
+<br>This option allows a program to create dialog boxes within
+windows. It is generally used in conjunction with the <a href="/historical/de/evnt-multi/#X_MU_DIALOG">X_MU_DIALOG</a>
+event type.
+<br>&nbsp;
+<br>The <i>wi_sw1</i> parameter should have the high-WORD of the
+address of the object tree containing the dialog. <i>wi_sw2</i>
+contains the low- WORD of the address. If a NULL address is passed,
+there will be no dialog associated with the window, and it will
+receive events normally.
+<br>&nbsp;
+<br>If the window does not have horizontal or vertical sliders, then
+the size of the root object of the dialog will automatically be sized
+to fit the entire working area of the window. If the window has
+sliders, then the dialog will automatically scroll and update as the
+user operates them. No action is necessary on the part of the program.
+<br>&nbsp;
+<br>If the window is open when this call occurs, the entire dialog
+is always redrawn and the sliders, if present, are updated. All slider
+updates can be turned off by clearing the <a href="/historical/de/wind-tree/#X_WTFL_SLIDERS">X_WTFL_SLIDERS</a> attribute for
+the window, by way of the <a href="/historical/de/x-wind-tree/">x_wind_tree</a> function.
+<br>&nbsp;
+<br>Refer to the section describing <a href="/historical/de/shel-write/">shel_write</a> for information on
+how to cause a windowed dialog to scroll by sending a message to
+Geneva.
+<br>&nbsp;
+<br>Example:
+<br>&nbsp;
+</p><pre>int handle;
+<a href="/historical/de/object/">OBJECT</a> dial = { -1, -1, -1, <a href="/historical/de/objektarten-des-aes/#G_BOX">G_BOX</a>, 0, 0,
+                0x021131L, 0, 0, 1000, 1000 };
+                                 /* a large, filled rectangle */
+
+
+handle = <a href="/historical/de/wind-create/">wind_create</a>( <a href="/historical/de/wind-create/#MOVER">MOVER</a>|<a href="/historical/de/wind-create/#SIZER">SIZER</a>|<a href="/historical/de/wind-create/#CLOSER">CLOSER</a>|<a href="/historical/de/wind-create/#UPARROW">UPARROW</a>|<a href="/historical/de/wind-create/#DNARROW">DNARROW</a>|\
+              <a href="/historical/de/wind-create/#VSLIDE">VSLIDE</a>|<a href="/historical/de/wind-create/#LFARROW">LFARROW</a>|<a href="/historical/de/wind-create/#RTARROW">RTARROW</a>|<a href="/historical/de/wind-create/#HSLIDE">HSLIDE</a>, 20, 20, 200, 200 );
+
+if( handle&gt;0 ) {
+  <a href="/historical/de/wind-set/">wind_set</a>( handle, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALOG">X_WF_DIALOG</a>, &amp;dial );
+  <a href="/historical/de/wind-set/">wind_set</a>( handle, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALHT">X_WF_DIALHT</a>, 10 );  /* vert. scroll jump  */
+  <a href="/historical/de/wind-set/">wind_set</a>( handle, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALWID">X_WF_DIALWID</a>, 10 ); /* horiz. scroll jump */
+  <a href="/historical/de/wind-open/">wind_open</a>( handle, 20, 20, 200, 200 );
+}
+</pre>
+</dd><dd><a id="X_WF_DIALWID_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_DIALWID_2C_20wind_set"></a></dd>
+<p></p>
+
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALWID">X_WF_DIALWID</a> (0x1300)</b></dt>
+<dd>
+<p>
+<br>
+<br>&nbsp;
+<br>This option is used in conjunction with the <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALOG">X_WF_DIALOG</a> option.
+It controls the interval at which scrolling by the user occurs. For
+instance, a value of 10 will cause the left and right scroll arrows to
+scroll the dialog within the window by 10 pixels at a time. The
+default value is 1.
+<br>&nbsp;
+<br>Since, by default, Geneva will use a blit operation to move most
+of a windowed dialog's contents when scrolling, unpredictable redraw
+errors can occur when redrawing the unblitted area of a dialog if the
+dialog uses a patterned fill and <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALWID">X_WF_DIALWID</a> is not a multiple of 16
+pixels.
+<br>&nbsp;
+</p></dd><dd><a id="X_WF_DIALHT_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_DIALHT_2C_20wind_set"></a></dd>
+<p></p>
+
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALHT">X_WF_DIALHT</a> (0x1400)</b></dt>
+<dd>
+<p>
+<br>This option is used in conjunction with the <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALOG">X_WF_DIALOG</a> option. It
+controls the interval at which scrolling by the user occurs. For
+instance, a value of 10 will cause the up and down scroll arrows to
+scroll the dialog within the window by 10 pixels at a time. The
+default value is 1.
+<br>&nbsp;
+<br>Since, by default, Geneva will use a blit operation to move most
+of a windowed dialog's contents when scrolling, unpredictable redraw
+errors can occur when redrawing the unblitted area of a dialog if the
+dialog uses a patterned fill and <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALWID">X_WF_DIALWID</a> is not a multiple of 16
+pixels.
+<br>&nbsp;
+</p></dd><dd><a id="X_WF_DFLTDESK_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_DFLTDESK_2C_20wind_set"></a></dd>
+<p></p>
+
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DFLTDESK">X_WF_DFLTDESK</a> (0x1500)</b></dt>
+<dd>
+<p>
+<br>This option allows a program to redefine the default desktop, so
+that it will be something other than the normal grey pattern. The
+<i>wi_sw1</i> parameter should have the high-WORD of the address of
+the object tree containing the new object tree. <i>wi_sw2</i>
+contains the low-WORD of the address. If a NULL address is passed, the
+built-in default (gray pattern) desktop will become the new default.
+The <i>wi_sw3</i> parameter must contain the total number of objects
+in the object tree which contains the new desktop.
+<br>&nbsp;
+<br>If the application which has changed the default desktop
+terminates, the default grey pattern is resumed automatically.
+<br>&nbsp;
+</p></dd><dd><a id="X_WF_MINMAX_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_MINMAX_2C_20wind_set"></a></dd>
+<p></p>
+
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_MINMAX">X_WF_MINMAX</a> (0x1600)</b></dt>
+<dd>
+<p>
+<br>This option allows a program to change the minimum and maximum
+sizes to which the user can resize a particular window.
+<br>&nbsp;
+<br>By default, Geneva calculates a minimum window size that is
+large enough to contain all of the window gadgets without overlapping.
+The maximum size always defaults to the working area of the entire
+desktop.
+<br>&nbsp;
+<br>The <i>wi_sw1</i> and <i>wi_sw2</i> parameters are the minimum
+window width and height, respectively, and <i>wi_sw3</i> and
+<i>wi_sw4</i> are the maximum width and height of the window. Passing
+a value of -1 in any of these parameters in a call to <a href="/historical/de/wind-set/">wind_set</a> will
+cause no change to occur in that one value.
+<br>&nbsp;
+</p></dd><dd><a id="X_WF_HSPLIT_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_HSPLIT_2C_20wind_set"></a></dd>
+<p></p>
+
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_HSPLIT">X_WF_HSPLIT</a> (0x1700)</b></dt>
+<dd>
+<p>
+<br>This option reflects the location of the horizontal split bar of a
+window.
+<br>&nbsp;
+<br>The <i>wi_sw1</i> parameter is the new location of the bar, in
+pixels. If the value is zero, the bar will be all the way to the left
+edge; if it is -1 (which is the default) it will be all the way to the
+right.
+<br>&nbsp;
+<br><a href="/historical/de/return/">Return</a> value from <a href="/historical/de/wind-get/">wind_get</a>:
+<br>&nbsp;
+</p><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">wi_gw1 =</td>
+<td> Split bar position
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_gw2 =</td>
+<td> Size, in pixels, of the upper window region
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_gw3 =</td>
+<td> Size of the lower window region
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The value returned by wind_get may not be equal to
+the value supplied to <a href="/historical/de/wind-set/">wind_set</a> if the user has either changed the size
+of the window, or if the value was too large or not large enough to
+exceed the minimum bar position. See the function <a href="/historical/de/x-wind-create/">x_wind_create</a> and
+the <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_SPLMIN">X_WF_SPLMIN</a> option, below, for more information.
+<br>&nbsp;
+</dd><dd><a id="X_WF_VSPLIT_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_VSPLIT_2C_20wind_set"></a></dd>
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_VSPLIT">X_WF_VSPLIT</a> (0x1800)</b></dt>
+<dd>
+<p>
+<br>This option reflects the location of the vertical split bar of a
+window.
+<br>&nbsp;
+<br>The <i>wi_sw1</i> parameter is the new location of the bar, in
+pixels. If the value is zero, the bar will be at the very top; if it
+is -1 (which is the default) it will be at the very bottom.
+<br>&nbsp;
+<br><a href="/historical/de/return/">Return</a> value from <a href="/historical/de/wind-get/">wind_get</a>:
+<br>&nbsp;
+</p><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">wi_gw1 =</td>
+<td> Split bar position
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_gw2 =</td>
+<td> Size, in pixels, of the left window region
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_gw3 =</td>
+<td> Size of the right window region
+
+</td></tr>
+</tbody></table></div>
+
+<br>Note that the value returned to wind_get may not be equal to the
+value supplied by <a href="/historical/de/wind-set/">wind_set</a> if the user has either changed the size of
+the window, or if the value was too large or not large enough to
+exceed the minimum bar position. See the function <a href="/historical/de/x-wind-create/">x_wind_create</a> and
+the <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_SPLMIN">X_WF_SPLMIN</a> option, below, for more information.
+<br>&nbsp;
+</dd><dd><a id="X_WF_SPLMIN_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_SPLMIN_2C_20wind_set"></a></dd>
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_SPLMIN">X_WF_SPLMIN</a> (0x1900)</b></dt>
+<dd>
+<p>
+<br>This option controls the minimum sizes of the areas defined by the
+horizontal and vertical split bars.
+<br>&nbsp;
+</p><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">wi_sw1 =</td>
+<td> Minimum width of region to left of horizontal split
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_sw2 =</td>
+<td> Minimum width of region to right of horizontal split
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_sw3 =</td>
+<td> Minimum height of region above vertical split
+</td></tr>
+
+<tr><td class="historical-nowrap">wi_sw4 =</td>
+<td> Minimum height of region below vertical split
+
+</td></tr>
+</tbody></table></div>
+
+<br>When the user drags a split bar, these values are checked. He
+will not be able to drag the bar if the window is too small to fit two
+regions having these sizes. When a <a href="/historical/de/wind-set/">wind_set</a> call is made to set the
+position of one of the split bars, they will be 'snapped' to one edge
+or the other if the position is less than 1/2 of the minimum distance
+away from the edge. Furthermore, when the window is made smaller, the
+positions of the split bars are automatically changed so as to satisfy
+these minimum values. For this reason, a program should never assume
+that they have not changed.
+<br>&nbsp;
+<br>Passing a value of -1 in any of these parameters in a call to
+<a href="/historical/de/wind-set/">wind_set</a> will cause no change to occur in that one value.
+<br>&nbsp;
+</dd><dd><a id="X_WF_HSLIDE2_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_HSLIDE2_2C_20wind_set"></a></dd>
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_HSLIDE2">X_WF_HSLIDE2</a> (0x1A00)</b></dt>
+<dd>
+<p>
+<br>This option gets or sets the position of the second horizontal
+slider (which appears to the right of a horizontal split bar) in a
+manner identical to <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_HSLIDE">WF_HSLIDE</a>.
+<br>&nbsp;
+</p></dd><dd><a id="X_WF_VSLIDE2_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_VSLIDE2_2C_20wind_set"></a></dd>
+<p></p>
+
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_VSLIDE2">X_WF_VSLIDE2</a> (0x1B00)</b></dt>
+<dd>
+<p>
+<br>This option gets or sets the position of the second vertical
+slider (which appears below a vertical split bar) in a manner
+identical to <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_VSLIDE">WF_VSLIDE</a>.
+<br>&nbsp;
+</p></dd><dd><a id="X_WF_HSLSIZE2_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_HSLSIZE2_2C_20wind_set"></a></dd>
+<p></p>
+
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_HSLSIZE2">X_WF_HSLSIZE2</a> (0x1C00)</b></dt>
+<dd>
+<p>
+<br>This option gets or sets the size of the second horizontal slider
+(which appears to the right of a horizontal split bar) in a manner
+identical to <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_HSLSIZE">WF_HSLSIZE</a>.
+<br>&nbsp;
+</p></dd><dd><a id="X_WF_VSLSIZE2_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_VSLSIZE2_2C_20wind_set"></a></dd>
+<p></p>
+
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_VSLSIZE2">X_WF_VSLSIZE2</a> (0x1D00)</b></dt>
+<dd>
+<p>
+<br>This option gets or sets the size of the second vertical slider
+(which appears below a vertical split bar) in a manner identical to
+<a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_VSLSIZE">WF_VSLSIZE</a>.
+<br>&nbsp;
+</p></dd><dd><a id="X_WF_DIALFLGS_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_DIALFLGS_2C_20wind_set"></a></dd>
+<dd><a id="X_WD_ACTIVE"></a></dd>
+<dd><a id="X_WD_BLITSCRL"></a></dd>
+<dd><a id="X_WD_KEYS"></a></dd>
+<p></p>
+
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALFLGS">X_WF_DIALFLGS</a> (0x1E00)</b></dt>
+<dd>
+<p>
+<br>This option gets/sets flags related to the way dialogs within
+windows are processed. Currently, only the following three bits are
+used. All other bits are reserved for future use:
+<br>&nbsp;
+</p><dl>
+<dt><b>X_WD_ACTIVE (bit 0)</b></dt>
+<dd>
+<p>
+<br>When this bit is off, no mouse or keyboard events will be
+processed. This is a good way to temporarily lock a windowed dialog
+while presenting the user with a sub-dialog that asks for other input
+(like the 'Find' option in the Task Manager's 'Flags' dialog.) This
+attribute defaults to On.
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>X_WD_BLITSCRL (bit 1)</b></dt>
+<dd>
+<p>
+<br>If this flag is set, which it is by default, a windowed dialog
+will be scrolled in real time by way of a blit operation. Care should
+be taken when displaying object trees which use fill patterns, because
+if the <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALWID">X_WF_DIALWID</a> or <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALHT">X_WF_DIALHT</a> are not an even increment of 16,
+the fill pattern may not match up correctly when the user scrolls the
+window. If this flag is off, the entire dialog will be redrawn every
+time its position changes. In this case, the scroll increment does not
+matter.
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>X_WD_KEYS (bit 2) (since Release 004)</b></dt>
+<dd>
+<p>
+<br>When set, any keypresses that would otherwise be processed as part
+of the dialog are instead passed through to the application.
+<br>&nbsp;
+<br>An example is when NeoDesk is run with the desktop in a window.
+Normally, things like [Shift]-[C] would be treated like a keypress in
+a dialog without any editable field and ignored. When this bit is set,
+the keypress will instead go to the application.
+<br>&nbsp;
+</p>
+
+</dd>
+</dl>
+</dd><dd><a id="X_WF_OBJHAND_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_OBJHAND_2C_20wind_set"></a></dd>
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_OBJHAND">X_WF_OBJHAND</a> (0x1F00) (since Release 003)</b></dt>
+<dd>
+<p>
+<br>When an application wants to intercept some or all of the button
+events that would otherwise be interpreted by Geneva to mean that a
+window widget has been clicked on, this <a href="/historical/de/wind-set/">wind_set</a> mode can be used to
+provide Geneva with the address of a routine which instructs Geneva to
+either ignore the event, or to process it as normal. This allows the
+programmer to redefine the operation of window widgets, and to define
+his own actions for new widgets which have been added with the
+<a href="/historical/de/x-wind-tree/">x_wind_tree</a> function.
+<br>&nbsp;
+<br>The routine is passed the handle of the window containing the
+object and the index of the object within the window's object tree. If
+the user routine returns a 0, then Geneva will generate an <a href="/historical/de/messages-from-geneva/#X_WM_OBJECT">X_WM_OBJECT</a>
+message and send it to the application. If the routine returns a 1,
+then Geneva will process the action as a normal event and act
+accordingly.
+<br>&nbsp;
+<br>IMPORTANT: The application's object handler routine must not use
+any AES functions.
+<br>&nbsp;
+<br>The following example declares an object handler which allows
+the action of the vertical scroll bar to be redefined:
+<br>&nbsp;
+</p><pre>       /* change this to "int <a href="/historical/de/pure-c-und-cdecl/#cdecl">cdecl</a> objhand..." for Pure C */
+       int objhand( int handle, int obj )
+       {  /* handle parameter is not used */
+         if( obj==WGVSMLSL ) /* this is the vertical slider */
+           return 0;
+         return 1;           /* otherwise, process as normal */
+       }
+
+       main()
+       {
+        int handle, message[8];
+
+         handle = <a href="/historical/de/wind-create/">wind_create</a>( <a href="/historical/de/wind-create/#NAME">NAME</a>|<a href="/historical/de/wind-create/#MOVER">MOVER</a>|<a href="/historical/de/wind-create/#VSLIDE">VSLIDE</a>|<a href="/historical/de/wind-create/#UPARROW">UPARROW</a>|<a href="/historical/de/wind-create/#DNARROW">DNARROW</a>,
+             50, 50, 150, 150 );
+
+         if( handle &gt; 0 )
+         {
+           <a href="/historical/de/wind-set/">wind_set</a>( handle, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_OBJHAND">X_WF_OBJHAND</a>, &amp;objhand );
+           <a href="/historical/de/wind-open/">wind_open</a>( handle, 50, 50, 150, 150 );
+         }
+
+         ...
+
+         <a href="/historical/de/evnt-mesag/">evnt_mesag</a>( message );
+
+         switch( message[0] )
+         {
+
+           case <a href="/historical/de/messages-from-geneva/#X_WM_OBJECT">X_WM_OBJECT</a>:
+             if( message[3]==handle &amp;&amp; message[4]==WGVSMLSL )
+                /* do something new with the slider */
+         }
+       }
+</pre>
+<br>If <a href="/historical/de/wind-set/">wind_set</a>( <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_OBJHAND">X_WF_OBJHAND</a> ) is passed a NULL pointer instead of
+a pointer to a function, object handling is discontinued for that
+window.
+<br>&nbsp;
+<br>Note that in order for Geneva to determine that the mouse has
+been clicked on an object in a window's tree structure, it must be of
+type <a href="/historical/de/objektflags-des-aes/#EXIT">EXIT</a> or <a href="/historical/de/objektflags-des-aes/#TOUCHEXIT">TOUCHEXIT</a>. Geneva's default window widgets already have
+these attributes set correctly.
+<br>&nbsp;
+<br><a href="/historical/de/wind-get/">wind_get</a> can also be used to get a pointer to the current object
+handler routine. A NULL pointer means that there is no object handler
+defined.
+<br>&nbsp;
+</dd><dd><a id="X_WF_DIALEDIT_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_DIALEDIT_2C_20wind_set"></a></dd>
+<p></p>
+
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALEDIT">X_WF_DIALEDIT</a> (0x2000) (since Release 003)</b></dt>
+<dd>
+<p>
+<br>When a windowed dialog has been defined with <a href="/historical/de/wind-set/">wind_set</a> mode
+<a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALOG">X_WF_DIALOG</a>, these two options can be used to get or set the index of
+the object which currently has the edit cursor. This can be helpful
+when an application changes the contents of a text field while the
+dialog is still displayed, or when it needs to hide the object that
+currently has the edit cursor.
+<br>&nbsp;
+<br><a href="/historical/de/wind-get/">wind_get</a>( <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALEDIT">X_WF_DIALEDIT</a> ) will return the index of the object
+which currently has the edit cursor in the <i>wi_gw1</i> parameter,
+and the position of the edit cursor within the object's text in the
+<i>wi_gw2</i> parameter.
+<br>&nbsp;
+<br><a href="/historical/de/wind-set/">wind_set</a>( <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DIALEDIT">X_WF_DIALEDIT</a> ) changes the object (<i>wi_sw1</i>)
+and the edit index (<i>wi_sw2</i>). If the object is 0, then the edit
+cursor will simply be turned off; otherwise it will be moved to the
+new object. If the index is 0, the cursor will be positioned before
+the leftmost character in the field; if it is a number &gt; 0, it will
+be further to the right. If the index is -1, then the cursor will be
+automatically moved to the rightmost position.
+<br>&nbsp;
+</p></dd><dd><a id="X_WF_DCOLSTAT_2C_20wind_get"></a></dd>
+<dd><a id="X_WF_DCOLSTAT_2C_20wind_set"></a></dd>
+<p></p>
+
+
+<dt><b><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DCOLSTAT">X_WF_DCOLSTAT</a> (0x2100) (since Release 004)</b></dt>
+<dd>
+<p>
+<br>This mode gets or sets a window widget's default colours and
+ob_state value. Unlike <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_DCOLOR">WF_DCOLOR</a>, this option gives full control over
+all of Geneva's extended window widgets.
+<br>&nbsp;
+<br>For <a href="/historical/de/wind-set/">wind_set</a>, the <i>wi_sw1</i> parameter contains the index of
+the window widget to change, taken from the list of WGCLOSE through
+WGSIZE, as outlined in xwind.h. <i>wi_sw2</i> contains the colour for
+the widget when the window is on top, <i>wi_sw3</i> is for an
+untopped window. <i>wi_sw4</i> contains the ob_state WORD of the
+object. If any of these values is set to -1, then no change occurs.
+<br>&nbsp;
+<br>For <a href="/historical/de/wind-get/">wind_get</a>, the <i>wi_sw1</i> parameter must be a pointer to
+a WORD containing the index of the widget being inquired about, the
+same way <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_COLOR">WF_COLOR</a> and WFDCOLOR work.
+<br>&nbsp;
+<br><b>Example:</b> Turn the 3D attribute on for the mover bar
+<br>&nbsp;
+</p><pre>      int top, untop, state, gadget;
+
+      gadget = WGMOVE;
+      <a href="/historical/de/wind-get/">wind_get</a>( 0, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DCOLSTAT">X_WF_DCOLSTAT</a>, &amp;gadget, &amp;top, &amp;untop, &amp;state );
+      state |= X_MAGIC|X_<a href="/historical/de/objektstati-des-aes/#DRAW3D">DRAW3D</a>;
+      <a href="/historical/de/wind-set/">wind_set</a>( 0, <a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#X_WF_DCOLSTAT">X_WF_DCOLSTAT</a>, gadget, -1, -1, state );
+</pre>
+<p></p>
+
+</dd>
+</dl>
+<!-- END_TOS.HYP -->
+</template>

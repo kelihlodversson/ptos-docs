@@ -1,0 +1,146 @@
+<!--
+{
+  "title": "Freadlink",
+  "path": "gemdos/file/freadlin.ui",
+  "id": "Freadlink",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/file-functions/",
+      "label": "File functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-fread/",
+      "label": "Bindings for Fread"
+    },
+    {
+      "href": "/historical/en/bindings-for-freadlink/",
+      "label": "Bindings for Freadlink"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "File functions",
+  "description": "Follow symbolic link.",
+  "prototype": "int32_t Freadlink ( int16_t bufsiz, int8_t *buf, int8_t *name\n);",
+  "operation": "Follow symbolic link.",
+  "function": true,
+  "order": 1489,
+  "parent": "file-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-freadlink/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 303,
+      "args": [
+        {
+          "width": "W",
+          "operand": "bufsiz"
+        },
+        {
+          "width": "L",
+          "operand": "buf"
+        },
+        {
+          "width": "L",
+          "operand": "Name"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/freadlin.ui -->
+»Freadlink« - Follow symbolic link.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/freadlin.ui -->
+303
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/freadlin.ui -->
+The function Freadlink determines the filename of the symbolic
+link <i>name</i>. This is the name that was specified for the first
+parameter of <a href="/historical/en/fsymlink/">Fsymlink</a>.
+<br>&nbsp;
+<br>The name is stored in buffer <i>buf</i>, which has a length of
+<i>bufsiz</i> characters.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/freadlin.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a> :</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EINVFN">EINVFN</a> :</td>
+<td> The file-system of <i>name</i> does not permit any symbolic
+links
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EFILNF">EFILNF</a> :</td>
+<td> The symbolic link <i>name</i> was not found
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a> :</td>
+<td> <i>name</i> is not a symbolic link
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#ERANGE">ERANGE</a> :</td>
+<td> The buffer <i>buf</i> is too small for the filename that is to
+be determined
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/freadlin.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.90
+exists and in <a href="/historical/en/magic/">MagiC</a> as of Version 3.0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/freadlin.ui -->
+<a href="/historical/en/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/freadlin.ui -->
+<a href="/historical/en/bindings-for-freadlink/">Binding</a> &nbsp; <a href="/historical/en/fsymlink/">Fsymlink</a> &nbsp; <a href="/historical/en/magic-s-xfs-concept/">XFS-concept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/freadlin.ui -->
+<br>&nbsp;
+<pre>pea       Name          ; Offset 10
+pea       buf           ; Offset  6
+move.w    bufsiz,-(sp)  ; Offset  2
+move.w    #303,-(sp)    ; Offset  0
+trap      #1            ; <a href="/historical/en/gemdos/">GEMDOS</a>
+lea       $C(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

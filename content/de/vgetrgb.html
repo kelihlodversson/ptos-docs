@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "VgetRGB",
+  "path": "xbios/bildscrm/vgetrgb.ui",
+  "id": "VgetRGB",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bildschirmfunktionen/",
+      "label": "Bildschirmfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-validmode/",
+      "label": "Bindings für ValidMode"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vgetrgb/",
+      "label": "Bindings für VgetRGB"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Bildschirmfunktionen",
+  "description": "RGB Wert einer Farbe ermitteln",
+  "prototype": "void VgetRGB( int16_t index, int16_t count, int32_t *array );",
+  "operation": "RGB Wert einer Farbe ermitteln",
+  "function": true,
+  "order": 754,
+  "parent": "bildschirmfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-vgetrgb/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 94,
+      "args": [
+        {
+          "width": "W",
+          "operand": "index"
+        },
+        {
+          "width": "W",
+          "operand": "count"
+        },
+        {
+          "width": "L",
+          "operand": "array"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vgetrgb.ui -->
+»VgetRGB« - RGB Wert einer Farbe ermitteln
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vgetrgb.ui -->
+94
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vgetrgb.ui -->
+Die XBIOS-Funktion VgetRGB ermittelt die RGB-Werte für
+<i>count</i> Farben ab dem Farbindex <i>index</i>. Die
+resultierenden Werte werden in <i>array</i> abgelegt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vgetrgb.ui -->
+Die Funktion liefert kein Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vgetrgb.ui -->
+Die Funktion ist nur auf Computern der Falcon-Serie verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vgetrgb.ui -->
+<a href="/historical/de/bildschirmfunktionen/">Bildschirmfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vgetrgb.ui -->
+<a href="/historical/de/bindings-fur-vgetrgb/">Binding</a> &nbsp; <a href="/historical/de/mon-type/">mon_type</a> &nbsp; <a href="/historical/de/vsetmode/">VsetMode</a> &nbsp; <a href="/historical/de/vsetsync/">VsetSync</a> &nbsp; <a href="/historical/de/vgetsize/">VgetSize</a> &nbsp; <a href="/historical/de/vsetrgb/">VsetRGB</a> &nbsp;
+<a href="/historical/de/vsetmask/">VsetMask</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vgetrgb.ui -->
+<br>&nbsp;
+<pre>move.l    array,-(sp)  ; Offset 6
+move.w    count,-(sp)  ; Offset 4
+move.w    index,-(sp)  ; Offset 2
+move.w    #94,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $A(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,88 @@
+<!--
+{
+  "title": "Hide mouse",
+  "path": "linea/hdmouse.ui",
+  "id": "Hide_20mouse",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/en/bindings-for-show-mouse/",
+      "label": "Bindings for show_mouse"
+    },
+    {
+      "href": "/historical/en/bindings-for-hide-mouse/",
+      "label": "Bindings for hide_mouse"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Line-A",
+  "description": "»Hide mouse«",
+  "prototype": "See 'Bindings for hide_mouse'",
+  "operation": "»Hide mouse«",
+  "function": true,
+  "order": 3862,
+  "parent": "line-a",
+  "bindings": {
+    "href": "/historical/en/bindings-for-hide-mouse/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hdmouse.ui -->
+»Hide mouse«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A number:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hdmouse.ui -->
+$A00A
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hdmouse.ui -->
+This Line-A function switches off the mouse pointer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hdmouse.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hdmouse.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hdmouse.ui -->
+<a href="/historical/en/bindings-for-hide-mouse/">Binding</a> &nbsp; <a href="/historical/en/show-mouse/">Show mouse</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/hdmouse.ui -->
+<br>&nbsp;
+<pre>movem.l   D0-D2/A0-A2,-(A7)  ; Save registers
+dc.w      $A00A              ; <a href="/historical/en/line-a/">Line-A</a> opcode
+movem.l   (A7)+,D0-D2/A0-A2  ; Restore registers
+</pre>
+<!-- END_TOS.HYP -->
+</template>

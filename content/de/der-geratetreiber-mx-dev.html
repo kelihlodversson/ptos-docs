@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "Der Gerätetreiber (MX_DEV)",
+  "path": "magic/XFS/xfs_de.ui",
+  "id": "Der_20Ger_C3_A4tetreiber_20_28MX_DEV_29",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/datenstrukturen-fur-ein-xfs/",
+      "label": "Datenstrukturen für ein XFS"
+    },
+    {
+      "href": "/historical/de/fd-user2/",
+      "label": "fd_user2"
+    },
+    {
+      "href": "/historical/de/dev-close/",
+      "label": "dev_close"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Datenstrukturen für ein XFS",
+  "description": "Der Gerätetreiber (MX_DEV)",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3372,
+  "parent": "datenstrukturen-fur-ein-xfs"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_de.ui -->
+<a id="Ger_C3_A4tetreiber_2C_20MX_DEV"></a>
+<p>Der Gerätetreiber wird beim Öffnen einer Datei vom XFS in den
+Dateideskriptor eingesetzt und vom Kernel direkt aufgerufen. Der
+Gerätetreiber muß die folgenden Funktionen bereitstellen:
+</p>
+<pre>typedef struct _mx_dev
+{
+  LONG  (*<a href="/historical/de/dev-close/">dev_close</a>)();
+  LONG  (*<a href="/historical/de/dev-read/">dev_read</a>)();
+  LONG  (*<a href="/historical/de/dev-write/">dev_write</a>)();
+  LONG  (*<a href="/historical/de/dev-stat/">dev_stat</a>)();
+  LONG  (*<a href="/historical/de/dev-seek/">dev_seek</a>)();
+  LONG  (*<a href="/historical/de/dev-datime/">dev_datime</a>)();
+  LONG  (*<a href="/historical/de/dev-ioctl/">dev_ioctl</a>)();
+  LONG  (*<a href="/historical/de/dev-getc/">dev_getc</a>)();
+  LONG  (*<a href="/historical/de/dev-getline/">dev_getline</a>)();
+  LONG  (*<a href="/historical/de/dev-putc/">dev_putc</a>)();
+} MX_DEV;
+</pre>
+<p>Querverweis: <a href="/historical/de/das-xfs-konzept-von-magic/">XFS-Konzept in MagiC</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

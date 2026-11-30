@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "Aufrufroutine",
+  "path": "protokol/BubbleGEM/bubble_de.ui",
+  "id": "Aufrufroutine",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bubblegem/",
+      "label": "BubbleGEM"
+    },
+    {
+      "href": "/historical/de/aufruf-von-bubblegem/",
+      "label": "Aufruf von BubbleGEM"
+    },
+    {
+      "href": "/historical/de/zeitgesteuerter-aufruf/",
+      "label": "Zeitgesteuerter Aufruf"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "BubbleGEM",
+  "description": "Aufrufroutine",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3540,
+  "parent": "bubblegem"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/BubbleGEM/bubble_de.ui -->
+<p>Hier eine allgemeine Routine zum <a href="/historical/de/aufruf-von-bubblegem/">Aufruf von BubbleGEM</a> in
+Pseudocode.
+</p>
+<pre>bubblegem:=<a href="/historical/de/appl-find/">appl_find</a>('BUBBLE  ');
+if bubblegem&lt;0 then
+  begin
+    pfad:=GetEnv('BUBBLEGEM');
+    if length(pfad)&gt;0 then
+      begin
+        { <a href="/historical/de/bubblegem/">BubbleGEM</a> nachstarten, ID in bubblegem merken }
+        if bubblegem&gt;=0 then <a href="/historical/de/evnt-timer/">evnt_timer</a>(500,0)
+      end
+  end;
+if bubblegem&lt;0 then exit; { <a href="/historical/de/bubblegem/">BubbleGEM</a> nicht gefunden -&gt; Abbruch}
+StrPCopy(bubblebuf,hilfetext);
+msg[0]:=<a href="/historical/de/aufruf-von-bubblegem/#BUBBLEGEM_SHOW">BUBBLEGEM_SHOW</a>;
+msg[1]:=apID;
+msg[2]:=0;
+msg[3]:=mx;
+msg[4]:=my;
+msg[5]:=integer(HiWord(bubblebuf));
+msg[6]:=integer(LoWord(bubblebuf));
+msg[7]:=0;
+if unmodaler_Aufruf then
+  begin
+    <a href="/historical/de/appl-write/">appl_write</a>(bubblegem,16,@msg);
+    <a href="/historical/de/evnt-timer/">evnt_timer</a>(100,0)
+  end
+else
+  begin
+    { Aufruf aus einem systemmodalen Dialog heraus: }
+    if not(GetCookie('BGEM',bgemcookie)) then Bing { Fehler }
+      { modaler Aufruf nur möglich, wenn BGEM-Cookie vorhanden }
+    else
+      begin
+        msg[7]:=msg[7] or BGS7_USRHIDE;
+        <a href="/historical/de/appl-write/">appl_write</a>(bubblegem,16,@msg);
+        <a href="/historical/de/evnt-timer/">evnt_timer</a>(10,0);
+        <a href="/historical/de/graf-mkstate/">graf_mkstate</a>(dummy,dummy,ms,dummy);
+        if (ms and 3)=0 then { keine Maustaste gedrückt? }
+          begin
+            bclicks:=258;
+            bmask:=3;
+            bstate:=0
+          end
+        else
+          begin
+            bclicks:=0;
+            bmask:=3;
+            bstate:=0
+          end;
+        if not(GetCookie('BHLP',delay)) then delay:=200
+        else
+          delay:=(delay shr 16) and 0x0000ffff;
+        <a href="/historical/de/graf-mouse/">graf_mouse</a>(<a href="/historical/de/graf-mouse/#USER_DEF">USER_DEF</a>,bgemcookie-&gt;mhelp);
+        <a href="/historical/de/evnt-timer/">evnt_timer</a>(delay,0);
+        <a href="/historical/de/evnt-multi/">evnt_multi</a>(<a href="/historical/de/evnt-multi/#MU_KEYBD">MU_KEYBD</a> or <a href="/historical/de/evnt-multi/#MU_BUTTON">MU_BUTTON</a> or <a href="/historical/de/evnt-multi/#MU_M1">MU_M1</a>, bclicks, bmask,
+          bstate, 1, mX-6, mY-6, 13, 13, 0, 0, 0, 0, 0, msg,
+          0, 0, dummy, dummy, ms, dummy, dummy, dummy);
+        msg[0]:=<a href="/historical/de/aufruf-von-bubblegem/#BUBBLEGEM_HIDE">BUBBLEGEM_HIDE</a>;
+        msg[1]:=apID;
+        msg[2]:=0;
+        msg[3]:=0;
+        msg[4]:=0;
+        msg[5]:=0;
+        msg[6]:=0;
+        msg[7]:=0;
+        <a href="/historical/de/appl-write/">appl_write</a>(bubblegem,16,@msg);
+        <a href="/historical/de/graf-mouse/">graf_mouse</a>(<a href="/historical/de/graf-mouse/#ARROW">ARROW</a>,NULL)
+      end;
+    repeat
+      <a href="/historical/de/graf-mkstate/">graf_mkstate</a>(dummy,dummy,ms,dummy)
+    until (ms and 3)=0
+  end;
+</pre>
+<!-- END_TOS.HYP -->
+</template>

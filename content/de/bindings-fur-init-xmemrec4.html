@@ -1,0 +1,66 @@
+<!--
+{
+  "title": "Bindings für init_xmemrec4",
+  "path": "xbios/startrac/init_xr4.ui",
+  "id": "Bindings_20f_C3_BCr_20init_xmemrec4",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/init-xmemrec4/",
+      "label": "init_xmemrec4"
+    },
+    {
+      "href": "/historical/de/init-xmemrec4/",
+      "label": "init_xmemrec4"
+    },
+    {
+      "href": "/historical/de/init-xmemplay4/",
+      "label": "init_xmemplay4"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "init_xmemrec4",
+  "description": "Bindings für init_xmemrec4",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1266,
+  "parent": "init-xmemrec4"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xr4.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/de/xbios-trap/#xbios">xbios</a> ( 500, 143, int32_t startadr1, int32_t startadr2,
+int32_t dstartadr1, int32_t dstartadr2, int32_t len, int32_t endcount,
+int16_t fileart, int32_t peakbuf, int32_t dpeakbuf );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    dpeakpuf,-(sp)    ; Offset 34
+move.l    peakpuf,-(sp)     ; Offset 30
+move.w    fileart,-(sp)     ; Offset 28
+move.l    endcount,-(sp)    ; Offset 24
+move.l    len,-(sp)         ; Offset 20
+move.l    dstartadr2,-(sp)  ; Offset 16
+move.l    dstartadr1,-(sp)  ; Offset 12
+move.l    startadr2,-(sp)   ; Offset 8
+move.l    startadr1,-(sp)   ; Offset 4
+move.w    #143,-(sp)        ; Offset 2
+move.w    #500,-(sp)        ; Offset 0
+trap      #14               ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       38(sp),sp         ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

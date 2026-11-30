@@ -1,0 +1,65 @@
+<!--
+{
+  "title": "Constants for the Falcon's video hardware",
+  "path": "xbios/bildscrm/bildscrm.ui",
+  "id": "Constants_20for_20the_20Falcon_27s_20video_20hardware",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/screen-functions/",
+      "label": "Screen functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-vsync/",
+      "label": "Bindings for Vsync"
+    },
+    {
+      "href": "/historical/en/centscreen-xbios-extension/",
+      "label": "CENTScreen XBIOS extension"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Screen functions",
+  "description": "Constants for the Falcon's video hardware",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 770,
+  "parent": "screen-functions"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/bildscrm.ui -->
+<p>To simplify programming of the video hardware register of the
+Falcon with the function <a href="/historical/en/vsetmode/">VsetMode</a>, the following constants are defined
+in the header file tos.h, which can be combined with | :
+</p>
+<pre>    #define VERTFLAG  0x0100  /* Activate interlace                */
+    #define STMODES   0x0080  /* ST-compatible graphics            */
+    #define OVERSCAN  0x0040  /* Activate overscan                 */
+    #define PAL       0x0020  /* PAL mode                          */
+    #define FALC_VGA  0x0010  /* VGA mode                          */
+    #define TV        0x0000  /* TV mode                           */
+
+    #define COL80     0x0008  /* Picture width at least 640 pixels */
+                                                      (80 columns) */
+    #define COL40     0x0000  /* Picture width 320 pixels (40 col.)*/
+
+    #define BPS16     4       /* 16 colour planes: 65536 colours   */
+    #define BPS8      3       /*  8 colour planes:   256 colours   */
+    #define BPS4      2       /*  4 colour planes:    16 colours   */
+    #define BPS2      1       /*  2 colour planes:     4 colours   */
+    #define BPS1      0       /*  1 colour plane:      2 colours   */
+</pre>
+<p>With the following constant the number of colour planes can be
+masked out:
+</p>
+<pre>    #define NUMCOLS   7       /* if (( mode &amp; NUMCOLS ) == 0 ) */
+                              /*   puts( "monochrome mode" );  */
+</pre>
+<!-- END_TOS.HYP -->
+</template>

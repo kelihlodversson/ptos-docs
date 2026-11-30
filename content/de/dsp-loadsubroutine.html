@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "Dsp_LoadSubroutine",
+  "path": "xbios/dsp56001/loadsubr.ui",
+  "id": "Dsp_LoadSubroutine",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dsp-programmierung/",
+      "label": "DSP-Programmierung"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-loadprog/",
+      "label": "Bindings für Dsp_LoadProg"
+    },
+    {
+      "href": "/historical/de/bindings-fur-dsp-loadsubroutine/",
+      "label": "Bindings für Dsp_LoadSubroutine"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP-Programmierung",
+  "description": "Unterprogramm im Speicher des DSP installieren",
+  "prototype": "int16_t Dsp_LoadSubroutine( int8_t *codeptr, int32_t codesize,\nint16_t ability );",
+  "operation": "Unterprogramm im Speicher des DSP\ninstallieren",
+  "function": true,
+  "order": 898,
+  "parent": "dsp-programmierung",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-dsp-loadsubroutine/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 116,
+      "args": [
+        {
+          "width": "L",
+          "operand": "codeptr"
+        },
+        {
+          "width": "L",
+          "operand": "codesize"
+        },
+        {
+          "width": "W",
+          "operand": "ability"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/loadsubr.ui -->
+»Dsp_LoadSubroutine« - Unterprogramm im Speicher des DSP
+installieren
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/loadsubr.ui -->
+116
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/loadsubr.ui -->
+Die Funktion Dsp_LoadSubroutine installiert das
+DSP-Unterprogramm aus dem Puffer <i>codeptr</i> im DSP-Speicher. Das
+Unterprogramm ist <i>codesize</i> DSP-Worte lang und hat die
+Identifikation <i>ability</i>. Das Unterprogramm bleibt solange
+resident im DSP-Speicher bis kein Platz mehr für neue Unterprogramme
+ist und es verdrängt wird oder die Funktion Dsp_FlushSubroutines aufgerufen wird.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/loadsubr.ui -->
+Die Funktion liefert im Fehlerfall den Wert 0 zurück. Ein
+positiver Wert kennzeichnet das Unterprogramm, das per
+<a href="/historical/de/dsp-runsubroutine/">Dsp_RunSubroutine</a> aufgerufen werden kann.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/loadsubr.ui -->
+Die Funktion ist nur auf Computern mit dem Signalprozessor
+DSP56001 verfügbar.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/loadsubr.ui -->
+<a href="/historical/de/dsp-programmierung/">DSP-Programmierung</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/loadsubr.ui -->
+<a href="/historical/de/bindings-fur-dsp-loadsubroutine/">Binding</a> &nbsp; <a href="/historical/de/dsp-runsubroutine/">Dsp_RunSubroutine</a> &nbsp; <a href="/historical/de/dsp-flushsubroutines/">Dsp_FlushSubroutines</a> &nbsp;
+<a href="/historical/de/dsp-inqsubrability/">Dsp_InqSubrAbility</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/loadsubr.ui -->
+<br>&nbsp;
+<pre>move.w    ability,-(sp)   ; Offset 10
+move.l    codesize,-(sp)  ; Offset  6
+pea       codeptr         ; Offset  2
+move.w    #116,-(sp)      ; Offset  0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       $C(sp),sp       ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

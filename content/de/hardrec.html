@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "hardrec",
+  "path": "xbios/startrac/hardrec.ui",
+  "id": "hardrec",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-recplay/",
+      "label": "Bindings für recplay"
+    },
+    {
+      "href": "/historical/de/bindings-fur-hardrec/",
+      "label": "Bindings für hardrec"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "HD-record ohne Interrupt",
+  "prototype": "int32_t xbios ( 500, 115, int32_t startadr, int32_t len,\nint32_t sectors, int16_t handle );",
+  "operation": "HD-record ohne Interrupt",
+  "function": true,
+  "order": 1227,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-hardrec/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardrec.ui -->
+»hardrec« - HD-record ohne Interrupt
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardrec.ui -->
+500, 115
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardrec.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>startadr</i></td>
+<td> Aufnahmebuffer-Startadresse
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>len</i></td>
+<td> Aufnahmebuffer-Länge bzw. sektoren
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>sectors</i></td>
+<td> Anzahl der Aufnahmesektoren (bestimmt durch <i>len</i>)
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>handle</i></td>
+<td> Handle der Aufnahmedatei
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Achtung:</b> Aussetzer wegen zu kleinem FIFO!
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardrec.ui -->
+Anzahl komplett geschriebener Sektoren, -1 = Fehler
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardrec.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardrec.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardrec.ui -->
+<a href="/historical/de/bindings-fur-hardrec/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardrec.ui -->
+<br>&nbsp;
+<pre>move.w    handle,-(sp)    ; Offset 18
+move.l    sectors,-(sp)   ; Offset 14
+move.l    len,-(sp)       ; Offset 10
+move.l    startadr,-(sp)  ; Offset 6
+move.w    #115,-(sp)      ; Offset 4
+move.w    #500,-(sp)      ; Offset 0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       20(sp),sp       ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

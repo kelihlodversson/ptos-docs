@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "EsetPalette",
+  "path": "xbios/bildscrm/esetpale.ui",
+  "id": "EsetPalette",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/screen-functions/",
+      "label": "Screen functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-esetgray/",
+      "label": "Bindings for EsetGray"
+    },
+    {
+      "href": "/historical/en/bindings-for-esetpalette/",
+      "label": "Bindings for EsetPalette"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Screen functions",
+  "description": "Sets several entries in the colour table from the specified buffer.",
+  "prototype": "void EsetPalette( int16_t colorNum, int16_t count, int16_t\n*palettePtr );",
+  "operation": "Sets several entries in the colour\ntable from the specified buffer.",
+  "function": true,
+  "order": 728,
+  "parent": "screen-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-esetpalette/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 84,
+      "args": [
+        {
+          "width": "W",
+          "operand": "colorNum"
+        },
+        {
+          "width": "W",
+          "operand": "count"
+        },
+        {
+          "width": "L",
+          "operand": "palettePtr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetpale.ui -->
+»Set palette registers« - Sets several entries in the colour
+table from the specified buffer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetpale.ui -->
+84
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetpale.ui -->
+The XBIOS routine EsetPalette sets <i>count</i> colour
+entries from <i>colorNum</i> on in the colour table to the values in
+array <i>palettePtr</i>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetpale.ui -->
+The function has no return.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetpale.ui -->
+The function is available only in the TOS of the Atari TT.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetpale.ui -->
+<a href="/historical/en/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetpale.ui -->
+<a href="/historical/en/bindings-for-esetpalette/">Binding</a> &nbsp; <a href="/historical/en/egetpalette/">EgetPalette</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetpale.ui -->
+<br>&nbsp;
+<pre>pea       palettePtr      ; Offset 6
+move.w    count,-(sp)     ; Offset 4
+move.w    colorNum,-(sp)  ; Offset 2
+move.w    #84,-(sp)       ; Offset 0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $A(sp),sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

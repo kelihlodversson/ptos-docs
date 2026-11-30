@@ -1,0 +1,93 @@
+<!--
+{
+  "title": "fix31",
+  "path": "gem/vdi/structures/fix31.ui",
+  "id": "fix31",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/vdi-strukturen/",
+      "label": "VDI-Strukturen"
+    },
+    {
+      "href": "/historical/de/color-tab/",
+      "label": "COLOR_TAB"
+    },
+    {
+      "href": "/historical/de/font-hdr/",
+      "label": "FONT_HDR"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "VDI-Strukturen",
+  "description": "fix31",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2533,
+  "parent": "vdi-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/structures/fix31.ui -->
+<p>Der Datentyp fix31 entspricht dem Typ LONG, und wird in
+Zusammenhang mit Vektorfonts benötigt, wo mit Positonen und
+Schrittweiten in 1/65536 gerechnet wird. Dabei entspricht die Weite
+eines Pixels dem Wert 65536. Die oberen 16 Bit repräsentieren den
+<b>Vorkommaanteil</b> und die unteren 16 Bit die
+<b>Nachkommastellen</b>.
+</p>
+<p>Beispiele:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>hex.</td>
+  <td>dez.</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>$00010000</td>
+  <td>65536</td>
+  <td>1.0 Pixel</td>
+</tr>
+<tr>
+  <td>$0001c000</td>
+  <td>114688</td>
+  <td>1.75 Pixel</td>
+</tr>
+<tr>
+  <td>$fffec000</td>
+  <td>-81920</td>
+  <td>-1.25 Pixel</td>
+</tr>
+<tr>
+  <td>$fffe4000</td>
+  <td>-114688</td>
+  <td>-1.75 Pixel</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p><b>Wichtig:</b> Der Nachkommateil darf <i>niemals</i>
+abgeschnitten werden!
+</p>
+<p>Um Schrittweiten aufzusummieren (z.B. von <a href="/historical/de/vqt-advance/">vqt_advance</a>) und dann
+die Pixelposition für die korrekte Positionierung des Cursors zu
+berechnen, sollte man wie folgt vorgehen:
+</p>
+<pre>int16_t fix31_to_pixel( fix31 a )
+{
+   int16_t b;
+
+   b = (int16_t) (( a + 32768L ) &gt;&gt; 16 ); /* runden !! */
+   return( b );                           /* Pixelwert zurückgeben */
+}
+</pre>
+<p>Querverweis: <a href="/historical/de/das-gdos/">GDOS</a> &nbsp; <a href="/historical/de/nvdi/">NVDI</a> &nbsp; <a href="/historical/de/speedogdos/">SpeedoGDOS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

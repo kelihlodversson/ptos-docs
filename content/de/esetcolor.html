@@ -1,0 +1,114 @@
+<!--
+{
+  "title": "EsetColor",
+  "path": "xbios/bildscrm/esetcolo.ui",
+  "id": "EsetColor",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bildschirmfunktionen/",
+      "label": "Bildschirmfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-esetbank/",
+      "label": "Bindings für EsetBank"
+    },
+    {
+      "href": "/historical/de/bindings-fur-esetcolor/",
+      "label": "Bindings für EsetColor"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Bildschirmfunktionen",
+  "description": "Schreibt einen Eintrag in die Farbtabelle.",
+  "prototype": "int16_t EsetColor( int16_t colorNum, int16_t color );",
+  "operation": "Schreibt einen Eintrag in die\nFarbtabelle.",
+  "function": true,
+  "order": 724,
+  "parent": "bildschirmfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-esetcolor/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 83,
+      "args": [
+        {
+          "width": "W",
+          "operand": "colorNum"
+        },
+        {
+          "width": "W",
+          "operand": "color"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetcolo.ui -->
+»Set color entry« - Schreibt einen Eintrag in die
+Farbtabelle.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetcolo.ui -->
+83
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetcolo.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine EsetColor setzt den Farbeintrag
+<i>colorNum</i> (0..255) in der Farbtabelle auf den Wert
+<i>color</i>; ein negativer Wert verändert den Eintag nicht.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetcolo.ui -->
+Die Funktion liefert die vorherige Einstellung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetcolo.ui -->
+Die Funktion steht nur im <a href="/historical/de/tos/">TOS</a> des Atari-TT zur Verfügung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetcolo.ui -->
+<a href="/historical/de/bildschirmfunktionen/">Bildschirmfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetcolo.ui -->
+<a href="/historical/de/bindings-fur-esetcolor/">Binding</a> &nbsp; <a href="/historical/de/setcolor/">Setcolor</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetcolo.ui -->
+<br>&nbsp;
+<pre>move.w    color,-(sp)     ; Offset 4
+move.w    colorNum,-(sp)  ; Offset 2
+move.w    #83,-(sp)       ; Offset 0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #6,sp           ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

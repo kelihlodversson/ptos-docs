@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "Bindings for show_mouse",
+  "path": "linea/shmouse.ui",
+  "id": "Bindings_20for_20show_mouse",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/show-mouse/",
+      "label": "Show mouse"
+    },
+    {
+      "href": "/historical/en/show-mouse/",
+      "label": "Show mouse"
+    },
+    {
+      "href": "/historical/en/hide-mouse/",
+      "label": "Hide mouse"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Show mouse",
+  "description": "Bindings for show_mouse",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1840,
+  "parent": "show-mouse"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/shmouse.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Pure-C:</td>
+<td> void show_mouse( int16_t flag );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td> It is assumed that the <a href="/historical/en/vdi-bindings/#intin">intin</a> field has already been entered in
+the Line-A parameter block.
+<br>&nbsp;
+<pre>movem.l   D0-D2/A0-A2,-(A7)  ; Save registers
+move.l    pParamblk,A0       ; Pointer parameter block <a href="/historical/en/linea/">LINEA</a>
+move.w    (8,A0),A1          ; <a href="/historical/en/vdi-bindings/#intin">intin</a> to A1
+move.w    flag,(A1)          ; Flag to <a href="/historical/en/vdi-bindings/#intin">intin</a>[0]
+dc.w      $A009              ; <a href="/historical/en/line-a/">Line-A</a> opcode
+movem.l   (A7)+,D0-D2/A0-A2  ; Restore registers
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

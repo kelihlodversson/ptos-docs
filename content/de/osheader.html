@@ -1,0 +1,136 @@
+<!--
+{
+  "title": "OSHEADER",
+  "path": "anhang/typedefs/OSHEADER.ui",
+  "id": "OSHEADER",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/typdefinitionen/",
+      "label": "Typdefinitionen"
+    },
+    {
+      "href": "/historical/de/oheader/",
+      "label": "OHEADER"
+    },
+    {
+      "href": "/historical/de/printdesc/",
+      "label": "PrintDesc"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Typdefinitionen",
+  "description": "OSHEADER",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3731,
+  "parent": "typdefinitionen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/typedefs/OSHEADER.ui -->
+<a id="SYSHDR"></a>
+<a id="TOS_2C_20Versionsnummer_20von"></a>
+<a id="EmuTOS_2C_20Ermitteln_20von"></a>
+<pre>typedef struct _osheader
+{
+    uint16_t    os_entry;       /* BRAnch-Instruktion zum Reset-Handler */
+    uint16_t    os_version;     /* <a href="/historical/de/tos/">TOS</a>-Versionsnummer                   */
+    void       *reseth;         /* Zeiger auf Reset-Handler             */
+    struct _osheader *os_beg;   /* Basisadresse des Betriebssystems     */
+    void       *os_end;         /* erstes nicht vom BS benutztes Byte   */
+    int32_t     os_rsvl;        /* reserviert                           */
+    <a href="/historical/de/gem-mupb/">GEM_MUPB</a>   *os_magic;       /* <a href="/historical/de/gem/">GEM</a>-Memory-Usage-Parameter-Block     */
+    int32_t     os_date;        /* <a href="/historical/de/tos/">TOS</a>-Datum (englisch !) im BCD-Format */
+    uint16_t    os_conf;        /* verschiedene Konfigurationsbits      */
+    uint16_t    os_dosdate;     /* <a href="/historical/de/tos/">TOS</a>-Datum im <a href="/historical/de/gemdos/">GEMDOS</a>-Format           */
+
+    /* Die folgenden Komponenten stehen erst ab <a href="/historical/de/tos/">TOS</a>-Version 1.02
+       (Blitter-<a href="/historical/de/tos/">TOS</a>) zur Verfügung */
+    int8_t    **p_root;         /* Basisadresse des <a href="/historical/de/gemdos/">GEMDOS</a>-Pools        */
+    int8_t    **pkbshift;       /* Zeiger auf <a href="/historical/de/bios/">BIOS</a>-<a href="/historical/de/kbshift/">Kbshift</a>-Variable
+                                   Für <a href="/historical/de/tos/">TOS</a> 1.00 siehe <a href="/historical/de/kbshift/">Kbshift</a>           */
+    <a href="/historical/de/process-descriptor-pd-bzw-basepage/#BASEPAGE">BASEPAGE</a>  **p_run;          /* Adresse der Variablen, die einen
+                                   Zeiger auf den aktuellen <a href="/historical/de/gemdos/">GEMDOS</a>-
+                                   Prozess enthält.                     */
+    int8_t     *p_rsv2;         /* reserviert                           */
+                                /* Falls EmuTOS vorhanden, dann 'ETOS'  */
+} OSHEADER;
+</pre>
+<p>Die Struktur taucht auch unter dem Namen SYSHDR auf.
+</p>
+<p><b>Hinweis:</b>
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">os_conf</td>
+<td> Die Komponente <i>os_conf</i> enthält im untersten Bit das
+sogenannte NTSC/PAL-Flag; ist dieses Bit gesetzt, so handelt es sich
+um ein PAL-Videosystem. Die restlichen Bits beinhalten eine
+Länderkennung, die z.B. dazu dienen kann, die zu benutzende Sprache
+zu erkennen. Es gilt die folgende Belegung:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Wert</td>
+  <td>Land</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0 bis 126</td>
+  <td>siehe bei der Beschreibung des <a href="/historical/de/cookie-akp/">_AKP</a>-Cookie</td>
+</tr>
+<tr>
+  <td class="historical-align-center">127</td>
+  <td>Alle Länder werden unterstützt.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Achtung:</b> Um die zu benutzende Sprache zu ermitteln,
+sollte nach Möglichkeit <i>nicht</i> auf den OSHEADER, sondern auf
+den <a href="/historical/de/cookie-akp/">_AKP</a>-Cookie bzw. auf die Funktion <a href="/historical/de/appl-getinfo/">appl_getinfo</a> (Opcode 3)
+zurückgegriffen werden.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">p_root</td>
+<td> Bei <a href="/historical/de/tos/">TOS</a> 1.00 befindet sich der Zeiger bei der Adresse 0x56FA
+(0x7E0A im spanischem <a href="/historical/de/tos/">TOS</a>).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">p_run</td>
+<td>
+<br>&nbsp;
+<pre><a href="/historical/de/process-descriptor-pd-bzw-basepage/#BASEPAGE">BASEPAGE</a> **GetRun (void)
+{
+  int32_t savessp = <a href="/historical/de/super/">Super</a> (0L);
+  OSHEADER *O = *((OSHEADER **)(0x4f2L);
+  <a href="/historical/de/super/">Super</a> ((void *) savessp );
+
+  O = O-&gt;os_beg;  /* wegen eines Fehlers in alter AHDI-Version */
+
+  if (O-&gt;os_version &lt; 0x102)
+  {
+    if ((O-&gt;os_conf &gt;&gt; 1) == 4)      /* PAL-Modus wegshiften */
+      return ((<a href="/historical/de/process-descriptor-pd-bzw-basepage/#BASEPAGE">BASEPAGE</a> **)0x873c);  /* Spanisches <a href="/historical/de/tos/">TOS</a> 1.0   */
+    else
+      return ((<a href="/historical/de/process-descriptor-pd-bzw-basepage/#BASEPAGE">BASEPAGE</a> **)0x602c);
+  }
+  else
+    return O-&gt;p_run;
+}
+</pre>
+
+</td></tr>
+</tbody></table></div>
+
+<p>Querverweis: <a href="/historical/de/kbshift/">Kbshift</a> &nbsp; <a href="/historical/de/die-systemvariablen/#UDO__sysbase">_sysbase</a> &nbsp; <a href="/historical/de/die-systemvariablen/">Systemvariablen</a> &nbsp; <a href="/historical/de/die-systemvektoren/">Systemvektoren</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "Tsettime",
+  "path": "gemdos/datetime/tsettime.ui",
+  "id": "Tsettime",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/datum-und-uhrzeit/",
+      "label": "Datum und Uhrzeit"
+    },
+    {
+      "href": "/historical/de/bindings-fur-tsetitimer/",
+      "label": "Bindings für Tsetitimer"
+    },
+    {
+      "href": "/historical/de/bindings-fur-tsettime/",
+      "label": "Bindings für Tsettime"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Datum und Uhrzeit",
+  "description": "setzt die Uhrzeit.",
+  "prototype": "int16_t Tsettime ( uint16_t time );",
+  "operation": "setzt die Uhrzeit.",
+  "function": true,
+  "order": 1531,
+  "parent": "datum-und-uhrzeit",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-tsettime/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 45,
+      "args": [
+        {
+          "width": "W",
+          "operand": "time"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsettime.ui -->
+»set time« - setzt die Uhrzeit.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsettime.ui -->
+45
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsettime.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Tsettime setzt die Uhrzeit. Der Parameter
+<i>time</i> muß wie folgt codiert werden:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bits</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0-4</td>
+<td> Sekunden im Zweierschritt (0-29)
+</td></tr>
+
+<tr><td class="historical-nowrap">5-10</td>
+<td> Minuten (0-59)
+</td></tr>
+
+<tr><td class="historical-nowrap">11-15</td>
+<td> Stunden (0-23)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Ab dem Blitter-<a href="/historical/de/tos/">TOS</a> 1.02 wird die Zeit auch in
+der jeweils vorhandenen Hardware-Uhr gesetzt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsettime.ui -->
+Ein Rückgabewert von -1 kennzeichnet ein ungültiges
+Zeitformat.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsettime.ui -->
+Alle GEMDOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsettime.ui -->
+<a href="/historical/de/datum-und-uhrzeit/">Datum und Uhrzeit</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsettime.ui -->
+<a href="/historical/de/bindings-fur-tsettime/">Binding</a> &nbsp; <a href="/historical/de/tgettime/">Tgettime</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/tsettime.ui -->
+<br>&nbsp;
+<pre>move.w    time,-(sp)   ; Offset 2
+move.w    #45,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

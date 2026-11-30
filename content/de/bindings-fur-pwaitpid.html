@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "Bindings für Pwaitpid",
+  "path": "gemdos/prozess/pwaitpid.ui",
+  "id": "Bindings_20f_C3_BCr_20Pwaitpid",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/pwaitpid/",
+      "label": "Pwaitpid"
+    },
+    {
+      "href": "/historical/de/pwaitpid/",
+      "label": "Pwaitpid"
+    },
+    {
+      "href": "/historical/de/speicherverwaltung/",
+      "label": "Speicherverwaltung"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Pwaitpid",
+  "description": "Bindings für Pwaitpid",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1634,
+  "parent": "pwaitpid"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwaitpid.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/de/pwaitpid/">Pwaitpid</a> ( int16_t pid, int16_t flag, int32_t *rusage
+);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       rusage       ; Offset 6
+move.w    flag,-(sp)   ; Offset 4
+move.w    pid,-(sp)    ; Offset 2
+move.w    #314,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $A(sp),sp    ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

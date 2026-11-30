@@ -1,0 +1,184 @@
+<!--
+{
+  "title": "init_xmemrec",
+  "path": "xbios/startrac/init_xmr.ui",
+  "id": "init_xmemrec",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-init-hrppeak/",
+      "label": "Bindings für init_hrppeak"
+    },
+    {
+      "href": "/historical/de/bindings-fur-init-xmemrec/",
+      "label": "Bindings für init_xmemrec"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "memory-record im HalfBuffer-System",
+  "prototype": "int32_t xbios ( 500, 140, int16_t select, int32_t startadr1,\nint32_t startadr2, int32_t len, int32_t endcount, int16_t fileart,\nint32_t peakbuf );",
+  "operation": "memory-record im HalfBuffer-System",
+  "function": true,
+  "order": 1259,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-init-xmemrec/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#140"
+        },
+        {
+          "width": "W",
+          "operand": "select"
+        },
+        {
+          "width": "L",
+          "operand": "startadr1"
+        },
+        {
+          "width": "L",
+          "operand": "startadr2"
+        },
+        {
+          "width": "L",
+          "operand": "len"
+        },
+        {
+          "width": "L",
+          "operand": "endcount"
+        },
+        {
+          "width": "W",
+          "operand": "fileart"
+        },
+        {
+          "width": "L",
+          "operand": "peakbuf"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmr.ui -->
+»init_xmemrec« - memory-record im HalfBuffer-System
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmr.ui -->
+500, 140
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmr.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>select</i></td>
+<td> Aufnahmeart
+<br>0 = Aufnahme mit 16Bit über FIFO
+<br>1 = Aufnahme mit 16Bit über DSP
+<br>2 = 8-Kanal-Aufnahme mit 16Bit über FIFO
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>startadr1</i></td>
+<td> Aufnahme-Startadresse Buffer1
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>startadr2</i></td>
+<td> Aufnahme-Startadresse Buffer2
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>len</i></td>
+<td> Blocklänge der Buffer
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>endcount</i></td>
+<td> Aufnahmelänge bzw. Zählerende (in Byte)
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>fileart</i></td>
+<td> 3 = WAV-Datei anlegen
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>peakbuf</i></td>
+<td> Adresse Zwischenspeicher für Peakwerte
+
+</td></tr>
+</tbody></table></div>
+
+<br>Momentan wird bei select = 2 nur 1 Stereokanal abgespeichert!
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmr.ui -->
+Adresse Rückgabewerte
+<br>int32_t 0 memposition
+<br>int32_t 4 memflag
+<br>int32_t 8 break
+<br>int32_t 12 fehler (nicht bei select=1)
+<br>int32_t 16 peakwert (nur bei select=0)
+<br>int32_t 20 peakbuffer-position (nur bei select=0)
+<br>int32_t 24 zählerposition
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmr.ui -->
+Diese Funktionen stehen nur zur Verfügung, wenn der Treiber
+der Startrack Soundkarte gestartet wurde.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmr.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmr.ui -->
+<a href="/historical/de/bindings-fur-init-xmemrec/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_xmr.ui -->
+<br>&nbsp;
+<pre>move.l    peakbuf,-(sp)    ; Offset 24
+move.w    fileart,-(sp)    ; Offset 22
+move.l    endcount,-(sp)   ; Offset 18
+move.l    len,-(sp)        ; Offset 14
+move.l    startadr2,-(sp)  ; Offset 10
+move.l    startadr1,-(sp)  ; Offset 6
+move.w    select,-(sp)     ; Offset 4
+move.w    #140,-(sp)       ; Offset 2
+move.w    #500,-(sp)       ; Offset 0
+trap      #14              ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       28(sp),sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

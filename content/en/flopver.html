@@ -1,0 +1,207 @@
+<!--
+{
+  "title": "Flopver",
+  "path": "xbios/laufwerk/flopver.ui",
+  "id": "Flopver",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/drive-functions/",
+      "label": "Drive functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-floprd/",
+      "label": "Bindings for Floprd"
+    },
+    {
+      "href": "/historical/en/bindings-for-flopver/",
+      "label": "Bindings for Flopver"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Drive functions",
+  "description": "Verify sectors of a floppy disk.",
+  "prototype": "int16_t Flopver( void *buf, int32_t filler, int16_t devno,\nint16_ sectno, int16_t trackno, int16_t sideno, int16_t count );",
+  "operation": "Verify sectors of a floppy disk.",
+  "function": true,
+  "order": 951,
+  "parent": "drive-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-flopver/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 19,
+      "args": [
+        {
+          "width": "L",
+          "operand": "buf"
+        },
+        {
+          "width": "L",
+          "operand": "filler"
+        },
+        {
+          "width": "W",
+          "operand": "devno"
+        },
+        {
+          "width": "W",
+          "operand": "sectno"
+        },
+        {
+          "width": "W",
+          "operand": "trackno"
+        },
+        {
+          "width": "W",
+          "operand": "sideno"
+        },
+        {
+          "width": "W",
+          "operand": "count"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/flopver.ui -->
+»Floppy verify« - Verify sectors of a floppy disk.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/flopver.ui -->
+19
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/flopver.ui -->
+The XBIOS routine Flopver verifies that a series of sectors
+can be read without error from a floppy disk drive. The following
+apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">buf</td>
+<td> Pointer to a 1024 byte block of memory into which the sectors
+to be verified can be read
+</td></tr>
+
+<tr><td class="historical-nowrap">filler</td>
+<td> Unused (should be set to 0)
+</td></tr>
+
+<tr><td class="historical-nowrap">devno</td>
+<td> Drive:
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>Drive A:</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>Drive B:</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">sectno</td>
+<td> Start sector (normally between 1 and 9)
+</td></tr>
+
+<tr><td class="historical-nowrap">trackno</td>
+<td> Track nummer (normally between 0 and 79)
+</td></tr>
+
+<tr><td class="historical-nowrap">sideno</td>
+<td> Side of the floppy disk (0 or 1)
+</td></tr>
+
+<tr><td class="historical-nowrap">count</td>
+<td> Number of sectors to be verified
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> After the call one finds in the parameter
+<i>buf</i> a NULL-terminated list of 16-bit words containing the
+numbers of the defective sectors. So the function does <i>not</i>
+compare sectors with a block of memory; instead it always reads the
+sectors into the same buffer. This only verifies that the sectors can
+be read correctly, or if read errors occur during reading.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/flopver.ui -->
+The function returns the value 0 if the list stored in the
+parameter <i>buf</i> is valid, or a non-zero value otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/flopver.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/flopver.ui -->
+<a href="/historical/en/drive-functions/">Drive functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/flopver.ui -->
+<a href="/historical/en/bindings-for-flopver/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/flopver.ui -->
+<br>&nbsp;
+<pre>move.w    count,-(sp)    ; Offset 18
+move.w    sideno,-(sp)   ; Offset 16
+move.w    trackno,-(sp)  ; Offset 14
+move.w    sectno,-(sp)   ; Offset 12
+move.w    devno,-(sp)    ; Offset 10
+move.l    filler,-(sp)   ; Offset  6
+pea       buf            ; Offset  2
+move.w    #19,-(sp)      ; Offset  0
+trap      #14            ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $14(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/flopver.ui -->
+Fehler%=Xbios(19,L:buf%,L:filler%,W:devno%,W:sectno,W:trackno%,W:sideno%,W:count%)
+<!-- END_TOS.HYP -->
+</template>

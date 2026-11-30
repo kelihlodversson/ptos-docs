@@ -1,0 +1,125 @@
+<!--
+{
+  "title": "Bindings for edit_set_dirty",
+  "path": "gem/aes/edit_/edit_set_dirty.ui",
+  "id": "Bindings_20for_20edit_set_dirty",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/edit-set-dirty/",
+      "label": "edit_set_dirty"
+    },
+    {
+      "href": "/historical/en/edit-set-dirty/",
+      "label": "edit_set_dirty"
+    },
+    {
+      "href": "/historical/en/edit-set-font/",
+      "label": "edit_set_font"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "edit_set_dirty",
+  "description": "Bindings for edit_set_dirty",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2695,
+  "parent": "edit-set-dirty"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_dirty.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/historical/en/edit-set-dirty/">edit_set_dirty</a> ( <a href="/historical/en/object/">OBJECT</a> *tree, int16_t obj, int16_t dirty
+);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>void <a href="/historical/en/edit-set-dirty/">edit_set_dirty</a> ( <a href="/historical/en/object/">OBJECT</a> *tree, int16_t obj,
+                      int16_t dirty )
+{
+   int_in[0]  = obj;
+   int_in[1]  = 7;      /* Sub-opcode for function */
+   int_in[2]  = dirty;
+
+   addr_in[0] = tree;
+
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>( 217 );
+
+   return;
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>217   # Function opcode</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>3     # Entry in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>0     # Entry in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>1     # Entry in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>0     # Entry in addr_out</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>obj</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1]</td>
+  <td>7     # Sub-opcode</td>
+</tr>
+<tr>
+  <td>int_in+4</td>
+  <td>int_in[4]</td>
+  <td>dirty</td>
+</tr>
+<tr>
+  <td>addr_in</td>
+  <td>addr_in[0]</td>
+  <td>tree</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

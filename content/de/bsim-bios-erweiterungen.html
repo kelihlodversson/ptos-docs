@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "BSIM-BIOS-Erweiterungen",
+  "path": "bios/bios_bsim.u",
+  "id": "BSIM-BIOS-Erweiterungen",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bios/",
+      "label": "BIOS"
+    },
+    {
+      "href": "/historical/de/xbra-verfahren/",
+      "label": "XBRA-Verfahren"
+    },
+    {
+      "href": "/historical/de/bsim-id/",
+      "label": "bsim_id"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "BIOS",
+  "description": "BSIM-BIOS-Erweiterungen",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3720,
+  "parent": "bios"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bios_bsim.u -->
+<a id="BSIM"></a>
+<p>Die Grundidee des Drive-B-Simulator war, eine Diskette in den
+Speicher einzulesen und als RAM-Disk zu betreiben. Die Funktion
+'Diskette schreiben' schreibt die RAM-Disk auf eine Diskette zurück.
+Mit der Einführung des 'Swap-Modus' arbeitet das Programm auch mit
+Anwendungen, die stur auf Laufwerk A zugreifen.
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">• <a href="/historical/de/bsim-id/">bsim_id</a></td>
+<td> Ermittelt, ob BSIM verfügbar ist
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/drv-change/">drv_change</a></td>
+<td> Tauscht Laufwerke
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/drvprotec/">drvprotec</a></td>
+<td> Schützt Laufwerke
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/dstate/">dstate</a></td>
+<td> Get details about the drive
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/kill-disk/">kill_disk</a></td>
+<td> Löscht Diskette
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/load-disk/">load_disk</a></td>
+<td> Lädt eine Diskette in den Speicher
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/historical/de/save-disk/">save_disk</a></td>
+<td> Schreibt Diskette.
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Note:</b> Drive-B-Simulator uses the same XBRA ID as BlitSim
+('BSIM').
+</p>
+<p><b>Configuration file:</b>
+</p>
+<p>The config file BSTAT.INF is an array of 18 bytes. The following
+apply:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Offset</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">0..15</td>
+<td> Write lock status (0 or 1) for each drive, from byte 0=A to
+byte 15=P
+</td></tr>
+
+<tr><td class="historical-nowrap">16</td>
+<td> Load disk at startup (0 or 1)
+</td></tr>
+
+<tr><td class="historical-nowrap">17</td>
+<td> Swap drives at startup (0 or 1)
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Warning</b> Calls to this <a href="/historical/de/bios/">BIOS</a> extension must be avoided
+because Drive-B-Simulator uses undocumented <a href="/historical/de/tos/">TOS</a> features and
+hard-coded addresses which prevent it from working under EmuTOS.
+</p>
+<p>Vorgestellt in der deutsche Zeitschrift <a href="/historical/de/tos/">TOS</a> 3/1992.
+</p>
+<!-- END_TOS.HYP -->
+</template>

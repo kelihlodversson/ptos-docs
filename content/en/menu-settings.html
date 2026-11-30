@@ -1,0 +1,144 @@
+<!--
+{
+  "title": "menu_settings",
+  "path": "gem/aes/menu_/menu_settings.ui",
+  "id": "menu_settings",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/menu-library/",
+      "label": "Menu library"
+    },
+    {
+      "href": "/historical/en/bindings-for-menu-register/",
+      "label": "Bindings for menu_register"
+    },
+    {
+      "href": "/historical/en/bindings-for-menu-settings/",
+      "label": "Bindings for menu_settings"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Menu library",
+  "description": "Set or inquire popup/submenu parameters.",
+  "prototype": "int16_t menu_settings ( int16_t me_flag, MN_SET *me_values );",
+  "operation": "Set or inquire popup/submenu parameters.",
+  "function": true,
+  "order": 2986,
+  "parent": "menu-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-menu-settings/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_settings.ui -->
+»Menu settings« - Set or inquire popup/submenu parameters.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_settings.ui -->
+39
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_settings.ui -->
+The call menu_settings enables manipulation of the global
+parameters for popups and for submenus. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">me_flag</td>
+<td> Parameter
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>Inquire current settings</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>Set current settings from <a href="/historical/en/mn-set/">MN_SET</a></td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">me_values</td>
+<td> Pointer to <a href="/historical/en/mn-set/">MN_SET</a> structure
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The settings made with this function apply not
+just for the calling program, but for the whole system. For this
+reason this call should <i>not</i> be used by normal application
+programs but only in configuration programs (such as <a href="/historical/en/about-xcontrol/">CPX modules</a>, for
+instance).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_settings.ui -->
+The function always returns the value 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_settings.ui -->
+This function is available only with AES versions 3.30 and
+above.
+<br>&nbsp;
+<br>The presence of this function can be ascertained with a call of
+<a href="/historical/en/appl-getinfo/#UDO__25apgi_9">appl_getinfo</a> (opcode 9).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_settings.ui -->
+<a href="/historical/en/menu-library/">Menu library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_settings.ui -->
+<a href="/historical/en/bindings-for-menu-settings/">Binding</a> &nbsp; <a href="/historical/en/menu-popup/">menu_popup</a> &nbsp; <a href="/historical/en/additional-programs-for-magic/#XMEN_MGR">XMEN_MGR</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_settings.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/menu-settings/">menu_settings</a> (int16_t me_flag, <a href="/historical/en/mn-set/">MN_SET</a> *me_values)
+{
+   int_in[0]  = me_flag;
+   addr_in[0] = me_values;
+
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(39) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

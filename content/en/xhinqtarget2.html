@@ -1,0 +1,154 @@
+<!--
+{
+  "title": "XHInqTarget2",
+  "path": "anhang/anhang/xhdi/xhdi_en.ui",
+  "id": "XHInqTarget2",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/xhdi-functions/",
+      "label": "XHDI functions"
+    },
+    {
+      "href": "/historical/en/xhreadwrite/",
+      "label": "XHReadWrite"
+    },
+    {
+      "href": "/historical/en/xhinqdev2/",
+      "label": "XHInqDev2"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "XHDI functions",
+  "description": "Obtain information about a device.",
+  "prototype": "LONG XHInqTarget2 ( UWORD major, UWORD minor, ULONG\n*block_size, ULONG *device_flags, BYTE *product_name, UWORD stringlen\n);",
+  "operation": "Obtain information about a device.",
+  "function": true,
+  "order": 3779,
+  "parent": "xhdi-functions"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+»XHInqTarget2« - Obtain information about a device.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+11
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+XHInqTarget2 returns information about the device specified by
+<i>major</i> and <i>minor</i> (in <i>device_flags</i>: an attribute
+vector, in <i>product_name</i>: optionally the product descriptin of
+the device). Reservations made with <a href="/historical/en/xhreserve/">XHReserve</a> are respected.
+<br>&nbsp;
+<br>This function is available only with XHDI version 1.01 and
+above.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">block_size</td>
+<td> Block size for this device (important for <a href="/historical/en/xhreadwrite/">XHReadWrite</a>); usually
+512.
+</td></tr>
+
+<tr><td class="historical-nowrap">device_flags</td>
+<td> (Bit set -&gt; Capability available):
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit 0:</td>
+<td> Device is stoppable (<a href="/historical/en/xhinqtarget/#XH_TARGET_STOPPABLE">XH_TARGET_STOPPABLE</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 1:</td>
+<td> The medium is removable (<a href="/historical/en/xhinqtarget/#XH_TARGET_REMOVABLE">XH_TARGET_REMOVABLE</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 2:</td>
+<td> The eject mechanism can be locked (<a href="/historical/en/xhinqtarget/#XH_TARGET_LOCKABLE">XH_TARGET_LOCKABLE</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 3:</td>
+<td> The device can physically eject the medium
+(<a href="/historical/en/xhinqtarget/#XH_TARGET_EJECTABLE">XH_TARGET_EJECTABLE</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 29:</td>
+<td> Eject mechanism has been locked by the driver
+(<a href="/historical/en/xhinqtarget/#XH_TARGET_LOCKED">XH_TARGET_LOCKED</a>, from XHDI 1.25 up)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 30:</td>
+<td> Device has been stopped by the driver (<a href="/historical/en/xhinqtarget/#XH_TARGET_STOPPED">XH_TARGET_STOPPED</a>, from
+XHDI 1.25 up)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 31:</td>
+<td> The device is currently reserved (<a href="/historical/en/xhinqtarget/#XH_TARGET_RESERVED">XH_TARGET_RESERVED</a>)
+
+</td></tr>
+</tbody></table></div>
+
+<br>All other bits are reserved, drivers should set them to zero.
+</td></tr>
+
+<tr><td class="historical-nowrap">product_name</td>
+<td> Product name of the device, similar to the information returned
+by the SCSI command INQUIRE (maximum <i>stringlen</i> characters
+incl. terminating zero); if this information is not available, the
+driver should return a zero-length string
+</td></tr>
+
+<tr><td class="historical-nowrap">stringlen</td>
+<td> Length of string buffer passed in <i>product_name</i>
+
+</td></tr>
+</tbody></table></div>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Note:</td>
+<td> The caller may pass a zero pointer for <i>blocksize</i>,
+<i>device_flags</i> and <i>product_name.</i>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/historical/en/xhdi-functions/">XHDI functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/historical/en/arbitration/">Arbitration</a> &nbsp; <a href="/historical/en/the-system-variables/#UDO__drvbits">_drvbits</a> &nbsp; <a href="/historical/en/recommended-partition-types/">Partition types</a> &nbsp; <a href="/historical/en/the-system-variables/">System variables</a> &nbsp; <a href="/historical/en/xhdi-cookie/">XHDI cookie</a> &nbsp; <a href="/historical/en/xhdi-extended-harddisk-interface-version-1-30/#XHDI">XHDI</a>
+terminology
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

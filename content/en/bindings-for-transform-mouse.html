@@ -1,0 +1,67 @@
+<!--
+{
+  "title": "Bindings for transform_mouse",
+  "path": "linea/trmouse.ui",
+  "id": "Bindings_20for_20transform_mouse",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/transform-mouse/",
+      "label": "Transform mouse"
+    },
+    {
+      "href": "/historical/en/transform-mouse/",
+      "label": "Transform mouse"
+    },
+    {
+      "href": "/historical/en/undraw-sprite/",
+      "label": "Undraw sprite"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Transform mouse",
+  "description": "Bindings for transform_mouse",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1842,
+  "parent": "transform-mouse"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/trmouse.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Pure-C:</td>
+<td> void transform_mouse( <a href="/historical/en/mform/">MFORM</a> *mform );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>; Save registers
+movem.l   D0-D2/A0-A2,-(A7)
+; Pointer parameter block <a href="/historical/en/linea/">LINEA</a>
+move.l    pParamblk,A0
+; Save old value of the <a href="/historical/en/vdi-bindings/#intin">intin</a> field
+move.l    (8,A0),-(A7)
+; Field with mouse form in <a href="/historical/en/linea/">LINEA</a>.<a href="/historical/en/vdi-bindings/#intin">intin</a>
+move.l    mform,(8,A0)
+; <a href="/historical/en/line-a/">Line-A</a> opcode
+dc.w      $A00B
+; Pointer parameter block <a href="/historical/en/linea/">LINEA</a>
+move.l    pParamblk,A0
+; Restore old value of the <a href="/historical/en/vdi-bindings/#intin">intin</a> field
+move.l    (A7)+,(8,A0)
+; Restore registers
+movem.l   (A7)+,D0-D2/A0-A2
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

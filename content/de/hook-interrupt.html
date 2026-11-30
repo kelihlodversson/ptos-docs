@@ -1,0 +1,145 @@
+<!--
+{
+  "title": "hook_interrupt",
+  "path": "xbios/pci_bios/hook_interrupt.ui",
+  "id": "hook_interrupt",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/pci-bios/",
+      "label": "PCI-BIOS"
+    },
+    {
+      "href": "/historical/de/bindings-fur-get-routing/",
+      "label": "Bindings für get_routing"
+    },
+    {
+      "href": "/historical/de/bindings-fur-hook-interrupt/",
+      "label": "Bindings für hook_interrupt"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "PCI-BIOS",
+  "description": "»Hook Interrupt Vector«",
+  "prototype": "int32_t hook_interrupt (int32_t handle, uint32_t *routine,\nuint32_t *parameter);",
+  "operation": "»Hook Interrupt Vector«",
+  "function": true,
+  "order": 1033,
+  "parent": "pci-bios",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-hook-interrupt/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 311,
+      "args": [
+        {
+          "width": "L",
+          "operand": "handle"
+        },
+        {
+          "width": "L",
+          "operand": "routine"
+        },
+        {
+          "width": "L",
+          "operand": "parameter"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/hook_interrupt.ui -->
+»Hook Interrupt Vector«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/hook_interrupt.ui -->
+311
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/hook_interrupt.ui -->
+This function hooks the driver into the interrupt chain to
+which a specific interrupt on the given card is routed. The interrupt
+is enabled on the system level, however, it is the drivers
+responsibility to enable the interrupt on the card as needed.
+<br>&nbsp;
+<br>The driver should first hook into the interrupt chain, and then
+enable the interrupt on the card, in order not to cause spurious
+interrupts.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">handle</td>
+<td> Geräte-Handle des gewählten PCI-Gerätes
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">routine</td>
+<td> Zeiger auf den Interrupt-Handler des Treibers
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">parameter</td>
+<td> Zeiger auf Parameter für Interrupt-Handler, dies ist ein vom
+Treiber frei zu wählender Wert, der bei jedem Aufruf des Handlers vom
+<a href="/historical/de/bios/">BIOS</a> mitübergeben wird.
+<br>&nbsp;
+<br>Dadurch könnteein einziger Interrupt-Handler auch mehrere
+baugleiche PCI-Geräte bedienen.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/hook_interrupt.ui -->
+<a href="/historical/de/pci-bios-fehlercodes/">PCI-BIOS Fehlercodes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/hook_interrupt.ui -->
+PCI-BIOS V2.00
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/hook_interrupt.ui -->
+<a href="/historical/de/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/hook_interrupt.ui -->
+<a href="/historical/de/bindings-fur-hook-interrupt/">Binding</a> &nbsp; <a href="/historical/de/unhook-interrupt/">unhook_interrupt</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/hook_interrupt.ui -->
+<br>&nbsp;
+<pre>move.l    parameter,-(sp) ; Offset 10
+move.l    routine,-(sp)   ; Offset 6
+move.l    handle,-(sp)    ; Offset 2
+move.w    #311,-(sp)      ; Offset 0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+lea       14(sp),sp       ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

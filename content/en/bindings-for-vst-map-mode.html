@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "Bindings for vst_map_mode",
+  "path": "gem/vdi/attribut/text/vst_map_mode.ui",
+  "id": "Bindings_20for_20vst_map_mode",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/superior-attributes/",
+      "label": "Superior attributes"
+    },
+    {
+      "href": "/historical/en/vst-map-mode/",
+      "label": "vst_map_mode"
+    },
+    {
+      "href": "/historical/en/vst-name/",
+      "label": "vst_name"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Superior attributes",
+  "description": "Bindings for vst_map_mode",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1970,
+  "parent": "superior-attributes"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_map_mode.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/historical/en/vst-map-mode/">vst_map_mode</a> ( int16_t handle, int16_t mode );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/vst-map-mode/">vst_map_mode</a> (int16_t handle, int16_t mode)
+{
+   <a href="/historical/en/vdi-bindings/#intin">intin</a>[0] = mode;
+   <a href="/historical/en/vdi-bindings/#intin">intin</a>[1] = 1;       /* <a href="/historical/en/the-pfontinfo-structure/#Mapping">Mapping</a> zurückliefern */
+
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0] = 236;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3] = 2;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[5] = 0;
+   <a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/historical/en/vdi-bindings/#vdi">vdi</a> ();
+
+   return ( <a href="/historical/en/vdi-bindings/#intout">intout</a>[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gem/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>236   # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # entry in <a href="/historical/en/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # entry in <a href="/historical/en/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>2     # entry in <a href="/historical/en/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>1     # entry in <a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/historical/en/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intin">intin</a></td>
+  <td><a href="/historical/en/vdi-bindings/#intin">intin</a>[0]</td>
+  <td>mode</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intin">intin</a>+2</td>
+  <td><a href="/historical/en/vdi-bindings/#intin">intin</a>[1]</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/historical/en/vdi-bindings/#intout">intout</a>[0]</td>
+  <td>Return value</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

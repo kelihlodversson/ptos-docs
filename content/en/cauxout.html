@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Cauxout",
+  "path": "gemdos/chrinout/cauxout.ui",
+  "id": "Cauxout",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/character-input-output/",
+      "label": "Character input/output"
+    },
+    {
+      "href": "/historical/en/bindings-for-cauxos/",
+      "label": "Bindings for Cauxos"
+    },
+    {
+      "href": "/historical/en/bindings-for-cauxout/",
+      "label": "Bindings for Cauxout"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Character input/output",
+  "description": "Write a character to the serial port.",
+  "prototype": "int32_t Cauxout ( int16_t c );",
+  "operation": "Write a character to the\nserial port.",
+  "function": true,
+  "order": 1741,
+  "parent": "character-input-output",
+  "bindings": {
+    "href": "/historical/en/bindings-for-cauxout/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 4,
+      "args": [
+        {
+          "width": "W",
+          "operand": "c"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+»Character auxiliary output« - Write a character to the
+serial port.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+4
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+The GEMDOS routine Cauxout writes the character <i>c</i> to
+GEMDOS handle 2 - normally the serial port aux:.
+<br>&nbsp;
+<br><b>Note:</b> The function works correctly with redirection of
+input/output only as of GEMDOS Version 0.15. Atari recommends the use
+of the BIOS function <a href="/historical/en/bconout/">Bconout</a> instead.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+The function returns a negative value in case of error.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+<a href="/historical/en/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+<a href="/historical/en/bindings-for-cauxout/">Binding</a> &nbsp; <a href="/historical/en/cauxin/">Cauxin</a> &nbsp; <a href="/historical/en/bconout/">Bconout</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxout.ui -->
+<br>&nbsp;
+<pre>move.w    c,-(sp)      ; Offset 2
+move.w    #4,-(sp)     ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

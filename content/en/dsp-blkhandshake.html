@@ -1,0 +1,132 @@
+<!--
+{
+  "title": "Dsp_BlkHandShake",
+  "path": "xbios/dsp56001/blkhndsh.ui",
+  "id": "Dsp_BlkHandShake",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/dsp-programming/",
+      "label": "DSP programming"
+    },
+    {
+      "href": "/historical/en/bindings-for-dsp-blkbytes/",
+      "label": "Bindings for Dsp_BlkBytes"
+    },
+    {
+      "href": "/historical/en/bindings-for-dsp-blkhandshake/",
+      "label": "Bindings for Dsp_BlkHandShake"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "DSP programming",
+  "description": "Data transfer to DSP with handshake.",
+  "prototype": "void Dsp_BlkHandShake( int8_t *data_in, int32_t size_in, int8_t\n*data_out, int32_t size_out );",
+  "operation": "Data transfer to DSP with handshake.",
+  "function": true,
+  "order": 862,
+  "parent": "dsp-programming",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dsp-blkhandshake/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 97,
+      "args": [
+        {
+          "width": "L",
+          "operand": "data_in"
+        },
+        {
+          "width": "L",
+          "operand": "size_in"
+        },
+        {
+          "width": "L",
+          "operand": "data_out"
+        },
+        {
+          "width": "L",
+          "operand": "size_out"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkhndsh.ui -->
+»DspBlkHandShake« - Data transfer to DSP with handshake.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkhndsh.ui -->
+97
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkhndsh.ui -->
+The function copies <i>size_in</i> DSP-words from the buffer
+<i>data_in</i> to the DSP. After all data has been transferred, the
+procedure waits until the data has been processed. Then
+<i>size_out</i> DSP-words are copied back into the buffer
+<i>data_out</i>, irrespective of how much data is actually present.
+If no data is to be sent, one has to set <i>size_in</i> to zero. The
+same applies for the receipt; in that case <i>size_out</i> is
+assigned zero. <i>size_in</i> and <i>size_out</i> are limited to 64
+kbyte. Data is only exchanged when the DSP process is ready for this.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkhndsh.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkhndsh.ui -->
+The function is available only on computers with the DSP-56001
+signal processor
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkhndsh.ui -->
+<a href="/historical/en/dsp-programming/">DSP programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkhndsh.ui -->
+<a href="/historical/en/bindings-for-dsp-blkhandshake/">Binding</a> &nbsp; <a href="/historical/en/dsp-doblock/">Dsp_DoBlock</a> &nbsp; <a href="/historical/en/dsp-blkunpacked/">Dsp_BlkUnpacked</a> &nbsp; <a href="/historical/en/dsp-blkwords/">Dsp_BlkWords</a> &nbsp;
+<a href="/historical/en/dsp-blkbytes/">Dsp_BlkBytes</a> &nbsp; <a href="/historical/en/dsp-instream/">Dsp_InStream</a> &nbsp; <a href="/historical/en/dsp-outstream/">Dsp_OutStream</a> &nbsp; <a href="/historical/en/dsp-iostream/">Dsp_IOStream</a> &nbsp;
+<a href="/historical/en/dsp-getwordsize/">Dsp_GetWordSize</a> &nbsp; <a href="/historical/en/dsp-multblocks/">Dsp_MultBlocks</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/blkhndsh.ui -->
+<br>&nbsp;
+<pre>move.l    size_out,-(sp)  ; Offset 14
+pea       data_out        ; Offset 10
+move.l    size_in,-(sp)   ; Offset  6
+pea       data_in         ; Offset  2
+move.w    #97,-(sp)       ; Offset  0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $12(sp),sp      ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

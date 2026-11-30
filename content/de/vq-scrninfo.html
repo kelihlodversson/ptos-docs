@@ -1,0 +1,309 @@
+<!--
+{
+  "title": "vq_scrninfo",
+  "path": "gem/vdi/inquire/vq_scrninfo.ui",
+  "id": "vq_scrninfo",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/auskunftsfunktionen/",
+      "label": "Auskunftsfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vq-ptsinsz/",
+      "label": "Bindings für vq_ptsinsz"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vq-scrninfo/",
+      "label": "Bindings für vq_scrninfo"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Auskunftsfunktionen",
+  "description": "liefert genauere Angaben über das Bildschirmformat",
+  "prototype": "void vq_scrninfo ( int16_t handle, int16_t *work_out );",
+  "operation": "liefert genauere Angaben über\ndas Bildschirmformat",
+  "function": true,
+  "order": 2131,
+  "parent": "auskunftsfunktionen"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vq_scrninfo.ui -->
+»Inquire Screen Information« - liefert genauere Angaben über
+das Bildschirmformat
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="VDI-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vq_scrninfo.ui -->
+102 (Unterfunktion 1, Opcode 2)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vq_scrninfo.ui -->
+Die Funktion vq_scrninfo liefert genauere Angaben über das
+vorhandene Bildschirmformat. Diese Informationen sind in erster Linie
+interessant für Programme, die
+<br>&nbsp;
+<ul>
+<li> schnell Raster aufbauen (auch in TrueColor) und diese mit
+<a href="/historical/de/vro-cpyfm/">vro_cpyfm</a>() auf den Schirm kopieren möchten.
+</li>
+<li> Raster speichern (z.B. XIMGs).
+</li>
+<li> Raster anzeigen.
+</li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vq_scrninfo.ui -->
+Alle Informationen werden über das <i>work_out</i> Array nach
+außen gereicht:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">work_out[0]:</td>
+<td> <b>Formatangabe:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0:</td>
+<td> Interleaved planes, wortweise
+</td></tr>
+
+<tr><td class="historical-nowrap">1:</td>
+<td> Standardformat (komplette Planes)
+</td></tr>
+
+<tr><td class="historical-nowrap">2:</td>
+<td> Packed Pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">-1:</td>
+<td> unbekanntes Format; nicht direkt beschreibbar
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[1]:</td>
+<td> <b>Verfügbarkeit einer CLUT:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0:</td>
+<td> keine CLUT (z.B. TTM 194)
+</td></tr>
+
+<tr><td class="historical-nowrap">1:</td>
+<td> Hardware-CLUT
+</td></tr>
+
+<tr><td class="historical-nowrap">2:</td>
+<td> Software-CLUT (HiColor oder TrueColor)
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[2]:</td>
+<td> Anzahl der Ebenen (Bits) pro Pixel
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[3]:</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[4]:</td>
+<td> Farbanzahl oder 0L (mehr als 2*10^31 Farben)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[5]:</td>
+<td> Breite einer Zeile in Bytes (ab <a href="/historical/de/nvdi/#EdDI">EdDI</a> 1.1)
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[6]:</td>
+<td> +
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[7]:</td>
+<td> Adresse der Bitmap (erst ab <a href="/historical/de/nvdi/#EdDI">EdDI</a> Version 1.1 verfügbar).
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[8]:</td>
+<td> Anzahl der Bits für die Rot-Intensität
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[9]:</td>
+<td> Anzahl der Bits für die Grün-Intensität
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[10]:</td>
+<td> Anzahl der Bits für die Blau-Intensität
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[11]:</td>
+<td> Anzahl der Bits für den Alpha-Channel oder ähnliches
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[12]:</td>
+<td> Anzahl der Bits für Genlock
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[13]:</td>
+<td> Anzahl der nicht benutzen Bits
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[14]:</td>
+<td> <b>Bitorganisation</b> (erst ab <a href="/historical/de/nvdi/#EdDI">EdDI</a> 1.1)
+<br><b>Bei 2-256 Farben:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0 =</td>
+<td> normale Bitreihenfolge
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Bei 32768 Farben (16 Planes):</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0 =</td>
+<td> normale Bitreihenfolge, d.h. 1 Overlay-Bit, 5 Rot-Bits, 5
+Grün-Bits, 5 Blau-Bits
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-1 =</td>
+<td> Falcon-Format, d.h. 5 Rot-Bits, 5 Grün-Bits, 1 Overlay-Bit, 5
+Blau-Bits
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-7 =</td>
+<td> Intel-Modell (Bytes vertauscht) z.B. Crazy Dots
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Bei 65536 Farben (16 Planes):</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0 =</td>
+<td> normale Bitreihenfolge, d.h. 5 Rot-Bits, 6 Grün-Bits und 5
+Blau-Bits
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-7 =</td>
+<td> Intel-Modell (Bytes vertauscht) z.B. Crazy Dots 2
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Bei 16,7 Mio. Farben (24 Planes):</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0 =</td>
+<td> normale Bitreihenfolge, d.h. 8 Rot-Bits, 8 Grün-Bits und 8
+Blau-Bits
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-7 =</td>
+<td> Intel-Modell (Bytes vertauscht)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Bei 16,7 Mio. Farben (32 Planes):</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0 =</td>
+<td> normale Bitreihenfolge, d.h. 8 Overlay-Bits, 8 Rot-Bits, 8
+Grün-Bits und 8 Blau-Bits.
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-7 =</td>
+<td> Intel-Modell (Bytes vertauscht)
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Falls eine Hardware-CLUT (work_out[1] == 1) vorhanden
+ist:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">work_out[16..271]:</td>
+<td> Pixelwert des zugehörigen <a href="/historical/de/vdi/">VDI</a>-Farbindexes
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Falls HiColor, TrueColor oder ähnliches vorhanden ist:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">work_out[16..31]:</td>
+<td> Zuordnung von Bitnummer im Pixel zum Bit der Rotintensität
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[32..47]:</td>
+<td> Zuordnung von Bitnummer im Pixel zum Bit der Grünintensität
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[48..63]:</td>
+<td> Zuordnung von Bitnummer im Pixel zum Bit der Blauintensität
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[64..79]:</td>
+<td> Zuordnung der Bitnummer für Alpha-Channel
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[80..95]:</td>
+<td> Zuordnung der Bitnummer für Genlock
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[96..127]:</td>
+<td> unbenutzte Bits
+</td></tr>
+
+<tr><td class="historical-nowrap">work_out[128..271]:</td>
+<td> reserviert (0)
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vq_scrninfo.ui -->
+ab <a href="/historical/de/nvdi/#EdDI">EdDI</a>-Version 1.00.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vq_scrninfo.ui -->
+<a href="/historical/de/auskunftsfunktionen/">Auskunftsfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Achtung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vq_scrninfo.ui -->
+Das bei <a href="/historical/de/nvdi/">NVDI</a> 2.5x beiliegende Enhancer.prg, das diesen Aufruf
+für Rechner ohne <a href="/historical/de/nvdi/">NVDI</a> simuliert, kopiert manchmal 273 Werte. Es
+sollte deshalb darauf geachtet werden, daß work_out 273 Werte fassen
+kann.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vq_scrninfo.ui -->
+<a href="/historical/de/bindings-fur-vq-scrninfo/">Binding</a> &nbsp; <a href="/historical/de/beispiele-zu-vq-scrninfo/">Beispiel-Belegung</a> &nbsp; <a href="/historical/de/das-ximg-format-fur-pixelbilder/">XIMG-Format</a> &nbsp; <a href="/historical/de/rasterformate/">Rasterformate</a> &nbsp; <a href="/historical/de/nvdi/">NVDI</a> &nbsp; <a href="/historical/de/bitmapformat-bei-druckertreibern/">Bitmapformat bei Druckertreibern</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

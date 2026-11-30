@@ -1,0 +1,214 @@
+<!--
+{
+  "title": "Protobt",
+  "path": "xbios/laufwerk/protobt.ui",
+  "id": "Protobt",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/drive-functions/",
+      "label": "Drive functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-metawrite/",
+      "label": "Bindings for Metawrite"
+    },
+    {
+      "href": "/historical/en/bindings-for-protobt/",
+      "label": "Bindings for Protobt"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Drive functions",
+  "description": "Generate a standard boot-sector for a floppy disk.",
+  "prototype": "void Protobt( void *buf, int32_t serialno, int16_t disktype,\nint16_t execflag );",
+  "operation": "Generate a standard boot-sector for\na floppy disk.",
+  "function": true,
+  "order": 981,
+  "parent": "drive-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-protobt/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 18,
+      "args": [
+        {
+          "width": "L",
+          "operand": "buf"
+        },
+        {
+          "width": "L",
+          "operand": "serialno"
+        },
+        {
+          "width": "W",
+          "operand": "disktype"
+        },
+        {
+          "width": "W",
+          "operand": "execflag"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+»prototype boot sector« - Generate a standard boot-sector for
+a floppy disk.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+18
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+The XBIOS routine Protobt creates a boot-sector for a floppy
+disk. The argument <i>buf</i> points to a 512 byte sized buffer
+holding the contents of the boot-sector. The parameter
+<i>serialno</i> serves to store a serial number in the boot-sector;
+if the variable <i>serialno</i> is greater than 0x01000000, then a
+random number will be stored instead. With <i>disktype</i> one of the
+following floppy disk types will be selected:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">disktype</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;-1</td>
+<td> Don't change disk type
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;0</td>
+<td> 40 tracks, single-sided (180 kbyte)
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;1</td>
+<td> 40 tracks, double-sided (360 kbyte)
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;2</td>
+<td> 80 tracks, single-sided (360 kbyte)
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;3</td>
+<td> 80 tracks, double-sided (720 kbyte)
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;4</td>
+<td> <b>High Density</b> (1,44 Mbyte)
+<br>is only supported if the cookie <a href="/historical/en/cookie-fdc/">_FDC</a> holds the value for HD
+support.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;5</td>
+<td> <b>Extra High Density</b> (2,88 Mbyte)
+<br>is only supported if the cookie _FDC holds the value for ED
+support.
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;&nbsp;&nbsp;6</td>
+<td> 80 tracks, double-sided, 10 sectors (800 kbyte)
+<br>is only supported by EmuTOS since 2024/12/28.
+
+</td></tr>
+</tbody></table></div>
+
+<br>Finally, the parameter <i>execflag</i> determines whether the
+information in the boot-sector can be executed as a program. The
+following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">execflag</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">-1</td>
+<td> Do not alter boot-sector
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;0</td>
+<td> Boot-sector is not executable
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;1</td>
+<td> Boot-sector is executable
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> So that floppy disks may be read on MS-DOS systems
+as well, the first 3 bytes of the boot-sector have to have the values
+0xE9, 0x00 and 0x4E or 0xEB, 0x34 and 0x90 entered; however, floppy
+disks of this kind are then <i>no longer bootable</i> under TOS.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+<a href="/historical/en/drive-functions/">Drive functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+<a href="/historical/en/bindings-for-protobt/">Binding</a> &nbsp; <a href="/historical/en/flopfmt/">Flopfmt</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+<br>&nbsp;
+<pre>move.w    execflag,-(sp)  ; Offset 12
+move.w    disktype,-(sp)  ; Offset 10
+move.l    serialno,-(sp)  ; Offset  6
+pea       buf             ; Offset  2
+move.w    #18,-(sp)       ; Offset  0
+trap      #14             ; Call <a href="/historical/en/xbios/">XBIOS</a>
+lea       $E(sp),sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/protobt.ui -->
+Fehler%=Xbios(18,L:buf%,L:serialno%,W:disktype%,W:execflag%)
+<!-- END_TOS.HYP -->
+</template>

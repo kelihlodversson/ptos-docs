@@ -1,0 +1,243 @@
+<!--
+{
+  "title": "Fattrib",
+  "path": "gemdos/file/fattrib.ui",
+  "id": "Fattrib",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/dateifunktionen/",
+      "label": "Dateifunktionen"
+    },
+    {
+      "href": "/historical/de/dateifunktionen/",
+      "label": "Dateifunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-fattrib/",
+      "label": "Bindings für Fattrib"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Dateifunktionen",
+  "description": "Dateiattribut ermitteln oder setzen.",
+  "prototype": "int16_t Fattrib ( const int8_t *filename, int16_t wflag,\nint16_t attrib );",
+  "operation": "Dateiattribut ermitteln oder setzen.",
+  "function": true,
+  "order": 1431,
+  "parent": "dateifunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-fattrib/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 67,
+      "args": [
+        {
+          "width": "L",
+          "operand": "filename"
+        },
+        {
+          "width": "W",
+          "operand": "wflag"
+        },
+        {
+          "width": "W",
+          "operand": "attrib"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+»file attribute« - Dateiattribut ermitteln oder setzen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+67
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+Die <a href="/historical/de/gemdos/">GEMDOS</a>-Routine Fattrib ermittelt oder setzt die Attribute
+einer Datei. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">filename</td>
+<td> Dateiname der entsprechenden Datei
+</td></tr>
+
+<tr><td class="historical-nowrap">wflag</td>
+<td>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Attribute auslesen
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Attribute setzen
+
+</td></tr>
+</tbody></table></div>
+
+<a id="Dateiattribute_20von_20TOS"></a>
+<a id="Attribute_20einer_20Datei"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">attrib</td>
+<td> <b>Dateiattribute</b> (wird bei <i>wflag</i> = 0 ignoriert)
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0:</td>
+<td> Datei ist schreibgeschützt
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-1:</td>
+<td> Datei ist versteckt
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-2:</td>
+<td> Systemdatei
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-3:</td>
+<td> Diskettenname
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-4:</td>
+<td> Verzeichnis
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-5:</td>
+<td> Archiv-Bit
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Ob Fattrib auf Ordner angewendet werden kann,
+hängt von der <a href="/historical/de/gemdos/">GEMDOS</a>-Version ab:
+<br>&nbsp;
+<ul>
+<li> <a href="/historical/de/tos/">TOS</a> 1.x bis 3.x und EmuTOS suchen den Verzeichniseintrag mit
+der Attributmaske Schreibgeschützt|Versteckt|System|Archiv. Ein
+Ordner, bei dem keines dieser Bits gesetzt ist, wird nicht gefunden,
+und es wird <a href="/historical/de/gemdos-fehlermeldungen/#EFILNF">EFILNF</a> geliefert. Ein Ordner, bei dem mindestens eines
+dieser Bits gesetzt ist, wird gefunden, und seine Attribute können
+gelesen werden. <a href="/historical/de/tos/">TOS</a> 1.04 bis 3.x und EmuTOS akzeptieren in
+<i>attrib</i> nur die Bits 0, 1, 2 und 5 und liefern sonst <a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a>;
+das Setzen der Attribute eines solchen Ordners löscht daher das
+Verzeichnis-Bit und macht den Ordner zu einer Datei. <a href="/historical/de/tos/">TOS</a> 1.00 und 1.02
+schreiben <i>attrib</i> ohne jede Prüfung.
+</li>
+<li> <a href="/historical/de/tos/">TOS</a> 4.x findet Dateien und Ordner. Bit 4 kann nicht verändert
+und Bit 3 bei einem Ordner nicht gesetzt werden (<a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a>).
+</li>
+<li> <a href="/historical/de/magic/">MagiC</a> findet Dateien und Ordner. Die Attribute eines Ordners
+können nur gelesen werden; das Setzen sowie das Setzen anderer Bits
+als 0, 1, 2 und 5 liefert <a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a>.
+</li>
+<li> MiNT findet Dateien und Ordner. Nur die Bits 0, 1, 2, 4 und 5
+dürfen gesetzt werden, Bit 4 kann nicht verändert werden,
+Diskettennamen können nicht geändert werden, und nur der Eigentümer
+oder der <a href="/historical/de/super/">Super</a>-User darf Attribute setzen; sonst wird <a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a>
+geliefert.
+</li>
+</ul>
+
+<br><a href="/historical/de/fsfirst/">Fsfirst</a> mit gesetztem Bit 4 in der Attributmaske liefert in
+allen <a href="/historical/de/gemdos/">GEMDOS</a>-Versionen die Attribute eines Ordners.
+<br>&nbsp;
+<br>Programme sollten nach Möglichkeit auf die Routinen <a href="/historical/de/fxattr/">Fxattr</a> und
+<a href="/historical/de/fchmod/">Fchmod</a> zurückgreifen, da diese leistungsfähiger als Fattrib sind.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+Die Funktion liefert folgende Resultate:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#EACCDN">EACCDN</a> :</td>
+<td> Zugriff verweigert
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#EFILNF">EFILNF</a> :</td>
+<td> Datei nicht gefunden
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/de/gemdos-fehlermeldungen/#EPTHNF">EPTHNF</a> :</td>
+<td> Verzeichnis nicht gefunden (<a href="/historical/de/tos/">TOS</a> 1.04 bis 3.x liefern in diesem
+Fall <a href="/historical/de/gemdos-fehlermeldungen/#EFILNF">EFILNF</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">sonst :</td>
+<td> die aktuellen Dateiattribute (<i>wflag</i> = 0) bzw. die neuen
+Dateiattribute (<i>wflag</i> = 1). MiNT liefert <a href="/historical/de/gemdos-fehlermeldungen/#E_OK">E_OK</a>, wenn die
+Attribute gesetzt wurden.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+Alle GEMDOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+<a href="/historical/de/dateifunktionen/">Dateifunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+<a href="/historical/de/bindings-fur-fattrib/">Binding</a> &nbsp; <a href="/historical/de/fxattr/">Fxattr</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+<br>&nbsp;
+<pre>move.w    attrib,-(sp) ; Offset 8
+move.w    wflag,-(sp)  ; Offset 6
+pea       filename     ; Offset 2
+move.w    #67,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       $A(sp),sp    ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+Fehler%=Gemdos(&H43,L:filename%,W:wflag%,W:attrib%)
+<!-- END_TOS.HYP -->
+</template>

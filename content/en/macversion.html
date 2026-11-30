@@ -1,0 +1,55 @@
+<!--
+{
+  "title": "MacVersion",
+  "path": "anhang/typedefs/MacVersion.ui",
+  "id": "MacVersion",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/type-definitions/",
+      "label": "Type definitions"
+    },
+    {
+      "href": "/historical/en/hdfuncs/",
+      "label": "HDFUNCS"
+    },
+    {
+      "href": "/historical/en/memory-control-block-mcb-in-magic/",
+      "label": "Memory-Control-Block (MCB) in MagiC"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Type definitions",
+  "description": "MacVersion",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3756,
+  "parent": "type-definitions"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/typedefs/MacVersion.ui -->
+<p>This structure plays a role in connection with MagiC Mac, and is
+defined as follows:
+</p>
+<pre>typedef struct /* 'vers' resource definition, see Inside Mac docs */
+{
+   int8_t vm;       /* First part of version number in BCD */
+   int8_t vn;       /* Second and third part of version    */
+                    /* number in BCD                       */
+   int8_t  vt;      /* Development: 0x20, alpha: 0x40,     */
+                    /* beta: 0x60, release: 0x80           */
+   int8_t  vd;      /* Stage of pre-release version        */
+   int16_t region;  /* Region code                         */
+   int8_t  str[];   /* Two version strings                 */
+} MacVersion;
+</pre>
+<p>See also: <a href="/historical/en/the-magic-mac-cookie/">The MagiC Mac cookie</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

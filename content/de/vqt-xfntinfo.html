@@ -1,0 +1,167 @@
+<!--
+{
+  "title": "vqt_xfntinfo",
+  "path": "gem/vdi/inquire/vqt_xfntinfo.ui",
+  "id": "vqt_xfntinfo",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/auskunftsfunktionen/",
+      "label": "Auskunftsfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vqt-width/",
+      "label": "Bindings für vqt_width"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vqt-xfntinfo/",
+      "label": "Bindings für vqt_xfntinfo"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Auskunftsfunktionen",
+  "description": "Informationen über einen Zeichensatz ermitteln.",
+  "prototype": "int16_t vqt_xfntinfo ( int16_t handle, int16_t flags, int16_t\nid, int16_t index, XFNT_INFO *info );",
+  "operation": "Informationen über\neinen Zeichensatz ermitteln.",
+  "function": true,
+  "order": 2117,
+  "parent": "auskunftsfunktionen"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+»Inquire extended font information« - Informationen über
+einen Zeichensatz ermitteln.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="VDI-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+229 (Opcode 0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+Die Funktion ermittelt bestimmte Informationen über einen
+Zeichensatz. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Kennung der Workstation
+</td></tr>
+
+<tr><td class="historical-nowrap">flags</td>
+<td> <b>gewünschte Information als Bitvektor</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0 =</td>
+<td> vollständiger Zeichensatzname
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-1 =</td>
+<td> Name der Zeichensatzfamilie
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-2 =</td>
+<td> Stil des Zeichensatzes
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-3 =</td>
+<td> Dateiname des Zeichensates
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-4 =</td>
+<td> zweiter optionaler Dateiname
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-5 =</td>
+<td> dritter optionaler Dateiname
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-8 =</td>
+<td> Höhen ohne Vergrößerung in pt
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-9 =</td>
+<td> Höhen für doppelte Vergrößerung in pt
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">id</td>
+<td> ID des Zeichensatzes, oder 0 für den eingestellten Zeichensatz
+</td></tr>
+
+<tr><td class="historical-nowrap">index</td>
+<td> <a href="/historical/de/index/">Index</a> des Zeichensatzes oder 0, wenn die ID bereits benutzt
+wird
+</td></tr>
+
+<tr><td class="historical-nowrap">info</td>
+<td> Adresse der Informations-Struktur
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> Wenn ein von 0 verschiedener <a href="/historical/de/index/">Index</a> übergeben
+wird, sucht die Funktion den entsprechenden Zeichensatz, und liefert
+die gewünschten Informationen. Ist <i>index</i> = 0 wird der
+Zeichensatz mit der ID <i>id</i> gesucht; sollte <i>id</i> ebenfalls
+0 sein, so werden Informationen über den z.Zt. eingestellten Font
+zurückgegeben.
+<br>&nbsp;
+<br>Bit 8 und 9 von <i>flags</i> unterscheiden sich in der Funktion
+nur bei Bitmap-Fonts. Ist Bit 8 gesetzt, werden die Höhen geliefert,
+die ohne Vergrößerung vorhanden sind. Wenn Bit 9 gesetzt ist, werden
+die Höhen geliefert, bei denen vergrößert wird.
+<br>&nbsp;
+<br>Damit die gewünschten Informationen abgelegt werden können,
+muß die Größe der aufnehmenden Struktur in der Komponente
+<i>size</i> eingetragen werden.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+Das Funktionsergebnis ist z.Zt. unbekannt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+ab <a href="/historical/de/nvdi/">NVDI</a> 3.02
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+<a href="/historical/de/auskunftsfunktionen/">Auskunftsfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+<a href="/historical/de/bindings-fur-vqt-xfntinfo/">Binding</a> &nbsp; <a href="/historical/de/vqt-name/">vqt_name</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

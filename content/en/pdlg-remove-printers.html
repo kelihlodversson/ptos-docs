@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "pdlg_remove_printers",
+  "path": "gem/aes/pdlg_/pdlg_remove_printers.ui",
+  "id": "pdlg_remove_printers",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/print-dialogs/",
+      "label": "Print dialogs"
+    },
+    {
+      "href": "/historical/en/bindings-for-pdlg-open/",
+      "label": "Bindings for pdlg_open"
+    },
+    {
+      "href": "/historical/en/bindings-for-pdlg-remove-printers/",
+      "label": "Bindings for pdlg_remove_printers"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Print dialogs",
+  "description": "Remove application's printers from the list.",
+  "prototype": "int16_t pdlg_remove_printers ( PRN_DIALOG *prn_dialog );",
+  "operation": "Remove\napplication's printers from the list.",
+  "function": true,
+  "order": 2640,
+  "parent": "print-dialogs",
+  "bindings": {
+    "href": "/historical/en/bindings-for-pdlg-remove-printers/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_printers.ui -->
+»Print dialog - Remove private printers« - Remove
+application's printers from the list.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_printers.ui -->
+205 (sub-opcode 1)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_printers.ui -->
+The call pdlg_remove_printers removes the application's
+printers registered with <a href="/historical/en/pdlg-add-printers/">pdlg_add_printers</a>. The following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>prn_dialog</i></td>
+  <td>Pointer to management structure</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>The function must be called <b>before</b> <a href="/historical/en/pdlg-delete/">pdlg_delete</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_printers.ui -->
+The function always returns the value 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_printers.ui -->
+The presence of this function can be checked with <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_printers.ui -->
+<a href="/historical/en/print-dialogs/">Print dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_printers.ui -->
+<a href="/historical/en/bindings-for-pdlg-remove-printers/">Binding</a> &nbsp; <a href="/historical/en/additional-programs-for-magic/#WDIALOG">WDIALOG</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_printers.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/pdlg-remove-printers/">pdlg_remove_printers</a> ( <a href="/historical/en/prn-dialog/">PRN_DIALOG</a> *prn_dialog )
+{
+   addr_in[0] = prn_dialog_dialog;
+   int_in[0] = 1;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (205);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

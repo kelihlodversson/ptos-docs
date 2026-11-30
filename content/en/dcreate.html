@@ -1,0 +1,144 @@
+<!--
+{
+  "title": "Dcreate",
+  "path": "gemdos/dir/dcreate.ui",
+  "id": "Dcreate",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/directory-functions/",
+      "label": "Directory functions"
+    },
+    {
+      "href": "/historical/en/bindings-for-dcntl/",
+      "label": "Bindings for Dcntl"
+    },
+    {
+      "href": "/historical/en/bindings-for-dcreate/",
+      "label": "Bindings for Dcreate"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Directory functions",
+  "description": "Create a directory.",
+  "prototype": "int32_t Dcreate ( CONST int8_t *path );",
+  "operation": "Create a directory.",
+  "function": true,
+  "order": 1699,
+  "parent": "directory-functions",
+  "bindings": {
+    "href": "/historical/en/bindings-for-dcreate/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 57,
+      "args": [
+        {
+          "width": "L",
+          "operand": "path"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcreate.ui -->
+»Create directory« - Create a directory.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcreate.ui -->
+57
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcreate.ui -->
+The GEMDOS routine Dcreate creates a directory with the
+pathname <i>path</i>, which has to be terminated with the ASCII
+character 0, on the specified drive.
+<br>&nbsp;
+<br><b>Note:</b> Due to defective error-handling in GEMDOS Versions
+&lt; 0.15, the file-system could be damaged in some circumstances.
+Furthermore, no check was made whether a file with the specified name
+already exists.
+<br>&nbsp;
+<br>Atari <a href="/historical/en/gemdos/">GEMDOS</a> Reference Manual from April 4, 1986 warns about
+passing paths ending with a trailing backslash and indeed, the
+function fails at least on <a href="/historical/en/tos/">TOS</a> 1.0x in such case with <a href="/historical/en/gemdos-error-messages/#EPTHNF">EPTHNF</a>.
+<br>&nbsp;
+<br>As of <a href="/historical/en/magic/">MagiC</a> 3, the call is passed on by the kernel as
+<a href="/historical/en/xfs-dcreate/">xfs_dcreate</a> with creation mode <a href="/historical/en/fxattr/">Fxattr</a> %0100000111101101 (i.e. a
+'directory file' with access permissions RWXRwXRwX). The XFS should
+not delete any files or subdirectories of the same name, but return
+the error-code <a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a> in this case. Invalid filenames "." or
+".." must also be intercepted by the XFS.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcreate.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a></td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EPTHNF">EPTHNF</a></td>
+<td> Directory not found
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#EACCDN">EACCDN</a></td>
+<td> Access denied
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcreate.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcreate.ui -->
+<a href="/historical/en/directory-functions/">Directory functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcreate.ui -->
+<a href="/historical/en/bindings-for-dcreate/">Binding</a> &nbsp; <a href="/historical/en/ddelete/">Ddelete</a> &nbsp; <a href="/historical/en/ascii-table/">ASCII table</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcreate.ui -->
+<br>&nbsp;
+<pre>pea       path         ; Offset 2
+move.w    #57,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dcreate.ui -->
+Fehler%=Gemdos(&H39,L:path%)
+<!-- END_TOS.HYP -->
+</template>

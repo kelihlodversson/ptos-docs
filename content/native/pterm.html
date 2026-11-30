@@ -1,0 +1,65 @@
+<!--
+{
+  "name": "Pterm",
+  "title": "Terminate the calling thread",
+  "opcode": 76,
+  "prototype": "void Pterm(short status);",
+  "args": [
+    [
+      "status",
+      2,
+      "Raw 16-bit exit status."
+    ]
+  ],
+  "description": [
+    "Managed termination stops the calling THREAD, including when the caller was the initial THREAD. The final THREAD owns PROCESS completion and resource cleanup."
+  ],
+  "result": "Does not return. A join can observe THREAD status, and the PROCESS wait becomes eligible after the final THREAD exits.",
+  "config": "The ordinary GEMDOS calls are available on the legacy ABI. The THREAD distinctions apply in managed native builds.",
+  "paraTos": "ParaTOS POSIX Pterm ends the calling guest and closes its descriptors. The initial guest waits for staged descendants before returning its status.",
+  "sources": [
+    [
+      "ptos",
+      "bdos/proc.c",
+      "GEMDOS termination handlers"
+    ],
+    [
+      "ptos",
+      "doc/thread-group-execution.txt",
+      "THREAD and PROCESS lifetime"
+    ],
+    [
+      "ptos",
+      "tests/pclone/public_contract.h",
+      "Native lifecycle fixture"
+    ],
+    [
+      "paratos",
+      "host/posix/README.md",
+      "ParaTOS POSIX backend contract"
+    ],
+    [
+      "paratos",
+      "host/posix/proc.c",
+      "POSIX guest fork, exit and residency"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ]
+  ],
+  "related": [
+    "Ptermgrp",
+    "Pthjoin",
+    "Pwaitpid"
+  ]
+}
+-->
+
+<template data-part="historical-availability">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

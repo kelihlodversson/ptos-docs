@@ -1,0 +1,68 @@
+<!--
+{
+  "title": "SE_PROJECT",
+  "path": "protokol/seproto/seproto_de.ui",
+  "id": "SE_PROJECT",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/nachrichten-der-shell-an-den-editor/",
+      "label": "Nachrichten der Shell an den Editor"
+    },
+    {
+      "href": "/historical/de/se-errfile/",
+      "label": "SE_ERRFILE"
+    },
+    {
+      "href": "/historical/de/se-quit/",
+      "label": "SE_QUIT"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Nachrichten der Shell an den Editor",
+  "description": "SE_PROJECT",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3623,
+  "parent": "nachrichten-der-shell-an-den-editor"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/seproto/seproto_de.ui -->
+<p>Die Shell teilt dem Editor mit, daß das Projekt geändert
+wurde. Der Filename des aktuellen Projektfiles wird als Parameter
+übergeben. Wird <code>NULL</code> übergeben, sollte das aktuelle Projekt
+abgemeldet werden.
+</p>
+<p>Eine vernünftige Reaktion des Editors wäre es in dem Fall,
+ebenfalls das Projekt zu wechseln, sofern er dies unterstützt.
+</p>
+<br>
+<p><u>Aufbau der Nachricht</u>
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Wort 3+4:</td>
+<td> Ein Zeiger auf den Namen des Projektfiles oder <code>NULL</code>.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br>
+<p><u>Antwort</u>
+</p>
+<p>Der Editor bestätigt mit <a href="/historical/de/es-ack/">ES_ACK</a>.
+</p>
+<br>
+<p><b>Hinweis:</b> Den Namen des Projektfiles auf <code>NULL</code> zu
+setzen, ist erst ab Protokollversion 1.01 vorgesehen. Die Shell sollte
+daher vorher überprüfen, ob der Editor mindestens Protokollversion
+1.01 unterstützt.
+</p>
+<!-- END_TOS.HYP -->
+</template>

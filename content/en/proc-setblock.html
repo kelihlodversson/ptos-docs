@@ -1,0 +1,105 @@
+<!--
+{
+  "title": "proc_setblock",
+  "path": "gem/aes/proc_/proc_setblock.ui",
+  "id": "proc_setblock",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/process-library/",
+      "label": "Process library"
+    },
+    {
+      "href": "/historical/en/bindings-for-proc-run/",
+      "label": "Bindings for proc_run"
+    },
+    {
+      "href": "/historical/en/bindings-for-proc-setblock/",
+      "label": "Bindings for proc_setblock"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Process library",
+  "description": "Shrink channel and create swap file",
+  "prototype": "int16_t proc_setblock ( int16_t pr_seid );",
+  "operation": "Shrink channel and create swap file",
+  "function": true,
+  "order": 3036,
+  "parent": "process-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-proc-setblock/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_setblock.ui -->
+»Process set block« - Shrink channel and create swap file
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_setblock.ui -->
+67
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_setblock.ui -->
+The call proc_setblock reduces the channel size allocated to
+the process <i>pr_seid</i> to what it is using now by eliminating its
+free memory, and creates the swap file used to page it out.
+<br>&nbsp;
+<br><b>Note</b> This function calls <a href="/historical/en/proc-shrink/">proc_shrink</a>(pr_seid, 1,
+&amp;dummy, &amp;dummy). The FreeGEM/XM Desktop defines this function
+as proc_shrink() with PROC_SHRINK=67 and omit to define a function for
+opcode 68. Original sources stated PROC_SETBLOCK=67 (with PID only)
+and PROC_SHRINK=68 (with extra parameters), as documented here.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_setblock.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_setblock.ui -->
+The function is only available under GEM XM and FreeGEM/XM.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_setblock.ui -->
+<a href="/historical/en/process-library/">Process library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_setblock.ui -->
+<a href="/historical/en/bindings-for-proc-setblock/">Binding</a> &nbsp; <a href="/historical/en/proc-malloc/">proc_malloc</a> &nbsp; <a href="/historical/en/proc-mfree/">proc_mfree</a> &nbsp; <a href="/historical/en/proc-shrink/">proc_shrink</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_setblock.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/proc-setblock/">proc_setblock</a> (int16_t pr_seid)
+{
+   int_in[0]  = pr_seid;
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(67) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

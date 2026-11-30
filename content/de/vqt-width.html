@@ -1,0 +1,138 @@
+<!--
+{
+  "title": "vqt_width",
+  "path": "gem/vdi/inquire/vqt_width.ui",
+  "id": "vqt_width",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/auskunftsfunktionen/",
+      "label": "Auskunftsfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vqt-trackkern/",
+      "label": "Bindings für vqt_trackkern"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vqt-width/",
+      "label": "Bindings für vqt_width"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Auskunftsfunktionen",
+  "description": "ermittelt die Breite einer Zeichenzelle.",
+  "prototype": "int16_t vqt_width ( int16_t handle, int8_t character, int16_t\n*cell_width, int16_t *left_delta, int16_t *right_delta );",
+  "operation": "ermittelt die Breite einer\nZeichenzelle.",
+  "function": true,
+  "order": 2115,
+  "parent": "auskunftsfunktionen"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+»Inquire Character Cell Width« - ermittelt die Breite einer
+Zeichenzelle.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="VDI-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+117
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+Die Funktion ermittelt die horizontalen Ausmaße eines Zeichens
+des akuellen Zeichensatzes sowie der Zeichenzelle. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Kennung der Workstation
+</td></tr>
+
+<tr><td class="historical-nowrap">character</td>
+<td> Zeichennummer
+</td></tr>
+
+<tr><td class="historical-nowrap">cell_width</td>
+<td> Zeichenzellenbreite (bzgl. x-Achse)
+</td></tr>
+
+<tr><td class="historical-nowrap">left_delta</td>
+<td> Abstand des linken Zeichenzellenrands zum linken Zeichenrand
+bzgl. der x-Achse
+</td></tr>
+
+<tr><td class="historical-nowrap">right_delta</td>
+<td> Abstand des rechten Zeichenzellenrands zum rechten Zeichenrand
+bzgl. der y-Achse
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> <a href="/historical/de/vst-effects/#Texteffekte">Texteffekte</a> und Drehungen werden von der
+Funktion <i>nicht</i> beachtet.
+<br>&nbsp;
+<br>Wendet man die Funktion auf einen Vektorfont an, wird für das
+Zeichen <i>character</i> die gerundete Schrittweite zurückgegeben.
+Diese Schrittweite kann <i>nur</i> im Zusammenhang mit <a href="/historical/de/v-gtext/">v_gtext</a>
+benutzt werden. Versucht man diese Schrittweiten auf <a href="/historical/de/v-ftext/">v_ftext</a>
+anzuwenden, wird man falsche Zeichenpositionen berechnen.
+<br>&nbsp;
+<p><img src="/source/tos.hyp/bilder/gif/cl_width.gif" alt="cl width" loading="lazy" width="300" height="271"></p>
+<br>Um festzustellen, ob ein Font äquidistant (monospaced) oder
+proportional ist, sollten nicht alle Zeichenpaare über vqt_width
+verglichen, sondern zuerst überprüft werden, ob <a href="/historical/de/vqt-name/">vqt_name</a>() hierüber
+Informationen zurückgibt.
+<br>&nbsp;
+<br>Die Werte in <i>left_delta</i> und <i>right_delta</i>
+entsprechen exakt den Positionen in der <a href="/historical/de/font-hdr/#Horizontal-Offset-Table">Horizontal-Offset-Table</a>. Fehlt
+diese Angabe im Zeichensatzkopf (was bei den meisten Bitmap-Fonts der
+Fall ist), so erhält man als Ergebnis eine Null.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+Die Funktion liefert den Wert -1, falls die Ausmaße aus
+irgendeinem Grund nicht berechnet werden konnten.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+Supported by all drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+<a href="/historical/de/auskunftsfunktionen/">Auskunftsfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_width.ui -->
+<a href="/historical/de/bindings-fur-vqt-width/">Binding</a> &nbsp; <a href="/historical/de/vst-effects/">vst_effects</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

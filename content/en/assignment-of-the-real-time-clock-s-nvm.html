@@ -1,0 +1,213 @@
+<!--
+{
+  "title": "Assignment of the real-time clock's NVM",
+  "path": "xbios/datetime/datetime.ui",
+  "id": "Assignment_20of_20the_20real-time_20clock_27s_20NVM",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/date-time-and-timer/",
+      "label": "Date, Time and Timer"
+    },
+    {
+      "href": "/historical/en/bindings-for-xbtimer/",
+      "label": "Bindings for Xbtimer"
+    },
+    {
+      "href": "/historical/en/printer-functions/",
+      "label": "Printer functions"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Date, Time and Timer",
+  "description": "Assignment of the real-time clock's NVM",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 851,
+  "parent": "date-time-and-timer"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/datetime.ui -->
+<a id="Non-volatile_20memory_2C_20Assignment_20of_20the"></a>
+<p>The real-time clock in the Atari TT030 and Falcon030 has
+available 50 bytes of non-volatile memory that can be used by programs
+for configuration purposes. The following assignments apply:
+</p>
+<pre>typedef struct
+{
+  unsigned int bootpref;
+  char reserved[4];
+  unsigned char language;
+  unsigned char keyboard;
+  unsigned char datetime;
+  char separator;
+  unsigned char bootdelay;
+  char reserved2[3];
+  unsigned int vmode;
+  unsigned char scsi;
+} NVM;
+</pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">bootpref</td>
+<td> Boot preference:
+<br>0x00 = No preference
+<br>0x08 = <a href="/historical/en/magic/">MagiC</a>
+<br>0x10 = Linux
+<br>0x20 = NetBSD
+<br>0x40 = UNIX will be booted
+<br>0x80 = TOS will be booted
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">language</td>
+<td> Language:
+<br>0 = English
+<br>1 = German
+<br>2 = French
+<br>3 = Reserved
+<br>4 = Spanish
+<br>5 = Italian
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">keyboard</td>
+<td> Keyboard layout:
+<br>0 = USA
+<br>1 = German
+<br>2 = French
+<br>3 = British
+<br>4 = Spanish
+<br>5 = Italian
+<br>6 = Swedish
+<br>7 = (French) Swiss
+<br>8 = (German) Swiss
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">datetime</td>
+<td> Formatting of the date:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit 0..3</td>
+<td> 0 = Format "MM-DD-YY" (Month, Day, Year)
+<br>1 = Format "DD-MM-YY" (Day, Month, Year)
+<br>2 = Format "YY-MM-DD" (Year, Month, Day)
+<br>3 = Format "YY-DD-MM" (Year, Day, Month)
+<br>
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 4..7</td>
+<td> 0 = 12-hour clock display
+<br>1 = 24-hour clock display
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">separator</td>
+<td> ASCII-value of the character that is to act as the separator
+for the date.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">bootdelay</td>
+<td> Boot delay
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">vmode</td>
+<td> Video mode
+<br>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">scsi</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit 0..2</td>
+<td> SCSI-ID (0-7)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 3..6</td>
+<td> 0, reserved
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 7</td>
+<td> Flag for bus-arbitration.
+<br>The following apply:
+<br>0 = Arbitration on
+<br>1 = Arbitration off
+<br>
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<p>All further bytes are not documented at present. As one can see,
+it is possible, in particular, to specify the SCSI ID of a TT030 or
+Falcon030 via the NVM.
+</p>
+<a id="NVM_2C_20in_20Milan"></a>
+<p>In a Milan the NVM has a size of 224 bytes.
+</p>
+<p>The following structure applies only for TOS 4.08
+(2003-03-09) and Bootblock 1.02!
+</p>
+<pre>typedef struct
+{
+  unsigned int bootpref;
+  char reserved[4];
+  unsigned char language;
+  unsigned char keyboard;
+  unsigned char datetime;
+  char separator;
+  unsigned char bootdelay;
+  unsigned char ide_drives;
+  unsigned char scsi_drives;
+  char reserved2;
+  unsigned int vmode;
+  unsigned char scsi;
+  char reserved3[31];
+  unsigned char memory;
+  char INT1_2;
+  char INT3_4;
+  char reserved4[173];
+} NVM_Milan;
+</pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">memory</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit 0..1</td>
+<td> 0 = 16MB ST-RAM
+<br>1 = &nbsp;4MB ST-RAM
+<br>2 = &nbsp;2MB ST-RAM
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 2</td>
+<td> ROMPORT emulation
+<br>
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<p>See also: <a href="/historical/en/nvmaccess/">NVMaccess</a> &nbsp; <a href="/historical/en/xhdi-extended-harddisk-interface-version-1-30/#XHDI">XHDI specification</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

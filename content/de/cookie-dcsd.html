@@ -1,0 +1,53 @@
+<!--
+{
+  "title": "Cookie, DCSD",
+  "path": "bios/cookie/description/DCSD.ui",
+  "id": "Cookie_2C_20DCSD",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/cookie-und-xbra-liste/",
+      "label": "Cookie- und XBRA-Liste"
+    },
+    {
+      "href": "/historical/de/cookie-dcf7/",
+      "label": "Cookie, DCF7"
+    },
+    {
+      "href": "/historical/de/cookie-decd/",
+      "label": "Cookie, DECD"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Cookie- und XBRA-Liste",
+  "description": "Cookie, DCSD",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 137,
+  "parent": "cookie-und-xbra-liste"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/DCSD.ui -->
+<p><b>Calamus Bildschirmtreiber</b>
+</p>
+<pre>struct DCSD_cookie
+{
+  int16_t version;
+  void    CDECL (*init)(void);
+  void    CDECL (*exit)(void);
+  int32_t CDECL (*active)(void);
+  void*   CDECL (*getbase)(void);
+  void    CDECL (*gettlt)(uint8_t tlt[256]);
+  void    CDECL (*blit_from_screen)(struct DCSD_BLITARGS *args);
+  void    CDECL (*blit_to_screen)(struct DCSD_BLITARGS *args);
+  int32_t CDECL (*custom)(int32_t par);      /* Customer function */
+};
+</pre>
+<!-- END_TOS.HYP -->
+</template>

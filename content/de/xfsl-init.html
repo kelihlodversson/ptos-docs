@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "xfsl_init",
+  "path": "protokol/xfsl.u",
+  "id": "xfsl_init",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/der-erweiterte-aufruf/",
+      "label": "Der erweiterte Aufruf"
+    },
+    {
+      "href": "/historical/de/der-erweiterte-aufruf/",
+      "label": "Der erweiterte Aufruf"
+    },
+    {
+      "href": "/historical/de/xfsl-event/",
+      "label": "xfsl_event"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Der erweiterte Aufruf",
+  "description": "xfsl_init",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3690,
+  "parent": "der-erweiterte-aufruf"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>Dieser Aufruf bringt nicht nur den Fontselektor auf den
+Bildschirm, er bestimmt auch, welche Fonts angezeigt werden sollen, ob
+ein User–Popup verwendet wird und einiges mehr.
+</p>
+<blockquote>
+<pre>int xsfl_init (int       vdihandle,
+               <a href="/historical/de/die-xfsl-par-struktur/#xFSL_PAR">xFSL_PAR</a> *xpar
+              );
+</pre>
+</blockquote>
+<p>Die beiden Parameter bedeuten:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><code>vdihandle</code></td>
+<td> Hier übergeben Sie, wie schon beim vereinfachten Aufruf, das
+Handle einer von Ihrem Programm bereits geöffneten virtuellen
+<a href="/historical/de/vdi/">VDI</a>–Workstation oder einfach eine Null.
+<br>&nbsp;
+<br>Wenn Sie ein gültiges Workstation–Handle übergeben, wird
+der Fontselektor den auf dieser Workstation aktuellen Font übernehmen
+und anzeigen — sofern er duch die Fontflags (in der
+<code><a href="/historical/de/die-xfsl-par-struktur/#xFSL_PAR">xFSL_PAR</a></code>–Struktur) überhaupt zur Auswahl gestellt wird.
+Ist dies nicht der Fall, wird der Fontselektor einen Font aus den zur
+Verfügung stehenden auswählen und anzeigen.
+<br>&nbsp;
+<br>Übergeben Sie als Workstation–Handle eine Null, dann wird
+der Font aus der <code><a href="/historical/de/die-pfontinfo-struktur/#PFONTINFO">PFONTINFO</a></code>–Struktur (auf die ein Zeiger
+in der <code><a href="/historical/de/die-xfsl-par-struktur/#xFSL_PAR">xFSL_PAR</a></code>–Struktur zeigt) übernommen und
+angezeigt.
+<br>&nbsp;
+<br>Wenn Sie ein <a href="/historical/de/vdi/">VDI</a>–Workstation–Handle übergeben, wird
+der ausgewählte Font auf dieser Workstation auch gleich eingestellt.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>xpar</code></td>
+<td> Dies ist ein Zeiger (d.h. die Adresse) auf eine
+<code><a href="/historical/de/die-xfsl-par-struktur/#xFSL_PAR">xFSL_PAR</a></code>–Struktur, die alle weiteren Angaben für den
+Fontselektor enthält.
+<br>&nbsp;
+<br>Wegen der Vielzahl der Möglichkeiten wurde dieser Struktur ein
+eigener Abschnitt gewidmet.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>Für die Returncodes der Funktion gilt wieder: Ein negativer
+Rückgabewert deutet auf einen Fehler hin. Positive Werte haben hier
+eine etwas abweichende Bedeutung: Eine 0 heißt, der Fontselektor
+wurde (erfolgreich) als modaler Dialog geöffnet. Andere positive
+Werte entsprechen dem Fensterhandle des geöffneten Fontselektors.
+Somit können Sie das Fenster des Fontselektors beispielsweise bei
+einem AV–Server anmelden.
+</p>
+<p>Im Erfolgsfalle (Rückgabe größer oder gleich 0) sollten Sie
+sich das Handle in einer Variablen merken, da es für die folgenden
+Aufrufe (<code><a href="/historical/de/xfsl-event/">xfsl_event</a></code> und <code><a href="/historical/de/xfsl-exit/">xfsl_exit</a></code>) noch benötigt
+wird.
+</p>
+<p><b>Hinweis:</b> Wenn der Fontselektor als Fenster dargestellt
+werden sollte, <code>xfsl_init</code> aber den Fehler <code>xFS_NO_WINDOW</code>
+liefert (kein Fenster mehr frei), dann sollte möglichst versucht
+werden, den Fontselektor wenigstens als Dialog darzustellen
+(Kontrollflag <code>CC_WINDOW</code> löschen und nochmals
+<code>xfsl_init</code> aufrufen).
+</p>
+<p><b>Merke:</b> Der Anwender will einen Fontselektor, keine
+Fehlermeldung.
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,222 @@
+<!--
+{
+  "title": "scrollende Eingabefelder",
+  "path": "magic/magic.u",
+  "id": "scrollende_20Eingabefelder",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/magic/",
+      "label": "MagiC"
+    },
+    {
+      "href": "/historical/de/eingabefelder-in-magic/",
+      "label": "Eingabefelder in MagiC"
+    },
+    {
+      "href": "/historical/de/spezielle-fehlermeldungen-von-magic/",
+      "label": "Spezielle Fehlermeldungen von MagiC"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC",
+  "description": "scrollende Eingabefelder",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3865,
+  "parent": "magic"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/magic.u -->
+<pre>/*******************************************************************
+*
+* Dieses Beispielprogramm demonstriert den Gebrauch scrollender
+* <a href="/historical/de/eingabefelder-in-magic/">Eingabefelder in MagiC</a> 3.
+*
+*******************************************************************/
+
+#include &lt;<a href="/historical/de/aes-bindings/#aes">aes</a>.h&gt;
+#include &lt;tos.h&gt;
+#include &lt;string.h&gt;
+#include &lt;magx.h&gt;
+#include "magxlib.h"
+#include "edscroll.h"
+
+#define TLEN  30
+
+int  do_dialog    (<a href="/historical/de/object/">OBJECT</a> *dialog);
+
+void main()
+{
+  <a href="/historical/de/object/">OBJECT</a> *adr_dialog;
+  ULONG crdate;
+  int is_scroll;
+
+  <a href="/historical/de/xted/">XTED</a> xted;
+  char tmplt[TLEN+1],txt[TLEN+1];
+
+
+  /* Feststellen, ob das System Scrolledit kann */
+  /* ------------------------------------------ */
+
+  is_scroll = ((0 &lt; get_<a href="/historical/de/magic/">MagiC</a>_ver(&amp;crdate)) &amp;&amp;
+    (crdate &gt;= 0x19950829L));
+
+     /* Applikation beim <a href="/historical/de/aes/">AES</a> anmelden */
+     /* ----------------------------- */
+
+     if   (<a href="/historical/de/appl-init/">appl_init</a>() &lt; 0)
+          <a href="/historical/de/pterm/">Pterm</a>(1);
+
+     /* Resourcedatei laden */
+     /* ------------------- */
+     if   (!<a href="/historical/de/rsrc-load/">rsrc_load</a>("edscroll.rsc"))
+     {
+          <a href="/historical/de/form-alert/">form_alert</a>(1, "[3][Kann \"EDSCROLL.RSC\"|nicht finden][Abbruch]");
+          goto err;
+     }
+
+     <a href="/historical/de/rsrc-gaddr/">rsrc_gaddr</a>(0, EDIT, &amp;adr_dialog);
+
+  /* Scroll-<a href="/historical/de/tedinfo/">TEDINFO</a> initialisieren */
+  /* ----------------------------- */
+
+  init_scrlted(adr_dialog+EDITTXT, is_scroll, &amp;xted,
+        txt, tmplt, TLEN);
+
+  strcpy(txt, "Beispiel");
+
+  /* Dialog */
+  /* ------ */
+
+     <a href="/historical/de/wind-update/">wind_update</a>(<a href="/historical/de/wind-update/#BEG_MCTRL">BEG_MCTRL</a>);
+     <a href="/historical/de/graf-mouse/">graf_mouse</a>(<a href="/historical/de/graf-mouse/#ARROW">ARROW</a>, 0L);
+     do_dialog(adr_dialog);
+     <a href="/historical/de/wind-update/">wind_update</a>(<a href="/historical/de/wind-update/#END_MCTRL">END_MCTRL</a>);
+     <a href="/historical/de/rsrc-free/">rsrc_free</a>();
+
+  err:
+     <a href="/historical/de/appl-exit/">appl_exit</a>();
+     <a href="/historical/de/pterm0/">Pterm0</a>();
+}
+
+
+/****************************************************************
+*
+* do_dialog
+*
+****************************************************************/
+
+int do_dialog(<a href="/historical/de/object/">OBJECT</a> *dialog)
+{
+     int cx, cy, cw, ch;
+     int exitbutton;
+
+     <a href="/historical/de/form-center/">form_center</a>(dialog, &amp;cx, &amp;cy, &amp;cw, &amp;ch);
+     <a href="/historical/de/form-dial/">form_dial</a>(<a href="/historical/de/form-dial/#FMD_START">FMD_START</a>, 0,0,0,0, cx, cy, cw, ch);
+     <a href="/historical/de/objc-draw/">objc_draw</a>(dialog, ROOT, MAX_DEPTH, cx, cy, cw, ch);
+     exitbutton = 0x7f &amp; <a href="/historical/de/form-do/">form_do</a>(dialog, 0);
+     <a href="/historical/de/form-dial/">form_dial</a>(<a href="/historical/de/form-dial/#FMD_FINISH">FMD_FINISH</a>, 0,0,0,0,cx, cy, cw, ch);
+     return(exitbutton);
+}
+
+
+/*******************************************************************
+*
+* <a href="/historical/de/magic/">MagiC</a>-Version ermitteln.
+* ========================
+*
+* Falls &lt;crdate&gt; != NULL ist, wird das Erstelldatum in der
+* Form jjjjmmdd geliefert. Durch "&lt;" und "&gt;" kann dann
+* direkt ermittelt werden, ob eine bestimmte Funktion
+* bei der vorliegenden <a href="/historical/de/magic/">MagiC</a>- Version verfügbar ist.
+*
+* Rückgabe:  0     kein <a href="/historical/de/magic/">MagiC</a> installiert
+*           -1    bin noch im AUTO-Ordner
+*       0x0a0b    Version a.b
+*
+*******************************************************************/
+
+WORD get_<a href="/historical/de/magic/">MagiC</a>_ver(ULONG *crdate)
+{
+  ULONG *cookie;
+  <a href="/historical/de/aesvars/">AESVARS</a> *av;
+
+  cookie = get_cookie('MagX');
+  if  (!cookie)
+    return(0);
+  else
+  {
+    av = ((<a href="/historical/de/cookie-magx/#MAGX_COOKIE">MAGX_COOKIE</a> *) (*cookie))-&gt;aesvars;
+    if  (!av)
+      return(-1);
+    else if (crdate)
+    {
+      *crdate = av-&gt;date &lt;&lt; 16L;        /* jjjj0000 */
+      *crdate |= av-&gt;date &gt;&gt; 24L;       /* jjjj00tt */
+      *crdate |= (av-&gt;date &gt;&gt; 8L) &amp; 0xff00L;    /* jjjjmmtt */
+      return(av-&gt;version);
+    }
+  }
+}
+
+
+/****************************************************************
+*
+* Macht ein F(BOX)TEXT-Objekt scrollbar, wenn <a href="/historical/de/magic/">MagiC</a> läuft.
+*
+* Wenn &lt;is_scroll&gt; FALSE ist, wird nur das Textfeld auf eine
+* Benutzerzeichenkette umgesetzt.
+*
+* Im RCS sollte das Textfeld leer gelassen werden, die Schablone
+* und die Valid-Zeichenkette müssen jedoch eingegeben werden,
+* weil sonst das RCS streikt.
+* Für scrollende Felder muß eine neue Schablone angelegt werden,
+* die in der .RSC-Datei angemeldete kann nicht verwendet werden,
+* weil sie zu kurz ist. Die hier angelegte Schablone besteht
+* nur aus '_'-Zeichen, weil dies 99.9% aller Anwendungsfälle
+* für scrollende !{"Objekte" ignore} abdeckt. Die Länge der
+* Valid-Zeichenkette ist egal, d.h. muß mindestens 1 sein, weil
+* das <a href="/historical/de/aes/">AES</a> das letzte Zeichen der Valid-Zeichenkette
+* automatisch vervielfacht, bis die Länge des Textfeld erreicht
+* ist.
+*
+* Die maximale Länge für die Eingabezeichenkette ist in jedem
+* Fall (<a href="/historical/de/tedinfo/">TEDINFO</a>.te_txtlen - 1).
+*
+****************************************************************/
+
+void init_scrlted(<a href="/historical/de/object/">OBJECT</a> *o, WORD is_scroll, <a href="/historical/de/xted/">XTED</a> *xted,
+        char *txt, char *tmplt, WORD len)
+{
+  <a href="/historical/de/tedinfo/">TEDINFO</a> *t;
+
+  t = o-&gt;ob_spec.tedinfo;
+  t-&gt;te_just = TE_LEFT;   /* wichtig! */
+  t-&gt;te_ptext = txt;
+  if  (is_scroll)
+  {
+    memset(tmplt, '_', len);  /* neue Schablone */
+    tmplt[len] = '\0';
+    xted-&gt;xte_ptmplt = tmplt;
+    xted-&gt;xte_pvalid = t-&gt;te_pvalid;
+    xted-&gt;xte_vislen = t-&gt;te_tmplen - 1;
+    xted-&gt;xte_scroll = 0;
+
+    t-&gt;te_tmplen = len+1;
+    t-&gt;te_ptmplt = NULL;
+    t-&gt;te_pvalid = (void *) xted;
+  }
+  t-&gt;te_txtlen = t-&gt;te_tmplen;
+}
+</pre>
+<p>Querverweis: <a href="/historical/de/aes/">AES</a> &nbsp; <a href="/historical/de/eingabefelder-in-magic/">Eingabefelder in MagiC</a> &nbsp; <a href="/historical/de/gem/">GEM</a> &nbsp; <a href="/historical/de/tedinfo/">TEDINFO</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

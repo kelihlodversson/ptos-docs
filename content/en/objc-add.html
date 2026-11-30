@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "objc_add",
+  "path": "gem/aes/objc_/objc_add.ui",
+  "id": "objc_add",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/object-library/",
+      "label": "Object library"
+    },
+    {
+      "href": "/historical/en/object-library/",
+      "label": "Object library"
+    },
+    {
+      "href": "/historical/en/bindings-for-objc-add/",
+      "label": "Bindings for objc_add"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Object library",
+  "description": "Insert object in an object tree.",
+  "prototype": "int16_t objc_add ( OBJECT *ob_atree, int16_t ob_aparent,\nint16_t ob_achild );",
+  "operation": "Insert object in an object tree.",
+  "function": true,
+  "order": 2994,
+  "parent": "object-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-objc-add/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_add.ui -->
+»Object add« - Insert object in an object tree.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_add.ui -->
+40
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_add.ui -->
+The call objc_add creates a hierarchical connection between two
+objects in an object tree - in other words extablishes the
+relationship of a child object to its parent. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_atree</td>
+<td> Address of the relevant object tree
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_aparent</td>
+<td> <a href="/historical/en/index/">Index</a> of the object to which the child is to be added
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_achild</td>
+<td> <a href="/historical/en/index/">Index</a> of the child, i.e. of the object to be added
+
+</td></tr>
+</tbody></table></div>
+
+<br>(<b>Note:</b> At insertion, the components <i>ob_head</i> and
+<i>ob_tail</i> of the <a href="/historical/en/object/">OBJECT</a> structure must already have been
+suitably initialized and be part of the <a href="/historical/en/object/">OBJECT</a> array.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_add.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_add.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_add.ui -->
+<a href="/historical/en/object-library/">Object library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_add.ui -->
+<a href="/historical/en/bindings-for-objc-add/">Binding</a> &nbsp; <a href="/historical/en/object/">OBJECT</a> &nbsp; <a href="/historical/en/objc-delete/">objc_delete</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_add.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/objc-add/">objc_add</a> (<a href="/historical/en/object/">OBJECT</a> *ob_atree, int16_t ob_aparent,
+                  int16_t ob_achild)
+{
+   int_in[0]  = ob_aparent;
+   int_in[1]  = ob_achild;
+   addr_in[0] = ob_atree;
+
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(40) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

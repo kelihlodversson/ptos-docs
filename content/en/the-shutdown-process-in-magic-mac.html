@@ -1,0 +1,69 @@
+<!--
+{
+  "title": "The shutdown process in MagiC Mac",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "The_20shutdown_20process_20in_20MagiC_20Mac",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/magic-mac-specifics/",
+      "label": "MagiC Mac specifics"
+    },
+    {
+      "href": "/historical/en/clean-programming/",
+      "label": "Clean programming"
+    },
+    {
+      "href": "/historical/en/xcmds-under-magic-mac/",
+      "label": "XCMDs under MagiC Mac"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "MagiC Mac specifics",
+  "description": "The shutdown process in MagiC Mac",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3454,
+  "parent": "magic-mac-specifics"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<a id="Shutdown_20in_20MagiC_20Mac"></a>
+<p>Under <a href="/historical/en/magic-mac-specifics/">MagiC Mac</a> the shutdown process will be taken on by the
+program 'shutdown.prg'; if this was able to terminate all currently
+active (Atari) programs, then MagiC Mac itself will be terminated as
+well. Some programmers might find it of interest how one can terminate
+MagiC Mac <i>without a query.</i> This can be done in two steps:
+</p>
+<ul>
+<li> Switch to the Macintosh-mode (with <a href="/historical/en/modemac/">modeMac</a>)
+</li>
+<li> Execute the Mac routine <i>ExitToShell.</i>
+</li>
+</ul>
+
+<p><b>In Pure-C this could look as follows, for instance:</b>
+</p>
+<pre>  static pascal void ExitToShell (void) 0xA9F4;
+  <a href="/historical/en/the-magic-mac-cookie/#MgMcCookie">MgMcCookie</a> *mgmc;
+  ...
+  ...
+  get_cookie ("MgMc", &amp;mgmc); /* Pointer to MgMc cookie structure    */
+  mgmc-&gt;<a href="/historical/en/modemac/">modeMac</a> ();           /* Switch to Mac-mode                  */
+  ExitToShell ();             /* Terminates MM at once without query */
+</pre>
+<p>This information could be important if you want to program your
+own shutdown.prg.
+</p>
+<p>See also:
+<br><a href="/historical/en/general-remarks-about-shutdown/">General remarks about shutdown</a> &nbsp; <a href="/historical/en/shel-write/">shel_write</a> &nbsp; <a href="/historical/en/shutdown-in-multitos/">Shutdown in MultiTOS</a>
+&nbsp; <a href="/historical/en/shutdown-in-magic/">Shutdown in MagiC</a> &nbsp; <a href="/historical/en/shutdown-as-seen-by-the-application/">Shutdown at the receiver</a> &nbsp; <a href="/historical/en/shutdown-as-seen-by-the-initiator/">Shutdown at the initiator</a> &nbsp;
+</p>
+<!-- END_TOS.HYP -->
+</template>

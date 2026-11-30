@@ -1,0 +1,85 @@
+<!--
+{
+  "title": "Sample binding for AES functions",
+  "path": "gem/aes/aes_en.u",
+  "id": "Sample_20binding_20for_20AES_20functions",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/aes-bindings/",
+      "label": "AES bindings"
+    },
+    {
+      "href": "/historical/en/aes-bindings/",
+      "label": "AES bindings"
+    },
+    {
+      "href": "/historical/en/application-library/",
+      "label": "Application library"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES bindings",
+  "description": "Sample binding for AES functions",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2561,
+  "parent": "aes-bindings"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/aes_en.u -->
+<p>The function 'crys_if' (crystal interface) looks after the
+proper filling of the control arrays, and performs the actual AES
+call. It is passed one WORD parameter in d0 containing the funtion's
+opcode minus 10 multiplied by 4 (for faster table indexing); this
+gives an index into a table in which the values for control[1],
+control[2] and control[3] are entered for each individual AES
+function.
+</p>
+<a id="crys_if"></a>
+<pre><a href="/historical/en/aespb/">AESPB</a> c;
+
+int16_t crys_if (int16_t opcode)
+{
+        int16_t i, *paesb;
+
+        control[0] = opcode;
+        paespb = &amp;ctrl_cnts[ (opcode-10)*3 ];
+
+        for (i = 1; i &lt; 4; i++)
+                control[i] = *paespb++;
+
+        <a href="/historical/en/aes-bindings/#aes">aes</a> (c);
+        return (int_out[0]);
+
+} /* crys_if */
+</pre>
+<p>The table used for this could be built up as follows, for
+instance:
+</p>
+<pre>.GLOBAL ctrl_cnts
+.DATA
+
+ctrl_cnts: .dc.b     0,  1,  0       ; <a href="/historical/en/appl-init/">appl_init</a>
+           .dc.b     2,  1,  1       ; <a href="/historical/en/appl-read/">appl_read</a>
+           .dc.b     2,  1,  1       ; <a href="/historical/en/appl-write/">appl_write</a>
+            ...
+            ...
+            ...
+
+.END
+</pre>
+<p>A fuller version is given in <i>The Atari Compendium</i> pp.
+6.39-41. Note that the <a href="/historical/en/rsrc-gaddr/">rsrc_gaddr</a> call must be special cased in a
+library if you want to use the crys_if binding to call the AES.
+</p>
+<p>See also: <a href="/historical/en/aes-bindings/">AES bindings</a> &nbsp; <a href="/historical/en/gem/">GEM</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

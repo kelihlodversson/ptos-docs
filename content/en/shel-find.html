@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "shel_find",
+  "path": "gem/aes/shel_/shel_find.ui",
+  "id": "shel_find",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/shell-library/",
+      "label": "Shell library"
+    },
+    {
+      "href": "/historical/en/bindings-for-shel-envrn/",
+      "label": "Bindings for shel_envrn"
+    },
+    {
+      "href": "/historical/en/bindings-for-shel-find/",
+      "label": "Bindings for shel_find"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Shell library",
+  "description": "Find a file.",
+  "prototype": "int16_t shel_find ( int8_t *sh_fpbuff );",
+  "operation": "Find a file.",
+  "function": true,
+  "order": 3066,
+  "parent": "shell-library",
+  "bindings": {
+    "href": "/historical/en/bindings-for-shel-find/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_find.ui -->
+»Shell find« - Find a file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_find.ui -->
+124
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_find.ui -->
+The call shel_find searches for a file in certain directories.
+The parameter <i>sh_fpbuff</i> contains the name of the file searched
+for. On returning from the call, the full access path to the file will
+be stored in this buffer, which should be at least 128 characters
+long.
+<br>&nbsp;
+<br><b>Note:</b> The file will be searched for in the following
+directories:
+<br>&nbsp;
+<ul>
+<li> In the current directory
+</li>
+<li> In the root directory
+</li>
+<li> In all directories specified in the environmental variable
+'PATH' of the AES
+</li>
+<li> In the path of the calling application (as of TOS version
+1.04)
+</li>
+</ul>
+
+<br>The function is also used by <a href="/historical/en/rsrc-load/">rsrc_load</a> to localize the resource
+file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_find.ui -->
+A value of 0 signals that the specified file was not found.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_find.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_find.ui -->
+<a href="/historical/en/shell-library/">Shell library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_find.ui -->
+<a href="/historical/en/bindings-for-shel-find/">Binding</a> &nbsp; <a href="/historical/en/shel-envrn/">shel_envrn</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/shel_/shel_find.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/historical/en/shel-find/">shel_find</a> (int8_t *sh_fpbuff)
+{
+   addr_in[0] = sh_fpbuff;
+   return ( <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a>(124) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

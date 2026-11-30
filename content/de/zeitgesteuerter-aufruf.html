@@ -1,0 +1,85 @@
+<!--
+{
+  "title": "Zeitgesteuerter Aufruf",
+  "path": "protokol/BubbleGEM/bubble_de.ui",
+  "id": "Zeitgesteuerter_20Aufruf",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bubblegem/",
+      "label": "BubbleGEM"
+    },
+    {
+      "href": "/historical/de/aufrufroutine/",
+      "label": "Aufrufroutine"
+    },
+    {
+      "href": "/historical/de/bubblegem-cookies/",
+      "label": "BubbleGEM-Cookies"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "BubbleGEM",
+  "description": "Zeitgesteuerter Aufruf",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3541,
+  "parent": "bubblegem"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/BubbleGEM/bubble_de.ui -->
+<p>Die Anpassung von Applikationen ist denkbar einfach:
+</p>
+<a id="BUBBLEGEM_REQUEST"></a>
+<ul>
+<li><p> Beim Empfang von BUBBLEGEM_REQUEST (0xBABA) ruft man BubbleGEM
+ganz normal (allerdings mit den Koordinaten aus BUBBLEGEM_REQUEST)
+auf, nachdem man anhand der empfangenen Koordinaten festgestellt hat,
+ob man für diese Position eine Hilfe anbieten kann.
+<br>&nbsp;
+</p></li>
+<li><p> Die <a href="/historical/de/glossary/#Message">Message</a> BUBBLEGEM_REQUEST ist wie folgt aufgebaut: msg[0]
+:= BUBBLEGEM_REQUEST;
+<br>msg[1] := demonID;
+<br>msg[2] := 0;
+<br>msg[3] := winID; { <a href="/historical/de/aes/">AES</a>-ID des Fensters unter dem Mauscursor }
+<br>msg[4] := mX; &nbsp;&nbsp;&nbsp;{ Koordinaten der Maus }
+<br>msg[5] := mY;
+<br>msg[6] := KStat; { Status der Umschalttasten }
+<br>msg[7] := 0;
+<br>&nbsp;
+</p></li>
+<li><p> Die zeitgesteuerte Hilfe funktioniert nur nichtmodal.
+<br>&nbsp;
+</p></li>
+<li><p> Damit der Hilfe-Dämon funktionieren kann, muß das System
+<a href="/historical/de/wind-get/">wind_get</a>(<a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_OWNER">WF_OWNER</a>) unterstützen.
+<br>&nbsp;
+</p></li>
+<li><p> Der Dämon ist an, wenn Bit BGC_DEMONACTIVE (0x0008) im
+BHLP-Cookie gesetzt ist; nach Änderung BUBBLEGEM_REQUEST (msg[3..7]
+ausgenullt) an BUBBLE.APP schicken (statt wie bisher an HLPDEMON.APP)
+<br>&nbsp;
+</p></li>
+<li><p> Wenn BGC_TOPONLY (0x0010) gesetzt ist, arbeitet der HelpDemon
+nur beim Top-Window.
+<br>&nbsp;
+</p></li>
+<li><p> An-/Ausschalten des Hilfe-Dämons auch per <a href="/historical/de/va-start/">VA_START</a> (obwohl CPX
+besser, da Zustand an/aus gespeichert wird): "-demonon"
+(="- demon1"), "-demonoff" (="-demon0")
+<br>&nbsp;
+</p></li>
+<li><p> Der Dämon-Timer ist per Default 200ms, er kann im Feld dtimer
+des BGEM-Cookies geändert werden.
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

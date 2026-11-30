@@ -1,0 +1,177 @@
+<!--
+{
+  "name": "Fclose",
+  "subsystem": "GEMDOS",
+  "title": "File close",
+  "operation": "Close a specified file.",
+  "path": "gemdos/file/fclose.ui",
+  "syntax": "int16_t Fclose ( int16_t handle );",
+  "opcode": "62",
+  "group": "File functions",
+  "availabilityText": "All GEMDOS versions.",
+  "related": [
+    {
+      "label": "Binding",
+      "href": "#calling-convention"
+    },
+    {
+      "label": "Fopen",
+      "href": "/historical/en/fopen/"
+    },
+    {
+      "label": "Pexec",
+      "href": "/reference/pexec/"
+    }
+  ],
+  "translation": "verified",
+  "params": [
+    [
+      "handle",
+      "Signed 16-bit file handle to close."
+    ]
+  ],
+  "targets": {
+    "68k": {
+      "status": "implemented",
+      "scope": "Native pTOS GEMDOS",
+      "detail": "TRAP #1 uses the caller’s word-aligned argument stack and returns through D0. Adjust SP by four bytes after return.",
+      "stack": {
+        "caption": "Caller stack at GEMDOS trap entry",
+        "byteOrder": "Big endian",
+        "alignment": 2,
+        "bytes": 4,
+        "fields": [
+          {
+            "name": "Opcode",
+            "offset": 0,
+            "bytes": 2,
+            "detail": "0x003E (62)"
+          },
+          {
+            "name": "handle",
+            "offset": 2,
+            "bytes": 2,
+            "detail": "Signed file handle"
+          }
+        ]
+      }
+    },
+    "arm": {
+      "status": "implemented",
+      "scope": "Native pTOS GEMDOS",
+      "detail": "SVC #1 enters the GEMDOS handler. Scalar arguments occupy 32-bit slots. The SDK inline binding declares IP, LR, condition codes and memory clobbered, as well as unused argument registers through R4.",
+      "registers": [
+        [
+          "R0",
+          "Function 0x3E on entry, result on return"
+        ],
+        [
+          "R1",
+          "File handle, signed 16-bit input"
+        ]
+      ],
+      "code": "; R0 = 0x3E, R1 = handle\nsvc #1"
+    },
+    "x32": {
+      "status": "implemented",
+      "scope": "Native pTOS x32 GEMDOS",
+      "detail": "SYSCALL enters ring 0 from ring 3. The instruction clobbers RCX and R11. Pointers are 32-bit user addresses in 64-bit register slots.",
+      "x32Selector": {
+        "trapClass": 1,
+        "functionNumber": 62
+      },
+      "registers": [
+        [
+          "RAX",
+          "64-bit selector on entry, result on return"
+        ],
+        [
+          "RDI",
+          "File handle, signed 16-bit input"
+        ]
+      ],
+      "code": "; RDI = handle\nsyscall"
+    }
+  },
+  "sources": [
+    [
+      "ptos",
+      "bdos/bdosmain.c",
+      "GEMDOS dispatch and argument widths"
+    ],
+    [
+      "ptos",
+      "bdos/arch/m68k/rwa.S",
+      "68k trap entry"
+    ],
+    [
+      "ptos",
+      "bdos/arch/arm/uspace.c",
+      "ARM user-mode GEMDOS dispatch"
+    ],
+    [
+      "ptos",
+      "bios/arch/x86_64/trap.c",
+      "x32 syscall entry and class dispatch"
+    ],
+    [
+      "libcmini",
+      "include/mint/osbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "ptos",
+      "bdos/fsopnclo.c",
+      "File-close implementation and errors"
+    ],
+    [
+      "ptos",
+      "tests/open_unlink/open_unlink.c",
+      "Native close and file lifetime regression"
+    ],
+    [
+      "paratos",
+      "tests/ptos/filesystem.c",
+      "ParaTOS guest filesystem regression"
+    ]
+  ],
+  "paraTos": "Verified for the pTOS-hosted ParaTOS 68k guest filesystem path. The regression opens and closes files from a guest program."
+}
+-->
+
+<template data-part="description">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+<p>The GEMDOS routine Fclose closes a file with the file ID <em>handle</em>.</p><p><strong>Note:</strong> In a network the active locking is lifted. During closing of standard channels, from GEMDOS Version 0.15 onwards the original channel will be reinstated.</p>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="returns">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+<p>The function returns the following results:</p><dl class="udo-list"><dt>E_OK</dt><dd><p>No error has arisen</p></dd><dt>EBADF</dt><dd><p>Wrong file ID</p></dd></dl>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="availability">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+<p>All GEMDOS versions.</p>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+move.w    handle,-(sp)  ; Offset 2
+move.w    #62,-(sp)     ; Offset 0
+trap      #1            ; GEMDOS
+addq.l    #4,sp         ; Correct stack
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fclose.ui -->
+ErrCode%=Gemdos(&H3E,W:handle%)
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="return-note">
+<p class="revision-note">The pTOS libcmini binding returns <code>long</code>. Native GEMDOS uses <code>EIHNDL</code> for an invalid handle.</p>
+</template>

@@ -1,0 +1,122 @@
+<!--
+{
+  "title": "PH_BIT3.TTP",
+  "path": "magic/sharelib.u",
+  "id": "PH_BIT3.TTP",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/shared-libraries/",
+      "label": "Shared libraries"
+    },
+    {
+      "href": "/historical/en/slb-demo-prj/",
+      "label": "SLB_DEMO.PRJ"
+    },
+    {
+      "href": "/historical/en/slb-bind/",
+      "label": "SLB_BIND"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Shared libraries",
+  "description": "PH_BIT3.TTP",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3434,
+  "parent": "shared-libraries"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/sharelib.u -->
+<pre>/*
+*
+* Program for the manipulation of bit 3 in the program header.
+* <a href="/historical/en/magic/">MagiC</a> needs this bit, which is generally 0, to assign to
+* the program only the minimum amount of memory that is needed,
+* i.e. only basepage+text+data+symbol+BSS.
+* Is needed in particular for all SharedLibraries.
+*
+* Andreas Kromke
+* 25.10.97
+*
+*/
+
+#include &lt;portab.h&gt;
+#include &lt;tos.h&gt;
+#include &lt;tosdefs.h&gt;
+#include &lt;stdio.h&gt;
+
+/* ProgramHeader, <a href="/historical/en/the-program-format/#Program_20header">Program header</a> for executable files                   */
+/************************************************************************/
+
+typedef struct {
+ WORD ph_branch;         /* 0x00: Must be 0x601a */
+ LONG ph_tlen;           /* 0x02: Length of TEXT segment */
+ LONG ph_dlen;           /* 0x06: Length of DATA segment */
+ LONG ph_blen;           /* 0x0a: Length of BSS  segment */
+ LONG ph_slen;           /* 0x0e: Length of the symbol table */
+ LONG ph_res1;           /* 0x12: Required by PureC */
+ LONG <a href="/historical/en/the-program-flags/#ph_prgflags">ph_prgflags</a>;       /* 0x16:    Bit 0: Don't clear heap */
+                         /*          Bit 1: Load into FastRAM */
+                         /*          Bit 2: <a href="/historical/en/malloc/">Malloc</a> from FastRAM */
+                         /*          Bit 3: Only t+d+b+s (<a href="/historical/en/magic/">MagiC</a> 5.20) */
+                         /*          Bit 4,5,6,7: <a href="/historical/en/the-program-flags/#Memory_20protection">Memory protection</a> */
+                         /*          Bit 8: Unused */
+                         /*          Bit 9: Unused */
+                         /*          Bit 10: Unused */
+                         /*          Bit 11: SharedText (MiNT) */
+                         /*          Bit 12: Unused */
+                         /*          Bit 13: Unused */
+                         /*          Bit 14: Unused */
+                         /*          Bit 15: Unused */
+                         /*          Bits 31..28: TPA size */
+                         /*          (times 128k + 128k: Min. heap size) */
+ WORD ph_absflag;        /* 0x1a: Non-zero =&gt; do not relocate */
+} <a href="/historical/en/the-program-format/#PH">PH</a>;
+
+
+
+WORD main( WORD argc, char *argv[] )
+{
+     <a href="/historical/en/the-program-format/#PH">PH</a> ph;
+     WORD ret = 0;
+     LONG err;
+     WORD f;
+
+     for     (argc--,argv++; argc; argc--,argv++)
+          {
+          <a href="/historical/en/cconws/">Cconws</a>("File: ");
+          <a href="/historical/en/cconws/">Cconws</a>(*argv);
+          err = <a href="/historical/en/fopen/">Fopen</a>(*argv, RMODE_RW);    /* Open for reading + writing */
+          f = (WORD) err;                  /* File handle                */
+          err = <a href="/historical/en/fread/">Fread</a>(f, sizeof(<a href="/historical/en/the-program-format/#PH">PH</a>), &amp;ph);
+          if     ((err != sizeof(<a href="/historical/en/the-program-format/#PH">PH</a>)) || (ph.ph_branch != 0x601a))
+               {
+               err = <a href="/historical/en/gemdos-error-messages/#EPLFMT">EPLFMT</a>;
+               goto nextone;
+               }
+          <a href="/historical/en/fseek/">Fseek</a>(0L, f, 0);                 /* File pointer to the start  */
+          ph.<a href="/historical/en/the-program-flags/#ph_prgflags">ph_prgflags</a> |= 8;             /* Set bit 3                  */
+          err = <a href="/historical/en/fwrite/">Fwrite</a>(f, sizeof(<a href="/historical/en/the-program-format/#PH">PH</a>), &amp;ph);
+
+      nextone:
+          if     (f &gt; 0)
+               <a href="/historical/en/fclose/">Fclose</a>(f);
+          if     (err &lt; 0)
+               {
+               printf(" =&gt; Error %ld", err);
+               ret = (WORD) err;
+               }
+          <a href="/historical/en/cconws/">Cconws</a>("\r\n");
+          }
+     return(ret);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

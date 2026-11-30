@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "wdlg_get_udata",
+  "path": "gem/aes/wdlg_/wdlg_get_udata.ui",
+  "id": "wdlg_get_udata",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/window-dialogs/",
+      "label": "Window-dialogs"
+    },
+    {
+      "href": "/historical/en/bindings-for-wdlg-get-tree/",
+      "label": "Bindings for wdlg_get_tree"
+    },
+    {
+      "href": "/historical/en/bindings-for-wdlg-get-udata/",
+      "label": "Bindings for wdlg_get_udata"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Window-dialogs",
+  "description": "Obtain the user-data of a window-dialog",
+  "prototype": "void *wdlg_get_udata ( DIALOG *dialog );",
+  "operation": "Obtain the user-data of a\nwindow-dialog",
+  "function": true,
+  "order": 2737,
+  "parent": "window-dialogs",
+  "bindings": {
+    "href": "/historical/en/bindings-for-wdlg-get-udata/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_udata.ui -->
+»Window-dialog get user data« - Obtain the user-data of a
+window-dialog
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_udata.ui -->
+164 (sub-opcode 2)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_udata.ui -->
+The call wdlg_get_udata obtains the user data of a
+window-dialog. The following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>dialog</i></td>
+  <td>Pointer to the dialog structure</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_udata.ui -->
+This function returns the variable <i>user_data</i> that was
+passed at the <a href="/historical/en/wdlg-create/">wdlg_create</a> call.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_udata.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_udata.ui -->
+<a href="/historical/en/window-dialogs/">Window-dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_udata.ui -->
+<a href="/historical/en/bindings-for-wdlg-get-udata/">Binding</a> &nbsp; <a href="/historical/en/wdlg-get-handle/">wdlg_get_handle</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_udata.ui -->
+<br>&nbsp;
+<pre>void *<a href="/historical/en/wdlg-get-udata/">wdlg_get_udata</a> ( <a href="/historical/en/dialog/">DIALOG</a> *dialog )
+{
+   addr_in[0] = dialog;
+   int_in[0] = 2;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (164);
+
+   return ( addr_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

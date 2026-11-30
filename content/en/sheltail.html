@@ -1,0 +1,64 @@
+<!--
+{
+  "title": "SHELTAIL",
+  "path": "gem/aes/structures/sheltail.ui",
+  "id": "SHELTAIL",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/aes-structures/",
+      "label": "AES structures"
+    },
+    {
+      "href": "/historical/en/set-item/",
+      "label": "SET_ITEM"
+    },
+    {
+      "href": "/historical/en/shelw/",
+      "label": "SHELW"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES structures",
+  "description": "SHELTAIL",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3181,
+  "parent": "aes-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/sheltail.ui -->
+<pre>typedef struct
+{
+    int16_t dummy;       /* A NULL-WORD                 */
+    int32_t magic;       /* 'SHEL', if it's a shell     */
+    int16_t isfirst;     /* First call of the shell     */
+    int32_t lasterr;     /* Last error                  */
+    int16_t wasgr;       /* Program was a graphic-app.  */
+} SHELTAIL;
+</pre>
+<p><b>Note:</b> This information is conveyed to an alternative
+desktop by <a href="/historical/en/magic/">MagiC</a> at program launch (can be obtained by <a href="/historical/en/shel-read/">shel_read</a>). If
+the shell returns a negative error code, then MAGXDESK will be
+reactivated.
+</p>
+<p>If <i>isfirst</i> is set then the status is to be read from
+something like DESKTOP.INF, if <i>isfirst</i> is not set then one
+takes the temporary file or shell-buffer.
+</p>
+<p><i>lasterr</i> is the return value of the program running
+previously. If this was a GEM program then the error will already
+have been displayed in an alert box. It is well known that the
+LONGword is negative if the error occurred with <a href="/historical/en/pexec/">Pexec</a> itself; a
+program return value always has the high-WORD 0.
+</p>
+<p>See also: <a href="/historical/en/about-the-aes/">About the AES</a> &nbsp; <a href="/historical/en/gem/">GEM</a> &nbsp; <a href="/historical/en/shel-wdef/">shel_wdef</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

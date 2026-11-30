@@ -1,0 +1,124 @@
+<!--
+{
+  "title": "Cauxos",
+  "path": "gemdos/chrinout/cauxos.ui",
+  "id": "Cauxos",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/character-input-output/",
+      "label": "Character input/output"
+    },
+    {
+      "href": "/historical/en/bindings-for-cauxis/",
+      "label": "Bindings for Cauxis"
+    },
+    {
+      "href": "/historical/en/bindings-for-cauxos/",
+      "label": "Bindings for Cauxos"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Character input/output",
+  "description": "Check the ouput status of the serial port.",
+  "prototype": "int16_t Cauxos ( void );",
+  "operation": "Check the ouput status\nof the serial port.",
+  "function": true,
+  "order": 1739,
+  "parent": "character-input-output",
+  "bindings": {
+    "href": "/historical/en/bindings-for-cauxos/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 19,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxos.ui -->
+»Character auxiliary output status« - Check the ouput status
+of the serial port.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxos.ui -->
+19
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxos.ui -->
+The GEMDOS routine Cauxos checks the status of GEMDOS handle 2
+- normally the serial port aux: - to see whether it is ready to output
+characters.
+<br>&nbsp;
+<br><b>Note:</b> Atari recommends use of the BIOS function
+<a href="/historical/en/bcostat/">Bcostat</a> for this.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxos.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Value</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">-1</td>
+<td> Character can be output
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Character can not be output
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxos.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxos.ui -->
+<a href="/historical/en/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxos.ui -->
+<a href="/historical/en/bindings-for-cauxos/">Binding</a> &nbsp; <a href="/historical/en/cauxis/">Cauxis</a> &nbsp; <a href="/historical/en/bcostat/">Bcostat</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxos.ui -->
+<br>&nbsp;
+<pre>move.w    #19,-(sp)    ; Offset 0
+trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

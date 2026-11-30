@@ -1,0 +1,55 @@
+<!--
+{
+  "title": "Bindings für Bconstat",
+  "path": "bios/function/bconstat.u",
+  "id": "Bindings_20f_C3_BCr_20Bconstat",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bconstat/",
+      "label": "Bconstat"
+    },
+    {
+      "href": "/historical/de/bconstat/",
+      "label": "Bconstat"
+    },
+    {
+      "href": "/historical/de/bcostat/",
+      "label": "Bcostat"
+    }
+  ],
+  "subsystem": "BIOS",
+  "group": "Bconstat",
+  "description": "Bindings für Bconstat",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 20,
+  "parent": "bconstat"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconstat.u -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/historical/de/bconstat/">Bconstat</a> ( int16_t dev );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    dev,-(sp)    ; Offset 2
+move.w    #1,-(sp)     ; Offset 0
+trap      #13          ; <a href="/historical/de/bios/">BIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

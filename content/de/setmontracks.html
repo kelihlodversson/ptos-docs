@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "setmontracks",
+  "path": "xbios/sound/setmontr.ui",
+  "id": "setmontracks",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/soundroutinen/",
+      "label": "Soundroutinen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-setmode/",
+      "label": "Bindings für setmode"
+    },
+    {
+      "href": "/historical/de/bindings-fur-setmontracks/",
+      "label": "Bindings für setmontracks"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Soundroutinen",
+  "description": "Wiedergabespur für internen Lautsprecher festlegen",
+  "prototype": "int32_t setmontracks( int16_t montrack );",
+  "operation": "Wiedergabespur für internen Lautsprecher\nfestlegen",
+  "function": true,
+  "order": 1128,
+  "parent": "soundroutinen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-setmontracks/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 134,
+      "args": [
+        {
+          "width": "W",
+          "operand": "montrack"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+»setmontracks« - Wiedergabespur für internen Lautsprecher
+festlegen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+134
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine setmontracks legt fest, daß die Ausgabe
+einer bestimmten Spur über den internen Lautsprecher erfolgen soll.
+Dieser kann jeweils nur eine Spur wiedergeben.
+<br>&nbsp;
+<br><i>montrack</i> bestimmt eine der vier möglichen Spuren. Diese
+sind von 0 bis 3 durchnumeriert.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+Die Funktion liefert im positiven Fall den Wert 0 zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+Die Funktion ist nur auf Computern der Falcon-Serie verfügbar
+oder bei erweiterten XBiosroutinen (<a href="/historical/de/cookie-snd/">_SND</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+<a href="/historical/de/soundroutinen/">Soundroutinen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+<a href="/historical/de/bindings-fur-setmontracks/">Binding</a> &nbsp; <a href="/historical/de/buffoper/">buffoper</a> &nbsp; <a href="/historical/de/buffptr/">buffptr</a> &nbsp; <a href="/historical/de/devconnect/">devconnect</a> &nbsp; <a href="/historical/de/dsptristate/">dsptristate</a> &nbsp; <a href="/historical/de/gpio/">gpio</a> &nbsp;
+<a href="/historical/de/locksnd/">locksnd</a> &nbsp; <a href="/historical/de/setbuffer/">setbuffer</a> &nbsp; <a href="/historical/de/setinterrupt/">setinterrupt</a> &nbsp; <a href="/historical/de/setmode/">setmode</a> &nbsp; <a href="/historical/de/settracks/">settracks</a> &nbsp; <a href="/historical/de/sndstatus/">sndstatus</a> &nbsp;
+<a href="/historical/de/soundcmd/">soundcmd</a> &nbsp; <a href="/historical/de/unlocksnd/">unlocksnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+<br>&nbsp;
+<pre>move.w    montrack,-(sp)  ; Offset 2
+move.w    #134,-(sp)      ; Offset 0
+trap      #14             ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp           ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

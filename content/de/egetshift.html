@@ -1,0 +1,127 @@
+<!--
+{
+  "title": "EgetShift",
+  "path": "xbios/bildscrm/egetshif.ui",
+  "id": "EgetShift",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/bildschirmfunktionen/",
+      "label": "Bildschirmfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-egetpalette/",
+      "label": "Bindings für EgetPalette"
+    },
+    {
+      "href": "/historical/de/bindings-fur-egetshift/",
+      "label": "Bindings für EgetShift"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Bildschirmfunktionen",
+  "description": "Liest das Shift Mode Register.",
+  "prototype": "int16_t EgetShift( void );",
+  "operation": "Liest das Shift Mode\nRegister.",
+  "function": true,
+  "order": 720,
+  "parent": "bildschirmfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-egetshift/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 81,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+»Get current shift mode value« - Liest das Shift Mode
+Register.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+81
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine EgetShift liest das Shift Mode Register aus
+und liefert den Inhalt des <a href="/historical/de/registers/">Registers</a> als Ergebnis zurück.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+Die Funktion liefert den Wert des <a href="/historical/de/registers/">Registers</a> gemäß folgender
+Belegung:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Bit</td>
+  <td>Bedeutung</td>
+</tr>
+<tr>
+  <td>0..3</td>
+  <td>Nummer der Farbregister-Bank</td>
+</tr>
+<tr>
+  <td>8..10</td>
+  <td>Modus, gemäß <a href="/historical/de/getrez/">Getrez</a></td>
+</tr>
+<tr>
+  <td>12</td>
+  <td>Hyper-Mono  (vgl. <a href="/historical/de/esetgray/">EsetGray</a>)</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td>Smear-Modus (vgl. <a href="/historical/de/esetsmear/">EsetSmear</a>)</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+Die Funktion steht nur im <a href="/historical/de/tos/">TOS</a> des Atari-TT zur Verfügung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+<a href="/historical/de/bildschirmfunktionen/">Bildschirmfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+<a href="/historical/de/bindings-fur-egetshift/">Binding</a> &nbsp; <a href="/historical/de/esetshift/">EsetShift</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+<br>&nbsp;
+<pre>move.w    #81,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

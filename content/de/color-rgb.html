@@ -1,0 +1,75 @@
+<!--
+{
+  "title": "COLOR_RGB",
+  "path": "gem/vdi/structures/color_rgb.ui",
+  "id": "COLOR_RGB",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/vdi-strukturen/",
+      "label": "VDI-Strukturen"
+    },
+    {
+      "href": "/historical/de/color-entry/",
+      "label": "COLOR_ENTRY"
+    },
+    {
+      "href": "/historical/de/color-tab/",
+      "label": "COLOR_TAB"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "VDI-Strukturen",
+  "description": "COLOR_RGB",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2531,
+  "parent": "vdi-strukturen"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/structures/color_rgb.ui -->
+<pre>typedef struct
+{
+   uint16   reserved;     /* auf 0 oder den <a href="/historical/de/index/">Index</a> des Eintrags setzen */
+   uint16   red;          /* Rot:  0&lt;-&gt;65535 */
+   uint16   green;        /* Grün: 0&lt;-&gt;65535 */
+   uint16   blue;         /* Blau: 0&lt;-&gt;65535 */
+} COLOR_RGB;
+</pre>
+<p>Falls in einem Programm die Farbdaten bereits in einem
+vernünftigen Format (z.B. 8 Bit pro Kanal) vorliegen, kann man sich
+eine Umwandlung mit Multiplikation und Division ersparen. Die Shift-
+und OR-Funktion des Prozessors erledigt das dann schneller und
+eleganter.
+</p>
+<p>Beispiel: Der Farbwert sei durch die Byte-Variablen r, g, b
+beschrieben. Die korrekte Umsetzung auf das 16-Bit-Format der
+COLOR_RGB-Struktur erfolgt dann so:
+</p>
+<pre>COLOR_RGB color;
+
+color.reserved = 0;
+
+color.red = r;
+color.red |= (color.red &lt;&lt; 8);
+
+color.green = g;
+color.green |= (color.green &lt;&lt; 8);
+
+color.blue = b;
+color.blue |= (color.blue &lt;&lt; 8);
+</pre>
+<p>Das Strukturelement <i>reserved</i> sollte auf 0 gesetzt werden
+oder (beim Aufbau einer Farbtabelle) den <a href="/historical/de/index/">Index</a> des Eintrags enthalten.
+In jedem Fall müssen aber die oberen 8 Bits von <i>reserved</i> auf
+0 gesetzt werden, da sie von den Farbroutinen ggf. für Flags
+verwendet werden.
+</p>
+<!-- END_TOS.HYP -->
+</template>

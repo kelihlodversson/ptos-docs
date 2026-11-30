@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "View a file",
+  "path": "protokol/view.u",
+  "id": "View_20a_20file",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/the-view-xxx-messages/",
+      "label": "The VIEW_XXX messages"
+    },
+    {
+      "href": "/historical/de/the-view-xxx-messages/",
+      "label": "The VIEW_XXX messages"
+    },
+    {
+      "href": "/historical/de/further-communication/",
+      "label": "Further communication"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "The VIEW_XXX messages",
+  "description": "View a file",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3664,
+  "parent": "the-view-xxx-messages"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/view.u -->
+<p>The <a href="/historical/de/the-view-protocol-messages/#VIEW_FILE">VIEW_FILE</a> message is used by the application to inform the
+viewer that a file is to be displayed.
+</p>
+<pre>msg[0]   = <a href="/historical/de/the-view-protocol-messages/#VIEW_FILE">VIEW_FILE</a>
+msg[3/4] = filename // Must be global-readable (due to MiNT's memory
+                    // protection)!
+msg[5/6] = 0        // Reserved!
+msg[7]   = 0        // Zero = new file, see below!
+</pre>
+<p>Notes about <i>filename</i>(9.10.1993)::
+</p>
+<ul>
+<li><p> If <i>filename</i> ends with a slash/backslash, or
+<i>filename</i> is a directory, the file-selector should be opened
+with <i>filename</i> as the current path.
+<br>&nbsp;
+</p></li>
+<li><p> If the terminating byte (0) of <i>filename</i> is followed by
+another string starting with an 'X' (0x58), this string gives the file
+type that <i>filename</i> should be displayed as (using the strings
+from '<a href="/historical/de/what-kinds-of-files-can-be-displayed/">What kinds of files can be displayed?</a>' as a guide) if possible.
+This could be used to show hex-dumps ('XDump').
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>This message is always answered by the viewer:
+</p>
+<p>If the file could not be displayed, respond with the <a href="/historical/de/the-view-protocol-messages/#VIEW_FAILED">VIEW_FAILED</a>
+message:
+</p>
+<pre>retmsg[0]   = <a href="/historical/de/the-view-protocol-messages/#VIEW_FAILED">VIEW_FAILED</a>
+retmsg[3/4] = msg[3/4]  // Filename (same pointer!)
+retmsg[5]   = errcode   // See below.
+retmsg[6]   = 0         // Reserved!
+retmsg[7]   = msg[7]    // 0 or window identification.
+</pre>
+<p><i>filename</i> should <b>always</b> be the pointer received
+in VIEW_FILE, as only this way can the sender recognize which file was
+meant in case msg[7] is zero (and - of course - no new memory has to
+be allocated.
+</p>
+<p>The <i>errcode</i> variable may be a GEMDOS error-code (&lt;0)
+or one of the following:
+</p>
+<pre><a href="/historical/de/the-view-protocol-messages/#VIEWERR_ERROR">VIEWERR_ERROR</a>   - The error is unspecified
+<a href="/historical/de/the-view-protocol-messages/#VIEWERR_SIZE">VIEWERR_SIZE</a>    - The file is too large, or the wrong size
+<a href="/historical/de/the-view-protocol-messages/#VIEWERR_COLOR">VIEWERR_COLOR</a>   - Unsupported resolution or color
+<a href="/historical/de/the-view-protocol-messages/#VIEWERR_WID">VIEWERR_WID</a>     - Wrong window identification
+<a href="/historical/de/the-view-protocol-messages/#VIEWERR_MEM">VIEWERR_MEM</a>     - Not enough memory
+</pre>
+<p>It is expected that the viewer informs the user about the error
+(by printing a message or displaying an alert box), since it will know
+what the problem is much better than the application.
+</p>
+<p>If the file has been displayed, but <b>no</b> further
+communication is possible, the viewer sends the <a href="/historical/de/the-view-protocol-messages/#VIEW_OPEN">VIEW_OPEN</a> message:
+</p>
+<pre>retmsg[0]   = <a href="/historical/de/the-view-protocol-messages/#VIEW_OPEN">VIEW_OPEN</a>
+retmsg[3/4] = msg[3/4]          // Filename (the recieved pointer)
+retmsg[5]   = viewprot_version  // Currently 0
+retmsg[6]   = 0                 // Reserved!
+retmsg[7]   = 0                 // 0 = no further communication!
+</pre>
+<p>If the file has been displayed, and <a href="/historical/de/further-communication/">further communication</a> is possible, the
+viewer sends the <a href="/historical/de/the-view-protocol-messages/#VIEW_OPEN">VIEW_OPEN</a> message:
+</p>
+<pre>retmsg[0]   = <a href="/historical/de/the-view-protocol-messages/#VIEW_OPEN">VIEW_OPEN</a>
+retmsg[3/4] = msg[3/4]          // Filename (the recieved pointer)
+retmsg[5]   = viewprot_version  // Currently 0
+retmsg[6]   = 0                 // Reserved!
+retmsg[7]   = wid               // Window ID (non-zero!)
+</pre>
+<p>The window identification <i>wid</i> refers to the AES
+identification of the window the file is being displayed in. This
+seems to be a unique number representing the file, which is used in
+further communication as an identifier.
+</p>
+<p>The currently defined <i>viewprot_version</i> is 0.
+</p>
+<!-- END_TOS.HYP -->
+</template>

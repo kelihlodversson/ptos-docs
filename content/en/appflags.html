@@ -1,0 +1,52 @@
+<!--
+{
+  "title": "APPFLAGS",
+  "path": "gem/aes/structures/APPFLAGS.ui",
+  "id": "APPFLAGS",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/aes-structures/",
+      "label": "AES structures"
+    },
+    {
+      "href": "/historical/en/ani-mouse/",
+      "label": "ANI_MOUSE"
+    },
+    {
+      "href": "/historical/en/apflg/",
+      "label": "APFLG"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "AES structures",
+  "description": "APPFLAGS",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3126,
+  "parent": "aes-structures"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/APPFLAGS.ui -->
+<p>Describes application flags
+</p>
+<pre>typedef struct
+{
+  unit8_t name[13];       /* Filename pattern to use these flags       */
+  unit8_t desc[17];       /* User-defined description of flags         */
+  <a href="/historical/en/apflg/">APFLG</a> flags;            /* Execution flags                           */
+  <a href="/historical/en/keycode/">KEYCODE</a> open_key;       /* Open application when this key is pressed */
+  <a href="/historical/en/keycode/">KEYCODE</a> reserve_key[3]; /* Application uses these keys, so don't let */
+                          /* Geneva process them                       */
+} APPFLAGS;
+</pre>
+<p>See also: <a href="/historical/en/x-appl-flags/">x_appl_flags</a> &nbsp; <a href="/historical/en/apflg/">APFLG</a> &nbsp; <a href="/historical/en/keycode/">KEYCODE</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

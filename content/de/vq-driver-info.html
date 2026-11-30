@@ -1,0 +1,196 @@
+<!--
+{
+  "title": "vq_driver_info",
+  "path": "gem/vdi/escape/graphic/vq_driver_info.ui",
+  "id": "vq_driver_info",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/grafikspezial-funktionen/",
+      "label": "Grafikspezial-Funktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vq-calibrate/",
+      "label": "Bindings für vq_calibrate"
+    },
+    {
+      "href": "/historical/de/bindings-fur-vq-driver-info/",
+      "label": "Bindings für vq_driver_info"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Grafikspezial-Funktionen",
+  "description": "ermittelt Informationen über einen Druckertreiber.",
+  "prototype": "int16_t vq_driver_info ( int16_t handle, int16_t *lib, int16_t\n*drv, int16_t *plane, int16_t *attr, int8_t *name );",
+  "operation": "ermittelt Informationen über einen\nDruckertreiber.",
+  "function": true,
+  "order": 2192,
+  "parent": "grafikspezial-funktionen"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_driver_info.ui -->
+»Inquire Driver Info« - ermittelt Informationen über einen
+Druckertreiber.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="VDI-Nummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_driver_info.ui -->
+5 (Escape 2101)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_driver_info.ui -->
+Die Funktion ermittelt Informationen über einen
+Druckertreiber. Es gilt:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Bedeutung
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Kennung der Workstation
+</td></tr>
+
+<tr><td class="historical-nowrap">lib</td>
+<td> Versionsnummer der Bibliothek
+</td></tr>
+
+<tr><td class="historical-nowrap">drv</td>
+<td> Versionsnummer der Treiber
+</td></tr>
+
+<tr><td class="historical-nowrap">plane</td>
+<td> Anzahl der Planes
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>1</td>
+  <td>-</td>
+  <td>Monochrom</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>-</td>
+  <td>CMY</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>-</td>
+  <td>CMYK</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">attr</td>
+<td> Attribute
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit 0:</td>
+<td> Vierfarbdruck wird unterstützt
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 1:</td>
+<td> Negative wird unterstützt
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 2:</td>
+<td> Mirror wird unterstützt
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 3 &amp; 4:</td>
+<td> Multiple copies
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>1</td>
+  <td>-</td>
+  <td>No</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>-</td>
+  <td>Hardware</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>-</td>
+  <td>Software</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>-</td>
+  <td>Reserviert</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 5:</td>
+<td> Landscape wird unterstützt
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 6..15:</td>
+<td> Reserviert
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">name</td>
+<td> Name der Treiber als maximal 27 Zeichen lange Zeichenkette (26
++ NULL)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hinweis:</b> This function allows to determine if the new
+vq_margin and <a href="/historical/de/vq-bit-image/">vq_bit_image</a> functions (Escape &gt;= 2100) are
+available.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_driver_info.ui -->
+0: Funktion existiert nicht.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_driver_info.ui -->
+Treiber von Thierry Rodolfo
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_driver_info.ui -->
+<a href="/historical/de/grafikspezial-funktionen/">Grafikspezial-Funktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_driver_info.ui -->
+<a href="/historical/de/bindings-fur-vq-driver-info/">Binding</a> &nbsp; vq_margin &nbsp; <a href="/historical/de/vq-bit-image/">vq_bit_image</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

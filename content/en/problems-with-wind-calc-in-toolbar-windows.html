@@ -1,0 +1,70 @@
+<!--
+{
+  "title": "Problems with wind_calc in toolbar windows",
+  "path": "gem/aes/toolbar.ui",
+  "id": "Problems_20with_20wind_calc_20in_20toolbar_20windows",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/toolbar-support/",
+      "label": "Toolbar support"
+    },
+    {
+      "href": "/historical/en/toolbars-and-the-window-manager/",
+      "label": "Toolbars and the window-manager"
+    },
+    {
+      "href": "/historical/en/aes-bindings/",
+      "label": "AES bindings"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Toolbar support",
+  "description": "Problems with wind_calc in toolbar windows",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2559,
+  "parent": "toolbar-support"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/toolbar.ui -->
+<a id="wind_calc_2C_20Problems_20with"></a>
+<p>When applying the function <a href="/historical/en/wind-calc/">wind_calc</a> to windows that possess a
+toolbar there are several problems to be taken into account:
+</p>
+<p>As this function is <i>not</i> passed a window ID (window
+handle), the desired sizes cannot be calculated correctly when a
+toolbar is present in the window. The reason for this is that, quite
+simply, the AES in this case has <i>no information</i> about the
+toolbar, and specially about its size.
+</p>
+<p>Hence the values returned by <a href="/historical/en/wind-calc/">wind_calc</a> in such cases have to be
+further refined by the application. As the program can access the
+relevant <a href="/historical/en/object/">OBJECT</a> tree (and with this also the height of the toolbar),
+this should present no problems. <b>In detail:</b>
+</p>
+<ul>
+<li> When ascertaining the <i>border areas</i> of the window, the
+height of the toolbar must be added to the height returned by the
+function.
+</li>
+<li> When ascertaining the <i>working area</i> of the window, the
+height of the toolbar must be added to the Y-value (<i>couty</i>)
+returned by the function.
+</li>
+</ul>
+
+<p><b>Note:</b> Besides the height of the actual object, the
+height of the toolbar should include also the space requirement for
+special effects (3D, shadowing, etc.).
+</p>
+<p>See also: <a href="/historical/en/wind-get/#WF_FTOOLBAR_2C_20wind_get">WF_FTOOLBAR</a> &nbsp; <a href="/historical/en/wind-get/#WF_NTOOLBAR_2C_20wind_get">WF_NTOOLBAR</a> &nbsp; <a href="/historical/en/messages/#WM_TOOLBAR">WM_TOOLBAR</a> &nbsp; <a href="/historical/en/objc-sysvar/">objc_sysvar</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

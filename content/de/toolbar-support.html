@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "Toolbar-Support",
+  "path": "gem/aes/toolbar.ui",
+  "id": "Toolbar-Support",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/grundlagen-des-aes/",
+      "label": "Grundlagen des AES"
+    },
+    {
+      "href": "/historical/de/der-screen-manager/",
+      "label": "Der Screen-Manager"
+    },
+    {
+      "href": "/historical/de/redraw-und-updating-von-toolbars/",
+      "label": "Redraw und Updating von Toolbars"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Grundlagen des AES",
+  "description": "Toolbar-Support",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2556,
+  "parent": "grundlagen-des-aes"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/toolbar.ui -->
+<a id="Toolbars_2C_20Redraw_20und_20Update_20von"></a>
+<p>Ab <a href="/historical/de/aes/">AES</a>-Version 4.1 unterstützt das Betriebssystem sogenannte
+Toolbars. Es handelt sich dabei um einen <a href="/historical/de/object/">OBJECT</a>-Baum, der unterhalb
+der Info-Zeile eines Fensters (und über dem Arbeitsbereich) plaziert
+wird, und die Darstellung von Buttons, Icons etc. im Fenster
+ermöglicht.
+</p>
+<p>Wie bereits von den Fensterroutinen bekannt, wird die Verwaltung
+einer Toolbar zwischen dem AES und der Applikation aufgeteilt.
+<b>Dabei ist das AES für die folgenden Aktionen
+verantwortlich:</b>
+</p>
+<ul>
+<li> Anpassung der x- und y-Koordinaten der Toolbar, wenn das
+Fenster bewegt oder in der Größe verändert wird.
+</li>
+<li> Sicherstellung, daß das Fenster auf die für die
+Fenster-Komponenten und die Toolbar notwendige Größe konfiguriert
+wird.
+</li>
+<li> Anpassung der Breite der Toolbar an die Breite des Fensters.
+</li>
+<li> Neuzeichnung der Toolbar beim Eintreffen einer
+<a href="/historical/de/nachrichten/#WM_REDRAW">WM_REDRAW</a>-Nachricht.
+</li>
+<li> Verschicken von AES-<a href="/historical/de/nachrichten/">Nachrichten</a>, wenn der Benutzer ein
+Objekt der Toolbar aktiviert.
+</li>
+</ul>
+
+<p><b>Die Applikation hingegen muss sich um die folgenden Dinge
+kümmern:</b>
+</p>
+<ul>
+<li> Aufbau eines <a href="/historical/de/object/">OBJECT</a>-Baumes für die Toolbar (insbesondere muss
+darauf geachtet werden, daß alle anwählbaren Elemente der Toolbox
+den Status <a href="/historical/de/objektflags-des-aes/#TOUCHEXIT">TOUCHEXIT</a> besitzen).
+</li>
+<li> Anpassung der Breite eines Objektes der Toolbar, falls dieses
+von der Breite des Fensters abhängig ist (wird evtl. beim Verändern
+der Größe des Fensters notwendig sein).
+</li>
+<li> Behandlung von <a href="/historical/de/objektarten-des-aes/#USERDEF">USERDEF</a>-Objekten.
+</li>
+<li> Neuzeichnung alle Objekte, deren optische Erscheinung geändert
+werden soll. In diesem Fall muss unbedingt die Rechteckliste der
+Toolbar abgefragt bzw. berücksichtigt werden.
+</li>
+<li> Probleme die im Zusammenhang mit der Bildschirmauflösung
+stehen, müssen gelöst werden. So kann z.B. die Höhe eines Icons in
+der mittleren ST-Auflösung von der Höhe des Icons in der mittleren
+TT-Auflösung abweichen.
+</li>
+</ul>
+
+<p><b>Bei der Unterstützung von Toolbars in eigenen Programmen
+sollten die folgenden Punkte beachtet werden:</b>
+</p>
+<ul>
+<li> Kommunikation mit dem AES-Window-Manager
+</li>
+<li> <a href="/historical/de/probleme-bei-wind-calc-in-toolbar-fenstern/#wind_calc_2C_20Probleme_20bei">Probleme bei wind_calc</a>
+</li>
+<li> <a href="/historical/de/redraw-und-updating-von-toolbars/">Redraw und Updating von Toolbars</a>
+</li>
+<li> <a href="/historical/de/toolbar-support-unter-xaaes/">Toolbar-Support unter XaAES</a>
+</li>
+</ul>
+
+<p>Querverweis:
+<br><a href="/historical/de/ubersicht-der-wind-get-set-unterfunktionen/#WF_TOOLBAR">WF_TOOLBAR</a> &nbsp; <a href="/historical/de/wind-get/#WF_FTOOLBAR_2C_20wind_get">WF_FTOOLBAR</a> &nbsp; <a href="/historical/de/wind-get/#WF_NTOOLBAR_2C_20wind_get">WF_NTOOLBAR</a> &nbsp; <a href="/historical/de/nachrichten/#WM_TOOLBAR">WM_TOOLBAR</a> &nbsp; <a href="/historical/de/wind-get/">wind_get</a> &nbsp; <a href="/historical/de/wind-set/">wind_set</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

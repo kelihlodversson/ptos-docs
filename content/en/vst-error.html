@@ -1,0 +1,236 @@
+<!--
+{
+  "title": "vst_error",
+  "path": "gem/vdi/attribut/text/vst_error.ui",
+  "id": "vst_error",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/superior-attributes/",
+      "label": "Superior attributes"
+    },
+    {
+      "href": "/historical/en/bindings-for-vst-effects/",
+      "label": "Bindings for vst_effects"
+    },
+    {
+      "href": "/historical/en/bindings-for-vst-error/",
+      "label": "Bindings for vst_error"
+    }
+  ],
+  "subsystem": "VDI",
+  "group": "Superior attributes",
+  "description": "Set the GDOS error handling.",
+  "prototype": "void vst_error ( int16_t handle, int16_t mode, int16_t\n*errorvar );",
+  "operation": "Set the GDOS error\nhandling.",
+  "function": true,
+  "order": 1959,
+  "parent": "superior-attributes"
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_error.ui -->
+»Set outline font error mode« - Set the GDOS error
+handling.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_error.ui -->
+245
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_error.ui -->
+The call vst_error determines the type of GDOS error handling
+and can stop error-messages being sent to the screen. The following
+apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">mode</td>
+<td> Type of error handling:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Errors reported in error variable <i>errorvar</i>
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Default) Errors go to screen
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">errorvar</td>
+<td> Address of the error variables; should be initialized with a
+NULL. The following error codes apply for <a href="/historical/en/speedogdos/">SpeedoGDOS</a> 4.xx:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">1 =</td>
+<td> Out of system memory (Misc cache)
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Error opening font file
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> Error reading font file
+</td></tr>
+
+<tr><td class="historical-nowrap">4 =</td>
+<td> Error while writing out cache buffer
+</td></tr>
+
+<tr><td class="historical-nowrap">5 =</td>
+<td> Font scaler error
+</td></tr>
+
+<tr><td class="historical-nowrap">6 =</td>
+<td> (Not implemented)
+</td></tr>
+
+<tr><td class="historical-nowrap">7 =</td>
+<td> Not enough memory for scratch buffer
+</td></tr>
+
+<tr><td class="historical-nowrap">8 =</td>
+<td> Out of system memory (character cache)
+</td></tr>
+
+<tr><td class="historical-nowrap">255 =</td>
+<td> Misc. Speedo error
+
+</td></tr>
+</tbody></table></div>
+
+<br>With <a href="/historical/en/speedogdos/">SpeedoGDOS</a> 5.0 the meaning seems to have altered to:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">1 =</td>
+<td> Insufficient font data loaded
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> Invalid font specifications ordered
+</td></tr>
+
+<tr><td class="historical-nowrap">4 =</td>
+<td> Font format error (very often a customer-specific font that is
+licensed only for a given program).
+</td></tr>
+
+<tr><td class="historical-nowrap">5 =</td>
+<td> Requested specs not compatible with output module
+</td></tr>
+
+<tr><td class="historical-nowrap">7 =</td>
+<td> Rules requested; not supported
+</td></tr>
+
+<tr><td class="historical-nowrap">8 =</td>
+<td> Mode not available
+</td></tr>
+
+<tr><td class="historical-nowrap">10 =</td>
+<td> Font not specified
+</td></tr>
+
+<tr><td class="historical-nowrap">11 =</td>
+<td> Squeezing/<a href="/historical/en/clipping/">Clipping</a> requested but not supported
+</td></tr>
+
+<tr><td class="historical-nowrap">12 =</td>
+<td> Character data not available
+</td></tr>
+
+<tr><td class="historical-nowrap">13 =</td>
+<td> <a href="/historical/en/kerning/#Track_20kerning">Track kerning</a> data not available
+</td></tr>
+
+<tr><td class="historical-nowrap">14 =</td>
+<td> <a href="/historical/en/kerning/#Pair_20kerning">Pair kerning</a> data not available
+
+</td></tr>
+</tbody></table></div>
+
+<br><a href="/historical/en/nvdi/">NVDI</a> &gt;= 3.01 will report the error codes from <a href="/historical/en/speedogdos/">SpeedoGDOS</a> 5.0
+when dealing with Speedo fonts. Additionally, it will report several
+error codes &gt;= 0x1000 when dealing with TrueType fonts:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0x1000 =</td>
+<td> Out of system memory (Misc cache)
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Notes:</b> The error variable <i>errorvar</i> should be
+checked before the call of the following GDOS functions:
+<br>&nbsp;
+<pre><a href="/historical/en/v-gtext/">v_gtext</a>            <a href="/historical/en/v-ftext/">v_ftext</a>
+<a href="/historical/en/v-justified/">v_justified</a>        <a href="/historical/en/vst-point/">vst_point</a>
+<a href="/historical/en/vst-height/">vst_height</a>         <a href="/historical/en/vst-font/">vst_font</a>
+<a href="/historical/en/vst-arbpt/">vst_arbpt</a>          <a href="/historical/en/vqt-advance/">vqt_advance</a>
+<a href="/historical/en/vst-setsize/">vst_setsize</a>        <a href="/historical/en/vqt-fontinfo/">vqt_fontinfo</a>
+<a href="/historical/en/vqt-name/">vqt_name</a>           <a href="/historical/en/vqt-width/">vqt_width</a>
+<a href="/historical/en/vqt-extent/">vqt_extent</a>         <a href="/historical/en/vqt-f-extent/">vqt_f_extent</a>
+<a href="/historical/en/v-opnwk/">v_opnwk</a>            <a href="/historical/en/v-opnvwk/">v_opnvwk</a>
+<a href="/historical/en/vst-load-fonts/">vst_load_fonts</a>     <a href="/historical/en/vst-unload-fonts/">vst_unload_fonts</a>
+</pre>
+<br>It is up to each application to process the errors correctly. It
+should also reset the value pointed to by <i>errorvar</i> to 0 after
+each reported error.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_error.ui -->
+This function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_error.ui -->
+With <a href="/historical/en/about-the-gdos/#FSM-GDOS">FSM-GDOS</a>, Font-GDOS, <a href="/historical/en/speedogdos/">SpeedoGDOS</a> as of Version 4.00, and
+<a href="/historical/en/nvdi/">NVDI</a> as of version 3.01.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_error.ui -->
+<a href="/historical/en/text-attributes/">Text attributes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/vst_error.ui -->
+<a href="/historical/en/bindings-for-vst-error/">Binding</a> &nbsp; <a href="/historical/en/about-the-gdos/">GDOS</a> &nbsp; <a href="/historical/en/speedogdos/">SpeedoGDOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,66 @@
+<!--
+{
+  "title": "STEmulator",
+  "path": "emulator.en/stem.u",
+  "id": "STEmulator",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/emulatoren/",
+      "label": "Emulatoren"
+    },
+    {
+      "href": "/historical/de/mecnvdi-schnittstelle/",
+      "label": "mecnvdi Schnittstelle"
+    },
+    {
+      "href": "/historical/de/tos2win/",
+      "label": "TOS2WIN"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Emulatoren",
+  "description": "STEmulator",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3787,
+  "parent": "emulatoren"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 emulator.en/stem.u -->
+<p>Der STEmulator emuliert einen Motorola 68000 Mikroprozessor und
+die in einem Atari ST vorhandene Hardware wie MFP, Shifter, MMU oder
+Blitter. Zum sinnvollen Betrieb wird ein Pentium PC und Windows
+95/98/NT benötigt.
+</p>
+<p>Seit der Version 1.21 wird ein Cookie angelegt, der anzeigt,
+dass der STEmulator aktiv ist. Er lautet STEM und sein Wert zeigt
+zurzeit auf folgende Struktur:
+</p>
+<pre>struct _stemu_vars
+{
+  int16_t Version;           /* z.B. 0x0121 Version 1.21    */
+  int32_t unused             /* 0 solange unbenutzt         */
+}
+</pre>
+<p>Des Weiteren werden Cookies für die Landessprache (<a href="/historical/de/cookie-akp/">_AKP</a>), die
+Zeitdarstellung (<a href="/historical/de/cookie-idt/">_IDT</a>), das HD-Laufwerk (<a href="/historical/de/cookie-fdc/">_FDC</a>) und die Switches
+(<a href="/historical/de/cookie-swi/">_SWI</a>) gesetzt.
+</p>
+<p>Der Cookie für die GEMDOS-Netzwerks-Erweiterung (<a href="/historical/de/cookie-flk/">_FLK</a>) ist
+gesetzt und die entsprechenden GEMDOS-Funktionen sind vorhanden.
+</p>
+<p>Der Cookie MNAM zeigt auf den Maschinen-Namen hier: STEmulator
+</p>
+<p>Der STEmulator stellt folgende GEMDOS-Funktionen zur Verfügung:
+</p>
+<p><a href="/historical/de/stefcntrl/">STEFcntrl</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

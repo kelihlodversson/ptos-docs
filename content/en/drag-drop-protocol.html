@@ -1,0 +1,170 @@
+<!--
+{
+  "title": "Drag&Drop protocol",
+  "path": "protokol/dd.u",
+  "id": "Drag_26amp_3BDrop_20protocol",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/protocols/",
+      "label": "Protocols"
+    },
+    {
+      "href": "/historical/en/av-sendclick-bubblegem/",
+      "label": "AV_SENDCLICK, BubbleGEM"
+    },
+    {
+      "href": "/historical/en/d-d-listing-1/",
+      "label": "D&D-listing_1"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Protocols",
+  "description": "Drag&Drop protocol",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 3925,
+  "parent": "protocols"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/dd.u -->
+<a id="Protocol_2C_20Drag_26amp_3BDrop"></a>
+<p>The Drag&amp;Drop protocol was developed by Atari for MultiTOS.
+This is a very flexible protocol which is not itself part of the
+operating system, and therefore could also be applied under other
+operating systems provided these supported multitasking and pipes.
+</p>
+<p>AES messages in this protocol are only used to bring the communicating
+partners in touch with each other; all the remaining data transfer
+takes place via a <i>pipe</i>, which one can access with the usual
+GEMDOS file functions.
+</p>
+<p><b>To initiate a Drag&amp;Drop communication</b>, one creates
+in the directory U:\PIPE a file with the name 'DRAGDROP.xx', where
+each 'x' represents a letter from 'A' to 'Z'. Thanks to this, up to
+676 simultaneous Drag&amp;Drop procedures can take place in theory,
+which should certainly suffice. For creating the pipe one should use
+the function <a href="/historical/en/fcreate/">Fcreate</a>, as this returns a tidy error message should a
+pipe with the same name exist already. In addition, when creating the
+pipe the <i>hidden</i> bit (bit 1) should be set; with this the
+reading end receives an End-of- file (EOF) when the other end of the
+pipe is closed.
+</p>
+<p>Subsequently the message <a href="/historical/en/messages/#AP_DRAGDROP">AP_DRAGDROP</a> is sent to the receiver. As
+there is no provision for an acknowledgement for this message, the
+sender must make use of the Fselect function to ascertain whether
+someone on the opposite side has opened the pipe for reading and is
+ready to receive. In this connection Atari recommends a timeout of
+three to four seconds.
+</p>
+<p><b>Warning:</b> The sender is unfortunately <i>not</i> in the
+position to establish in advance whether the destination application
+supports the Drag&amp;Drop protocol at all. Thus it is possible that
+the user only receives an appropriate message after the expiry of the
+timeout interval. For this reason, all applications that do
+<i>not</i> support this protocol should return a <a href="/historical/en/d-d-listing-1/">negative acknowledgement</a>, so that the
+annoying waiting time is avoided. On the other hand, if the receiver
+is ready to receive the data, it should return the identifier <a href="/historical/en/drag-drop-status-bytes-for/#DD_OK">DD_OK</a>
+(with the value 0).
+</p>
+<p>Next, both parties have to agree on the type of data to be sent;
+the crucial point of the Drag&amp;Drop protocol namely lies in the
+various <a href="/historical/en/drag-drop-data-types-for/">kinds of data types</a>, which are represented as a four character long string
+of letters. For this the receiver sends a <i>preference-sorted</i>
+list of eight filetypes that it can use to the sender. For instance, a
+text processor could communicate in this manner that it supports files
+in Rich Text Format (RTF) and ASCII format, and that it gives
+preference to the former. <b>Important:</b> If fewer than eight
+data-types are understood, the rest of the list must be filled with
+NULL-bytes, so that always exactly 32 bytes are transmitted.
+</p>
+<p>From the list conveyed by the receiver, the sender can then
+decide which data format is to be used. The transmitted list only
+serves as a guideline for that, however; hence the sender may use a
+different order, or also offer other formats.
+</p>
+<p><b>Transmission of the actual data then proceeds in the
+following steps:</b>
+</p>
+<a id="Drag_26amp_3BDrop_2C_20Header_20for"></a>
+<ul>
+<li><p> First a header is transmitted that contains all information
+about the data - its format and its length. The receiver can then
+react accordingly. The header is constructed as follows:
+<br>&nbsp;
+<br><br>
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Position</td>
+  <td>Length</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>2 bytes</td>
+  <td>Length of the header</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>4 bytes</td>
+  <td>Data-type (e.g. ARGS)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">6</td>
+  <td>4 bytes</td>
+  <td>Length of data to be transmitted</td>
+</tr>
+<tr>
+  <td class="historical-align-center">10</td>
+  <td>Variable(n)</td>
+  <td>Name of the data (NULL-terminated)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">10+n</td>
+  <td>Variable</td>
+  <td>Filename (NULL-terminated)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>As the length of the header has to be included, it can be easily
+extended for future purposes.
+<br>&nbsp;
+<p></p></li>
+<li><p> After it has read in the header, the receiver can react to it.
+Thus it can inform the sender, for instance, that it agrees with the
+suggested data format, or not. This is done by sending various <a href="/historical/en/drag-drop-status-bytes-for/">status bytes</a>.
+<br>&nbsp;
+</p></li>
+<li><p> As soon as the receiver has replied with <a href="/historical/en/drag-drop-status-bytes-for/#DD_OK">DD_OK</a>, the
+transmission of the data starts; for this, exactly as many bytes are
+written as were specified in the header, and subsequently the pipe is
+closed.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>Important note:</b> Normally a process is terminated by the
+kernel if it writes to a pipe that has not been opened by anyone for
+reading. This can be avoided by ignoring the signal <a href="/historical/en/signals/#SIGPIPE">SIGPIPE</a>.
+Furthermore, neither of the partners should use a <a href="/historical/en/wind-update/">wind_update</a>, since
+otherwise it could lead to a <i>deadlock</i> in some circumstances if
+one of the two sides attempts to make a screen output (e.g. an alert
+box).
+</p>
+<a id="Drag_26amp_3BDrop_2C_20Source_20text_20for"></a>
+<p><b>Tip:</b> A sample source text for the Drag&amp;Drop protocol
+can be found, for instance, in the magazine <i>ST-Computer</i> (issue
+12/1993).
+</p>
+<p>See also:
+<br><a href="/historical/en/av-protocol/">AV protocol</a> &nbsp; <a href="/historical/en/gem/">GEM</a> &nbsp; <a href="/historical/en/style-guidelines/">Style guidelines</a> &nbsp; <a href="/historical/en/pipes-test-for/">Test for pipes</a> &nbsp; <a href="/historical/en/olga-protocol/">OLGA protocol</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,51 @@
+<!--
+{
+  "title": "Fileselektor als Dialog",
+  "path": "gem/aes/fslx_/use.ui",
+  "id": "Fileselektor_20als_20Dialog",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fileselektoren/",
+      "label": "Fileselektoren"
+    },
+    {
+      "href": "/historical/de/die-bedienung-des-file-selektors-ab-magic-4/",
+      "label": "Die Bedienung des File-Selektors ab MagiC 4"
+    },
+    {
+      "href": "/historical/de/fileselektor-im-fenster/",
+      "label": "Fileselektor im Fenster"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "Fileselektoren",
+  "description": "Fileselektor als Dialog",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 2809,
+  "parent": "fileselektoren"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/use.ui -->
+<pre>fsel = <a href="/historical/de/fslx-do/">fslx_do</a>(..., &amp;button, &amp;nfiles, ...);
+
+if (fsel) /* war der Selektor offen? */
+{
+   if (button)
+   {
+      while (--nfiles) /* mehrere Files? */
+         <a href="/historical/de/fslx-getnxtfile/">fslx_getnxtfile</a>(...);   /* alle abholen */
+   }
+
+   <a href="/historical/de/fslx-close/">fslx_close</a>(fsel); /* alles wieder freigeben */
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

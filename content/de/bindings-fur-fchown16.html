@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "Bindings für Fchown16",
+  "path": "gemdos/file/fchown16.ui",
+  "id": "Bindings_20f_C3_BCr_20Fchown16",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/fchown16/",
+      "label": "Fchown16"
+    },
+    {
+      "href": "/historical/de/fchown16/",
+      "label": "Fchown16"
+    },
+    {
+      "href": "/historical/de/fclose/",
+      "label": "Fclose"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Fchown16",
+  "description": "Bindings für Fchown16",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1440,
+  "parent": "fchown16"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown16.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historische Tabelle"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/historical/de/fchown16/">Fchown16</a> ( int8_t *name, int16_t uid, int16_t gid,
+int16_t flag );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    flag,-(sp)   ; Offset 10
+move.w    gid,-(sp)    ; Offset 8
+move.w    uid,-(sp)    ; Offset 6
+pea       name         ; Offset 2
+move.w    #384,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+lea       12(sp),sp    ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

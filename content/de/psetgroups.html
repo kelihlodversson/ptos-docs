@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "Psetgroups",
+  "path": "gemdos/prozess/psetgrou.ui",
+  "id": "Psetgroups",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/prozessfunktionen/",
+      "label": "Prozessfunktionen"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psetgid/",
+      "label": "Bindings für Psetgid"
+    },
+    {
+      "href": "/historical/de/bindings-fur-psetgroups/",
+      "label": "Bindings für Psetgroups"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Prozessfunktionen",
+  "description": "sets the supplementary group ids for the calling process.",
+  "prototype": "int32_t Psetgroups( int16_t len, int16_t *gidset);",
+  "operation": "sets the supplementary group ids for the\ncalling process.",
+  "function": true,
+  "order": 1583,
+  "parent": "prozessfunktionen",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-psetgroups/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetgrou.ui -->
+»Psetgroups« - sets the supplementary group ids for the
+calling process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gemdosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetgrou.ui -->
+328 (0x0148)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetgrou.ui -->
+This function sets the supplementary group ids for the calling
+process.
+<br>&nbsp;
+<br><i>len</i> specifies the length (in words) of the array
+containing the supplementary group ids to be set. This value must be a
+positive number not greater than NGROUPS_MAX. If <i>len</i> is a
+zero, the call will return the number of supplementary group ids those
+have been set.
+<br>&nbsp;
+<br><i>gidset</i> is a pointer to a word array containing the new
+supplementary group ids for the process.
+<br>&nbsp;
+<br>Setting new supplementary group ids needs root privileges.
+<br>&nbsp;
+<br>The NGROUPS_MAX value is returned by <a href="/historical/de/sysconf/">Sysconf</a>().
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetgrou.ui -->
+Returns a number of new supplementary group ids for the process
+on success or a negative <a href="/historical/de/gemdos/">GEMDOS</a> error code otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetgrou.ui -->
+Sie steht ab MiNT 1.11 zu Verfügung.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetgrou.ui -->
+<a href="/historical/de/prozessfunktionen/">Prozessfunktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetgrou.ui -->
+<a href="/historical/de/bindings-fur-psetgroups/">Binding</a> &nbsp; <a href="/historical/de/pgetgroups/">Pgetgroups</a> &nbsp; <a href="/historical/de/sysconf/">Sysconf</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetgrou.ui -->
+<br>&nbsp;
+<pre>peam      gidset       ; Offset 4
+move.w    len,-(sp)    ; Offset 2
+move.w    #328,-(sp)   ; Offset 0
+trap      #1           ; <a href="/historical/de/gemdos/">GEMDOS</a> aufrufen
+addq.l    #8,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

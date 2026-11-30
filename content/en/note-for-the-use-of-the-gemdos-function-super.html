@@ -1,0 +1,55 @@
+<!--
+{
+  "title": "Note for the use of the GEMDOS function Super",
+  "path": "gemdos/system/super.ui",
+  "id": "Note_20for_20the_20use_20of_20the_20GEMDOS_20function_20Super",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/super/",
+      "label": "Super"
+    },
+    {
+      "href": "/historical/en/bindings-for-super/",
+      "label": "Bindings for Super"
+    },
+    {
+      "href": "/historical/en/suptime/",
+      "label": "Suptime"
+    }
+  ],
+  "subsystem": "GEMDOS",
+  "group": "Super",
+  "description": "Note for the use of the GEMDOS function Super",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "order": 1682,
+  "parent": "super"
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/super.ui -->
+<p>The function Super in switching to the supervisor-mode sets the
+Super stack pointer to the user-stack of the program. This can be
+fatal, as the program can not know how large a super stack block has
+to be. Too small a stack can lead to faulty behaviour, crashes or
+similar. The super stack no longer lies in a block that is possibly
+protected by memory protection mechanisms, so it can be destroyed by
+the program.
+</p>
+<p>A part of the user stack could have been laid-off by virtual
+memory mechanisms. A laid-off super stack as seen from the processor
+means that the MC-680x0 processor can no longer save its CPU status to
+the super stack as usual for exceptions, and then stop intentionally.
+No applications programmer should be so arrogant as to burden the
+system with any kind of restriction to the supervisor stack size.
+</p>
+<p><b>See also:</b> <a href="/historical/en/gemdos/">GEMDOS</a> &nbsp; <a href="/historical/en/supexec/">Supexec</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

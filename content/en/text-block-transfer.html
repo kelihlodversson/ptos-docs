@@ -1,0 +1,361 @@
+<!--
+{
+  "title": "Text block transfer",
+  "path": "linea/textblt.ui",
+  "id": "Text_20block_20transfer",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/line-a/",
+      "label": "Line-A"
+    },
+    {
+      "href": "/historical/en/bindings-for-bit-blt/",
+      "label": "Bindings for bit_blt"
+    },
+    {
+      "href": "/historical/en/bindings-for-text-blt/",
+      "label": "Bindings for text_blt"
+    }
+  ],
+  "subsystem": "tos.hyp",
+  "group": "Line-A",
+  "description": "»Text block transfer«",
+  "prototype": "Bindings für text_blt",
+  "operation": "»Text block transfer«",
+  "function": true,
+  "order": 3871,
+  "parent": "line-a",
+  "bindings": {
+    "href": "/historical/en/bindings-for-text-blt/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/textblt.ui -->
+»Text block transfer«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A number:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/textblt.ui -->
+$A008
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/textblt.ui -->
+This Line-A function outputs a single character. The source for
+the character must have the same buildup as in a GDOS raster font. One
+can can regard the font data as a large image, whose height
+corresponds to the character height. All characters lie close to each
+other in this "image". Additionally a GDOS font contains an
+offset table, containing the offset for each character in this large
+image. The parameter ade_lo of the font header contains the first
+ASCII character for which an image and thus also an offset is present.
+This offset is to be passed together with the font data to this Line-A
+function. The Y-offset is usually 0. As Line-A does not manage the
+fonts itself and also does not know the font header, corresponding
+parameters for the font data have to be passed. To this must be added
+a string of other parameters for various effects such as italic...,
+for instance. The following Line-A variables are used:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Variable</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">wrt_mode</td>
+<td> Writing mode, the following are possible:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">REPLACE 0</td>
+<td> Replace
+</td></tr>
+
+<tr><td class="historical-nowrap">TRANS 1</td>
+<td> Transparent (OR)
+</td></tr>
+
+<tr><td class="historical-nowrap">XOR 2</td>
+<td> Inverse (XOR)
+</td></tr>
+
+<tr><td class="historical-nowrap">INVERS 3</td>
+<td> Inverse Transparent (XOR with not(LN_MASK))
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">xacc_dda</td>
+<td> Should be set at each call to $8000
+</td></tr>
+
+<tr><td class="historical-nowrap">dda_inc</td>
+<td> Scaling factor
+</td></tr>
+
+<tr><td class="historical-nowrap">t_sclsts</td>
+<td> Scaling direction, i.e. whether one is enlarging or reducing
+</td></tr>
+
+<tr><td class="historical-nowrap">mono_status</td>
+<td> 1 if all characters have the same width, i.e. we are dealing
+with a non-proprtional font, else 0
+</td></tr>
+
+<tr><td class="historical-nowrap">sourcex</td>
+<td> X-coordinate of the character in font to be output; can be
+obtained from the offset table
+</td></tr>
+
+<tr><td class="historical-nowrap">sourcey</td>
+<td> Y-coordinate of the character in the font, normally 0
+</td></tr>
+
+<tr><td class="historical-nowrap">destx</td>
+<td> X-coordinate of the screen position at which the character is
+to be output
+</td></tr>
+
+<tr><td class="historical-nowrap">desty</td>
+<td> Y-coordinate of the screen position at which the character is
+to be output
+</td></tr>
+
+<tr><td class="historical-nowrap">delx</td>
+<td> Width of the character, can also be obtained from the font
+header
+</td></tr>
+
+<tr><td class="historical-nowrap">dely</td>
+<td> Height of the character, can also be obtained from the font
+header
+</td></tr>
+
+<tr><td class="historical-nowrap">fbase</td>
+<td> The pointer to the font data, i.e. the image of the glyph
+</td></tr>
+
+<tr><td class="historical-nowrap">fwidth</td>
+<td> Width of the font image
+</td></tr>
+
+<tr><td class="historical-nowrap">style</td>
+<td> Specifies the text effects; individual bits represent
+individual effects and may be combined:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit 0</td>
+<td> Bold
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 1</td>
+<td> Light
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 2</td>
+<td> Skewed ("italics")
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 3</td>
+<td> Underlined (is ignored)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 4</td>
+<td> Outlined
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">litemask</td>
+<td> A mask for light
+</td></tr>
+
+<tr><td class="historical-nowrap">skewmask</td>
+<td> A mask for skewed
+</td></tr>
+
+<tr><td class="historical-nowrap">weight</td>
+<td> The width for bold
+</td></tr>
+
+<tr><td class="historical-nowrap">r_off</td>
+<td> The right offset for skewed, so more or less a parameter for
+the "slope" of the character
+</td></tr>
+
+<tr><td class="historical-nowrap">l_off</td>
+<td> The left offset for skewed, so more or less a parameter for the
+"slope" of the character
+</td></tr>
+
+<tr><td class="historical-nowrap">scale</td>
+<td> 1, if scaling is desired
+</td></tr>
+
+<tr><td class="historical-nowrap">chup</td>
+<td> <a href="/historical/en/the-pfontinfo-structure/#Rotation">Rotation</a> angle in 1/10 degree; however, only rotation of
+multiples of 90 degrees are possible, i.e. values 0, 900, 1800, 2700
+</td></tr>
+
+<tr><td class="historical-nowrap">text_fg</td>
+<td> Text colour
+</td></tr>
+
+<tr><td class="historical-nowrap">text_bg</td>
+<td> Background colour
+</td></tr>
+
+<tr><td class="historical-nowrap">scrtchp</td>
+<td> A buffer that should offer twice as much space as occupied by
+the character, so that Line-A can calculate the text effects
+</td></tr>
+
+<tr><td class="historical-nowrap">scrpt2</td>
+<td> An index into the buffer that points to the centre of the
+buffer, i.e. specifies half of the bufer size
+</td></tr>
+
+<tr><td class="historical-nowrap">clip</td>
+<td> 1 if <a href="/historical/en/clipping/">clipping</a> is desired, else 0
+</td></tr>
+
+<tr><td class="historical-nowrap">xmn_clip</td>
+<td> X-coordinate of the top left corner of the <a href="/historical/en/clipping/">clipping</a> region, if
+clipping is switched on
+</td></tr>
+
+<tr><td class="historical-nowrap">ymn_clip</td>
+<td> Y-coordinate of the top left corner of the <a href="/historical/en/clipping/">clipping</a> region, if
+clipping is switched on
+</td></tr>
+
+<tr><td class="historical-nowrap">xmx_clip</td>
+<td> X-coordinate of the bottom right corner of the <a href="/historical/en/clipping/">clipping</a> region,
+if clipping is switched on
+</td></tr>
+
+<tr><td class="historical-nowrap">ymx_clip</td>
+<td> Y-coordinate of the bottom right corner of the <a href="/historical/en/clipping/">clipping</a> region,
+if clipping is switched on
+
+</td></tr>
+</tbody></table></div>
+
+<br>The binding from TC passes a pointer to the font header, flags
+for scaling, style, rotation vector, foreground and background colour
+not to the text_blt function, but uses the separate function
+set_text_blt for setting the parameters in the Line-A parameter block.
+Data about the font are set automatically.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/textblt.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/textblt.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/textblt.ui -->
+<a href="/historical/en/bindings-for-text-blt/">Binding</a> &nbsp; <a href="/historical/en/bit-block-transfer/">Bit block transfer</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/textblt.ui -->
+<br>&nbsp;
+<pre>; Save registers
+movem.l   D0-D2/A0-A2,-(A7)
+; Pointer parameter block <a href="/historical/en/linea/">LINEA</a>
+move.l    pParamblk,A0
+; Writing mode in <a href="/historical/en/linea/">LINEA</a>.wrt_mode
+move.w    wmode,(36,A0)
+; <a href="/historical/en/cbdraw/#Clip">Clip</a> mode in <a href="/historical/en/linea/">LINEA</a>.clip
+move.w    mode,(54,A0)
+; Top left clip corner, X-coordinate in <a href="/historical/en/linea/">LINEA</a>.xmn_clip
+move.w    cx1,(56,A0)
+; Top left clip corner, Y-coordinate in <a href="/historical/en/linea/">LINEA</a>.ymn_clip
+move.w    cy1,(58,A0)
+; Bottom right clip corner, X-coordinate in <a href="/historical/en/linea/">LINEA</a>.xmx_clip
+move.w    cx2,(60,A0)
+; Bottom right clip corner, Y-coordinate in <a href="/historical/en/linea/">LINEA</a>.ymx_clip
+move.w    cy2,(62,A0)
+; Put $8000 in xacc_dda
+move.w    #$8000,(64,A0)
+; Scaling factor in <a href="/historical/en/linea/">LINEA</a>.dda_inc
+move.w    dda_inc,(66,A0)
+; Scaling direction in <a href="/historical/en/linea/">LINEA</a>.t_sclsts
+move.w    t_sclsts,(68,A0)
+; Proportional font in <a href="/historical/en/linea/">LINEA</a>.mono_status
+move.w    mono_status,(70,A0)
+; X-coordinate in font in <a href="/historical/en/linea/">LINEA</a>.sourcex
+move.w    sourcex,(72,A0)
+; Y-coordinate in font in <a href="/historical/en/linea/">LINEA</a>.sourcey
+move.w    sourcey,(74,A0)
+; X-destination coordinate <a href="/historical/en/linea/">LINEA</a>.destx
+move.w    destx,(76,A0)
+; Y-destination coordinate in <a href="/historical/en/linea/">LINEA</a>.desty
+move.w    desty,(78,A0)
+; Width of the character in <a href="/historical/en/linea/">LINEA</a>.delx
+move.w    delx,(80,A0)
+; Height of the character <a href="/historical/en/linea/">LINEA</a>.dely
+move.w    dely,(82,A0)
+; Start of font data in <a href="/historical/en/linea/">LINEA</a>.fbase
+move.l    fbase,(84,A0)
+; Width of the font image in <a href="/historical/en/linea/">LINEA</a>.fwidth
+move.w    fwidth,(88,A0)
+; Write style in <a href="/historical/en/linea/">LINEA</a>.style
+move.w    style,(90,A0)
+; Mask for light in <a href="/historical/en/linea/">LINEA</a>.litemask
+move.w    litemask,(92,A0)
+; Mask for skewed in <a href="/historical/en/linea/">LINEA</a>.skewmask
+move.w    skewmask,(94,A0)
+; Width for bold in <a href="/historical/en/linea/">LINEA</a>.weight
+move.w    weight,(96,A0)
+; Skewed offset right in <a href="/historical/en/linea/">LINEA</a>.r_off
+move.w    r_off,(98,A0)
+; Skewed offset left in <a href="/historical/en/linea/">LINEA</a>.l_off
+move.w    l_off,(100,A0)
+; VScaling yes/no in <a href="/historical/en/linea/">LINEA</a>.scale
+move.w    scale,(102,A0)
+; <a href="/historical/en/the-pfontinfo-structure/#Rotation">Rotation</a> angle in <a href="/historical/en/linea/">LINEA</a>.chup
+move.w    chup,(104,A0)
+; Text color <a href="/historical/en/linea/">LINEA</a>.text_fg
+move.w    text_fg,(106,A0)
+; Buffer in <a href="/historical/en/linea/">LINEA</a>.scrtchp
+move.l    scrtchp,(108,A0)
+; <a href="/historical/en/index/">Index</a> to mid-buffer in <a href="/historical/en/linea/">LINEA</a>.scrpt2
+move.w    scrpt2,(112,A0)
+; Background color in <a href="/historical/en/linea/">LINEA</a>.text_bg
+move.w    text_bg,(114,A0)
+; <a href="/historical/en/line-a/">Line-A</a> opcode
+dc.w      $A008
+; Restore registers
+movem.l   (A7)+,D0-D2/A0-A2
+</pre>
+<!-- END_TOS.HYP -->
+</template>

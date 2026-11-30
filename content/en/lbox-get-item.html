@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "lbox_get_item",
+  "path": "gem/aes/lbox_/lbox_get_item.ui",
+  "id": "lbox_get_item",
+  "nav": [
+    {
+      "href": "/historical/en/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/en/list-boxes/",
+      "label": "List boxes"
+    },
+    {
+      "href": "/historical/en/bindings-for-lbox-get-idx/",
+      "label": "Bindings for lbox_get_idx"
+    },
+    {
+      "href": "/historical/en/bindings-for-lbox-get-item/",
+      "label": "Bindings for lbox_get_item"
+    }
+  ],
+  "subsystem": "AES",
+  "group": "List boxes",
+  "description": "Return pointer to n-th item.",
+  "prototype": "LBOX_ITEM *lbox_get_item ( LIST_BOX *box, int16_t n );",
+  "operation": "Return pointer to n-th item.",
+  "function": true,
+  "order": 2932,
+  "parent": "list-boxes",
+  "bindings": {
+    "href": "/historical/en/bindings-for-lbox-get-item/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+»List box get item« - Return pointer to n-th item.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+174 (sub-opcode 7)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+The call lbox_get_item returns a pointer to the <i>n</i>-th
+item of the list box. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>Pointer to the list box structure</td>
+</tr>
+<tr>
+  <td><i>n</i></td>
+  <td><a href="/historical/en/index/">Index</a> of the items</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+The function returns the pointer to item <i>n</i>, or NULL if
+this is not found.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+The presence of this call should be checked for using <a href="/historical/en/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+<a href="/historical/en/list-boxes/">List boxes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+<a href="/historical/en/bindings-for-lbox-get-item/">Binding</a> &nbsp; <a href="/historical/en/lbox-get-afirst/#lbox_get_first">lbox_get_first</a> &nbsp; <a href="/historical/en/lbox-get-idx/">lbox_get_idx</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_item.ui -->
+<br>&nbsp;
+<pre><a href="/historical/en/lbox-item/">LBOX_ITEM</a> *<a href="/historical/en/lbox-get-item/">lbox_get_item</a> ( <a href="/historical/en/list-box/">LIST_BOX</a> *box, int16_t n )
+{
+   addr_in[0] = box;
+   int_in[0]  = 7;
+   int_in[1]  = n;
+   <a href="/historical/en/sample-binding-for-aes-functions/#crys_if">crys_if</a> (174);
+
+   return ( addr_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

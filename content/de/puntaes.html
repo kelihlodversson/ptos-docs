@@ -1,0 +1,149 @@
+<!--
+{
+  "title": "Puntaes",
+  "path": "xbios/spezial/puntaes.ui",
+  "id": "Puntaes",
+  "nav": [
+    {
+      "href": "/historical/de/contents/",
+      "label": "Home"
+    },
+    {
+      "href": "/historical/de/spezialbefehle/",
+      "label": "Spezialbefehle"
+    },
+    {
+      "href": "/historical/de/bindings-fur-janus/",
+      "label": "Bindings für Janus"
+    },
+    {
+      "href": "/historical/de/bindings-fur-puntaes/",
+      "label": "Bindings für Puntaes"
+    }
+  ],
+  "subsystem": "XBIOS",
+  "group": "Spezialbefehle",
+  "description": "AES abschalten.",
+  "prototype": "void Puntaes( void );",
+  "operation": "AES abschalten.",
+  "function": true,
+  "order": 1337,
+  "parent": "spezialbefehle",
+  "bindings": {
+    "href": "/historical/de/bindings-fur-puntaes/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 39,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/puntaes.ui -->
+»punt AES« - <a href="/historical/de/aes/">AES</a> abschalten.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Xbiosnummer:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/puntaes.ui -->
+39
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Beschreibung:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/puntaes.ui -->
+Die <a href="/historical/de/xbios/">XBIOS</a>-Routine Puntaes schaltet das AES-Betriebssystem
+ab. <a href="/historical/de/das-aes/">Das AES</a> wird nur gestart, wenn "os_magic" im <a href="/historical/de/osheader/">OSHEADER</a>
+auf die korrekte magische Zahl (0x87654321) zeigt. Puntaes setzt
+dieses Flag (sofern möglich) zurück und boote dann das System neu.
+<br>&nbsp;
+<br><b>Hinweis:</b> Ab <a href="/historical/de/magic/">MagiC</a> 4.00 wurde diese Funktion verändert
+und besitzt verschiedene Unterfunktionen. Zum Aufruf muss zusätzlich
+der Wert 'AnKr' übergeben werden. Bei einer falschen Funktionsnummer
+wird <a href="/historical/de/gemdos-fehlermeldungen/#EINVFN">EINVFN</a> zurückgeliefert.
+<br>&nbsp;
+<br>int32_t Puntaes ( 'AnKr', subfn, ... )
+<br>
+<br>&nbsp;
+<ul>
+<li><p> int32_t Puntaes ( 'AnKr', 0 )
+<br>System beenden und zurück zum MacOS bzw. Windows
+<br>&nbsp;
+</p></li>
+<li><p> int32_t Puntaes ( 'AnKr', 1, int16_t keycode )
+<br>Wandle folgenden Alt-Tastencode in ASCII u.
+<br>&nbsp;
+</p></li>
+<li><p> int32_t Puntaes ( 'AnKr', 2 )
+<br>Neustart (warm_boot, nur für Atari)
+<br>&nbsp;
+</p></li>
+<li><p> int32_t Puntaes ( 'AnKr', 3 )
+<br>Kaltstart (cold_boot, nur für Atari)
+<br>&nbsp;
+</p></li>
+<li><p> int32_t Puntaes ( 'AnKr', 4, int32_t key ) seit 12.04.1998
+<br>Ermittle Cookie
+<br>Liefert den Zeiger des Cookies <i>key</i> oder 0L wenn er nicht
+vorhanden ist.
+<br>&nbsp;
+</p></li>
+<li><p> int32_t Puntaes ( 'AnKr', 5 )
+<br>Date2str: initialisiert die interne Variable datemode von <a href="/historical/de/magic/">MagiC</a>
+und liefert einen Zeiger auf die interne Funktion date2str.
+<br>&nbsp;
+<br>void date2str ( int8_t *s, int16_t date );
+<br>DOS-Datum in eine Zeichenkette umwandeln.
+<br>&nbsp;
+</p></li>
+<li><p> int32_t Puntaes ( 'AnKr', 6, vtsys *pointer )
+<br>VT52 anmelden, alten Vektor zurückgeben. Ist <i>pointer</i> -1
+dann wird nur der alte Vektor zurückgeliefert, bei 0 wird er
+gelöscht.
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Ergebnis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/puntaes.ui -->
+Die Funktion liefert kein Ergebnis.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Verfügbar:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/puntaes.ui -->
+Alle TOS Versionen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/puntaes.ui -->
+<a href="/historical/de/spezialbefehle/">Spezialbefehle</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Querverweis:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/puntaes.ui -->
+<a href="/historical/de/bindings-fur-puntaes/">Binding</a> &nbsp; <a href="/reference/ssystem/#S_GETCOOKIE">Cookie Funktionen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/puntaes.ui -->
+<br>&nbsp;
+<pre>move.w    #39,-(sp)    ; Offset 0
+trap      #14          ; <a href="/historical/de/xbios/">XBIOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>
