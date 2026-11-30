@@ -1,0 +1,96 @@
+<!--
+{
+  "title": "Metaseek",
+  "path": "xbios/laufwerk/metaseek.ui",
+  "id": "Metaseek",
+  "subsystem": "XBIOS",
+  "description": "Seeks to a physical address.",
+  "prototype": "int32_t Metaseek( int16_t drive, int32_t blockno );",
+  "operation": "Seeks to a physical address.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/drive-functions/metaseek/bindings-for-metaseek/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaseek.ui -->
+»Metaseek« - Seeks to a physical address.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaseek.ui -->
+53
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaseek.ui -->
+The function will seek the physical unit to a physical address.
+The function call will return once the seek has been completed or on
+an error condition. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">drive</td>
+<td> Desired drive
+</td></tr>
+
+<tr><td class="historical-nowrap">blockno</td>
+<td> Block number to seek to
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaseek.ui -->
+The function returns a value of the type int32_t.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaseek.ui -->
+This function is only available when <a href="/subsystems/xbios/metados/">MetaDOS</a> has been installed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaseek.ui -->
+<a href="/subsystems/xbios/drive-functions/">Drive functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaseek.ui -->
+<a href="/subsystems/xbios/drive-functions/metaseek/bindings-for-metaseek/">Binding</a> &nbsp; <a href="/subsystems/xbios/drive-functions/metaread/">Metaread</a> &nbsp; <a href="/subsystems/xbios/drive-functions/metawrite/">Metawrite</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaseek.ui -->
+<br>&nbsp;
+<pre>move.l    blockno,-(sp)    ; Offset 4
+move.w    drive            ; Offset 2
+move.w    #53,-(sp)        ; Offset 0
+trap      #14              ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #8,sp            ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

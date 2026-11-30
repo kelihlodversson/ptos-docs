@@ -1,0 +1,251 @@
+<!--
+{
+  "title": "form_alert",
+  "path": "gem/aes/form_/form_alert.ui",
+  "id": "form_alert",
+  "subsystem": "AES",
+  "description": "Display an alert box.",
+  "prototype": "int16_t form_alert ( int16_t fo_adefbttn, CONST int8_t\n*fo_astring );",
+  "operation": "Display an alert box.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/form-library/form-alert/bindings-for-form-alert/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_alert.ui -->
+»Form alert box« - Display an alert box.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_alert.ui -->
+52
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_alert.ui -->
+The call form_alert displays a standardized alert box on the
+screen and returns the index of the button with which the alert box
+was exited. During this the AES saves the background and restores
+it after the alert box is closed.
+<br>&nbsp;
+<br>The parameter <i>fo_adefbttn</i> determines the index of the
+default exit button of the alert box. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Value</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>0</td>
+  <td>No default button</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>First button</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>Second button</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>Third button</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>The parameter <i>fo_astring</i> is a pointer to the formatted
+string that determines the appearance of the alert box. The format is
+'[n][lines][buttons]' where <i>n</i> is the index number of the icon
+to be included:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">n Meaning</td>
+<td> Icon
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0 No icon</td>
+<td> &nbsp;
+<br>
+</td></tr>
+
+<tr><td class="historical-nowrap">1 Exclamation mark</td>
+<td>
+<p><a href="https://github.com/freemint/tos.hyp/blob/20a9cfb4b78cd2c01579664289ddf5cd21721c08/bilder/gif/rufen.gif">Original illustration (rufen)</a></p>
+</td></tr>
+
+<tr><td class="historical-nowrap">2 Question mark</td>
+<td>
+<p><a href="https://github.com/freemint/tos.hyp/blob/20a9cfb4b78cd2c01579664289ddf5cd21721c08/bilder/gif/frage.gif">Original illustration (frage)</a></p>
+</td></tr>
+
+<tr><td class="historical-nowrap">3 Stop sign</td>
+<td>
+<p><a href="https://github.com/freemint/tos.hyp/blob/20a9cfb4b78cd2c01579664289ddf5cd21721c08/bilder/gif/stop.gif">Original illustration (stop)</a></p>
+</td></tr>
+
+<tr><td class="historical-nowrap">4 Info icon, as of AES 4.10</td>
+<td>
+<p><a href="https://github.com/freemint/tos.hyp/blob/20a9cfb4b78cd2c01579664289ddf5cd21721c08/bilder/gif/info.gif">Original illustration (info)</a></p>
+</td></tr>
+
+<tr><td class="historical-nowrap">5 Diskette icon, as of AES 4.10</td>
+<td>
+<p><a href="https://github.com/freemint/tos.hyp/blob/20a9cfb4b78cd2c01579664289ddf5cd21721c08/bilder/gif/disk.gif">Original illustration (disk)</a></p>
+</td></tr>
+
+<tr><td class="historical-nowrap">6 Bomb, XaAES</td>
+<td>
+<p><a href="https://github.com/freemint/tos.hyp/blob/20a9cfb4b78cd2c01579664289ddf5cd21721c08/bilder/gif/alert_bomb.gif">Original illustration (alert bomb)</a></p>
+</td></tr>
+
+<tr><td class="historical-nowrap">7 System, XaAES</td>
+<td>
+<p><a href="https://github.com/freemint/tos.hyp/blob/20a9cfb4b78cd2c01579664289ddf5cd21721c08/bilder/gif/alert_system.gif">Original illustration (alert system)</a></p>
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The available icons should not be used in an
+arbitrary manner, but should suit the situation in each case, i.e.:
+<br>&nbsp;
+<ul>
+<li><p> The <b>exclamation mark</b> should be used for any kind of
+message that the user should just confirm briefly.
+<br>&nbsp;
+</p></li>
+<li><p> The <b>question mark</b> serves for all queries that should be
+answered before an action takes place (e.g. the deletion of a file).
+<br>&nbsp;
+</p></li>
+<li><p> The <b>stop sign</b> should be employed for serious problems
+which it is imperative that the user knows about.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<br>The component <i>lines</i> describes the individual text lines
+that are to appear in the alert box. There can be up to five text
+lines, each with a maximum of 30 characters, which are separated from
+each other by a '|' character.
+<br>&nbsp;
+<br>The component <i>buttons</i> describes the texts for up to
+three buttons with up to 10 characters each, which are separated by a
+'|' character from each other.
+<br>&nbsp;
+<br><b>Note:</b> All AES versions below 1.06 have problems
+formatting alert strings padded with spaces; to make alerts look right
+with all AES versions, do not pad any line or button with spaces,
+apart from adding one space to the longest text line of an alert (to
+prevent the last character touching the right border in some AES
+versions).
+<br>&nbsp;
+<dl>
+<dt><b><a href="/os-variants/magic/">MagiC</a>:</b></dt>
+<dd>
+<p> Due to the compatibility to GEM/3, alert boxes here can
+contain up to 40 characters per text line and 20 characters per
+button. In addition, all alert boxes may be operated completely via
+the keyboard, with the function key [F1] servicing the left, [F2] the
+centre and [F3] the right button.
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b><a href="/os-variants/tos-list/gem-versions/#ViewMAX">ViewMAX</a>/2</b></dt>
+<dd>
+<p> and later parse the 'default button' parameter as two bytes;
+the low byte is the default button and the high byte is the Cancel
+button (ESC is a shortcut for it). This style of parameter will crash
+earlier GEM versions.
+<br>&nbsp;
+</p>
+
+</dd>
+<dt><b>Under Geneva</b>,</dt>
+<dd>
+<p> the alert string can contain left bracket ('[') characters
+within the text of the buttons. These denote the keyboard equivalents
+to be used for the buttons. For example, this defines an alert with
+the equivalents [Alternate][H] and [Alternate][Y]:
+<br>&nbsp;
+<br>form_alert( 1, "[1][Hi there!][[Hi!|B[ye!]" );
+<br>&nbsp;
+<br>If an alert button does not contain a pre-defined keyboard
+equivalent, it will be considered for an automatic keyboard
+equivalent.
+<br>&nbsp;
+<br><b>Note:</b> DO NOT use this type of alert string when running
+without Geneva, as this will have some unpredictable results.
+<br>&nbsp;
+<br>Additionally, if an alert would normally not have a default
+button, Geneva always forces the rightmost button to be the default.
+For example:
+<br>&nbsp;
+<br>form_alert( 2, "[1][Hi!][OK]" ); /* OK is the default
+*/
+<br>&nbsp;
+</p>
+
+</dd>
+</dl>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_alert.ui -->
+This will be the index of the button with which the alert box
+was quit; the button at far left has the index 1, and so on in
+sequence.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_alert.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_alert.ui -->
+<a href="/subsystems/aes/form-library/">Form library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_alert.ui -->
+<a href="/subsystems/aes/form-library/form-alert/bindings-for-form-alert/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_alert.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/form-library/form-alert/">form_alert</a> (int16_t fo_adefbttn,
+                    CONST int8_t *fo_astring)
+{
+   int_in[0]  = fo_adefbttn;
+   addr_in[0] = fo_astring;
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(52) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

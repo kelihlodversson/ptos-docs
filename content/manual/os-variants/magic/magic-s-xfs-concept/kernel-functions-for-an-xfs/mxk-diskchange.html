@@ -1,0 +1,44 @@
+<!--
+{
+  "title": "mxk_diskchange",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "mxk_diskchange",
+  "subsystem": "tos.hyp",
+  "description": "mxk_diskchange",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<p>mxk_diskchange must be called when an <a href="/os-variants/magic/magic-s-xfs-concept/">XFS</a> or <a href="/os-variants/magic/magic-s-dfs-concept/">DFS</a> driver
+has recognized a disk <b>media change</b>. The XFS driver releases
+its files and structures and subsequently the kernel.
+</p>
+<p><b>Return values:</b>
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EDRIVE">EDRIVE</a></td>
+<td> Invalid drive
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/bios/bios-error-messages/#E_CHNG">E_CHNG</a></td>
+<td> Valid drive with new disk medium
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>The following apply for this:</b>
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">d0</td>
+  <td>=</td>
+  <td>int drv</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>

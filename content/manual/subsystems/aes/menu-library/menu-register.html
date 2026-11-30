@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "menu_register",
+  "path": "gem/aes/menu_/menu_register.ui",
+  "id": "menu_register",
+  "subsystem": "AES",
+  "description": "Register a desk accessory in the 'Desk' accessory menu.",
+  "prototype": "int16_t menu_register ( int16_t me_rapid, CONST int8_t\n*me_rpstring );",
+  "operation": "Register a desk accessory in the 'Desk'\naccessory menu.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/menu-library/menu-register/bindings-for-menu-register/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+»Menu register« - Register a desk accessory in the 'Desk'
+accessory menu.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+35
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+The call menu_register enters the name of a desk accessory in
+the accessory menu (below the left-most entry of the menu bar), or
+alters it. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">me_rapid</td>
+<td> Application ID of the accessory, or -1 to alter the process
+name of the application to that specified in <i>me_rpstring</i>
+</td></tr>
+
+<tr><td class="historical-nowrap">me_rpstring</td>
+<td> Address of the NULL-terminated text string for the menu entry
+
+</td></tr>
+</tbody></table></div>
+
+<br>Although altering the name of the application is only documented
+as of AES 4.0, this feature seems to work in all TOS versions.
+<br>&nbsp;
+<br><b>Important:</b> The parameter <i>me_rpstring</i> is used by
+GEM only as a pointer; thus no copy of the new entry will be
+created. The function call only becomes effective when the
+corresponding main program makes a <a href="/subsystems/aes/menu-library/menu-bar/">menu_bar</a> call. Hence desk
+accessories should call this function immediately after launching,
+else there is the danger that they will miss the menu_bar of the
+desktop.
+<br>&nbsp;
+<br>If the cookie 'MbAr' or 'AmAN' is present, then one can find the
+appication ID with menu_register(-1,"?\0\n"), where
+<i>n</i> specifies the ID of the accessory in question. The return
+value then represents the menu_id (or -1).
+<br>&nbsp;
+<br><b>Note:</b> Applications other than desk accessories should
+not call this function unless they are running under MultiTOS, where
+they can use it to provide a more meaningful title for the 'Desk' menu
+than the program's filename. Calling menu_register with a parameter of
+-1 for <i>me_rapid</i> is used to change the internal process name of
+the application returned by <a href="/subsystems/aes/application-library/appl-find/">appl_find</a> and <a href="/subsystems/aes/application-library/appl-search/">appl_search</a> - useful if you
+know that another process will try to find your application as a
+specific process name and the user may have altered the application's
+filename (which is normally used as the process name).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+The function returns the menu identifier for the accessory, or
+(in case of error) the value -1. Desk accessories should store the
+return value, as it is included in <a href="/subsystems/aes/event-library/messages/#AC_OPEN">AC_OPEN</a> messages to identify the
+accessory.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+<a href="/subsystems/aes/menu-library/">Menu library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+<a href="/subsystems/aes/menu-library/menu-register/bindings-for-menu-register/">Binding</a> &nbsp; <a href="/subsystems/aes/menu-library/menu-bar/">menu_bar</a> &nbsp; <a href="/subsystems/aes/menu-library/menu-unregister/">menu_unregister</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_register.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/menu-library/menu-register/">menu_register</a> (int16_t me_rapid,
+                       CONST int8_t *me_rpstring)
+{
+   int_in[0]  = me_rapid;
+   addr_in[0] = me_rpstring;
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(35) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

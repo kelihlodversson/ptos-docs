@@ -1,0 +1,98 @@
+<!--
+{
+  "title": "lbox_set_bentries",
+  "path": "gem/aes/lbox_/lbox_set_bentries.ui",
+  "id": "lbox_set_bentries",
+  "subsystem": "AES",
+  "description": "Set number of entries for slider B.",
+  "prototype": "void lbox_set_bentries ( LIST_BOX *box, int16_t entries );",
+  "operation": "Set number of\nentries for slider B.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/list-boxes/lbox-set-bentries/bindings-for-lbox-set-bentries/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bentries.ui -->
+»List box set number of entries, Slider B« - Set number of
+entries for slider B.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bentries.ui -->
+175 (Sub-opcode 6)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bentries.ui -->
+The call lbox_set_bentries sets the number of entries (or
+subdivisions) for slider B of a list box. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>Pointer to the list box structure</td>
+</tr>
+<tr>
+  <td><i>entries</i></td>
+  <td>Number of items</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bentries.ui -->
+The function does not return a result.k.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bentries.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bentries.ui -->
+<a href="/subsystems/aes/list-boxes/">List boxes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bentries.ui -->
+<a href="/subsystems/aes/list-boxes/lbox-set-bentries/bindings-for-lbox-set-bentries/">Binding</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-free-items/">lbox_free_items</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-cnt-items/">lbox_cnt_items</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_set_bentries.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/aes/list-boxes/lbox-set-bentries/">lbox_set_bentries</a> ( <a href="/subsystems/aes/aes-structures/list-box/">LIST_BOX</a> *box, int16_t entries )
+{
+   addr_in[0] = box;
+
+   int_in[0] = 6;
+   int_in[1] = entries;
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (175);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

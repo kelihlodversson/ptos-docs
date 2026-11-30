@@ -1,0 +1,34 @@
+<!--
+{
+  "title": "Bindings for Oscanscr",
+  "path": "xbios/overscan/oscanscr.ui",
+  "id": "Bindings_20for_20Oscanscr",
+  "subsystem": "XBIOS",
+  "description": "Bindings for Oscanscr",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanscr.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/subsystems/xbios/overscan-xbios-extension/oscanscr/">Oscanscr</a>( int16_t mode );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    mode,-(sp)   ; Offset 2
+move.w    #4203,-(sp)  ; Offset 0
+trap      #14          ; <a href="/subsystems/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

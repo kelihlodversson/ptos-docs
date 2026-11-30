@@ -1,0 +1,92 @@
+<!--
+{
+  "title": "Psetauid",
+  "path": "gemdos/prozess/psetauid.ui",
+  "id": "Psetauid",
+  "subsystem": "GEMDOS",
+  "description": "Set user ID of a process at the start.",
+  "prototype": "int16_t Psetauid ( int16_t id );",
+  "operation": "Set user ID of a process at the start.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/process-functions/psetauid/bindings-for-psetauid/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 326,
+      "args": [
+        {
+          "width": "W",
+          "operand": "id"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+»Psetauid« - Set user ID of a process at the start.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+326 (0x0146)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+The function Psetauid sets the starting user ID of the current
+process. This can only happen once. Together with <a href="/subsystems/gemdos/process-functions/pgetauid/">Pgetauid</a> one can
+ascertian who was the first logged-in user in a multi-user
+environment. The parameter <i>id</i> is the desired start ID.
+<br>&nbsp;
+<br><b>Warning:</b> This function is optional, hence a call may be
+answered with <a href="/subsystems/gemdos/gemdos-error-messages/#EINVFN">EINVFN</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+Unknown at present.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.92
+exists.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+<a href="/subsystems/gemdos/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+<a href="/subsystems/gemdos/process-functions/psetauid/bindings-for-psetauid/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/pgetauid/">Pgetauid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetauid.ui -->
+<br>&nbsp;
+<pre>move.w    id,-(sp)     ; Offset 2
+move.w    #326,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

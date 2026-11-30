@@ -1,0 +1,37 @@
+<!--
+{
+  "title": "VDO_PARAM",
+  "path": "xbios/structures/VDO_PARAM.ui",
+  "id": "VDO_PARAM",
+  "subsystem": "XBIOS",
+  "description": "VDO_PARAM",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/VDO_PARAM.ui -->
+<pre>typedef struct
+{
+   int16_t V_Hdl;        /* Handle                                 */
+   <a href="/subsystems/xbios/xbios-structures/vdo-mode/">VDO_MODE</a> V_mode;      /* Video mode like on Falcon              */
+   int16_t  V_physw;     /* Width of the physical screen           */
+   int16_t  V_physh;     /* Height of the physical screen          */
+   int16_t  V_plan;      /* Number of plane                        */
+   int16_t  V_logw;      /* Width of the virtual screen            */
+   int16_t  V_logh;      /* Height of the virtual screen           */
+   int16_t  V_eco;       /* Delay in seconds before shut down      */
+   int16_t  V_eco2;      /* Delay in seconds between the shut down */
+                         /* and the Energy Star mode               */
+   int8_t   V_name[33];  /* Name of the video mode (32 bytes maxi) */
+                         /* terminated by a 0.                     */
+   int8_t   Reserved;    /* Reserved for future use                */
+   int32_t  V_length;    /* Length of buffer                       */
+} VDO_PARAM;
+</pre>
+<p>See also: <a href="/subsystems/xbios/centscreen-xbios-extension/vread/">Vread</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

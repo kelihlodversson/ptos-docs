@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "Using G_EDIT objects",
+  "path": "gem/aes/edit_/uses.ui",
+  "id": "Using_20G_EDIT_20objects",
+  "subsystem": "AES",
+  "description": "Using G_EDIT objects",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 0
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/uses.ui -->
+<a id="G_EDIT_20objects_2C_20Using"></a>
+<ul>
+<li> In the RSC file a white <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-types/#G_BOX">G_BOX</a>, without border, is included
+</li>
+<li> In the program the SharedLib is loaded
+</li>
+<li> For each <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-types/#G_EDIT">G_EDIT</a> object:
+<ul>
+<li> Create text buffer.
+</li>
+<li> Create editable object with <a href="/subsystems/aes/editable-object-functions/edit-create/">edit_create</a>.
+</li>
+<li> Alter object type in <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-types/#G_EDIT">G_EDIT</a> and place <i>ob_spec</i> on the
+editable object.
+</li>
+<li> Allocate the text buffer with <a href="/subsystems/aes/editable-object-functions/edit-set-buf/">edit_set_buf</a>.
+</li>
+<li> If necessary alter the settings of the editable object with
+edit_set_xxx.
+</li>
+<li> Open editable object with <a href="/subsystems/aes/editable-object-functions/edit-open/">edit_open</a>.
+</li>
+<li> Only then draw the tree with <a href="/subsystems/aes/object-library/objc-draw/">objc_draw</a>.
+</li>
+</ul>
+
+</li>
+<li> In order to pass keyboard codes and mouse clicks to the
+editable object, one has to call <a href="/subsystems/aes/editable-object-functions/edit-evnt/">edit_evnt</a>. The syntax is fully
+analogous to <a href="/subsystems/aes/window-dialogs/wdlg-evnt/">wdlg_evnt</a>, <a href="/subsystems/aes/extended-file-selectors/fslx-evnt/">fslx_evnt</a> and <a href="/subsystems/aes/font-selection-fnts/fnts-evnt/">fnts_evnt</a>.
+</li>
+<li> When closing, the edit field must be closed with <a href="/subsystems/aes/editable-object-functions/edit-close/">edit_close</a>,
+after which the memory reserved for the edit field is released again
+with <a href="/subsystems/aes/editable-object-functions/edit-delete/">edit_delete</a>. No further <a href="/subsystems/aes/object-library/objc-draw/">objc_draw</a> may be performed! If necessary,
+set the object type on <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-types/#G_BOX">G_BOX</a> once more.
+</li>
+</ul>
+
+<p>See also: <a href="/subsystems/aes/editable-object-functions/keyboard-codes-for-g-edit/">Keyboard codes for G_EDIT</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

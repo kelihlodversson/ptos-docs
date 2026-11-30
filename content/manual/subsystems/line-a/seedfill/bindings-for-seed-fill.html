@@ -1,0 +1,69 @@
+<!--
+{
+  "title": "Bindings for seed_fill",
+  "path": "linea/seedfill.ui",
+  "id": "Bindings_20for_20seed_fill",
+  "subsystem": "tos.hyp",
+  "description": "Bindings for seed_fill",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/seedfill.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Pure-C:</td>
+<td> void seed_fill( void ); /* WARNING: NOT supported ! */
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td> It is assumed that the <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a> and <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a> fields have already been
+entered in the Line-A parameter block.
+<br>&nbsp;
+<pre>; Save registers
+movem.l   D0-D2/A0-A2,-(A7)
+; Pointer parameter block <a href="/subsystems/line-a/linea/">LINEA</a>
+move.l    pParamblk,A0
+; Address <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a> to A1
+move.l    (8,A0),A1
+; Mode word to <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0]
+move.w    mode_wort,(A1)
+; Address <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a> to A1
+move.l    (12,A0),A1
+; X-coordinate to <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[0]
+move.w    x,(A1)
+; Y-coordinate to <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[1]
+move.w    y,(2,A1)
+; Writing mode in <a href="/subsystems/line-a/linea/">LINEA</a>.wrt_mode
+move.w    wmode,(36,A0)
+; Line pattern in <a href="/subsystems/line-a/linea/">LINEA</a>.patptr
+move.w    patptr,(44,A0)
+; Number of patterns in <a href="/subsystems/line-a/linea/">LINEA</a>.patmsk
+move.w    patmsk,(48,A0)
+; Plane flag in <a href="/subsystems/line-a/linea/">LINEA</a>.multifill
+move.w    multifill,(50,A0)
+; <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Clip">Clip</a> mode in <a href="/subsystems/line-a/linea/">LINEA</a>.clip
+move.w    mode,(54,A0)
+; Top left clip corner, X-coordinate in <a href="/subsystems/line-a/linea/">LINEA</a>.xmn_clip
+move.w    cx1,(56,A0)
+; Top left clip corner, Y-coordinate in <a href="/subsystems/line-a/linea/">LINEA</a>.ymn_clip
+move.w    cy1,(58,A0)
+; Bottom right clip corner, X-coordinate in <a href="/subsystems/line-a/linea/">LINEA</a>.xmx_clip
+move.w    cx2,(60,A0)
+; Bottom right clip corner, Y-coordinate in <a href="/subsystems/line-a/linea/">LINEA</a>.ymx_clip
+move.w    cy2,(62,A0)
+; Abort function to <a href="/subsystems/line-a/linea/">LINEA</a>.fill_abort
+move.l    fill_abort,(118,A0)
+; <a href="/subsystems/line-a/">Line-A</a> opcode
+dc.w      $A00F
+; Restore registers
+movem.l   (A7)+,D0-D2/A0-A2
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

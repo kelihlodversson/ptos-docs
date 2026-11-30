@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "CBDraw",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "CBDraw",
+  "subsystem": "tos.hyp",
+  "description": "CBDraw",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 6
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<p>C notation:
+</p>
+<pre>        void cdecl (*CBDraw) (ObjectInfo *objectinfo,
+                              int outScreen,
+                              int outHandle,
+                              int outDevID,
+                              <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *Size,
+                              <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *Clip);
+</pre>
+<p>PurePascal notation:
+<br>(d1..d5 are dummy values, here NULL or 0 shoul be passed)
+</p>
+<pre>        CBDraw: procedure(d1,d2: pointer; d3,d4,d5: longint;
+                          objectinfo: POLGAObjectInfo;
+                          outScreen,
+                          outHandle,
+                          outDevID: integer;
+                          Size,
+                          Clip: GRECTPtr);
+</pre>
+<p>If CBDraw is called by the Client, the Server should check
+whether the file <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/id4-client/#OLGAObjectInfo">OLGAObjectInfo</a>.Filename (the <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/id4-client/#OLGAObjectInfo">OLGAObjectInfo</a> pointer
+is passed by CBDraw) is already loaded - if not then it should do so
+now. Since the loading should actually have been ensured through
+<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/">OLGA_EMBED</a>, one can in that case alternatively signal an error, for
+example by crossing out the object area using two red lines (or
+possibly by displaying the actual error as plain text in the object
+area).
+</p>
+<p>Then the Server can draw the graphics with the help of the
+passed values (see below). Inside of this drawing routine the Server
+must not make any <a href="/subsystems/aes/window-library/wind-update/">wind_update</a> calls! The CBDraw parameters have the
+following meaning:
+</p>
+<ul>
+<a id="outScreen"></a>
+<li><p> outScreen signals whether output is to be to the screen
+(&lt;&gt;0) or not (=0). An on-screen preview is screen output too!
+<br>&nbsp;
+<a id="outHandle"></a>
+</p></li>
+<li><p> outHandle is the handle of the open workstation (screen,
+printer etc.), to which the Server can output directly. If outScreen
+is &lt;&gt;0, the Server can also alternatively output to its own
+screen workstation.
+<br>&nbsp;
+<a id="outDevID"></a>
+</p></li>
+<li><p> outDevID gives the device number (from ASSIGN.SYS) of the
+driver to output to. If outputting purely to screen this field
+contains NULL. Although a preview is an output to the screen, outDevID
+in that case specifies, for instance, the driver to which output will
+be made later during printing. In that case the Server can try to open
+that driver in order to better match the screen output to subsequent
+printer output.
+<br>&nbsp;
+<a id="Size"></a>
+<a id="Clip"></a>
+</p></li>
+<li><p> Size is the rectangle in which the passed graphic must fit
+exactly, even if this leads to distortions. Clip is the <a href="/subsystems/vdi/vdi-fundamentals/clipping/">Clipping</a>
+rectangle (set before the call).
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>Important:</b> A Server must not make any AES calls
+during CBDraw! (Unless the <a href="/subsystems/aes/aes-structures/aespb/">AESPB</a> pointer field has been adapted by the
+<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/#ClientGEMPB">ClientGEMPB</a>; nevertheless <a href="/subsystems/aes/window-library/wind-update/">wind_update</a> remains taboo for ID4-Servers).
+Additionally the colour palette in Callback must not be changed.
+</p>
+<p>This function was added to OLGA in Rev 1.2 (1996-11-20).
+</p>
+<p>See also: <a href="/conventions/protocols/olga-protocol/">OLGA protocol</a> &nbsp; <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embedded/">OLGA_EMBEDDED</a> &nbsp; <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-unembed/">OLGA_UNEMBED</a> &nbsp;
+<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-inplaceupdate/">OLGA_INPLACEUPDATE</a> &nbsp; <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbunembed/">CBUnembed</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

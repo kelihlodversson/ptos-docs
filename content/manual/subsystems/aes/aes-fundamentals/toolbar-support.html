@@ -1,0 +1,85 @@
+<!--
+{
+  "title": "Toolbar support",
+  "path": "gem/aes/toolbar.ui",
+  "id": "Toolbar_20support",
+  "subsystem": "AES",
+  "description": "Toolbar support",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/toolbar.ui -->
+<a id="Toolbars_2C_20Redraw_20and_20update_20of"></a>
+<p>From AES version 4.1 onwards the operating system supports
+so-called toolbars. A toolbar is an <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> tree that is positioned
+below the information-line of a window (and above the working area)
+which makes it possible to display buttons, icons etc. in a window.
+</p>
+<p>As already known from the window routines, the management of
+toolbars is shared betwen the AES and the application. <b>Here the
+AES is responsible for the following actions:</b>
+</p>
+<ul>
+<li> Adaptation of the X- and Y-coordinates of the toolbar when the
+window is moved or its size is changed.
+</li>
+<li> Ensuring that the window is configured to the size required by
+the window components and the toolbar.
+</li>
+<li> Adjustment of the toolbar's width to the width of the window.
+</li>
+<li> Redraw of the toolbar on receipt of a <a href="/subsystems/aes/event-library/messages/#WM_REDRAW">WM_REDRAW</a> message.
+</li>
+<li> Sending of AES messages when the user activates an object of
+the toolbar.
+</li>
+</ul>
+
+<p><b>The application, on the other hand, must look after the
+following:</b>
+</p>
+<ul>
+<li> Construction of an <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> tree for the toolbar (in particulat
+one has to ensure that all selectable elements of the toolbox have the
+status <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-flags/#TOUCHEXIT">TOUCHEXIT</a>).
+</li>
+<li> Adjustment of the width of a toolbar object if this depends on
+the width of the window (may be required when changing the size of the
+window).
+</li>
+<li> Handling of <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-types/#USERDEF">USERDEF</a> objects.
+</li>
+<li> Redrawing all objects whose appearance is to be changed. In
+this case it is imperative that the rectangle-list of the toolbar is
+inquired for and/or taken into account.
+</li>
+<li> Problems that arise in connection with the screen resolution
+have to be solved. Thus, for instance, the height of an icon in the ST
+Medium resolution can differ from the height of the icon in the TT030
+Medium resolution.
+</li>
+</ul>
+
+<p><b>For supporting toolbars in your own programs, you should
+respect the following points:</b>
+</p>
+<ul>
+<li> Communication with the AES window-manager
+</li>
+<li> <a href="/subsystems/aes/aes-fundamentals/toolbar-support/problems-with-wind-calc-in-toolbar-windows/#wind_calc_2C_20Problems_20with">Problems with wind_calc</a>
+</li>
+<li> <a href="/subsystems/aes/aes-fundamentals/toolbar-support/redraw-and-updating-of-toolbars/">Redraw and updating of toolbars</a>
+</li>
+<li> <a href="/os-variants/xaaes/toolbar-support-under-xaaes/">Toolbar support under XaAES</a>
+</li>
+</ul>
+
+<p>See also:
+<br><a href="/subsystems/aes/window-library/overview-of-the-wind-get-set-subfunctions/#WF_TOOLBAR">WF_TOOLBAR</a> &nbsp; <a href="/subsystems/aes/window-library/wind-get/#WF_FTOOLBAR_2C_20wind_get">WF_FTOOLBAR</a> &nbsp; <a href="/subsystems/aes/window-library/wind-get/#WF_NTOOLBAR_2C_20wind_get">WF_NTOOLBAR</a> &nbsp; <a href="/subsystems/aes/event-library/messages/#WM_TOOLBAR">WM_TOOLBAR</a> &nbsp; <a href="/subsystems/aes/window-library/wind-get/">wind_get</a> &nbsp; <a href="/subsystems/aes/window-library/wind-set/">wind_set</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

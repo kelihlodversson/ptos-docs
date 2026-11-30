@@ -1,0 +1,45 @@
+<!--
+{
+  "title": "Accessories in MagiC",
+  "path": "gem/aes/aes_en.u",
+  "id": "Accessories_20in_20MagiC",
+  "subsystem": "AES",
+  "description": "Accessories in MagiC",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/aes_en.u -->
+<a id="MagiC_2C_20Accessories_20in"></a>
+<p>Under <a href="/os-variants/magic/">MagiC</a>, desk accessories are almost equal to programs.
+Their windows are maintained at program changes. They may have menus
+and desktop backgrounds, post-load programs, allocate memory,
+open/close/ delete/copy files etc.
+</p>
+<p>As there is no longer any reason to close windows at program
+changes, there is no <a href="/subsystems/aes/event-library/messages/#AC_CLOSE">AC_CLOSE</a> message any more. The system does not
+distinguish desk accessories from programs, apart from the fact that
+they may not terminate themselves. As under GEM/2, accessories can
+also deregister themselves in the menu, using the AES call
+<a href="/subsystems/aes/menu-library/menu-unregister/">menu_unregister</a>.
+</p>
+<p>In place of accessories, under MagiC it is more sensible to use
+applications that simply register one menu bar with one menu, and lie
+in the APP autostart folder. These applications can be loaded when
+required, and also removed again afterwards.
+</p>
+<p><b>Note:</b> As of MagiC 4, desk accessories can be loaded
+also while the system is running (not just at boot-up). Furthermore
+accessories can be unloaded by clicking on the corresponding accessory
+entry in the first menu while the [Control] key is held down. One
+disadvantage is that at present accessories may not perform <a href="/reference/pexec/">Pexec</a> with
+mode 104.
+</p>
+<p>See also:
+<br><a href="/subsystems/aes/">About the AES</a> &nbsp; <a href="/subsystems/aes/">GEM</a> &nbsp; <a href="/subsystems/aes/aes-fundamentals/accessories/startup-code-for-accessories/">Startup-code for accessories</a> &nbsp; <a href="/subsystems/aes/shell-library/shel-write/">shel_write</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

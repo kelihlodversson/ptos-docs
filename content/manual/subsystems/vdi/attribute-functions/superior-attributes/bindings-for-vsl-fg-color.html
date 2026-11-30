@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "Bindings for vsl_fg_color",
+  "path": "gem/vdi/attribut/linien/vsl_fg_color.ui",
+  "id": "Bindings_20for_20vsl_fg_color",
+  "subsystem": "VDI",
+  "description": "Bindings for vsl_fg_color",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 15
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/linien/vsl_fg_color.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/subsystems/vdi/attribute-functions/superior-attributes/vsl-fg-color/">vsl_fg_color</a> ( int16_t handle, int32_t color_space,
+<a href="/subsystems/vdi/vdi-structures/color-entry/">COLOR_ENTRY</a> *fg_color );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/vdi/attribute-functions/superior-attributes/vsl-fg-color/">vsl_fg_color</a>( int16_t handle, int32_t color_space,
+                      <a href="/subsystems/vdi/vdi-structures/color-entry/">COLOR_ENTRY</a> *fg_color )
+{
+   <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0..1] = color_space;
+   <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[2..5] = fg_color;
+
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 200;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = 6;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5] = 2;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a> ();
+
+   return ( <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/aes/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>200   # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # entry in <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # entry in <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>6     # entry in <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>1     # entry in <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+10</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5]</td>
+  <td>2</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0..1]</td>
+  <td>color_space</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[2..5]</td>
+  <td>fg_color</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0]</td>
+  <td>Return value</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

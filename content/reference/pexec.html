@@ -1,0 +1,314 @@
+<!--
+{
+  "name": "Pexec",
+  "subsystem": "GEMDOS",
+  "title": "Program execution",
+  "operation": "Load and execute a program.",
+  "path": "gemdos/prozess/pexec.ui",
+  "syntax": "int32_t Pexec ( uint16_t mode, ... );",
+  "opcode": "75",
+  "group": "Process functions",
+  "availabilityText": "All GEMDOS versions.",
+  "related": [
+    {
+      "label": "Binding",
+      "href": "#calling-convention"
+    },
+    {
+      "label": "shel_write",
+      "href": "/subsystems/aes/shell-library/shel-write/"
+    },
+    {
+      "label": "Program flags",
+      "href": "/subsystems/gemdos/the-program-format/the-program-flags/"
+    },
+    {
+      "label": "ARGV procedure",
+      "href": "/conventions/protocols/argv-procedure/"
+    },
+    {
+      "label": "Pexecve",
+      "href": "/reference/pexecve/"
+    },
+    {
+      "label": "ELF32 process entry",
+      "href": "/os-variants/ptos/elf-entry/"
+    },
+    {
+      "label": "Pfork",
+      "href": "/reference/pfork/"
+    },
+    {
+      "label": "Pvfork",
+      "href": "/reference/pvfork/"
+    },
+    {
+      "label": "Pwaitpid",
+      "href": "/reference/pwaitpid/"
+    }
+  ],
+  "translation": "needs-review",
+  "params": [
+    [
+      "mode",
+      "Execution mode word. The mode selects the interpretation and ownership of the following three arguments."
+    ],
+    [
+      "prog",
+      "Path for modes 0, 3, 100 and 200. Pass zero for 4, 5, 6, 104 and 106. Mode 7 takes PRG flags."
+    ],
+    [
+      "tail",
+      "Basepage pointer for modes 4, 6, 104 and 106. The other listed modes take a counted command tail."
+    ],
+    [
+      "env",
+      "Environment argument for modes 0, 3, 5, 7, 100 and 200. Pass zero for 4, 6, 104 and 106."
+    ]
+  ],
+  "targets": {
+    "68k": {
+      "status": "implemented",
+      "scope": "Native pTOS GEMDOS, with staged PRG modes on applicable builds",
+      "detail": "TRAP #1 uses the caller’s stack. D0 holds the result. Layout is shown for the four-argument binding. Interpret the long slots by mode.",
+      "stack": {
+        "caption": "Caller stack at GEMDOS trap entry",
+        "byteOrder": "Big endian",
+        "alignment": 2,
+        "bytes": 16,
+        "fields": [
+          {
+            "name": "Opcode",
+            "offset": 0,
+            "bytes": 2,
+            "detail": "0x004B (75)"
+          },
+          {
+            "name": "mode",
+            "offset": 2,
+            "bytes": 2,
+            "detail": "Mode word"
+          },
+          {
+            "name": "prog",
+            "offset": 4,
+            "bytes": 4,
+            "detail": "Path pointer, flags or unused"
+          },
+          {
+            "name": "tail",
+            "offset": 8,
+            "bytes": 4,
+            "detail": "Command-tail or basepage pointer"
+          },
+          {
+            "name": "env",
+            "offset": 12,
+            "bytes": 4,
+            "detail": "Environment pointer or unused"
+          }
+        ]
+      }
+    },
+    "arm": {
+      "status": "unsupported",
+      "scope": "Raw GEMDOS opcode 0x4B on all ARM builds",
+      "detail": "The raw trap returns EINVFN before reading its arguments. libcmini translates pathname modes 0, 100 and 200 to Pexecve. The Pexecve build gates apply."
+    },
+    "x32": {
+      "status": "unsupported",
+      "scope": "Raw GEMDOS opcode 0x4B on x32",
+      "detail": "The raw syscall returns EINVFN before reading its arguments. libcmini translates pathname modes 0, 100 and 200 to Pexecve. The Pexecve build gates apply."
+    }
+  },
+  "sources": [
+    [
+      "ptos",
+      "bdos/bdosmain.c",
+      "GEMDOS dispatch and argument widths"
+    ],
+    [
+      "ptos",
+      "bdos/arch/m68k/rwa.S",
+      "68k trap entry"
+    ],
+    [
+      "ptos",
+      "bdos/arch/arm/uspace.c",
+      "ARM user-mode GEMDOS dispatch"
+    ],
+    [
+      "ptos",
+      "bios/arch/x86_64/trap.c",
+      "x32 syscall entry and class dispatch"
+    ],
+    [
+      "libcmini",
+      "include/mint/osbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "ptos",
+      "bdos/proc.c",
+      "Native Pexec mode dispatch and ownership"
+    ],
+    [
+      "ptos",
+      "doc/pexec-legacy-modes.txt",
+      "68k mode availability and raw ARM/x32 cutover"
+    ],
+    [
+      "ptos",
+      "doc/process-entry.txt",
+      "Standard entry for marked 68k ELF programs"
+    ],
+    [
+      "libcmini",
+      "sources/pexec_compat.c",
+      "ARM and x32 C compatibility wrapper"
+    ],
+    [
+      "ptos",
+      "doc/freemint-compatibility.txt",
+      "Managed mode 0 and fork interaction"
+    ],
+    [
+      "ptos",
+      "bdos/Kconfig",
+      "Native scheduling and mode 200 build gates"
+    ],
+    [
+      "ptos",
+      "doc/exec-replacement.txt",
+      "Replacement contracts and supported loaders"
+    ],
+    [
+      "ptos",
+      "tests/pclone/exec200_native.c",
+      "Mode 200 native acceptance probe"
+    ],
+    [
+      "ptos",
+      "tests/binfmt/fixtures/driver.c",
+      "Repeated starts of a retained PRG on shared 68k"
+    ],
+    [
+      "ptos",
+      "bdos/uaccess.c",
+      "Address-space argument checks"
+    ],
+    [
+      "ptos",
+      "include/bdosdefs.h",
+      "Mode constants"
+    ],
+    [
+      "ptos",
+      "tests/x32_probe/x32_probe.c",
+      "x32 launch and argument probes"
+    ],
+    [
+      "paratos",
+      "tests/ptos/semantics.c",
+      "ParaTOS pTOS-hosted launch and overlay regression"
+    ],
+    [
+      "paratos",
+      "host/posix/README.md",
+      "ParaTOS POSIX staged launch and replacement rules"
+    ],
+    [
+      "paratos",
+      "tests/posix/pexec.py",
+      "ParaTOS POSIX staged launch and fork regression"
+    ],
+    [
+      "paratos",
+      "host/ptos/README.txt",
+      "ParaTOS guest launch, vectors and staged processes"
+    ]
+  ],
+  "paraTos": "Both backends retain the guest Pexec trap. The POSIX backend uses fork/exec for modes 0 and 100. Staged starts 4, 6, 104 and 106 share guest RAM across a host fork. The POSIX mode 200 uses host execve, reaps finished host children before replacement and refuses a staged caller or an unsettled staged child. On a pTOS host, ParaTOS translates modes 0, 100 and 200 to native Pexecve. PRG targets run in a new ParaTOS image, which receives the original guest command tail and any explicit environment through launch options. The emulator handles guest PRG staging and basepage modes locally. Mode 200 is refused from a cloned guest or overlay and while cloned guests are outstanding.",
+  "gfaTrap": {
+    "routine": "GEMDOS",
+    "opcode": 75,
+    "args": [
+      {
+        "width": "W",
+        "operand": "mode"
+      },
+      {
+        "width": "L",
+        "operand": "prog"
+      },
+      {
+        "width": "L",
+        "operand": "tail"
+      },
+      {
+        "width": "L",
+        "operand": "env"
+      }
+    ]
+  },
+  "section": "process-functions"
+}
+-->
+
+<template data-part="description">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pexec.ui -->
+<p>The function Pexec loads and launches a program. With  the parameter <em>mode</em> one can select from several variants:</p><dl class="udo-list"><dt>mode</dt><dd><p>Meaning</p></dd><dt>0</dt><dd><p><code>int32_t Pexec (0, int8_t *name, int8_t *cmdline, int8_t *env);</code></p><p><strong>Load and go:</strong> Loads and launches the program specified in <em>name</em> and passes the command line <em>cmdline</em>. Returns a WORD exit code when the child terminates. The following apply for the parameter <em>env</em>:</p><dl class="udo-list"><dt>-1</dt><dd><p>=  Do not create an environment</p></dd><dt>NULL</dt><dd><p>=  Inherit the environment of the parent</p></dd></dl><p>Any other value is a pointer to the environment to be inherited.</p></dd><dt>3</dt><dd><p><code>PD *Pexec (3, int8_t* name, int8_t *cmdline, int8_t *env);</code></p><p><strong>Load, don't go:</strong> This is used most often for launching overlays or for loading programs in a debugger. Corresponds to <em>mode 0</em> with the difference that the program is not launched immediately, but that a pointer to the child processes' basepage is returned as a LONG. The parent owns the memory of the child's environment and basepage and hence must free them when finished with the child. <br> <strong>Note:</strong> flushing of the data cache and invalidation of the instruction cache is caller's responsibility in case the intention is not to use Pexec mode 4 but calling the program's function manually instead (e.g. plugins with a jump table).</p></dd><dt>4</dt><dd><p><code>int32_t Pexec (4, 0L, PD *basepage, 0L);</code></p><p><strong>Just go:</strong> Launches an already loaded program with basepage at the specified address. The basepage should have been created with <em>mode 3</em> or <em>5</em>.</p></dd><dt>5</dt><dd><p><code>PD *Pexec (5, 0L, int8_t *cmdline, int8_t *env);</code></p><p><strong>Create basepage:</strong> First of all GEMDOS creates a new environment. Then the largest block of free memory is allocated and a basepage is created in the first 256 bytes. The following applies for the parameter <em>env</em>:</p><dl class="udo-list"><dt>-1</dt><dd><p>= Do not create an environment</p></dd><dt>NULL</dt><dd><p>= Inherit the environment of the parent</p></dd></dl><p>Any other value is a pointer to the environment to be inherited.</p><p>With MiNT, use of this mode in conjunction with <em>mode 3</em> can be used to emulate the Pvfork call without blocking the parent.</p></dd><dt>6</dt><dd><p><code>int32_t Pexec (6, 0L, PD *basepage, 0L);</code></p><p><strong>Just go, then free:</strong> Corresponds to <em>mode 4</em> but with the difference that the allocated memory belongs to the launched process (child) and not to the launcher (parent); thus the basepage memory blocks are freed automatically when the child is terminated with Pterm. Together with <em>mode 3</em> one can achieve the same effect with it as with <em>mode 0</em>. This mode is available only from GEMDOS Version 0.15.</p></dd><dt>7</dt><dd><p><code>PD *Pexec (7, uint32_t prgflags, int8_t *cmdline, int8_t *env);</code></p><p><strong>Create basepage, respecting prgflags:</strong> Similar to <em>mode 5</em>, but in <em>prgflags</em> one can pass the same information as in the ph_prgflags field of the program header. This mode is used by the BIOS of the TT030 to launch GEM, and is only available as of GEMDOS Version 0.19.</p></dd><dt>100</dt><dd><p><code>int32_t Pexec (100, int8_t *name, int8_t *cmdline, int8_t *env);</code></p><p><strong>Load, go, don't wait:</strong> Similar to <em>mode 0</em>, only the caller does not wait until the launched program is terminated, i.e. the parent process is returned to immediately while the child continues to excecute. The return value is a negative error-code or the positive PID of the child.</p></dd><dt>101</dt><dd><p>As this mode is only used internally by MagiC for inheriting path and file handles, the details of the exact syntax will be forgone here.</p></dd><dt>102</dt><dd><p>Is used internally by MagiC to remove a given process. Therefore the details of the exact syntax will be forgone here.</p></dd><dt>104</dt><dd><p><code>int32_t Pexec (104, int8_t *name, PD *basepage, 0L);</code></p><p><strong>Just go, don't wait:</strong> Similar to <em>mode 4</em>, only the caller does not wait until the launched program is terminated. A process will be launched whose basepage was set earlier with <em>mode 3, 5</em> or <em>7</em>. One should note that the environment and the basepage of the child is also owned by the parent (in fact the child inherits all the memory that is possessed by the parent). The parameter <em>name</em> is a pointer to a string that describes the name of the new process; with a NULL value the name of the parent process will be used. The function returns a negative error-code, or the positive PID of the child.</p></dd><dt>106</dt><dd><p><code>int32_t Pexec (106, int8_t *name, PD *basepage, 0L);</code></p><p><strong>Just go, don't wait, no sharing:</strong> Similar to <em>mode 104</em>, however the environment and basepage of the child are <em>not</em> in the possession of the parent, and the child has no access to memory that was allocated to the parent process. At the termination of the child its memory is released again. In combination with <em>mode 3</em>, therefore, Pexec (106, ...) corresponds to <em>mode 100</em> (while <em>mode 3</em> followed by <em>mode 6</em> corresponds to a call of Pexec (0, ...)). <br> Is no longer supported from MagiC 2.0 onwards.</p></dd><dt>107</dt><dd><p>Corresponds essentially with <em>mode 7</em>, and is used internally by MagiC since version 2.10. Hence the details of the exact syntax will be forgone here.</p></dd><dt>108</dt><dd><p>Is used by MagiC since version 2.10 internally for launching a desk accessory. Since the exact syntax is not officially documented, it is better for own programs to fall back on shel_write.</p></dd><dt>200</dt><dd><p><code>int32_t Pexec (200, int8_t *name, int8_t *cmdline, int8_t *env);</code></p><p><strong>Replace program and go:</strong> Similar to <em>mode 100</em>, however the new process overwrites the old one completely. Though the old process retains its PID and most of its attributes, all the memory it occupied will be released. While Pexec (0, ...) can be taken as a subprogram call (call...return), this mode acts more like a 'goto'.</p></dd><dt>300, 301, 401</dt><dd><p>Is used internally by MagiC. Therefore the details of the exact syntax will be forgone here.</p></dd></dl><p><strong>Note:</strong> Not all the modes are available under all varieties of operating system; therefore careful note should be taken of the return value of the function. Unknown modes results in a function return of EINVFN.</p><p>Command lines are passed as a <em>Pascal format</em> string, i.e. the first byte contains the length of the line (maximum 124 characters).</p>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="returns">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pexec.ui -->
+<p>The return value is either a negative 32-bit value (if an error occurred within Pexec) or a 16-bit value (the value returned by the executed program using Pterm, Ptermres, or PtermO). If an overlay was loaded, the result contains the basepage of the overlay.</p>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="availability">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pexec.ui -->
+<p>All GEMDOS versions.</p>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pexec.ui -->
+pea       env          ; Offset 12
+pea       cmdline      ; Offset  8
+pea       name         ; Offset  4
+move.w    mode,-(sp)   ; Offset  2
+move.w    #75,-(sp)    ; Offset  0
+trap      #1           ; GEMDOS
+lea       $10(sp),sp   ; Correct stack
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pexec.ui -->
+Address%=Gemdos(&H4B,W:mode%,L:name%,L:cmdline%,L:env)
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="availability-note">
+<p>On ARM and x32, use <a href="/reference/pexecve/">Pexecve</a> for native program launch.
+            With the matching libcmini, existing <code>Pexec(mode, path, tail, env)</code> source can still use modes 0, 100 and 200.
+            The C wrapper converts counted tails or marker-127 ARGV blocks to vectors. A null environment inherits the caller’s <code>environ</code>.
+            Staged modes return <code>EINVFN</code> through that wrapper.</p>
+</template>
+
+<template data-part="68k-note">
+<p>Non-MMU 68k keeps its classic staged modes, with 104 and 106 refused. On eligible MMU builds, modes 4 and 104 use the shared-VM PRG path.
+          On MMU builds, mode 200 is available with classic PRG or ELF loading, including PRG-only builds. The replacement format determines the startup ABI.</p>
+</template>
+
+<template data-part="section">
+<section aria-labelledby="mode-fields"> <h2 id="mode-fields" class="prm-section-heading ruled">Parameter Fields · native 68k pTOS modes</h2> <p>The 68k trap takes the four-argument <code>Pexec(mode, prog, tail, env)</code> form with the slots described below.</p> <div class="table-scroll" tabindex="0" role="region" aria-label="Native 68k pTOS Pexec modes">  <table class="prm-rule-table"> <thead><tr><th scope="col">Mode</th><th scope="col">Arguments after mode</th><th scope="col">Meaning</th></tr></thead> <tbody><tr><th scope="row">0</th><td><code>path, cmdline, env</code></td><td>Load and run a PRG or ELF when its loader is enabled. With CONF_WITH_M68K_SHARED_EXEC, a marked ELF uses standard stack entry. Unmarked ELF in that configuration retains legacy basepage entry. A managed caller waits for its exact child and receives the full 16-bit status.</td></tr><tr><th scope="row">3</th><td><code>path, cmdline, env</code></td><td>Stage a PRG and return a basepage on 68k. On 68k a target that would stage an ELF image returns EPLFMT.</td></tr><tr><th scope="row">4</th><td><code>0L, basepage, 0L</code></td><td>Run a retained PRG in place on ROM/non-MMU 68k. The caller can start it again after exit. On supported 68k MMU builds, launch a new PROCESS sharing the caller’s address space and wait.</td></tr><tr><th scope="row">5</th><td><code>0L, cmdline, env</code></td><td>Create and return a classic 68k basepage when the platform supports it.</td></tr><tr><th scope="row">6</th><td><code>0L, basepage, 0L</code></td><td>Run a staged 68k image and transfer ownership.</td></tr><tr><th scope="row">7</th><td><code>prgflags, cmdline, env</code></td><td>Create a classic 68k basepage with program flags when the platform supports it.</td></tr><tr><th scope="row">100</th><td><code>path, cmdline, env</code></td><td>Load and schedule a child with CONF_WITH_MULTITHREADING. Returns the child PID.</td></tr><tr><th scope="row">104</th><td><code>0L, basepage, 0L</code></td><td>Start a staged PRG in a new PROCESS sharing the caller’s ASPACE. Requires CONF_WITH_SHARED_VM_PEXEC and returns its PID.</td></tr><tr><th scope="row">106</th><td><code>0L, basepage, 0L</code></td><td>Start a staged 68k PRG asynchronously, transferring the image. Requires the scheduler and legacy path.</td></tr><tr><th scope="row">200</th><td><code>path, cmdline, env</code></td><td>Replace the executable in the same PROCESS with CONF_WITH_EXEC_REPLACE. Success preserves PID and does not return. A failed load leaves the caller intact.</td></tr></tbody> </table>  </div> <p>Staged starts enter at <code>p_tbase</code> with classic basepage startup, even from a 68k ELF caller.
+        The caller must own the basepage. On classic 68k with a shared address space, mode 4 keeps the image available
+        for another start after it exits. Mode 6 transfers ownership. On MMU builds, the shared-VM path returns
+<code>EIMBA</code> for a second start of the same basepage and <code>EINVAL</code> for an odd entry address.</p> <p>On classic 68k with a shared address space, <a href="/reference/pexecve/">Pexecve(0)</a> accepts explicit vectors.
+        A <code>Pexec(0)</code> launch can select the same ELF entry convention through the
+<a href="/os-variants/ptos/elf-entry/#entry-note">standard startup note</a>.</p> <p>Mode 200 keeps the existing PROCESS, PID, TID, open files, current directories, parent and children.
+<code>CONF_WITH_EXEC_REPLACE</code> defaults on with <code>CONF_WITH_MULTITHREADING</code> and the PRG or ELF loader.</p> </section>
+</template>

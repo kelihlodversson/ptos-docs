@@ -1,0 +1,74 @@
+<!--
+{
+  "name": "S_PROCNAME",
+  "title": "Read the current native process image name",
+  "opcode": 340,
+  "mode": -7,
+  "prototype": "long Ssystem(short mode, long buffer, long capacity);",
+  "args": [
+    [
+      "mode",
+      2,
+      "S_PROCNAME (−7)."
+    ],
+    [
+      "buffer",
+      4,
+      "Address of a writable character buffer."
+    ],
+    [
+      "capacity",
+      4,
+      "Capacity including the terminating NUL."
+    ]
+  ],
+  "description": [
+    "Copies the current PROCESS loaded-image basename as a NUL-terminated string. The result is taken from the PROCESS identity independently of GEM client registration or naming."
+  ],
+  "result": "Returns the name length excluding NUL, at most 32 bytes. Insufficient capacity returns ERANGE without copying. An invalid destination returns EIMBA. No current identity returns EFILNF.",
+  "config": "Requires CONF_WITH_SSYSTEM and CONF_WITH_KPROC. S_INQUIRE discovers the mode.",
+  "paraTos": "This native Ssystem mode is unsupported in the POSIX and pTOS-hosted 68k guest dispatchers.",
+  "sources": [
+    [
+      "ptos",
+      "bdos/ssystem.c",
+      "Ssystem dispatch and discovery"
+    ],
+    [
+      "ptos",
+      "bdos/ssystem.h",
+      "Mode constants and structure declarations"
+    ],
+    [
+      "ptos",
+      "doc/mint-calls.txt",
+      "Native identity information contract"
+    ],
+    [
+      "ptos",
+      "tests/pclone/process_search.h",
+      "Native identity and name probes"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "host/posix/sys.c",
+      "POSIX guest Ssystem mode dispatch"
+    ]
+  ],
+  "related": [
+    "Ssystem",
+    "S_PROCIDENT",
+    "appl_init"
+  ]
+}
+-->

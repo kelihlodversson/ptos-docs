@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "init_imemrec",
+  "path": "xbios/startrac/init_ime.ui",
+  "id": "init_imemrec",
+  "subsystem": "XBIOS",
+  "description": "Memory record in interrupt",
+  "prototype": "int32_t xbios ( 500, 121, int16_t select, int32_t startadr,\nint32_t endadr );",
+  "operation": "Memory record in interrupt",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/init-imemrec/bindings-for-init-imemrec/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#121"
+        },
+        {
+          "width": "W",
+          "operand": "select"
+        },
+        {
+          "width": "L",
+          "operand": "startadr"
+        },
+        {
+          "width": "L",
+          "operand": "endadr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+»init_imemrec« - Memory record in interrupt
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+500, 121
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>select</i></td>
+<td> Recording type
+<br>0 = Record with 16 bits via FIFO
+<br>2 = Record with 24 bits via FIFO
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>startadr</i></td>
+<td> Recording start address
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>endadr</i></td>
+<td> Recording end address
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+Address return values, -1 = Error
+<br>int32_t 0 Memposition
+<br>int32_t 8 Break
+<br>int32_t 12 Error
+<br>int32_t 24 Counter position
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+<a href="/subsystems/xbios/sound-routines/init-imemrec/bindings-for-init-imemrec/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_ime.ui -->
+<br>&nbsp;
+<pre>move.l    endadr,-(sp)   ; Offset 10
+move.l    startadr,-(sp) ; Offset 6
+move.w    select,-(sp)   ; Offset 4
+move.w    #121,-(sp)     ; Offset 2
+move.w    #500,-(sp)     ; Offset 0
+trap      #14            ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       14(sp),sp      ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

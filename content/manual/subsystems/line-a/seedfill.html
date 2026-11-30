@@ -1,0 +1,197 @@
+<!--
+{
+  "title": "Seedfill",
+  "path": "linea/seedfill.ui",
+  "id": "Seedfill",
+  "subsystem": "tos.hyp",
+  "description": "»Seedfill«",
+  "prototype": "See 'Bindings for seed_fill'",
+  "operation": "»Seedfill«",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/line-a/seedfill/bindings-for-seed-fill/"
+  },
+  "sectionOrder": 19
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/seedfill.ui -->
+»Seedfill«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A number:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/seedfill.ui -->
+$A00F
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/seedfill.ui -->
+This Line-A function fills an area with a colour, and so
+corresponds to the VDI function <a href="/subsystems/vdi/output-functions/v-contourfill/">v_contourfill</a>.
+<br>&nbsp;
+<br>Passed in the first word of <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a> (<a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[0] in C) is the
+X-coordinate and in the second word of <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a> (<a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[1] in C) the
+Y-coordinate of the start point. Into the first word of <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>
+(<a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0] in C) the mode word is written. If the mode word is greater
+than 0, it specifies the colour of the surround border up to which
+filling is to take place. If the mode word is smaller than 0, the
+surround border consists of all pixels that do not have the colour of
+the start point.
+<br>&nbsp;
+<br>The following Line-A variables are used:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Variable</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fill_abort</td>
+<td> This is the address of a function that is called at the end of
+each line. If this function returns the value 0 in d0, then the
+filling will be continued, else it will be broken off.
+</td></tr>
+
+<tr><td class="historical-nowrap">patptr</td>
+<td> Pointer to a field with 16-bit line patterns
+</td></tr>
+
+<tr><td class="historical-nowrap">patmsk</td>
+<td> Number of line patterns - 1. Depending on the y-coordinate one
+pattern will be selected now from the field of line patterns. The
+index of the line pattern used can be calculated with (y mod (patmsk +
+1)). By specifying several line patterns and using multiple calls of
+this function for consecutive lines, it is easy to draw complex
+patterns as well.
+</td></tr>
+
+<tr><td class="historical-nowrap">multifill</td>
+<td> 0 when the pattern has only one plane, and 1 for several planes
+</td></tr>
+
+<tr><td class="historical-nowrap">wrt_mode</td>
+<td> Writing mode; the following modes are possible:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">REPLACE 0</td>
+<td> Replace
+</td></tr>
+
+<tr><td class="historical-nowrap">TRANS 1</td>
+<td> Transparent (OR)
+</td></tr>
+
+<tr><td class="historical-nowrap">XOR 2</td>
+<td> Inverse (XOR)
+</td></tr>
+
+<tr><td class="historical-nowrap">INVERS 3</td>
+<td> Inverse Transparent (XOR with not(LN_MASK))
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">clip</td>
+<td> 1 if <a href="/subsystems/vdi/vdi-fundamentals/clipping/">clipping</a> is desired, else 0
+</td></tr>
+
+<tr><td class="historical-nowrap">xmn_clip</td>
+<td> X-coordinate of the top left corner of the <a href="/subsystems/vdi/vdi-fundamentals/clipping/">clipping</a> region, if
+clipping is switched on
+</td></tr>
+
+<tr><td class="historical-nowrap">ymn_clip</td>
+<td> Y-coordinate of the top left corner of the <a href="/subsystems/vdi/vdi-fundamentals/clipping/">clipping</a> region, if
+clipping is switched on
+</td></tr>
+
+<tr><td class="historical-nowrap">xmx_clip</td>
+<td> X-coordinate of the bottom right corner of the <a href="/subsystems/vdi/vdi-fundamentals/clipping/">clipping</a> region,
+if clipping is switched on
+</td></tr>
+
+<tr><td class="historical-nowrap">ymx_clip</td>
+<td> Y-coordinate of the bottom right corner of the <a href="/subsystems/vdi/vdi-fundamentals/clipping/">clipping</a> region,
+if clipping is switched on
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/seedfill.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/seedfill.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/seedfill.ui -->
+<a href="/subsystems/line-a/seedfill/bindings-for-seed-fill/">Binding</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-contourfill/">v_contourfill</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/seedfill.ui -->
+It is assumed that the <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a> and <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a> fields have already been
+entered in the Line-A parameter block.
+<br>&nbsp;
+<pre>; Save registers
+movem.l   D0-D2/A0-A2,-(A7)
+; Pointer parameter block <a href="/subsystems/line-a/linea/">LINEA</a>
+move.l    pParamblk,A0
+; Address <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a> to A1
+move.l    (8,A0),A1
+; Mode word to <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0]
+move.w    mode_wort,(A1)
+; Address <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a> to A1
+move.l    (12,A0),A1
+; X-coordinate to <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[0]
+move.w    x,(A1)
+; Y-coordinate to <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[1]
+move.w    y,(2,A1)
+; Writing mode in <a href="/subsystems/line-a/linea/">LINEA</a>.wrt_mode
+move.w    wmode,(36,A0)
+; Line pattern in <a href="/subsystems/line-a/linea/">LINEA</a>.patptr
+move.w    patptr,(44,A0)
+; Number of patterns in <a href="/subsystems/line-a/linea/">LINEA</a>.patmsk
+move.w    patmsk,(48,A0)
+; Plane flag in <a href="/subsystems/line-a/linea/">LINEA</a>.multifill
+move.w    multifill,(50,A0)
+; <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Clip">Clip</a> mode in <a href="/subsystems/line-a/linea/">LINEA</a>.clip
+move.w    mode,(54,A0)
+; Top left clip corner, X-coordinate in <a href="/subsystems/line-a/linea/">LINEA</a>.xmn_clip
+move.w    cx1,(56,A0)
+; Top left clip corner, Y-coordinate in <a href="/subsystems/line-a/linea/">LINEA</a>.ymn_clip
+move.w    cy1,(58,A0)
+; Bottom right clip corner, X-coordinate in <a href="/subsystems/line-a/linea/">LINEA</a>.xmx_clip
+move.w    cx2,(60,A0)
+; Bottom right clip corner, Y-coordinate in <a href="/subsystems/line-a/linea/">LINEA</a>.ymx_clip
+move.w    cy2,(62,A0)
+; Abort function to <a href="/subsystems/line-a/linea/">LINEA</a>.fill_abort
+move.l    fill_abort,(118,A0)
+; <a href="/subsystems/line-a/">Line-A</a> opcode
+dc.w      $A00F
+; Restore registers
+movem.l   (A7)+,D0-D2/A0-A2
+</pre>
+<!-- END_TOS.HYP -->
+</template>

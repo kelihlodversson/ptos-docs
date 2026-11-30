@@ -1,0 +1,77 @@
+<!--
+{
+  "title": "XCPB",
+  "path": "anhang/typedefs/XCPB.ui",
+  "id": "XCPB",
+  "subsystem": "tos.hyp",
+  "description": "XCPB",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/typedefs/XCPB.ui -->
+<pre>typedef struct
+{
+    int16_t       handle;
+    int16_t       booting;
+    int16_t       reserved;
+    int16_t       SkipRshFix;
+    void          *reserve1;
+    void          *reserve2;
+    void cdecl    (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/rsh-fix/">rsh_fix</a>)      ( int num_objs, int num_frstr,
+                                    int num_frimg,
+                                    int num_tree, <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *rs_object,
+                                    <a href="/subsystems/aes/aes-structures/tedinfo/">TEDINFO</a> *rs_tedinfo,
+                                    char *rs_strings[],
+                                    <a href="/subsystems/aes/aes-structures/iconblk/">ICONBLK</a> *rs_iconblk, <a href="/subsystems/aes/aes-structures/the-bit-block-structure/#BITBLK">BITBLK</a> *rs_bitblk,
+                                    long *rs_frstr, long *rs_frimg,
+                                    long *rs_trindex,
+                                    struct foobar *rs_imdope );
+    void cdecl    (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/rsh-obfix/">rsh_obfix</a>)    ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int curob );
+    int16_t cdecl (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/popup/">Popup</a>)        ( char *items[], int num_items,
+                                    int default_item,
+                                    int font_size, <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *button,
+                                    <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *world );
+    void cdecl    (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/sl-size/">Sl_size</a>)      ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int base, int slider,
+                                    int num_items,
+                                    int visible, int direction,
+                                    int min_size );
+    void cdecl    (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/sl-x/">Sl_x</a>)         ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int base, int slider,
+                                    int value,
+                                    int num_min, int num_max,
+                                    void (*foo)() );
+    void cdecl    (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/sl-y/">Sl_y</a>)         ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int base, int slider,
+                                    int value, int num_min, int num_max,
+                                    void (*foo)() );
+    void cdecl    (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/sl-arrow/">Sl_arrow</a>)     ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int base, int slider,
+                                    int obj, int inc, int min, int max,
+                                    int *numvar, int direction,
+                                    void (*foo)() );
+    void cdecl    (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/sl-dragx/">Sl_dragx</a>)     ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int base, int slider,
+                                    int min, int max, int *numvar,
+                                    void (*foo)() );
+    void cdecl    (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/sl-dragy/">Sl_dragy</a>)     ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int base, int slider,
+                                    int min, int max, int *numvar,
+                                    void (*foo)() );
+    int16_t cdecl (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/xform-do/">Xform_do</a>)     ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int start_field,
+                                    int puntmsg[] );
+    <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> * cdecl (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/getfirstrect/">GetFirstRect</a>) ( <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *prect );
+    <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> * cdecl (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/getnextrect/">GetNextRect</a>)  ( void );
+    void cdecl    (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/set-evnt-mask/">Set_Evnt_Mask</a>)( int mask, MOBLK *m1, MOBLK *m2,
+                                    long time );
+    int16_t cdecl (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/xgen-alert/">XGen_Alert</a>)   ( int id );
+    int16_t cdecl (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/cpx-save/">CPX_Save</a>)     ( void *ptr, long num );
+    void * cdecl  (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/get-buffer/">Get_Buffer</a>)   ( void );
+    int16_t cdecl (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/getcookie/">getcookie</a>)    ( long cookie, long *p_value );
+    int16_t       Country_Code;
+    void cdecl    (*<a href="/conventions/protocols/xcontrol/xcontrol-functions/mfsave/">MFsave</a>)       ( int saveit, <a href="/subsystems/aes/aes-structures/mform/">MFORM</a> *mf );
+} XCPB;
+</pre>
+<p>See also: <a href="/conventions/protocols/xcontrol/cpx-functions/cpx-init/">cpx_init</a> &nbsp; <a href="/conventions/protocols/xcontrol/">XCONTROL</a>
+</p>
+<span></span>
+<!-- END_TOS.HYP -->
+</template>

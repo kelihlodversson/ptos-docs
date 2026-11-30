@@ -1,0 +1,86 @@
+<!--
+{
+  "title": "Cauxin",
+  "path": "gemdos/chrinout/cauxin.ui",
+  "id": "Cauxin",
+  "subsystem": "GEMDOS",
+  "description": "Input via serial port.",
+  "prototype": "int32_t Cauxin ( void );",
+  "operation": "Input via serial port.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/character-input-output/cauxin/bindings-for-cauxin/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 3,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxin.ui -->
+»Character auxiliary input« - Input via serial port.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxin.ui -->
+3
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxin.ui -->
+The GEMDOS routine Cauxin reads a character byte from the
+GEMDOS handle 2 - normally the serial port aux:. The function waits
+until the character arrives.
+<br>&nbsp;
+<br><b>Note:</b> Atari recommends use of the BIOS function <a href="/subsystems/bios/bconin/">Bconin</a>
+for this, as Cauxin can cause problems when its handle is redirected
+and end-of-file is encountered.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxin.ui -->
+The function returns the read-in character in the low byte of
+the returned WORD.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxin.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxin.ui -->
+<a href="/subsystems/gemdos/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxin.ui -->
+<a href="/subsystems/gemdos/character-input-output/cauxin/bindings-for-cauxin/">Binding</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/cauxout/">Cauxout</a> &nbsp; <a href="/subsystems/bios/bconin/">Bconin</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cauxin.ui -->
+<br>&nbsp;
+<pre>move.w    #3,-(sp)     ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

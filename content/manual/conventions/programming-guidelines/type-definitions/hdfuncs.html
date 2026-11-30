@@ -1,0 +1,37 @@
+<!--
+{
+  "title": "HDFUNCS",
+  "path": "anhang/typedefs/HDFUNCS.ui",
+  "id": "HDFUNCS",
+  "subsystem": "tos.hyp",
+  "description": "HDFUNCS",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/typedefs/HDFUNCS.ui -->
+<pre>typedef struct
+{
+    int32_t dma_begin ( void);
+    int32_t dma_end   ( void );
+    int32_t dma_wait  ( d0 = int32_t ticks_200hz );
+    int32_t ncr_begin ( void );
+    int32_t ncr_end   ( void );
+    int32_t ncr_wait  ( d0 = int32_t ticks_200hz );
+} HDFUNCS;
+</pre>
+<p><b>Note:</b> Directly before the structure (2 bytes before)
+lies an int16_t, which specifies the table length in int32_ts (in this
+case 6). All 6 pointers lie in the system variables area and may be
+altered in case of need. The internal functions for the floppy drive
+also jump via the 6 pointers.
+<br><b>Important:</b> The pointer <i>hddrv_functions</i> in the
+<a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-magx/">MagX cookie</a> may <i>not</i> be altered.
+</p>
+<p>See also: <a href="/os-variants/magic/the-background-dma-of-magic/#Background-DMA_20in_20MagiC">Background-DMA in MagiC</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

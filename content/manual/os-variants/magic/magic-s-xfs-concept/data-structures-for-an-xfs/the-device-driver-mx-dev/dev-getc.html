@@ -1,0 +1,85 @@
+<!--
+{
+  "title": "dev_getc",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "dev_getc",
+  "subsystem": "tos.hyp",
+  "description": "»dev_getc«",
+  "prototype": "",
+  "operation": "»dev_getc«",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »dev_getc«
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/">FD</a> *file
+</td></tr>
+
+<tr><td class="historical-nowrap">d0 =</td>
+<td> int mode
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; d0 =</td>
+<td> unsigned long c
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> dev_getc is used by the kernel for <a href="/subsystems/gemdos/file-functions/fgetchar/">Fgetchar</a> and the
+character-oriented functions (<a href="/subsystems/gemdos/character-input-output/cconin/">Cconin</a>, <a href="/subsystems/gemdos/character-input-output/cconout/">Cconout</a>, <a href="/subsystems/gemdos/character-input-output/cauxin/">Cauxin</a> etc.). In the
+case of a device, the return value may be a LONGword (e.g. for CON
+having the scancode of the key in the high-WORD), else a byte (always
+extended to 'unsigned'). At EOF, 0x0000FF1A must be returned.
+<br>&nbsp;
+<br><b><i>mode</i> means:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">CMODE_COOKED (1)</td>
+<td> Bit 0 set: Control characters ^C, ^S, ^Q will be processed
+</td></tr>
+
+<tr><td class="historical-nowrap">CMODE_RAW (0)</td>
+<td> Bit 0 not set: 'raw' mode
+</td></tr>
+
+<tr><td class="historical-nowrap">CMODE_ECHO (2)</td>
+<td> Bit 1 set: Input will be echoed
+
+</td></tr>
+</tbody></table></div>
+
+<br>The file driver <a href="/subsystems/xbios/sound-routines/installed/">installed</a> by DOS_XFS passes the call on to the
+<a href="/os-variants/magic/magic-s-dfs-concept/data-structures-for-a-dfs/the-device-driver-mx-ddev/">MX_DDEV</a> subdriver if the function is supported in the MX_DDEV driver
+(pointer != NULL), otherwise the function is implemented automatically
+as dev_fread.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-device-driver-mx-dev/">Workstation driver</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> —
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,75 @@
+<!--
+{
+  "title": "Cooperation between MagiC and the MacOS",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "Cooperation_20between_20MagiC_20and_20the_20MacOS",
+  "subsystem": "tos.hyp",
+  "description": "Cooperation between MagiC and the MacOS",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>MagiC Mac hooks itself directly into all interrupt vectors that
+the Macintosh uses. If <a href="/os-variants/magic/">MagiC</a> is running and a hardware interrupt
+occurs, MagiC Mac switches the MMU back into the normal
+Macintosh-mode. At the end of the IntrRoutine one will be switched
+back into the Atari-mode and the programs running under MagiC will
+continue. As long as the Mac-mode is active, MagiC Mac does
+<i>not</i> meddle further with the Intr-processing, but does so only
+when the Atari-mode is active.
+</p>
+<p>Whenever a switch is made from the Mac-mode back to the
+Atari-mode, a check is made whether a given amount of time has passed
+(measured in ticks; a tick is around 1/60s), in order to then perform
+periodic tasks. These tasks are called Mac-tasks here.
+</p>
+<p><b>Mac-tasks perform the following, amongst others:</b>
+</p>
+<ul>
+<li><p> Poll the Mac events (functions GetOSEvent or WaitNextEvent)
+<br>&nbsp;
+</p></li>
+<li><p> Evaluate [Command]-[Q] and [Command]-[W]
+<br>&nbsp;
+</p></li>
+<li><p> Evaluate external Apple events, e.g. <a href="/subsystems/gemdos/powerdos/#Suspend">Suspend</a>/Resume (switch
+MagiC Mac into the background) and terminated externals
+<br>&nbsp;
+</p></li>
+<li><p> Cede CPU time to other Mac applications (with WaitNextEvent)
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>The decision whether to use GetOSEvent or WaitNextEvent (WNE)
+for polling the events can be set via 'Preferences' and also by a
+cookie function. Only if WNE is used will CPU time be allocated to
+other Mac applications as well.
+</p>
+<p>Mac-tasks can be executed only if it is certain that no other
+MacOS function is being processed at the time, since the MacOS is not
+reentrant. <b>Mac-tasks are therefore performed only if all of the
+following conditions apply:</b>
+</p>
+<ul>
+<li><p> After the interruption (an interrupt or a <a href="/os-variants/emulators/magic-mac-specifics/the-magic-mac-cookie/modeatari/">modeAtari</a> call) the
+Atari-mode will be active and the interrupt-level mask is zero, i.e.
+there is <i>no</i> other interrupt being handled (to ensure this,
+Intr-handlers that switch from Mac-mode into the Atari-mode have to
+use intrLock correctly, see below)
+<br>&nbsp;
+</p></li>
+<li><p> No routine in the Mac-context is being executed at the time
+(<a href="/os-variants/emulators/magic-mac-specifics/the-magic-mac-cookie/callmaccontext/">callMacContext</a>)
+<br>&nbsp;
+</p></li>
+<li><p> MagiC Mac is <i>not</i> in the process of terminating itself
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

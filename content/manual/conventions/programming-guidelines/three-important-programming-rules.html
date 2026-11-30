@@ -1,0 +1,74 @@
+<!--
+{
+  "title": "Three important programming rules",
+  "index": true,
+  "id": "Three_20important_20programming_20rules",
+  "sectionOrder": 0
+}
+-->
+
+<template data-part="introduction">
+<p>On pTOS, use the system interface for each service and
+  its documented target binding. In particular, applications on protected builds should read system variables
+  through <a href="/subsystems/bios/the-system-variables/">the supported Ssystem modes</a>.</p>
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/guidelns/style_en.u -->
+<p>As the TOS operating system is relatively cleanly structured
+in several layers, all programmers should keep the following three
+rules at the back of their mind when creating an application:
+</p>
+<ul>
+<li><p> <b>Never</b> intermix calls from different operating system
+layers for one task! <b>Example:</b> In GEM programs the mouse and
+keyboard are interrogated via AES, and not perhaps via the BIOS.
+Disregarding this rule can lead to conflicts between the various
+layers.
+<br>&nbsp;
+</p></li>
+<li><p> <b>Never</b> start with any unsafe assumptions about internal
+coherence between the individual layers. <b>Example:</b> A GEMDOS
+drive can lie both on a BIOS as well as a <a href="/subsystems/xbios/metados/">MetaDOS</a> device. The mouse
+normally hangs on the keyboard chip, but it does not have to (with new
+hardware, keyboard interfaces etc.)
+<br>&nbsp;
+</p></li>
+<li><p> <b>Always</b> use the highest possible operating system level
+for a task. <b>Example:</b> Though the language to be used could be
+obtained from the operating system header, it is better to use the
+<a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-akp/">_AKP</a> cookie or the function <a href="/subsystems/aes/application-library/appl-getinfo/">appl_getinfo</a> for this.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>Beyond this many further programming rules exist, which
+ought to be well-known but which are not heeded unfortunately by all
+applications. Some examples:</b>
+</p>
+<ul>
+<li><p> Only allocate as much memory as absolutely necessary, so that
+in a multitasking environment other processes too can be launched or
+work sensibly
+<br>&nbsp;
+</p></li>
+<li><p> Entry to the supervisor-mode should be <i>avoided</i> as much
+as possible, as this is actually intended only for the operating
+system, and in many environments <i>no</i> task-switching takes place
+when a process is in this mode
+<br>&nbsp;
+</p></li>
+<li><p> Never write directly to screen memory, but always fall back to
+the relevant GEM functions (AES, VDI)
+<br>&nbsp;
+</p></li>
+<li><p> Never access memory that does not belong to that particular
+program, or has been made accessible to it, since this will give rise
+to an exception on systems with memory protection; also, memory should
+always be allocated in such a way that other processes should
+preferably <i>not</i> be able to access the same block
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

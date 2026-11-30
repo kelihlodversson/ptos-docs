@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "get_machine_id",
+  "path": "xbios/pci_bios/get_machine_id.ui",
+  "id": "get_machine_id",
+  "subsystem": "XBIOS",
+  "description": "»Get Machine ID«",
+  "prototype": "int32_t get_machine_id ( void );",
+  "operation": "»Get Machine ID«",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/pci-bios/get-machine-id/bindings-for-get-machine-id/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 337,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_machine_id.ui -->
+»Get Machine ID«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_machine_id.ui -->
+337
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_machine_id.ui -->
+This function can be used to get a unique machine ID for the
+computer the driver is running on.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_machine_id.ui -->
+Machine ID, or 0 (no ID available), <a href="/subsystems/xbios/pci-bios/">PCI-BIOS</a> error-codes
+<br>&nbsp;
+<br>Positive, non-zero values are machine IDs. They contain a
+manufacturer code in bit 24..31 and a unique serial number which is
+set by the manufacturer during production in bit 0..23.
+<br>&nbsp;
+<br>The following manufacturer codes are defined:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>Medusa/Hades</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>Milan</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>PAK/Panther 2</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>ARAnyM</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_machine_id.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_machine_id.ui -->
+<a href="/subsystems/xbios/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_machine_id.ui -->
+<a href="/subsystems/xbios/pci-bios/get-machine-id/bindings-for-get-machine-id/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/get_machine_id.ui -->
+<br>&nbsp;
+<pre>move.w    #337,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #2,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

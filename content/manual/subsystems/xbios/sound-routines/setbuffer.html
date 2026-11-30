@@ -1,0 +1,105 @@
+<!--
+{
+  "title": "setbuffer",
+  "path": "xbios/sound/setbuffe.ui",
+  "id": "setbuffer",
+  "subsystem": "XBIOS",
+  "description": "Set record/playback buffer addresses",
+  "prototype": "int32_t setbuffer( int16_t reg, void *begaddr, void *endaddr );",
+  "operation": "Set record/playback buffer addresses",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/setbuffer/bindings-for-setbuffer/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 131,
+      "args": [
+        {
+          "width": "W",
+          "operand": "reg"
+        },
+        {
+          "width": "L",
+          "operand": "begaddr"
+        },
+        {
+          "width": "L",
+          "operand": "endaddr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+»setbuffer« - Set record/playback buffer addresses
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+131
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+The XBIOS routine setbuffer sets the buffer address for the
+playback (<i>reg</i> = 0) or record data (<i>reg</i> = 1). The
+parameter <i>begaddr</i> points to the start of the buffer and
+<i>endaddr</i> to the last byte + 1 of the buffer.
+<br>&nbsp;
+<br><b>Note:</b> The memory has to be reserved with the Gemdos
+function <a href="/subsystems/gemdos/memory-management/mxalloc/">Mxalloc</a>(size, 0).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+DIf successful the function returns the value 0, or non-zero
+otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+The function is only available on computers of the Falcon
+series, or with extended XBIOS routines (<a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-snd/">_SND</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+<a href="/subsystems/xbios/sound-routines/setbuffer/bindings-for-setbuffer/">Binding</a> &nbsp; <a href="/subsystems/xbios/sound-routines/buffoper/">buffoper</a> &nbsp; <a href="/subsystems/xbios/sound-routines/buffptr/">buffptr</a> &nbsp; <a href="/subsystems/xbios/sound-routines/devconnect/">devconnect</a> &nbsp; <a href="/subsystems/xbios/sound-routines/dsptristate/">dsptristate</a> &nbsp; <a href="/subsystems/xbios/sound-routines/gpio/">gpio</a> &nbsp;
+<a href="/subsystems/xbios/sound-routines/locksnd/">locksnd</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setinterrupt/">setinterrupt</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setmontracks/">setmontracks</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setmode/">setmode</a> &nbsp; <a href="/subsystems/xbios/sound-routines/settracks/">settracks</a> &nbsp;
+<a href="/subsystems/xbios/sound-routines/sndstatus/">sndstatus</a> &nbsp; <a href="/subsystems/xbios/sound-routines/soundcmd/">soundcmd</a> &nbsp; <a href="/subsystems/xbios/sound-routines/unlocksnd/">unlocksnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setbuffe.ui -->
+<br>&nbsp;
+<pre>pea       endaddr      ; Offset 8
+pea       begaddr      ; Offset 4
+move.w    reg,-(sp)    ; Offset 2
+move.w    #131,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       $C(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

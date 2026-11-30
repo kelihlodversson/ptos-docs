@@ -1,0 +1,38 @@
+<!--
+{
+  "title": "PRN_MODE",
+  "path": "gem/aes/structures/prn_mode.ui",
+  "id": "PRN_MODE",
+  "subsystem": "AES",
+  "description": "PRN_MODE",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/prn_mode.ui -->
+<p>Description of a print mode.
+</p>
+<pre>typedef struct _prn_mode
+{
+   struct _prn_mode *next;         /* Pointer to the next print mode  */
+   int32_t     mode_id;            /* Mode ID (index within the file) */
+   int16_t     hdpi;               /* Horizontal resolution in dpi    */
+   int16_t     vdpi;               /* Vertical resolution in dpi      */
+   int32_t     mode_capabilities;  /* Mode capabilities               */
+   int32_t     color_capabilities; /* Colour capabilities             */
+   int32_t     dither_flags;       /* Flags specifying whether the
+                                      corresponding colour mode is
+                                      accessible with or without
+                                      dithering                       */
+   <a href="/subsystems/aes/aes-structures/media-type/">MEDIA_TYPE</a>  *paper_types;       /* Suitable paper types            */
+   int32_t     reserved;           /* Reserved                        */
+   int8_t      name[32];           /* Mode name                       */
+} PRN_MODE;
+</pre>
+<p>See also: <a href="/subsystems/aes/print-dialogs/">Print dialogs</a> &nbsp; <a href="/subsystems/aes/print-dialogs/pdlg-add-printers/">pdlg_add_printers</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

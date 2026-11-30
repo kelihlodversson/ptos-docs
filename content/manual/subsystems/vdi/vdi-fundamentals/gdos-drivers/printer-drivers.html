@@ -1,0 +1,63 @@
+<!--
+{
+  "title": "Printer drivers",
+  "path": "gem/vdi/vdi_en.u",
+  "id": "Printer_20drivers",
+  "subsystem": "VDI",
+  "description": "Printer drivers",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 3
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<a id="GDOS_20drivers_2C_20Printer"></a>
+<a id="Drivers_2C_20Printer"></a>
+<p>The selection of printer drivers for GDOS is at present almost
+inexhaustible; the only bottleneck seems to be for some colour
+printers.
+</p>
+<p>When working with printer drivers one should note that not all
+drivers are completely identical functionally. So when using, say, a
+laser printer there are not only extra functions, but some of the
+existing ones may be partly extended as well.
+</p>
+<p>For <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> printer drivers one can set the page format and the
+GEMDOS output device for <a href="/subsystems/vdi/control-functions/v-opnwk/">v_opnwk</a>. For outputting (colour) images one
+should use the <a href="/subsystems/vdi/raster-functions/vrt-cpyfm/">vrt_cpyfm</a> or <a href="/subsystems/vdi/raster-functions/vro-cpyfm/">vro_cpyfm</a> functions. They can be addressed
+in NVDI for printer drivers (and IMG, etc.) exactly like the
+functions of the screen driver. The only difference is that rasters
+cannot be moved within a printer bitmap (source and destination <a href="/subsystems/vdi/vdi-structures/mfdb/">MFDB</a>
+with fd_addr == 0L), as the printer bitmap generally consists of
+several slices that are handled sequentially. But this difference
+presents no restrictions, since copying within the device bitmap makes
+no sense for printer output!
+</p>
+<p>If necessary, the printer driver buffers the bitmap in the
+display list should insufficient memory be available; there is
+therefore no need to hold the bitmap in memory with <a href="/subsystems/vdi/control-functions/v-updwk/">v_updwk</a> until
+output.
+</p>
+<p>If the bitmap has to be scaled, the program should not itself
+enlarge the bitmap if possible, but leave this work to
+<a href="/subsystems/vdi/raster-functions/vrt-cpyfm/">vrt_cpyfm</a>/<a href="/subsystems/vdi/raster-functions/vro-cpyfm/">vro_cpyfm</a>. This improves the output quality, less data has
+to be buffered on the hard drive, and the printout is speeded up.
+Whether the driver is capable of scaling can be established with the
+<a href="/subsystems/vdi/inquire-functions/vq-extnd/">vq_extnd</a> call.
+</p>
+<p>When outputting colour images in 8-colour mode, rasters should
+be treated before dithering with a correction function. Recommended is
+a gamma correction with an exponent of 0.3 to 0.4, so that the image
+does not appear completely dull and oversaturated. In TrueColor mode
+the driver performs colour correction, black separation and other
+quality improvements itself - bitmaps here should be sent without
+previous correction and without rasterising to the driver.
+</p>
+<p>See also: <a href="/subsystems/vdi/vdi-fundamentals/gdos-drivers/">GDOS drivers</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/gdos-drivers/bitmap-format-for-printer-drivers/">Bitmap format for printer drivers</a> &nbsp;
+<a href="/subsystems/vdi/vdi-fundamentals/gdos-drivers/minimum-range-of-functions-for-printer-drivers/">Minimum range of function</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

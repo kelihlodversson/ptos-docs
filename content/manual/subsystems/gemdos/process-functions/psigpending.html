@@ -1,0 +1,85 @@
+<!--
+{
+  "title": "Psigpending",
+  "path": "gemdos/prozess/psigpend.ui",
+  "id": "Psigpending",
+  "subsystem": "GEMDOS",
+  "description": "Check which signals have been sent but not yet processed.",
+  "prototype": "int32_t Psigpending ( void );",
+  "operation": "Check which signals have been sent but not\nyet processed.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/process-functions/psigpending/bindings-for-psigpending/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 291,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+»Psigpending« - Check which signals have been sent but not
+yet processed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+291
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+The function Psigpending returns the signals that have been
+sent to the calling process, but not yet handled (say because they are
+blocked with <a href="/subsystems/gemdos/process-functions/psigblock/">Psigblock</a> or because they are currently being processed).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+The function returns the desired signals as a bit-mask in a
+LONG; for each bit <i>n</i> set, signal <i>n</i> is waiting to be
+processed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04, and
+<a href="/os-variants/magic/">MagiC</a> as of Version 4.50.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+<a href="/subsystems/gemdos/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+<a href="/subsystems/gemdos/process-functions/psigpending/bindings-for-psigpending/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigblock/">Psigblock</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigsetmask/">Psigsetmask</a> &nbsp; <a href="/subsystems/gemdos/signals/">Signals</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigpend.ui -->
+<br>&nbsp;
+<pre>move.w    #291,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "lbox_bscroll_to",
+  "path": "gem/aes/lbox_/lbox_bscroll_to.ui",
+  "id": "lbox_bscroll_to",
+  "subsystem": "AES",
+  "description": "Set position of slider B of the list box.",
+  "prototype": "void lbox_bscroll_to ( LIST_BOX *box, int16_t first, GRECT\n*box_rect, GRECT *slider_rect );",
+  "operation": "Set position of slider B of\nthe list box.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/list-boxes/lbox-bscroll-to/bindings-for-lbox-bscroll-to/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_bscroll_to.ui -->
+»List box scroll to, Slider B« - Set position of slider B of
+the list box.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_bscroll_to.ui -->
+175 (sub-opcode 7)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_bscroll_to.ui -->
+The call lbox_bscroll_to positions slider B of a list box. The
+following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>Pointer to the list box structure</td>
+</tr>
+<tr>
+  <td><i>first</i></td>
+  <td>Index of the first visible entry</td>
+</tr>
+<tr>
+  <td><i>box_rect</i></td>
+  <td>Pointer to redraw rectangle or 0L</td>
+</tr>
+<tr>
+  <td><i>slider_rect</i></td>
+  <td>Pointer to redraw rectangle or 0L</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hint:</b> The parameter <i>box_rect</i> is the redraw
+rectangle for the list box and <i>slider_rect</i> is the redraw
+rectangle for the slider.
+<br>&nbsp;
+<br>The function works in principle like a call of lbox_set_bslider
+followed by a <a href="/subsystems/aes/list-boxes/lbox-update/">lbox_update</a>; scrolling takes place if possible, however,
+to reduce the amount of drawing required. One may therefore not use
+<a href="/subsystems/aes/list-boxes/lbox-ascroll-to/#lbox_scroll_to">lbox_scroll_to</a> if the item list of the list box has changed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_bscroll_to.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_bscroll_to.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_bscroll_to.ui -->
+<a href="/subsystems/aes/list-boxes/">List boxes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_bscroll_to.ui -->
+<a href="/subsystems/aes/list-boxes/lbox-bscroll-to/bindings-for-lbox-bscroll-to/">Binding</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-free-items/">lbox_free_items</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-get-slct-item/">lbox_get_slct_item</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_bscroll_to.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/aes/list-boxes/lbox-bscroll-to/">lbox_bscroll_to</a> ( <a href="/subsystems/aes/aes-structures/list-box/">LIST_BOX</a> *box, int16_t first,
+                       <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *box_rect,
+                       <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *slider_rect )
+{
+   addr_in[0] = box;
+   addr_in[1] = box_rect;
+   addr_in[2] = slider_rect;
+
+   int_in[0] = 7;
+   int_in[0] = first;
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (175);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

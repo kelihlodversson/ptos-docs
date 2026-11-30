@@ -1,0 +1,95 @@
+<!--
+{
+  "title": "digmode",
+  "path": "xbios/startrac/digmode.ui",
+  "id": "digmode",
+  "subsystem": "XBIOS",
+  "description": "Digital output consumer/professional",
+  "prototype": "int32_t xbios ( 500, 30, int16_t digmode );",
+  "operation": "Digital output consumer/professional",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/digmode/bindings-for-digmode/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#30"
+        },
+        {
+          "width": "W",
+          "operand": "digmode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+»digmode« - Digital output consumer/professional
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+500, 30
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+<i>digmode</i>: Select the SP/DIF output format
+<br>0 - consumer - Output in consumer format (HIFI-devices)
+<br>1 - professional - Output in professional format (studio
+equipment)
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+0 - No error
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+<a href="/subsystems/xbios/sound-routines/digmode/bindings-for-digmode/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/digmode.ui -->
+<br>&nbsp;
+<pre>move.w    <a href="/subsystems/xbios/sound-routines/digmode/">digmode</a>,-(sp) ; Offset 4
+move.w    #30,-(sp)     ; Offset 2
+move.w    #500,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #6,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

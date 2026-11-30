@@ -1,0 +1,242 @@
+<!--
+{
+  "name": "Pwaitpid",
+  "title": "Wait for and reap a child process",
+  "opcode": 314,
+  "prototype": "long Pwaitpid(short pid, short flags, long *usage);",
+  "args": [
+    [
+      "pid",
+      2,
+      "Positive direct-child PID or −1 for any direct child. Group selectors return EINVFN."
+    ],
+    [
+      "flags",
+      2,
+      "Bit 0 is WNOHANG. Bit 1 is accepted for compatibility with stopped-child reporting. Other bits return EINVAL."
+    ],
+    [
+      "usage",
+      4,
+      "Null, or a writable array of two 32-bit words for approximate user time in milliseconds and zero system time."
+    ]
+  ],
+  "description": [
+    "WNOHANG returns zero for an eligible child that is still running. An exact wait claimed by another THREAD returns EACCDN. pTOS has no stopped-child states.",
+    "The caller can reap direct children once. A public wait cannot consume the child claimed by synchronous managed Pexecve(0) or native 68k Pexec(0). An optional CUIS notification keeps its independent completion."
+  ],
+  "result": "A successful reap consumes one completion. Bits 31–16 are PID, bits 15–8 are the fault signal, and bits 7–0 are the normal exit code. Failed usage copyout leaves the completion available. No matching unreaped child returns EFILNF.",
+  "config": "Requires a managed user process with CONF_WITH_MULTITHREADING. This option defaults on for eligible x32, ARMv7 and 68k builds with user address spaces.",
+  "paraTos": "The POSIX backend collects eligible staged and native children. Synchronous Pexec reserves its own child. Staged waits report zero resource usage. The pTOS-hosted guest dispatcher handles this call through its guest task wait path.",
+  "sources": [
+    [
+      "ptos",
+      "bdos/mintproc.c",
+      "GEMDOS process dispatcher"
+    ],
+    [
+      "ptos",
+      "doc/mint-calls.txt",
+      "Native PROCESS wait ABI"
+    ],
+    [
+      "ptos",
+      "tests/pclone/process_wait.h",
+      "Native wait regression"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "paratos",
+      "host/posix/README.md",
+      "ParaTOS POSIX backend contract"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "test_programs/syscalls/pfork_waitpid.c",
+      "ParaTOS guest fork and wait test"
+    ]
+  ],
+  "related": [
+    "Pexec",
+    "Pfork",
+    "Pvfork"
+  ],
+  "legacy": {
+    "id": "Pwaitpid",
+    "prototype": "int32_t Pwaitpid ( int16_t pid, int16_t flag, int32_t *rusage\n);",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 314,
+      "args": [
+        {
+          "width": "W",
+          "operand": "pid"
+        },
+        {
+          "width": "W",
+          "operand": "flag"
+        },
+        {
+          "width": "L",
+          "operand": "rusage"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="historical-availability">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwaitpid.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.96
+exists, and <a href="/os-variants/magic/">MagiC</a> as of Version 5.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-description">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwaitpid.ui -->
+The function Pwaitpid tries to obtain the exit code of child
+processes that have been stopped or terminated. If bit 1 of the
+parameter <i>flag</i> is set, then the child processes currently
+stopped will be reported; if clear, child processes newly terminated
+or stopped by tracing will be reported.
+<br>&nbsp;
+<br>A stopped process will be reported once, as a rule, (as long as
+it has not been restarted and stopped again). Equally, a terminated
+process will be reported only once.
+<br>&nbsp;
+<br>If child processes are present that have neither been stopped
+nor terminated (or are waiting for such an event), then the further
+behaviour of the function is determined by bit 0 of the parameter
+<i>flag</i>. The following applies here:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0 = 0:</td>
+<td> <a href="/subsystems/gemdos/powerdos/#Wait">Wait</a> until child is stopped or terminated
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-0 = 1:</td>
+<td> Return immediately
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>With the parameter <i>pid</i> the children whose exit codes
+are of interest can be specified more exactly:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">pid</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">-1</td>
+<td> Inquire status for all children
+</td></tr>
+
+<tr><td class="historical-nowrap">&gt;0</td>
+<td> <i>pid</i> is the process ID of the child whose status is to
+be established
+</td></tr>
+
+<tr><td class="historical-nowrap">=0</td>
+<td> Inquire status for all children whose group ID is the same as
+that of the calling process
+</td></tr>
+
+<tr><td class="historical-nowrap">&lt; -1</td>
+<td> Inquire status for all children whose group ID corresponds to
+the absolute value of <i>pid</i>
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>With the parameter <i>rusage</i> information about the
+usage of CPU time of the child is accounted for:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">rusage[0]:</td>
+<td> Time spent in user space (msec)
+</td></tr>
+
+<tr><td class="historical-nowrap">rusage[1]:</td>
+<td> Time spent in kernel space (msec)
+
+</td></tr>
+</tbody></table></div>
+
+<br>If a child process was found, its PID will be given in the upper
+16 bits and its exit status in the lower 16 bits of the return value.
+If the process was stopped or terminated by a signal with the number
+n, its exit status will be 256*n+x, where:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">x = 127,</td>
+<td> if the process was stopped
+</td></tr>
+
+<tr><td class="historical-nowrap">x = 0,</td>
+<td> If the process was terminated
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Warning:</b> In <a href="/os-variants/magic/">MagiC</a>, stopped child-processes are not yet
+recognized, but only terminated child processes. In addition, only
+NULL-values are returned at present in the parameter <i>rusage</i>.
+<br>&nbsp;
+<br>Process groups, too, are not properly supported at present
+because the function <a href="/subsystems/gemdos/process-functions/psetpgrp/">Psetpgrp</a> is missing.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-returns">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwaitpid.ui -->
+The function can return the following values:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&gt;0&nbsp;&nbsp;&nbsp; :</td>
+<td> Exit status and PID of the child in the lower and upper 16 bits
+respectively of a 32-bit return code
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;0&nbsp;&nbsp;&nbsp; :</td>
+<td> No child processes have been stopped and/or terminated, or, if
+bit 0 of the parameter <i>flag</i> is set, the function would be
+blocked when waiting for the exit or the stopping of the child process
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EFILNF">EFILNF</a>:</td>
+<td> No child processes exist
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwaitpid.ui -->
+<br>&nbsp;
+<pre>pea       rusage       ; Offset 6
+move.w    flag,-(sp)   ; Offset 4
+move.w    pid,-(sp)    ; Offset 2
+move.w    #314,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+lea       $A(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

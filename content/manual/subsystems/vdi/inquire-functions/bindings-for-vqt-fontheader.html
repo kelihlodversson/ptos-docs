@@ -1,0 +1,101 @@
+<!--
+{
+  "title": "Bindings for vqt_fontheader",
+  "path": "gem/vdi/inquire/vqt_fontheader.ui",
+  "id": "Bindings_20for_20vqt_fontheader",
+  "subsystem": "VDI",
+  "description": "Bindings for vqt_fontheader",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 22
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_fontheader.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/subsystems/vdi/inquire-functions/vqt-fontheader/">vqt_fontheader</a> ( int16_t handle, int8_t *buffer, int8_t
+*tdf_name );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>void <a href="/subsystems/vdi/inquire-functions/vqt-fontheader/">vqt_fontheader</a> (int16_t handle, int8_t *buffer,
+                     int8_t *tdf_name)
+{
+   <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0..1] = buffer;
+
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 232;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = 2;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a> ();
+
+   tdf_name[0..n-1] = <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0..n-1];
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/aes/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>232   # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # Entry in <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # Entry in <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>2     # Entry in <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>n     # Entry in <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0..1]</td>
+  <td>buffer</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0..n-1]</td>
+  <td>tdf_name[0..n-1]</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

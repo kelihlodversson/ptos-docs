@@ -1,0 +1,76 @@
+<!--
+{
+  "title": "Tickcal",
+  "path": "bios/function/tickcal.u",
+  "id": "Tickcal",
+  "subsystem": "BIOS",
+  "description": "Tick calculation",
+  "prototype": "int32_t Tickcal ( void );",
+  "operation": "Tick calculation",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/bios/tickcal/bindings-for-tickcal/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 6,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/tickcal.u -->
+Tick calculation
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/tickcal.u -->
+6
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/tickcal.u -->
+The BIOS routine Tickcal returns the number of milliseconds
+that have elapsed between two calls of the system timer.
+<br>&nbsp;
+<br><b>Note:</b> For this the function accesses the <a href="/subsystems/bios/the-system-variables/#UDO__timr_ms">_timr_ms</a> system
+variable.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/tickcal.u -->
+Number of corresonding milliseconds
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/tickcal.u -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/tickcal.u -->
+<a href="/subsystems/bios/tickcal/bindings-for-tickcal/">Binding</a> &nbsp; <a href="/subsystems/bios/the-system-variables/">System variables</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/tickcal.u -->
+<br>&nbsp;
+<pre>move.w    #6,-(sp)     ; Offset 0
+trap      #13          ; Call <a href="/subsystems/bios/">BIOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

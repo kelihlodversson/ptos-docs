@@ -1,0 +1,90 @@
+<!--
+{
+  "title": "vdxPlaybackFrameSelect",
+  "path": "xbios/vidix/vdxplaybackframeselect.ui",
+  "id": "vdxPlaybackFrameSelect",
+  "subsystem": "XBIOS",
+  "description": "Prepare frame.",
+  "prototype": "int32_t vdxPlaybackFrameSelect ( uint32_t frame ) ;",
+  "operation": "Prepare frame.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/vidix-xbios-extension/vdxplaybackframeselect/bindings-for-vdxplaybackframeselect/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 409,
+      "args": [
+        {
+          "width": "L",
+          "operand": "frame"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackframeselect.ui -->
+»vdxPlaybackFrameSelect« - Prepare frame.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackframeselect.ui -->
+409 (0x0199)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackframeselect.ui -->
+Driver should prepare and activate corresponded frame. This
+function is used only for double and triple buffering and never used
+for single buffering playback.
+<br>&nbsp;
+<br><b>Warning:</b> This function is optional.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackframeselect.ui -->
+Driver should return 0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackframeselect.ui -->
+CT60/CTPCI hardware acceleration board and FireBee.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackframeselect.ui -->
+<a href="/subsystems/xbios/vidix-xbios-extension/">VIDIX XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackframeselect.ui -->
+<a href="/subsystems/xbios/vidix-xbios-extension/vdxplaybackframeselect/bindings-for-vdxplaybackframeselect/">Binding</a> &nbsp; <a href="/subsystems/xbios/vidix-xbios-extension/vdxconfigplayback/">vdxConfigPlayback</a> &nbsp; <a href="/subsystems/xbios/vidix-xbios-extension/vdxplaybackcopyframe/">vdxPlaybackCopyFrame</a> &nbsp;
+<a href="/subsystems/xbios/vidix-xbios-extension/vdxquerydmastatus/">vdxQueryDMAStatus</a> &nbsp; <a href="/subsystems/xbios/vidix-xbios-extension/vdxqueryfourcc/">vdxQueryFourcc</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxplaybackframeselect.ui -->
+<br>&nbsp;
+<pre>move.l    frame,-(sp)  ; Offset 2
+move.w    #409,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

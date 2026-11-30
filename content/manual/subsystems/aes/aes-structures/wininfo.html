@@ -1,0 +1,61 @@
+<!--
+{
+  "title": "WININFO",
+  "path": "gem/aes/structures/WININFO.ui",
+  "id": "WININFO",
+  "subsystem": "AES",
+  "description": "WININFO",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/WININFO.ui -->
+<p>WINDOW-structure for <a href="/os-variants/magic/">MagiC</a>-kernel
+</p>
+<pre>typedef struct {
+  int16_t   state;
+  int16_t   attr;
+  void      *own;         /* (APPL *)                     */
+  int16_t   kind;         /* from <a href="/subsystems/aes/window-library/wind-create/">wind_create</a>()           */
+  char      *name;        /* Pointer to title line        */
+  char      *info;        /* Pointer to Info line         */
+  <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a>     curr;
+  <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a>     prev;
+  <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a>     full;
+  <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a>     work;
+  <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a>     overall;      /* Outline                      */
+  <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a>     unic;
+  <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a>     min;          /* Minimum size                 */
+  int16_t   oldheight;    /* Old height of shading        */
+  int16_t   hslide;       /* Horizontal slider position   */
+  int16_t   vslide;       /* Vertical slider position     */
+  int16_t   hslsize;      /* Horizontal slider size       */
+  int16_t   vslsize;      /* Vertical slider size         */
+  void      *wg;          /* Rectangle list               */
+  void      *nextwg;      /* Next rectangle of the list   */
+  int16_t   whdl;
+  <a href="/subsystems/aes/aes-structures/object/">OBJECT</a>    tree[N_OBJS];
+  int16_t   is_sizer;
+  int16_t   is_info;
+  int16_t   is_rgtobjects;
+  int16_t   is_botobjects;
+  <a href="/subsystems/aes/aes-structures/tedinfo/">TEDINFO</a>   ted_name;
+  <a href="/subsystems/aes/aes-structures/tedinfo/">TEDINFO</a>   ted_info;
+} WININFO;
+</pre>
+<p>Bits of <i>state</i>:
+<br>#define OPENED 1
+<br>#define COVERED 2
+<br>#define ACTIVE 4
+<br>#define LOCKED 8
+<br>#define ICONIFIED 32
+<br>#define SHADED 64
+</p>
+<p>See also:
+<br><a href="/subsystems/aes/magic-library/sys-set-winframe-manager/">sys_set_winframe_manager</a> &nbsp; <a href="/subsystems/aes/aes-structures/winframe-handler/">WINFRAME_HANDLER</a> &nbsp; <a href="/subsystems/aes/aes-structures/winframe-settings/">WINFRAME_SETTINGS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

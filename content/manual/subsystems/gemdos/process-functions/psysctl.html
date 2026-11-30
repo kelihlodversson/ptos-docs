@@ -1,0 +1,289 @@
+<!--
+{
+  "title": "Psysctl",
+  "path": "gemdos/prozess/psysctl.ui",
+  "id": "Psysctl",
+  "subsystem": "GEMDOS",
+  "description": "Get or set system information.",
+  "prototype": "int32_t Psysctl ( int32_t *name, uint32_t namelen, void *old,\nuint32_t *oldlenp, void *new, uint32_t newlen );",
+  "operation": "Get or set system information.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/process-functions/psysctl/bindings-for-psysctl/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psysctl.ui -->
+»Psysctl« - Get or set system information.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psysctl.ui -->
+350 (0x015e)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psysctl.ui -->
+The function Psysctl retrieves system information and allows
+processes with appropriate privileges to set system information. The
+system information may be an integer, a string or a structure.
+<br>&nbsp;
+<br><i>name</i> and <i>namelen</i> specify the system information
+to retrieve. <i>name</i> is an array of longwords which defines a
+path to the actual value. The first longword holds the top level name,
+the second longword is the second level name... <i>namelen</i> is the
+size of this array.
+<br>&nbsp;
+<br>The information is copied into the buffer specified by
+<i>old</i> and <i>oldlenp</i>.
+<br>&nbsp;
+<br>Before the call, <i>oldlenp</i> points to a long specifiying
+the size of the buffer. After the call, this long word is set to the
+amount of copied data.
+<br>&nbsp;
+<br>If both <i>old</i> and <i>oldlenp</i> are set to NULL, the old
+value is not returned.
+<br>&nbsp;
+<br>If only <i>old</i> is set to NULL, <i>oldlenp</i> will be set
+to the amount of available data.
+<br>&nbsp;
+<br>To set a new value, <i>new</i> is set to a pointer to a buffer
+of lenght <i>newlen</i>. Otherwise, <i>new</i> should be set to NULL
+and <i>newlen</i> set to 0.
+<br>&nbsp;
+<br>The top level names are defined with the following CTL_ prefix.
+<br>&nbsp;
+<a id="UDO__25ctl_1"></a>
+<br><b>CTL_KERN (1): Kernel</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">KERN_OSTYPE=1</td>
+<td> (string) System version
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_OSRELEASE=2</td>
+<td> (string) System release
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_OSREV=3</td>
+<td> (integer) System revision
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_VERSION=4</td>
+<td> (string) Compile time information
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_HOSTNAME=5</td>
+<td> (string) Hostname
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_DOMAINNAME=6</td>
+<td> (string) (YP) Domainname
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_SECURELVL=7</td>
+<td> (integer) System security level
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_MAXPROC=8</td>
+<td> (integer) Max processes
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_MAXFILES=9</td>
+<td> (integer) Max open files
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_NGROUPS=10</td>
+<td> (integer) Number of supplemental group IDs
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_IOV_MAX=11</td>
+<td> (integer) Max <a href="/subsystems/gemdos/gemdos-structures/iovec/">iovec</a>'s for readv(2) etc.
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_LOGIN_<a href="/subsystems/aes/window-library/wind-create/#NAME">NAME</a>_MAX=12</td>
+<td> (integer) Max length login name + NUL
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_BOOTTIME=13</td>
+<td> (struct <a href="/subsystems/gemdos/gemdos-structures/timeval/">timeval</a>) Time kernel was booted
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_INITIALTPA=14</td>
+<td> (integer) Max TPA size of a process
+</td></tr>
+
+<tr><td class="historical-nowrap">KERN_SYSDIR=15</td>
+<td> (string) The system directory
+
+</td></tr>
+</tbody></table></div>
+
+<a id="UDO__25ctl_2"></a>
+<br><b>CTL_HW (2): Generic CPU/IO</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">HW_MACHINE=1</td>
+<td> (string) Machine class
+</td></tr>
+
+<tr><td class="historical-nowrap">HW_MACHINE_ARCH=2</td>
+<td> (string) Machine architecture
+</td></tr>
+
+<tr><td class="historical-nowrap">HW_MODEL=3</td>
+<td> (string) Specific machine model
+</td></tr>
+
+<tr><td class="historical-nowrap">HW_NCPU=4</td>
+<td> (integer) Number of CPUs
+</td></tr>
+
+<tr><td class="historical-nowrap">HW_BYTEORDER=5</td>
+<td> (integer) Machine byte order
+</td></tr>
+
+<tr><td class="historical-nowrap">HW_PAGESIZE=6</td>
+<td> (integer) Software page size
+</td></tr>
+
+<tr><td class="historical-nowrap">HW_FREEPHYSMEM=7</td>
+<td> (integer) <a href="/subsystems/gemdos/c-task-royal/#Free">Free</a> physical memory
+
+</td></tr>
+</tbody></table></div>
+
+<a id="UDO__25ctl_3"></a>
+<br><b>CTL_MACHDEP (3): Machine dependent (not yet implemented)</b>
+<br>&nbsp;
+<a id="UDO__25ctl_4"></a>
+<br><b>CTL_DEBUG (4): Debugging parameters (not yet
+implemented)</b>
+<br>&nbsp;
+<a id="UDO__25ctl_5"></a>
+<br><b>CTL_PROC (5): Per-proc attributes</b>
+<br>The second level name specifies the process ID (PROC_CURPROC or
+any PID), the third level name specifies the system information
+(PROC_PID_DEBUG).
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">PROC_CURPROC=0x7fffffff</td>
+<td> (2^31-1) (integer) Select the current process
+</td></tr>
+
+<tr><td class="historical-nowrap">Other value</td>
+<td> (integer) ID of specified process
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">PROC_PID_DEBUG=1</td>
+<td> (integer) Process debug level
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<a id="UDO__25ctl_6"></a>
+<br><b>CTL_KBD (6): Keyboard configuration</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">KBD_PC_STYLE_CAPS=1</td>
+<td> (integer) CAPS key operate in PC style mode
+</td></tr>
+
+<tr><td class="historical-nowrap">KBD_<a href="/subsystems/xbios/xbios-structures/mouse/">MOUSE</a>_PIXELS=2</td>
+<td> (integer) Keyboard mouse movement pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">KBD_PIXELS_FINE=3</td>
+<td> (integer) Keyboard mouse movement pixels 'fine'
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psysctl.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a>&nbsp; :</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENOMEM">ENOMEM</a> :</td>
+<td> The amount of data available is greater than the size of the
+buffer supplied
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a>:</td>
+<td> An attempt was made to change a read-only value or was made by
+a process with insufficient privilege
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ERANGE">ERANGE</a>:</td>
+<td> The <i>name</i> array was less than two or greater than
+CTL_MAXNAME
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENOTDIR">ENOTDIR</a>:</td>
+<td> <i>name</i> specifies an intermediate rather than terminal
+name
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EOPNOTSUPP">EOPNOTSUPP</a>:</td>
+<td> <i>name</i> not found
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ESRCH">ESRCH</a></td>
+<td> Process not found
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psysctl.ui -->
+This function is available as of FreeMiNT 1.15.12.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psysctl.ui -->
+<a href="/subsystems/gemdos/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psysctl.ui -->
+<a href="/subsystems/gemdos/process-functions/psysctl/bindings-for-psysctl/">Binding</a> &nbsp; <a href="/subsystems/gemdos/system-functions/sysconf/">Sysconf</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psysctl.ui -->
+<br>&nbsp;
+<pre>move.l    newlen,-(sp)   ; Offset 22
+pea       new,-(sp)      ; Offset 18
+pea       oldlenp,-(sp)  ; Offset 14
+pea       old,-(sp)      ; Offset 10
+move.l    namelen,-(sp)  ; Offset 6
+pea       name,-(sp)     ; Offset 2
+move.w    #350,-(sp)     ; Offset 0
+trap      #1             ; <a href="/subsystems/gemdos/">GEMDOS</a>
+lea       $1A(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

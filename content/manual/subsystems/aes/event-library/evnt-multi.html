@@ -1,0 +1,300 @@
+<!--
+{
+  "title": "evnt_multi",
+  "path": "gem/aes/evnt_/evnt_multi.ui",
+  "id": "evnt_multi",
+  "subsystem": "AES",
+  "description": "Wait for an arbitrary event.",
+  "prototype": "int16_t evnt_multi ( int16_t ev_mflags, int16_t ev_mbclicks,\nint16_t ev_mbmask, int16_t ev_mbstate, int16_t ev_mm1flags, int16_t\nev_mm1x, int16_t ev_mm1y, int16_t ev_mm1width, int16_t ev_mm1height,\nint16_t ev_mm2flags, int16_t ev_mm2x, int16_t ev_mm2y, int16_t\nev_mm2width, int16_t ev_mm2height, int16_t *ev_mmgpbuff, int16_t\nev_mtlocount, int16_t ev_mthicount, int16_t *ev_mmox, int16_t\n*ev_mmoy, int16_t *ev_mmbutton, int16_t *ev_mmokstate, int16_t\n*ev_mkreturn, int16_t *ev_mbreturn );",
+  "operation": "Wait for an arbitrary event.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/event-library/evnt-multi/bindings-for-evnt-multi/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_multi.ui -->
+»Event multi« - <a href="/subsystems/gemdos/powerdos/#Wait">Wait</a> for an arbitrary event.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_multi.ui -->
+25
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_multi.ui -->
+The evnt_multi call waits for a number of various events,
+combining the functionality of <a href="/subsystems/aes/event-library/evnt-button/">evnt_button</a>, <a href="/subsystems/aes/event-library/evnt-keybd/">evnt_keybd</a>, <a href="/subsystems/aes/event-library/evnt-mesag/">evnt_mesag</a>,
+<a href="/subsystems/aes/event-library/evnt-mouse/">evnt_mouse</a> and <a href="/subsystems/aes/event-library/evnt-timer/">evnt_timer</a> in one call. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+<a id="MU_KEYBD"></a>
+<a id="MU_BUTTON"></a>
+<a id="MU_M1"></a>
+<a id="MU_M2"></a>
+<a id="MU_MESAG"></a>
+<a id="MU_TIMER"></a>
+<a id="MU_WHEEL"></a>
+<a id="MU_MX"></a>
+<a id="MU_KEYBD4"></a>
+<a id="MU_NORM_KEYBD"></a>
+<a id="MU_DYNAMIC_KEYBD"></a>
+<a id="X_MU_DIALOG"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mflags</td>
+<td> Desired event:
+<br>MU_KEYBD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (0x0001) Keybord event
+<br>MU_BUTTON&nbsp;&nbsp;&nbsp;&nbsp; (0x0002) Button event
+<br>MU_M1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (0x0004) Mouse event 1
+<br>MU_M2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (0x0008) Mouse event 2
+<br>MU_MESAG&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (0x0010) Messages
+<br>MU_TIMER&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (0x0020) Timer events
+<br>MU_WHEEL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (0x0040) Mouse-wheel, XaAES
+<br>MU_MX&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (0x0080) Mouse movement, XaAES
+<br>MU_KEYBD4&nbsp;&nbsp;&nbsp;&nbsp; (0x0100) GEM/4
+<br>MU_NORM_KEYBD (0x0100)Normalized key-codes, XaAES
+<br>MU_DYNAMIC_KEYBD (0x0200) XaAES, not yet implemented
+<br>X_MU_DIALOG&nbsp;&nbsp;&nbsp;(0x4000) (Geneva)
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mbclicks</td>
+<td> Number of clicks (see <i>ev_bclicks</i> in <a href="/subsystems/aes/event-library/evnt-button/">evnt_button</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mbmask</td>
+<td> Which mouse buttons should be taken into account (format see
+<i>ev_bmask</i> in <a href="/subsystems/aes/event-library/evnt-button/">evnt_button</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mbstate</td>
+<td> Which status the mouse buttons must reach (format see
+<i>ev_bstate</i> in <a href="/subsystems/aes/event-library/evnt-button/">evnt_button</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mm1flags</td>
+<td> Should the event be triggered by the entry (0) or leaving (1)
+of the first rectangle (see <i>ev_moflags</i> in <a href="/subsystems/aes/event-library/evnt-mouse/">evnt_mouse</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mm1x,</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mm1y</td>
+<td> Y-coordinate of top L of 1st rectangle (see <i>ev_mox</i>,
+<i>ev_moy</i> in <a href="/subsystems/aes/event-library/evnt-mouse/">evnt_mouse</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mm1width</td>
+<td> Width of the first rectangle (see <i>ev_mowidth</i> in
+<a href="/subsystems/aes/event-library/evnt-mouse/">evnt_mouse</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mm1height</td>
+<td> Height of the first rectangle (see <i>ev_moheight</i> in
+<a href="/subsystems/aes/event-library/evnt-mouse/">evnt_mouse</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mm2flags,</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mm2x,</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mm2y,</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mm2width,</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mm2height</td>
+<td> These are the corresponding parameters for the second mouse
+event rectangle
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mmgpbuff</td>
+<td> A 16-byte message buffer (see <a href="/subsystems/aes/event-library/evnt-mesag/">evnt_mesag</a> and
+<i>ev_mgpbuff</i>)
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mtlocount</td>
+<td> Low-WORD for the timer counter (see <a href="/subsystems/aes/event-library/evnt-timer/">evnt_timer</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mthicount</td>
+<td> High-WORD for the timer counter (see <a href="/subsystems/aes/event-library/evnt-timer/">evnt_timer</a>)
+<br><b>Warning:</b> Under TOS 1.0 one may not set the timer in a
+desk accessory to 0, otherwise the system will hang!
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mmox,</td>
+<td> The X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mmoy</td>
+<td> Y-coordinate of the mouse pointer at the occurrence of the
+event (see <a href="/subsystems/aes/event-library/evnt-mouse/">evnt_mouse</a>, (MU_WHEEL))
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mmobutton</td>
+<td> Status of the mouse buttons at the occurrence of the event
+(format see <a href="/subsystems/aes/event-library/evnt-button/">evnt_button</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mmokstate</td>
+<td> Status of the 'special' keys on the keyboard at the occurrence
+of the event (format see <a href="/subsystems/aes/event-library/evnt-button/">evnt_button</a>)
+<br>For MU_WHEEL: Wheel number
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mkreturn</td>
+<td> Scancode of the pressed key
+</td></tr>
+
+<tr><td class="historical-nowrap">ev_mbreturn</td>
+<td> Number of clicks with the mouse button
+<br>For MU_WHEEL: Number of wheel rotations
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> Due to the large number of parameters to be passed
+this function consumes a relatively large amount of CPU time, since
+the parameters must first be stored on the stack, and then distributed
+to the GEM input fields.
+<br>&nbsp;
+<br>MU_WHEEL:
+<br>This will only be sent if there is not a top window or the top
+window doesn't have arrow widgets.
+<br>&nbsp;
+<br>MU_MX:
+<br>This reports ANY mouse movement to the application,
+(<i>ev_mmox</i>, <i>ev_mmoy</i>), with the state of the keyboard.
+<br>&nbsp;
+<br>MU_KEYBD4:
+<br>Used internally in GEM/4 to check for a context-sensitive help
+request.
+<br>&nbsp;
+<br>MU_NORM_KEYBD:
+<br>If the event mask MU_NORM_KEYBD is passed to evnt_multi the
+application will receive a normalized key-code (<a href="/conventions/keyboard-scancodes/#NKCC">NKCC</a>) instead of the
+standard AES key-code, together with the state of the mouse. The
+mask can be used together with MU_KEYBD; if both are passed, then
+MU_NORM_KEYBD prevails. The normalized key-code is in
+<i>ev_mmokstate</i> and <i>ev_mkreturn</i>, both having the same
+value.
+<br>&nbsp;
+<br>X_MU_DIALOG:
+<br>If the <i>ev_mflags</i> parameter has its bit 14 set,
+(<i>ev_mflags</i> |= X_MU_DIALOG), then any mouse clicks and keyboard
+actions within windows containing dialogs will cause the
+<i>ev_mwhich</i> return value from evnt_multi to have bit 14 set.
+<br>When this happens, <i>ev_mmgpbuff</i> WORD 2 contains the index
+of the object within the dialog which was selected. If the object was
+a <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-flags/#TOUCHEXIT">TOUCHEXIT</a> button and the user double-clicked on it, then bit 15 will
+be set, similar to the way <a href="/subsystems/aes/form-library/form-do/">form_do</a> works. WORD 3 of the message buffer
+<i>ev_mmgpbuff</i> contains the window handle of the window in which
+the event occurred. This feature is used in conjunction with the
+<a href="/subsystems/aes/window-library/wind-set/">wind_set</a> option <a href="/subsystems/aes/window-library/overview-of-the-wind-get-set-subfunctions/#X_WF_DIALOG">X_WF_DIALOG</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_multi.ui -->
+The function returns the number of the occurring event(s) in
+the format specified above.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_multi.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_multi.ui -->
+<a href="/subsystems/aes/event-library/">Event library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_multi.ui -->
+<a href="/subsystems/aes/event-library/evnt-multi/bindings-for-evnt-multi/">Binding</a> &nbsp; <a href="/subsystems/aes/event-library/evnt-keybd/">evnt_keybd</a> &nbsp; <a href="/subsystems/aes/event-library/evnt-button/">evnt_button</a> &nbsp; <a href="/subsystems/aes/event-library/evnt-mouse/">evnt_mouse</a> &nbsp; <a href="/subsystems/aes/event-library/evnt-mesag/">evnt_mesag</a> &nbsp;
+<a href="/subsystems/aes/event-library/evnt-timer/">evnt_timer</a> &nbsp; <a href="/subsystems/aes/event-library/evnt-dclick/">evnt_dclick</a> &nbsp; <a href="/subsystems/aes/event-library/messages/">Messages</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_multi.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/event-library/evnt-multi/">evnt_multi</a> (int16_t ev_mflags,  int16_t ev_mbclicks,
+                    int16_t ev_mbmask,  int16_t ev_mbstate,
+                    int16_t ev_mm1flags, int16_t ev_mm1x,
+                    int16_t ev_mm1y, int16_t ev_mm1width,
+                    int16_t ev_mm1height, int16_t ev_mm2flags,
+                    int16_t ev_mm2x, int16_t ev_mm2y,
+                    int16_t ev_mm2width, int16_t ev_mm2height,
+                    int16_t *ev_mmgpbuff,
+                    int16_t ev_mtlocount,
+                    int16_t ev_mthicount, int16_t *ev_mmox,
+                    int16_t *ev_mmoy, int16_t *ev_mmbutton,
+                    int16_t *ev_mmokstate,
+                    int16_t *ev_mkreturn,
+                    int16_t *ev_mbreturn)
+{
+   int_in[0]  = ev_mflags;
+   int_in[1]  = ev_mbclicks;
+   int_in[2]  = ev_mbmask;
+   int_in[3]  = ev_mbstate;
+   int_in[4]  = ev_mm1flags;
+   int_in[5]  = ev_mm1x;
+   int_in[6]  = ev_mm1y;
+   int_in[7]  = ev_mm1width;
+   int_in[8]  = ev_mm1height;
+   int_in[9]  = ev_mm2flags;
+   int_in[10] = ev_mm2x;
+   int_in[11] = ev_mm2y;
+   int_in[12] = ev_mm2width;
+   int_in[13] = ev_mm2height;
+   int_in[14] = ev_mtlocount;
+   int_in[15] = ev_mthicount;
+   addr_in[0] = ev_mmgpbuff;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (25);
+
+   *ev_mmox      = int_out[1];
+   *ev_mmoy      = int_out[2];
+   *ev_mmbutton  = int_out[3];
+   *ev_mmokstate = int_out[4];
+   *ev_mkreturn  = int_out[5];
+   *ev_mbreturn  = int_out[6];
+
+   return (<a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0]);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

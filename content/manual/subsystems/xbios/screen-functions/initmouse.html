@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "Initmouse",
+  "path": "xbios/bildscrm/initmous.ui",
+  "id": "Initmouse",
+  "subsystem": "XBIOS",
+  "description": "Initializes the mouse handler.",
+  "prototype": "void Initmouse( int16_t type, MOUSE *par, void (*mousevec)() );",
+  "operation": "Initializes the mouse handler.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/screen-functions/initmouse/bindings-for-initmouse/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 0,
+      "args": [
+        {
+          "width": "W",
+          "operand": "type"
+        },
+        {
+          "width": "L",
+          "operand": "par"
+        },
+        {
+          "width": "L",
+          "operand": "mousevec"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/initmous.ui -->
+»initialize mouse« - Initializes the mouse handler.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/initmous.ui -->
+0
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/initmous.ui -->
+Initmouse is a XBIOS routine for low-level initialization of
+the mouse. The parameter <i>type</i> sets the working mode of the
+mouse. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">type</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>Disable mouse</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>Enable mouse in relative mode</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>Enable mouse in absolute mode</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>Unused</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>Enable mouse in key-code mode</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>The bytes from 4 to 11 of the parameter <i>par</i> are only
+used when the mouse is to work in absolute mode. With <i>mousevec</i>
+you can set a new mouse interrupt vector. The vector will reset if you
+disable the mouse (type=0).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/initmous.ui -->
+The function return -1 if it OK or 0 if no error has occurred.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/initmous.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/initmous.ui -->
+<a href="/subsystems/xbios/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/initmous.ui -->
+<a href="/subsystems/xbios/screen-functions/initmouse/bindings-for-initmouse/">Binding</a> &nbsp; <a href="/subsystems/xbios/xbios-structures/mouse/">MOUSE</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/initmous.ui -->
+<br>&nbsp;
+<pre>pea       mousevec     ; Offset 8
+pea       par          ; Offset 4
+move.w    type,-(sp)   ; Offset 2
+move.w    #0,-(sp)     ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       12(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

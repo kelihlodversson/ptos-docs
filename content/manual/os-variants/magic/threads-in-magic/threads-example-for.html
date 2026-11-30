@@ -1,0 +1,81 @@
+<!--
+{
+  "title": "Threads, Example for",
+  "path": "magic/threads/example.ui",
+  "id": "Threads_2C_20Example_20for",
+  "subsystem": "tos.hyp",
+  "description": "Threads, Example for",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/threads/example.ui -->
+<pre>#include &lt;tos.h&gt;
+#include &lt;mt_<a href="/subsystems/aes/aes-fundamentals/aes-bindings/#aes">aes</a>.h&gt;
+
+WORD global[15];
+WORD ap_id;
+WORD fmt_id;
+
+LONG cdecl format_thread( struct fmt_parameter *par )
+{
+   WORD myglobal[15];
+   WORD ap_id;
+
+   /* we do not want to fry the global-field of the main-APPL */
+
+   ap_id = MT_<a href="/reference/appl_init/">appl_init</a>(myglobal);
+   (...)
+}
+
+
+/*********************************************************************
+*
+* Starts the formatting thread.
+*
+*********************************************************************/
+
+WORD start_format( VOID *param )
+{
+   <a href="/conventions/programming-guidelines/type-definitions/threadinfo/">THREADINFO</a> thi;
+
+   if   (fmt_id &lt; 0)   /* thread not yet active */
+   {
+      thi.proc = (VOID *) format_thread;
+      thi.user_stack = NULL;
+      thi.stacksize = 4096L;
+      thi.mode = 0;
+      thi.res1 = 0L;
+      fmt_id = <a href="/subsystems/aes/shell-library/shel-write/">shel_write</a>(SHW_THR_CREATE, 1, 0,
+                          (BYTE *) &amp;thi, param);
+      return(fmt_id);
+   }
+   else
+      return(-1);    /* thread still running */
+}
+
+WORD main( VOID )
+{
+   if ((ap_id = MT_<a href="/reference/appl_init/">appl_init</a>(global)) &lt; 0)
+      <a href="/reference/pterm/">Pterm</a>(-1);
+   else
+   {
+      (...)
+      start_format( .... );
+
+      while(...)
+         (...);
+
+      <a href="/subsystems/aes/application-library/appl-exit/">appl_exit</a>();
+      return(0);
+   }
+}
+</pre>
+<p>See also: <a href="/os-variants/magic/threads-in-magic/">Threads</a> &nbsp; <a href="/subsystems/gemdos/">About the GEMDOS</a> &nbsp; <a href="/subsystems/gemdos/process-functions/">Process functions</a> &nbsp;
+<a href="/subsystems/gemdos/signals/">Signals</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

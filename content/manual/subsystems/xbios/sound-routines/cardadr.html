@@ -1,0 +1,104 @@
+<!--
+{
+  "title": "cardadr",
+  "path": "xbios/startrac/cardadr.ui",
+  "id": "cardadr",
+  "subsystem": "XBIOS",
+  "description": "Sound card addresses",
+  "prototype": "int32_t xbios ( 500, 13 );",
+  "operation": "Sound card addresses",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/cardadr/bindings-for-cardadr/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#13"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cardadr.ui -->
+»cardadr« - Sound card addresses
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cardadr.ui -->
+500, 13
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cardadr.ui -->
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cardadr.ui -->
+Points to the start address showing where the various sound
+card addresses are stored (see also register description):
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">int32_t sample</td>
+<td> Address sample read/write
+</td></tr>
+
+<tr><td class="historical-nowrap">int32_t recstat</td>
+<td> Address recordfifo status
+</td></tr>
+
+<tr><td class="historical-nowrap">int32_t playstat</td>
+<td> Address playfifo status
+</td></tr>
+
+<tr><td class="historical-nowrap">int32_t dsp</td>
+<td> Address dsp host
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cardadr.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cardadr.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cardadr.ui -->
+<a href="/subsystems/xbios/sound-routines/cardadr/bindings-for-cardadr/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cardadr.ui -->
+<br>&nbsp;
+<pre>move.w    #13,-(sp)    ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

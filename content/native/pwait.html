@@ -1,0 +1,123 @@
+<!--
+{
+  "name": "Pwait",
+  "title": "Wait for and reap a child process",
+  "opcode": 265,
+  "prototype": "long Pwait(void);",
+  "args": [],
+  "description": [
+    "Equivalent to Pwaitpid(-1, 2, NULL).",
+    "The caller can reap direct children once. A public wait cannot consume the child claimed by synchronous managed Pexecve(0) or native 68k Pexec(0). An optional CUIS notification keeps its independent completion."
+  ],
+  "result": "A successful reap consumes one completion. Bits 31–16 are PID, bits 15–8 are the fault signal, and bits 7–0 are the normal exit code. Failed usage copyout leaves the completion available. No matching unreaped child returns EFILNF.",
+  "config": "Requires a managed user process with CONF_WITH_MULTITHREADING. This option defaults on for eligible x32, ARMv7 and 68k builds with user address spaces.",
+  "paraTos": "The POSIX backend collects eligible staged and native children. Synchronous Pexec reserves its own child. Staged waits report zero resource usage. The pTOS-hosted guest dispatcher handles this call through its guest task wait path.",
+  "sources": [
+    [
+      "ptos",
+      "bdos/mintproc.c",
+      "GEMDOS process dispatcher"
+    ],
+    [
+      "ptos",
+      "doc/mint-calls.txt",
+      "Native PROCESS wait ABI"
+    ],
+    [
+      "ptos",
+      "tests/pclone/process_wait.h",
+      "Native wait regression"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "paratos",
+      "host/posix/README.md",
+      "ParaTOS POSIX backend contract"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "test_programs/syscalls/pfork_waitpid.c",
+      "ParaTOS guest fork and wait test"
+    ]
+  ],
+  "related": [
+    "Pexec",
+    "Pfork",
+    "Pvfork",
+    "Pwaitpid"
+  ],
+  "legacy": {
+    "id": "Pwait",
+    "prototype": "int32_t Pwait ( void );",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 265,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="historical-availability">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwait.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04, and
+<a href="/os-variants/magic/">MagiC</a> as of Version 5.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-description">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwait.ui -->
+The function Pwait is equivalent to <a href="/reference/pwait3/">Pwait3</a> (2, NULL) and is
+offered for reasons of backwards compatibility.
+<br>&nbsp;
+<br>According to POSIX, the library function 'wait' should be
+implemented as <a href="/reference/pwaitpid/">Pwaitpid</a> (-1, 0, NULL). Hence Pwait should not be used
+for a POSIX-compatible library.
+<br>&nbsp;
+<br><b>Warning:</b> In <a href="/os-variants/magic/">MagiC</a> the function is implemented as
+<a href="/reference/pwaitpid/">Pwaitpid</a> (-1, 2, NULL).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-returns">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwait.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&gt;0&nbsp;&nbsp;&nbsp; :</td>
+<td> Exit status and PID of the child in the lower and upper 16 bits
+respectively of a 32-bit return code
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;0&nbsp;&nbsp;&nbsp; :</td>
+<td> No child processes have terminated.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EFILNF">EFILNF</a>:</td>
+<td> No child processes exist
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwait.ui -->
+<br>&nbsp;
+<pre>move.w    #265,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,142 @@
+<!--
+{
+  "title": "Psigintr",
+  "path": "gemdos/prozess/psigintr.ui",
+  "id": "Psigintr",
+  "subsystem": "GEMDOS",
+  "description": "Assigns a signal to a particular exception vector.",
+  "prototype": "int32_t Psigintr ( int16_t vec, int16_t sig );",
+  "operation": "Assigns a signal to a particular exception\nvector.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/process-functions/psigintr/bindings-for-psigintr/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 318,
+      "args": [
+        {
+          "width": "W",
+          "operand": "vec"
+        },
+        {
+          "width": "W",
+          "operand": "sig"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigintr.ui -->
+»Psigintr« - Assigns a signal to a particular exception
+vector.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigintr.ui -->
+318 (0x013e)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigintr.ui -->
+The function Psigintr assigns a signal to a particular
+exception vector. When the exception occurs, the kernel will send the
+signal to the process.
+<br>&nbsp;
+<br><i>vec</i> specifies the exception vector. This is the same
+value as specified for <a href="/subsystems/bios/setexc/">Setexc</a>() call. <i>sig</i> specifies the signal
+number that is supposed to be delivered when an exception assigned to
+the vector <i>vec</i> occurs. When both <i>sig</i> and <i>vec</i>
+are zero, all handlers <a href="/subsystems/xbios/sound-routines/installed/">installed</a> by your program are removed.
+<br>&nbsp;
+<br>You should install a signal-handler prior to making this call,
+otherwise your process will most probably get killed by the first
+occurrence of the interrupt assigned to vec vector.
+<br>Also notice that the function is not available on machines
+equipped with 68000 and 68010 processors.
+<br>&nbsp;
+<br>This function has been totally rewritten as of MiNT version
+1.15.1. However, the only change visible to programs is that the old
+value of <i>vec</i> is no longer returned (it had little use anyway).
+Also, since long stack frames are needed, a 68020 or newer processor
+is required.
+<br>&nbsp;
+<br>The handler set up by Psigintr gets removed when your process
+terminates.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigintr.ui -->
+Returns <a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a> on success, or a negative GEMDOS error code
+otherwise:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EBADARG">EBADARG</a>:</td>
+<td> A signal or vector number was specified outside the allowed
+range. Only autovectors ($60-$7c), traps ($80-$bc) and user defined
+interrupts ($0100-$03fc) are allowed (other interrupts already
+generate fixed signals).
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENOMEM">ENOMEM</a>:</td>
+<td> The kernel ran out of memory while trying to allocate RAM for
+internal structures needed by this call.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENXIO">ENXIO</a>:</td>
+<td> The interrupt you want to register has no service routine
+installed.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENOSYS">ENOSYS</a>:</td>
+<td> The function is not available (wrong architecture).
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigintr.ui -->
+When a 'MiNT' cookie with a version of at least 1.11 exists. As
+of MiNT version 1.15.1 this call is available only on machines
+equipped with 68020 processor or higher.
+<br>&nbsp;
+<br><span> This function has been disabled as of FreeMiNT 1.16. </span>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigintr.ui -->
+<a href="/subsystems/gemdos/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigintr.ui -->
+<a href="/subsystems/gemdos/process-functions/psigintr/bindings-for-psigintr/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/pause/">Pause</a> &nbsp; <a href="/subsystems/gemdos/process-functions/pkill/">Pkill</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigsetmask/">Psigsetmask</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a> &nbsp; <a href="/subsystems/gemdos/signals/">Signals</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psigintr.ui -->
+<br>&nbsp;
+<pre>move.w    sig,-(sp)    ; Offset 4
+move.w    vec,-(sp)    ; Offset 2
+move.w    #318,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

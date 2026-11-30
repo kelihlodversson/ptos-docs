@@ -1,0 +1,95 @@
+<!--
+{
+  "title": "Vscroll",
+  "path": "xbios/centscrn/vscroll.ui",
+  "id": "Vscroll",
+  "subsystem": "XBIOS",
+  "description": "Choose the method of scrolling",
+  "prototype": "int16_t Vscroll( int16_t ScrollMode );",
+  "operation": "Choose the method of scrolling",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/centscreen-xbios-extension/vscroll/bindings-for-vscroll/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vscroll.ui -->
+»Vscroll« - Choose the method of scrolling
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vscroll.ui -->
+77
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vscroll.ui -->
+Choose the method of scrolling.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">ScrollMode</td>
+  <td>New method to use</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>Edge scrolling (default method)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>Proportionnal scrolling</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>Focus scrolling</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vscroll.ui -->
+The old method.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vscroll.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vscroll.ui -->
+<a href="/subsystems/xbios/centscreen-xbios-extension/">CENTScreen XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vscroll.ui -->
+<a href="/subsystems/xbios/centscreen-xbios-extension/vscroll/bindings-for-vscroll/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vscroll.ui -->
+<br>&nbsp;
+<pre>move.w    #ScrollMode,-(sp) ; Offset 2
+move.w    #77,-(sp)         ; Offset 0
+trap      #14               ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp             ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

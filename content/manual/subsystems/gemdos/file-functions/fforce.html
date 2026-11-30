@@ -1,0 +1,182 @@
+<!--
+{
+  "title": "Fforce",
+  "path": "gemdos/file/fforce.ui",
+  "id": "Fforce",
+  "subsystem": "GEMDOS",
+  "description": "Redirect standard file.",
+  "prototype": "int16_t Fforce ( int16_t stdh, int16_t nonstdh );",
+  "operation": "Redirect standard file.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/fforce/bindings-for-fforce/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 70,
+      "args": [
+        {
+          "width": "W",
+          "operand": "stdh"
+        },
+        {
+          "width": "W",
+          "operand": "nonstdh"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fforce.ui -->
+»File force« - Redirect standard file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fforce.ui -->
+70
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fforce.ui -->
+The GEMDOS routine Fforce redirects a standard channel to a
+specific other channel created by the application. The following
+apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">stdh</td>
+<td> Channel to be redirected
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Keyboard (stdin, con:)
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Screen (stdout, con:)
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Serial port (stdaux:)
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> Parallel port (stdprn:)
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">nonstdh</td>
+<td> Number of the replacement channel (as above)
+
+</td></tr>
+</tbody></table></div>
+
+<br>Under MiNT further channels may be redirected:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">-1 =</td>
+<td> Refers to <a href="/subsystems/bios/">BIOS</a> handle 2, redirects BIOS output
+</td></tr>
+
+<tr><td class="historical-nowrap">-2 =</td>
+<td> Refers to BIOS handle 1, redirects BIOS output
+</td></tr>
+
+<tr><td class="historical-nowrap">-3 =</td>
+<td> Refers to BIOS handle 0, redirects BIOS output
+</td></tr>
+
+<tr><td class="historical-nowrap">-4 =</td>
+<td> GEMDOS handles -4 and -5 refer
+</td></tr>
+
+<tr><td class="historical-nowrap">-5 =</td>
+<td> to MIDI input and output respectively. Redirecting them will
+affect BIOS handle 3.
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> As of <a href="/os-variants/magic/">MagiC</a> 4, this function can be used to
+redirect device files -1,-2 and -3 (system global). The NULL device
+(-4) however may <i>not</i> be redirected.
+<br>&nbsp;
+<br>To redirect, say, screen output to a printer one can use a
+construct such as Fforce(1, <a href="/subsystems/gemdos/file-functions/fdup/">Fdup</a>(3)).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fforce.ui -->
+The function returns the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a> :</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EBADF">EBADF</a> :</td>
+<td> Incorrect handle
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fforce.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fforce.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Comment:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fforce.ui -->
+This function is used often to redirect the input or output of
+a child process. It should be used together with <a href="/subsystems/gemdos/file-functions/fdup/">Fdup</a> to restore the
+standard handle before the process terminates. You should note also
+that any file handle redirected to a standard handle (say con:) will
+be closed when the child exits and should not be closed by the parent.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fforce.ui -->
+<a href="/subsystems/gemdos/file-functions/fforce/bindings-for-fforce/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fdup/">Fdup</a> &nbsp; <a href="/os-variants/magic/the-drive-u-in-magic/the-directory-u-dev/">Directory U:\DEV</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fforce.ui -->
+<br>&nbsp;
+<pre>move.w    nonstdh,-(sp)  ; Offset 4
+move.w    stdh,-(sp)     ; Offset 2
+move.w    #70,-(sp)      ; Offset 0
+trap      #1             ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #6,sp          ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fforce.ui -->
+Fehler%=Gemdos(&H46,W:stdh%,W:nonstdh%)
+<!-- END_TOS.HYP -->
+</template>

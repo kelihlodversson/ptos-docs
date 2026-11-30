@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "read_config_word",
+  "path": "xbios/pci_bios/read_config_word.ui",
+  "id": "read_config_word",
+  "subsystem": "XBIOS",
+  "description": "»Read configuration word«",
+  "prototype": "int32_t read_config_word (int32_t handle, uint8_t reg, uint16_t\n*address);",
+  "operation": "»Read configuration word«",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/pci-bios/read-config-word/bindings-for-read-config-word/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 303,
+      "args": [
+        {
+          "width": "L",
+          "operand": "handle"
+        },
+        {
+          "width": "W",
+          "operand": "reg"
+        },
+        {
+          "width": "L",
+          "operand": "address"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_config_word.ui -->
+»Read configuration word«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_config_word.ui -->
+303
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_config_word.ui -->
+This function read data from the PCI configuration space of a
+given card.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>handle</i></td>
+<td> Device handle of the selected PCI device
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>reg</i></td>
+<td> Address of the configuration register
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>address</i></td>
+<td> Pointer to space for read data
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_config_word.ui -->
+<a href="/subsystems/xbios/pci-bios/pci-bios-error-codes/">PCI-BIOS Error codes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_config_word.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_config_word.ui -->
+<a href="/subsystems/xbios/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_config_word.ui -->
+<a href="/subsystems/xbios/pci-bios/read-config-word/bindings-for-read-config-word/">Binding</a> &nbsp; <a href="/subsystems/xbios/pci-bios/read-config-byte/">read_config_byte</a> &nbsp; <a href="/subsystems/xbios/pci-bios/fast-read-config-byte/">fast_read_config_byte</a> &nbsp;
+<a href="/subsystems/xbios/pci-bios/fast-read-config-word/">fast_read_config_word</a> &nbsp; <a href="/subsystems/xbios/pci-bios/read-config-longword/">read_config_longword</a> &nbsp;
+<a href="/subsystems/xbios/pci-bios/fast-read-config-longword/">fast_read_config_longword</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/read_config_word.ui -->
+<br>&nbsp;
+<pre>pea       address       ; Offset 8
+move.w    reg,-(sp)     ; Offset 6
+move.l    handle,-(sp)  ; Offset 2
+move.w    #303,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       12(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

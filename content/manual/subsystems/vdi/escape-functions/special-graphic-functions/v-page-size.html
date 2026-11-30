@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "v_page_size",
+  "path": "gem/vdi/escape/graphic/v_page_size.ui",
+  "id": "v_page_size",
+  "subsystem": "VDI",
+  "description": "»Set page size«",
+  "prototype": "int16_t v_page_size ( int16_t handle, int16_t page_id );",
+  "operation": "»Set page size«",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/v_page_size.ui -->
+»Set page size«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/v_page_size.ui -->
+5 (Escape 37)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/v_page_size.ui -->
+The call v_page_size enables one to set the page format for an
+output device. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">page_id</td>
+<td> <b>Desired paper format:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Default setting
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> <a href="/subsystems/vdi/vdi-fundamentals/metafile-format/#DIN_20A3">DIN A3</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> <a href="/subsystems/vdi/vdi-fundamentals/metafile-format/#DIN_20A4">DIN A4</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> <a href="/subsystems/vdi/vdi-fundamentals/metafile-format/#DIN_20A5">DIN A5</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">4 =</td>
+<td> <a href="/subsystems/vdi/vdi-fundamentals/metafile-format/#DIN_20B5">DIN B5</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">16 =</td>
+<td> Letter size
+</td></tr>
+
+<tr><td class="historical-nowrap">17 =</td>
+<td> Half size
+</td></tr>
+
+<tr><td class="historical-nowrap">18 =</td>
+<td> Legal size
+</td></tr>
+
+<tr><td class="historical-nowrap">19 =</td>
+<td> Double size
+</td></tr>
+
+<tr><td class="historical-nowrap">20 =</td>
+<td> Broadsheet size
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> If the requested size does not exist, the default
+setting will be used.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/v_page_size.ui -->
+The function returns the set paper format. For a return value
+of -1 the workstation has to be closed, as insufficient free memory is
+available.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/v_page_size.ui -->
+The function is only present of <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[4] contains a non-zero
+value.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/v_page_size.ui -->
+<a href="/subsystems/vdi/escape-functions/special-graphic-functions/">Special graphic functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/v_page_size.ui -->
+<a href="/subsystems/vdi/escape-functions/special-graphic-functions/bindings-for-v-page-size/">Binding</a> &nbsp; <a href="/subsystems/vdi/control-functions/v-opnwk/">v_opnwk</a> &nbsp; <a href="/subsystems/vdi/inquire-functions/vq-extnd/">vq_extnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

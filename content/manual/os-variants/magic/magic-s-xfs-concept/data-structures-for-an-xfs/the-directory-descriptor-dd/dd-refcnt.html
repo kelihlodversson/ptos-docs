@@ -1,0 +1,39 @@
+<!--
+{
+  "title": "dd_refcnt",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "dd_refcnt",
+  "subsystem": "tos.hyp",
+  "description": "dd_refcnt",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<p>The reference counter. dd_refcnt is used only by the kernel, has
+to be initialized to 0 by the <a href="/os-variants/magic/magic-s-xfs-concept/">XFS</a> on creation of a DD (for the
+root better to 1, see above for <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-drv-open/">xfs_drv_open</a>) and incremented by 1 at
+each handing over to the kernel (-&gt; <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-path2dd/">xfs_path2DD</a>).
+</p>
+<p>This means that on returning a new <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-directory-descriptor-dd/">DD</a> (which is thus not
+otherwise referenced by the kernel) <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-path2dd/">xfs_path2DD</a> must set the reference
+counter to 1.
+</p>
+<p>If the reference counter is non-zero, the kernel has a pointer
+to this DD and it may in no way be released by the XFS. The kernel
+decrements the reference counter by 1 each time it no longer requires
+a DD. If the counter reaches 0 during this, then <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-freedd/">xfs_freeDD</a> is
+called. The <a href="/os-variants/magic/magic-s-xfs-concept/">XFS</a> can then release the DD, or else only at a call of
+xfs_garbcoll (the garbage collection) or at <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-drv-close/">xfs_drv_close</a>.
+</p>
+<p><b>Warning:</b> The root may not be released during the
+lifetime of the mounted filesystem. The root's reference counter
+should be preset to 1 to prevent it being released with <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-freedd/">xfs_freeDD</a>.
+</p>
+<p>See also: <a href="/os-variants/magic/magic-s-xfs-concept/">MagiC's XFS-concept</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/">Data structures for an XFS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,78 @@
+<!--
+{
+  "name": "S_MMUPROBE",
+  "mode": -6,
+  "title": "Inspect a 68k MMU translation in regression builds",
+  "description": [
+    "Takes a struct mmu_probe with the virtual address and access flags, then reports translation and MMU state. The layout is defined in include/mmuprobe.h."
+  ],
+  "result": "Returns the copied byte count. Pass size −1 to query the kernel structure size without writing. The caller should check the returned count before reading a field.",
+  "config": "Test-only ABI for 68k builds with CONF_WITH_MMU_PROBE. Other targets return EINVFN.",
+  "opcode": 340,
+  "prototype": "long Ssystem(short mode, long buffer, long size);",
+  "args": [
+    [
+      "mode",
+      2,
+      "S_MMUPROBE (-6)."
+    ],
+    [
+      "buffer",
+      4,
+      "Address of the native result structure."
+    ],
+    [
+      "size",
+      4,
+      "Buffer size in bytes or −1 for a size query."
+    ]
+  ],
+  "paraTos": "This native Ssystem mode is unsupported in the POSIX and pTOS-hosted 68k guest dispatchers.",
+  "sources": [
+    [
+      "ptos",
+      "bdos/ssystem.c",
+      "Ssystem dispatch and discovery"
+    ],
+    [
+      "ptos",
+      "bdos/ssystem.h",
+      "Mode constants and structure declarations"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "host/posix/sys.c",
+      "POSIX guest Ssystem mode dispatch"
+    ],
+    [
+      "ptos",
+      "include/mmuprobe.h",
+      "MMU probe fields"
+    ],
+    [
+      "ptos",
+      "tests/mmu_state/mmu_state.c",
+      "MMU state regression"
+    ]
+  ],
+  "related": [
+    "Ssystem",
+    "S_PROCIDENT"
+  ],
+  "status": "experimental",
+  "targets": {
+    "arm": "Test-only ABI for 68k builds with CONF_WITH_MMU_PROBE. Other targets return EINVFN.",
+    "x32": "Test-only ABI for 68k builds with CONF_WITH_MMU_PROBE. Other targets return EINVFN."
+  }
+}
+-->

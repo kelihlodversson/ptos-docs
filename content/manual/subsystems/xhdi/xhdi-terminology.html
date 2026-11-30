@@ -1,0 +1,86 @@
+<!--
+{
+  "title": "XHDI terminology",
+  "index": true,
+  "id": "XHDI_20terminology",
+  "sectionOrder": 1
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<p>Definition of data types:
+</p>
+<pre>UWORD:  16-bit, unsigned
+LONG:   32-bit, signed
+ULONG:  32-bit, unsigned
+char *: 32-bit, pointer to a zero terminated string
+</pre>
+<a id="Major_20Device_20Number"></a>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">major:</td>
+<td> <b>Major Device Number</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0..7:</td>
+<td> Devices on the ACSI bus with ATARI-compatible command set
+</td></tr>
+
+<tr><td class="historical-nowrap">8..15:</td>
+<td> Devices on the SCSI bus
+</td></tr>
+
+<tr><td class="historical-nowrap">16..17:</td>
+<td> Devices connected to the primary IDE interface
+</td></tr>
+
+<tr><td class="historical-nowrap">18..19:</td>
+<td> Devices connected to a secondary IDE interface
+</td></tr>
+
+<tr><td class="historical-nowrap">20..23:</td>
+<td> Additional IDE devices
+</td></tr>
+
+<tr><td class="historical-nowrap">24..63:</td>
+<td> <a href="/conventions/protocols/olga-protocol/extensions/">Extensions</a> as defined in the pun field in the <a href="/subsystems/bios/bios-structures/pun-info/">PUN_INFO</a>
+structure
+</td></tr>
+
+<tr><td class="historical-nowrap">64:</td>
+<td> Devices on the standard floppy controller
+</td></tr>
+
+<tr><td class="historical-nowrap">65..255:</td>
+<td> <a href="/conventions/protocols/olga-protocol/extensions/">Extensions</a> outside the scope of AHDI.
+
+</td></tr>
+</tbody></table></div>
+
+<a id="Minor_20Device_20Number"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">minor:</td>
+<td> Minor Device Number (for `major' 0..15: LUN of the ACSI or SCSI
+device), maximal 255.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">key:</td>
+<td> A 16-bit key, returned by <a href="/subsystems/xhdi/xhdi-functions/xhreserve/">XHReserve</a>, or 0 if the device is not
+locked or if the key is unknown
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>Notation:
+</p>
+<p>Numerical values are, when not specified otherwise, decimal. Hex
+values (base 16) are introduced by a dollar sign (0x).
+</p>
+<p>See also: <a href="/subsystems/xhdi/#XHDI">XHDI specification</a> &nbsp; <a href="/subsystems/gemdos/">About the GEMDOS</a> &nbsp; <a href="/subsystems/bios/">About the BIOS</a> &nbsp; SCSI
+specification
+</p>
+<!-- END_TOS.HYP -->
+</template>

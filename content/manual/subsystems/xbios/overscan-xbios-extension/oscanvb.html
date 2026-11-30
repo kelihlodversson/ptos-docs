@@ -1,0 +1,129 @@
+<!--
+{
+  "title": "Oscanvb",
+  "path": "xbios/overscan/oscanvb.ui",
+  "id": "Oscanvb",
+  "subsystem": "XBIOS",
+  "description": "witch the VB edge-test routine, as well as some tests in the IKBD interrupt.",
+  "prototype": "int16_t Oscanvb( int16_t mode );",
+  "operation": "witch the VB edge-test routine, as well as some\ntests in the IKBD interrupt.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/overscan-xbios-extension/oscanvb/bindings-for-oscanvb/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 4204,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanvb.ui -->
+»Oscanvb« - witch the VB edge-test routine, as well as some
+tests in the IKBD interrupt.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanvb.ui -->
+4204 (old: 88)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanvb.ui -->
+The function permits switching off the VB edge-test routine as
+well as the test for Shift/Shift/Clear in the IKBD interrupt. The
+following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">mode</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">-1</td>
+  <td>=</td>
+  <td>Obtain status</td>
+</tr>
+<tr>
+  <td class="historical-align-right">0</td>
+  <td>=</td>
+  <td>Switch tests off</td>
+</tr>
+<tr>
+  <td class="historical-align-right">1</td>
+  <td>=</td>
+  <td>Switch tests on (default)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br>Though the tests require only some 1-2% CPU time, for
+time-critical animations and MIDI routines this could be just too
+much.
+<br>&nbsp;
+<br><b>Important:</b> Before termination of the program it is
+imperative that the tests are switched on again.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanvb.ui -->
+The function returns the current setting in each case.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanvb.ui -->
+If the <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-over/">cookie</a> 'OVER is present and since the version 1.8.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanvb.ui -->
+<a href="/subsystems/xbios/overscan-xbios-extension/">OverScan XBIOS functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanvb.ui -->
+<a href="/subsystems/xbios/overscan-xbios-extension/oscanvb/bindings-for-oscanvb/">Binding</a> &nbsp; <a href="/subsystems/xbios/overscan-xbios-extension/oscanis/">Oscanis</a> &nbsp; <a href="/subsystems/xbios/overscan-xbios-extension/oscanpatch/">Oscanpatch</a> &nbsp; <a href="/subsystems/xbios/overscan-xbios-extension/oscanphy/">Oscanphy</a> &nbsp; <a href="/subsystems/xbios/overscan-xbios-extension/oscanscr/">Oscanscr</a> &nbsp;
+<a href="/subsystems/xbios/overscan-xbios-extension/oscanswitch/">Oscanswitch</a> &nbsp; <a href="/subsystems/xbios/overscan-xbios-extension/oscantab/">Oscantab</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanvb.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)   ; Offset 2
+move.w    #4204,-(sp)  ; Offset 0
+trap      #14          ; <a href="/subsystems/xbios/">XBIOS</a> aufrufen
+addq.l    #4,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

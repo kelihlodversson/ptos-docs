@@ -1,0 +1,46 @@
+<!--
+{
+  "title": "RSXHDR",
+  "path": "gem/aes/structures/rsxhdr.ui",
+  "id": "RSXHDR",
+  "subsystem": "AES",
+  "description": "RSXHDR",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/rsxhdr.ui -->
+<pre>typedef struct
+{
+  uint16_t rsh_vrsn;     /* Version number, should be 3 for new format  */
+  uint16_t rsh_extvrsn;  /* Not used,                                   */
+                         /* initialized to 'IN' for Interface,          */
+                         /* 'RM' for ResourceMaster,                    */
+                         /* 'OR' for ORCS,                              */
+  uint32_t rsh_object;   /* Offset to <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> structures from file start */
+  uint32_t rsh_tedinfo;  /* Offset to <a href="/subsystems/aes/aes-structures/tedinfo/">TEDINFO</a> structures                */
+  uint32_t rsh_iconblk;  /* Offset to <a href="/subsystems/aes/aes-structures/iconblk/">ICONBLK</a> structures                */
+  uint32_t rsh_bitblk;   /* Offset to <a href="/subsystems/aes/aes-structures/the-bit-block-structure/#BITBLK">BITBLK</a> structures                 */
+  uint32_t rsh_frstr;    /* Offset to string pointer table              */
+  uint32_t rsh_string;   /* Offset to string data                       */
+  uint32_t rsh_imdata;   /* Offset to image data                        */
+  uint32_t rsh_frimg;    /* Offset to image pointer table               */
+  uint32_t rsh_trindex;  /* Offset to tree pointer table                */
+  uint32_t rsh_nobs;     /* Number of OBJECTs in the file               */
+  uint32_t rsh_ntree;    /* Number of object trees in the file          */
+  uint32_t rsh_nted;     /* Number of TEDINFOs in the file              */
+  uint32_t rsh_nib;      /* Number of ICONBLKs in the file              */
+  uint32_t rsh_nbb;      /* Number of BITBLKs in the file               */
+  uint32_t rsh_nstring;  /* Number of free strings in the file          */
+  uint32_t rsh_nimages;  /* Number of free images in the file           */
+  uint32_t rsh_rssize;   /* In the newer format files this value can be
+                            used as an offset to the extension array    */
+} RSXHDR;
+</pre>
+<p>See also: <a href="/subsystems/aes/resource-library/rsrc-load/">rsrc_load</a> &nbsp; <a href="/subsystems/aes/aes-structures/rshdr/">RSHDR</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

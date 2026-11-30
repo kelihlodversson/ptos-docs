@@ -1,0 +1,48 @@
+<!--
+{
+  "title": "OB_PREFER",
+  "path": "gem/aes/structures/OB_PREFER.ui",
+  "id": "OB_PREFER",
+  "subsystem": "AES",
+  "description": "OB_PREFER",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/OB_PREFER.ui -->
+<p>Extended object description
+</p>
+<pre>typedef <a href="/conventions/protocols/xfsl-interface/xfsl-tips-and-notes/xfsl-technical-programming-notes/data-types/#union">union</a>
+{
+  struct                       /* Bitmapped flags                   */
+  {
+    unsigned outlined   :1;    /* Object is <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-stati/#OUTLINED">OUTLINED</a>                */
+    unsigned shadowed   :1;    /* Object is <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-stati/#SHADOWED">SHADOWED</a>                */
+    unsigned draw_3D    :1;    /* Object is draw in 3D              */
+    unsigned rounded    :1;    /* Object has round corners          */
+    unsigned atari_3D   :1;    /* Display the object using Atari                */
+                                                                                                                 /* <a href="/subsystems/aes/">AES</a> 4 style 3D                    */
+    unsigned shadow_text:1;    /* Draw the text with a shadow                           */
+                                                                                                                         /* underneath it                     */
+    unsigned bold_shadow:1;    /* Text is bold (can be combined                 */
+                                                                                                                         /* with shadow_text)                 */
+    unsigned reserved   :9;    /* Reserved for future use           */
+    unsigned framecol   :4;    /* Color of frame                    */
+    unsigned textcol    :4;    /* Color of text                     */
+    unsigned textmode   :1;    /* 0: transparent, 1: replace        */
+    unsigned fillpattern:3;    /* Fill pattern index                */
+    unsigned interiorcol:4;    /* Color of interior                 */
+  } s;
+  uint32_t l;                  /* Longword for accessing all flags  */
+} OB_PREFER;
+</pre>
+<p><i>atari_3D</i>, <i>shadow_text</i> and <i>bold_shadow</i>
+present since Release 004.
+</p>
+<p>See also: <a href="/subsystems/aes/application-library/x-appl-flags/">x_appl_flags</a> &nbsp; <a href="/subsystems/aes/aes-structures/appflags/">APPFLAGS</a> &nbsp; <a href="/subsystems/aes/geneva-library/x-settings/">x_settings</a> &nbsp; <a href="/subsystems/aes/aes-structures/settings/">SETTINGS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

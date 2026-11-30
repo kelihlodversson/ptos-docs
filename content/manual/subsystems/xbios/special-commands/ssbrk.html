@@ -1,0 +1,90 @@
+<!--
+{
+  "title": "Ssbrk",
+  "path": "xbios/spezial/ssbrk.ui",
+  "id": "Ssbrk",
+  "subsystem": "XBIOS",
+  "description": "Reserve memory",
+  "prototype": "void *Ssbrk( int16_t count );",
+  "operation": "Reserve memory",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/special-commands/ssbrk/bindings-for-ssbrk/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 1,
+      "args": [
+        {
+          "width": "W",
+          "operand": "count"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/ssbrk.ui -->
+»set memory break point« - Reserve memory
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/ssbrk.ui -->
+1
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/ssbrk.ui -->
+The XBIOS routine Ssbrk reserves memory at the top of RAM. The
+number of bytes must be passed in <i>count.</i> This function must be
+called prior to the initialization of <a href="/subsystems/gemdos/">GEMDOS</a>, and should therefore
+<i>not</i> be used by application programs. In all the Atari ROM
+versions this function is implemented only as a dummy routine.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/ssbrk.ui -->
+The function returns the start address of the allocated memory
+segment.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/ssbrk.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/ssbrk.ui -->
+<a href="/subsystems/xbios/special-commands/">Special commands</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See Also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/ssbrk.ui -->
+<a href="/subsystems/xbios/special-commands/ssbrk/bindings-for-ssbrk/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/ssbrk.ui -->
+<br>&nbsp;
+<pre>move.w    count,-(sp)  ; Offset 2
+move.w    #1,-(sp)     ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

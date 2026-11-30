@@ -1,0 +1,97 @@
+<!--
+{
+  "title": "Fsetdta",
+  "path": "gemdos/file/fsetdta.ui",
+  "id": "Fsetdta",
+  "subsystem": "GEMDOS",
+  "description": "Set the address for the transfer region for floppy disk operations.",
+  "prototype": "void Fsetdta ( DTA *buf );",
+  "operation": "Set the address for the\ntransfer region for floppy disk operations.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/fsetdta/bindings-for-fsetdta/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 26,
+      "args": [
+        {
+          "width": "L",
+          "operand": "buf"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsetdta.ui -->
+»Set disk transfer address« - Set the address for the
+transfer region for floppy disk operations.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsetdta.ui -->
+26
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsetdta.ui -->
+The GEMDOS routine Fsetdta sets the address of the memory
+segment that will be used as the new <a href="/subsystems/gemdos/gemdos-structures/dta/">DTA</a>. The parameter <i>buf</i> is
+a pointer to this structure.
+<br>&nbsp;
+<br><b>Note:</b> At program launch the DTA will be established
+starting at offset 0x80 in the basepage.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsetdta.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsetdta.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsetdta.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsetdta.ui -->
+<a href="/subsystems/gemdos/file-functions/fsetdta/bindings-for-fsetdta/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fgetdta/">Fgetdta</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fsfirst/">Fsfirst</a> &nbsp; <a href="/subsystems/gemdos/gemdos-structures/process-descriptor-pd-resp-basepage/#BASEPAGE">BASEPAGE</a> &nbsp; <a href="/subsystems/gemdos/gemdos-structures/dta/">DTA</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsetdta.ui -->
+<br>&nbsp;
+<pre>pea       buf          ; Offset 2
+move.w    #26,-(sp)    ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsetdta.ui -->
+Fehler%=Gemdos(&H1A,L:buf%)
+<!-- END_TOS.HYP -->
+</template>

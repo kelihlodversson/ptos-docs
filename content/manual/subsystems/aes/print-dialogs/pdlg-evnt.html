@@ -1,0 +1,127 @@
+<!--
+{
+  "title": "pdlg_evnt",
+  "path": "gem/aes/pdlg_/pdlg_evnt.ui",
+  "id": "pdlg_evnt",
+  "subsystem": "AES",
+  "description": "Event processing of the print dialog.",
+  "prototype": "int16_t pdlg_evnt ( PRN_DIALOG *prn_dialog, PRN_SETTINGS\n*settings, EVNT *events, int16_t *button );",
+  "operation": "Event processing of the print\ndialog.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/print-dialogs/pdlg-evnt/bindings-for-pdlg-evnt/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_evnt.ui -->
+»Print dialog - Handle event« - Event processing of the print
+dialog.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_evnt.ui -->
+206
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_evnt.ui -->
+The call pdlg_evnt takes on the event management for a print
+dialog. The following apply:
+<br>&nbsp;
+<br><br>
+<div><a id="PDLG_CANCEL"></a><a id="PDLG_OK"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>prn_dialog</i></td>
+  <td>Pointer to management structure</td>
+</tr>
+<tr>
+  <td><i>settings</i></td>
+  <td>Printer settings</td>
+</tr>
+<tr>
+  <td><i>events</i></td>
+  <td>Pointer to <a href="/subsystems/aes/aes-structures/evnt/">EVNT</a> structure</td>
+</tr>
+<tr>
+  <td><i>button</i></td>
+  <td>Selected button (or 0)</td>
+</tr>
+
+
+<tr>
+  <td>&nbsp;</td>
+  <td>PDLG_CANCEL (1) = Cancel</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>PDLG_OK (2) &nbsp;&nbsp;&nbsp;&nbsp;= OK</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>The funcfunc evaluat and internally calls <a href="/subsystems/aes/window-dialogs/wdlg-evnt/">wdlg_evnt</a>. If the
+dialog was confirmed, then the new printer settings are returned in
+<i>settings.</i>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_evnt.ui -->
+The function returns the value 0 if one of the <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-flags/#EXIT">EXIT</a> buttons was
+clicked on, else the value 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_evnt.ui -->
+The presence of this function can be checked with <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_evnt.ui -->
+<a href="/subsystems/aes/print-dialogs/">Print dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_evnt.ui -->
+<a href="/subsystems/aes/print-dialogs/pdlg-evnt/bindings-for-pdlg-evnt/">Binding</a> &nbsp; <a href="/os-variants/magic/additional-programs-for-magic/#WDIALOG">WDIALOG</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_evnt.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/print-dialogs/pdlg-evnt/">pdlg_evnt</a> ( <a href="/subsystems/aes/aes-structures/prn-dialog/">PRN_DIALOG</a> *prn_dialog,
+                    <a href="/subsystems/aes/aes-structures/prn-settings/">PRN_SETTINGS</a> *settings,
+                    <a href="/subsystems/aes/aes-structures/evnt/">EVNT</a> *events, int16_t *button )
+{
+   addr_in[0] = prn_dialog;
+   addr_in[1] = settings;
+   addr_in[2] = events;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (206);
+
+   *button = int_out[1];
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

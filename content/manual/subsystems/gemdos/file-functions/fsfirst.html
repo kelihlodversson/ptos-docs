@@ -1,0 +1,206 @@
+<!--
+{
+  "title": "Fsfirst",
+  "path": "gemdos/file/fsfirst.ui",
+  "id": "Fsfirst",
+  "subsystem": "GEMDOS",
+  "description": "Search for first file entry.",
+  "prototype": "int32_t Fsfirst ( const int8_t *filename, int16_t attr );",
+  "operation": "Search for first file entry.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/fsfirst/bindings-for-fsfirst/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 78,
+      "args": [
+        {
+          "width": "L",
+          "operand": "filename"
+        },
+        {
+          "width": "W",
+          "operand": "attr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsfirst.ui -->
+»search first file« - Search for first file entry.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsfirst.ui -->
+78
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsfirst.ui -->
+The GEMDOS routine Fsfirst can obtain information about the
+first occurrence of a file or subdirectory. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">filename</td>
+<td> Pointer to the filename or subdirectory
+</td></tr>
+
+<tr><td class="historical-nowrap">attr</td>
+<td> Attributes that should be matched by the file searched for
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0:</td>
+<td> Include read-only files
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-1:</td>
+<td> Include hidden files
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-2:</td>
+<td> Include system files
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-3:</td>
+<td> Include volume labels
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-4:</td>
+<td> Include subdirectories
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-5:</td>
+<td> Include files with archive-bit set
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br>The filename or path may also contain the jokers '*' and '?'.
+When the function terminates, the directory entry will fill the disk
+transfer area (<a href="/subsystems/gemdos/gemdos-structures/dta/">DTA</a>), whose location can be obtained or set with
+<a href="/subsystems/gemdos/file-functions/fgetdta/">Fgetdta</a> and <a href="/subsystems/gemdos/file-functions/fsetdta/">Fsetdta</a> respectively. The required information can then be
+obtained from the DTA structure.
+<br>&nbsp;
+<br>The DTA must be initialised with Fsfirst!
+<br>&nbsp;
+<br><b>Note:</b> If the program runs in the <a href="/subsystems/gemdos/process-functions/pdomain/#MiNT-domain">MiNT-domain</a>, Fsfirst
+will return lower case filenames. As <a href="/subsystems/gemdos/support-for-alternative-file-systems/#File-systems">file-systems</a> exist that are case
+sensitive, you should avoid making such conversions manually. However,
+if you absolutely need upper case filenames you should use <a href="/subsystems/gemdos/process-functions/pdomain/">Pdomain</a> to
+make your program run in the <a href="/subsystems/gemdos/process-functions/pdomain/#TOS-domain">TOS-domain</a>.
+<br>&nbsp;
+<br><b>Notes about MagiC:</b> If bit 3 of <i>attr</i> is set, then the kernel
+will call the <a href="/os-variants/magic/magic-s-xfs-concept/">XFS</a> function <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-rlabel/">xfs_rlabel</a>. The calling user program can
+unfortunately no longer get the date and time of the disk name under
+MagiC with this. The kernel sets all fields to 0 and the function
+<a href="/subsystems/gemdos/file-functions/fsnext/">Fsnext</a> may not be executed. As of MagiC 3, the function <a href="/subsystems/gemdos/directory-functions/dreadlabel/">Dreadlabel</a> is
+used instead, which also manages long filenames.
+<br>&nbsp;
+<br>If bit 3 of <i>attr</i> is not set, a search for files is made
+as in TOS. If a file is a symbolic link, the DOS kernel calls the
+function <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a> to follow the link. The values returned by <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a> are
+then copied to the DTA.
+<br>&nbsp;
+<br><b>Warning:</b> MagiC is not always able to evaluate correctly
+relative symbolic links during Fsfirst/Fsnext. There are three ways to
+overcome this:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">(a)</td>
+<td> Best: use <a href="/subsystems/gemdos/directory-functions/dxreaddir/">Dxreaddir</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">(b)</td>
+<td> Use only absolute symbolic links
+</td></tr>
+
+<tr><td class="historical-nowrap">(c)</td>
+<td> Alays make the search directory the current one
+
+</td></tr>
+</tbody></table></div>
+
+<br>Though MiNT handles this case correctly, it is at a huge cost.
+The Fsfirst/next concept is basically obsolete, ineffective and
+unsafe, and should be avoided both in MiNT as well as in MagiC.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsfirst.ui -->
+The function returns the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a> :</td>
+<td> No error has occurred
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EFILNF">EFILNF</a> :</td>
+<td> File not found
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENMFIL">ENMFIL</a> :</td>
+<td> No more files
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsfirst.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsfirst.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsfirst.ui -->
+<a href="/subsystems/gemdos/file-functions/fsfirst/bindings-for-fsfirst/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fgetdta/">Fgetdta</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fsetdta/">Fsetdta</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fsnext/">Fsnext</a> &nbsp; <a href="/subsystems/gemdos/gemdos-structures/dta/">DTA</a> &nbsp; <a href="/subsystems/gemdos/gemdos-structures/dta/">Recursive search</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/">XFS-concept</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsfirst.ui -->
+<br>&nbsp;
+<pre>move.w    attr,-(sp)   ; Offset 6
+pea       filename     ; Offset 2
+move.w    #78,-(sp)    ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsfirst.ui -->
+Fehler%=Gemdos(&H4E,L:filename%,W:attr%)
+<!-- END_TOS.HYP -->
+</template>

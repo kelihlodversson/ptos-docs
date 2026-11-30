@@ -2,17 +2,16 @@
 import RegisterMap from './RegisterMap.astro';
 import RaxSelector from './RaxSelector.astro';
 import { sourceLink } from '../data/catalog';
-import type { HistoricalPage } from '../data/historical';
+import type { ManualPage } from '../data/manual-articles';
 import { historicalBinding } from '../data/historical-bindings';
 
-interface Props { page: HistoricalPage; cpu: 'arm' | 'x32' }
+interface Props { page: ManualPage; cpu: 'arm' | 'x32' }
 const { page, cpu } = Astro.props;
 const english = page.language === 'en';
-const cpuName = cpu === 'arm' ? 'ARM' : 'x32';
-const binding = page.native ? null : historicalBinding(page, cpu);
-const sources = binding ? [...new Set([binding.source, binding.extraSource].filter(path => path !== undefined))] : [];
+const binding = historicalBinding(page, cpu);
+const sources = [...new Set([binding.source, binding.extraSource].filter(path => path !== undefined))];
 ---
-{binding ? <>
+<>
   <p class:list={['binding-scope', { 'prm-unsupported': binding.status === 'unsupported' }]}>
     <strong>{english
       ? { implemented: 'Implemented', experimental: 'Experimental', unsupported: 'Unavailable', planned: 'Planned', unverified: 'Unverified' }[binding.status]
@@ -24,6 +23,4 @@ const sources = binding ? [...new Set([binding.source, binding.extraSource].filt
   <p class="revision-note">{english ? 'pTOS source' : 'pTOS-Quellcode'} · {sources.map((path, index) => <>
     {index > 0 && ' · '}<a href={sourceLink(['ptos', path, path]).href}><code>{path}</code></a>
   </>)}{binding.sdkSource && <> · <a href={sourceLink(['libcmini', binding.sdkSource, 'libcmini']).href}>libcmini</a></>}</p>
-</> : <p><a href={page.native + '#calling-convention'}>
-  {english ? `See the pTOS ${cpuName} calling convention.` : `${cpuName}-Aufrufkonvention für pTOS`}
-</a></p>}
+</>

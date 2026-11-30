@@ -1,0 +1,147 @@
+<!--
+{
+  "title": "prop_gui_get",
+  "path": "gem/aes/prop_/prop_gui_get.ui",
+  "id": "prop_gui_get",
+  "subsystem": "AES",
+  "description": "Gets the value of a GUI option.",
+  "prototype": "int16_t prop_gui_get ( int16_t option );",
+  "operation": "Gets the value of a GUI option.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/property-library/prop-gui-get/bindings-for-prop-gui-get/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_gui_get.ui -->
+»GUI options get« - Gets the value of a GUI option.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_gui_get.ui -->
+1013
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_gui_get.ui -->
+The call prop_gui_get returns the value of the given option, or
+zero if the option is out of range. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">option</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Count of available options (currently returns 5; valid values
+are 0-4).
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> 3D objects have square corners (0); otherwise rounded corners.
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> Window frames follow <a href="/os-variants/tos-list/gem-versions/#GEM-Version_202.x">GEM/2</a> style (0); otherwise GEM/5
+style.
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> GEM emulation mode:
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>-</td>
+  <td><a href="/os-variants/tos-list/gem-versions/#GEM-Version_201.x">GEM/1</a></td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>-</td>
+  <td>Atari GEM</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>-</td>
+  <td>FreeGEM</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">4</td>
+<td> Menu flags:
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Bit 0</td>
+  <td>-</td>
+  <td>"Name of Desk" menu is the current program name (0) or "Desk" (1)</td>
+</tr>
+<tr>
+  <td>Bit 1</td>
+  <td>-</td>
+  <td>"Desk" menu is on the right (0) or on the left (1)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_gui_get.ui -->
+Value of the requested option, or 0 if option is out of range.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_gui_get.ui -->
+This call is a compile-time option in recent FreeGEM versions.
+To check for this feature, use <a href="/reference/appl_init/">appl_init</a>(xbuf) and check that bit 5 of
+xbuf.abilities is set (<a href="/subsystems/aes/aes-structures/x-buf-v2/#ABLE_PROP2">ABLE_PROP2</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_gui_get.ui -->
+<a href="/subsystems/aes/property-library/">Property library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_gui_get.ui -->
+<a href="/subsystems/aes/property-library/prop-gui-get/bindings-for-prop-gui-get/">Binding</a> &nbsp; <a href="/subsystems/aes/property-library/prop-gui-set/">prop_gui_set</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_gui_get.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/property-library/prop-gui-get/">prop_gui_get</a> ( int16_t option )
+{
+   int_in[0]  = option;
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(1013) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,35 @@
+<!--
+{
+  "title": "What does the viewer do?",
+  "path": "protokol/view.u",
+  "id": "What_20does_20the_20viewer_20do_3F",
+  "subsystem": "tos.hyp",
+  "description": "What does the viewer do?",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 3
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/view.u -->
+<p>When the viewer is started, it should check the command line for
+a list of filenames to view. To be consistent with the direction that
+the Atari is moving, the viewer should support the ARGV argument-
+passing scheme developed by Atari.
+</p>
+<p>The viewer should support the <a href="/conventions/protocols/xacc/">XAcc</a> protocol, and answer <a href="/conventions/protocols/xacc/">XAcc</a>
+protocol messages.
+</p>
+<p>The viewer should use the [Alternate] + [X] key combination to
+send data using the <a href="/conventions/protocols/xacc/">XAcc</a> protocol messages.
+</p>
+<p>If the viewer receives the <a href="/conventions/protocols/av-protocol/va-functions/va-start/">VA_START</a> message, it should determine
+the type of the file and whether or not the type is supported by
+itself. The viewer does not have to send a reply to this message. If a
+reply is needed, the application should send the message to the viewer
+using the <a href="/conventions/protocols/view-protocol/the-view-protocol-messages/#VIEW_FILE">VIEW_FILE</a> message.
+</p>
+<!-- END_TOS.HYP -->
+</template>

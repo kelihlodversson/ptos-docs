@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "OLGA_ACTIVATE",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA_ACTIVATE",
+  "subsystem": "tos.hyp",
+  "description": "OLGA_ACTIVATE",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 1
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<p>Sometime before drawing, ideally before embedding the first
+object, and outside (!) a <a href="/subsystems/aes/window-library/wind-update/">wind_update</a> blocking, the <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/id4-client/">ID4-Client</a> should
+send the Manager the following message. If the Client, before the next
+<a href="/subsystems/aes/window-library/wind-update/">wind_update</a>, does not enter its event loop, it must perform an
+event_timer of at least 1000ms after it.
+</p>
+<p>The Client sends to the Manager:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>WORD 0</td>
+  <td>Message number (0x124a)</td>
+</tr>
+<tr>
+  <td>WORD 1</td>
+  <td>AES ID of own program (apID)</td>
+</tr>
+<tr>
+  <td>WORD 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 3+4</td>
+  <td>Pointer to 4-character <a href="/conventions/protocols/olga-protocol/extensions/">extensions</a> (e.g.</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>'.GEM.CWG'); if necessary shorten or fill</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>with Nullbytes (!)</td>
+</tr>
+<tr>
+  <td>WORD 5</td>
+  <td>Number of extensions (&gt;=1)</td>
+</tr>
+<tr>
+  <td>WORD 6</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 7</td>
+  <td>0</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>In this message all different extensions of all embedded objects
+should be passed so the Manager can then start a suitable Server. As
+confirmation the Manager sends the following message:
+</p>
+<a id="OLGA_ACK"></a>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>WORD 0</td>
+  <td>Message number (0x1239)</td>
+</tr>
+<tr>
+  <td>WORD 1</td>
+  <td>Manager identifier (manID)</td>
+</tr>
+<tr>
+  <td>WORD 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 3</td>
+  <td>Same value as in the received OLGA_ACTIVATE</td>
+</tr>
+<tr>
+  <td>WORD 4</td>
+  <td>Same value as in the received OLGA_ACTIVATE</td>
+</tr>
+<tr>
+  <td>WORD 5</td>
+  <td>Same value as in the received OLGA_ACTIVATE</td>
+</tr>
+<tr>
+  <td>WORD 6</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 7</td>
+  <td>OLGA_ACTIVATE</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>This function was added to OLGA in Rev 1.2 (1996-11-20).
+</p>
+<p>See also: <a href="/conventions/protocols/olga-protocol/">OLGA protocol</a> &nbsp; <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-getobjects/">OLGA_GETOBJECTS</a> &nbsp; <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/">OLGA_EMBED</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

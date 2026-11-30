@@ -1,0 +1,87 @@
+<!--
+{
+  "title": "new_client",
+  "path": "xaaes/function/new_client.ui",
+  "id": "new_client",
+  "subsystem": "tos.hyp",
+  "description": "Registers a new AES client.",
+  "prototype": "void new_client ( void );",
+  "operation": "Registers a new AES client.",
+  "function": true,
+  "bindings": {
+    "href": "/os-variants/xaaes/xaaes-deprecated-functions/new-client/bindings-for-new-client/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/new_client.ui -->
+»New client« - Registers a new AES client.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/new_client.ui -->
+251
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/new_client.ui -->
+The call new_client opens the client's communication pipe in
+response to a XA_NEW_CLIENT message. Applications should NEVER send this
+message to the XaAES kernel, it is used internally to pass crucial
+information from the client pid trap handler to the XaAES kernel.
+<br>&nbsp;
+<br>The XA_NEW_CLIENT message is only sent from XaAES itself through
+/pipe/XaAES.cmd when a client calls <a href="/reference/appl_init/">appl_init</a>. This triggers the
+creation of a bi-directional command/reply pipe (/pipe/XaClnt.pid,
+where pid is the process ID) that allows internal communication
+between the client and the AES server.
+<br>&nbsp;
+<br><b>Note:</b> This function is deprecated. XaAES doesn't rely
+anymore on pipes to exchange AES messages.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/new_client.ui -->
+The function does not return a value.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/new_client.ui -->
+Up to XaAES v0.963.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/new_client.ui -->
+<a href="/os-variants/xaaes/xaaes-deprecated-functions/">XaAES functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/new_client.ui -->
+<a href="/os-variants/xaaes/xaaes-deprecated-functions/new-client/bindings-for-new-client/">Binding</a> &nbsp; <a href="/os-variants/xaaes/xaaes-deprecated-functions/appl-pipe/">appl_pipe</a> &nbsp; <a href="/os-variants/xaaes/xaaes-deprecated-functions/client-exit/">client_exit</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xaaes/function/new_client.ui -->
+<br>&nbsp;
+<pre>void <a href="/os-variants/xaaes/xaaes-deprecated-functions/new-client/">new_client</a> (void)
+{
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(251);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

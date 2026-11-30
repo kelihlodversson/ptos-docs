@@ -13,24 +13,21 @@ import { catalog, paratosSourceTree, ptosSourceTree } from '../data/catalog';
 import { nativeCalls, nativePath } from '../data/native-calls';
 import type { NativeCall } from '../data/native-calls';
 import { manualBreadcrumbs, nativeSection } from '../data/manual-structure';
-import { pages } from '../data/historical';
-import historicalMerges from '../data/historical-merges.json';
 import { ssystemModePath } from '../data/ssystem-modes';
 
 interface Props { call: NativeCall }
 const { call } = Astro.props;
+const { parts, legacy } = call;
 const params: [string, string][] = call.params ?? call.args.map(([name, , info]) => [name, info]);
 const relatedPath = (name: string) => nativeCalls.some(entry => entry.name === name && entry.embeddedInSsystem)
   ? ssystemModePath(name)
   : catalog.find(entry => entry.name === name)?.href ?? nativePath(name);
-const historical = call.historical ? pages('en').find(page => page.href === call.historical) : undefined;
-const merged = Object.values(historicalMerges).includes(nativePath(call.name)) ? historical : undefined;
-const historicalFact = (label: string) => historical?.facts.find(fact => fact.label === label)?.value;
-const historicalAvailability = historicalFact('Availability:');
+const { assembly, gfa, 'historical-availability': historicalAvailability,
+  'historical-description': legacyDescription, 'historical-returns': legacyReturns } = parts;
 ---
 <Layout title={call.name} description={call.title} running="GEMDOS"
   breadcrumbs={manualBreadcrumbs('gemdos', nativeSection(call.name))}>
-  <article id={merged?.id}>
+  <article id={legacy?.id}>
     <Masthead name={call.name} title={call.title} subsystem="GEMDOS" />
     <section aria-labelledby="prm-prototype-heading">
       <h2 id="prm-prototype-heading" class="prm-section-heading">C Prototype</h2>
@@ -70,15 +67,15 @@ const historicalAvailability = historicalFact('Availability:');
     </dl>
     <TargetPanels>
       <NativeTarget slot="68k" {call} cpu="68k">
-        {merged?.bindings?.assembly && <section class="historical-entry" aria-labelledby="historical-assembly">
+        {assembly && <section class="historical-entry" aria-labelledby="historical-assembly">
           <h3 id="historical-assembly" class="prm-section-heading">Historical 68k binding</h3>
-          <div set:html={formatHistoricalTables(merged.bindings.assembly)} />
+          <div set:html={formatHistoricalTables(assembly)} />
         </section>}
       </NativeTarget>
       <NativeTarget slot="arm" {call} cpu="arm" />
       <NativeTarget slot="x32" {call} cpu="x32" />
-      <GfaBinding slot="gfa" symbol={call.name} subsystem="GEMDOS" code={merged?.bindings?.gfa}
-        raw={merged?.bindings?.raw ?? (call.status !== 'experimental' && !call.targets?.['68k'] ? {
+      <GfaBinding slot="gfa" symbol={call.name} subsystem="GEMDOS" code={gfa}
+        raw={legacy?.raw ?? (call.status !== 'experimental' && !call.targets?.['68k'] ? {
           routine: 'GEMDOS', opcode: call.opcode,
           args: call.args.map(([operand, bytes], index) => ({
             width: bytes === 2 ? 'W' : 'L',
@@ -87,12 +84,12 @@ const historicalAvailability = historicalFact('Availability:');
         } : undefined)}
         discardResult={/^void\s/.test(call.prototype)} />
     </TargetPanels>
-    {merged && <section class="historical-entry" aria-labelledby="historical-mint">
-      <h2 id="historical-mint" class="prm-section-heading ruled">Historical MiNT reference</h2>
-      <p>Historical C declaration <code>{merged.prototype}</code></p>
-      <div set:html={formatHistoricalTables(historicalFact('Description:'))} />
+    {legacyDescription && <section class="historical-entry" aria-labelledby="historical-mint">
+      <h2 id="historical-mint" class="prm-section-heading ruled">{legacy?.heading ?? 'Historical reference'}</h2>
+      {legacy?.prototype && <p>Historical C declaration <code>{legacy.prototype}</code></p>}
+      <div set:html={formatHistoricalTables(legacyDescription)} />
       <h3 class="prm-section-heading">Historical return values</h3>
-      <div set:html={formatHistoricalTables(historicalFact('Return value:'))} />
+      <div set:html={formatHistoricalTables(legacyReturns)} />
     </section>}
     <section aria-labelledby="related-heading">
       <h2 id="related-heading" class="prm-section-heading ruled">See Also</h2>

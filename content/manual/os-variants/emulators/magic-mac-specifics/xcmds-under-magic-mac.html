@@ -1,0 +1,53 @@
+<!--
+{
+  "title": "XCMDs under MagiC Mac",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "XCMDs_20under_20MagiC_20Mac",
+  "subsystem": "tos.hyp",
+  "description": "XCMDs under MagiC Mac",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>XCMDs are small external code modules for <i>Macintosh</i>
+applications. As a rule these can be created fairly easily with the
+development tools under MacOS (e.g. with Metrowerks'
+<i>CodeWarrior</i> or Symantec C). As of version 1.2.2 MagiC Mac
+also permits the simple use of such code modules by programs that run
+under <a href="/os-variants/magic/">MagiC</a>. This greatly simplifies the development of programs or
+drivers that want to use the Macintosh functions, as these portions
+can then be created with a Macintosh compiler, rather than having to
+recreate the interfaces laboriously under an Atari development system.
+</p>
+<p>An example of such a XCMD can be found in the <i>'Demo
+XCMD'</i> folder of the original MagiC Mac documentation. The created
+module can then just be placed in the <i>MagiC Mac XCMDs</i> folder.
+This folder must lie in the same directory as the MagiC Mac
+application. At the launch of MagiC Mac this folder is searched
+through for files with the filetype 'xCmd' and the XCMD resources
+contained in it loaded and executed. These XCMDs can then register
+themselves with MagiC Mac and so become available for MagiC
+programs.
+</p>
+<p><b>An application is shown by the Pure-C program in the
+'MGMC_API' folder of the original MagiC Mac documentation</b>. This
+shows how easily an <a href="/subsystems/xbios/sound-routines/installed/">installed</a> XCMD can be opened and called. The
+functions offered here by the cookie (xcmdMgrPtr) go automatically
+into the supervisor-mode if required and switch to the Mac environment
+(with <a href="/os-variants/emulators/magic-mac-specifics/the-magic-mac-cookie/callmaccontext/">callMacContext</a>), and also control parameter passing. The call of
+the XCMD functions in this way is therefore permitted only when the
+Atari-mode is active and if the call is not made from an interrupt.
+</p>
+<p>If the XCMD functions are to be called from interrupts or in
+Mac-mode, one can use 'xcmdMgrPtr-&gt;getAdr' to get the entry address
+of the XCMD dispatcher and then jump to it directly.
+</p>
+<p>Further information for XCMDs can be found in the source text
+'Demo XCMD.c' of the original MagiC Mac documentation.
+</p>
+<!-- END_TOS.HYP -->
+</template>

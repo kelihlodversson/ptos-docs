@@ -1,0 +1,219 @@
+<!--
+{
+  "title": "Fattrib",
+  "path": "gemdos/file/fattrib.ui",
+  "id": "Fattrib",
+  "subsystem": "GEMDOS",
+  "description": "Read or modify file attributes.",
+  "prototype": "int16_t Fattrib ( const int8_t *filename, int16_t wflag,\nint16_t attrib );",
+  "operation": "Read or modify file attributes.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/fattrib/bindings-for-fattrib/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 67,
+      "args": [
+        {
+          "width": "L",
+          "operand": "filename"
+        },
+        {
+          "width": "W",
+          "operand": "wflag"
+        },
+        {
+          "width": "W",
+          "operand": "attrib"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+»File attributes« - Read or modify file attributes.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+67
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+The GEMDOS routine Fattrib reads or sets the attributes of a
+GEMDOS file.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">filename</td>
+<td> Filename of the relevant file
+</td></tr>
+
+<tr><td class="historical-nowrap">wflag</td>
+<td>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Read attributes
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Set attributes
+
+</td></tr>
+</tbody></table></div>
+
+<a id="File_20attributes_20of_20TOS"></a>
+<a id="Attributes_20of_20a_20file"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">attrib</td>
+<td> <b>File attribute flags:</b> (ignored if <i>wflag</i> = 0)
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit 0:</td>
+<td> File is write-protected
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 1:</td>
+<td> File is hidden
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 2:</td>
+<td> System file
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 3:</td>
+<td> Volume label (diskette name)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 4:</td>
+<td> Directory
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 5:</td>
+<td> Archive bit
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> Whether Fattrib can be used with folders depends
+on the <a href="/subsystems/gemdos/">GEMDOS</a> version:
+<br>&nbsp;
+<ul>
+<li> <a href="/os-variants/tos-list/">TOS</a> 1.x to 3.x and EmuTOS search the directory entry with the
+attribute mask Read-only|Hidden|System|Archive. A folder that has none
+of these bits set is not found and <a href="/subsystems/gemdos/gemdos-error-messages/#EFILNF">EFILNF</a> is returned. A folder with
+at least one of these bits set is found and its attributes can be
+read. <a href="/os-variants/tos-list/">TOS</a> 1.04 to 3.x and EmuTOS accept only bits 0, 1, 2 and 5 in
+<i>attrib</i> and return <a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a> otherwise, so setting the attributes
+of such a folder clears the Directory bit and turns the folder into a
+file. <a href="/os-variants/tos-list/">TOS</a> 1.00 and 1.02 write <i>attrib</i> without any check.
+</li>
+<li> <a href="/os-variants/tos-list/">TOS</a> 4.x finds files and folders. Bit 4 cannot be changed, and
+bit 3 cannot be set for a folder (<a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a>).
+</li>
+<li> <a href="/os-variants/magic/">MagiC</a> finds files and folders. The attributes of a folder can
+only be read; setting them, or setting bits other than 0, 1, 2 and 5,
+returns <a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a>.
+</li>
+<li> MiNT finds files and folders. Only bits 0, 1, 2, 4 and 5 may be
+set, bit 4 cannot be changed, volume labels cannot be modified, and
+only the owner or the super-user may set attributes; otherwise <a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a>
+is returned.
+</li>
+</ul>
+
+<br><a href="/subsystems/gemdos/file-functions/fsfirst/">Fsfirst</a> with bit 4 set in the attribute mask returns the
+attributes of a folder in all <a href="/subsystems/gemdos/">GEMDOS</a> versions.
+<br>&nbsp;
+<br>If possible, programs should make use of the <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a> and <a href="/subsystems/gemdos/file-functions/fchmod/">Fchmod</a>
+routines, as these are more efficient than Fattrib.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+The function returns the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a> :</td>
+<td> Access denied.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EFILNF">EFILNF</a> :</td>
+<td> File not found.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EPTHNF">EPTHNF</a> :</td>
+<td> Directory not found (<a href="/os-variants/tos-list/">TOS</a> 1.04 to 3.x return <a href="/subsystems/gemdos/gemdos-error-messages/#EFILNF">EFILNF</a> in this
+case).
+</td></tr>
+
+<tr><td class="historical-nowrap">Otherwise:</td>
+<td> The current file attributes (<i>wflag</i> = 0) or the new file
+attributes (<i>wflag</i> = 1). MiNT returns <a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a> if the attributes
+were set.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+<a href="/subsystems/gemdos/file-functions/fattrib/bindings-for-fattrib/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+<br>&nbsp;
+<pre>move.w    attrib,-(sp) ; Offset 8
+move.w    wflag,-(sp)  ; Offset 6
+pea       filename     ; Offset 2
+move.w    #67,-(sp)    ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+lea       $A(sp),sp    ; correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fattrib.ui -->
+Fehler%=Gemdos(&H43,L:filename%,W:wflag%,W:attrib%)
+<!-- END_TOS.HYP -->
+</template>

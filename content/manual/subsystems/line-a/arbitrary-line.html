@@ -1,0 +1,184 @@
+<!--
+{
+  "title": "Arbitrary line",
+  "path": "linea/line.ui",
+  "id": "Arbitrary_20line",
+  "subsystem": "tos.hyp",
+  "description": "»Arbitrary line«",
+  "prototype": "See 'Bindings for draw_line'",
+  "operation": "»Arbitrary line«",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/line-a/arbitrary-line/bindings-for-draw-line/"
+  },
+  "sectionOrder": 7
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/line.ui -->
+»Arbitrary line«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Line-A number:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/line.ui -->
+$A003
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/line.ui -->
+This Line-A function draws a straight line from top left to
+bottom right. The following Line-A variables are used:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Variable</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">x1</td>
+<td> X-coordinate of the first end-point
+</td></tr>
+
+<tr><td class="historical-nowrap">y1</td>
+<td> Y-coordinate of the first end-point
+</td></tr>
+
+<tr><td class="historical-nowrap">x2</td>
+<td> X-coordinate of the second end-point
+</td></tr>
+
+<tr><td class="historical-nowrap">y2</td>
+<td> Y-coordinate of the second end-point
+</td></tr>
+
+<tr><td class="historical-nowrap">fg_bp_1</td>
+<td> Bit value of the first plane for the colour that should be used
+for filling
+</td></tr>
+
+<tr><td class="historical-nowrap">fg_bp_2</td>
+<td> Bit value of the second plane (only low or medium resolution)
+</td></tr>
+
+<tr><td class="historical-nowrap">fg_bp_3</td>
+<td> Bit value of the third plane (only low resolution)
+</td></tr>
+
+<tr><td class="historical-nowrap">fg_bp_4</td>
+<td> Bit value of the fourth plane (only low resolution)
+</td></tr>
+
+<tr><td class="historical-nowrap">ln_mask</td>
+<td> Bit pattern for the line type; the bit pattern is to be
+interpreted as a dot pattern
+</td></tr>
+
+<tr><td class="historical-nowrap">wrt_mode</td>
+<td> Writing mode; the following modes are possible:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">REPLACE 0</td>
+<td> Replace
+</td></tr>
+
+<tr><td class="historical-nowrap">TRANS 1</td>
+<td> Transparent (OR)
+</td></tr>
+
+<tr><td class="historical-nowrap">XOR 2</td>
+<td> Inverse (XOR)
+</td></tr>
+
+<tr><td class="historical-nowrap">INVERS 3</td>
+<td> Inverse Transparent (XOR with not(LN_MASK))
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">lstlin</td>
+<td> Is the last pixel of the line to be drawn (1) or not (0)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> Independent of the order of the coordinates, the
+line is drawn always from top left to bottom right.
+<br>&nbsp;
+<br>For a horizontal line there is a faster function $A004
+<a href="/subsystems/line-a/horizontal-line/">Horizontal line</a> available.
+<br>&nbsp;
+<br>The bindings of TC passes the line mask, <a href="/subsystems/vdi/attribute-functions/superior-attributes/vswr-mode/#Write_20mode">writing mode</a> and colour not
+to the draw_line function, but uses separate functions set_fg_bp,
+set_ln_mask and set_wrt_mode for setting the parameters in the Line-A
+parameter block.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/line.ui -->
+The function does not return a result. The field ln_mask of the
+Line-A parameter block is shifted by the output algorithm.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/line.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/line.ui -->
+<a href="/subsystems/line-a/arbitrary-line/bindings-for-draw-line/">Binding</a> &nbsp; <a href="/subsystems/line-a/linea/">LINEA</a> &nbsp; <a href="/subsystems/line-a/horizontal-line/">Horizontal line</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 linea/line.ui -->
+<br>&nbsp;
+<pre>; Save registers
+movem.l   D0-D2/A0-A2,-(A7)
+; Pointer parameter block <a href="/subsystems/line-a/linea/">LINEA</a>
+move.l    pParamblk,A0
+; First X-coordinate in <a href="/subsystems/line-a/linea/">LINEA</a>.x1
+move.w    x1,(38,A0)
+; First Y-coordinate in <a href="/subsystems/line-a/linea/">LINEA</a>.y1
+move.w    y1,(40,A0)
+; Second X-coordinate in <a href="/subsystems/line-a/linea/">LINEA</a>.x2
+move.w    x2,(42,A0)
+; Second Y-coordinate in <a href="/subsystems/line-a/linea/">LINEA</a>.y2
+move.w    y2,(44,A0)
+; Bit for first plane in <a href="/subsystems/line-a/linea/">LINEA</a>.fg_bp_1
+move.w    colbit0,(24,A0)
+; Bit for first plane in <a href="/subsystems/line-a/linea/">LINEA</a>.fg_bp_2
+move.w    colbit1,(26,A0)
+; Bit for first plane in <a href="/subsystems/line-a/linea/">LINEA</a>.fg_bp_3
+move.w    colbit2,(28,A0)
+; Bit for first plane in <a href="/subsystems/line-a/linea/">LINEA</a>.fg_bp_4
+move.w    colbit3,(30,A0)
+; Line style in <a href="/subsystems/line-a/linea/">LINEA</a>.ln_mask
+move.w    lnmask,(34,A0)
+; Writing mode in <a href="/subsystems/line-a/linea/">LINEA</a>.wrt_mode
+move.w    wmode,(36,A0)
+; Line style in <a href="/subsystems/line-a/linea/">LINEA</a>.lstlin
+move.w    lstlin,(32,A0)
+; <a href="/subsystems/line-a/">Line-A</a> opcode
+dc.w      $A003
+; Restore registers
+movem.l   (A7)+,D0-D2/A0-A2
+</pre>
+<!-- END_TOS.HYP -->
+</template>

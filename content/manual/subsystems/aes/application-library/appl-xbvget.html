@@ -1,0 +1,107 @@
+<!--
+{
+  "title": "appl_xbvget",
+  "path": "gem/aes/appl_/appl_xbvget.ui",
+  "id": "appl_xbvget",
+  "subsystem": "AES",
+  "description": "Get the available logical drives for the file-selector.",
+  "prototype": "int16_t appl_xbvget ( uint32_t *bvdisk, uint32_t *bvhard );",
+  "operation": "Get the available\nlogical drives for the file-selector.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/application-library/appl-xbvget/bindings-for-appl-xbvget/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_xbvget.ui -->
+»Extended application bit-vector get« - Get the available
+logical drives for the file-selector.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_xbvget.ui -->
+18
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_xbvget.ui -->
+The call appl_xbvget gets GEM the list of logical drives
+that are present; it's needed, amongst others, for the file-selector,
+and this extended version allows drives beyond P:. The following
+apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">bvdisk</td>
+<td> Bit-vector of floppy drives present (bit 31 = Drive A: etc).
+</td></tr>
+
+<tr><td class="historical-nowrap">bvhard</td>
+<td> Bit-vector of hard drives present (bit 31 = Drive A: etc).
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_xbvget.ui -->
+The return value is always 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_xbvget.ui -->
+GEM/4, GEM/5 and FreeGEM.
+<br>&nbsp;
+<br>The function to do this is present on FreeGEM if the <a href="/subsystems/aes/aes-structures/x-buf-v2/#ABLE_XBVSET">ABLE_XBVSET</a>
+bit is set in the "abilities" bitmap.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_xbvget.ui -->
+<a href="/subsystems/aes/application-library/">Application library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_xbvget.ui -->
+<a href="/subsystems/aes/application-library/appl-xbvget/bindings-for-appl-xbvget/">Binding</a> &nbsp; <a href="/subsystems/aes/application-library/appl-bvset/">appl_bvset</a> &nbsp; <a href="/subsystems/aes/application-library/appl-xbvset/">appl_xbvset</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_xbvget.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/application-library/appl-xbvget/">appl_xbvget</a> (uint32_t *bvdisk, uint32_t *bvhard)
+{
+   int_in[0]  = 0;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(18);
+
+   *bvdisk = int_out[1..2];
+   *bvhard = int_out[3..4];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

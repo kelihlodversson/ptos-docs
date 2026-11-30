@@ -1,0 +1,109 @@
+<!--
+{
+  "title": "Getbpb",
+  "path": "bios/function/getbpb.u",
+  "id": "Getbpb",
+  "subsystem": "BIOS",
+  "description": "Get Bios parameter block",
+  "prototype": "BPB *Getbpb ( int16_t dev );",
+  "operation": "Get Bios parameter block",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/bios/getbpb/bindings-for-getbpb/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 7,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dev"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+Get Bios parameter block
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+7
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+The BIOS routine Getbpb establishes the BIOS parameter
+block of the device <i>dev</i>, which is coded as follows:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center"><i>dev</i></td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>Drive A</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>Drive B</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>Drive C</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Any further drives follow in a similar way. By calling this
+function the media-change status in the BIOS is reset.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+The function returns the address of the BIOS parameter block.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+<a href="/subsystems/bios/getbpb/bindings-for-getbpb/">Binding</a> &nbsp; <a href="/subsystems/bios/getmpb/">Getmpb</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+<br>&nbsp;
+<pre>move.w    dev,-(sp)    ; Offset 2
+move.w    #7,-(sp)     ; Offset 0
+trap      #13          ; Call <a href="/subsystems/bios/">BIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getbpb.u -->
+Fehler%=Bios(7,W:dev%)
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "Apportionment of resources with threads",
+  "path": "magic/threads/threads.u",
+  "id": "Apportionment_20of_20resources_20with_20threads",
+  "subsystem": "tos.hyp",
+  "description": "Apportionment of resources with threads",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/threads/threads.u -->
+<p>In <a href="/os-variants/magic/">MagiC</a>, threads run in the same process, but possess their own
+application ID, and so are a self-contained task. The following table
+gives an overview of the resources that a thread possesses itself, or
+uses from the main program.
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Threads possess</td>
+  <td>The main program uses</td>
+</tr>
+<tr>
+  <td>• User stack</td>
+  <td>• File handles</td>
+</tr>
+<tr>
+  <td>• Supervisor stack</td>
+  <td>• Basepage</td>
+</tr>
+<tr>
+  <td>• Application ID</td>
+  <td>• Memory blocks</td>
+</tr>
+<tr>
+  <td>• Resource files</td>
+  <td>• Current directories, current drive</td>
+</tr>
+<tr>
+  <td>• Menu bar</td>
+  <td>• Process ID (PID)</td>
+</tr>
+<tr>
+  <td>• Desktop background</td>
+  <td>• Domain (MiNT/TOS)</td>
+</tr>
+<tr>
+  <td>• Window</td>
+  <td>• umask</td>
+</tr>
+<tr>
+  <td>• Message queue</td>
+  <td>• Current DTA</td>
+</tr>
+<tr>
+  <td>• Mouse pointer</td>
+  <td>• <a href="/subsystems/gemdos/memory-management/malloc/">Malloc</a> flags</td>
+</tr>
+<tr>
+  <td>• Possibly VT52 window (selectable)</td>
+  <td>• Command line and environment</td>
+</tr>
+<tr>
+  <td>• <a href="/subsystems/bios/the-system-variables/#etv_term">etv_term</a> vector</td>
+  <td>• Signal-handler and -mask</td>
+</tr>
+<tr>
+  <td>• Semaphores</td>
+  <td>• Possibly VT52 window (selectable)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p><b>Note:</b> As one can see, a thread thereby receives its
+<i>own</i> <a href="/subsystems/aes/event-library/messages/#AP_TERM">AP_TERM</a> message. When using resource files, one should pay
+attention to the fact that the thread may use its own global field if
+necessary.
+</p>
+<p>One should also note that any memory that the thread may
+allocate belongs to the process, and at termination of the thread is
+<i>not</i> freed automatically; the same applies to opened files,
+which are only closed on termination of the program; if necessary,
+this must be undertaken by the thread.
+</p>
+<p><b>Warning:</b> It is imperative to note that:
+</p>
+<ul>
+<li><p> No <a href="/subsystems/gemdos/gemdos-structures/dta/">DTA</a> is used, as the functions <a href="/subsystems/gemdos/file-functions/fsfirst/">Fsfirst</a>, <a href="/subsystems/gemdos/file-functions/fsnext/">Fsnext</a>, <a href="/subsystems/gemdos/file-functions/fsetdta/">Fsetdta</a> and
+<a href="/subsystems/gemdos/file-functions/fgetdta/">Fgetdta</a> are <i>not</i> multithread-safe
+<br>&nbsp;
+</p></li>
+<li><p> Accesses to file handles are synchronized by suitable methods.
+Two threads may not access the same file simultaneously
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>The function <a href="/subsystems/gemdos/process-functions/psemaphore/">Psemaphore</a> is already prepared for threads, and can
+be used both for synchronization between processes as well as between
+several threads of a process. On termination of a thread, all the
+semaphores blocked by this will be released again automatically.
+</p>
+<p>If possible, only the main thread should execute a <a href="/reference/pexec/">Pexec</a> at
+present, but not subsidiary threads. Theoretically this is permitted,
+however, namely when no other thread or the main thread has called
+Pexec, and the main thread does not terminate itself.
+</p>
+<p>The problem lies, simply, in the fact that at present the
+jump-back addresses with Pexec are stored not in the running process
+but in the parent, and the parent of the process started by the thread
+becomes invalid.
+</p>
+<p>If a thread performs the function <a href="/reference/pterm/">Pterm</a>, then at present only
+this thread is terminated. One should note also that a thread may
+start other programs with <a href="/subsystems/aes/shell-library/shel-write/">shel_write</a> (in parallel), and wait on their
+termination.
+</p>
+<p>See also:
+<br><a href="/os-variants/magic/threads-in-magic/threads-and-aes-calls/">Threads and AES calls</a> &nbsp; <a href="/os-variants/magic/threads-in-magic/threads-and-vdi-calls/">Threads and VDI calls</a> &nbsp; <a href="/subsystems/gemdos/process-functions/">Process functions</a>
+&nbsp; <a href="/subsystems/gemdos/">About the GEMDOS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

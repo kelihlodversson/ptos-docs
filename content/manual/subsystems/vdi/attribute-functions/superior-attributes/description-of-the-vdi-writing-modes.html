@@ -1,0 +1,96 @@
+<!--
+{
+  "title": "Description of the VDI writing modes",
+  "path": "gem/vdi/attribut/fill/filltypes.ui",
+  "id": "Description_20of_20the_20VDI_20writing_20modes",
+  "subsystem": "VDI",
+  "description": "Description of the VDI writing modes",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 3
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/fill/filltypes.ui -->
+<a id="Replace_20mode"></a>
+<p><b>Replace:</b> In this mode the VDI overwrites the
+background with the foreground colour in places where the
+corresponding bit is set, or with the colour white if the
+corresponding bit has the value 0. The logical combination is as
+follows:
+</p>
+<p>New := (foreground AND mask) OR (background AND NOT mask)
+</p>
+<p>If we look at this in terms of working with pencil and paper,
+one can imagine this as follows: First one draws a figure on white
+paper, cuts it out and then sticks it over the graphic.
+</p>
+<a id="Transparent_20mode"></a>
+<p><b>Transparent:</b> In this mode, all bits of the figure to be
+drawn that have the value 0 (i.e. are not set) are ignored by the
+VDI. So only those bits are output that are set. The logical
+combination in this case is as follows:
+</p>
+<p>New := (foreground AND mask ) OR (colour AND NOT mask)
+</p>
+<p>Here again a comparison of working with pencil and paper: This
+mode corresponds to the Replace mode, only one is not drawing on
+normal paper but on transparent foil.
+</p>
+<a id="XOR_20mode"></a>
+<p><b>XOR:</b> In this mode all bits of the background and the
+figure to be drawn are combined with an exclusive-OR (XOR), which
+shows a useful and interesting feature:
+</p>
+<p>If the same figure is drawn a second time in this mode, then it
+will suddenly disappear again. Reason: An XOR combination of a bit
+with itself always results in the inverses value. <b>This is why this
+mode is well suited for simple animations like a rubber box; the
+recipe for this is as follows:</b>
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">1.</td>
+<td> Output the object once
+</td></tr>
+
+<tr><td class="historical-nowrap">2.</td>
+<td> Output the object again (it has now disappeared again)
+</td></tr>
+
+<tr><td class="historical-nowrap">3.</td>
+<td> Alter the size or position of the object
+</td></tr>
+
+<tr><td class="historical-nowrap">4.</td>
+<td> Back to step 1
+
+</td></tr>
+</tbody></table></div>
+
+<p>The logical combination here is: New := (mask XOR colour)
+</p>
+<p>Im allgemeinen läßt sich über diesen Modus nur aussagen, daß
+aus der Farbe Schwarz die Farbe Weiß wird, und umgekehrt; alles
+andere ist nicht fest definiert.
+</p>
+<a id="Reverse_20transparent_20mode"></a>
+<p><b>Reverse transparent:</b> In this mode, only those pixels are
+taken into account which are set to the value 0 in the figure to be
+drawn. The logical combination in this case is:
+</p>
+<p>New := (colour AND mask) OR (foreground AND NOT mask)
+</p>
+<p>This mode too offers some interesting application
+ppossibilities; thus it can be used together with Transparent mode,
+for instance, to let text appear with an additional background colour.
+</p>
+<p><b>The following illustration should clarify the VDI writing
+modes:</b>
+</p>
+<p><img src="/source/tos.hyp/bilder/gif/wr_modi_en.gif" alt="wr modi en" loading="lazy" width="512" height="435"></p>
+<p>See also: <a href="/subsystems/vdi/attribute-functions/superior-attributes/vswr-mode/">vswr_mode</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

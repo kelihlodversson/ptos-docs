@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "Dsp_RemoveInterrupts",
+  "path": "xbios/dsp56001/removein.ui",
+  "id": "Dsp_RemoveInterrupts",
+  "subsystem": "XBIOS",
+  "description": "Turn off generation of DSP interrupts",
+  "prototype": "void Dsp_RemoveInterrupts( int16_t mask );",
+  "operation": "Turn off generation of DSP\ninterrupts",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/dsp-programming/dsp-removeinterrupts/bindings-for-dsp-removeinterrupts/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 102,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mask"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+»Dsp_RemoveInterrupts« - Turn off generation of DSP
+interrupts
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+102
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+The function Dsp_RemoveInterrupts turns off the generation of
+DSP interrupts. The parameter <i>mask</i> determines which interrupts
+are affected:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">mask</td>
+<td> Meaning
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> No interrupts for sending data through the DSP
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> No interrupts for receiving data through the DSP
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> No interrupts for sending or receiving data through the DSP.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br>The function also removes routines that were installed with
+<a href="/subsystems/xbios/dsp-programming/dsp-setvectors/">Dsp_SetVectors</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+The function is available only on computers with the DSP-56001
+signal processor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+<a href="/subsystems/xbios/dsp-programming/">DSP programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+<a href="/subsystems/xbios/dsp-programming/dsp-removeinterrupts/bindings-for-dsp-removeinterrupts/">Binding</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-instream/">Dsp_InStream</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-outstream/">Dsp_OutStream</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-iostream/">Dsp_IOStream</a> &nbsp;
+<a href="/subsystems/xbios/dsp-programming/dsp-setvectors/">Dsp_SetVectors</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/removein.ui -->
+<br>&nbsp;
+<pre>move.w    mask,-(sp)   ; Offset 2
+move.w    #102,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

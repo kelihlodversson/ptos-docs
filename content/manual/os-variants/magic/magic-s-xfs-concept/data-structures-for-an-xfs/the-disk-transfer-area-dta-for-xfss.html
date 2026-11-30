@@ -1,0 +1,36 @@
+<!--
+{
+  "title": "The Disk Transfer Area (DTA) for XFSs",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "The_20Disk_20Transfer_20Area_20_28DTA_29_20for_20XFSs",
+  "subsystem": "tos.hyp",
+  "description": "The Disk Transfer Area (DTA) for XFSs",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<p>The <a href="/subsystems/gemdos/gemdos-structures/dta/">DTA</a> is used by the old DOS functions <a href="/subsystems/gemdos/file-functions/fsfirst/">Fsfirst</a> and <a href="/subsystems/gemdos/file-functions/fsnext/">Fsnext</a>,
+whose clumsy conception by the MS-DOS originators still weighs down
+the system like a curse. For the kernel the structure looks as
+follows:
+</p>
+<pre>dta_res1:        DS.B    20    /* 0x00: Not used by the kernel   */
+dta_drive:       DS.B     1    /* 0x14: Logical drive            */
+dta_attribute:   DS.B     1    /* 0x15: Found attribute          */
+dta_time:        DS.W     1    /* 0x16: Found time               */
+dta_date:        DS.W     1    /* 0x18: Found date               */
+dta_len:         DS.L     1    /* 0x1a: Found length             */
+dta_name:        DS.B    14    /* 0x1e: Found filename           */
+</pre>
+<p><b>Note:</b> The components <i>dta_attribute</i> to
+<i>dta_name</i> represent the documented user area; this has to be
+handled according to GEMDOS specifications.
+</p>
+<p>See also: <a href="/os-variants/magic/magic-s-xfs-concept/">MagiC's XFS-concept</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

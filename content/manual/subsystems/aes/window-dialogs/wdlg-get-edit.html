@@ -1,0 +1,111 @@
+<!--
+{
+  "title": "wdlg_get_edit",
+  "path": "gem/aes/wdlg_/wdlg_get_edit.ui",
+  "id": "wdlg_get_edit",
+  "subsystem": "AES",
+  "description": "Obtain current editable field",
+  "prototype": "int16_t wdlg_get_edit ( DIALOG *dialog, int16_t *cursor );",
+  "operation": "Obtain current editable field",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/window-dialogs/wdlg-get-edit/bindings-for-wdlg-get-edit/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_edit.ui -->
+»Window-dialog get edit« - Obtain current editable field
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_edit.ui -->
+164 (sub-opcode 1)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_edit.ui -->
+The function wdlg_get_edit returns the index of the current
+editable object. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">dialog</td>
+<td> Pointer to the dialog structure
+</td></tr>
+
+<tr><td class="historical-nowrap">cursor</td>
+<td> Index of the character
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> With old <a href="/os-variants/magic/additional-programs-for-magic/#WDIALOG">WDIALOG</a> versions <i>cursor</i> is not
+returned. The binding ensures that -1 is entered in this case.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_edit.ui -->
+This function returns the index of the current editable object.
+If the result is 0, then no editable object is active at the present
+time.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_edit.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_edit.ui -->
+<a href="/subsystems/aes/window-dialogs/">Window-dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_edit.ui -->
+<a href="/subsystems/aes/window-dialogs/wdlg-get-edit/bindings-for-wdlg-get-edit/">Binding</a> &nbsp; <a href="/subsystems/aes/window-dialogs/wdlg-open/">wdlg_open</a> &nbsp; <a href="/subsystems/aes/window-dialogs/wdlg-close/">wdlg_close</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_get_edit.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/window-dialogs/wdlg-get-edit/">wdlg_get_edit</a> ( <a href="/subsystems/aes/aes-structures/dialog/">DIALOG</a> *dialog, int16_t *cursor )
+{
+   addr_in[0] = dialog;
+
+   int_in[0] = 1;
+
+   int_out[1] = -1;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (164);
+
+   *cursor = int_out[1];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

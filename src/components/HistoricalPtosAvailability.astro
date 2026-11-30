@@ -1,18 +1,13 @@
 ---
 import { ptosSourceTree, sourceLink, statusLabels } from '../data/catalog';
 import type { Status } from '../data/catalog';
-import type { HistoricalPage } from '../data/historical';
+import type { ManualPage } from '../data/manual-articles';
 import { historicalBinding } from '../data/historical-bindings';
-import { nativeCalls, nativePath } from '../data/native-calls';
-import { overlays } from '../data/overlays';
 import { targets } from '../data/targets';
 
-interface Props { page: HistoricalPage; history?: string }
+interface Props { page: ManualPage; history?: string }
 const { page, history } = Astro.props;
 const english = page.language === 'en';
-const overlay = page.native ? overlays[page.title] : undefined;
-const native = page.native ? nativeCalls.find(call => nativePath(call.name) === page.native) : undefined;
-const nativeSource = page.native && page.native + '#calling-convention';
 const labels: Record<Status, string> = english ? { ...statusLabels, unsupported: 'Not implemented' } : {
   implemented: 'Implementiert', experimental: 'Experimentell', planned: 'Geplant',
   unsupported: 'Nicht implementiert', unverified: 'Ungeprüft',
@@ -24,14 +19,8 @@ const rows: { architectures: string[]; status: Status; limitation?: string; sour
 if (!isMessage && !isCpx) {
   for (const [cpu, label] of targets) {
     if (cpu === 'gfa') continue;
-    const info = overlay || native ? undefined : historicalBinding(page, cpu);
-    const limitation = overlay
-      ? page.title === 'Fclose' ? undefined : overlay.targets[cpu].scope
-      : native ? native.targets?.[cpu] ?? native.config
-        : info?.limitation;
-    const status = overlay?.targets[cpu].status ?? info?.status ??
-      (native?.targets?.[cpu] ? 'unsupported' : native?.status ?? 'implemented');
-    const source = nativeSource || (info && sourceLink(['ptos', info.source, 'pTOS']).href);
+    const { limitation, status, source: path } = historicalBinding(page, cpu);
+    const source = sourceLink(['ptos', path, 'pTOS']).href;
     const group = rows.find(row => row.status === status && (row.limitation || '') === (limitation || ''));
     if (group) {
       group.architectures.push(label);
@@ -54,10 +43,9 @@ const redundant = allVersions && rows.length === 1 && rows[0].status === 'implem
       : <ul class="availability-targets">
         {rows.map(({ architectures, status, limitation, sources }) => <li>
           <strong>{architectures.join(', ')}</strong> · {labels[status]}
-          {limitation && <> · <span lang={nativeSource && !english ? 'en' : undefined}>{limitation}</span></>}
+          {limitation && <> · <span>{limitation}</span></>}
           {sources.length > 0 && <>{' '}<span class="revision-note">({sources.map((href, index) => <>
-            {index > 0 && ', '}<a {href}>{nativeSource ? english ? 'pTOS reference' : 'pTOS-Referenz'
-              : (english ? 'source' : 'Quellcode') + (sources.length > 1 ? ` ${index + 1}` : '')}</a>
+            {index > 0 && ', '}<a {href}>{(english ? 'source' : 'Quellcode') + (sources.length > 1 ? ` ${index + 1}` : '')}</a>
           </>)})</span></>}
         </li>)}
       </ul>}

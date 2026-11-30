@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "v_getbitmap_info",
+  "path": "gem/vdi/inquire/v_getbitmap_info.ui",
+  "id": "v_getbitmap_info",
+  "subsystem": "VDI",
+  "description": "Obtain placement information about the bitmap of a vector character.",
+  "prototype": "void v_getbitmap_info ( int16_t handle, int16_t ch, fix31\n*advx, fix31 *advy, fix31 *xoff, fix31 *yoff, int16_t *width, int16_t\n*height, int16_t **bitmap );",
+  "operation": "Obtain placement\ninformation about the bitmap of a vector character.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/v_getbitmap_info.ui -->
+»Get character bitmap information« - Obtain placement
+information about the bitmap of a vector character.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/v_getbitmap_info.ui -->
+239
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/v_getbitmap_info.ui -->
+The call v_getbitmap_info returns a pointer to the character's
+bitmap and provides information about the character placement, size
+and alignment.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">ch</td>
+<td> Character to return info about
+</td></tr>
+
+<tr><td class="historical-nowrap">advx</td>
+<td> X-advance in 1/65536 pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">advy</td>
+<td> Y-advance in 1/65536 pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">xoff</td>
+<td> X-offset in 1/65536 pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">yoff</td>
+<td> Y-offset in 1/65536 pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">width</td>
+<td> Bitmap width in pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">height</td>
+<td> Bitmap height in pixels
+</td></tr>
+
+<tr><td class="historical-nowrap">bitmap</td>
+<td> Pointer to the bitmap
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Notes:</b> <i>advx/y</i> represent the offset vectors for
+the correct placement of the next character. <i>x/yoff</i> are offset
+vectors of the top left corner of the bitmap relative to the position
+of the character cell, and are necessary because most bitmaps are
+smaller than the character cell containing them.
+<br>&nbsp;
+<br>To get reproducible output even without <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a>, any text <a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-effects/#Text_20effects">effects</a>
+should be switched off. As the pointer to the bitmap points to the
+character cache as a rule, one should copy the bitmap directly after
+the call (tip: inhibit AES context switching with <a href="/subsystems/aes/window-library/wind-update/">wind_update</a>!) -
+otherwise the pointer could be invalid already.
+<br>&nbsp;
+<br>Additionally one should not call v_getbitmap_info for very large
+characters (e.g. 300 pts or more), as these, depending on the cache
+size, may not be capable of being built up completely; in this case
+the bitmap contains only a part of the character.
+<br>&nbsp;
+<br>You should not use this function to write your own text output
+function - this function would not be faster than <a href="/subsystems/vdi/output-functions/v-ftext/">v_ftext</a> and you
+would not be able to do pair kerning. Use <a href="/subsystems/vdi/output-functions/v-ftext/">v_ftext</a>!
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/v_getbitmap_info.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/v_getbitmap_info.ui -->
+As of <a href="/subsystems/vdi/vdi-fundamentals/speedogdos/">SpeedoGDOS</a> 4.00 and as of <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> 3.00. (The call also
+existed in FSMGDOS but with a completely different calling format;
+Atari changed it, as no FSMGDOS program utilized it at the time.)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/v_getbitmap_info.ui -->
+<a href="/subsystems/vdi/inquire-functions/">Inquire functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/v_getbitmap_info.ui -->
+<a href="/subsystems/vdi/inquire-functions/bindings-for-v-getbitmap-info/">Binding</a> &nbsp; <a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-effects/">vst_effects</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/speedogdos/">SpeedoGDOS</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

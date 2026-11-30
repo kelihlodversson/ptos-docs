@@ -1,0 +1,57 @@
+<!--
+{
+  "title": "The File Descriptor (FD)",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "The_20File_20Descriptor_20_28FD_29",
+  "subsystem": "tos.hyp",
+  "description": "The File Descriptor (FD)",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<a id="File_20descriptor"></a>
+<a id="Descriptor_2C_20File"></a>
+<p>The file descriptors must be created and managed by the XFS. All
+the descriptors that are known to the kernel have a non-zero reference
+counter. For the kernel an FD looks exactly like a <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-directory-descriptor-dd/">DD</a>, which is
+why the same data structure is used in the DOS_XFS.
+</p>
+<p>For the kernel an FD looks like the following; these entries
+have to be created by the XFS:
+</p>
+<pre><a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-dmd/">fd_dmd</a>:      DS.L    1   /* 0x00: Pointer to DMD                       */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-refcnt/">fd_refcnt</a>:   DS.W    1   /* 0x04: Reference counter for closing, or -1 */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-mode/">fd_mode</a>:     DS.W    1   /* 0x06: Open-mode and flags                  */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-dev/">fd_dev</a>:      DS.L    1   /* 0x08: Pointer to <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-device-driver-mx-dev/#MX_DEV">MX_DEV</a>                    */
+</pre>
+<p>The class derived from DOS_XFS (a 'DOS-FD') also has the
+additional fields:
+</p>
+<pre><a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-ddev/">fd_ddev</a>:     DS.L    1    /* 0x0c: Pointer to MX_DDEV                  */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-name/">fd_name</a>:     DS.B   11    /* 0x10: DD_FD: Name in internal format      */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-attr/">fd_attr</a>:     DS.B    1    /* 0x1b: Attribute                           */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-owner/">fd_owner</a>:    DS.L    1    /* 0x1c: DD_FD: Owner of an FD, or NULL      */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-parent/">fd_parent</a>:   DS.L    1    /* 0x20: Pointer to the parent DD_FD         */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-children/">fd_children</a>: DS.L    1    /* 0x24: DD_FD: List of all children         */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-next/">fd_next</a>:     DS.L    1    /* 0x28: Pointer to FDs im same directory    */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-multi/">fd_multi</a>:    DS.L    1    /* 0x2c: Pointer to FD of the same file      */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-multi1/">fd_multi1</a>:   DS.L    1    /* 0x30: Pointer to first list element       */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-fpos/">fd_fpos</a>:     DS.L    1    /* 0x34: Position of the file pointer        */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-dirch/">fd_dirch</a>:    DS.B    1    /* 0x38: Bit0: 'dirty'                       */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-unused/">fd_unused</a>:   DS.B    1    /* 0x39: Not used                            */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-time/">fd_time</a>:     DS.W    1    /* 0x3a: Time  (8086)                        */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-date/">fd_date</a>:     DS.W    1    /* 0x3c: Date (8086)                         */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-stcl/">fd_stcl</a>:     DS.W    1    /* 0x3e: Starting cluster                    */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-len/">fd_len</a>:      DS.L    1    /* 0x40: File length in bytes                */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-dirpos/">fd_dirpos</a>:   DS.L    1    /* 0x44: Pos. of matching entry in directory */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-user1/">fd_user1</a>:    DS.L    1    /* 0x48: Available for user allocation       */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/fd-user2/">fd_user2</a>:    DS.L    1    /* 0x4c: Available for user allocation       */
+</pre>
+<p>See also: <a href="/os-variants/magic/magic-s-xfs-concept/">MagiC's XFS-concept</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/">DMD</a> &nbsp; <a href="/os-variants/magic/magic-s-dfs-concept/data-structures-for-a-dfs/the-device-driver-mx-ddev/">MX_DDEV</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-device-driver-mx-dev/">MX_DEV</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

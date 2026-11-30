@@ -1,0 +1,203 @@
+<!--
+{
+  "title": "AES bindings",
+  "path": "gem/aes/aes_en.u",
+  "id": "AES_20bindings",
+  "subsystem": "AES",
+  "description": "AES bindings",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/aes_en.u -->
+<a id="Bindings_20of_20the_20AES"></a>
+<p>The AES is called via a single subprogram that is passed 6
+parameters; these are addresses of various arrays that are used for
+input/output communications. To call an AES function, the following
+parameter block must be populated with the addresses of the arrays
+described below:
+</p>
+<a id="AES_20parameter-block"></a>
+<a id="Parameter-block_20of_20the_20AES"></a>
+<pre>typedef struct
+{
+    int16_t *cb_pcontrol;  /* Pointer to control array */
+    int16_t *cb_pglobal;   /* Pointer to global array  */
+    int16_t *cb_pintin;    /* Pointer to int_in array  */
+    int16_t *cb_pintout;   /* Pointer to int_out array */
+    int16_t *cb_padrin;    /* Pointer to adr_in array  */
+    int16_t *cb_padrout;   /* Pointer to adr_out array */
+} <a href="/subsystems/aes/aes-structures/aespb/">AESPB</a>;
+</pre>
+<p>The address of this parameter block (which lies on the stack)
+must be entered in register d1, and subsequently register d0.w must be
+filled with the magic value 0xc8 (200). With a TRAP #2 system call the
+AES can then be called directly. For the
+<b><i>Pure-Assembler</i></b> this could look like this, for
+instance:
+</p>
+<a id="aes"></a>
+<pre>                .EXPORT aes         ; Export function
+                .CODE               ; Start of the code-segment
+
+        aes:     MOVE.L 4(sp),d1    ; Address of the parameter blocks
+                 MOVE.W #200,d0     ; Opcode of the <a href="/subsystems/aes/">AES</a>
+                 TRAP   #2          ; Call <a href="/subsystems/aes/">GEM</a>
+                 RTS                ; And exit
+
+                .END                ; End of the module
+</pre>
+<p>There is no clear information available about which registers
+may be altered. In fact, however, the corresponding routines in ROM
+save <i>all</i> registers.
+</p>
+<p>Now to the individual arrays. With each field, designated input
+or output functions can be performed. The following apply:
+</p>
+<a id="control"></a>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><b>int16_t control[5]</b></td>
+<td> With this field information about the called function and its
+parameters can be determined. The following apply:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">control[0]</td>
+<td> = Function number (opcode)
+</td></tr>
+
+<tr><td class="historical-nowrap">control[1]</td>
+<td> = Number of elements in int_in array the function is being sent
+</td></tr>
+
+<tr><td class="historical-nowrap">control[2]</td>
+<td> = Number of elements in int_out array the function is being
+sent
+</td></tr>
+
+<tr><td class="historical-nowrap">control[3]</td>
+<td> = Number of elements in addr_in array the function returns
+</td></tr>
+
+<tr><td class="historical-nowrap">control[4]</td>
+<td> = Number of elements in addr_out array the function returns
+
+</td></tr>
+</tbody></table></div>
+
+<br>There is no clear information about which elements must be set
+before an AES call. It is required in each case for elements
+[0],[1] and [3]. It seems less sensible for the elements [2] and [4] -
+after all the AES functions know how many values they return in the
+output fields.
+<a id="Global_20field_20of_20the_20AES"></a>
+<a id="global"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int16_t global[15]</b></td>
+<td> This field contains global data for the application and is used
+partly by <a href="/reference/appl_init/">appl_init</a> and partly by other AES functions, and is
+filled automatically. The following apply:
+<a id="AES_20version_20number"></a><a id="Version_20number_20of_20the_20AES"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+
+
+<tbody><tr><td class="historical-nowrap">global[0]</td>
+<td> Version number of the AES
+<a id="Multitasking_20present_3F"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">global[1]</td>
+<td> Number of applications that can run concurrently; with a value
+of -1 there is no limit
+</td></tr>
+
+<tr><td class="historical-nowrap">global[2]</td>
+<td> Unique ID number of the application
+</td></tr>
+
+<tr><td class="historical-nowrap">global[3,4]</td>
+<td> Miscellaneous information that only has meanning for the
+application, and can be set and read by it
+</td></tr>
+
+<tr><td class="historical-nowrap">global[5,6]</td>
+<td> Pointer to a list of pointers to the object trees of the
+application (is set by <a href="/subsystems/aes/resource-library/rsrc-load/">rsrc_load</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">global[7,8]</td>
+<td> Address of the memory reserved for the resource file. Only
+documented by Digital Research and <i>not</i> by Atari.
+</td></tr>
+
+<tr><td class="historical-nowrap">global[9]</td>
+<td> Length of the reserved memory. Only documented by Digital
+Research and <i>not</i> by Atari.
+</td></tr>
+
+<tr><td class="historical-nowrap">global[10]</td>
+<td> Number of colour planes. Only documented by Digital Research
+and <i>not</i> by Atari.
+</td></tr>
+
+<tr><td class="historical-nowrap">global[11,12]</td>
+<td> Reserved
+</td></tr>
+
+<tr><td class="historical-nowrap">global[13]</td>
+<td> Maximum height of a character, which is used by the AES for
+the <a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-height/">vst_height</a> call. This entry is only available as of AES Version
+4.0, and also only documented by Atari.
+<br>As of PC-GEM Version 2.0 this value is interpreted as a
+bit-vector with the drives registered with the desktop (bit 15 = Drive
+A:).
+</td></tr>
+
+<tr><td class="historical-nowrap">global[14]</td>
+<td> Minimum height of a character, which is used by the AES for
+the <a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-height/">vst_height</a> call. This entry is only available as of AES Version
+4.0, and also only documented by Atari.
+<br>As of PC-GEM Version 2.0 this value is interpreted as a
+bit-vector that specifies which of the drives listed in global[13] can
+be regarded as hard drives.
+
+</td></tr>
+</tbody></table></div>
+
+<a id="int_in"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int16_t int_in[16]</b></td>
+<td> All 16-bit-sized input parameters are passed with this field.
+<a id="int_out"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int16_t int_out[10]</b></td>
+<td> All 16-bit-sized return values are supplied by the AES via
+this field.
+<a id="addr_in"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int32_t addr_in[8]</b></td>
+<td> This field serves for the transmission of pointers (e.g.
+pointers to character strings) to the AES functions.
+<a id="addr_out"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int32_t addr_out[2]</b></td>
+<td> All 32-bit-sized return values are supplied by the AES via
+this field.
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Warning:</b> If the operating system supports threads, then
+it is imperative that a multithread-safe library is used. In
+particular one must ensure that each thread receives <i>its own</i>
+global field (see above).
+</p>
+<p>See also: <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/">Sample binding</a> &nbsp; <a href="/subsystems/vdi/vdi-bindings/">VDI bindings</a> &nbsp; <a href="/os-variants/tos-list/">TOS list</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

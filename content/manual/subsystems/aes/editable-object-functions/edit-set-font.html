@@ -1,0 +1,137 @@
+<!--
+{
+  "title": "edit_set_font",
+  "path": "gem/aes/edit_/edit_set_font.ui",
+  "id": "edit_set_font",
+  "subsystem": "AES",
+  "description": "Alter settings: Font",
+  "prototype": "void edit_set_font ( OBJECT *tree, int16_t obj, int16_t fontID,\nint16_t fontH, int16_t fontPix, int16_t mono );",
+  "operation": "Alter settings: Font",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/editable-object-functions/edit-set-font/bindings-for-edit-set-font/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+»Edit Object Set Font« - Alter settings: Font
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+217 (sub-opcode 3)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+The call edit_set_font sets the ID, size and type of font used
+in an editable object. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">tree</td>
+<td> Object tree
+</td></tr>
+
+<tr><td class="historical-nowrap">obj</td>
+<td> Object index
+</td></tr>
+
+<tr><td class="historical-nowrap">fontID</td>
+<td> Font ID
+</td></tr>
+
+<tr><td class="historical-nowrap">fontH</td>
+<td> Character height in "points"
+</td></tr>
+
+<tr><td class="historical-nowrap">fontPix</td>
+<td> 0=points, 1=pixels (from 3.5.98 on)
+</td></tr>
+
+<tr><td class="historical-nowrap">mono</td>
+<td> 'Equidistant' flag
+
+</td></tr>
+</tbody></table></div>
+
+<br>If the editable object was opened previously, then one should
+generally trigger a redraw when changing the font.
+<br>&nbsp;
+<br>The <i>mono</i> flag is required to give the editable object
+the possibility to handle equidistant fonts (mono == 1) appreciably
+faster that proportional fonts (mono == 0).
+<br>&nbsp;
+<br><i>fontPix</i> is only available from version 8 of the SLB
+onwards. Older versions always assume fontPix=0, i.e. exclusively use
+<a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-point/">vst_point</a>() for setting the character height. The SLB recognises from
+<a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] whether <i>fontPix</i> was passed. If not then 0 will be
+asumed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+As of <a href="/os-variants/magic/">MagiC</a> 5.20 by means of a shared library.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+<a href="/subsystems/aes/editable-object-functions/">Editable object functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+<a href="/subsystems/aes/editable-object-functions/edit-set-font/bindings-for-edit-set-font/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_font.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/aes/editable-object-functions/edit-set-font/">edit_set_font</a> ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int16_t obj,
+                     int16_t fontID, int16_t fontH,
+                     int16_t fontPix, int16_t mono )
+{
+   int_in[0]  = obj;
+   int_in[1]  = 3;      /* Sub-opcode for function */
+   int_in[2]  = fontID;
+   int_in[3]  = fontH;
+   int_in[4]  = mono;
+   int_in[5]  = fontPix;
+
+   addr_in[0] = tree;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>( 217 );
+
+   return;
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

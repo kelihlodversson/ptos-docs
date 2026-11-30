@@ -1,0 +1,32 @@
+<!--
+{
+  "title": "Pipes, Test for",
+  "index": true,
+  "id": "Pipes_2C_20Test_20for",
+  "sectionOrder": 2
+}
+-->
+
+<template data-part="introduction">
+<p>pTOS currently leaves <a href="/subsystems/gemdos/file-functions/fpipe/">Fpipe</a> unimplemented.
+  The checks below apply to TOS-compatible systems that expose pipes on drive <code>U:</code>.</p>
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/gemdos.u -->
+<p>To test whether <a href="/os-variants/magic/the-drive-u-in-magic/the-directory-u-pipe/#Pipes">pipes</a> are present, one can proceed as follows:
+</p>
+<ul>
+<li><p> Is Drive U present?
+<br>&nbsp;
+</p></li>
+<li><p> Is there a directory PIPE there?
+<br>&nbsp;
+</p></li>
+<li><p> Are files created there really pipes, i.e. does <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a> after a
+<a href="/subsystems/gemdos/file-functions/fcreate/">Fcreate</a> return the type PIPE?
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,91 @@
+<!--
+{
+  "title": "vsm_choice",
+  "path": "gem/vdi/input/vsm_choice.ui",
+  "id": "vsm_choice",
+  "subsystem": "VDI",
+  "description": "Ascertain which function key was pressed last.",
+  "prototype": "int16_t vsm_choice ( int16_t handle, int16_t *choice );",
+  "operation": "Ascertain which function key\nwas pressed last.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsm_choice.ui -->
+»Input choice, Sample mode« - Ascertain which function key
+was pressed last.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsm_choice.ui -->
+30
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsm_choice.ui -->
+The call vsm_choice obtains the current value of the 'choice'
+device, normally the number of the last pressed function key. The
+folowing apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">choice</td>
+<td> Pressed function key or 0, if none such was struck
+
+</td></tr>
+</tbody></table></div>
+
+<br>The number of function keys depends on the device in each case.
+If another key has been activated, then the associated code number
+will be returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsm_choice.ui -->
+The function returns the selection status (0 = no key, 1 = key
+pressed).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsm_choice.ui -->
+Although the function is implemented in ROM, it does not seem
+to work properly. The function is <i>not</i> supported by all device
+drivers. The input functions of the VDI work only on the
+<i>physical</i> workstation, which is normally used by the AES.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsm_choice.ui -->
+<a href="/subsystems/vdi/input-functions/">Input functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vsm_choice.ui -->
+<a href="/subsystems/vdi/input-functions/bindings-for-vsm-choice/">Binding</a> &nbsp; <a href="/subsystems/vdi/input-functions/vrq-choice/">vrq_choice</a> &nbsp; <a href="/subsystems/vdi/input-functions/vsin-mode/">vsin_mode</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

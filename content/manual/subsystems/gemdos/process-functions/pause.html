@@ -1,0 +1,87 @@
+<!--
+{
+  "title": "Pause",
+  "path": "gemdos/prozess/pause.ui",
+  "id": "Pause",
+  "subsystem": "GEMDOS",
+  "description": "Suspend a process until the arrival of a signal.",
+  "prototype": "void Pause ( void );",
+  "operation": "Suspend a process until the arrival of a signal.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/process-functions/pause/bindings-for-pause/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 289,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+»Pause« - <a href="/subsystems/gemdos/powerdos/#Suspend">Suspend</a> a process until the arrival of a signal.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+289
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+The function Pause suspends the calling process until a signal
+for this arrives. If a signal-handler has been installed for this signal
+with <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a>, the handler will be called before the function Pause
+returns.
+<br>&nbsp;
+<br>The function will not return if the signal-handler executes a
+non-local jump (via longjump), or if the program is terminated.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+The function has no direct return result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04 and
+<a href="/os-variants/magic/">MagiC</a> as of Version 4.50.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+<a href="/subsystems/gemdos/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+<a href="/subsystems/gemdos/process-functions/pause/bindings-for-pause/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigblock/">Psigblock</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigpause/">Psigpause</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigsetmask/">Psigsetmask</a> &nbsp;
+<a href="/subsystems/gemdos/signals/">Signals</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pause.ui -->
+<br>&nbsp;
+<pre>move.w    #289,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

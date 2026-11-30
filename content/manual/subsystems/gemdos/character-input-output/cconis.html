@@ -1,0 +1,100 @@
+<!--
+{
+  "title": "Cconis",
+  "path": "gemdos/chrinout/cconis.ui",
+  "id": "Cconis",
+  "subsystem": "GEMDOS",
+  "description": "Check whether a character is waiting in the standard input buffer.",
+  "prototype": "int32_t Cconis ( void );",
+  "operation": "Check whether a character is\nwaiting in the standard input buffer.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/character-input-output/cconis/bindings-for-cconis/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 11,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconis.ui -->
+»Character console is waiting« - Check whether a character is
+waiting in the standard input buffer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconis.ui -->
+11
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconis.ui -->
+The GEMDOS routine Cconis checks whether a character is waiting
+to be read in GEMDOS handle 0 - normally the standard input buffer of
+con:.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconis.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Value</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">-1L</td>
+<td> Character available
+</td></tr>
+
+<tr><td class="historical-nowrap">0L</td>
+<td> Character not available
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconis.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconis.ui -->
+<a href="/subsystems/gemdos/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconis.ui -->
+<a href="/subsystems/gemdos/character-input-output/cconis/bindings-for-cconis/">Binding</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/cconin/">Cconin</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconis.ui -->
+<br>&nbsp;
+<pre>move.w    #11,-(sp)    ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

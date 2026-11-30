@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "edit_get_buf",
+  "path": "gem/aes/edit_/edit_get_buf.ui",
+  "id": "edit_get_buf",
+  "subsystem": "AES",
+  "description": "Examine settings: Text buffer",
+  "prototype": "int16_t edit_get_buf ( OBJECT *tree, int16_t obj, int8_t **buf,\nint32_t *buflen, int32_t *txtlen );",
+  "operation": "Examine settings: Text buffer",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/editable-object-functions/edit-get-buf/bindings-for-edit-get-buf/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_buf.ui -->
+»Edit Object Get Buffer« - Examine settings: Text buffer
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_buf.ui -->
+216 (sub-opcode 0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_buf.ui -->
+The call edit_get_buf obtains the settings of the text buffer.
+The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>tree</i></td>
+  <td>RSC-tree of object</td>
+</tr>
+<tr>
+  <td><i>obj</i></td>
+  <td>Object index</td>
+</tr>
+<tr>
+  <td><i>buf</i></td>
+  <td>Address of buffer</td>
+</tr>
+<tr>
+  <td><i>buflen</i></td>
+  <td>Buffer length</td>
+</tr>
+<tr>
+  <td><i>txtlen</i></td>
+  <td>Current text length without EOS</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_buf.ui -->
+0 for error, else 1
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_buf.ui -->
+As of <a href="/os-variants/magic/">MagiC</a> 5.20 by means of a shared library.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_buf.ui -->
+<a href="/subsystems/aes/editable-object-functions/">Editable object functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_buf.ui -->
+<a href="/subsystems/aes/editable-object-functions/edit-get-buf/bindings-for-edit-get-buf/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_buf.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/editable-object-functions/edit-get-buf/">edit_get_buf</a> ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int16_t obj,
+                       int8_t **buf,
+                       int32_t *buflen, int32_t *txtlen )
+{
+   int_in[0]  = obj;
+   int_in[1]  = 0;      /* Sub-opcode for function */
+
+   addr_in[0] = tree;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>( 216 );
+
+   *buflen = int_out[1..2];
+   *txtlen = int_out[3..4];
+
+   *buf = addr_out[0];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

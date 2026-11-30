@@ -1,0 +1,38 @@
+<!--
+{
+  "title": "VDO_MODE",
+  "path": "xbios/structures/VDO_MODE.ui",
+  "id": "VDO_MODE",
+  "subsystem": "XBIOS",
+  "description": "VDO_MODE",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/VDO_MODE.ui -->
+<pre>/* mode code xxxx xxxF SOPV 8NNN */
+typedef struct
+{
+   uint16_t Plan:3;            /* bit 0-2: NNN (number of planes)       */
+   uint16_t _80Col:1;          /* bit 3: 80 column flag (8)             */
+   uint16_t VGA:1;             /* bit 4: VGA flag (V)                   */
+   uint16_t Pal:1;             /* bit 5: PAL flag (P)                   */
+   uint16_t Overscan:1;        /* bit 6: Overscan flag (O)              */
+   uint16_t STComp:1;          /* bit 7: ST-compatible flag (S)         */
+   uint16_t Vertical:1;        /* bit 8: Vertical flag (F)              */
+   uint16_t NRJStart:1;        /* bit 9: Energy Star mode active or not */
+   uint16_t Eco:1;             /* bit 10: Economiser active or not      */
+   uint16_t Virtual:1;         /* bit 11: <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-vscr/#Virtual_20screen">Virtual screen</a> active or not  */
+   uint16_t ExtClock:1;        /* bit 12: External clock 32/36MHz (CT2) */
+   uint16_t ExtClockEnable:1;  /* bit 13: Enable external clock         */
+   uint16_t StandardResol:1;   /* bit 14: Standard resolution           */
+   uint16_t DefaultMode:1;     /* bit 15: Video default mode            */
+} VDO_MODE;
+</pre>
+<p>See also: <a href="/subsystems/xbios/xbios-structures/vdo-param/">VDO_PARAM</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

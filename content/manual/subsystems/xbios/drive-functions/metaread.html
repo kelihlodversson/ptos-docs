@@ -1,0 +1,133 @@
+<!--
+{
+  "title": "Metaread",
+  "path": "xbios/laufwerk/metaread.ui",
+  "id": "Metaread",
+  "subsystem": "XBIOS",
+  "description": "Read data from a MetaDOS device.",
+  "prototype": "int32_t Metaread( int16_t drive, void *buffer, int32_t blockno,\nint16_t count );",
+  "operation": "Read data from a MetaDOS device.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/drive-functions/metaread/bindings-for-metaread/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 51,
+      "args": [
+        {
+          "width": "W",
+          "operand": "drive"
+        },
+        {
+          "width": "L",
+          "operand": "buffer"
+        },
+        {
+          "width": "L",
+          "operand": "blockno"
+        },
+        {
+          "width": "W",
+          "operand": "count"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+»Metaread« - Read data from a <a href="/subsystems/xbios/metados/">MetaDOS</a> device.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+51
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+The function reads data from a <a href="/subsystems/xbios/metados/">MetaDOS</a> device. The following
+apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">drive</td>
+<td> Desired drive
+</td></tr>
+
+<tr><td class="historical-nowrap">buffer</td>
+<td> Buffer for receiving the data
+</td></tr>
+
+<tr><td class="historical-nowrap">blockno</td>
+<td> Number of the start block
+</td></tr>
+
+<tr><td class="historical-nowrap">count</td>
+<td> Number of blocks to be read
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The block size for CD-ROMs is 2048 bytes; but
+unfortunately this can not be obtained in each case. Due to a
+limitation in Atari's BOS drivers, a maximum of 63 blocks can be read
+at a time.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+The function returns a value of the type int32_t.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+This function is only available when <a href="/subsystems/xbios/metados/">MetaDOS</a> has been installed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+<a href="/subsystems/xbios/drive-functions/">Drive functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+<a href="/subsystems/xbios/drive-functions/metaread/bindings-for-metaread/">Binding</a> &nbsp; <a href="/subsystems/xbios/drive-functions/metawrite/">Metawrite</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaread.ui -->
+<br>&nbsp;
+<pre>move.w    count,-(sp)   ; Offset 10
+move.l    blockno,-(sp) ; Offset  8
+pea       buffer        ; Offset  4
+move.w    drive,-(sp)   ; Offset  2
+move.w    #51,-(sp)     ; Offset  0
+trap      #14           ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       $E(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

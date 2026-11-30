@@ -1,0 +1,78 @@
+<!--
+{
+  "title": "ResetScreen",
+  "path": "xbios/crazydot/resetscr.ui",
+  "id": "ResetScreen",
+  "subsystem": "XBIOS",
+  "description": "ResetScreen",
+  "prototype": "See Bindings for ResetScreen",
+  "operation": "",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/crazy-dots-xbios-extension/resetscreen/bindings-for-resetscreen/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/resetscr.ui -->
+»ResetScreen« -
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/resetscr.ui -->
+195
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/resetscr.ui -->
+Re-initializes the graphics controller with the data held in
+"Screen-&gt;ModStruct" - as a rule, therefore, the current
+resolution. Serves well as an "emergency brake" for failed
+attempts when you have tried to alter the registers, for instance.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/resetscr.ui -->
+None
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/resetscr.ui -->
+This function is only available if the driver for the
+Crazy-Dots graphics card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/resetscr.ui -->
+<a href="/subsystems/xbios/crazy-dots-xbios-extension/">Crazy-Dots XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/resetscr.ui -->
+<a href="/subsystems/xbios/crazy-dots-xbios-extension/resetscreen/bindings-for-resetscreen/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/resetscr.ui -->
+<br>&nbsp;
+<pre>move.w    #195,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,30 @@
+<!--
+{
+  "title": "mmc_flg1_bit4",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "mmc_flg1_bit4",
+  "subsystem": "tos.hyp",
+  "description": "mmc_flg1_bit4",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 0
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>The lower I/O area ($00FF8000-$00FFFFFF) is <i>not</i> present
+as such, i.e. quite normal RAM may reside there, just as in any other
+place. In that case <i>no</i> distinction will be made between ST-RAM
+and TT-RAM - the whole of the RAM used by MagiC Mac, even that above
+16 MB, will be made available as <b>ST-RAM</b>.
+</p>
+<p>This means, of course, that in this case programs can make
+<i>no</i> I/O accesses to this area! If this bit is cleared (not
+set), a program can make accesses there nevertheless and count on a
+bus error if no Atari-compatible hardware (such as <i>McSTout</i>,
+say) is <a href="/subsystems/xbios/sound-routines/installed/">installed</a> there.
+</p>
+<!-- END_TOS.HYP -->
+</template>

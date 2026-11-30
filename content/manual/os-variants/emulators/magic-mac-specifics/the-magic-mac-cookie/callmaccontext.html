@@ -1,0 +1,41 @@
+<!--
+{
+  "title": "callMacContext",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "callMacContext",
+  "subsystem": "tos.hyp",
+  "description": "callMacContext",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>This serves to produce the required Macintosh environment for
+calling any MacOS routines. <b>The routine must be called in Mac-mode
+and in supervisor-mode and not from an interrupt.</b>
+</p>
+<p>For this one should pass on the stack the address of the routine
+that is to be called as a subroutine in the Mac context. The normal
+user stack of MagiC Mac is used for the called routine; in addition
+the register a5 is loaded with macA5 and if virtual memory is active,
+a switch is made to user-mode. As this function alters the stack, it
+is <i>not</i> possible to pass parameters via the stack. The
+registers d0-d2/a0/a1/a5/a7 are altered both at the call and also at
+the return of the subroutine (although a5/a7 after return from
+'callMacContext' have the same values as before the call). The other
+registers are <i>not</i> altered and can be used for parameter
+passing and returns.
+</p>
+<p>The execution of this subroutine implicitly brings calls of
+<a href="/os-variants/emulators/magic-mac-specifics/the-magic-mac-cookie/intrlock/">intrLock</a> and intrUnlock with it, meaning that during this no Mac-tasks
+will be processed, even if one switches into Atari-mode occasionally.
+To allow processing of Mac-tasks despite of this, one can call the
+function '<a href="/os-variants/emulators/magic-mac-specifics/the-magic-mac-cookie/givetimetomac/">giveTimeToMac</a>'.
+</p>
+<p>See also: <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-mgmc/">The MagiC Mac cookie</a> &nbsp; <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/">Cookie and XBRA list</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

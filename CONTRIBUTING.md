@@ -1,68 +1,50 @@
 # Maintaining the manual
 
-## Historical import and translation
+## Edit local pages
 
-The English and German editions are generated from the same pinned tos.hyp UDO
-tree using the pinned UDO 7.12 command-line compiler. The importer removes the
-merge-subsubnodes directive in a temporary copy so each node has its own page.
-It reads the compiler’s node-to-file map for provenance, keeps aliases and
-cross-references, and adapts the generated HTML into the reference layout and
-target selector. The generated parent indexes supply the chapter hierarchy
-and historical breadcrumbs. The importer takes UDO source as input.
-It uses the author date from the German SE protocol source header for its
-signature, keeping the rendered page independent of the day UDO runs.
+The checked-in files under `content/` are the manual’s source. Edit the article
+directly and run `npm test`. The build and publishing workflow use the files
+from this repository with Astro. There is no historical import step.
 
-The generated records are committed so the ordinary Astro build only needs
-Node and npm. To regenerate on Linux, install a C compiler and run:
+| Location | Content |
+| --- | --- |
+| `content/manual/` | Canonical sections and articles, stored by their published path |
+| `content/reference/` | Fclose, Pexec, appl_init and Ssystem, with their historical text and pTOS parameters, targets and sources |
+| `content/native/` | Native GEMDOS calls, their ABI data and any historical material included on the same page |
 
-```sh
-git clone https://github.com/freemint/tos.hyp.git .upstream/tos.hyp
-git clone https://github.com/th-otto/udo.git .upstream/udo
-git -C .upstream/udo checkout 2c997eb4e163a4e6673c7ba99664d0eaa9ef6c0f
-scripts/build-udo.sh .upstream/udo .upstream/bin/udo
-npm run import:historical -- .upstream/tos.hyp .upstream/bin/udo
-npm run import:historical -- .upstream/tos.hyp .upstream/bin/udo --check
-npm run import -- .upstream/tos.hyp --check
-```
+For example, edit
+`content/manual/subsystems/gemdos/file-functions/fcntl.html` to change the
+command descriptions or the pTOS XFS notes. Edit `content/reference/pexec.html` to change
+the main Pexec reference, including its pTOS availability and mode table. Each
+file begins with a JSON metadata comment. Its HTML templates hold the body,
+facts, notes and calling convention excerpts. Annotate facts with `data-label`
+and keep their order in the file. The file name provides the article slug.
+A file’s path inside `content/manual/` determines its URL. The `index` flag
+marks a chapter or section index. Set `sectionOrder` for direct links in a
+chapter’s overview. Set `relatedOrder` when sibling articles have a specific
+reading order. `src/data/manual-structure.ts` defines the grouped chapter
+indexes. Old bookmarks use `src/data/legacy-redirects.json`. Use canonical links
+and keep slugs, heading IDs and anchors stable.
 
-Pin changes belong in `src/data/sources.json`. The import reads tos.hyp Git
-objects at the pinned revision even when the source checkout is on another
-branch. CI runs both import checks and verifies that the final site resolves
-internal pages, assets, and fragments. Review changes to the one-record-per-line
-data and the coverage report together. Sources outside the main document tree
-are listed in the report. This includes alternate driver documents with
-duplicate chapter includes, the download-page wrapper, and conversion fixtures.
+Adapted historical passages are marked with
+`<!-- BEGIN_TOS.HYP <commit> <source-path> -->` and `<!-- END_TOS.HYP -->`.
+Put pTOS additions outside those blocks. Keep code examples, identifiers,
+register assignments, calling conventions and historical availability intact
+unless an edit is supported by evidence. Check the affected links, targets and
+print layout in the preview.
 
-The report distinguishes UDO nodes from recognized function records. Some
-nodes document commands or interfaces without a standard function table.
-They are still rendered and searchable as sections. The English lint records
-possible German text and encoding issues by page. The German comparison
-records function tables without an exact English source-path and title match.
-These are editorial review queues. They include localized headings and
-formatting differences as well as possible incomplete translations.
+## Sources, licensing and editorial review
 
-The original Fclose, Pexec, and appl_init pages have a separate editorial check.
-Keep reviewed example-local edits in `src/data/translation-review.json`. Preserve
-public identifiers, constants, register assignments and code behavior. The
-two existing GFA edits rename result variables and leave the calls unchanged.
-Add scoped allowlist records with the matched term, context and reason after
-reviewing source text.
+The pinned `freemint/tos.hyp` commit is recorded in `src/data/sources.json`
+and on [Sources and Licensing](https://docs.ptos.dev/sources/) alongside the
+upstream foreword and license. Make editorial corrections in the canonical
+article. Run `npm run review:translations` to flag possible German text
+and broken encoding, or add `-- fcntl` to review an individual article. The
+report shows text for editorial review and leaves the sources untouched.
 
-## Source and license
-
-The [tos.hyp foreword](public/source/tos.hyp/anhang/hilfe.u) records the
-historical licensing change and credits Rolf Kotzian and other contributors.
-The project distributes the text under the GNU General Public License. The
-[upstream license copy](public/source/tos.hyp/COPYING.GPL) is GPL v2. The
-site links each converted page to its pinned UDO file and offers the full
-upstream source archive.
-
-The import includes the referenced technical diagrams and contact illustrations
-selected in the converter. Their upstream paths and checksums are in the report.
-Screenshots, application imagery and artwork with unclear individual
-permissions are linked to the pinned originals. Check each asset before
-adding it to the included set. The palette and system typeface choices come
-from the pinned ptos.dev CSS.
+The original illustrations in `public/source/tos.hyp/bilder/gif/` keep their
+published URLs. Check asset licensing and provenance before adding a figure.
+The palette and system font choices come from the pinned ptos.dev CSS.
 
 ## GFA BASIC reference
 
@@ -75,15 +57,14 @@ It links to the source from the GFA BASIC guide and attribution page.
 Update `src/data/gfa-builtins.json` after checking each built-in name and
 argument order against the cited PDF page. Keep runtime notes where the
 compendium describes a dummy binding or reports a compiler limitation.
-For legacy BIOS, XBIOS and GEMDOS calls, the importer emits a raw GFA BASIC
-call form only when the UDO assembler listing identifies the trap and opcode
-and accounts for every byte pushed and removed from the 68k stack. A raw
-call form describes argument marshalling. Compatibility remains scoped to
-the architecture and OS recorded on the reference page.
+For legacy BIOS, XBIOS and GEMDOS calls, document a raw GFA BASIC call form
+only when the 68k assembler binding establishes the trap, opcode and stack
+shape. A raw call form describes argument marshalling. Compatibility remains
+scoped to the documented target and OS.
 
-## Native overlays and ABI figures
+## Native references and ABI figures
 
-Add OS-specific material to `src/data/overlays.ts` or `src/data/native-calls.ts`.
+Add page-specific material to the appropriate file in `content/`.
 The evidence baseline is the exact commit pinned in `src/data/sources.json`
 from pTOS `master`, alongside the pinned ParaTOS `main` commit. Cite the
 implementation, public header, configuration and corresponding test where
@@ -95,7 +76,7 @@ git clone https://github.com/kelihlodversson/pTOS.git .upstream/pTOS
 git -C .upstream/pTOS fetch origin master
 git clone https://github.com/kelihlodversson/libcmini.git .upstream/libcmini
 git clone https://github.com/SapionAps/ParaTos.git .upstream/ParaTos
-git -C .upstream/ParaTos fetch origin refs/pull/27/head
+git -C .upstream/ParaTos fetch origin main
 node scripts/validate-upstream.mjs .upstream/pTOS .upstream/libcmini .upstream/ParaTos
 node scripts/import-native-bindings.mjs .upstream/pTOS
 node scripts/import-native-bindings.mjs .upstream/pTOS --check
@@ -104,11 +85,11 @@ node scripts/import-native-bindings.mjs .upstream/pTOS --check
 The native binding inventory reads dispatch tables, libaes exports and the
 x32 VDI client at the pinned pTOS commit. To refresh the pin, review the
 changes on `origin/master`, set `ptos.revision` to the reviewed commit, and
-regenerate the inventory. Historical binding rules in
+regenerate the inventory. Shared binding rules in
 `src/data/historical-bindings.ts` supply the Availability summary and native
 calling conventions. They account for shared opcodes, native argument
 structures, and build or privilege restrictions. The summary adds pTOS
-information alongside the imported Availability and omits a redundant summary
+information alongside the historical Availability and omits a redundant summary
 when the original says that all versions support the call and every pTOS
 target implements it without qualification. Review these rules when repinning
 the source. Assign extensions to the closest historical subsection using

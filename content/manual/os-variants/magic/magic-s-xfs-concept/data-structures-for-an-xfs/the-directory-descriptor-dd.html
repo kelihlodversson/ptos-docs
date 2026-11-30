@@ -1,0 +1,34 @@
+<!--
+{
+  "title": "The directory descriptor (DD)",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "The_20directory_20descriptor_20_28DD_29",
+  "subsystem": "tos.hyp",
+  "description": "The directory descriptor (DD)",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<a id="Directory_20descriptor"></a>
+<a id="Descriptor_2C_20Directory"></a>
+<p>The directory descriptors must be created and managed by the
+XFS. All descriptors that are known to the kernel (i.e. those that are
+used as a standard path for a process) have a non-zero reference
+counter. The only exception is the DD for the root directory of a
+drive; here the reference counter is always 0, irrespective of whether
+a process has the root directory as a standard directory or not.
+</p>
+<p>For the kernel a DD looks like the following; these entries have
+to be created by the XFS:
+</p>
+<pre><a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-directory-descriptor-dd/dd-dmd/">dd_dmd</a>:      DS.L      1    /* 0x00: Pointer to DMD                  */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-directory-descriptor-dd/dd-refcnt/">dd_refcnt</a>:   DS.W      1    /* 0x04: Ref. counter for standard paths */
+</pre>
+<p>See also: <a href="/os-variants/magic/magic-s-xfs-concept/">MagiC's XFS-concept</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

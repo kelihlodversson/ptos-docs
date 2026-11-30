@@ -1,0 +1,135 @@
+<!--
+{
+  "title": "x_appl_sleep",
+  "path": "gem/aes/appl_/x_appl_sleep.ui",
+  "id": "x_appl_sleep",
+  "subsystem": "AES",
+  "description": "or wake it up",
+  "prototype": "int16_t x_appl_sleep( int16_t id, int16_t sleep );",
+  "operation": "or wake it up",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/application-library/x-appl-sleep/bindings-for-x-appl-sleep/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_sleep.ui -->
+»Put application to sleep« - or wake it up
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_sleep.ui -->
+28930
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_sleep.ui -->
+The call x_appl_sleep searches for the application whose ID
+(found by <a href="/subsystems/aes/application-library/appl-find/">appl_find</a> or <a href="/subsystems/aes/application-library/appl-search/">appl_search</a>) is <i>id</i> and either puts it
+to sleep or wakes it up. While an application is asleep, its windows
+are automatically closed, and it does not receive any events.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>sleep</i></td>
+  <td>0: Awaken application</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;1: Put application to sleep</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>-1: No change</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>The old state of wakefulness is always returned, unless an error
+occurs. There are several situations where an error code will be
+returned:
+<br>&nbsp;
+<ul>
+<li> There is no application with the ID specified.
+</li>
+<li> The application was the only program awake and the user tried
+to put it to sleep.
+</li>
+<li> The application has a single-tasking child.
+</li>
+</ul>
+
+<br>If an application puts itself to sleep, it will not be able to
+wake itself; this must be done by another application or by the user
+from the Desk menu.
+<br>&nbsp;
+<br>If an application which is asleep is about to be terminated for
+any reason, it is first awakened, so that it can receive the <a href="/subsystems/aes/event-library/messages/#AP_TERM">AP_TERM</a>
+message.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_sleep.ui -->
+-1: Application not found, or the state could not be changed
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>bit 0 set:</td>
+  <td>The application is multitasking</td>
+</tr>
+<tr>
+  <td>bit 1 set:</td>
+  <td>The application is single-tasking</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_sleep.ui -->
+The function is available only under Geneva.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_sleep.ui -->
+<a href="/subsystems/aes/application-library/">Application library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_sleep.ui -->
+<a href="/subsystems/aes/application-library/x-appl-font/bindings-for-x-appl-font/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/x_appl_sleep.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/application-library/x-appl-sleep/">x_appl_sleep</a>( int16_t id, int16_t sleep );
+{
+   int_in[0]  = id;
+   int_in[1]  = sleep;
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(28930) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

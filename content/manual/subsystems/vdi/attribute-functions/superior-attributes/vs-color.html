@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "vs_color",
+  "path": "gem/vdi/attribut/uebergeordnete/vs_color.ui",
+  "id": "vs_color",
+  "subsystem": "VDI",
+  "description": "Set the colour intensity of a palette index.",
+  "prototype": "void vs_color ( int16_t handle, int16_t index, int16_t *rgb_in\n);",
+  "operation": "Set the colour intensity of a\npalette index.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/uebergeordnete/vs_color.ui -->
+»Set colour representation« - Set the colour intensity of a
+palette index.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/uebergeordnete/vs_color.ui -->
+14
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/uebergeordnete/vs_color.ui -->
+The call vs_color sets the colour intensity for the individual
+colour registers of a palette index. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">index</td>
+<td> Colour register index (pen)
+</td></tr>
+
+<tr><td class="historical-nowrap">rgb_in[0]</td>
+<td> Red colour intensity (in tenths of a percent, 0-1000)
+</td></tr>
+
+<tr><td class="historical-nowrap">rgb_in[1]</td>
+<td> Green colour intensity (in tenths of a percent, 0-1000)
+</td></tr>
+
+<tr><td class="historical-nowrap">rgb_in[2]</td>
+<td> Blue colour intensity (in tenths of a percent, 0-1000)
+
+</td></tr>
+</tbody></table></div>
+
+<br>As not every output device needs to offer 1000 possible colour
+tints, several input intensities of the RGB colours may share the
+intensities that have actually been set.
+<br>&nbsp;
+<br><b>Note:</b> The function can only be used if <a href="/subsystems/vdi/vdi-fundamentals/raster-formats/#Lookup_20table">lookup table</a> support is
+present. If an invalid colour number is passed, then the next
+achievable value will be set.
+<br>&nbsp;
+<br>For devices with a <a href="/subsystems/vdi/vdi-fundamentals/raster-formats/#CLUT">CLUT</a> (graphics systems with up to 8 planes,
+i.e. 256 colours) the settings are effective immediately on all pixels
+that were drawn on the screen with the colour index <i>index.</i>
+<br>&nbsp;
+<br><b>Important:</b> For this reason the first 16 colour numbers
+should not be altered, as these are used by the AES.
+<br>&nbsp;
+<br>If a device has more than 256 colours displayable
+simultaneously, it usually does not have a <a href="/subsystems/vdi/vdi-fundamentals/raster-formats/#CLUT">CLUT</a>. In that case the
+pixels do not contain a colour value or index but a direct colour
+value in RGB (e.g. a pixel with 32 bits has 8 unused bits, 8 bits for
+red, 8 bits for green and 8 bits for blue). This means that the VDI
+creates a pseudo-<a href="/subsystems/vdi/vdi-fundamentals/raster-formats/#CLUT">CLUT</a> with 256 pens, and calling vs_color for one of
+these pens will not change the colour of the pixels which have been
+drawn with this pen, though it will change the colour of new pixels
+drawn with this pen. Note that the palettes are handled per
+workstation, which means that each workstation has its own palette
+(pseudo-<a href="/subsystems/vdi/vdi-fundamentals/raster-formats/#CLUT">CLUT</a>) and changing the RGB value for a colour index on one
+workstation will not change the value of the same pen on another
+workstation.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/uebergeordnete/vs_color.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/uebergeordnete/vs_color.ui -->
+Supported by all devices.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/uebergeordnete/vs_color.ui -->
+<a href="/subsystems/vdi/attribute-functions/superior-attributes/">Superior attributes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/uebergeordnete/vs_color.ui -->
+<a href="/subsystems/vdi/attribute-functions/superior-attributes/bindings-for-vs-color/">Binding</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-pline/">v_pline</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-pmarker/">v_pmarker</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-gtext/">v_gtext</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-fillarea/">v_fillarea</a> &nbsp;
+<a href="/subsystems/vdi/output-functions/v-cellarray/">v_cellarray</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-contourfill/">v_contourfill</a> &nbsp; <a href="/subsystems/vdi/output-functions/vr-recfl/">vr_recfl</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-bar/">v_bar</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-arc/">v_arc</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-pieslice/">v_pieslice</a> &nbsp;
+<a href="/subsystems/vdi/output-functions/v-circle/">v_circle</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-ellarc/">v_ellarc</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-ellpie/">v_ellpie</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-ellipse/">v_ellipse</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-rbox/">v_rbox</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-rfbox/">v_rfbox</a> &nbsp;
+<a href="/subsystems/vdi/output-functions/v-justified/">v_justified</a> &nbsp; <a href="/subsystems/vdi/inquire-functions/vq-color/">vq_color</a> &nbsp; <a href="/subsystems/vdi/inquire-functions/vq-scrninfo/">vq_scrninfo</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

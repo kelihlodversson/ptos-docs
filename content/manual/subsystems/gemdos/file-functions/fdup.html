@@ -1,0 +1,139 @@
+<!--
+{
+  "title": "Fdup",
+  "path": "gemdos/file/fdup.ui",
+  "id": "Fdup",
+  "subsystem": "GEMDOS",
+  "description": "Duplicate a file handle.",
+  "prototype": "int16_t Fdup ( int16_t handle );",
+  "operation": "Duplicate a file handle.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/fdup/bindings-for-fdup/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 69,
+      "args": [
+        {
+          "width": "W",
+          "operand": "handle"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+»File duplicate« - Duplicate a file handle.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+69
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+The GEMDOS routine Fdup duplicates a standard file handle (0-5)
+and assigns it a new handle (&gt;6) for a standard channel. The
+following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">handle</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Keyboard (stdin:)
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Screen (stdout:)
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> Serial port (stdaux:)
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> Parallel port (stdprn:)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> In all known GEMDOS versions (up to and including
+0.19) errors occur if, after an Fdup, a program is started with <a href="/reference/pexec/">Pexec</a>.
+As of <a href="/os-variants/magic/">MagiC</a> 4, one can also use this function to the device files -1,
+-2, -3 (system global) and -4 (NULL device).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+The function returns the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENHNDL">ENHNDL</a> :</td>
+<td> No more handles available.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EBADF">EBADF</a> :</td>
+<td> Incorrect file handle.
+</td></tr>
+
+<tr><td class="historical-nowrap">Otherwise :</td>
+<td> The desired new handle.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+<a href="/subsystems/gemdos/file-functions/fdup/bindings-for-fdup/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fforce/">Fforce</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+<br>&nbsp;
+<pre>move.w    handle,-(sp)  ; Offset 2
+move.w    #69,-(sp)     ; Offset 0
+trap      #1            ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #4,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fdup.ui -->
+Phys_channel%=Gemdos(&H45,W:handle%)
+<!-- END_TOS.HYP -->
+</template>

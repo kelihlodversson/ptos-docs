@@ -1,0 +1,83 @@
+<!--
+{
+  "title": "xfs_link",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "xfs_link",
+  "subsystem": "tos.hyp",
+  "description": "Required for Frename and Flink.",
+  "prototype": "",
+  "operation": "Required for Frename and Flink.",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »xfs_link« - Required for <a href="/subsystems/gemdos/file-functions/frename/">Frename</a> and <a href="/subsystems/gemdos/file-functions/flink/">Flink</a>.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-directory-descriptor-dd/">DD</a> *olddir
+</td></tr>
+
+<tr><td class="historical-nowrap">a1 =</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-directory-descriptor-dd/">DD</a> *newdir
+</td></tr>
+
+<tr><td class="historical-nowrap">d0 =</td>
+<td> char *oldname
+</td></tr>
+
+<tr><td class="historical-nowrap">d1 =</td>
+<td> char *newname
+</td></tr>
+
+<tr><td class="historical-nowrap">d2 =</td>
+<td> int flag_link
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; d0 =</td>
+<td> long errcode
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> xfs_link is used both for <a href="/subsystems/gemdos/file-functions/frename/">Frename</a> (d2 = 0) and also for <a href="/subsystems/gemdos/file-functions/flink/">Flink</a>
+(d2 = 1). In the case of <a href="/subsystems/gemdos/file-functions/frename/">Frename</a> a new directory entry has to be
+created and the old entry (reference to the file) deleted or
+overwritten.
+<br>&nbsp;
+<br>In the case of <a href="/subsystems/gemdos/file-functions/flink/">Flink</a> a further reference to the same file is
+created and the old entry is not deleted. Both <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-directory-descriptor-dd/">DD</a>s always lie in
+the same filesystem, so have the same <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/">DMD</a>. As for <a href="/subsystems/gemdos/file-functions/fdelete/">Fdelete</a>, in the
+case of a symbolic link this has to be renamed or a further link
+created. This means that an ELINK return value is
+<i>impermissible</i> here (as for <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-fdelete/">xfs_fdelete</a>).
+<br>&nbsp;
+<br>Flink is <i>not</i> supported by the DOS_XFS.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/">Make-up of an XFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/">MagiC's XFS-concept</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

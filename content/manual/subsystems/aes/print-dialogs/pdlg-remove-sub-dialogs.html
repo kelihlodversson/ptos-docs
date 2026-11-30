@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "pdlg_remove_sub_dialogs",
+  "path": "gem/aes/pdlg_/pdlg_remove_sub_dialogs.ui",
+  "id": "pdlg_remove_sub_dialogs",
+  "subsystem": "AES",
+  "description": "Remove sub-dialogs from the print dialog.",
+  "prototype": "int16_t pdlg_remove_sub_dialogs ( PRN_DIALOG *prn_dialog );",
+  "operation": "Remove sub-dialogs\nfrom the print dialog.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/print-dialogs/pdlg-remove-sub-dialogs/bindings-for-pdlg-remove-sub-dialogs/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_sub_dialogs.ui -->
+»Print dialog - Remove private dialogs« - Remove sub-dialogs
+from the print dialog.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_sub_dialogs.ui -->
+205 (sub-opcode 4)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_sub_dialogs.ui -->
+The call pdlg_remove_sub_dialogs removes the application's own
+sub-dialogs from the print dialog. The following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>prn_dialog</i></td>
+  <td>Pointer to management structure</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_sub_dialogs.ui -->
+The function always returns the value 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_sub_dialogs.ui -->
+The presence of this function can be checked with <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_sub_dialogs.ui -->
+<a href="/subsystems/aes/print-dialogs/">Print dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_sub_dialogs.ui -->
+<a href="/subsystems/aes/print-dialogs/pdlg-remove-sub-dialogs/bindings-for-pdlg-remove-sub-dialogs/">Binding</a> &nbsp; <a href="/os-variants/magic/additional-programs-for-magic/#WDIALOG">WDIALOG</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_remove_sub_dialogs.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/print-dialogs/pdlg-remove-sub-dialogs/">pdlg_remove_sub_dialogs</a> ( <a href="/subsystems/aes/aes-structures/prn-dialog/">PRN_DIALOG</a> *prn_dialog )
+{
+   addr_in[0] = prn_dialog;
+   int_in[0] = 4;
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (205);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

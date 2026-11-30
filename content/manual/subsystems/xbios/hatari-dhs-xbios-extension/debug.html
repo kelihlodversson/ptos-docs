@@ -1,0 +1,97 @@
+<!--
+{
+  "title": "Debug",
+  "path": "xbios/dhs/debug.ui",
+  "id": "Debug",
+  "subsystem": "XBIOS",
+  "description": "Dump memory area to Hatari console.",
+  "prototype": "See Bindings for Debug",
+  "operation": "Dump memory area to Hatari\nconsole.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/hatari-dhs-xbios-extension/debug/bindings-for-debug/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 254,
+      "args": [
+        {
+          "width": "L",
+          "operand": "memptr"
+        },
+        {
+          "width": "L",
+          "operand": "length"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debug.ui -->
+»Debug output to console« - Dump memory area to Hatari
+console.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debug.ui -->
+254 (0x00fe)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debug.ui -->
+Memory dump.
+<br>&nbsp;
+<br>Hatari can dump the content of a memory area to the console.
+This is useful for debugging.
+<br>&nbsp;
+<br><i>memptr</i> and <i>length</i> specifiy the start address and
+length of the area. Maximum length is 256 bytes.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debug.ui -->
+None.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debug.ui -->
+Hatari for Mac OS X with specific patches by DHS.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debug.ui -->
+<a href="/subsystems/xbios/hatari-dhs-xbios-extension/">Hatari DHS XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debug.ui -->
+<a href="/subsystems/xbios/hatari-dhs-xbios-extension/debug/bindings-for-debug/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/debug.ui -->
+<br>&nbsp;
+<pre>move.l    length,-(sp)    ; Offset 6
+move.l    memptr,-(sp)    ; Offset 2
+move.w    #254,-(sp)      ; Offset 0
+trap      #14             ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       10(sp),sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

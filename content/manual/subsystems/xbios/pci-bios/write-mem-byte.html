@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "write_mem_byte",
+  "path": "xbios/pci_bios/write_mem_byte.ui",
+  "id": "write_mem_byte",
+  "subsystem": "XBIOS",
+  "description": "»Write memory byte«",
+  "prototype": "int32_t write_mem_byte (int32_t handle, uint32_t offset,\nuint8_t val);",
+  "operation": "»Write memory byte«",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/pci-bios/write-mem-byte/bindings-for-write-mem-byte/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 325,
+      "args": [
+        {
+          "width": "L",
+          "operand": "handle"
+        },
+        {
+          "width": "L",
+          "operand": "offset"
+        },
+        {
+          "width": "W",
+          "operand": "val"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_mem_byte.ui -->
+»Write memory byte«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_mem_byte.ui -->
+325
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_mem_byte.ui -->
+This function writes 8-bit values to a memory region. A driver
+can use this function for access to registers and small buffers. For
+larger amounts of data, the driver can choose to use his own copy
+routines.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>handle</i></td>
+<td> Device handle
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>offset</i></td>
+<td> Address to access (in PCI memory address space)
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>val</i></td>
+<td> Data to write (8 bits)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_mem_byte.ui -->
+<a href="/subsystems/xbios/pci-bios/pci-bios-error-codes/">PCI-BIOS Error codes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_mem_byte.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_mem_byte.ui -->
+<a href="/subsystems/xbios/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_mem_byte.ui -->
+<a href="/subsystems/xbios/pci-bios/write-mem-byte/bindings-for-write-mem-byte/">Binding</a> &nbsp; <a href="/subsystems/xbios/pci-bios/write-mem-word/">write_mem_word</a> &nbsp; <a href="/subsystems/xbios/pci-bios/write-mem-longword/">write_mem_longword</a> &nbsp; <a href="/subsystems/xbios/pci-bios/read-mem-byte/">read_mem_byte</a> &nbsp;
+<a href="/subsystems/xbios/pci-bios/read-mem-word/">read_mem_word</a> &nbsp; <a href="/subsystems/xbios/pci-bios/read-mem-longword/">read_mem_longword</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_mem_byte.ui -->
+<br>&nbsp;
+<pre>move.w    val,-(sp)     ; Offset 10
+move.l    offset,-(sp)  ; Offset 6
+move.l    handle,-(sp)  ; Offset 2
+move.w    #325,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       12(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

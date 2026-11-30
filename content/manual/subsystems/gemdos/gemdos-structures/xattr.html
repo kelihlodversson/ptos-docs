@@ -1,0 +1,88 @@
+<!--
+{
+  "title": "XATTR",
+  "path": "gemdos/structures/XATTR.ui",
+  "id": "XATTR",
+  "subsystem": "GEMDOS",
+  "description": "XATTR",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/structures/XATTR.ui -->
+<pre>typedef struct xattr
+{
+   uint16_t   mode;              /* File mode, statements for */
+                                 /* - possible filetypes      */
+                                 /* - special bits            */
+                                 /* - access rights           */
+   int32_t    index;             /* File number               */
+   uint16_t   dev;               /* Device number             */
+   uint16_t   rdev;              /* Actual device             */
+                                 /* (e.g. for <a href="/subsystems/bios/">BIOS</a> files)     */
+                                 /* in <a href="/os-variants/magic/">MagiC</a> however reserved */
+   uint16_t   nlink;             /* Number of links           */
+   uint16_t   uid;               /* User number               */
+   uint16_t   gid;               /* Group number              */
+   int32_t    size;              /* File length               */
+   int32_t    blksize, nblocks;  /* Blocksize/occupied blocks */
+   uint16_t   mtime, mdate;      /* Date of last modification */
+   uint16_t   atime, adate;      /* Date of the last access   */
+   uint16_t   ctime, cdate;      /* Creation date             */
+   uint16_t   attr;              /* <a href="/os-variants/tos-list/">TOS</a> file attributes       */
+   uint16_t   reserved2;         /* Reserviert                */
+   int32_t    reserved3[2];      /* Reserviert                */
+} XATTR;
+</pre>
+<p><b>Note:</b> <a href="/os-variants/magic/">MagiC</a> returns for FAT file-systems the following
+index data:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">• Directories:</td>
+<td> Start cluster in Motorola format
+</td></tr>
+
+<tr><td class="historical-nowrap">• Other files:</td>
+<td>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">High word =</td>
+<td> Start cluster of the directory
+</td></tr>
+
+<tr><td class="historical-nowrap">Low word =</td>
+<td> Position within the directory &gt;&gt; 5
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<p>This procedure is similar to that used by Linux and Solaris. The
+drawback is that files alter their index during a move.
+</p>
+<p>The component <i>index</i> is therefore a LONGword for the
+unambiguous identification of a file or a folder. The index must be
+unique within a file-system; together with the following field
+(<i>dev</i>) it completely pinpoints a file or a folder
+system-globally.
+</p>
+<p>Under UNIX-like file-systems, <i>index</i> is the number of the
+Inode.
+</p>
+<p>On Macintosh partitions, the hard file ID or the hard dir ID
+that the MacOS makes available is used. However, the MacOS uses FSSpec
+as the standard descriptors. For directories, i.e. for directory IDs,
+there are functions of the MacOS to calculate a FSSpec. Unfortunately
+the hard file IDs for normal files (i.e. not subdirectories)
+<i>cannot</i> continue to be used, as they are not processed by any
+function of the MacOS.
+</p>
+<p>See also: <a href="/os-variants/magic/magic-s-xfs-concept/">XFS-concept in MagiC</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a> &nbsp; <a href="/subsystems/gemdos/directory-functions/dxreaddir/">Dxreaddir</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

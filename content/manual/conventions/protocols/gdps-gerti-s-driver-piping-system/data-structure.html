@@ -1,0 +1,28 @@
+<!--
+{
+  "title": "Data structure",
+  "path": "protokol/gdps.ui",
+  "id": "Data_20structure",
+  "subsystem": "tos.hyp",
+  "description": "Data structure",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/gdps.ui -->
+<pre> rAdr S  Meaning
+  0H  L  Pointer to the next driver header, or 0 in last driver of
+         the chain
+  4H  L  'GDPS' = 0x47445053 magic string as identifier for GDPS
+  8H  W  100 = Version number (Data structure definition) * 100
+  AH  W  Driver type
+  CH  L  Pointer to driver info, 0-terminated string,  max. 32 chars.
+ 10H  L  Pointer to programmer/Copyright, 0-terminated string, max.
+         32 characters
+ 14H onwards follows the driver-specific data structure.
+</pre>
+<!-- END_TOS.HYP -->
+</template>

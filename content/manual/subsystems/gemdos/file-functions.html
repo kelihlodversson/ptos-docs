@@ -1,0 +1,18 @@
+<!--
+{
+  "title": "File functions",
+  "index": true,
+  "id": "File_20functions",
+  "sectionOrder": 7
+}
+-->
+
+<template data-part="introduction">
+<p>On managed pTOS builds, threads in one process use the same descriptor table. Duplicated or inherited descriptors
+    have separate close rights and share the underlying open file and its current position. Separate opens of a regular file
+    have independent positions. Readiness waits keep track of the original descriptor binding, so closing and reusing its
+    number does not redirect a pending wait. <a href="/reference/fpoll-time64/">Fpoll_time64</a></p>
+  <p>Use <code>F_GETFL</code> to read a native descriptor’s open access mode. <a href="/subsystems/gemdos/file-functions/fcntl/#ptos-file-notes">Fcntl</a></p>
+  <p>Built-in XFS drivers can expose additional GEMDOS drives and declare file controls for their own files.
+    <a href="/subsystems/gemdos/support-for-alternative-file-systems/">Support for alternative file systems</a></p>
+</template>

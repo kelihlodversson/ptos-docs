@@ -1,0 +1,107 @@
+<!--
+{
+  "title": "Ikbdws",
+  "path": "xbios/intrface/ikbdws.ui",
+  "id": "Ikbdws",
+  "subsystem": "XBIOS",
+  "description": "Program the keyboard chip.",
+  "prototype": "void Ikbdws( int16_t count, const int8_t *ptr );",
+  "operation": "Program the keyboard chip.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/interface-programming/ikbdws/bindings-for-ikbdws/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 25,
+      "args": [
+        {
+          "width": "W",
+          "operand": "count"
+        },
+        {
+          "width": "L",
+          "operand": "ptr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+»write string to keyboard« - Program the keyboard chip.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+25
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+The XBIOS routine Ikbdws passes a string to the intelligent
+keyboard controller. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>count</td>
+  <td>Number of bytes to be output - 1</td>
+</tr>
+<tr>
+  <td>ptr</td>
+  <td>Pointer to the bytes in memory</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+<a href="/subsystems/xbios/interface-programming/">Interface programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+<a href="/subsystems/xbios/interface-programming/ikbdws/bindings-for-ikbdws/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ikbdws.ui -->
+<br>&nbsp;
+<pre>pea       ptr          ; Offset 4
+move.w    count,-(sp)  ; Offset 2
+move.w    #25,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

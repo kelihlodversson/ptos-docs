@@ -1,0 +1,142 @@
+<!--
+{
+  "title": "Dfree",
+  "path": "gemdos/dir/dfree.ui",
+  "id": "Dfree",
+  "subsystem": "GEMDOS",
+  "description": "Obtain free and total capacity of a drive.",
+  "prototype": "int16_t Dfree ( DISKINFO *buf, int16_t driveno );",
+  "operation": "Obtain free and total capacity of a\ndrive.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/directory-functions/dfree/bindings-for-dfree/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 54,
+      "args": [
+        {
+          "width": "L",
+          "operand": "buf"
+        },
+        {
+          "width": "W",
+          "operand": "driveno"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+»Free disk space« - Obtain free and total capacity of a
+drive.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+54
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+The GEMDOS routine Dfree obtains the capacity and current
+occupancy of a drive. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">buf</td>
+<td> Address of the information buffer
+</td></tr>
+
+<tr><td class="historical-nowrap">driveno</td>
+<td>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Current drive
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Drive A:
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Drive B: (etc.)
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> In GEMDOS Versions &lt; 0.15 this function is
+unbelievably slow when used on a hard drive.
+<br>&nbsp;
+<br>Applied to the directory U:\PROC, from <a href="/os-variants/magic/">MagiC</a> 3 onwards this
+function returns the minimum, actual block length (as sectors per
+cluster). Presently the memory is allocated word-wise, i.e. the
+'sector size' is 1 int8_t and the cluster size comprises 2 sectors
+(i.e. 2 int8_ts).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+The function returns a 0 for a correct execution, or a negative
+number if an error arose.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+<a href="/subsystems/gemdos/directory-functions/">Directory functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+<a href="/subsystems/gemdos/directory-functions/dfree/bindings-for-dfree/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fdelete/">Fdelete</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+<br>&nbsp;
+<pre>move.w    driveno,-(sp)  ; Offset 6
+pea       buf            ; Offset 2
+move.w    #54,-(sp)      ; Offset 0
+trap      #1             ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #8,sp          ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dfree.ui -->
+Fehler%=Gemdos(&H36,L:buf%,W:driveno%)
+<!-- END_TOS.HYP -->
+</template>

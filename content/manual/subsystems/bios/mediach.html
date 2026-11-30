@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "Mediach",
+  "path": "bios/function/mediach.u",
+  "id": "Mediach",
+  "subsystem": "BIOS",
+  "description": "Media change",
+  "prototype": "int32_t Mediach ( int16_t dev );",
+  "operation": "Media change",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/bios/mediach/bindings-for-mediach/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 9,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dev"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+Media change
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+9
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+The BIOS routine Mediach establishes whether the data-carrier
+'medium' on the device <i>dev</i> has been changed since the last
+disk operation of the particular drive. Valid are:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td><i>dev</i></td>
+  <td>= 0</td>
+  <td>(Drive A)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>= 1</td>
+  <td>(Drive B)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>= 2</td>
+  <td>(Drive C, similarly for other drives)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> One should never assume that a device's medium
+cannot be exchanged (removable disk catridge, CD-ROM, floppy drive,
+floptical ...). The recognition of a floppy disk change usually only
+works reliably if the floppy is not write-protected. In addition one
+should note that during formatting a floppy different serial numbers
+will be asssigned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+The function returns an integer-value with the following
+meaning:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Value</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>Media definitely has not changed.</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>Media might have changed.</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>Media definitely has changed.</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+<a href="/subsystems/bios/mediach/bindings-for-mediach/">Binding</a> &nbsp; <a href="/subsystems/xbios/drive-functions/flopfmt/">Flopfmt</a> &nbsp; <a href="/subsystems/xbios/drive-functions/protobt/">Protobt</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+<br>&nbsp;
+<pre>move.w    dev,-(sp)    ; Offset 2
+move.w    #9,-(sp)     ; Offset 0
+trap      #13          ; Call <a href="/subsystems/bios/">BIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/mediach.u -->
+Fehler%=Bios(9,W:dev%)
+<!-- END_TOS.HYP -->
+</template>

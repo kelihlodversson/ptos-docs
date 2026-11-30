@@ -1,0 +1,96 @@
+<!--
+{
+  "name": "Pterm0",
+  "title": "Terminate the calling thread",
+  "opcode": 0,
+  "prototype": "void Pterm0(void);",
+  "args": [],
+  "description": [
+    "Uses status zero. Managed termination stops the calling THREAD, including when the caller was the initial THREAD. The final THREAD owns PROCESS completion and resource cleanup."
+  ],
+  "result": "Does not return. A join can observe THREAD status, and the PROCESS wait becomes eligible after the final THREAD exits.",
+  "config": "The ordinary GEMDOS calls are available on the legacy ABI. The THREAD distinctions apply in managed native builds.",
+  "paraTos": "ParaTOS POSIX Pterm ends the calling guest and closes its descriptors. The initial guest waits for staged descendants before returning its status.",
+  "sources": [
+    [
+      "ptos",
+      "bdos/proc.c",
+      "GEMDOS termination handlers"
+    ],
+    [
+      "ptos",
+      "doc/thread-group-execution.txt",
+      "THREAD and PROCESS lifetime"
+    ],
+    [
+      "ptos",
+      "tests/pclone/public_contract.h",
+      "Native lifecycle fixture"
+    ],
+    [
+      "paratos",
+      "host/posix/README.md",
+      "ParaTOS POSIX backend contract"
+    ],
+    [
+      "paratos",
+      "host/posix/proc.c",
+      "POSIX guest fork, exit and residency"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ]
+  ],
+  "related": [
+    "Ptermgrp",
+    "Pthjoin",
+    "Pwaitpid"
+  ],
+  "legacy": {
+    "id": "Pterm0",
+    "prototype": "void Pterm0 ( void );",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 0,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="historical-availability">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm0.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-description">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm0.ui -->
+The GEMDOS routine Pterm0 terminates a TOS program and does
+not return again. The routine returns an exit code of 0.
+<br>&nbsp;
+<br><b>Note:</b> In <a href="/os-variants/magic/">MagiC</a> this function is executed directly as
+<a href="/reference/pterm/">Pterm</a>(0).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-returns">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm0.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm0.ui -->
+<br>&nbsp;
+<pre>move.w    #0,-(sp)     ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

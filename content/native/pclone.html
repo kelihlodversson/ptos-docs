@@ -1,0 +1,143 @@
+<!--
+{
+  "name": "Pclone",
+  "title": "Create a managed process or thread sharing an address space",
+  "opcode": 400,
+  "prototype": "long Pclone(const struct ptos_clone_args *args, unsigned long size);",
+  "args": [
+    [
+      "args",
+      4,
+      "Pointer to the native 32-bit argument record."
+    ],
+    [
+      "size",
+      4,
+      "Byte size. The original prefix is 28 bytes. The optional PID output starts at size 32."
+    ]
+  ],
+  "description": [
+    "CLONE_VM (bit 0) starts a distinct PROCESS in the same ASPACE. CLONE_VM | CLONE_SAME_PROCESS (bit 1) adds a THREAD to the same PROCESS. Private-VM function-entry startup returns EINVFN.",
+    "In a new PROCESS, CLONE_COPY_STANDARD_HANDLES (bit 2) copies standard bindings, CLONE_COPY_CWD (bit 3) copies current directories and CLONE_COPY_ALL_HANDLES (bit 4) copies every descriptor binding when CONF_WITH_PROCESS_FILES is enabled. The latter includes standard handles. Independent descriptor tables share underlying open files and file positions. Resource-copy flags are invalid with CLONE_SAME_PROCESS. A new shared-VM process starts with no selected DTA or search state.",
+    "The entry function takes the opaque argument. A normal return terminates its THREAD with status zero. Set tls to null. Output words must be writable, native-aligned and disjoint from one another and from the entry, return-bridge and startup-stack areas.",
+    "Each field occupies four bytes, including pointer values on x32. Structure alignment is two on 68k and four on ARM/x32. Entry address and startup stack have additional architecture constraints. The configured stack alignment/minimum is 2/16 bytes on 68k, 8/16 on ARM and 16/256 on x32. Entry address alignment is 2, 4 and 1 bytes respectively."
+  ],
+  "result": "Returns a positive TID. Optional child_tid and child_pid stores publish initial identities only. Invalid flags, size, alignment or TLS return EINVAL. Bad ranges return EIMBA. Allocation and backing failures can return ENSMEM or EREADF. An exhausted identity or task limit can return EAGAIN. Unsupported policies return EINVFN without publication.",
+  "config": "Requires a managed user process with CONF_WITH_MULTITHREADING. This option defaults on for eligible x32, ARMv7 and 68k builds with user address spaces. The caller also needs usable architecture startup. The function signature describes the GEMDOS wrapper ABI.",
+  "paraTos": "The pTOS-hosted ParaTOS backend uses this native call internally to run a staged 68k guest in a distinct PROCESS sharing guest mappings. The guest GEMDOS dispatchers do not expose the opcode.",
+  "sources": [
+    [
+      "ptos",
+      "include/pclone.h",
+      "Structure, flags and opcode"
+    ],
+    [
+      "ptos",
+      "doc/clone-public-integration.txt",
+      "Publication and public startup contract"
+    ],
+    [
+      "ptos",
+      "tests/clone/abi_layout.c",
+      "Cross-ABI structure checks"
+    ],
+    [
+      "ptos",
+      "bdos/mintproc.c",
+      "GEMDOS process dispatcher"
+    ],
+    [
+      "ptos",
+      "bdos/Kconfig",
+      "Configuration gates"
+    ],
+    [
+      "ptos",
+      "tests/pclone/public_contract.h",
+      "Native runtime contract fixture"
+    ],
+    [
+      "paratos",
+      "host/ptos/runtime.c",
+      "ParaTOS native host clone consumer"
+    ],
+    [
+      "paratos",
+      "tests/ptos/pclone_guest.c",
+      "ParaTOS guest clone fixture"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "gemdos/gemdos_dispatch.c",
+      "POSIX guest GEMDOS dispatcher"
+    ]
+  ],
+  "related": [
+    "Pthjoin",
+    "Ptermgrp",
+    "Pexec",
+    "Pfork"
+  ],
+  "layout": {
+    "caption": "ptos_clone_args with optional child_pid",
+    "bytes": 32,
+    "alignment": 4,
+    "align68k": 2,
+    "fields": [
+      {
+        "name": "flags",
+        "offset": 0,
+        "bytes": 4,
+        "detail": "Unsigned CLONE_* mask."
+      },
+      {
+        "name": "entry",
+        "offset": 4,
+        "bytes": 4,
+        "detail": "Pointer to void entry(void *)."
+      },
+      {
+        "name": "argument",
+        "offset": 8,
+        "bytes": 4,
+        "detail": "Opaque argument value."
+      },
+      {
+        "name": "stack_base",
+        "offset": 12,
+        "bytes": 4,
+        "detail": "Start of user-provided stack."
+      },
+      {
+        "name": "stack_size",
+        "offset": 16,
+        "bytes": 4,
+        "detail": "Stack capacity in bytes."
+      },
+      {
+        "name": "tls",
+        "offset": 20,
+        "bytes": 4,
+        "detail": "Reserved. Must be zero."
+      },
+      {
+        "name": "child_tid",
+        "offset": 24,
+        "bytes": 4,
+        "detail": "Optional int32_t output pointer."
+      },
+      {
+        "name": "child_pid",
+        "offset": 28,
+        "bytes": 4,
+        "detail": "Optional int32_t output pointer, present at size 32 or larger."
+      }
+    ]
+  }
+}
+-->

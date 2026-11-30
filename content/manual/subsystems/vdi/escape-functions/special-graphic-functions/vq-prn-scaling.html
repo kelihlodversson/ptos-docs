@@ -1,0 +1,84 @@
+<!--
+{
+  "title": "vq_prn_scaling",
+  "path": "gem/vdi/escape/graphic/vq_prn_scaling.ui",
+  "id": "vq_prn_scaling",
+  "subsystem": "VDI",
+  "description": "Obtain scaling of the printer driver.",
+  "prototype": "fixed vq_prn_scaling( int16_t handle );",
+  "operation": "Obtain scaling of the printer\ndriver.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_prn_scaling.ui -->
+»Inquire printer scaling« - Obtain scaling of the printer
+driver.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_prn_scaling.ui -->
+5 (Escape 39)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_prn_scaling.ui -->
+The call vq_prn_scaling returns information whether the printer
+driver takes heed of the scaling passed in the <a href="/subsystems/aes/aes-structures/prn-settings/">PRN_SETTINGS</a>. If the
+driver does not support the function (i.e. an old driver), the binding
+returns -1 for the scaling. If we are dealing with a new driver that
+supports the function but does not scale, then this returns -1.
+<br>&nbsp;
+<br>If the driver performs the scaling, then the set scaling factor
+will be returned (0x10000L corresponds to 100 %).
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_prn_scaling.ui -->
+-1 if an old driver or scaling did not take place, else the set
+scaling factor (0x10000L corresponds to 100%).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_prn_scaling.ui -->
+As of <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> 5.00.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_prn_scaling.ui -->
+<a href="/subsystems/vdi/escape-functions/special-graphic-functions/">Special graphic functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_prn_scaling.ui -->
+<a href="/subsystems/vdi/escape-functions/special-graphic-functions/bindings-for-vq-prn-scaling/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

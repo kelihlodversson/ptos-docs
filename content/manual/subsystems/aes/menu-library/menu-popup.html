@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "menu_popup",
+  "path": "gem/aes/menu_/menu_popup.ui",
+  "id": "menu_popup",
+  "subsystem": "AES",
+  "description": "Take over the display and handling of a popup menu.",
+  "prototype": "int16_t menu_popup ( MENU *me_menu, int16_t me_xpos, int16_t\nme_ypos, MENU *me_mdata );",
+  "operation": "Take over the display and handling of a popup\nmenu.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/menu-library/menu-popup/bindings-for-menu-popup/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+»Menu popup« - Take over the display and handling of a popup
+menu.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+36
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+The call menu_popup takes over the display and handling of a
+popup menu, returning the user's selection. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">me_menu</td>
+<td> Pointer to the <a href="/subsystems/aes/aes-structures/menu/">structure</a> of the popup
+</td></tr>
+
+<tr><td class="historical-nowrap">me_xpos</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">me_ypos</td>
+<td> Y-coordinate of the menu's top left corner
+</td></tr>
+
+<tr><td class="historical-nowrap">me_mdata</td>
+<td> Pointer to the data of the selected menu entry
+
+</td></tr>
+</tbody></table></div>
+
+<br>If <i>mn_scroll</i> of <a href="/subsystems/aes/aes-structures/menu/">MENU</a> is set to 0 when menu_popup is
+called, a non-scrollable popup menu will be displayed.
+<br>&nbsp;
+<br>if <i>mn_scroll</i> of <a href="/subsystems/aes/aes-structures/menu/">MENU</a> is set to &gt;0 when menu_popup is
+called, a scrolling popup menu will be displayed; <i>height</i> of
+<a href="/subsystems/aes/aes-structures/mn-set/">MN_SET</a> determines it's height in items (note that Atari's AES
+implements up/down arrows within the popup for scrolling to maintain
+the same look and feel of dropdown menus as they can be attached to
+menubar items, note that NAES mimics this exact behavior). See also
+<a href="/subsystems/aes/menu-library/menu-settings/">menu_settings</a>.
+<br>&nbsp;
+<br>As of AES version 4.1, if <i>mn_scroll</i> of <a href="/subsystems/aes/aes-structures/menu/">MENU</a> is set to
+-1 when menu_popup is called, a dropdown list box instead of a popup
+menu will be displayed; this will have a scroll bar if eight entries
+or more exist.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+This function is available only with AES versions 3.30 and
+above.
+<br>&nbsp;
+<br>The presence of this function can be ascertained by a call of
+<a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_9">appl_getinfo</a> (opcode 9).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+<a href="/subsystems/aes/menu-library/">Menu library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+<a href="/subsystems/aes/menu-library/menu-popup/bindings-for-menu-popup/">Binding</a> &nbsp; <a href="/subsystems/aes/menu-library/menu-settings/">menu_settings</a> &nbsp; <a href="/os-variants/magic/additional-programs-for-magic/#XMEN_MGR">XMEN_MGR</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_popup.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/menu-library/menu-popup/">menu_popup</a> (<a href="/subsystems/aes/aes-structures/menu/">MENU</a> *me_menu, int16_t me_xpos,
+                    int16_t me_ypos,
+                    <a href="/subsystems/aes/aes-structures/menu/">MENU</a> *me_mdata)
+{
+   int_in[0]  = me_xpos;
+   int_in[1]  = me_ypos;
+   addr_in[0] = me_menu;
+   addr_in[1] = me_mdata;
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(36) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

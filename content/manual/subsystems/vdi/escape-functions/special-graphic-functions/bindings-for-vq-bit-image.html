@@ -1,0 +1,122 @@
+<!--
+{
+  "title": "Bindings for vq_bit_image",
+  "path": "gem/vdi/escape/graphic/vq_bit_image.ui",
+  "id": "Bindings_20for_20vq_bit_image",
+  "subsystem": "VDI",
+  "description": "Bindings for vq_bit_image",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 0
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_bit_image.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/subsystems/vdi/escape-functions/special-graphic-functions/vq-bit-image/">vq_bit_image</a>( int16_t handle, int16_t *ver, int16_t
+*maximg, int16_t *form );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t  <a href="/subsystems/vdi/escape-functions/special-graphic-functions/vq-bit-image/">vq_bit_image</a>( int16_t handle, int16_t *ver,
+                  int16_t *maximg,
+                  int16_t *form )
+{
+   <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0] = 0;
+
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 5;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5] = 2102;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a> ();
+
+   *ver    = <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[1];
+   *maximg = <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[2];
+   *form   = <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[3];
+
+  return ( <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/aes/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>5     # Function opcode</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # Entry in <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # Entry in <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>0     # Entry in <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>4     # Entry in <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+10</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5]</td>
+  <td>2102  # Escape/Sub-opcode</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0]</td>
+  <td>Return Value</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[1]</td>
+  <td>ver</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[2]</td>
+  <td>maximg</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>+6</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[3]</td>
+  <td>form</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

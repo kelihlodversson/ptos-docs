@@ -1,0 +1,138 @@
+<!--
+{
+  "title": "Bcostat",
+  "path": "bios/function/bcostat.u",
+  "id": "Bcostat",
+  "subsystem": "BIOS",
+  "description": "Bios output status",
+  "prototype": "int32_t Bcostat ( int16_t dev );",
+  "operation": "Bios output status",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/bios/bcostat/bindings-for-bcostat/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 8,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dev"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+Bios output status
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+8
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+The BIOS routine Bcostat establishes the status of a standard
+output device dev. The following devices can be specified for
+<i>dev</i> on the Atari:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center"><i>dev</i></td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>prn: (Printer/Parallel port)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>aux: (Aux device, the RS-232 port)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>con: (Console)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>Keyboard port</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>MIDI port</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td>Screen</td>
+</tr>
+<tr>
+  <td class="historical-align-center">6</td>
+  <td>ST compatible RS-232 port (Modem 1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">7</td>
+  <td>SCC channel B (Modem 2)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">8</td>
+  <td>TTMFP serial port (Modem 3)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">9</td>
+  <td>SCC channel A (Modem 4)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Note that the device numbers from 6 up are only available from
+the TOS030 of the Atari-TT.
+<br>&nbsp;
+<br><b>Note: According to Atari, the swap between the MIDI port (4)
+and the intelligent keyboard (3) compared to other BIOS functions
+has been retained from a bug in TOS 1.0 for reasons of
+compatibility.</b>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+The function returns the status of the output device, namely -1
+if characters could be written, and 0 if the buffer is full.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+<a href="/subsystems/bios/bcostat/bindings-for-bcostat/">Binding</a> &nbsp; <a href="/subsystems/bios/bconout/">Bconout</a> &nbsp; <a href="/subsystems/xbios/interface-programming/bconmap/">Bconmap</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bcostat.u -->
+<br>&nbsp;
+<pre>move.w    dev,-(sp)    ; Offset 2
+move.w    #8,-(sp)     ; Offset 0
+trap      #13          ; Call <a href="/subsystems/bios/">BIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,76 @@
+<!--
+{
+  "title": "Vread",
+  "path": "xbios/centscrn/vread.ui",
+  "id": "Vread",
+  "subsystem": "XBIOS",
+  "description": "Obtain the current video mode",
+  "prototype": "void Vread( VDO_PARAM *Result );",
+  "operation": "Obtain the current video mode",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/centscreen-xbios-extension/vread/bindings-for-vread/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vread.ui -->
+»Vread« - Obtain the current video mode
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vread.ui -->
+65
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vread.ui -->
+With one call you can know all the information about the installed
+video mode.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vread.ui -->
+<i>Result</i> is filled.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vread.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vread.ui -->
+<a href="/subsystems/xbios/centscreen-xbios-extension/">CENTScreen XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vread.ui -->
+<a href="/subsystems/xbios/centscreen-xbios-extension/vread/bindings-for-vread/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vread.ui -->
+<br>&nbsp;
+<pre>move.l    #Result,-(sp) ; Offset 2
+move.w    #65,-(sp)     ; Offset 0
+trap      #14           ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

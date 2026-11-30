@@ -1,0 +1,125 @@
+<!--
+{
+  "title": "edit_evnt",
+  "path": "gem/aes/edit_/edit_evnt.ui",
+  "id": "edit_evnt",
+  "subsystem": "AES",
+  "description": "Process editable object",
+  "prototype": "int16_t edit_evnt ( OBJECT *tree, int16_t obj, int16_t whdl,\nEVNT *events, int32_t *errcode );",
+  "operation": "Process editable object",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/editable-object-functions/edit-evnt/bindings-for-edit-evnt/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_evnt.ui -->
+»Edit object event« - Process editable object
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_evnt.ui -->
+215
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_evnt.ui -->
+The call edit_evnt causes events, i.e. mouse clicks and key
+presses, to be forwarded to the editable object and processed by it if
+appropriate. When an event has been processed, the corresponding bit
+in the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-pure-c-event-structure/#EVENT">EVENT</a> structure is cleared. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">tree</td>
+<td> RSC-tree of object
+</td></tr>
+
+<tr><td class="historical-nowrap">obj</td>
+<td> Object index
+</td></tr>
+
+<tr><td class="historical-nowrap">whdl</td>
+<td> Window handle or -1
+</td></tr>
+
+<tr><td class="historical-nowrap">events</td>
+<td> <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-pure-c-event-structure/#EVENT">EVENT</a> structure as for <a href="/subsystems/aes/window-dialogs/wdlg-evnt/">wdlg_evnt</a>, <a href="/subsystems/aes/font-selection-fnts/fnts-evnt/">fnts_evnt</a>; the events are
+processed by the dialog if they are intended for the associated window
+</td></tr>
+
+<tr><td class="historical-nowrap">errcode</td>
+<td> Error code (-200 = text buffer full)
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_evnt.ui -->
+The function returns the value 0 in case of error. The exact
+error-code in this case is stored in the variable <i>errcode.</i>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_evnt.ui -->
+As of <a href="/os-variants/magic/">MagiC</a> 5.20 by means of a shared library.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_evnt.ui -->
+<a href="/subsystems/aes/editable-object-functions/">Editable object functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_evnt.ui -->
+<a href="/subsystems/aes/editable-object-functions/edit-evnt/bindings-for-edit-evnt/">Binding</a> &nbsp; <a href="/subsystems/aes/editable-object-functions/keyboard-codes-for-g-edit/">Keyboard codes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_evnt.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/editable-object-functions/edit-evnt/">edit_evnt</a> ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int16_t obj, int16_t whdl,
+                 <a href="/subsystems/aes/aes-structures/evnt/">EVNT</a> *events, int32_t *errcode )
+{
+   int_in[0]  = obj;
+   int_in[1]  = whdl;
+
+   addr_in[0] = tree;
+   addr_in[1] = events;
+
+   int_out[1] = 0;          /* für alte SLB */
+   int_out[2] = 0;          /* für alte SLB */
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>( 215 )
+
+   *errcode = int_out[1..2];
+
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

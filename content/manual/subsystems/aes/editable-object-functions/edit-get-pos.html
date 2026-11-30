@@ -1,0 +1,137 @@
+<!--
+{
+  "title": "edit_get_pos",
+  "path": "gem/aes/edit_/edit_get_pos.ui",
+  "id": "edit_get_pos",
+  "subsystem": "AES",
+  "description": "Obtain important information about an editable object.?",
+  "prototype": "void edit_get_pos ( OBJECT *tree, int16_t obj, int16_t\n*xscroll, int32_t *yscroll, int8_t **cyscroll, int8_t **cursorpos,\nint16_t *cx, int16_t *cy );",
+  "operation": "Obtain important information about an\neditable object.?",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/editable-object-functions/edit-get-pos/bindings-for-edit-get-pos/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_pos.ui -->
+»Edit Object Get ?« - Obtain important information about an
+editable object.?
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_pos.ui -->
+216 (sub-opcode 5)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_pos.ui -->
+Exactly what the function edit_get_pos does is not known, as it
+only turns up in the binding mt_edit.c. From the parameters it seems
+to obtain information about cursor position and scrolling functions in
+an editable object. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>tree</i></td>
+  <td>RSC-tree of object</td>
+</tr>
+<tr>
+  <td><i>obj</i></td>
+  <td>Object index</td>
+</tr>
+<tr>
+  <td><i>xscroll</i></td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td><i>yscroll</i></td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td><i>cyscroll</i></td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td><i>cursorpos</i></td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td><i>cx</i></td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td><i>cy</i></td>
+  <td>&nbsp;</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_pos.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_pos.ui -->
+As of <a href="/os-variants/magic/">MagiC</a> 5.20 by means of a shared library.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_pos.ui -->
+<a href="/subsystems/aes/editable-object-functions/">Editable object functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_pos.ui -->
+<a href="/subsystems/aes/editable-object-functions/edit-get-pos/bindings-for-edit-get-pos/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_pos.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/aes/editable-object-functions/edit-get-pos/">edit_get_pos</a> ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int16_t obj,
+                    int16_t *xscroll, int32_t *yscroll,
+                    int8_t **cyscroll, int8_t **cursorpos,
+                    int16_t *cx, int16_t *cy )
+{
+   int_in[0]  = obj;
+   int_in[1]  = 5;      /* Sub-opcode for function */
+
+   addr_in[0] = tree;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>( 216 );
+
+   *xscroll = int_out[1];
+   *yscroll = int_out[2..3];
+   *cx      = int_out[4];
+   *cy      = int_out[5];
+
+   *cyscroll  = addr_out[0];
+   *cursorpos = addr_out[1];
+
+   return;
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

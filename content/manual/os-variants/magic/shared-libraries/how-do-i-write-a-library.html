@@ -1,0 +1,140 @@
+<!--
+{
+  "title": "How do I write a library?",
+  "path": "magic/sharelib.u",
+  "id": "How_20do_20I_20write_20a_20library_3F",
+  "subsystem": "tos.hyp",
+  "description": "How do I write a library?",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/sharelib.u -->
+<p>For this too there is a sample library SLB_DEMO, which contains
+all the required elements and descriptions. The best thing is to copy
+<a href="/os-variants/magic/shared-libraries/slb-demo-c/">SLB_DEMO.C</a>, <a href="/os-variants/magic/shared-libraries/libhead-s/">LIBHEAD.S</a> and <a href="/os-variants/magic/shared-libraries/slb-demo-prj/">SLB_DEMO.PRJ</a> and then modify the files to
+suit your requirements. It is most important to ensure that bit 3 of
+the flag in the program header of a library is set; one can use
+<a href="/os-variants/magic/shared-libraries/ph-bit3-ttp/">PH_BIT3.TTP</a> for this.
+</p>
+<p>LIBHEAD is the header for a shared library. The pointer to the
+function names can be omitted, otherwise it points to a table of
+pointers with the names of the library functions. The number of
+functions must be stated correctly, as must the table of functions and
+the library name, which is identical to the filename. When adding a
+function one has to ensure that the function number is adapted
+accordingly, and perhaps that the version number is increased.
+</p>
+<p>For publicly available shared libraries one has to ensure that
+documented function calls are never altered! They can either be
+supplemented with new parameters (the called function can inquire the
+number of parameters actually passed), or a new function number should
+be used.
+</p>
+<p>NULL-pointers are also permissible for the function pointers;
+they return a <a href="/subsystems/gemdos/gemdos-error-messages/#EINVFN">EINVFN</a> when the function is called.
+</p>
+<p>The following functions for (de-)initialization are obligatory:
+</p>
+<p><u>slb_init/slb_exit</u>
+</p>
+<p>These are called during loading and removal of the library
+respectively, and at that in supervisor-mode and in the context
+(process) of the library. Typically, slb_init loads a configuration
+file, allocates global memory for the library and opens a virtual
+VDI workstation. slb_exit writes back the configuration file,
+releases the memory again and closes the VDI workstation.
+</p>
+<p>If slb_init opens a file, then the handle can only be accessed
+again at slb_exit, as all other calls of the library run in the
+context of the calling application.
+</p>
+<p>From MagiC 6 onwards the library is passed a normal 'C'
+character string in the command line structure which contains the
+complete path of the shared library. If the shared library has to load
+configuration or RSC files, the path can be extracted and the filename
+of the configuration file assembled correspondingly.
+</p>
+<p>If slb_init terminates by reason of a bus error, for instance,
+then the caller will get <a href="/subsystems/gemdos/gemdos-error-messages/#EXCPT">EXCPT</a> as the result of the <a href="/subsystems/gemdos/system-functions/slbopen/">Slbopen</a> call. In
+order to intercept an unplanned termination of the library, the kernel
+installs an <a href="/subsystems/bios/the-system-variables/#etv_term">etv_term</a> handler for the library before calling
+slb_init/exit.
+</p>
+<p><u>slb_open/slb_close</u>
+</p>
+<p>These are called at the opening or closing of the library
+respectively. Once the library has been opened, the order is:
+</p>
+<pre>  slb_init()
+  slb_open()
+  slb_close()
+  slb_exit()
+</pre>
+<p>Unlike slb_init/slb_exit, slb_open/slb_close run in the context
+of the caller and in user-mode, with the user-stack of the caller,
+even if the <a href="/subsystems/gemdos/system-functions/slbopen/">Slbopen</a> call was performed in supervisor-mode.
+</p>
+<p>The library can also allocate memory at slb_open, though this
+belongs to the caller and should be released again at slb_close. In
+order to permit allocation of this reserved memory to the caller, the
+library is also passed the current process descriptor at slb_open,
+slb_close and at every function call.
+</p>
+<p><b>Warning:</b> Due to a bug in 5.20, the passing of the PD
+to slb_open and slb_close only works from MagiC 6 onwards.
+</p>
+<p>The kernel ensures that the open/close calls are nested
+correctly, i.e. a process can not open a library more than once.
+</p>
+<p>The kernel ensures that the open/close calls are nested
+correctly, i.e. a process cannot open a library more than once.
+</p>
+<p><u>Functions</u>
+</p>
+<p>Functions are not obligatory, so a library can hook in system
+calls also via the AES or DOS that are removed again at
+termination, yet generally functions are made available.
+</p>
+<p>A function is called with the following parameters on the stack:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-structures/process-descriptor-pd-resp-basepage/#PD">PD</a> *pd</td>
+<td> Process descriptor of the caller, corresponds to the associated
+slb_open()/close()
+</td></tr>
+
+<tr><td class="historical-nowrap">LONG fn</td>
+<td> Function number. Practical when several functions are
+amalgamated (identical function pointers in LIBHEAD)
+</td></tr>
+
+<tr><td class="historical-nowrap">WORD nargs</td>
+<td> Number of the following arguments, in WORDs. If a function has
+a variable number of parameters, one can ascertain the actual number.
+Very useful for extensions, without having to incorporate new
+functions. <b>Example:</b> If a function always expects a pointer,
+but optionally also a WORD, it will receive either 2 or 3 as
+<i>nargs.</i>
+</td></tr>
+
+<tr><td class="historical-nowrap">...</td>
+<td> The remaining parameters
+
+</td></tr>
+</tbody></table></div>
+
+<p>The functions are executed in the context of the caller and with
+its stack. As this call is generally made in user-mode, multitasking
+will not be interrupted even for longer operations. Depending on the
+function, the function result can be a LONG, a WORD, void etc.
+</p>
+<p>A function may alter registers d0-d2 and a0-a1, all other
+registers have to be saved if appropriate. In particular, register a2
+must not be altered, so that Pure-C routines may be called.
+</p>
+<!-- END_TOS.HYP -->
+</template>

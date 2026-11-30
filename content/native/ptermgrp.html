@@ -1,0 +1,70 @@
+<!--
+{
+  "name": "Ptermgrp",
+  "title": "Terminate all managed threads of the calling process",
+  "opcode": 402,
+  "prototype": "long Ptermgrp(short status);",
+  "args": [
+    [
+      "status",
+      2,
+      "Raw 16-bit PROCESS termination status."
+    ]
+  ],
+  "description": [
+    "The first accepted request latches the status. Siblings terminate at safe kernel boundaries. Syield, Pthjoin and PROCESS waits can reach cancellation checkpoints. Nested synchronous children and separate PROCESSes sharing the ASPACE retain their own lifetimes.",
+    "Final completion waits for every sibling to reach a cancellation checkpoint. PROCESS resources and public wait status settle after the last THREAD retires."
+  ],
+  "result": "Success does not return. Disabled or unmanaged requests return EINVFN. A reentrant termination-hook request can return EACCDN.",
+  "config": "Requires a managed user process with CONF_WITH_MULTITHREADING. This option defaults on for eligible x32, ARMv7 and 68k builds with user address spaces.",
+  "paraTos": "Neither the POSIX nor the pTOS-hosted 68k guest dispatcher exposes this opcode.",
+  "sources": [
+    [
+      "ptos",
+      "include/threadcalls.h",
+      "Public opcode"
+    ],
+    [
+      "ptos",
+      "doc/group-exit.txt",
+      "Cancellation and PROCESS completion"
+    ],
+    [
+      "ptos",
+      "tests/pclone/group_child.c",
+      "Nested child cancellation fixture"
+    ],
+    [
+      "ptos",
+      "bdos/mintproc.c",
+      "GEMDOS process dispatcher"
+    ],
+    [
+      "ptos",
+      "bdos/Kconfig",
+      "Configuration gates"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "gemdos/gemdos_dispatch.c",
+      "POSIX guest GEMDOS dispatcher"
+    ]
+  ],
+  "related": [
+    "Pclone",
+    "Pthjoin",
+    "Pterm",
+    "Pwaitpid"
+  ]
+}
+-->

@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "The info call (xfsl_info)",
+  "path": "protokol/xfsl.u",
+  "id": "The_20info_20call_20_28xfsl_info_29",
+  "subsystem": "tos.hyp",
+  "description": "The info call (xfsl_info)",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 0
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<a id="xfsl_info"></a>
+<p>With this call one can inquire about some of the features of the
+installed font-selector:
+</p>
+<blockquote>
+<pre>long xfsl_info (void);
+</pre>
+</blockquote>
+<p>If the return value is positive, then the following flags
+represent the features that are present (negative return values are,
+as usual, error-messages):
+</p>
+<blockquote>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Name</td>
+  <td>Value</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>XF_SIZE</td>
+  <td>0x0001</td>
+  <td>Size changes possible</td>
+</tr>
+<tr>
+  <td>XF_COLOR</td>
+  <td>0x0002</td>
+  <td>Colour changes possible</td>
+</tr>
+<tr>
+  <td>XF_ATTR</td>
+  <td>0x0004</td>
+  <td>Attribute changes possible</td>
+</tr>
+<tr>
+  <td>XF_WIDTH</td>
+  <td>0x0008</td>
+  <td>Width changes possible</td>
+</tr>
+<tr>
+  <td>XF_KERN</td>
+  <td>0x0010</td>
+  <td><a href="/subsystems/vdi/vdi-fundamentals/details-about-vector-fonts/kerning/">Kerning</a> changes possible</td>
+</tr>
+<tr>
+  <td>XF_SKEW</td>
+  <td>0x0020</td>
+  <td>Slope/skew changes possible</td>
+</tr>
+<tr>
+  <td>XF_ALIGN</td>
+  <td>0x0040</td>
+  <td><a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/#Alignment">Alignment</a> changes possible</td>
+</tr>
+<tr>
+  <td>XF_ROTATION</td>
+  <td>0x0080</td>
+  <td><a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/#Text_20rotation">Text rotation</a> possible</td>
+</tr>
+<tr>
+  <td>XF_FIX31</td>
+  <td>0x0100</td>
+  <td><a href="/subsystems/vdi/vdi-structures/fix31/">fix31</a> support</td>
+</tr>
+<tr>
+  <td>XF_POPUP</td>
+  <td>0x0200</td>
+  <td><a href="/conventions/protocols/xcontrol/xcontrol-functions/popup/">Popup</a> support</td>
+</tr>
+<tr>
+  <td>XF_DRAGDROP</td>
+  <td>0x0400</td>
+  <td>Drag&amp;Drop support</td>
+</tr>
+<tr>
+  <td>XF_MAPPING</td>
+  <td>0x0800</td>
+  <td>Understands mapping</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</blockquote>
+<p>Further features of the font-selector can be inquired indirectly
+via the <i>control</i> element of the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a> structure: On a
+successful <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/xfsl-init/">xfsl_init</a> call, those control-flags that the font-selector
+does not know are cleared.
+</p>
+<!-- END_TOS.HYP -->
+</template>

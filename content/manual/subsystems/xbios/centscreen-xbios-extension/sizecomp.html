@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "SizeComp",
+  "path": "xbios/centscrn/sizecomp.ui",
+  "id": "SizeComp",
+  "subsystem": "XBIOS",
+  "description": "Vgetsize compatibility",
+  "prototype": "int16_t SizeComp( int16_t Cmd );",
+  "operation": "Vgetsize compatibility",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/centscreen-xbios-extension/sizecomp/bindings-for-sizecomp/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+»SizeComp« - Vgetsize compatibility
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+83
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+Vgetsize compatibility.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">Cmd</td>
+  <td>Description</td>
+</tr>
+<tr>
+  <td class="historical-align-right">0</td>
+  <td>Return the real size of the original screen.</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>Put the height bit to 1 to return the extended</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&nbsp;</td>
+  <td>size of the video mode.</td>
+</tr>
+<tr>
+  <td class="historical-align-right">&gt;0</td>
+  <td>Return the extended size.</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-1</td>
+  <td>The current mode.</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+The old mode.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+<a href="/subsystems/xbios/centscreen-xbios-extension/">CENTScreen XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+<a href="/subsystems/xbios/centscreen-xbios-extension/sizecomp/bindings-for-sizecomp/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/sizecomp.ui -->
+<br>&nbsp;
+<pre>move.w    #Cmd,-(sp)  ; Offset 2
+move.w    #83,-(sp)   ; Offset 0
+trap      #14         ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

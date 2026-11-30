@@ -1,0 +1,55 @@
+<!--
+{
+  "title": "Partition type RAW",
+  "path": "anhang/anhang/xhdi/xhdi_en.ui",
+  "id": "Partition_20type_20RAW",
+  "subsystem": "tos.hyp",
+  "description": "Partition type RAW",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<p>XHDI-1.10 compliant drivers shall support the third partition
+type RAW (in addition to GEM and BGM). For these partitions, the
+following should be true:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">(1)</td>
+<td> The partition size is `arbitrary' (32-bit sector numbers).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">(2)</td>
+<td> The partition can be accessed as a BIOS device; <a href="/subsystems/bios/getbpb/">Getbpb</a>
+returns a NULL pointer (so that GEMDOS won't access it; however,
+calling <a href="/subsystems/bios/getbpb/">Getbpb</a> resets the driver internal media change state).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">(3)</td>
+<td> <a href="/subsystems/bios/rwabs/">Rwabs</a> (in physical or logical mode) and <a href="/subsystems/xhdi/xhdi-functions/xhreadwrite/">XHReadWrite</a> may be used
+to access the partition. The physical block size of the medium is used
+(see <a href="/subsystems/xhdi/xhdi-functions/xhinqtarget/">XHInqTarget</a>).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">(4)</td>
+<td> <a href="/subsystems/xhdi/xhdi-functions/xhinqdev2/">XHInqDev2</a> (as compared to <a href="/subsystems/xhdi/xhdi-functions/xhinqdev/">XHInqDev</a>) returns size and type of
+the partition.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>These extensions have been made to make it easier to create
+drivers for new filesystems for MiNT or <a href="/os-variants/magic/">MagiC</a> (like the Minix
+filesystem).
+</p>
+<p>See also: <a href="/subsystems/xhdi/#XHDI">XHDI specification</a> &nbsp; <a href="/subsystems/gemdos/">About the GEMDOS</a> &nbsp; <a href="/subsystems/bios/">About the BIOS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

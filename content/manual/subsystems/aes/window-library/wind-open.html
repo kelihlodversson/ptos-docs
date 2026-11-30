@@ -1,0 +1,121 @@
+<!--
+{
+  "title": "wind_open",
+  "path": "gem/aes/wind_/wind_open.ui",
+  "id": "wind_open",
+  "subsystem": "AES",
+  "description": "Opens a window.",
+  "prototype": "int16_t wind_open ( int16_t wi_ohandle, int16_t wi_owx, int16_t\nwi_owy, int16_t wi_oww, int16_t wi_owh );",
+  "operation": "Opens a window.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/window-library/wind-open/bindings-for-wind-open/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+»Open window« - Opens a window.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+101
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+The call wind_open displays a window on the screen. The
+following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>wi_ohandle</i></td>
+  <td>ID of the window to be opened</td>
+</tr>
+<tr>
+  <td><i>wi_owx</i></td>
+  <td>X-coordinate, <u>and</u></td>
+</tr>
+<tr>
+  <td><i>wi_owy</i></td>
+  <td>Y-coordinate of top left corner,</td>
+</tr>
+<tr>
+  <td><i>wi_oww</i></td>
+  <td>Width, <u>and</u></td>
+</tr>
+<tr>
+  <td><i>wi_owh</i></td>
+  <td>Height of the window</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> The window must have been created beforehand with
+<a href="/subsystems/aes/window-library/wind-create/">wind_create</a>. The <a href="/subsystems/aes/window-library/the-components-of-a-window/">components</a> title-bar, info-line and slider must have been
+set previously with a call of <a href="/subsystems/aes/window-library/wind-set/">wind_set</a>.
+<br>&nbsp;
+<br>When specifying the coordinates -1,-1,-1,-1 for <a href="/os-variants/magic/">MagiC</a> 3 onwards,
+the window will be placed at the next free position for iconifiable
+windows.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+<a href="/subsystems/aes/window-library/">Window library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+<a href="/subsystems/aes/window-library/wind-open/bindings-for-wind-open/">Binding</a> &nbsp; <a href="/subsystems/aes/window-library/wind-create/">wind_create</a> &nbsp; <a href="/subsystems/aes/window-library/wind-close/">wind_close</a> &nbsp; <a href="/subsystems/aes/window-library/wind-set/">wind_set</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_open.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/window-library/wind-open/">wind_open</a> (int16_t wi_ohandle, int16_t wi_owx,
+                   int16_t wi_owy, int16_t wi_oww,
+                   int16_t wi_owh)
+{
+   int_in[0]  = wi_ohandle;
+   int_in[1]  = wi_owx;
+   int_in[2]  = wi_owy;
+   int_in[3]  = wi_oww;
+   int_in[4]  = wi_owh;
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(101) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

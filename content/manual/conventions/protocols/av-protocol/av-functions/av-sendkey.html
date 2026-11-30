@@ -1,0 +1,72 @@
+<!--
+{
+  "title": "AV_SENDKEY",
+  "path": "protokol/AV/av_en.ui",
+  "id": "AV_SENDKEY",
+  "subsystem": "tos.hyp",
+  "description": "»AV_SENDKEY«",
+  "prototype": "",
+  "operation": "»AV_SENDKEY«",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/AV/av_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »AV_SENDKEY«
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Number:</td>
+<td> 0x4710
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> Using this message a Client can send the AV-Server any key
+events it may not use for itself.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>WORD 3</td>
+  <td>Keyboard state (ev_mmokstate)</td>
+</tr>
+<tr>
+  <td>WORD 4</td>
+  <td>Scan code of the pressed key (ev_mkreturn)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>As an unofficial extension ('CodeAlpha') there is a concept that
+allows ASCII characters for which no scancode exists to be passed as
+well. For this one passes 0 for the scancode, the desired ASCII value
+and in msg[5] the value $5048 (the latter to indicate that msg[4] is
+indeed valid and that no conversion via the scancode tables is
+required.
+<br>&nbsp;
+<br>This message should always be supported If possible, as with its
+help trans-application window cycling can be realised, for instance.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/conventions/protocols/av-protocol/av-functions/">AV functions</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/subsystems/aes/event-library/evnt-keybd/">evnt_keybd</a> &nbsp; <a href="/subsystems/aes/event-library/evnt-multi/">evnt_multi</a> &nbsp; <a href="/conventions/keyboard-scancodes/">Scancode table</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

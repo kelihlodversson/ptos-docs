@@ -1,7 +1,7 @@
 import inventory from './native-inventory.json';
 import abi from './abi.json';
-import type { HistoricalPage } from './historical';
-import type { Binding, Register } from './overlays';
+import type { ManualPage } from './manual-articles';
+import type { Binding, Register } from './reference-content';
 import type { CPU } from './targets';
 import { pollConfig } from './polling';
 
@@ -59,7 +59,7 @@ function vdiOperation(name: string, opcode: number, subcode: number) {
   return subcode === 0 && legacyVdi[opcode]?.includes(inputVdi[name] ?? name);
 }
 
-export function historicalBinding(page: HistoricalPage, cpu: CPU): Result {
+export function historicalBinding(page: ManualPage, cpu: CPU): Result {
   const t = (english: string, german: string) => page.language === 'en' ? english : german;
   const cpuName = cpu === 'arm' ? 'ARM' : cpu;
   const scope = `pTOS · ${cpuName}`;

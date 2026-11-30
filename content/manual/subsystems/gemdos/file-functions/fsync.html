@@ -1,0 +1,122 @@
+<!--
+{
+  "title": "Fsync",
+  "path": "gemdos/file/fsync.ui",
+  "id": "Fsync",
+  "subsystem": "GEMDOS",
+  "description": "Synchronize a file's in-core state with storage device.",
+  "prototype": "int16_t Fsync ( int16_t handle );",
+  "operation": "Synchronize a file's in-core state with storage\ndevice.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/fsync/bindings-for-fsync/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 259,
+      "args": [
+        {
+          "width": "W",
+          "operand": "handle"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsync.ui -->
+»Fsync« - Synchronize a file's in-core state with storage
+device.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsync.ui -->
+259 (0x0103)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsync.ui -->
+<br>&nbsp;
+<br>Fsync() transfers ("flushes") all modified in-core
+data of (i.e., modified buffer cache pages for) the file referred to
+by the file descriptor fd to the disk device (or other permanent
+storage device) so that all changed information can be retrieved even
+after the system crashed or was rebooted. This includes writing
+through or flushing a disk cache if present. The call blocks until the
+device reports that the transfer has completed. It also flushes
+metadata information associated with the file (see stat(2)).
+<br>&nbsp;
+<br>Calling Fsync() does not necessarily ensure that the entry in
+the directory containing the file has also reached disk. For that an
+explicit Fsync() on a file descriptor for the directory is also
+needed.
+<br>&nbsp;
+<br><b>Warning:</b> In MiNT this function is currently not
+implemented and calls <a href="/subsystems/gemdos/system-functions/sync/">Sync</a>() instead.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsync.ui -->
+On success, these system call return zero. Otherwise, it
+returns one of the following error codes:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EBADF">EBADF</a> :</td>
+<td> Incorrect file handle.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EIO">EIO</a> :</td>
+<td> An error occurred during synchronization.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EROFS">EROFS</a>: </td>
+<td>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EINVAL">EINVAL</a>: </td>
+<td> "handle" is bound to a special file which does not
+support synchronization.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsync.ui -->
+Available as of FreeMiNT version 1.15.10.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsync.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsync.ui -->
+<a href="/subsystems/gemdos/file-functions/fsync/bindings-for-fsync/">Binding</a> &nbsp; <a href="/subsystems/gemdos/system-functions/sync/">Sync</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsync.ui -->
+<br>&nbsp;
+<pre>move.w    handle,-(sp)  ; Offset 2
+move.w    #259,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

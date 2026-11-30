@@ -1,0 +1,83 @@
+<!--
+{
+  "title": "dfs_drv_open",
+  "path": "magic/DFS/dfs_en.ui",
+  "id": "dfs_drv_open",
+  "subsystem": "tos.hyp",
+  "description": "»dfs_drv_open«",
+  "prototype": "",
+  "operation": "»dfs_drv_open«",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/DFS/dfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »dfs_drv_open«
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">a0</td>
+  <td>=</td>
+  <td><a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/">DMD</a> *d</td>
+</tr>
+<tr>
+  <td class="historical-align-right">-&gt; d0</td>
+  <td>=</td>
+  <td>long errcode</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> MagiC supports exactly 26 simultaneously active filesystems
+that are assigned letters 'A'..'Z'. dfs_drv_open has two tasks:
+<br>&nbsp;
+
+<ol>
+<li><p> At the first access to a drive (say D:), the kernel creates a
+DMD (drive medium descriptor) and 'offers' this to the XFSs. The
+DOS_XFS offers this again to all <a href="/os-variants/magic/magic-s-dfs-concept/">DFS</a> drivers in turn. The entry
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-dfs/">d_dfs</a> is still a NULL-pointer, <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-drive/">d_drive</a> is initialized (between 0 and
+25, corresponding to 'A'..'Z'). The DFS drivers now attempt to
+recognize 'their' filesystem on the drive. If this succeeds, then
+d_dfs and <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-root/">d_root</a> have to be initialized, in which case the return
+value is then <a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a>. Else <a href="/subsystems/gemdos/gemdos-error-messages/#EDRIVE">EDRIVE</a> is reported, and the DOS_XFS tries the
+next DFS.
+<br>&nbsp;
+</p></li>
+<li><p> At a repeated access d_dfs is already initialized, and the DFS
+has the opportunity to test for a medium change. If everything is in
+order, E_OK has to be returned. Else the disk medium change routine
+of the kernel has to be called and <a href="/subsystems/bios/bios-error-messages/#E_CHNG">E_CHNG</a> returned. For this one
+obtains the pointer to the medium change routine of the kernel with
+<a href="/subsystems/gemdos/directory-functions/dcntl/">Dcntl</a>.
+<br>&nbsp;
+</p></li>
+</ol>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/os-variants/magic/magic-s-dfs-concept/the-make-up-of-a-dfs/">Make-up of a DFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/os-variants/magic/magic-s-dfs-concept/">MagiC's DFS-concept</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

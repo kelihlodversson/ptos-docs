@@ -1,0 +1,122 @@
+<!--
+{
+  "title": "init_mrecpeak",
+  "path": "xbios/startrac/init_mrp.ui",
+  "id": "init_mrecpeak",
+  "subsystem": "XBIOS",
+  "description": "Memory rec & peak output in interrupt",
+  "prototype": "int32_t xbios ( 500, 130, int16_t select, int32_t startadr,\nint32_t endadr );",
+  "operation": "Memory rec & peak output in interrupt",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/init-mrecpeak/bindings-for-init-mrecpeak/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#130"
+        },
+        {
+          "width": "W",
+          "operand": "select"
+        },
+        {
+          "width": "L",
+          "operand": "startadr"
+        },
+        {
+          "width": "L",
+          "operand": "enddadr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_mrp.ui -->
+»init_mrecpeak« - Memory rec &amp; peak output in interrupt
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_mrp.ui -->
+500, 130
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_mrp.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>select</i></td>
+<td> Recording type
+<br>0 = Record with 16 bits via FIFO
+<br>1 = Record with 16 bits via DSP
+<br>
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>startadr</i></td>
+<td> Record start address
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>endadr</i></td>
+<td> Record end address
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_mrp.ui -->
+Address return values
+<br>int32_t 0 Memposition
+<br>int32_t 8 Break
+<br>int32_t 12 Error
+<br>int32_t 16 Peak value
+<br>int32_t 24 Counter position
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_mrp.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_mrp.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_mrp.ui -->
+<a href="/subsystems/xbios/sound-routines/init-mrecpeak/bindings-for-init-mrecpeak/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/init_mrp.ui -->
+<br>&nbsp;
+<pre>move.l    enddadr,-(sp)   ; Offset 10
+move.l    startadr,-(sp)  ; Offset 6
+move.w    select,-(sp)    ; Offset 4
+move.w    #130,-(sp)      ; Offset 2
+move.w    #500,-(sp)      ; Offset 0
+trap      #14             ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       14(sp),sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

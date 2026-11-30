@@ -1,0 +1,241 @@
+<!--
+{
+  "title": "ct60_rw_parameter",
+  "path": "xbios/ct60/rd_param.ui",
+  "id": "ct60_rw_parameter",
+  "subsystem": "XBIOS",
+  "description": "Read or change a parameter inside the flash eprom.",
+  "prototype": "int32_t ct60_rw_parameter( int16_t mode, int32_t type_param,\nint32_t value );",
+  "operation": "Read or change a parameter inside the\nflash eprom.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/ct60-xbios-extension/ct60-rw-parameter/bindings-for-ct60-rw-parameter/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 50699,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mode"
+        },
+        {
+          "width": "L",
+          "operand": "type_param"
+        },
+        {
+          "width": "L",
+          "operand": "value"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rd_param.ui -->
+»ct60_rw_parameter« -Read or change a parameter inside the
+flash eprom.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rd_param.ui -->
+50699 (0xc60b)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rd_param.ui -->
+This XBIOS function reads or changes a parameter inside the
+flash eprom. The function returns the value.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">mode</td>
+<td> CT60_MODE_READ (0)
+<br>The value is read.
+<br>&nbsp;
+<br>CT60_MODE_WRITE (1)
+<br>The value is write.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">type_param</td>
+<td> CT60_PARAM_TOSRAM (0)
+<br>If the value is set to 1, the TOS is copied inside the SDRAM
+during boot (PMMU used and cookie PMMU created). If the value is set
+to 0, the TOS in flash eprom is used.
+<br>&nbsp;
+<br>CT60_BLITTER_SPEED (1)
+<br>If the value is set to 0, the blitter runs a 8/10 MHz. If the
+value is set to 1, the blitter runs a 16/20 MHz.
+<br>&nbsp;
+<br>CT60_CACHE_DELAY (2)
+<br>If the bit 0 of the value is cleared, the <a href="/reference/pexec/">Pexec</a> function is normal
+(flushes cache).
+<br>If the bit 0 of the value is set, the caches are disabled for 5
+seconds when a program is started under TOS with the <a href="/reference/pexec/">Pexec</a>
+function.
+<br>If the bit 1 of the value is set, there are an <a href="/subsystems/gemdos/file-functions/fread/">Fread</a> test and
+maybe a copyback alert if the code begin by $601A. With this alert you
+can remove the cache during 5 seconds.
+<br>If the bit 1 of the value is cleared, there is no copyback alert.
+<br>&nbsp;
+<br>CT60_BOOT_ORDER (3)
+<br><u>New boot</u>
+<br>If the value is set to 0, TOS boots from SCSI drives (0-7)
+before IDE drives (0-1).
+<br>If the value is set to 1, TOS boots from IDE drives (0-1)
+before SCSI drives (0-7).
+<br>If the value is set to 2, TOS boots from SCSI drives (7-0)
+before IDE drives (1-0).
+<br>If the value is set to 3, TOS boots from IDE drives (1-0)
+before SCSI drives (7-0).
+<br>
+<br>&nbsp;
+<br><u>Old boot</u>
+<br>If the value is set to 4, TOS boots from SCSI drives (0-7)
+before IDE drives (0-1).
+<br>If the value is set to 5, TOS boots from IDE drives (0-1)
+before SCSI drives (0-7).
+<br>If the value is set to 6, TOS boots from SCSI drives (7-0)
+before IDE drives (1-0).
+<br>If the value is set to 7, TOS boots from IDE drives (1-0)
+before SCSI drives (7-0).
+<br>
+<br>&nbsp;
+<br>CT60_CPU_FPU (4)
+<br>If the bit 0 of the <i>value</i> is cleared, the FPU is disabled.
+<br>&nbsp;
+<br>CT60_BOOT_LOG (5)
+<br>If the bit 0 is cleared, the stdout output of the AUTO folder
+files is writed inside a boot.log on the boot drive.
+<br>&nbsp;
+<br>CT60_VMODE (6)
+<br>Boot extended modecode for CTPCI graphic card: F030 modecode +
+extended bits:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>HORFLAG</td>
+  <td class="historical-align-right">0x200</td>
+  <td>for double width</td>
+</tr>
+<tr>
+  <td>HORFLAG2</td>
+  <td class="historical-align-right">0x400</td>
+  <td>for width increased</td>
+</tr>
+<tr>
+  <td>VESA_600</td>
+  <td class="historical-align-right">0x800</td>
+  <td>for SVGA 600</td>
+</tr>
+<tr>
+  <td>VESA_768</td>
+  <td class="historical-align-right">0x1000</td>
+  <td>for SVGA 768</td>
+</tr>
+<tr>
+  <td>VERTFLAG2</td>
+  <td class="historical-align-right">0x2000</td>
+  <td>for double height</td>
+</tr>
+<tr>
+  <td>BPS32</td>
+  <td class="historical-align-right">5</td>
+  <td>for True Color</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>CT60_SAVE_NVRAM_1 (7)
+<br>CT60_SAVE_NVRAM_2 (8)
+<br>CT60_SAVE_NVRAM_3 (9)
+<br>Reserved for <a href="/os-variants/tos-list/">TOS</a> NVM backup, do not use.
+<br>&nbsp;
+<br>CT60_PARAM_OFFSET_TLV (10)
+<br><i>value</i> contains a signed offset in points. A point is equal
+to 2.8 °C.
+<br>&nbsp;
+<br>CT60_ABE_CODE (11)
+<br>CT60_SDR_CODE (12)
+<br>Reserved for save ABE/SDR versions, do not use.
+<br>&nbsp;
+<br>CT60_CLOCK (13)
+<br>CTPCM boot clock frequency in KHz (65000-110000)
+<br>WARNING, if you increase frequency !!!
+<br>&nbsp;
+<br>CT60_PARAM_CTPCI (14)
+<br>If the bit 0 of the value is cleared, the <a href="/os-variants/tos-list/">TOS</a> boot on the native
+F030 IDE port.
+<br>If the bit 0 of the value is set, the <a href="/os-variants/tos-list/">TOS</a> boot n the CTPCI IDE
+port who replaces the F030 at the same address.
+<br>If the bit 1 of the value is cleared, the <a href="/subsystems/vdi/">VDI</a> not use the CTPCI
+PLX DMA (slower for <a href="/subsystems/vdi/raster-functions/vro-cpyfm/">vro_cpyfm</a>).
+<br>If the bit 1 of the value is set, the <a href="/subsystems/vdi/">VDI</a> use the CTPCI PLX DMA
+(faster for <a href="/subsystems/vdi/raster-functions/vro-cpyfm/">vro_cpyfm</a>).
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rd_param.ui -->
+The value or return:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/bios/bios-error-messages/#EBADRQ">EBADRQ</a> (-5)</td>
+<td> if the parameter is &gt;=15.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/bios/bios-error-messages/#EWRITF">EWRITF</a> (-10)</td>
+<td> for a write fault.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/bios/bios-error-messages/#EUNDEV">EUNDEV</a> (-15)</td>
+<td> if the flash device is not found.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rd_param.ui -->
+TOS 4.04 patched for CT60 hardware acceleration board.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rd_param.ui -->
+<a href="/subsystems/xbios/ct60-xbios-extension/">CT60 XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rd_param.ui -->
+<a href="/subsystems/xbios/ct60-xbios-extension/ct60-rw-parameter/bindings-for-ct60-rw-parameter/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rd_param.ui -->
+<br>&nbsp;
+<pre>move.l    value,-(sp)     ; Offset 8
+move.l    type_param,-(sp); Offset 4
+move.w    mode,-(sp)      ; Offset 2
+move.w    #$c60b,-(sp)    ; Offset 0
+trap      #14             ; call <a href="/subsystems/xbios/">XBIOS</a>
+lea       12(sp),sp       ; correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

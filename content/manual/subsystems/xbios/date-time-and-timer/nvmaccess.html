@@ -1,0 +1,146 @@
+<!--
+{
+  "title": "NVMaccess",
+  "path": "xbios/datetime/nvmacces.ui",
+  "id": "NVMaccess",
+  "subsystem": "XBIOS",
+  "description": "Configure the \"Non-Volatile Memory\" of the real-time clock.",
+  "prototype": "int16_t NVMaccess( int16_t op, int16_t start, int16_t count,\nint8_t *buffer );",
+  "operation": "Configure the \"Non-Volatile\nMemory\" of the real-time clock.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/date-time-and-timer/nvmaccess/bindings-for-nvmaccess/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 46,
+      "args": [
+        {
+          "width": "W",
+          "operand": "op"
+        },
+        {
+          "width": "W",
+          "operand": "start"
+        },
+        {
+          "width": "W",
+          "operand": "count"
+        },
+        {
+          "width": "L",
+          "operand": "buffer"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+»NVMacess« - Configure the "<b>N</b>on-<b>V</b>olatile
+<b>M</b>emory" of the real-time clock.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+46
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+The XBIOS routine NVMaccess permits the configuration of the
+NVM of the real-time clock. This has available 50 bytes of
+non-volatile RAM, where the last two bytes are used as a checksum. The
+following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>op</td>
+  <td>0 = Read out NVM and check the checksum.</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>1 = Write to NVM, check the checksum</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;and reset it</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>2 = Initialize NVM and set checksum</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>start</td>
+  <td>Start-byte.</td>
+</tr>
+<tr>
+  <td>count</td>
+  <td>Number of bytes to transfer.</td>
+</tr>
+<tr>
+  <td>buffer</td>
+  <td>Buffer from or to which to write.</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+The function returns the value 0 if no error has occurred. A
+value of -5 means that the arguments were not within the permitted
+region. A return value of -12 identifies an inconsistent checksum.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+Atari TT (TOS 3.xx) and Falcon (TOS 4.xx)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+<a href="/subsystems/xbios/date-time-and-timer/">Date, Time and Timer</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+<a href="/subsystems/xbios/date-time-and-timer/nvmaccess/bindings-for-nvmaccess/">Binding</a> &nbsp; <a href="/subsystems/xbios/date-time-and-timer/assignment-of-the-real-time-clock-s-nvm/">Assignment of the NVM</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/datetime/nvmacces.ui -->
+<br>&nbsp;
+<pre>pea       buffer       ; Offset 8
+move.w    count,-(sp)  ; Offset 6
+move.w    start,-(sp)  ; Offset 4
+move.w    op,-(sp)     ; Offset 2
+move.w    #46,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       $C(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

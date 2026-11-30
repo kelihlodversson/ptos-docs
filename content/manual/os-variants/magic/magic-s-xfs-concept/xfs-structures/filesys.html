@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "FILESYS",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "FILESYS",
+  "subsystem": "tos.hyp",
+  "description": "FILESYS",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<p>This structure is defined as follows:
+</p>
+<pre>typedef struct filesys
+{
+    struct  filesys *next;
+    LONG    fsflags;
+    LONG    (*root)       (WORD drv, <a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *fc);
+    LONG    (*lookup)     (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, BYTE *name, <a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *fc);
+    LONG    (*creat)      (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, BYTE *name, UWORD mode,
+                           WORD attrib, <a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *fc);
+    <a href="/os-variants/magic/magic-s-xfs-concept/xfs-structures/devdrv/">DEVDRV</a> *(*getdev)     (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *fc, LONG *devspecial);
+    LONG    (*getxattr)   (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *fc, <a href="/subsystems/gemdos/gemdos-structures/xattr/">XATTR</a> *xattr);
+    LONG    (*chattr)     (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *fc, WORD attr);
+    LONG    (*chown)      (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *fc, WORD uid, WORD gid);
+    LONG    (*chmode)     (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *fc, UWORD mode);
+    LONG    (*mkdir)      (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, BYTE *name, UWORD mode);
+    LONG    (*rmdir)      (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, BYTE *name);
+    LONG    (*remove)     (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, BYTE *name);
+    LONG    (*getname)    (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *relto, <a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, BYTE *pathname,
+                           WORD size);
+    LONG    (*rename)     (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *olddir, BYTE *oldname,
+                           <a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *newdir, BYTE *newname);
+    LONG    (*opendir)    (DIR *dirh, WORD tosflag);
+    LONG    (*readdir)    (DIR *dirh, BYTE *nm, WORD nmlen, <a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *fc);
+    LONG    (*rewinddir)  (DIR *dirh);
+    LONG    (*closedir)   (DIR *dirh);
+    LONG    (*pathconf)   (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, WORD which);
+    LONG    (*dfree)      (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, LONG *buf);
+    LONG    (*writelabel) (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, BYTE *name);
+    LONG    (*readlabel)  (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, BYTE *name, WORD namelen);
+    LONG    (*symlink)    (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, BYTE *name, BYTE *to);
+    LONG    (*readlink)   (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, BYTE *buf, WORD len);
+    LONG    (*hardlink)   (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *fromdir, BYTE *fromname,
+                           <a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *todir, BYTE *toname);
+    LONG    (*fscntl)     (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dir, BYTE *name, WORD cmd, LONG arg);
+    LONG    (*dskchng)    (WORD drv);
+    LONG    (*release)    (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *fc);
+    LONG    (*dupcookie)  (<a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *dest, <a href="/subsystems/gemdos/gemdos-structures/fcookie/">fcookie</a> *src);
+} FILESYS;
+</pre>
+<p>See also: <a href="/subsystems/gemdos/directory-functions/dcntl/">Dcntl</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/xfs-structures/fs-descr/">fs_descr</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/">MagiC's XFS-concept</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,145 @@
+<!--
+{
+  "title": "Program launch and TPA",
+  "index": true,
+  "id": "Program_20launch_20and_20TPA",
+  "sectionOrder": 4,
+  "sectionSources": [
+    [
+      "ptos",
+      "bdos/proc.c",
+      "Pexec staging, basepage allocation and launch"
+    ],
+    [
+      "ptos",
+      "bdos/elfld.c",
+      "Static image placement and basepage fields"
+    ],
+    [
+      "ptos",
+      "doc/process-entry.txt",
+      "Basepage calling conventions"
+    ],
+    [
+      "ptos",
+      "doc/pexec-legacy-modes.txt",
+      "Limits of the historical staging modes"
+    ],
+    [
+      "ptos",
+      "bdos/elfinterp.c",
+      "Interpreter loading and path resolution"
+    ],
+    [
+      "ptos",
+      "tests/interp_probe/check.c",
+      "Interpreter startup regression"
+    ]
+  ]
+}
+-->
+
+<template data-part="introduction">
+<p>Use <a href="/reference/pexecve/">Pexecve</a> for native vector-based launch. On m68k,
+  <a href="/reference/pexec/">Pexec</a> also launches ELF and classic GEMDOS PRG programs when their loaders are enabled.
+  Classic PRG startup places a basepage in the program’s Transient Program Area (TPA).
+  On ARM and x32, pTOS can launch compatible 68k PRG binaries through ParaTOS.</p>
+</template>
+
+<template data-part="section">
+<section aria-labelledby="elf-startup"> <h2 id="elf-startup" class="prm-section-heading ruled">ELF startup and memory in pTOS</h2> <p>Use <a href="/reference/pexecve/">Pexecve(0)</a> to load and run a native ELF executable with explicit vectors.
+    Link libcmini’s <code>elfcrt0.o</code> for static ELF vector entry. On classic 68k with a shared address space,
+<code>CONF_WITH_M68K_SHARED_EXEC</code> enables <code>Pexecve(0)</code> for the configured PRG or ELF loader.
+    On 68k, <a href="/reference/pexec/">Pexec(0)</a> also loads ELF when enabled, and <code>Pexec(3)</code> rejects staged ELF with <code>EPLFMT</code>.</p> <div class="table-scroll" tabindex="0" role="region" aria-label="ELF image placement and startup">  <table class="prm-rule-table"> <caption>ELF image placement and startup</caption> <thead><tr><th scope="col">Launch path</th><th scope="col">Memory placement</th><th scope="col">Initial entry</th></tr></thead> <tbody> <tr><th scope="row">Static ELF, single address space</th> <td class="table-prose">Load segments into the TPA following the basepage, with padding where alignment requires it.
+            Standard ELF entry reserves a 256 KiB stack area in the child’s TPA, which holds the initial vectors.</td> <td class="table-prose"><code>Pexecve(0)</code> on shared ARM and classic 68k uses the standard ELF stack.
+            Classic 68k <code>Pexec(0)</code> uses it for <a href="/os-variants/ptos/elf-entry/#entry-note">marked ELF</a> with
+<code>CONF_WITH_M68K_SHARED_EXEC</code>. Unmarked images keep basepage entry.</td></tr> <tr><th scope="row">Static ELF, private address space</th> <td class="table-prose">Load segments directly into the process’s private pages. The TPA holds the basepage. The image,
+            startup storage and user stack occupy their own ranges.</td> <td>Vector launch enters the executable at <code>AT_ENTRY</code> with the stack pointer at <code>argc</code>.
+            Private 68k <code>Pexec</code> modes 0, 100 and 200 derive the same ELF entry vectors from the classic tail and environment.</td></tr> <tr><th scope="row">ELF with <code>PT_INTERP</code></th> <td class="table-prose">Map the executable, interpreter and initial stack into the child’s private address space.
+            The interpreter resolves shared-library dependencies before it transfers control to the executable.</td> <td class="table-prose">The interpreter starts with its stack pointer at <code>argc</code>, followed by <code>argv</code>,
+<code>envp</code> and the auxiliary vector. See <a href="/os-variants/ptos/elf-entry/">ELF32 process entry</a>.</td></tr> </tbody> </table>  </div> <p>At standard ELF entry, use <code>AT_PTOS_BASEPAGE</code> to find the basepage. Classic programs and accessories use
+    the <a href="/os-variants/ptos/elf-entry/#basepage-entry">basepage entry convention</a>.
+    Shared-address-space kernel AES can give marked ELF accessories the same <a href="/os-variants/ptos/elf-entry/#startup-role">standard stack</a>
+with the accessory role.</p> <p>For static ELF, <code>p_tbase</code> holds the relocated entry address and <code>p_dlen</code> is zero.
+    The ELF loader reports the file-backed image through <code>p_tlen</code> and the trailing region through
+<code>p_bbase</code> and <code>p_blen</code>. Use the <code>PT_LOAD</code> records for individual segment boundaries.</p> <p>The classic TPA shrink example below applies to a 68k PRG. If its startup code reserves the stack in BSS,
+<code>p_blen</code> already includes those bytes.
+    See also <a href="/subsystems/gemdos/the-program-format/#elf-executables">The program format</a>.</p> </section>
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/gemdos.u -->
+<a id="TPA_20and_20Program_20launch"></a>
+<a id="Transient_20Program_20Area"></a>
+<p>At the launch of a program it is very important to return
+surplus memory to the operating system with <a href="/subsystems/gemdos/memory-management/mshrink/">Mshrink</a>, as otherwise
+there will be no memory available for other processes.
+</p>
+<p>A compiler normally takes over this task automatically; an
+assembler programmer, however, has to perform this task himself. The
+corresponding routine may look something like the following:
+</p>
+<pre>            .text
+
+            move.l    4(sp),a0      ; Pointer to <a href="/subsystems/gemdos/gemdos-structures/process-descriptor-pd-resp-basepage/#BASEPAGE">BASEPAGE</a>
+            lea       mystack,sp    ; Set stack pointer
+            move.l    #$100,d0      ; Length of basepage
+            add.l     $c(a0),d0     ; Length of the TEXT segment
+            add.l     $14(a0),d0    ; Length of the DATA segment
+            add.l     $1c(a0),d0    ; Length of the BSS segment
+            move.l    d0,-(sp)      ; Return to the stack
+            move.l    a0,-(sp)      ; Basepage address to stack
+            clr.w     -(sp)         ; Fill parameter
+            move.w    #$4a,-(sp)    ; <a href="/subsystems/gemdos/memory-management/mshrink/">Mshrink</a>
+            trap      #1            ; Call <a href="/subsystems/gemdos/">GEMDOS</a>
+            lea       $c(sp),sp     ; Correct stack
+            jsr       main          ; Call main program
+            move.w    d0,-(sp)      ; Return value of the program
+            move.w    #$4c,-(sp)    ; <a href="/reference/pterm/">Pterm</a>
+            trap      #1            ; Call <a href="/subsystems/gemdos/">GEMDOS</a>
+
+            .bss
+
+            .ds.l     2000          ; 8000 bytes stack
+mystack:    .ds.l     2
+</pre>
+<p><b>In plain language:</b> The required memory space is
+calculated by adding together the length of the basepage, the TEXT,
+the DATA and the BSS segments, as well as the stack (if necessary).
+All the required information resides in the basepage, whose address is
+passed as a parameter on the stack (4(sp)). The calculated value is
+then the number of bytes to which the TPA (Transient Program Area,
+memory range of a program) can be shrunk to.
+</p>
+<p><b>After execution of this procedure, the TPA of a program then
+has the following form:</b>
+</p>
+
+<table class="historical-table prm-rule-table classic-tpa-layout">
+  <caption>Classic PRG TPA after Mshrink</caption>
+  <thead><tr><th scope="col">Region (high to low)</th><th scope="col">Address</th><th scope="col">Length</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Stack</th><td>Stack pointer at the upper end</td><td>Space reserved by startup code</td></tr>
+    <tr><th scope="row">Uninitialized data (<code>BSS</code>)</th><td><code>p_bbase</code></td><td><code>p_blen</code></td></tr>
+    <tr><th scope="row">Initialized data (<code>DATA</code>)</th><td><code>p_dbase</code></td><td><code>p_dlen</code></td></tr>
+    <tr><th scope="row">Program code (<code>TEXT</code>)</th><td><code>p_tbase</code></td><td><code>p_tlen</code></td></tr>
+    <tr><th scope="row">Basepage</th><td><code>p_lowtpa</code></td><td>256 bytes</td></tr>
+  </tbody>
+</table>
+<p class="revision-note"><a href="https://github.com/freemint/tos.hyp/blob/20a9cfb4b78cd2c01579664289ddf5cd21721c08/bilder/gif/tpa_en.gif">Original TPA diagram</a></p>
+<p>The memory released in this way can now be used by GEMDOS for
+other purposes: perhaps for launching further programs, or to satisfy
+memory allocations via <a href="/subsystems/gemdos/memory-management/malloc/">Malloc</a> or <a href="/subsystems/gemdos/memory-management/mxalloc/">Mxalloc</a>.
+</p>
+<a id="TSR_20programs"></a>
+<a id="Terminate_20and_20Stay_20Resident"></a>
+<p>For a TSR program (<b>T</b>erminate and <b>S</b>tay
+<b>R</b>esident) too the required memory space can be found by the
+above method; the only difference is that programs of this type do
+<i>not</i> terminate themselves with <a href="/reference/pterm/">Pterm</a> but with <a href="/reference/ptermres/">Ptermres</a>, and
+with this anchor themselves resident in memory.
+</p>
+<p>See also: <a href="/subsystems/gemdos/gemdos-structures/process-descriptor-pd-resp-basepage/#BASEPAGE">BASEPAGE</a> &nbsp; <a href="/subsystems/gemdos/memory-management/">Memory management</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,100 @@
+<!--
+{
+  "title": "Sample code for signals",
+  "path": "gemdos/signale.u",
+  "id": "Sample_20code_20for_20signals",
+  "subsystem": "GEMDOS",
+  "description": "Sample code for signals",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/signale.u -->
+<p>The first program installs a signal-handler for the two signals
+<a href="/subsystems/gemdos/signals/#SIGUSR1">SIGUSR1</a> and <a href="/subsystems/gemdos/signals/#SIGUSR2">SIGUSR2</a>. With that one can test the nesting of both
+signals, if both are sent consecutively. The program should run in VT52
+or in MINIWIN. If one presses Ctrl-Alt-Esc during the
+"for()" delay loop, one can see that MagiC creates its own
+thread for each signal-handler. This has the advantage that under
+MagiC no events (mouse, timer, ...) will be lost while a signal is
+being processed.
+</p>
+<pre>------------------------------ snip --------------------------
+#include &lt;tos.h&gt;
+#include &lt;stdio.h&gt;
+
+void cdecl handler(long signr)
+{
+    long i;
+
+    printf("Handler: Signal %ld received.\n", signr);
+    <a href="/subsystems/gemdos/character-input-output/cconws/">Cconws</a>("<a href="/subsystems/gemdos/powerdos/#Wait">Wait</a>...");
+    for (i = 0; i &lt; 7000000L; i++)
+        ;
+    <a href="/subsystems/gemdos/character-input-output/cconws/">Cconws</a>("...OK\r\n");
+}
+
+int main( void )
+{
+    long ret;
+
+    printf("My ProcID is %d.\n", <a href="/subsystems/gemdos/process-functions/pgetpid/">Pgetpid</a>());
+    ret = (long) <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a>(<a href="/subsystems/gemdos/signals/#SIGUSR1">SIGUSR1</a>, handler);
+    printf("<a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a> =&gt; %ld\n", ret);
+    ret = (long) <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a>(<a href="/subsystems/gemdos/signals/#SIGUSR2">SIGUSR2</a>, handler);
+    printf("<a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a> =&gt; %ld\n", ret);
+    <a href="/subsystems/gemdos/character-input-output/cconin/">Cconin</a>();
+    return(0);
+}
+------------------------------ snap --------------------------
+</pre>
+<p>The second program shows the treatment of the <a href="/subsystems/gemdos/process-functions/psigreturn/">Psigreturn</a> call.
+Under MiNT this program only works if one doesn't use any AES calls
+(<a href="/subsystems/aes/event-library/evnt-keybd/">evnt_keybd</a> or <a href="/subsystems/aes/event-library/evnt-multi/">evnt_multi</a>), but uses, say, <a href="/subsystems/gemdos/character-input-output/cconin/">Cconin</a>. This means that the
+following program works under MagiC but crashes under MultiTOS (MiNT
+1.08+AES 4.1). The problem lies probably in the restoration of the
+supervisor stack (system stack pointer), where MultiTOS fails due to
+the non-homogenous concept AES&lt;-&gt;MiNT.
+</p>
+<pre>------------------------------ snip ---------------------------
+#include &lt;tos.h&gt;
+#include &lt;<a href="/subsystems/aes/aes-fundamentals/aes-bindings/#aes">aes</a>.h&gt;
+#include &lt;setjmp.h&gt;
+#include &lt;tosdefs.h&gt;
+#include &lt;stdio.h&gt;
+
+jmp_buf env;
+
+void cdecl handler(long signr)
+{
+    printf("Handler: Signal %ld received.\n", signr);
+    <a href="/subsystems/gemdos/character-input-output/cconws/">Cconws</a>("Perform <a href="/subsystems/gemdos/process-functions/psigreturn/">Psigreturn</a>()\r\n");
+    <a href="/subsystems/gemdos/process-functions/psigreturn/">Psigreturn</a>();
+    longjmp(env, 1);
+}
+
+int main( void )
+{
+    long ssp;
+
+    <a href="/reference/appl_init/">appl_init</a>();
+    printf("My ProcID is %d.\n", <a href="/subsystems/gemdos/process-functions/pgetpid/">Pgetpid</a>());
+    <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a>(<a href="/subsystems/gemdos/signals/#SIGUSR1">SIGUSR1</a>, handler);
+
+    if  (setjmp(env))
+        <a href="/subsystems/gemdos/character-input-output/cconws/">Cconws</a>("Coming from longjmp.\r\n");
+    else    <a href="/subsystems/gemdos/character-input-output/cconws/">Cconws</a>("Coming from setjmp.\r\n");
+    ssp = <a href="/subsystems/gemdos/system-functions/super/">Super</a>(0L);
+    <a href="/subsystems/gemdos/system-functions/super/">Super</a>((void *) ssp);
+    printf("ssp = 0%08lx\n", ssp);
+    <a href="/subsystems/aes/event-library/evnt-keybd/">evnt_keybd</a>();
+    return(0);
+}
+</pre>
+<p>See also: <a href="/subsystems/gemdos/signals/">Signals</a> &nbsp; <a href="/subsystems/gemdos/process-functions/">Process functions</a> &nbsp; <a href="/subsystems/gemdos/">GEMDOS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

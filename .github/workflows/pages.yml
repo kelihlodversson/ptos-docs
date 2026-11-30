@@ -31,18 +31,12 @@ jobs:
           node --input-type=module <<'JS' >> "$GITHUB_OUTPUT"
           import { readFileSync } from 'node:fs';
           const sources = JSON.parse(readFileSync('src/data/sources.json', 'utf8'));
-          for (const key of ['tos', 'ptos', 'paratos', 'libcmini', 'udo']) {
+          for (const key of ['ptos', 'paratos', 'libcmini']) {
             const { repo, revision } = sources[key];
             if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !/^[a-f0-9]{40}$/.test(revision)) throw new Error(key);
             console.log(`${key}_repo=${repo}\n${key}_revision=${revision}`);
           }
           JS
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          repository: ${{ steps.sources.outputs.tos_repo }}
-          ref: ${{ steps.sources.outputs.tos_revision }}
-          path: .upstream/tos.hyp
-          persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: ${{ steps.sources.outputs.ptos_repo }}
@@ -61,16 +55,7 @@ jobs:
           ref: ${{ steps.sources.outputs.paratos_revision }}
           path: .upstream/ParaTos
           persist-credentials: false
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          repository: ${{ steps.sources.outputs.udo_repo }}
-          ref: ${{ steps.sources.outputs.udo_revision }}
-          path: .upstream/udo
-          persist-credentials: false
       - run: npm ci
-      - run: npm run import -- .upstream/tos.hyp --check
-      - run: scripts/build-udo.sh .upstream/udo .upstream/bin/udo
-      - run: npm run import:historical -- .upstream/tos.hyp .upstream/bin/udo --check
       - run: node scripts/import-native-bindings.mjs .upstream/pTOS --check
       - run: node scripts/validate-upstream.mjs .upstream/pTOS .upstream/libcmini .upstream/ParaTos
       - run: npx playwright install --with-deps chromium
@@ -106,15 +91,16 @@ jobs:
             /os-variants/ /os-variants/ptos/ /os-variants/ptos/ptos-ini/ /os-variants/ptos/desktop-and-console/ \
             /os-variants/ptos/fonts/ /os-variants/ptos/elf-entry/ /conventions/ /conventions/protocols/xcontrol/ \
             /reference/fclose/ /reference/pexec/ /reference/pexecve/ /reference/appl_init/ /reference/ssystem/ \
-            /reference/fpoll-time64/ /historical/en/fpoll/ /historical/en/fselect/ /historical/en/fcntl/ \
+            /reference/fpoll-time64/ /subsystems/gemdos/file-functions/fpoll/ /subsystems/gemdos/file-functions/fselect/ /subsystems/gemdos/file-functions/fcntl/ \
             /subsystems/gemdos/support-for-alternative-file-systems/ \
             /reference/shel-writeve/ /reference/shel-readve/ /reference/pexecve-guest-ssystem/ \
             /subsystems/cuis/ /subsystems/cuis/sessions/ /reference/cuis-session-query/ \
             /abi/cuis/ /subsystems/aes/cuis/ /subsystems/aes/cuis/sessions/ \
-            /historical/en/fopen/ /historical/de/contents/ /reference/pclone/ /gfa-basic/; do
+            /historical/en/fopen/ /subsystems/gemdos/file-functions/fopen/ /conventions/protocols/av-protocol/ /reference/pclone/ /gfa-basic/; do
             url="https://docs.ptos.dev${path}"
             canonical="$url"
             case "$path" in
+              /historical/en/fopen/) canonical="https://docs.ptos.dev/subsystems/gemdos/file-functions/fopen/" ;;
               /abi/cuis/) canonical="https://docs.ptos.dev/subsystems/cuis/" ;;
               /subsystems/aes/cuis/*) canonical="https://docs.ptos.dev/subsystems/${path#/subsystems/aes/}" ;;
               /reference/pexecve-guest-ssystem/) canonical="https://docs.ptos.dev/reference/pexecve/#paratos" ;;

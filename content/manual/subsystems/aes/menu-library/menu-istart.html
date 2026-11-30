@@ -1,0 +1,117 @@
+<!--
+{
+  "title": "menu_istart",
+  "path": "gem/aes/menu_/menu_istart.ui",
+  "id": "menu_istart",
+  "subsystem": "AES",
+  "description": "Align a submenu entry.",
+  "prototype": "int16_t menu_istart ( int16_t flag, OBJECT *tree, int16_t\nimenu, int16_t item );",
+  "operation": "Align a submenu entry.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/menu-library/menu-istart/bindings-for-menu-istart/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_istart.ui -->
+»Menu istart« - Align a submenu entry.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_istart.ui -->
+38
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_istart.ui -->
+The call menu_istart enables the alignment of a submenu item
+vertically with the corresponding entry of the parent (main) menu. The
+following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">flag</td>
+<td> 1 = Align, 0 = Don't align
+</td></tr>
+
+<tr><td class="historical-nowrap">tree</td>
+<td> Address of the menu object tree
+</td></tr>
+
+<tr><td class="historical-nowrap">imenu</td>
+<td> Index of the submenu entry that is to be aligned
+</td></tr>
+
+<tr><td class="historical-nowrap">item</td>
+<td> Index of the menu entry with which the submenu is to be
+associated
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_istart.ui -->
+An error has arisen only if the value 0 is returned; a positive
+number is the object index of the submenu item currently aligned with
+its parent menu entry.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_istart.ui -->
+This function is available only with AES versions 3.30 and
+above.
+<br>&nbsp;
+<br>The presence of this function can be ascertained with a call of
+<a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_9">appl_getinfo</a> (opcode 9).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_istart.ui -->
+<a href="/subsystems/aes/menu-library/">Menu library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_istart.ui -->
+<a href="/subsystems/aes/menu-library/menu-istart/bindings-for-menu-istart/">Binding</a> &nbsp; <a href="/subsystems/aes/menu-library/menu-attach/">menu_attach</a> &nbsp; <a href="/os-variants/magic/additional-programs-for-magic/#XMEN_MGR">XMEN_MGR</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_istart.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/menu-library/menu-istart/">menu_istart</a> (int16_t flag, <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree,
+                     int16_t imenu,
+                     int16_t item)
+{
+   int_in[0]  = flag;
+   int_in[1]  = imenu;
+   int_in[2]  = item;
+   addr_in[0] = tree;
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(38) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

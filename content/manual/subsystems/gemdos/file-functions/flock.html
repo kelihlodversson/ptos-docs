@@ -1,0 +1,158 @@
+<!--
+{
+  "title": "Flock",
+  "path": "gemdos/file/flock.ui",
+  "id": "Flock",
+  "subsystem": "GEMDOS",
+  "description": "Lock or unlock part of a file.",
+  "prototype": "int32_t Flock ( int16_t handle, int16_t mode, int32_t start,\nint32_t length );",
+  "operation": "Lock or unlock part of a file.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/flock/bindings-for-flock/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 92,
+      "args": [
+        {
+          "width": "W",
+          "operand": "handle"
+        },
+        {
+          "width": "W",
+          "operand": "mode"
+        },
+        {
+          "width": "L",
+          "operand": "start"
+        },
+        {
+          "width": "L",
+          "operand": "length"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/flock.ui -->
+»File record locking« - Lock or unlock part of a file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/flock.ui -->
+92
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/flock.ui -->
+The GEMDOS routine Flock serves to protect portions of a file
+from access by other processes. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> File ID
+</td></tr>
+
+<tr><td class="historical-nowrap">mode</td>
+<td>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Apply lock
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Remove lock
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">start</td>
+<td> Start position in the file
+</td></tr>
+
+<tr><td class="historical-nowrap">length</td>
+<td> Number of bytes affected
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Warning:</b> This function is optional, hence the call may
+return <a href="/subsystems/gemdos/gemdos-error-messages/#EINVFN">EINVFN</a> as a reply. In particular, one should note that Flock
+need not be available on <i>all</i> installed file-systems.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/flock.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a> :</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ELOCKED">ELOCKED</a> :</td>
+<td> Overlapping portion of file already locked
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENSLOCK">ENSLOCK</a> :</td>
+<td> Matching lock not found for removal
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/flock.ui -->
+Only present when '<a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-flk/">_FLK</a>' cookie exists.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/flock.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/flock.ui -->
+<a href="/subsystems/gemdos/file-functions/flock/bindings-for-flock/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fcreate/">Fcreate</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fopen/">Fopen</a> &nbsp; <a href="/reference/fclose/">Fclose</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fdelete/">Fdelete</a> &nbsp; <a href="/reference/ptermres/">Ptermres</a> &nbsp;
+<a href="/subsystems/gemdos/file-functions/fcntl/#F_SETLK">F_SETLK</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/flock.ui -->
+<br>&nbsp;
+<pre>move.l    length,-(sp)  ; Offset 10
+move.l    start,-(sp)   ; Offset  6
+move.w    mode,-(sp)    ; Offset  4
+move.w    handle,-(sp)  ; Offset  2
+move.w    #92,-(sp)     ; Offset  0
+trap      #1            ; <a href="/subsystems/gemdos/">GEMDOS</a>
+lea       $E(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

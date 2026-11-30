@@ -1,0 +1,159 @@
+<!--
+{
+  "title": "Dlock",
+  "path": "gemdos/dir/dlock.ui",
+  "id": "Dlock",
+  "subsystem": "GEMDOS",
+  "description": "Lock a BIOS device or releases it again.",
+  "prototype": "int32_t Dlock ( int16_t mode, int16_t drv );",
+  "operation": "Lock a BIOS device or releases it again.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/directory-functions/dlock/bindings-for-dlock/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 309,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mode"
+        },
+        {
+          "width": "W",
+          "operand": "drv"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dlock.ui -->
+»Dlock« - Lock a BIOS device or releases it again.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dlock.ui -->
+309
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dlock.ui -->
+The function Dlock permits the locking of the BIOS device
+<i>drv</i>, or releasing it again. On a locked drive no GEMDOS file
+operations are permitted; <a href="/subsystems/bios/rwabs/">Rwabs</a> is only allowed for the locking
+process.
+<br>&nbsp;
+<br>The purpose of the function is to allow low-level programs (such
+as those for formatting) to perform (X)BIOS functions, while the
+device remains locked for normal file accesses.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">Bit 0 of <i>mode</i> = 1:</td>
+  <td>Lock device</td>
+</tr>
+<tr>
+  <td class="historical-align-right">= 0:</td>
+  <td>Release device</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>If a process is terminated that still holds a lock on a device,
+then this lock will be lifted.
+<br>&nbsp;
+<br>Bit 1 of <i>mode</i> indicates which return values are desired.
+If this bit is set, and the corresponding device is already locked by
+another process (or if another process has opened files on this
+device), then this process' ID will be returned. This permits more
+meaningful error-messages to the user, as one can now disclose which
+process is using the device if the locking should go wrong.
+<br>&nbsp;
+<br>All other bits of <i>mode</i> are reserved and must be set to
+0.
+<br>&nbsp;
+<br>Locking of a device with immediately following release of the
+same is very similar to a media change. One should merely note that it
+is not possible to lock if files are still open on the specified
+device.
+<br>&nbsp;
+<br><b>Note for <a href="/os-variants/magic/">MagiC</a>:</b> Before locking of the drive, provided a
+file-system exists for the drive, the caches will be written back via
+the vector <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-sync/">xfs_sync</a>. Then the kernel inquires via <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-drv-close/">xfs_drv_close</a>
+whether the drive may be locked. If so, the XFS releases its
+structures and then signals the kernel that it too can release its
+structures for the drive, and perform the lock.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dlock.ui -->
+The function can return the following values:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a> :</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a> :</td>
+<td> Device could not be locked, as open files or directories exist
+on it
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EDRIVE">EDRIVE</a> :</td>
+<td> <i>drv</i> is not a valid BIOS device
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ELOCKED">ELOCKED</a> :</td>
+<td> Device is already locked by another process
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENSLOCK">ENSLOCK</a> :</td>
+<td> Device has been released already
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dlock.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.93
+exists, and <a href="/os-variants/magic/">MagiC</a> as of Version 3.0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dlock.ui -->
+<a href="/subsystems/gemdos/directory-functions/">Directory functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dlock.ui -->
+<a href="/subsystems/gemdos/directory-functions/dlock/bindings-for-dlock/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/">XFS-concept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dlock.ui -->
+<br>&nbsp;
+<pre>move.w    drv,-(sp)    ; Offset 4
+move.w    mode,-(sp)   ; Offset 2
+move.w    #309,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

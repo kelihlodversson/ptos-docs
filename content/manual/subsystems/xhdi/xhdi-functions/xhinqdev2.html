@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "XHInqDev2",
+  "path": "anhang/anhang/xhdi/xhdi_en.ui",
+  "id": "XHInqDev2",
+  "subsystem": "tos.hyp",
+  "description": "Inquire major and minor device number, start sector and Bios parameter block (BPB) of a device.",
+  "prototype": "LONG XHInqDev2 ( UWORD bios_device, UWORD *major, UWORD *minor,\nULONG *start_sector, BPB *bpb, ULONG *blocks, BYTE *partid );",
+  "operation": "Inquire major and minor device number, start\nsector and Bios parameter block (BPB) of a device.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+»XHInqDev2« - Inquire major and minor device number, start
+sector and Bios parameter block (BPB) of a device.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+12
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+XHInqDev2 returns major device number, minor device number,
+starting sector, <a href="/subsystems/bios/bios-structures/bpb/">BPB</a>, size and partition ID of a given BIOS device
+(<b>Note:</b> Getting the <a href="/subsystems/bios/bios-structures/bpb/">BPB</a> this way will <i>not</i> reset the
+internal media-change state).
+<br>&nbsp;
+<br><b>Note 2:</b> The caller provides a pointer to the BPB
+structure, which is filled by the driver.
+<br>&nbsp;
+<br>The function is available only with XHDI version 1.10 and
+above.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a>, EDRNVR (device not responding, e,g. medium not inserted),
+<a href="/subsystems/gemdos/gemdos-error-messages/#EDRIVE">EDRIVE</a> (wrong BIOS device number) or some other applicable
+error-code. If the error-code is <a href="/subsystems/bios/bios-error-messages/#EDRVNR">EDRVNR</a>, <i>major</i> and
+<i>minor</i> <i>start_sector</i> contain the correct values anyway.
+<br>&nbsp;
+<br>If <i>start_sector</i> is 0xFFFFFFFF, the device is only
+temporarily inaccessible (example: you have inserted a cartridge with
+two partitions, but three drive bits have been reserved for the
+device).
+<br>&nbsp;
+<br>The BPB is invalid if the structure element <i>recsiz</i> is
+zero.
+<br>&nbsp;
+<br>If the partition ID isn't available (possible reason: no
+standard Atari root sector or no root sector at all), an empty string
+is returned.
+<br>&nbsp;
+<br>Starting with XHDI 1.20 for MSDOS-compatible media the one
+byte partition code is returned as:
+<br>partid[0] = '\0' (zero byte)
+<br>partid[1] = 'D' (for 'DOS')
+<br>partid[2] = Partition code
+<br>&nbsp;
+<br><b>Note:</b> A filesystem is fully described by major and minor
+device number and the starting block number. This does <i>not</i>
+mean that it is necessarily a FAT filesystem.
+<br>&nbsp;
+<br><b>Note 2:</b> The caller may pass a zero pointer for
+<i>major</i>, <i>minor</i>, <i>start_sector</i>, <i>bpb</i>,
+<i>blocks</i> and <i>partid.</i>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/subsystems/xhdi/xhdi-functions/">XHDI functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/subsystems/xhdi/arbitration/">Arbitration</a> &nbsp; <a href="/subsystems/bios/the-system-variables/#UDO__drvbits">_drvbits</a> &nbsp; <a href="/subsystems/xhdi/recommended-partition-types/">Partition types</a> &nbsp; <a href="/subsystems/bios/the-system-variables/">System variables</a> &nbsp; <a href="/subsystems/xhdi/xhdi-cookie/">XHDI cookie</a> &nbsp; <a href="/subsystems/xhdi/#XHDI">XHDI</a>
+terminology
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

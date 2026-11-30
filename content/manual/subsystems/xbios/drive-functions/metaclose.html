@@ -1,0 +1,85 @@
+<!--
+{
+  "title": "Metaclose",
+  "path": "xbios/laufwerk/metaclos.ui",
+  "id": "Metaclose",
+  "subsystem": "XBIOS",
+  "description": "Release a MetaDOS device again.",
+  "prototype": "int32_t Metaclose( int16_t drive );",
+  "operation": "Release a MetaDOS device again.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/drive-functions/metaclose/bindings-for-metaclose/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 50,
+      "args": [
+        {
+          "width": "W",
+          "operand": "drive"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+»Metaclose« - Release a <a href="/subsystems/xbios/metados/">MetaDOS</a> device again.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+50
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+The function releases the drive <i>drive</i> again.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+The function returns a value of the type int32_t.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+This function is only available when <a href="/subsystems/xbios/metados/">MetaDOS</a> has been installed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+<a href="/subsystems/xbios/drive-functions/">Drive functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+<a href="/subsystems/xbios/drive-functions/metaclose/bindings-for-metaclose/">Binding</a> &nbsp; <a href="/subsystems/xbios/drive-functions/metaopen/">Metaopen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metaclos.ui -->
+<br>&nbsp;
+<pre>move.w    drive,-(sp)  ; Offset 2
+move.w    #50,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,139 @@
+<!--
+{
+  "title": "XSSI protocol",
+  "index": true,
+  "id": "XSSI_20protocol",
+  "sectionOrder": 15
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xssi.u -->
+<a id="Protocol_2C_20XSSI"></a>
+<p>A major problem for the programmer of a screen saver is that
+many applications know nothing about what is currently happening
+before the user's eyes on the screen. Accordingly they continue to
+output their information to the screen, even though actually it has
+now been taken over by the screen saver. So that an application can be
+certain of the state of the screen saver, and in some circumstances
+may even influence it, there exists the so-called XSSI standard (where
+XSSI stands for 'e<b>X</b>tended <b>S</b>creen<b>S</b>aver
+<b>I</b>nterface'), which was suggested by Julian Reschke.
+</p>
+<p>The value of the XSSI cookie is a pointer to the following
+structure:
+</p>
+<pre>typedef struct
+{
+     LONG id;
+     WORD version;
+     WORD save_stat;
+     WORD prg_stat;
+     LONG vec_stat;
+} INFOXSSI;
+</pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>id</i></td>
+<td> Each screen saver enters its XBRA identifier as <i>id.</i>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td><i>id</i></td>
+  <td>screen saver</td>
+</tr>
+<tr>
+  <td>DAWN</td>
+  <td>Before Dawn</td>
+</tr>
+<tr>
+  <td>BBLS</td>
+  <td>BUBBLES</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>version</i></td>
+<td> The version number of the XSSI protocol is entered in
+<i>version.</i> 'Before Dawn' at present uses the version number
+0x101.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>save_stat</i></td>
+<td> An application can find out whether the saver is active at the
+time with <i>save_stat.</i> A value of 0 means that the saver is not
+active, a negative value means that it has kicked in.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>prg_stat</i></td>
+<td> With <i>prg_stat</i> an application can inform 'Before Dawn'
+how it is to behave. <i>prg_stat</i> can take the following values:
+<br>&nbsp;
+<br>prg_stat = 0 Save normally
+<br>prg_stat = 1 Never save
+<br>prg_stat = -1 Save immediately
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>vec_stat</i></td>
+<td> <i>vec_stat</i> indicates which system vectors are monitored.
+This value represents a bit-field. Its assignment is as follows:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Bit</td>
+  <td>System vector</td>
+</tr>
+<tr>
+  <td>0</td>
+  <td>Keyboard</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>Mouse</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>Joystick</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>MIDI</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Modem 1</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>Modem 2</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>Serial 1</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>LAN port or Serial 2</td>
+</tr>
+<tr>
+  <td>8-14</td>
+  <td>Other vectors</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td>Window events</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

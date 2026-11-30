@@ -1,0 +1,85 @@
+<!--
+{
+  "title": "Dsp_Lock",
+  "path": "xbios/dsp56001/lock.ui",
+  "id": "Dsp_Lock",
+  "subsystem": "XBIOS",
+  "description": "Inquire availability of the DSP",
+  "prototype": "int16_t Dsp_Lock( void );",
+  "operation": "Inquire availability of the DSP",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/dsp-programming/dsp-lock/bindings-for-dsp-lock/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 104,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lock.ui -->
+»Dsp_Lock« - Inquire availability of the DSP
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lock.ui -->
+104
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lock.ui -->
+The function Dsp_Lock inquires whether the DSP is available for
+calling applications and has not been blocked by something else.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lock.ui -->
+The function returns the value -1 if the DSP is being used
+already by another process. A return value of 0 on the other hand
+signifies the availability of the DSP and blocks this simultaneously
+for others, until a call of <a href="/subsystems/xbios/dsp-programming/dsp-unlock/">Dsp_Unlock</a> is received.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lock.ui -->
+The function is available only on computers with the DSP-56001
+signal processor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lock.ui -->
+<a href="/subsystems/xbios/dsp-programming/">DSP programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lock.ui -->
+<a href="/subsystems/xbios/dsp-programming/dsp-lock/bindings-for-dsp-lock/">Binding</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-unlock/">Dsp_Unlock</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-available/">Dsp_Available</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-reserve/">Dsp_Reserve</a> &nbsp;
+<a href="/subsystems/xbios/dsp-programming/dsp-loadprog/">Dsp_LoadProg</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-execprog/">Dsp_ExecProg</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-execboot/">Dsp_ExecBoot</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lock.ui -->
+<br>&nbsp;
+<pre>move.w    #104,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

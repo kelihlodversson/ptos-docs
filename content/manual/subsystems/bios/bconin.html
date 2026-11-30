@@ -1,0 +1,137 @@
+<!--
+{
+  "title": "Bconin",
+  "path": "bios/function/bconin.u",
+  "id": "Bconin",
+  "subsystem": "BIOS",
+  "description": "Bios console input",
+  "prototype": "int32_t Bconin ( int16_t dev );",
+  "operation": "Bios console input",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/bios/bconin/bindings-for-bconin/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 2,
+      "args": [
+        {
+          "width": "W",
+          "operand": "dev"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+Bios console input
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+2
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+The BIOS routine Bconin reads in a character from a
+peripheral device. The following devices can be specified for
+<i>dev</i>:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center"><i>dev</i></td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>prn: (Printer/Parallel port)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>aux: (aux device, the RS-232 port)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>con: (Console)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>MIDI port</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>Keyboard port</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td>Screen</td>
+</tr>
+<tr>
+  <td class="historical-align-center">6</td>
+  <td>ST compatible RS232 port (Modem 1)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">7</td>
+  <td>SCC channel B (Modem 2)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">8</td>
+  <td>TTMFP serial port (Modem 3)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">9</td>
+  <td>SCC channel A (Modem 4)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Note that the device numbers from 6 up are only available from
+the TOS030 of the Atari-TT. A wrong declaration for <i>dev</i> can
+lead to a system crash.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+The function returns the read-in character as an ASCII value in
+the bits 0..7. When reading from the console, the bits 16 to 23
+contain the <a href="/conventions/keyboard-scancodes/">scan-code</a> of the relevant key. If, in addition, the
+corresponding bit of the system variable <a href="/subsystems/bios/the-system-variables/#conterm">conterm</a> is set, then the bits
+24 to 31 contain the current value of <a href="/subsystems/bios/kbshift/">Kbshift</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+<a href="/subsystems/bios/bconin/bindings-for-bconin/">Binding</a> &nbsp; <a href="/subsystems/bios/bconout/">Bconout</a> &nbsp; <a href="/subsystems/xbios/keyboard-functions/keytbl/">Keytbl</a> &nbsp; <a href="/subsystems/xbios/interface-programming/bconmap/">Bconmap</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/bconin.u -->
+<br>&nbsp;
+<pre>move.w    dev,-(sp)    ; Offset 2
+move.w    #2,-(sp)     ; Offset 0
+trap      #13          ; Call <a href="/subsystems/bios/">BIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

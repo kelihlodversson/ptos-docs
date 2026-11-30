@@ -1,0 +1,165 @@
+<!--
+{
+  "title": "SETTINGS",
+  "path": "gem/aes/structures/SETTINGS.ui",
+  "id": "SETTINGS",
+  "subsystem": "AES",
+  "description": "SETTINGS",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/SETTINGS.ui -->
+<p>Describes Geneva's global settings
+</p>
+<pre>typedef struct Settings
+{
+  int16_t version;                    /* Version SETTINGS is for, in BCD    */
+  int16_t struct_len;                 /* Total # of bytes in SETTINGS       */
+  int16_t boot_rez;                   /* ST/TT resolution at startup        */
+  int16_t falcon_rez;                 /* Falcon video mode at startup       */
+  <a href="/conventions/protocols/xfsl-interface/xfsl-tips-and-notes/xfsl-technical-programming-notes/data-types/#union">union</a>                               /* Preferences                        */
+  {
+    struct                            /* Bitmapped flags                    */
+    {
+      unsigned pulldown          :1;  /* use pulldown menus                 */
+      unsigned insert_mode       :1;  /* insert in dialog edits             */
+      unsigned long_titles       :1;  /* long underlines X_<a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-stati/#UNDERLINE">UNDERLINE</a>        */
+      unsigned alerts_under_mouse:1;  /* alerts appear under mouse          */
+      unsigned fsel_1col         :1;  /* column in Item Selector            */
+      unsigned grow_shrink       :1;  /* 1: <a href="/subsystems/aes/form-library/form-dial/#FMD_GROW">FMD_GROW</a>/SHRINK on              */
+      unsigned tear_aways_topped :1;  /* 1: tear aways always usable        */
+      unsigned auto_update_shell :1;  /*                                    */
+      unsigned alert_mode_change :1;  /*                                    */
+      unsigned ignore_video_mode :1;  /*                                    */
+      unsigned no_alt_modal_equiv:1;  /* rel 004                            */
+      unsigned no_alt_modeless_eq:1;  /* rel 004                            */
+      unsigned preserve_palette  :1;  /* rel 004                            */
+      unsigned mouse_on_off      :1;  /* rel 004                            */
+      unsigned top_all_at_once   :1;  /* rel 005                            */
+      unsigned child_pexec_single:1;  /* rel 006                            */
+    } s;
+    uint16_t i;                       /* Word for accessing all flags       */
+  } flags;                            /* Preferences                        */
+  int16_t gadget_pause;               /* # of 50 Hz timer tics to wait      */
+  <a href="/subsystems/aes/aes-structures/keycode/">KEYCODE</a> menu_start;                 /* Key to start menus                 */
+  <a href="/subsystems/aes/aes-structures/keycode/">KEYCODE</a> app_switch;                 /* Key to toggle between apps         */
+  <a href="/subsystems/aes/aes-structures/keycode/">KEYCODE</a> app_sleep;                  /*                                    */
+  <a href="/subsystems/aes/aes-structures/keycode/">KEYCODE</a> ascii_table;                /* Key to open <a href="/conventions/ascii-table/">ASCII table</a>            */
+  <a href="/subsystems/aes/aes-structures/keycode/">KEYCODE</a> redraw_all;                 /* Key to redraw whole screen         */
+  <a href="/subsystems/aes/aes-structures/keycode/">KEYCODE</a> wind_keys[13];              /* Keys for window events             */
+
+  <a href="/subsystems/aes/aes-structures/ob-prefer/">OB_PREFER</a> color_3D[4];              /* Colors for 3D objects              */
+  <a href="/subsystems/aes/aes-structures/ob-prefer/">OB_PREFER</a> color_root[4];            /* Colors for root objects            */
+  <a href="/subsystems/aes/aes-structures/ob-prefer/">OB_PREFER</a> color_exit[4];            /* Colors for <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-flags/#EXIT">EXIT</a> objects            */
+  <a href="/subsystems/aes/aes-structures/ob-prefer/">OB_PREFER</a> color_other[4];           /* Colors for other objects           */
+
+  int8_t sort_type                    /* fsel sort type, 0(Name) - 4(None)  */
+  int8_t find_file[26]                /* fsel Search string                 */
+  int8_t fsel_path[10][35]            /* Item Selector paths                */
+  int8_t fsel_ext[10][6];             /* Item Selector extension strings    */
+
+  <a href="/subsystems/aes/aes-structures/keycode/">KEYCODE</a> cycle_in_app;               /* rel 004                            */
+  <a href="/subsystems/aes/aes-structures/keycode/">KEYCODE</a> iconify;                    /* rel 004                            */
+  <a href="/subsystems/aes/aes-structures/keycode/">KEYCODE</a> alliconify;                 /* rel 004                            */
+  <a href="/subsystems/aes/aes-structures/keycode/">KEYCODE</a> procman;                    /* rel 006                            */
+  <a href="/subsystems/aes/aes-structures/keycode/">KEYCODE</a> unused[4];
+
+  int8_t  graymenu;                   /* rel 004                            */
+  int8_t  reserved;                   /* rel 004                            */
+
+  <a href="/conventions/protocols/xfsl-interface/xfsl-tips-and-notes/xfsl-technical-programming-notes/data-types/#union">union</a>                               /* rel 006                            */
+  {
+    struct
+    {
+      unsigned procman_details  :1;
+      unsigned reserved         :31;
+    } s;
+    unsigned int32_t l;
+  } flags2;
+
+} SETTINGS;
+</pre>
+<p>The <i>color_xx</i> arrays are indexed depending upon the
+number of bitplanes in the current resolution: 1-plane=0, 2-planes=1,
+4-planes=2, &gt;4-planes=3.
+</p>
+<p>The <i>wind_keys</i> array is indexed using the following
+constants:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>XS_UPPAGE</td>
+  <td class="historical-align-right">0</td>
+  <td>Index for up page key</td>
+</tr>
+<tr>
+  <td>XS_DNPAGE</td>
+  <td class="historical-align-right">1</td>
+  <td>Index for down page key</td>
+</tr>
+<tr>
+  <td>XS_UPLINE</td>
+  <td class="historical-align-right">2</td>
+  <td>Index for up line key</td>
+</tr>
+<tr>
+  <td>XS_DNLINE</td>
+  <td class="historical-align-right">3</td>
+  <td>Index for down line key</td>
+</tr>
+<tr>
+  <td>XS_LFPAGE</td>
+  <td class="historical-align-right">4</td>
+  <td>Index for page left key</td>
+</tr>
+<tr>
+  <td>XS_RTPAGE</td>
+  <td class="historical-align-right">5</td>
+  <td>Index for page right key</td>
+</tr>
+<tr>
+  <td>XS_LFLINE</td>
+  <td class="historical-align-right">6</td>
+  <td>Index for line left key</td>
+</tr>
+<tr>
+  <td>XS_RTLINE</td>
+  <td class="historical-align-right">7</td>
+  <td>Index for line right key</td>
+</tr>
+<tr>
+  <td>XS_CLOSE</td>
+  <td class="historical-align-right">8</td>
+  <td>Index for close box key</td>
+</tr>
+<tr>
+  <td>XS_CYCLE</td>
+  <td class="historical-align-right">9</td>
+  <td>Index for cycle window key</td>
+</tr>
+<tr>
+  <td>XS_FULL</td>
+  <td class="historical-align-right">10</td>
+  <td>Index for full window key</td>
+</tr>
+<tr>
+  <td>XS_LFINFO</td>
+  <td class="historical-align-right">11</td>
+  <td>Index for info left key</td>
+</tr>
+<tr>
+  <td>XS_RTINFO</td>
+  <td class="historical-align-right">12</td>
+  <td>Index for info right key</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>See also: <a href="/subsystems/aes/geneva-library/x-settings/">x_settings</a> &nbsp; <a href="/subsystems/aes/aes-structures/keycode/">KEYCODE</a> &nbsp; <a href="/subsystems/aes/aes-structures/ob-prefer/">OB_PREFER</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

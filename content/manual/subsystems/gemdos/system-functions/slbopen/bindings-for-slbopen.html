@@ -1,0 +1,39 @@
+<!--
+{
+  "title": "Bindings for Slbopen",
+  "path": "gemdos/system/slbopen.ui",
+  "id": "Bindings_20for_20Slbopen",
+  "subsystem": "GEMDOS",
+  "description": "Bindings for Slbopen",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/slbopen.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/subsystems/gemdos/system-functions/slbopen/">Slbopen</a>( int8_t *name, int8_t *path, int32_t min_ver,
+SHARED_LIB *sl, SLB_EXEC *fn );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       fn           ; Offset 18
+pea       sl           ; Offset 14
+move.l    minver,-(sp) ; Offset 10
+pea       path         ; Offset 6
+pea       name         ; Offset 2
+move.w    #22,-(sp)    ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+lea       22(sp),sp    ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "Ongibit",
+  "path": "xbios/intrface/ongibit.ui",
+  "id": "Ongibit",
+  "subsystem": "XBIOS",
+  "description": "Set individual bits in the port A register of the GI sound chip.",
+  "prototype": "void Ongibit( int16_t bitno );",
+  "operation": "Set individual bits in the port A register of\nthe GI sound chip.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/interface-programming/ongibit/bindings-for-ongibit/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 30,
+      "args": [
+        {
+          "width": "W",
+          "operand": "bitno"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ongibit.ui -->
+»GI bit on« - Set individual bits in the port A register of
+the GI sound chip.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ongibit.ui -->
+30
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ongibit.ui -->
+The XBIOS routine Ongibit sets a bit in register A of the GI
+sound chip. <i>bitno</i> specifies the value with which the register
+should be ORed. The bits in this register have the following meaning:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit</td>
+<td> Description
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;0</td>
+<td> Floppy disk side select
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;1</td>
+<td> Select drive A:
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;2</td>
+<td> Select drive B:
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;3</td>
+<td> RS-232 RTS
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;4</td>
+<td> RS-232 DTR
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;5</td>
+<td> Centronics strobe
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;6</td>
+<td> PIN 3 monitor port
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;7</td>
+<td> Unused
+<br>As of TOS030 of the TT, however Modem 4 (1) or LAN (0)
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ongibit.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ongibit.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ongibit.ui -->
+<a href="/subsystems/xbios/interface-programming/">Interface programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ongibit.ui -->
+<a href="/subsystems/xbios/interface-programming/ongibit/bindings-for-ongibit/">Binding</a> &nbsp; <a href="/subsystems/xbios/interface-programming/offgibit/">Offgibit</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/intrface/ongibit.ui -->
+<br>&nbsp;
+<pre>move.w    bitno,-(sp)  ; Offset 2
+move.w    #30,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,111 @@
+<!--
+{
+  "title": "edit_set_dirty",
+  "path": "gem/aes/edit_/edit_set_dirty.ui",
+  "id": "edit_set_dirty",
+  "subsystem": "AES",
+  "description": "Alter settings: Dirty flag",
+  "prototype": "void edit_set_dirty ( OBJECT *tree, int16_t obj, int16_t dirty\n);",
+  "operation": "Alter settings: Dirty flag",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/editable-object-functions/edit-set-dirty/bindings-for-edit-set-dirty/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_dirty.ui -->
+»Edit Object Set Dirtyflag« - Alter settings: Dirty flag
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_dirty.ui -->
+217 (sub-opcode 7)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_dirty.ui -->
+The call edit_set_dirty changes the settings of the Dirty flag
+for an editable object. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">tree</td>
+<td> RSC-tree of object
+</td></tr>
+
+<tr><td class="historical-nowrap">obj</td>
+<td> Object number
+</td></tr>
+
+<tr><td class="historical-nowrap">dirty</td>
+<td> 0 = clear, or 1 = set
+
+</td></tr>
+</tbody></table></div>
+
+<br>With this one can clear the Dirty flag when the text has been
+saved.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_dirty.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_dirty.ui -->
+As of <a href="/os-variants/magic/">MagiC</a> 5.20 by means of a shared library.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_dirty.ui -->
+<a href="/subsystems/aes/editable-object-functions/">Editable object functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_dirty.ui -->
+<a href="/subsystems/aes/editable-object-functions/edit-set-dirty/bindings-for-edit-set-dirty/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_set_dirty.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/aes/editable-object-functions/edit-set-dirty/">edit_set_dirty</a> ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int16_t obj,
+                      int16_t dirty )
+{
+   int_in[0]  = obj;
+   int_in[1]  = 7;      /* Sub-opcode for function */
+   int_in[2]  = dirty;
+
+   addr_in[0] = tree;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>( 217 );
+
+   return;
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

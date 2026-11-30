@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "lbox_update",
+  "path": "gem/aes/lbox_/lbox_update.ui",
+  "id": "lbox_update",
+  "subsystem": "AES",
+  "description": "Update contents of list box objects.",
+  "prototype": "void lbox_update ( LIST_BOX *box, GRECT *rect );",
+  "operation": "Update contents of list box objects.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/list-boxes/lbox-update/bindings-for-lbox-update/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_update.ui -->
+»List box update« - Update contents of list box objects.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_update.ui -->
+171
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_update.ui -->
+The call lbox_update brings the contents of the list box
+objects to the current state. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>Pointer to the list box structure</td>
+</tr>
+<tr>
+  <td><i>rect</i></td>
+  <td>Pointer to the redraw <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a>, or 0L</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hint:</b> The updating is sequentiat, i.e. the function
+<i>set</i> (see above) is called for each of the objects. If
+<i>rect</i> is not 0L it will be regarded as a pointer to a <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a>
+that will be used for the redraw of the list box. Otherwise the
+objects will only be updated but not drawn.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_update.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_update.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_update.ui -->
+<a href="/subsystems/aes/list-boxes/">List boxes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_update.ui -->
+<a href="/subsystems/aes/list-boxes/lbox-update/bindings-for-lbox-update/">Binding</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-do/">lbox_do</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-ascroll-to/#lbox_scroll_to">lbox_scroll_to</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_update.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/aes/list-boxes/lbox-update/">lbox_update</a> ( <a href="/subsystems/aes/aes-structures/list-box/">LIST_BOX</a> *box, <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *rect )
+{
+   addr_in[0] = box;
+   addr_in[1] = rect;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (171);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

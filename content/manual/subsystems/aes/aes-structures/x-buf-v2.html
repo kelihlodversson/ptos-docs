@@ -1,0 +1,61 @@
+<!--
+{
+  "title": "X_BUF_V2",
+  "path": "gem/aes/structures/x_buf_v2.ui",
+  "id": "X_BUF_V2",
+  "subsystem": "AES",
+  "description": "X_BUF_V2",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/x_buf_v2.ui -->
+<a id="ABLE_GETINFO"></a>
+<a id="ABLE_PROP"></a>
+<a id="ABLE_WTREE"></a>
+<a id="ABLE_X3D"></a>
+<a id="ABLE_XSHL"></a>
+<a id="ABLE_PROP2"></a>
+<a id="ABLE_EMSDESK"></a>
+<a id="ABLE_XBVSET"></a>
+<pre>typedef struct x_buf_v2
+{
+int16_t  buf_len   /* Length of the structure, including this WORD       */
+                   /* Future versions of this structure (X_BUF_V3 etc.)  */
+                   /* may be bigger                                      */
+int16_t  arch      /* 16 for 16-bit <a href="/subsystems/aes/">AES</a>, 32 for hypothetical 32-bit <a href="/subsystems/aes/">AES</a>  */
+<a href="/subsystems/aes/aes-structures/clrcat/">CLRCAT</a>   *cc       /* Address of an array of 16 <a href="/subsystems/aes/aes-structures/clrcat/">CLRCAT</a> structures -      */
+                   /* this is so that they can be read by a program; in  */
+                   /* <a href="/os-variants/tos-list/gem-versions/#ViewMAX">ViewMAX</a>, the colours could be set but not reread   */
+<a href="/subsystems/aes/aes-structures/object/">OBJECT</a>   *w_active /* Address of an object tree (19 elements) used to    */
+                   /* draw window elements; included so a program can    */
+                   /* change symbols on window buttons                   */
+int8_t   *info     /* Address of a 0-terminated ASCII string (at most    */
+                   /* 40 characters, no newlines) describing the <a href="/subsystems/aes/">AES</a>     */
+int32_t  abilities /* A bitmapped field describing what optional         */
+                   /* functions this <a href="/subsystems/aes/">AES</a> provides:                       */
+/* ABLE_GETINFO  1    bit 0 : <a href="/subsystems/aes/application-library/appl-getinfo/">xapp_getinfo</a> supported                     */
+/* ABLE_PROP     2    bit 1 : <a href="/subsystems/aes/property-library/prop-get/">prop_get</a>, <a href="/subsystems/aes/property-library/prop-put/">prop_put</a> and <a href="/subsystems/aes/property-library/prop-del/">prop_del</a> supported  */
+/* ABLE_WTREE    4    bit 2 : <a href="/subsystems/aes/window-library/wind-get/">wind_get</a> and <a href="/subsystems/aes/window-library/wind-set/">wind_set</a> can change glyphs    */
+/* ABLE_X3D      8    bit 3 : <a href="/os-variants/tos-list/gem-versions/#GEM_2F5">GEM/5</a> 3D using <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-stati/#DRAW3D">DRAW3D</a>                      */
+/* ABLE_XSHL    16    bit 4 : <a href="/subsystems/aes/extended-shell-library/xshl-getshell/">xshl_getshell</a> &amp; xshl_putshell              */
+/* ABLE_PROP2   32    bit 5 : <a href="/subsystems/aes/property-library/prop-gui-get/">prop_gui_get</a>, <a href="/subsystems/aes/property-library/prop-gui-set/">prop_gui_set</a>                 */
+/* ABLE_EMSDESK 64    bit 6 : <a href="/subsystems/aes/extended-graphics-library/xgrf-dtimage/">xgrf_dtimage</a> supports EMS                  */
+/* ABLE_XBVSET 128    bit 7 : Supports 32 disc drives                    */
+} X_BUF_V2;
+</pre>
+<p>An initialized X_BUF_V2 is one in which all members are 0 except
+<i>buf_len.</i> This initialized buffer is then passed to <a href="/reference/appl_init/">appl_init</a>.
+On return, if <i>arch</i> is 0 then the structure was not filled in
+by the AES; otherwise it was. The <i>buf_len</i> field may be
+reduced if the AES was expecting an earlier version of the
+structure (i.e. X_BUF_V1); this should not be a problem because the
+structures are forward and backward compatible.
+</p>
+<p>See also: <a href="/reference/appl_init/">appl_init</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

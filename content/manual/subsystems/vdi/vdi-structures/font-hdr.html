@@ -1,0 +1,98 @@
+<!--
+{
+  "title": "FONT_HDR",
+  "path": "gem/vdi/structures/font_hdr.ui",
+  "id": "FONT_HDR",
+  "subsystem": "VDI",
+  "description": "FONT_HDR",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/structures/font_hdr.ui -->
+<a id="Bitmap_20fonts_2C_20Header_20for"></a>
+<p>The following structure describes the file-header for a bitmap
+font in the <i>Digital Research</i> standard format. In this format
+the font is organised as a wide, monochrome raster image; the width of
+the raster is the sum of all character widths, the raster height
+corres- ponds to the height of a single character. <b>From this
+follows:</b> The left edge of a character does <i>not</i> necessarily
+have to fall on a byte boundary; only the end of each raster line is
+filled with NULL- bits so that the next line falls on a WORD boundary
+again.
+</p>
+<pre>typedef struct font_hdr
+{
+   int16_t     font_id;        /* Font number                        */
+   int16_t     point;          /* <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Size">Size</a> in points                     */
+   int8_t      name[32];       /* Name of the font                   */
+   uint16_t    first_ade;      /* First character in font            */
+   uint16_t    last_ade;       /* Last character in font             */
+   uint16_t    top;            /* Distance: Top line    &lt;-&gt; Baseline */
+   uint16_t    ascent;         /* Distance: Ascent line &lt;-&gt; Baseline */
+   uint16_t    half;           /* Distance: Half line   &lt;-&gt; Baseline */
+   uint16_t    descent;        /* Distance: Descent line&lt;-&gt; Baseline */
+   uint16_t    bottom;         /* Distance: Bottom line &lt;-&gt; Baseline */
+   uint16_t    max_char_width; /* Largest character width            */
+   uint16_t    max_cell_width; /* Largest character cell width       */
+   uint16_t    left_offset;    /* Left offset for italic (skewed)    */
+   uint16_t    right_offset;   /* Right offset for italic (skewed)   */
+   uint16_t    thicken;        /* Thickening factor for bold         */
+   uint16_t    ul_size;        /* Width of underline                 */
+   uint16_t    lighten;        /* Mask for light (0x5555)            */
+   uint16_t    skew;           /* Mask for italic (0x5555)           */
+   uint16_t    flags;          /* Various flags:
+                                  Set for system font
+                                   Bit 1: Set if horizontal offset
+                                          table is in use
+                                   Bit 2: Set if Motorola format
+                                   Bit 3: Set if non-proportional    */
+   uint8_t     *hor_table;     /* Pointer to horizontal offset table */
+   uint16_t    *off_table;     /* Pointer to character offset table  */
+   uint16_t    *dat_table;     /* Pointer to font image              */
+   uint16_t    form_width;     /* Width of the font image            */
+   uint16_t    form_height;    /* Height of the font image           */
+   font_hdr    *next_font;     /* Pointer to next font header        */
+} FONT_HDR;
+</pre>
+<p><b>Note:</b> As GEM was originally developed on the PC, all
+data is normally in the <i>Intel format</i>, so that on computers
+with Motorola processors we have to swap the upper and lower bytes of
+all words. <b>Warning:</b> To be able to interrogate the
+Motorola/Intel flag (bit 2 of the component <i>flags</i>), one must
+actually know already in which format the font is present. The
+solution to this problem: Start from the assumption that bit 10 of the
+flag will never be used and test whether bit 2 of the 67th byte of the
+header is set (because then the font is present in the Motorola
+format).
+</p>
+<a id="Character_20offset_20table"></a>
+<p><b>The character offset table</b> contains entries of 16-bit
+values that hold the horizontal pixel offsets for each character
+within the font raster. So for the index one must use the character's
+ASCII code minus the ASCII code of the first character in the font
+(component <i>first_ade</i>). The width of a character results from
+the difference to the offset value of the next higher character; so
+that this formula works for the last character as well, the table
+always has one more entry than the number of characters available.
+</p>
+<a id="Horizontal_20offset_20table"></a>
+<p><b>The horizontal offset table</b> contains positive or
+negative offset values that are added to the X-position before the
+output of a character; however, this is supported only for a few
+fonts.
+</p>
+<p>Last but not least one should point out that a normal
+application should never have to deal with this format; this
+infomation is of importance only for developers of font editors or
+GDOS versions.
+</p>
+<p>See also:
+<br><a href="/subsystems/vdi/vdi-fundamentals/about-the-gdos/">GDOS</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/speedogdos/">SpeedoGDOS</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/details-about-vector-fonts/">Vector fonts</a> &nbsp; <a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-alignment/">vst_alignment</a> &nbsp;
+<a href="/subsystems/vdi/control-functions/vst-load-fonts/">vst_load_fonts</a> &nbsp; <a href="/subsystems/vdi/control-functions/vst-unload-fonts/">vst_unload_fonts</a> &nbsp; <a href="/subsystems/vdi/inquire-functions/vqt-fontheader/">vqt_fontheader</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

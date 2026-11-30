@@ -1,0 +1,191 @@
+<!--
+{
+  "title": "VDI bindings",
+  "index": true,
+  "id": "VDI_20bindings",
+  "sectionOrder": 1
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<a id="Bindings_20of_20the_20VDI"></a>
+<p>The VDI is called via a single subprogram, which is passed five
+parameters; these are addresses of various arrays that are used for
+input/output communication. To call a VDI function, the following
+parameter block must be populated with the addresses of the arrays
+described below:
+</p>
+<a id="VDI_20parameter_20block"></a>
+<a id="Parameter_20block_20of_20the_20VDI"></a>
+<pre>typedef struct
+{
+   int16_t  *contrl;    /* Pointer to contrl array */
+   int16_t  *intin;     /* Pointer to intin array  */
+   int16_t  *ptsin;     /* Pointer to ptsin array  */
+   int16_t  *intout;    /* Pointer to intout array */
+   int16_t  *ptsout;    /* Pointer to ptsout array */
+} <a href="/subsystems/vdi/vdi-structures/vdipb/">VDIPB</a>;
+</pre>
+<p>The address of this parameter block must then be stored in
+register d1, and additionally register d0.w must be filled with the
+value 0x73 (115). With a TRAP#2 system call the VDI can then be
+called directly. For the <b><i>Pure-Assembler,</i></b> for example,
+this could look like this:
+</p>
+<pre>        .EXPORT vdi         ; Export function
+
+        .IMPORT contrl      ; Import contrl field
+        .IMPORT intin       ; Import intin field
+        .IMPORT ptsin       ; Import ptsin field
+        .IMPORT intout      ; Import intout field
+        .IMPORT ptsout      ; Import ptsout field
+
+        .DATA               ; Start of the DATA segment
+
+pblock: .DC.L contrl        ; Address of the contrl arrays
+        .DC.L intin         ; Address of the intin arrays
+        .DC.L ptsin         ; Address of the ptsin arrays
+        .DC.L intout        ; Address of the intout arrays
+        .DC.L ptsout        ; Address of the ptsout arrays
+
+        .CODE               ; Start of the CODE segment
+</pre>
+<a id="vdi"></a>
+<pre>vdi:     MOVE.L #pblock,D1  ; Address of the parameter blocks
+         MOVE.W #$73,D0     ; Opcode of the <a href="/subsystems/vdi/">VDI</a>
+         TRAP   #2          ; Call <a href="/subsystems/aes/">GEM</a>
+         RTS                ; Exit here
+
+       .END                 ; End of the module
+</pre>
+<p>There is no clear information available about which registers
+may be changed. In fact, however, the pertinent routines in ROM save
+<i>all</i> registers.
+</p>
+<p>Unlike GEMDOS, the VDI unfortunately has no documented return value for
+'unknown function number'. Hence, in doubtful cases, one has to help
+oneself as follows:
+</p>
+<ul>
+<li><p> Many properties of a driver can already be obtained via the
+function <a href="/subsystems/vdi/inquire-functions/vq-extnd/">vq_extnd</a>.
+<br>&nbsp;
+</p></li>
+<li><p> Otherwise one should simply try the relevant VDI call, and
+then analyse the return values. This is because many functions return
+the set value as a result. In addition one can examine the fields
+contrl[2] and contrl[4] (see below) and check whether these hold the
+correct numbers.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>Now to the individual arrays. With each field, designated input
+and output actions can be carried out. The following apply:
+</p>
+<a id="contrl"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+
+<tbody><tr><td class="historical-nowrap"><b>int16_t contrl[12]</b></td>
+<td> This field passes the function number, the number of entries,
+the handle of the workstation as well as the function-dependent
+parameters. Inputs to the VDI are entered as follows:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">contrl[0] =</td>
+<td> Opcode
+</td></tr>
+
+<tr><td class="historical-nowrap">contrl[1] =</td>
+<td> Number of values in ptsin array
+</td></tr>
+
+<tr><td class="historical-nowrap">contrl[3] =</td>
+<td> Number of values in intin array
+</td></tr>
+
+<tr><td class="historical-nowrap">contrl[5] =</td>
+<td> Sub-opcode
+</td></tr>
+
+<tr><td class="historical-nowrap">contrl[6] =</td>
+<td> Workstation handle
+</td></tr>
+
+<tr><td class="historical-nowrap">contrl[7..n] =</td>
+<td> Depends on the function
+
+</td></tr>
+</tbody></table></div>
+
+<br>Outputs of the VDI are made via the following fields:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">contrl[2] =</td>
+<td> Number of values in ptsout array
+</td></tr>
+
+<tr><td class="historical-nowrap">contrl[4] =</td>
+<td> Number of values in intout array
+</td></tr>
+
+<tr><td class="historical-nowrap">contrl[6] =</td>
+<td> Workstation handle (only <a href="/subsystems/vdi/control-functions/v-opnwk/">v_opnwk</a>/<a href="/subsystems/vdi/control-functions/v-opnvwk/">v_opnvwk</a>/<a href="/subsystems/vdi/control-functions/v-opnbm/">v_opnbm</a>)
+
+</td></tr>
+</tbody></table></div>
+
+<a id="ptsin"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int16_t ptsin[1024]</b></td>
+<td> &nbsp;
+<br>&nbsp;
+<a id="ptsout"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int16_t ptsout[256]</b></td>
+<td> These two fields are used to pass pairs of coordinates or
+dimensions in pixels (such as the width of a line, or the height of a
+character, for instance). The size of these fields depends on the
+function called.
+<br>&nbsp;
+<a id="intin"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int16_t intin[1024]</b></td>
+<td> &nbsp;
+<br>&nbsp;
+<a id="intout"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>int16_t intout[512]</b></td>
+<td> These fields are required to pass values such as an index of a
+character or of a colour. The size of these fields depends on the
+function called.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>When passing strings to the VDI, one should note some
+specialties:</b> These are passed basically via the fields intin and
+intout, where one WORD per character is used. This has the advantage
+that other codings than ASCII can be used as well, and more than 256
+characters of a font may be used.
+</p>
+<p>As a rule the bindings work with normal C-strings, and convert
+them for the VDI. For this the length of the strings are stored in
+contrl[3] or contrl[4], and no terminating NULL-byte or WORD is
+present. To convert a character string lying in intout to a C-string,
+for instance, contrl[4] elements have to be copied (and the upper 8
+bits cut off !) and then a NULL-byte appended.
+</p>
+<p><b>Warning:</b> If the operating system supports threads, then
+it is imperative that a multithread-proof library is used.
+</p>
+<p>See also: <a href="/subsystems/vdi/vdi-bindings/c-string-to-vdi-string/">C-string to VDI-string</a> &nbsp; <a href="/subsystems/vdi/vdi-bindings/vdi-string-to-c-string/">VDI-string to C-string</a> &nbsp; <a href="/subsystems/aes/">AES</a>
+bindings
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,25 @@
+<!--
+{
+  "title": "GEMDOS",
+  "index": true,
+  "id": "GEMDOS"
+}
+-->
+
+<template data-part="introduction">
+<p>GEMDOS provides the highest-level operating system functions in pTOS. It manages files, directories,
+    memory and processes. On supported builds pTOS extends GEMDOS with native threads, process scheduling and
+    per-process address spaces. The <a href="/subsystems/bios/">BIOS</a> and <a href="/subsystems/xbios/">XBIOS</a>
+    provide the hardware-dependent services.</p>
+  <p>GEMDOS function names usually start with a letter that identifies their category. <code>F</code> covers
+    files and network calls, <code>D</code> directories, <code>P</code> processes, <code>M</code> memory,
+    <code>S</code> system functions, <code>T</code> date and time, and <code>C</code> character input and output.</p>
+  <p id="MiNT-compatible_20functions">pTOS implements a subset of the GEMDOS extensions introduced by FreeMiNT and
+    <a href="/os-variants/magic/">MagiC</a>, adapting them for its native targets and memory model. For example,
+    <a href="/reference/ssystem/">Ssystem</a> provides several FreeMiNT-compatible modes alongside pTOS-specific ones.
+    Availability and behavior depend on the call, mode and build. MagiC 3.0 and some
+    <a href="/subsystems/xbios/metados/">MetaDOS</a> drivers also implement some MiNT-compatible functions.</p>
+  <p>GEMDOS is reentrant under MagiC, including its file system from MagiC 3.0.
+    For example, moving a disk error alert may require allocating memory while a file operation is still in progress.
+    MagiC can service that allocation during the file operation.</p>
+</template>

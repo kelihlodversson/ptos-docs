@@ -1,0 +1,37 @@
+<!--
+{
+  "title": "Archive header (ARHEADER)",
+  "path": "anhang/typedefs/ARHEADER.ui",
+  "id": "Archive_20header_20_28ARHEADER_29",
+  "subsystem": "tos.hyp",
+  "description": "Archive header (ARHEADER)",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/typedefs/ARHEADER.ui -->
+<a id="ARHEADER"></a>
+<pre>typedef struct
+{
+  int8_t  a_fname[14];  /* Filename                  */
+  int32_t a_modti;      /* Time of last access       */
+  int8_t  a_userid;     /* Unused                    */
+  int8_t  a_gid;        /* Unused                    */
+  int16_t a_fimode;     /* File mode                 */
+  int32_t a_fsize;      /* File length               */
+  int16_t reserved;     /* Reserved                  */
+} ARHEADER;
+</pre>
+<p><b>Note:</b> An archive file in <i>Digital Research</i> format
+consists of a file- header, any number of files (each prefaced with an
+ARHEADER structure) as well as an end-identifier. The file-header here
+consists only of the WORD 0xff65, the end of the archive file is
+identified by the value 0x0000.
+</p>
+<p>See also: <a href="/conventions/programming-guidelines/type-definitions/oheader/">OHEADER</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

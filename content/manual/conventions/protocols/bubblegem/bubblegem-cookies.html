@@ -1,0 +1,52 @@
+<!--
+{
+  "title": "BubbleGEM cookies",
+  "path": "protokol/BubbleGEM/bubble_en.ui",
+  "id": "BubbleGEM_20cookies",
+  "subsystem": "tos.hyp",
+  "description": "BubbleGEM cookies",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/BubbleGEM/bubble_en.ui -->
+<p>BHLP:
+</p>
+<p>BubbleGEM evaluates the cookie "BHLP". The top WORD sets
+the minimum visible time a bubble is displayed; the default setting is
+200 milliseconds. The lower WORD is a bitmap; if bit 0 is set (0x0001
+= BGC_FONTCHANGED), this means the <a href="/conventions/protocols/font-protocol/#FONT_CHANGED">FONT_CHANGED</a> message will be
+evaluated. If BGC_NOWINSTYLE (0x0002) (i.e. no-win-style, not now-in-
+style) set, the bubble help will be displayed as a speech balloon.
+Conversely a deleted bit corresponds to Windows-help style display. A
+bit set in BGC_SENDKEY (0x0004) means <a href="/conventions/protocols/av-protocol/av-functions/av-sendkey/">AV_SENDKEY</a> is sent to the caller
+after closing the bubble via a keypress. BGC_DEMONACTIVE (0x0008)
+means the demon is switched on. BGC_TOPONLY (0x0010) decides whether
+the help demon is only active for the topped window.
+</p>
+<p>BGEM:
+</p>
+<p>In addition, the BGEM cookie is placed in the cookie jar. It is
+available only on launching BubbleGEM, therefore it is installed on starting
+BubbleGEM and removed with <a href="/subsystems/aes/event-library/messages/#AP_TERM">AP_TERM</a>.
+</p>
+<pre> typedef struct
+ {
+   long   magic;   /* 'BGEM'                                      */
+   long   size;    /* <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Size">Size</a> of the structure, currently 18         */
+   int    release; /* Currently 7, never smaller than 5           */
+   int    active;  /* &lt;&gt;0, if immediately help is displayed;
+                        0  otherwise                              */
+   <a href="/subsystems/aes/aes-structures/mform/">MFORM</a> *mhelp;   /* Pointer to help-mouse form                  */
+   int    dtimer;  /* Demon-timer; Default 200ms; from Release 06 */
+ } BGEM;
+</pre>
+<p>The structure lies in the global memory. <b>Important:</b>
+<i>dtimer</i> is the <b>only</b> field released for read <b>and</b>
+write. All other fields are <b>read only</b>!
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,49 @@
+<!--
+{
+  "title": "D&D-listing_1",
+  "path": "protokol/dd.u",
+  "id": "D_26amp_3BD-listing_1",
+  "subsystem": "tos.hyp",
+  "description": "D&D-listing_1",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/dd.u -->
+<a id="ddlisting"></a>
+
+
+<pre>/* The following program fragment signals the sender of the
+   <a href="/conventions/protocols/drag-drop-protocol/">Drag&amp;Drop protocol</a> that the particular program does not
+   support this protocol. */
+
+#define <a href="/subsystems/aes/event-library/messages/#AP_DRAGDROP">AP_DRAGDROP</a>   63
+#define <a href="/conventions/protocols/drag-drop-protocol/drag-drop-status-bytes-for/#DD_NAK">DD_NAK</a>         1
+
+/* We are now in the event-loop;
+   msg is the message buffer. */
+
+case <a href="/subsystems/aes/event-library/messages/#AP_DRAGDROP">AP_DRAGDROP</a>:
+{
+    static BYTE pipename[] = "U:\\PIPE\\DRAGDROP.AA";
+    LONG fd;
+
+    pipename[18] = msg[7] &amp; 0x00ff;
+    pipename[17] = (msg[7] &amp; 0xff00) &gt;&gt; 8;
+
+    fd = <a href="/subsystems/gemdos/file-functions/fopen/">Fopen</a> (pipename, 2);
+    if (fd &gt;= 0)
+    {
+        BYTE c = <a href="/conventions/protocols/drag-drop-protocol/drag-drop-status-bytes-for/#DD_NAK">DD_NAK</a>;
+
+        <a href="/subsystems/gemdos/file-functions/fwrite/">Fwrite</a> ((WORD) fd, 1, &amp;c);
+        <a href="/reference/fclose/">Fclose</a> ((WORD) fd);
+    }
+}
+break;
+</pre>
+<!-- END_TOS.HYP -->
+</template>

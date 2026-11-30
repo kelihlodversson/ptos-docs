@@ -1,0 +1,167 @@
+<!--
+{
+  "title": "OLE_INIT",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLE_INIT",
+  "subsystem": "tos.hyp",
+  "description": "Register application with the Manager.",
+  "prototype": "",
+  "operation": "Register application with the Manager.",
+  "function": false,
+  "relatedOrder": 19
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »OLE_INIT« - Register application with the Manager.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Number:</td>
+<td> 0x4950
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> This message must be sent to the OLGA-Manager if one has been
+found, and ensures that the relevant application is known to the
+Manager.
+<br>&nbsp;
+<a id="Xacc_20program_20types"></a>
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>Word 0</td>
+  <td>Message number (0x4950)</td>
+</tr>
+<tr>
+  <td>Word 1</td>
+  <td>AES ID of the program</td>
+</tr>
+<tr>
+  <td>Word 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 3</td>
+  <td>Bitmap for OLGA:</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0x0001 = <a href="/conventions/protocols/olga-protocol/ol-server/">OL_SERVER</a></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0x0002 = <a href="/conventions/protocols/olga-protocol/ol-client/">OL_CLIENT</a></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0x1000 = <a href="/conventions/protocols/olga-protocol/ol-pipes/">OL_PIPES</a></td>
+</tr>
+<tr>
+  <td>Word 4</td>
+  <td>Maximum level of the protocol understood</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>by the application (currently 0)</td>
+</tr>
+<tr>
+  <td>Word 5</td>
+  <td>Only for OEP: Bitmap, <a href="/conventions/protocols/olga-protocol/ol-oep/">OL_OEP</a> set</td>
+</tr>
+<tr>
+  <td>Word 6</td>
+  <td>Only for OEP: Reserved (0)</td>
+</tr>
+<tr>
+  <td>Word 7</td>
+  <td>Machine-readable <a href="/conventions/protocols/xacc/">XAcc</a> program type (or 0)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>with following meaning:</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"WP" = Word processing</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"DP" = DTP</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"ED" = Text editor</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"DB" = Database</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"SS" = Spreadsheet</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"RG" = Raster image editor</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"VG" = Vector image editor</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"GG" = General graphics program</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"MU" = Music application</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"CD" = Computer Aided Design</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"DC" = Data communication</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"DT" = Desktop</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>"PE" = Programming environment</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> If a protocol is not supported by the application
+then the WORDs 3 and 4 or 5 and 6 should be nulled. Depending on the
+protocol chosen, one then receives from the Manager an <a href="/subsystems/aes/event-library/message-list/#OEP_CONFIG">OEP_CONFIG</a>
+and/or an <a href="/conventions/protocols/olga-protocol/olga-init/">OLGA_INIT</a> message and one should then proceed as in the
+descriptions of the relevant protocol.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/conventions/protocols/olga-protocol/olga-initialization/">OLGA initialization</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/conventions/protocols/olga-protocol/ole-exit/">OLE_EXIT</a> &nbsp; <a href="/conventions/protocols/olga-protocol/ole-new/">OLE_NEW</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-init/">OLGA_INIT</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

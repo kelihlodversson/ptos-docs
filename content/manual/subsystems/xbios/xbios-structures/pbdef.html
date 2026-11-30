@@ -1,0 +1,42 @@
+<!--
+{
+  "title": "PBDEF",
+  "path": "xbios/structures/PBDEF.ui",
+  "id": "PBDEF",
+  "subsystem": "XBIOS",
+  "description": "PBDEF",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/PBDEF.ui -->
+<pre>typedef struct
+{
+   void    *pb_scrptr;  /* Pointer to start of screen memory */
+   int16_t  pb_offset;  /* Offset to be added to this        */
+   int16_t  pb_width;   /* Screen width in dots              */
+   int16_t  pb_height;  /* Screen height in dots             */
+   int16_t  pb_left;    /* Left margin in dots               */
+   int16_t  pb_right;   /* Right margin in dots              */
+   int16_t  pb_screz;   /* Resolution                        */
+   int16_t  pb_prrez;   /* Printer type (Atari/Epson)        */
+   void    *pb_colptr;  /* Pointer to colour palette         */
+   int16_t  pb_prtype;  /* 0: Atari matrix monochrome
+                           1: Atari matrix colour
+                           2: Atari daisywheel monochrome
+                           3: Epson matrix monochrome        */
+   int16_t  pb_prport;  /* Centronics/RS-232 port            */
+   void    *pb_mask;    /* Pointer to halftone mask          */
+} PBDEF;
+</pre>
+<p><b>Note:</b> One has to ensure that the sum of the elements
+<i>pb_width</i>, <i>pb_left</i> and <i>pb_right</i> corresponds
+exactly to the actual screen width.
+</p>
+<p>See also: <a href="/subsystems/xbios/printer-functions/prtblk/">Prtblk</a> &nbsp; <a href="/subsystems/xbios/">XBIOS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

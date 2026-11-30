@@ -1,0 +1,63 @@
+<!--
+{
+  "name": "S_MEMINFO",
+  "mode": -3,
+  "title": "Read kernel memory counters",
+  "description": [
+    "Returns seven consecutive unsigned 32-bit words for page size in bytes, total pages, free pages, process records, shared clean pages, shared mappings and cumulative cross-process sharing. A counter unavailable in the running configuration is 0xFFFFFFFF."
+  ],
+  "result": "Returns the copied byte count. Pass size −1 to query the kernel structure size without writing. The caller should check the returned count before reading a field.",
+  "config": "Requires CONF_WITH_SSYSTEM.",
+  "opcode": 340,
+  "prototype": "long Ssystem(short mode, long buffer, long size);",
+  "args": [
+    [
+      "mode",
+      2,
+      "S_MEMINFO (-3)."
+    ],
+    [
+      "buffer",
+      4,
+      "Address of the native result structure."
+    ],
+    [
+      "size",
+      4,
+      "Buffer size in bytes or −1 for a size query."
+    ]
+  ],
+  "paraTos": "This native Ssystem mode is unsupported in the POSIX and pTOS-hosted 68k guest dispatchers.",
+  "sources": [
+    [
+      "ptos",
+      "bdos/ssystem.c",
+      "Ssystem dispatch and discovery"
+    ],
+    [
+      "ptos",
+      "bdos/ssystem.h",
+      "Mode constants and structure declarations"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "host/posix/sys.c",
+      "POSIX guest Ssystem mode dispatch"
+    ]
+  ],
+  "related": [
+    "Ssystem",
+    "S_PROCIDENT"
+  ]
+}
+-->

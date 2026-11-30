@@ -1,0 +1,154 @@
+<!--
+{
+  "title": "form_xdial",
+  "path": "gem/aes/form_/form_xdial.ui",
+  "id": "form_xdial",
+  "subsystem": "AES",
+  "description": "Reserve or release screen memory for a dialog object when using Flydials.",
+  "prototype": "int16_t form_xdial ( int16_t fo_diflag, int16_t fo_dilittlx,\nint16_t fo_dilittly, int16_t fo_dilittlw, int16_t fo_dilittlh, int16_t\nfo_dibigx, int16_t fo_dibigy, int16_t fo_dibigw, int16_t fo_dibigh,\nvoid **flydial );",
+  "operation": "Reserve or release screen memory for a\ndialog object when using Flydials.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/form-library/form-xdial/bindings-for-form-xdial/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xdial.ui -->
+»Form Xdialog space« - Reserve or release screen memory for a
+dialog object when using Flydials.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xdial.ui -->
+51
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xdial.ui -->
+The call form_xdial takes on various tasks, depending on the
+passed parameters. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_diflag</td>
+<td> <b>0 = <a href="/subsystems/aes/form-library/form-dial/#FMD_START">FMD_START</a></b> reserves screen memory for the dialog
+<br><b>3 = <a href="/subsystems/aes/form-library/form-dial/#FMD_FINISH">FMD_FINISH</a></b> restores the screen and releases the buffer
+used to save the background in
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dilittlx</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dilittly</td>
+<td> Y-coordinate of the top left corner,
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dilittlw</td>
+<td> Width, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dilittlh</td>
+<td> Height of the smallest growing or shrinking rectangle
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dibigx</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dibigy</td>
+<td> Y-coordinate of the top left corner,
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dibigw</td>
+<td> Width, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_dibigh</td>
+<td> Height of the largest growing or shrinking rectangle
+</td></tr>
+
+<tr><td class="historical-nowrap">flydial</td>
+<td> See below
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> If <i>flydial</i> is non-zero, a test is made
+whether enough memory is available to save the background of the
+dialog box. A pointer to this saved data is then stored in this
+variable. If insufficient memory is available to save the background,
+then the dialog box processed by <a href="/subsystems/aes/form-library/form-xdo/">form_xdo</a> is not movable; in that case
+also the dialog will display no 'fly corner' ('asses ear').
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xdial.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xdial.ui -->
+When Flydials is in use, whose presence can be checked for with
+<a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_14">appl_getinfo</a> (opcode 14).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xdial.ui -->
+<a href="/subsystems/aes/form-library/">Form library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xdial.ui -->
+<a href="/subsystems/aes/form-library/form-xdial/bindings-for-form-xdial/">Binding</a> &nbsp; <a href="/subsystems/aes/event-library/evnt-mesag/">evnt_mesag</a> &nbsp; <a href="/subsystems/aes/form-library/form-dial/">form_dial</a> &nbsp; <a href="/subsystems/aes/graphics-library/graf-growbox/">graf_growbox</a> &nbsp; <a href="/subsystems/aes/graphics-library/graf-shrinkbox/">graf_shrinkbox</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_xdial.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/form-library/form-xdial/">form_xdial</a> (int16_t fo_diflag, int16_t fo_dilittlx,
+                    int16_t fo_dilittly, int16_t fo_dilittlw,
+                    int16_t fo_dilittlh, int16_t fo_dibigx,
+                    int16_t fo_dibigy, int16_t fo_dibigw,
+                    int16_t fo_dibigh, void **flydial)
+{
+   int_in[0]  = fo_diflag;
+   int_in[1]  = fo_dilittlx;
+   int_in[2]  = fo_dilittly;
+   int_in[3]  = fo_dilittlw;
+   int_in[4]  = fo_dilittlh;
+   int_in[5]  = fo_dibigx;
+   int_in[6]  = fo_dibigy;
+   int_in[7]  = fo_dibigw;
+   int_in[8]  = fo_dibigh;
+   addr_in[0] = flydial;
+   addr_in[1] = 0;            /* reserved */
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(51) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

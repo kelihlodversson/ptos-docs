@@ -12,19 +12,15 @@ import MemoryLayout from '../../components/MemoryLayout.astro';
 import SourceList from '../../components/SourceList.astro';
 import { sourceLink } from '../../data/catalog';
 import { cookieJarPath, cookieKeysPath, manualBreadcrumbs, systemVariablesPath } from '../../data/manual-structure';
-import { pages } from '../../data/historical';
-import { overlays } from '../../data/overlays';
+import { ssystemReference } from '../../data/reference-content';
 import { readSsystemHistory } from '../../data/ssystem-history';
 import { ssystemDescription, ssystemModeGroups } from '../../data/ssystem-modes';
 import abi from '../../data/abi.json';
 
-const historical = pages('en').find(page => page.slug === 'ssystem');
-if (!historical) throw new Error('Missing historical Ssystem entry');
-const fact = (label: string) => historical.facts.find(item => item.label === label)?.value;
-const { params, targets, paraTos, sources } = overlays.Ssystem;
+const { metadata: { params, targets, paraTos, sources, id, gfaTrap }, parts } = ssystemReference;
 const hex = (mode: number) => '0x' + (mode & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
 const processConfig = sourceLink(['ptos', 'bdos/Kconfig', 'Configuration source']);
-const history = readSsystemHistory(fact('Description:') ?? '');
+const history = readSsystemHistory(parts.description);
 const nativeModes = ssystemModeGroups.flatMap(group => group.modes);
 const nativeByName = new Map(nativeModes.map(mode => [mode.name, mode]));
 const mintModes = history.modes.map(mode => {
@@ -44,7 +40,7 @@ const modeSections = [
 ---
 <Layout title="Ssystem" description={ssystemDescription} running="GEMDOS — System functions"
   breadcrumbs={manualBreadcrumbs('gemdos', 'system-functions')}>
-  <article id={historical.id}>
+  <article {id}>
     <Masthead name="Ssystem" title="System queries and settings" subsystem="GEMDOS" />
     <section aria-labelledby="prm-prototype-heading">
       <h2 id="prm-prototype-heading" class="prm-section-heading">C Prototype</h2>
@@ -60,7 +56,7 @@ const modeSections = [
           User-address-space builds validate caller buffers and can reject an invalid address with <code>EIMBA</code>.</p>
       </Fact>
       <Fact label="Availability">
-        <Availability history={fact('Availability:')} support={targets} {paraTos}>
+        <Availability history={parts.availability} support={targets} {paraTos}>
           <p><code>CONF_WITH_SSYSTEM</code> defaults on for ARM, x32 and private address-space builds. Options such as
             the external desktop also select it on 68k. Use <code>S_INQUIRE</code> before relying on an optional mode.</p>
         </Availability>
@@ -123,7 +119,7 @@ const modeSections = [
 
     <TargetPanels>
       <CallingConvention slot="68k" binding={targets['68k']}>
-        <div class="historical-entry" set:html={formatHistoricalTables(historical.bindings?.assembly)} />
+        <div class="historical-entry" set:html={formatHistoricalTables(parts.assembly)} />
         <MemoryLayout {...abi.console} byteOrder="Big endian" />
       </CallingConvention>
       <CallingConvention slot="arm" binding={targets.arm}>
@@ -132,15 +128,15 @@ const modeSections = [
       <CallingConvention slot="x32" binding={targets.x32}>
         <MemoryLayout {...abi.console} byteOrder="Little endian" />
       </CallingConvention>
-      <GfaBinding slot="gfa" symbol="Ssystem" subsystem="GEMDOS" code={historical.bindings?.gfa} raw={historical.bindings?.raw} />
+      <GfaBinding slot="gfa" symbol="Ssystem" subsystem="GEMDOS" code={parts.gfa} raw={gfaTrap} />
     </TargetPanels>
 
     <section aria-labelledby="related-heading">
       <h2 id="related-heading" class="prm-section-heading ruled">See Also</h2>
       <ul class="related-links">
-        <li><a href="/historical/en/sysconf/">Sysconf</a></li>
-        <li><a href="/historical/en/tgettimeofday/">Tgettimeofday</a></li>
-        <li><a href="/historical/en/tsettimeofday/">Tsettimeofday</a></li>
+        <li><a href="/subsystems/gemdos/system-functions/sysconf/">Sysconf</a></li>
+        <li><a href="/subsystems/gemdos/date-and-time/tgettimeofday/">Tgettimeofday</a></li>
+        <li><a href="/subsystems/gemdos/date-and-time/tsettimeofday/">Tsettimeofday</a></li>
       </ul>
     </section>
     <SourceList {sources} />

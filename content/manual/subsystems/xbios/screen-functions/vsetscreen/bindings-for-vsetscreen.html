@@ -1,0 +1,40 @@
+<!--
+{
+  "title": "Bindings for VsetScreen",
+  "path": "xbios/bildscrm/vsetscre.ui",
+  "id": "Bindings_20for_20VsetScreen",
+  "subsystem": "XBIOS",
+  "description": "Bindings for VsetScreen",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetscre.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>int16_t <a href="/subsystems/xbios/screen-functions/vsetscreen/">VsetScreen</a>( void *laddr, void *paddr, int16_t rez,
+int16_t mode );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    mode,-(sp)   ; Offset 12
+move.w    rez,-(sp)    ; Offset 10
+move.l    paddr,-(sp)  ; Offset  6
+move.l    laddr,-(sp)  ; Offset  2
+move.w    #5,-(sp)     ; Offset  0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       14(sp),sp    ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

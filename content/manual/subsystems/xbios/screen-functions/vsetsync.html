@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "VsetSync",
+  "path": "xbios/bildscrm/vsetsync.ui",
+  "id": "VsetSync",
+  "subsystem": "XBIOS",
+  "description": "Sets the type of external synchronisation.",
+  "prototype": "void VsetSync( int16_t flag );",
+  "operation": "Sets the type of external synchronisation.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/screen-functions/vsetsync/bindings-for-vsetsync/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 90,
+      "args": [
+        {
+          "width": "W",
+          "operand": "flag"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetsync.ui -->
+»VsetSync« - Sets the type of external synchronisation.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetsync.ui -->
+90
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetsync.ui -->
+The XBIOS function VsetSync determines how the video is to be
+synchronized. The parameter <i>flag</i> is coded as follows:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Bit</td>
+  <td>Meaning for set bits</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>Use external clock</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>Use external vertical sync</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>Use external horizontal sync</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetsync.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetsync.ui -->
+The function is only available on computers of the Falcon
+series.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetsync.ui -->
+<a href="/subsystems/xbios/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetsync.ui -->
+<a href="/subsystems/xbios/screen-functions/vsetsync/bindings-for-vsetsync/">Binding</a> &nbsp; <a href="/subsystems/xbios/screen-functions/mon-type/">mon_type</a> &nbsp; <a href="/subsystems/xbios/screen-functions/vsetmode/">VsetMode</a> &nbsp; <a href="/subsystems/xbios/screen-functions/vgetsize/">VgetSize</a> &nbsp; <a href="/subsystems/xbios/screen-functions/vgetrgb/">VgetRGB</a> &nbsp; <a href="/subsystems/xbios/screen-functions/vsetrgb/">VsetRGB</a> &nbsp;
+<a href="/subsystems/xbios/screen-functions/vsetmask/">VsetMask</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetsync.ui -->
+<br>&nbsp;
+<pre>move.w    flag,-(sp)   ; Offset 2
+move.w    #90,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

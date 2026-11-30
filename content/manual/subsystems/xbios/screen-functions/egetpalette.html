@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "EgetPalette",
+  "path": "xbios/bildscrm/egetpale.ui",
+  "id": "EgetPalette",
+  "subsystem": "XBIOS",
+  "description": "Reads several entries from the colour table into a specified buffer.",
+  "prototype": "void EgetPalette( int16_t colorNum, int16_t count, int16_t\n*palettePtr );",
+  "operation": "Reads several entries from\nthe colour table into a specified buffer.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/screen-functions/egetpalette/bindings-for-egetpalette/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 85,
+      "args": [
+        {
+          "width": "W",
+          "operand": "colorNum"
+        },
+        {
+          "width": "W",
+          "operand": "count"
+        },
+        {
+          "width": "L",
+          "operand": "palettePtr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetpale.ui -->
+»Get look up table registers« - Reads several entries from
+the colour table into a specified buffer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetpale.ui -->
+85
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetpale.ui -->
+The XBIOS routine EgetPalette reads out a contiguous region
+from the TT colour registers.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">colorNum</td>
+<td> First colour register to be read out
+</td></tr>
+
+<tr><td class="historical-nowrap">count</td>
+<td> Number of colour registers to be read out
+</td></tr>
+
+<tr><td class="historical-nowrap">palettePtr</td>
+<td> Pointer to the colour palette to be transferred (this must be
+even)
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetpale.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetpale.ui -->
+The function is available only in the TOS of the Atari TT.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetpale.ui -->
+<a href="/subsystems/xbios/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetpale.ui -->
+<a href="/subsystems/xbios/screen-functions/egetpalette/bindings-for-egetpalette/">Binding</a> &nbsp; <a href="/subsystems/xbios/screen-functions/esetpalette/">EsetPalette</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetpale.ui -->
+<br>&nbsp;
+<pre>pea       palettePtr      ; Offset 6
+move.w    count,-(sp)     ; Offset 4
+move.w    colorNum,-(sp)  ; Offset 2
+move.w    #85,-(sp)       ; Offset 0
+trap      #14             ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       $A(sp),sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

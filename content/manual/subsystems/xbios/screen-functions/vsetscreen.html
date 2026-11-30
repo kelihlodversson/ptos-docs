@@ -1,0 +1,163 @@
+<!--
+{
+  "title": "VsetScreen",
+  "path": "xbios/bildscrm/vsetscre.ui",
+  "id": "VsetScreen",
+  "subsystem": "XBIOS",
+  "description": "initializes the screen.",
+  "prototype": "int16_t VsetScreen( void *laddr, void *paddr, int16_t rez,\nint16_t mode );",
+  "operation": "initializes the screen.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/screen-functions/vsetscreen/bindings-for-vsetscreen/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 5,
+      "args": [
+        {
+          "width": "L",
+          "operand": "laddr"
+        },
+        {
+          "width": "L",
+          "operand": "paddr"
+        },
+        {
+          "width": "W",
+          "operand": "rez"
+        },
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetscre.ui -->
+»set screen« - initializes the screen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetscre.ui -->
+5
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetscre.ui -->
+The XBIOS routine VsetScreen corresponds to the <a href="/subsystems/xbios/screen-functions/setscreen/">Setscreen</a>
+function with an additional parameter, and serves for altering the
+current screen resolution and screen memory addresses.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>laddr</td>
+  <td>Address of the logical screen memory</td>
+</tr>
+<tr>
+  <td>paddr</td>
+  <td>Address of the physical screen memory</td>
+</tr>
+<tr>
+  <td>rez</td>
+  <td>0 = ST Low</td>
+</tr>
+<tr>
+  <td>&nbsp;&nbsp;&nbsp;</td>
+  <td>1 = ST Medium</td>
+</tr>
+<tr>
+  <td>&nbsp;&nbsp;&nbsp;</td>
+  <td>2 = ST High</td>
+</tr>
+<tr>
+  <td>&nbsp;&nbsp;&nbsp;</td>
+  <td>3 = Resolution used, from <i>mode</i> (Falcon)</td>
+</tr>
+<tr>
+  <td>&nbsp;&nbsp;&nbsp;</td>
+  <td>5 = Resolution used, from <i>mode</i> (Milan)</td>
+</tr>
+<tr>
+  <td>mode</td>
+  <td>modecode (see <a href="/subsystems/xbios/screen-functions/vsetmode/">VsetMode</a>)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>A value of -1 here means that the corresponding address or
+resolution will not be altered.
+<br>&nbsp;
+<br>In Falcon mode (rez == 3 and mode != -1), if both laddr and
+paddr are null, then screen memory will be reallocated using <a href="/subsystems/gemdos/system-functions/srealloc/">Srealloc</a>
+and both logical and physical screen addresses will point to the newly
+allocated area.
+<br>&nbsp;
+<br><b>Note:</b> One should always check whether possible changes
+were really performed successfully. During resolution changes the
+<a href="/subsystems/bios/vt-52-terminal/">VT52 emulator</a> is automatically initialized.
+<br>&nbsp;
+<br>The additional parameter <i>mode</i> is only available if the
+cookie '<a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-vdo/">_VDO</a>' has the value 0x00030000 or greater.
+<br>&nbsp;
+<br>For the TOS of the Milan there is an additional function for
+<a href="/subsystems/xbios/screen-functions/setscreen-milan/">Setscreen</a>, same applies to the <a href="/subsystems/xbios/screen-functions/setscreen-ct60/">ct60</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetscre.ui -->
+The function returns the previous video mode or -1 on error/no
+mode change.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetscre.ui -->
+The function is only available on computers of the Falcon
+series.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetscre.ui -->
+<a href="/subsystems/xbios/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetscre.ui -->
+<a href="/subsystems/xbios/screen-functions/vsetscreen/bindings-for-vsetscreen/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/vsetscre.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)   ; Offset 12
+move.w    rez,-(sp)    ; Offset 10
+move.l    paddr,-(sp)  ; Offset  6
+move.l    laddr,-(sp)  ; Offset  2
+move.w    #5,-(sp)     ; Offset  0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       14(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

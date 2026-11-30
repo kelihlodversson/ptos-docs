@@ -1,0 +1,47 @@
+<!--
+{
+  "title": "Process Descriptor (PD) resp. BASEPAGE",
+  "path": "gemdos/structures/PD.ui",
+  "id": "Process_20Descriptor_20_28PD_29_20resp._20BASEPAGE",
+  "subsystem": "GEMDOS",
+  "description": "Process Descriptor (PD) resp. BASEPAGE",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/structures/PD.ui -->
+<a id="PD"></a>
+<a id="BASEPAGE"></a>
+<pre>typedef struct pd
+{
+   VOID     *p_lowtpa;      /* Start address of the TPA            */
+   VOID     *p_hitpa;       /* First byte after the end of the TPA */
+   VOID     *p_tbase;       /* Start address of the program code   */
+   int32_t   p_tlen;        /* Length of the program code          */
+   VOID     *p_dbase;       /* Start address of the DATA segment   */
+   int32_t   p_dlen;        /* Length of the DATA section          */
+   VOID     *p_bbase;       /* Start address of the BSS segment    */
+   int32_t   p_blen;        /* Length of the BSS section           */
+   <a href="/subsystems/gemdos/gemdos-structures/dta/">DTA</a>      *p_dta;         /* Pointer to the default <a href="/subsystems/gemdos/gemdos-structures/dta/">DTA</a>          */
+                            /* Warning: Points first to the        */
+                            /* command line !                      */
+   struct pd *p_parent;     /* Pointer to the basepage of the      */
+                            /* calling processes                   */
+   int32_t   p_resrvd0;     /* Reserved                            */
+   int8_t   *p_env;         /* Address of the environment string   */
+   int8_t    p_resrvd1[80]; /* Reserved                            */
+   int8_t    p_cmdlin[128]; /* Command line                        */
+} PD; /* also: BASEPAGE */
+</pre>
+<p><b>Note about the command line:</b> The number of characters is
+inserted in the first line. The maximum length of the command line
+does <i>not</i> amount to 127, but only to 124 characters! (This does
+not apply in <a href="/os-variants/magic/">MagiC</a> as of Version 3 - see <a href="/conventions/protocols/argv-procedure/">ARGV procedure</a>).
+</p>
+<p>See also: <a href="/subsystems/gemdos/">GEMDOS</a> &nbsp; <a href="/conventions/programming-guidelines/type-definitions/osheader/">OSHEADER</a> &nbsp; <a href="/reference/pexec/">Pexec</a> &nbsp; <a href="/subsystems/gemdos/program-launch-and-tpa/">Program launch and TPA</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

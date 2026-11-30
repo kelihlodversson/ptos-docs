@@ -1,0 +1,34 @@
+<!--
+{
+  "title": "XDO_INF",
+  "path": "gem/aes/structures/xdo_inf.ui",
+  "id": "XDO_INF",
+  "subsystem": "AES",
+  "description": "XDO_INF",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/xdo_inf.ui -->
+<pre>typedef struct
+{
+    <a href="/subsystems/aes/aes-structures/scanx/">SCANX</a> *unsh;    /* Tables for non-[Shift] combinations   */
+    <a href="/subsystems/aes/aes-structures/scanx/">SCANX</a> *shift;   /* Tables for [Shift] combinations       */
+    <a href="/subsystems/aes/aes-structures/scanx/">SCANX</a> *ctrl;    /* Tables for [Control] combinations     */
+    <a href="/subsystems/aes/aes-structures/scanx/">SCANX</a> *alt;     /* Tables for [Alternate] combinations   */
+    void  *resvd;   /* Reserved   */
+} XDO_INF;
+</pre>
+<p><b>Note:</b> This structure contains pointers to tables that
+assign to a scancode an object index of the dialog box. This makes it
+simple to service dialogs completely via the keyboard. The parameter
+<i>resvd</i> is reserved for future use, and must always be NULL.
+</p>
+<p>See also:
+<br><a href="/subsystems/aes/">About the AES</a> &nbsp; <a href="/subsystems/aes/form-library/form-keybd/">form_keybd</a> &nbsp; <a href="/subsystems/aes/form-library/form-xdo/">form_xdo</a> &nbsp; <a href="/os-variants/magic/">MagiC</a> &nbsp; <a href="/conventions/keyboard-scancodes/">Scancode table</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,162 @@
+<!--
+{
+  "title": "Defines (SSP)",
+  "path": "protokol/ssp/ssp.u",
+  "id": "Defines_20_28SSP_29",
+  "subsystem": "tos.hyp",
+  "description": "Defines (SSP)",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 5
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/ssp/ssp.u -->
+<p>Provided <a href="/conventions/protocols/system-services-protocol-ssp/services/">Services</a> for <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Server_20registration">Server registration</a>
+</p>
+<pre>#define SSP_PSENDFILE        0x01
+#define SSP_PSTATUSDISPLAY   0x02
+#define SSP_PDISPLAYMESSAGE  0x04
+#define SSP_PSENDMESSAGE     0x08
+#define SSP_PUPLOADFILE      0x10
+#define SSP_PCOMPRESSFILE    0x20
+#define SSP_PCONTEXTPOPUP    0x40
+#define SSP_PDISPLAYINFO     0x80
+</pre>
+<p><a href="/conventions/protocols/system-services-protocol-ssp/services/">Services</a> for <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> Requesting Application <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> Request
+</p>
+<p>Same as when registering to the Server.
+</p>
+<pre>#define <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_SENDFILE">SSP_SENDFILE</a>        0x01
+#define <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_STATUSDISPLAY">SSP_STATUSDISPLAY</a>   0x02
+#define <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_DISPLAYMESSAGE">SSP_DISPLAYMESSAGE</a>  0x04
+#define <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_SENDMESSAGE">SSP_SENDMESSAGE</a>     0x08
+#define <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_UPLOADFILE">SSP_UPLOADFILE</a>      0x10
+#define <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_COMPRESSFILE">SSP_COMPRESSFILE</a>    0x20
+#define SSP_CONTEXTPOPUP    0x40
+#define <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_DISPLAYINFO">SSP_DISPLAYINFO</a>     0x80
+</pre>
+<a id="dataID"></a>
+<p><u>Data identification for <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> Requesting Application
+<a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> Request</u>
+</p>
+<p>messagebuf[4], identifies the type of data for the Server to
+determine possible services.
+</p>
+<p>#define SSP_TEXT 0x01
+<br>The <a href="/os-variants/magic/the-drive-u-in-magic/the-directory-u-shm/#Shared_20memory">shared memory</a> block contains NULL-terminated ASCII text. Possible
+services will be: <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_DISPLAYMESSAGE">SSP_DISPLAYMESSAGE</a>, <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_SENDMESSAGE">SSP_SENDMESSAGE</a> (sends or
+displays the text directly)
+<br><a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_SENDFILE">SSP_SENDFILE</a>, <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_UPLOADFILE">SSP_UPLOADFILE</a>, <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_COMPRESSFILE">SSP_COMPRESSFILE</a> and combinations
+(sends, uploads or compresses Text as file)
+</p>
+<p>#define SSP_FILENAME 0x02
+<br>The shared memory block contains Null-terminated file path and
+-name. Possible services will be: <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_SENDFILE">SSP_SENDFILE</a>, <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_UPLOADFILE">SSP_UPLOADFILE</a>,
+<a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_COMPRESSFILE">SSP_COMPRESSFILE</a> and combinations (sends, uploads or compresses file)
+</p>
+<p>#define SSP_STATUSICON 0x04
+<br>The shared memory block contains Icon data. Possible <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>:
+<a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_STATUSDISPLAY">SSP_STATUSDISPLAY</a>
+<br>This service will be started and performed without user
+interaction. The server will, when receiving <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SRASR">SSP_SRASR</a> with
+SSP_STATUSICON as dataID, send a request for <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_STATUSDISPLAY">SSP_STATUSDISPLAY</a> to the
+<a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a>.
+</p>
+<p>#define SSP_INFOBUF 0x08
+<br>The shared memory block contains nothing but has to be a buffer
+with space for the maximum length of displayable information
+(determined by the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>) and have read and write access rights..
+Possible <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>:
+<br><a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_DISPLAYINFO">SSP_DISPLAYINFO</a>
+</p>
+<p>#define SSP_CONTEXTREQUEST 0x10
+<br>No shared memory block has to be created. This dataID indicates
+use of the Context <a href="/conventions/protocols/xcontrol/xcontrol-functions/popup/">Popup</a> <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>. Possible <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>:
+<br><a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_CONTEXT">SSP_CONTEXT</a>
+</p>
+<p>This makes clear that <b>the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> usually does not request a
+specific service</b>. It provides a certain type of data to the Server
+(and thus to the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a>), and the Server determines which services can be
+used with this type of data. In case of <a href="/conventions/protocols/system-services-protocol-ssp/services/#SSP_CONTEXT">SSP_CONTEXT</a>, SSP_INFOBUF and
+SSP_STATUSICON there is only one possible service. The Status Display,
+Display Information and Context <a href="/conventions/protocols/xcontrol/xcontrol-functions/popup/">Popup</a> <a href="/conventions/protocols/system-services-protocol-ssp/services/">Services</a> are usually used in
+conjunction.
+</p>
+<p><a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>-side definition of a data-type has the advantage that new
+services can be introduced and immediately used with a new Server
+release, without changes in the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>. Also, the Server will provide the
+popup menus for choosing <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> and service in context to the data
+identification. For SSP_FILENAME for example, the popups could look
+like this:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>System <a href="/conventions/protocols/system-services-protocol-ssp/services/">Services</a> -&gt;</td>
+  <td><a href="/subsystems/gemdos/powerdos/#Send">Send</a> File</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>Upload File</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>Compress File</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>Compress &amp; <a href="/subsystems/gemdos/powerdos/#Send">Send</a></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>Compress &amp; Upload</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>While for SSP_TEXT it could be like this:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>System <a href="/conventions/protocols/system-services-protocol-ssp/services/">Services</a> -&gt;</td>
+  <td><a href="/subsystems/gemdos/powerdos/#Send">Send</a> as message</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td><a href="/subsystems/gemdos/powerdos/#Send">Send</a> as File</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>Upload as File</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>Compress as File</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>Compress &amp; <a href="/subsystems/gemdos/powerdos/#Send">Send</a> as File</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>Compress &amp; Upload as File</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p><u>AES message definitions</u>
+</p>
+<p>We reserve the messages 4719 (0x126F) to 4739 (0x128D), messages
+after 0x1274 for future use.
+</p>
+<pre>#define <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SRASR">SSP_SRASR</a>  0x126F
+#define <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a>   0x1270
+#define <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASI">SSP_SPASI</a>  0x1271
+#define <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSUR">SSP_SSUR</a>   0x1272
+#define <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASA">SSP_SPASA</a>  0x1273
+#define <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSA">SSP_SSA</a>    0x1274
+</pre>
+<!-- END_TOS.HYP -->
+</template>

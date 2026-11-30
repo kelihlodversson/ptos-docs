@@ -1,0 +1,65 @@
+<!--
+{
+  "title": "XAESMSG",
+  "path": "gem/aes/structures/xaesmsg.ui",
+  "id": "XAESMSG",
+  "subsystem": "AES",
+  "description": "XAESMSG",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/xaesmsg.ui -->
+<p>This structure is defined as follows:
+</p>
+<pre>typedef struct
+{
+   int16_t  dst_apid;       /* ID of target application  */
+   int16_t  unique_flg;     /* Overwrite messages?       */
+   void     *attached_mem;  /* Pointer to memory block   */
+   int16_t  *msgbuf;        /* <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Message">Message</a> buffer            */
+} XAESMSG;
+</pre>
+<p><b>Note:</b> The component <i>unique_flg</i> specifies if
+kindred messages (i.e. those with the same message type msgbuf[0]) are
+to be overwritten by the new message.
+</p>
+<p>If <i>attached_mem</i> is not NULL, it is used to specify a
+memory block allocated with <a href="/subsystems/gemdos/memory-management/malloc/">Malloc</a> that contains the extended message
+information. The length of this block is arbitrary and is of no
+interest to the system - for instance it could be passed as the first
+LONGword of the block, or in <i>msgbuf</i> [4,5]. The system
+allocates the memory block to the destination application and passes
+its address in msgbuf[6,7].
+</p>
+<p><b>Important:</b> The called application must assume that
+<i>msgbuf[6,7]</i> are destroyed after a call of <a href="/subsystems/aes/application-library/appl-write/">appl_write</a>. The
+system reserves the right to copy the contents of the memory block
+elsewhere and to release the passed block. The caller may <i>no
+longer access</i> the block after an appl_write call, and may on no
+account release it!
+</p>
+<p>If <a href="/subsystems/aes/application-library/appl-write/">appl_write</a> returns an error code, then the block has
+<i>not</i> been passed and still belongs to the calling application.
+An error arises when:
+</p>
+<ul>
+<li><p> The destination application is invalid (non-existant or frozen)
+<br>&nbsp;
+</p></li>
+<li><p> The message buffer of the destination application is full
+<br>&nbsp;
+</p></li>
+<li><p> The destination application is not a process (e.g. the <a href="/subsystems/aes/aes-fundamentals/the-screen-manager/">SCRENMGR</a>
+and an attached memory block has been specified
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>See also: <a href="/subsystems/aes/">About the AES</a> &nbsp; <a href="/subsystems/aes/application-library/appl-write/">appl_write</a> &nbsp; <a href="/subsystems/aes/">GEM</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

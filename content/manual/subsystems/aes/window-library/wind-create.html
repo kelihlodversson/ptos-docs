@@ -1,0 +1,223 @@
+<!--
+{
+  "title": "wind_create",
+  "path": "gem/aes/wind_/wind_create.ui",
+  "id": "wind_create",
+  "subsystem": "AES",
+  "description": "Initializes a new window",
+  "prototype": "int16_t wind_create ( int16_t wi_crkind, int16_t wi_crwx,\nint16_t wi_crwy, int16_t wi_crww, int16_t wi_crwh );",
+  "operation": "Initializes a new window",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/window-library/wind-create/bindings-for-wind-create/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+»Window create« - Initializes a new window
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+100
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+The call wind_create attempts to initialize a new window
+structure with the AES and at the same time determines its
+appearance and maximum size; it also allocates the memory required for
+it. Note that this call does not actually display the window on-screen
+- you need to follow it with a <a href="/subsystems/aes/window-library/wind-open/">wind_open</a> call for this.
+<br>&nbsp;
+<br><i>wi_crwx, wi_crwy, wi_crww, wi_crwh</i> set the maximum
+extent of the window.
+<br>&nbsp;
+<br><i>wi_crkind</i> describes the <a href="/subsystems/aes/window-library/the-components-of-a-window/">components</a> as a bit-vector:
+<br>&nbsp;
+<a id="NAME"></a>
+<a id="CLOSER"></a>
+<a id="FULLER"></a>
+<a id="MOVER"></a>
+<a id="INFO"></a>
+<a id="SIZER"></a>
+<a id="UPARROW"></a>
+<a id="DNARROW"></a>
+<a id="VSLIDE"></a>
+<a id="LFARROW"></a>
+<a id="RTARROW"></a>
+<a id="HSLIDE"></a>
+<a id="HOTCLOSEBOX"></a>
+<a id="MENUBAR"></a>
+<a id="BACKDROP"></a>
+<a id="ICONIFIER"></a>
+<a id="BORDER"></a>
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Element</td>
+  <td>Value</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>NAME</td>
+  <td>0x0001</td>
+  <td>Title-bar</td>
+</tr>
+<tr>
+  <td>CLOSER</td>
+  <td>0x0002</td>
+  <td>Close-box</td>
+</tr>
+<tr>
+  <td>FULLER</td>
+  <td>0x0004</td>
+  <td>Fuller-box</td>
+</tr>
+<tr>
+  <td>MOVER</td>
+  <td>0x0008</td>
+  <td>Window may be moved by user</td>
+</tr>
+<tr>
+  <td>INFO</td>
+  <td>0x0010</td>
+  <td>Info-line</td>
+</tr>
+<tr>
+  <td>SIZER</td>
+  <td>0x0020</td>
+  <td>Sizer-box</td>
+</tr>
+<tr>
+  <td>UPARROW</td>
+  <td>0x0040</td>
+  <td>Up-arrow</td>
+</tr>
+<tr>
+  <td>DNARROW</td>
+  <td>0x0080</td>
+  <td>Down-arrow</td>
+</tr>
+<tr>
+  <td>VSLIDE</td>
+  <td>0x0100</td>
+  <td>Vertical slider</td>
+</tr>
+<tr>
+  <td>LFARROW</td>
+  <td>0x0200</td>
+  <td>Left arrow</td>
+</tr>
+<tr>
+  <td>RTARROW</td>
+  <td>0x0400</td>
+  <td>Right arrow</td>
+</tr>
+<tr>
+  <td>HSLIDE</td>
+  <td>0x0800</td>
+  <td>Horizontal slider</td>
+</tr>
+<tr>
+  <td>HOTCLOSEBOX</td>
+  <td>0x1000</td>
+  <td>Close-box with auto-repeat</td>
+</tr>
+<tr>
+  <td>MENUBAR</td>
+  <td>0x1000</td>
+  <td>Menu bar (XaAES)</td>
+</tr>
+<tr>
+  <td>BACKDROP</td>
+  <td>0x2000</td>
+  <td>Background-box</td>
+</tr>
+<tr>
+  <td>ICONIFIER</td>
+  <td>0x4000</td>
+  <td>Iconify-button</td>
+</tr>
+<tr>
+  <td>BORDER</td>
+  <td>0x8000</td>
+  <td>Border sizing</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Notes:</b> HOTCLOSEBOX is only available as of PC-GEM or
+<a href="/os-variants/magic/">MagiC</a> Version 2.0 (in each case). Window borders that are not needed
+(e.g. bottom border) will be omitted as of AES Version 4.x or
+MagiC 3; this makes available a few more pixels of usable area.
+<br>&nbsp;
+<br>MENUBAR is only available in XaAES. It reserves room for a menu
+bar widget in the window. The menu bar itself is attached to the
+window by <a href="/subsystems/aes/window-library/wind-set/">wind_set</a>.
+<br>&nbsp;
+<br>Setting BORDER will make XaAES allow for window border sizing
+without the SIZER widget being used.
+<br>&nbsp;
+<br>ICONIFIER is available only as of AES Version 4.1.
+<br>&nbsp;
+<br>The presence of newer components such as the iconify button, for
+instance, is best inquired for by using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_11">appl_getinfo</a> (opcode 11).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+The function returns a non-negative handle if the AES still
+has a free window handle available. A return value smaller than 0
+(i.e. negative) signals an error or no more free handles available.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+<a href="/subsystems/aes/window-library/">Window library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+<a href="/subsystems/aes/window-library/wind-create/bindings-for-wind-create/">Binding</a> &nbsp; <a href="/subsystems/aes/window-library/wind-delete/">wind_delete</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_create.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/window-library/wind-create/">wind_create</a> (int16_t wi_crkind, int16_t wi_crwx,
+                     int16_t wi_crwy, int16_t wi_crww,
+                     int16_t wi_crwh)
+{
+   int_in[0]  = wi_crkind;
+   int_in[1]  = wi_crwx;
+   int_in[2]  = wi_crwy;
+   int_in[3]  = wi_crww;
+   int_in[4]  = wi_crwh;
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(100) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

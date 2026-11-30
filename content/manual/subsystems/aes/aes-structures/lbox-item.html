@@ -1,0 +1,45 @@
+<!--
+{
+  "title": "LBOX_ITEM",
+  "path": "gem/aes/structures/lbox_item.ui",
+  "id": "LBOX_ITEM",
+  "subsystem": "AES",
+  "description": "LBOX_ITEM",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/lbox_item.ui -->
+<pre>typedef struct _lbox_item
+{
+   struct _lbox_item *next;  /* Pointer to the next entry in the list    */
+   int16_t  selected;        /* Specifies whether the object is selected */
+   int16_t  data1;           /* Data for the program...                  */
+   void     *data2;
+   void     *data3;
+} LBOX_ITEM;
+</pre>
+<p>However the structure can well look like the following example
+with appropriate casting during the call:
+</p>
+<pre>typedef struct
+{
+   void     *next;
+   int16_t   selected;
+
+   ... From here on to suit the application ...
+} LB_EXAMPLE;
+</pre>
+<p>One only has to ensure that as the first element a pointer to
+the successor, and as the second element a WORD specifying whether the
+corresponding entry is selected are present.
+</p>
+<p>See also:
+<br><a href="/subsystems/aes/list-boxes/lbox-create/">lbox_create</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-free-list/">lbox_free_list</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-get-idx/">lbox_get_idx</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-get-item/">lbox_get_item</a> &nbsp;
+<a href="/subsystems/aes/list-boxes/lbox-get-items/">lbox_get_items</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

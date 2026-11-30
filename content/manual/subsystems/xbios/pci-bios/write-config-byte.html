@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "write_config_byte",
+  "path": "xbios/pci_bios/write_config_byte.ui",
+  "id": "write_config_byte",
+  "subsystem": "XBIOS",
+  "description": "»Write configuration byte«",
+  "prototype": "int32_t write_config_byte (int32_t handle, uint8_t reg, uint8_t\nval);",
+  "operation": "»Write configuration byte«",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/pci-bios/write-config-byte/bindings-for-write-config-byte/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 308,
+      "args": [
+        {
+          "width": "L",
+          "operand": "handle"
+        },
+        {
+          "width": "W",
+          "operand": "reg"
+        },
+        {
+          "width": "W",
+          "operand": "val"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_config_byte.ui -->
+»Write configuration byte«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_config_byte.ui -->
+308
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_config_byte.ui -->
+This function writes data to the PCI configuration space of a
+given card.
+<br>&nbsp;
+<br>The data is in little endian format, as described in the PCI
+specification.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><i>handle</i></td>
+<td> Device handle
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>reg</i></td>
+<td> Register number (0,1,2,... for byte access)
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><i>val</i></td>
+<td> Data to write (8 bits)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_config_byte.ui -->
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_config_byte.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_config_byte.ui -->
+<a href="/subsystems/xbios/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_config_byte.ui -->
+<a href="/subsystems/xbios/pci-bios/write-config-byte/bindings-for-write-config-byte/">Binding</a> &nbsp; <a href="/subsystems/xbios/pci-bios/write-config-word/">write_config_word</a> &nbsp; <a href="/subsystems/xbios/pci-bios/write-config-longword/">write_config_longword</a> &nbsp;
+<a href="/subsystems/xbios/pci-bios/read-config-byte/">read_config_byte</a> &nbsp; <a href="/subsystems/xbios/pci-bios/read-config-word/">read_config_word</a> &nbsp; <a href="/subsystems/xbios/pci-bios/read-config-longword/">read_config_longword</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/write_config_byte.ui -->
+<br>&nbsp;
+<pre>move.w    val,-(sp)     ; Offset 8
+move.w    reg,-(sp)     ; Offset 6
+move.l    handle,-(sp)  ; Offset 2
+move.w    #308,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       10(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

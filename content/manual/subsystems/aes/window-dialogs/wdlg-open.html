@@ -1,0 +1,131 @@
+<!--
+{
+  "title": "wdlg_open",
+  "path": "gem/aes/wdlg_/wdlg_open.ui",
+  "id": "wdlg_open",
+  "subsystem": "AES",
+  "description": "Opens a window-dialog",
+  "prototype": "int16_t wdlg_open ( DIALOG *dialog, int8_t *title, int16_t\nkind, int16_t x, int16_t y, int16_t code, void *data );",
+  "operation": "Opens a window-dialog",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/window-dialogs/wdlg-open/bindings-for-wdlg-open/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_open.ui -->
+»Window-dialog open« - Opens a window-dialog
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_open.ui -->
+161
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_open.ui -->
+The call wdlg_open opens a window-dialog on the screen. The
+following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>dialog</i></td>
+  <td>Pointer to the dialog structure</td>
+</tr>
+<tr>
+  <td><i>title</i></td>
+  <td>Pointer to the window name or 0L</td>
+</tr>
+<tr>
+  <td><i>kind</i></td>
+  <td>Window components (<a href="/subsystems/aes/window-library/wind-create/#NAME">NAME</a>/<a href="/subsystems/aes/window-library/wind-create/#MOVER">MOVER</a>/<a href="/subsystems/aes/window-library/wind-create/#CLOSER">CLOSER</a>)</td>
+</tr>
+<tr>
+  <td><i>x</i></td>
+  <td>X-coord. of top L of dialog, or -1 (centred)</td>
+</tr>
+<tr>
+  <td><i>y</i></td>
+  <td>Y-coord. of top L of dialog, or -1 (centred)</td>
+</tr>
+<tr>
+  <td><i>code</i></td>
+  <td>Passed to <i>handle_exit()</i> in <a href="/subsystems/aes/aes-structures/hndl-obj/">HNDL_OBJ</a> <i>clicks</i></td>
+</tr>
+<tr>
+  <td><i>data</i></td>
+  <td>Passed to <i>handle_exit()</i> in <a href="/subsystems/aes/aes-structures/hndl-obj/">HNDL_OBJ</a> <i>data</i></td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> Before wdlg_open returns to the caller, the
+service routine <i>handle_exit()</i> (see above) is called with the
+function number <a href="/subsystems/aes/aes-structures/hndl-obj/hndl-open/">HNDL_OPEN</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_open.ui -->
+Handle of the dialog window (0: Error)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_open.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_open.ui -->
+<a href="/subsystems/aes/window-dialogs/">Window-dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_open.ui -->
+<a href="/subsystems/aes/window-dialogs/wdlg-open/bindings-for-wdlg-open/">Binding</a> &nbsp; <a href="/subsystems/aes/window-dialogs/wdlg-close/">wdlg_close</a> &nbsp; <a href="/subsystems/aes/window-dialogs/wdlg-delete/">wdlg_delete</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_open.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/window-dialogs/wdlg-open/">wdlg_open</a> ( <a href="/subsystems/aes/aes-structures/dialog/">DIALOG</a> *dialog, int8_t *title,
+                    int16_t kind, int16_t x,
+                    int16_t y, int16_t code, void *data )
+{
+   addr_in[0] = dialog;
+   addr_in[1] = title;
+   addr_in[2] = data;
+
+   int_in[0] = kind;
+   int_in[1] = x;
+   int_in[2] = y;
+   int_in[3] = code;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (161);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,154 @@
+<!--
+{
+  "title": "Cconout",
+  "path": "gemdos/chrinout/cconout.ui",
+  "id": "Cconout",
+  "subsystem": "GEMDOS",
+  "description": "Write one character to the standard output device.",
+  "prototype": "int32_t Cconout ( int16_t c );",
+  "operation": "Write one character to the\nstandard output device.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/character-input-output/cconout/bindings-for-cconout/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 2,
+      "args": [
+        {
+          "width": "W",
+          "operand": "c"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconout.ui -->
+»Character console output« - Write one character to the
+standard output device.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconout.ui -->
+2
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconout.ui -->
+The GEMDOS routine Cconout writes the character <i>c</i> to
+GEMDOS handle 1 - normally the standard output device con: - as a rule
+the screen.
+<br>&nbsp;
+<br><b>Note:</b> The character <i>c</i> contain the associated
+ASCII-code in bits 0..7 (all other bits have to be 0). No line-feed
+translation is done at the output, so ASCII 13 and ACII 10 must be
+sent to start a new line. The function works correctly with
+redirection of the input/output only as of GEMDOS Version 0.15; with
+earlier versions, do not redirect this handle to a write-only device
+since the call tries to read from the output stream to process the
+'special' keys.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconout.ui -->
+The return value of the function depends on the operating
+system. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Operating system</td>
+<td> Value
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/os-variants/tos-list/">TOS</a></td>
+<td> No sensible return value
+</td></tr>
+
+<tr><td class="historical-nowrap">MagiC &lt; 3.00</td>
+<td>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&lt; 0</td>
+<td> = Error
+</td></tr>
+
+<tr><td class="historical-nowrap">0L</td>
+<td> = Output device is full
+</td></tr>
+
+<tr><td class="historical-nowrap">1L</td>
+<td> = Output was successful
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">MiNT/MagiC &gt; 3.00</td>
+<td>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&lt; 0</td>
+<td> = Error
+</td></tr>
+
+<tr><td class="historical-nowrap">0L</td>
+<td> = Output device is full
+</td></tr>
+
+<tr><td class="historical-nowrap">1L</td>
+<td> = Output was successful
+</td></tr>
+
+<tr><td class="historical-nowrap">4L</td>
+<td> = Output to the terminal was successful
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconout.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconout.ui -->
+<a href="/subsystems/gemdos/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconout.ui -->
+<a href="/subsystems/gemdos/character-input-output/cconout/bindings-for-cconout/">Binding</a><a href="/subsystems/gemdos/character-input-output/cconin/">Cconin</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/cconos/">Cconos</a> &nbsp; VT52 terminal
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconout.ui -->
+<br>&nbsp;
+<pre>move.w    c,-(sp)      ; Offset 2
+move.w    #2,-(sp)     ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

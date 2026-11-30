@@ -1,0 +1,127 @@
+<!--
+{
+  "title": "v_get_outline",
+  "path": "gem/vdi/control/v_get_outline.ui",
+  "id": "v_get_outline",
+  "subsystem": "VDI",
+  "description": "Calculate outline of a character (improved version).",
+  "prototype": "int16_t v_get_outline ( int16_t handle, uint16_t index,\nuint16_t x_offset, uint16_t y_offset, int16_t *xyarray, uint8_t\n*bezarray, int16_t max_pts );",
+  "operation": "Calculate outline of a character\n(improved version).",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_get_outline.ui -->
+»Get character outline« - Calculate outline of a character
+(improved version).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_get_outline.ui -->
+243 (Sub-Opcode 1)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_get_outline.ui -->
+The call v_get_outline creates the outline that belongs to a
+given character. This improved version of <a href="/subsystems/vdi/control-functions/v-getoutline/">v_getoutline</a>:
+<br>&nbsp;
+<ul>
+<li> Works the same way for any font format
+</li>
+<li> Accepts offsets for X- and Y-coordinates
+</li>
+<li> Also works with rotation
+</li>
+<li> Respects vertical alignment
+</li>
+<li> Respects horizontal alignment
+</li>
+</ul>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">index</td>
+<td> Character index
+</td></tr>
+
+<tr><td class="historical-nowrap">x_offset</td>
+<td> Is added to all X-coordinates in <i>xyarray</i>
+</td></tr>
+
+<tr><td class="historical-nowrap">y_offset</td>
+<td> Is added to all Y-coordinates in <i>xyarray</i>
+</td></tr>
+
+<tr><td class="historical-nowrap">xyarray</td>
+<td> Buffer for the coordinates
+</td></tr>
+
+<tr><td class="historical-nowrap">bezarray</td>
+<td> Buffer for vertice information
+</td></tr>
+
+<tr><td class="historical-nowrap">max_pts</td>
+<td> Maximum number of vertices to be output
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note 1:</b> The returned values can be passed directly to
+the output function for Bezier splines (<a href="/subsystems/vdi/output-functions/v-bez/">v_bez</a>, <a href="/subsystems/vdi/output-functions/v-bez-fill/">v_bez_fill</a>).
+<br>&nbsp;
+<br><b>Note 2:</b> With the previous <a href="/subsystems/vdi/control-functions/v-getoutline/">v_getoutline</a> (old Speedo
+function), rotation did not work at all, and alignment was ignored as
+well. Furthermore, with Speedo fonts the Y-coordinate 0 corresponded
+to the top coordinate used in the character (so, depending on the
+character, was positioned somewhere within the character cell), while
+with Postscript and TrueType fonts the Y-coordinate 0 always
+corresponded to the top edge of the character cell.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_get_outline.ui -->
+The function returns the number of vertices output.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_get_outline.ui -->
+As of <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> 5.00.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_get_outline.ui -->
+<a href="/subsystems/vdi/control-functions/">Control functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/v_get_outline.ui -->
+<a href="/subsystems/vdi/control-functions/bindings-for-v-getoutline/">Binding</a> &nbsp; <a href="/subsystems/vdi/control-functions/v-getoutline/">v_getoutline</a> &nbsp; <a href="/subsystems/vdi/control-functions/v-killoutline/">v_killoutline</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/speedogdos/">SpeedoGDOS</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> &nbsp;
+<a href="/subsystems/vdi/vdi-structures/fix31/">fix31</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

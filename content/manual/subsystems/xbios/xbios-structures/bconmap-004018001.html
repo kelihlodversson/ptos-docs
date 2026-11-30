@@ -1,0 +1,30 @@
+<!--
+{
+  "title": "BCONMAP",
+  "path": "xbios/structures/bconmap.ui",
+  "id": "BCONMAP",
+  "subsystem": "XBIOS",
+  "description": "BCONMAP",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/bconmap.ui -->
+<pre>typedef struct
+{
+   <a href="/subsystems/xbios/xbios-structures/maptab/">MAPTAB</a>  *maptab;     /* List of the serial ports                   */
+   int16_t  maptabsize; /* Number of port drivers                     */
+
+   /* Undocumented, with <a href="/os-variants/tos-list/">TOS</a> and <a href="/os-variants/magic/">MagiC</a>:                               */
+   int16_t  auxnr;      /* Current channel number set for AUX         */
+   int32_t  rscon;      /* Pointer to currently set <a href="/subsystems/xbios/interface-programming/rsconf/">Rsconf</a> function   */
+   int32_t  iorec;      /* Pointer to <a href="/subsystems/xbios/xbios-structures/iorec-004018005/">IOREC</a> of the current channel    */
+} BCONMAP;
+
+See also: <a href="/subsystems/xbios/interface-programming/bconmap/">Bconmap</a>
+</pre>
+<!-- END_TOS.HYP -->
+</template>

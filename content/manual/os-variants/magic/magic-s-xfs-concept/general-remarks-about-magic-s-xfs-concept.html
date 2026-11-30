@@ -1,0 +1,173 @@
+<!--
+{
+  "title": "General remarks about MagiC's XFS-concept",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "General_20remarks_20about_20MagiC_27s_20XFS-concept",
+  "subsystem": "tos.hyp",
+  "description": "General remarks about MagiC's XFS-concept",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<a id="XFS-concept_2C_20General_20remarks"></a>
+<p><a href="/subsystems/gemdos/">GEMDOS</a> was until now the most conservative part of the <a href="/os-variants/magic/">MagiC</a>
+operating system. For network drivers, practically all DOS calls,
+including <a href="/reference/pexec/">Pexec</a>, had to be recreated without being able to intervene
+at a deeper level. In Mag!X 1.x (as in TOS) the DOS was not even
+reentrant because a statically constructed stack was used.
+</p>
+<p>In MultiTOS/MiNT the problem is circumvented in such a way that
+a virtual system is laid over the GEMDOS which takes care of all
+higher management tasks, can incorporate other filesystems and uses
+GEMDOS only as a dumb filesystem driver. An advantage of this solution
+is its great flexibility and extendibility, but a decided drawback is
+the towering overhead when using the 'normal' DOS filesystem. But this
+is just the one that is utilized most frequently. In addition, the
+GEMDOS filesystem can gain no functionality, comfort or speed with the
+use of MiNT, since the old routines only execute with additional
+overhead. File-system accesses under MiNT are therefore generally
+<i>not</i> reentrant, i.e., as under MS-Windows, every floppy disk
+access paralyses the whole computer.
+</p>
+<p>A further property of MiNT is the attempt to undertake functions
+that all filesystems have in common in the kernel. Although this
+leaves the filesystem drivers (MiNT-XFSs) compact, due to the
+Inode-oriented format of the kernel functions an unfavourable
+structure is forced on the file drivers in some circumstances; in
+addition, generally many calls of the filesystem driver are required
+for one DOS call. Finally the MiNT kernel itself is very long, but to
+a large extent lies fallow as long as no filesystems other than DOS
+are in use.
+</p>
+<p><b>Under MagiC a different approach was chosen</b>, which
+included rewriting all GEMDOS functions from the ground up, including
+the low-level ones for the sector buffering, and to carve them up into
+three, four or five layers in which one can intervene from the outside
+(with loaded- in drivers). A side-effect resulted in an extension of
+the DOS file system functionality and an additional filesystem on the
+logical drive U:.
+</p>
+<p><b>The whole concept inclusive of accesses to the DOS
+filesystems is reentrant and runs in the background</b>. Thus it is
+possible to amend files on drive A: without markedly slowing down the
+computer during floppy disk accesses. Despite this MagiC has till now
+grown only by 10kB. Compared to MiNT, more functions were offloaded
+into the file system drivers, and while this makes them longer, it
+gives them the possibility of executing the functions much more
+efficiently. Also, the DOS filesystem has become somewhat faster
+rather than slower.
+</p>
+<p>Although realized completely in Assembler, we are dealing with
+an object-oriented operating system with virtual functions and multi-
+level heredity. A file descriptor (FD), as used by the kernel and made
+available by the XFS, is an object with special data and functions.
+But the XFS realizes also a derived object with further data fields
+and functions. Finally the <a href="/os-variants/magic/magic-s-dfs-concept/">DFS</a> subdriver of the DOS_XFS must in
+turn accommodate further functions and data in the <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/">FD</a> and
+extrapolate the class further. Things look exactly the same with the
+DMD (drive medium descriptor). The kernel requires only a few
+statements, but the lower layers appreciably more, though always
+different ones.
+</p>
+<p><b>The layers in detail:</b>
+</p>
+
+<ol>
+<li> <b>The DOS kernel</b>. This lies in MagiC itself and is
+called directly by user programs via TRAP #1. It contains modules for
+memory management, for process management and for file management. The
+latter has the following sublayers:
+</li>
+<li> <b>The filesystem</b> (XFS = e<b>X</b>tended
+<b>F</b>ile-<b>S</b>ystem). Its construction is basically different
+from a MiNT-XFS, but fulfills the same purpose. MagiC for Ataris
+contains only a single XFS, the so- called DOS_XFS; others can be
+incorporated. The Macintosh version (MagiC Mac) contains a Mac-XFS
+<i>in addition.</i> Specifically this filesystem again makes use of
+subdrivers:
+
+<ol>
+<li> A DOS filesystem (DFS) is called up by DOS_XFS. This only
+contains the file functions, while the directory management is
+essentially taken on by the DOS_XFS. MagiC contains directly two
+DFSs. One for drive U:, a second for the FAT filesystems that lie on
+BIOS drives. More DFSs can be incorporated. The effort for a <a href="/os-variants/magic/magic-s-dfs-concept/">DFS</a>
+is <i>appreciably lower</i> than for an XFS, as many functions are
+performed already by the DOS_XFS. The vital prerequisite is a DOS-
+conforming directory structure (with 32-bit entries and filenames in
+the 8+3 format). The kernel itself does <i>not</i> come into contact
+with the DFS but controls it transparently via the DOS-XFS.
+</li>
+</ol>
+
+</li>
+<li> <b>The file drivers</b> (<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-device-driver-mx-dev/#MX_DEV">MX_DEV</a>), which essentially take care
+of file reading and writing operations. They are created and managed
+by the XFS, but with functions such as <a href="/subsystems/gemdos/file-functions/fread/">Fread</a> and <a href="/subsystems/gemdos/file-functions/fwrite/">Fwrite</a> called
+directly by the kernel, which accrues extremely low overheads. The
+DOS_XFS actually contains only one file driver. This handles the
+updating of the directory at write accesses, for instance, and in turn
+calls a subdriver (MX_DDEV).
+
+<ol>
+<li> The subdriver MX_DDEV is only called by the DOS file driver of
+the DOS_XFS filesystem. The user can incorporate custom MX_DDEVs via
+the directory U:\\DEV. The kernel itself does not come into contact
+with the subdrivers.
+</li>
+</ol>
+
+</li>
+</ol>
+
+<p><b>Notes:</b>
+</p>
+<ul>
+<li><p> In contrast to MiNT, U:\PROC, U:\DEV etc. are not their own
+file systems but simply just subdirectories of the <a href="/os-variants/magic/magic-s-dfs-concept/">DFS</a> for drive
+U:. Depending on the subdirectory, the U-DFS creates various file-
+types and -drivers. As the control of the directory is encumbent on the
+DOS_XFS, write accesses to a workstation, for instance, are logged in
+the directory by the file date-stamp. This even goes so far that a
+write access to the root of drive A: will alter the file date-stamp of
+U:\A automatically.
+<br>&nbsp;
+<br>Devices, pipes and shared memory blocks can be moved, deleted or
+renamed. Symbolic links can be created in all directories of drive U:;
+for instance, with 'ln -s U:\CON U:\CONSOLE' one can create an alias
+for the device file CON. One can also create empty files simply,
+though not folders since the drive U: has no memory allocated to it.
+<br>&nbsp;
+</p></li>
+<li><p> In contrats to MiNT, U:\ is not its own special filesystem. One
+just has to respect that only symbolic links can be created. The
+directories U:\A etc. are simply symbolic links, which can also be
+removed or renamed.
+<br>&nbsp;
+</p></li>
+<li><p> All directories of U: are restricted to 32 entries at present
+<br>&nbsp;
+</p></li>
+<li><p> The construction of all internal structures and the fast
+register- based parameter passing and return requires an
+implementation of all filesystems and drivers to be written in
+Assembler, at least for most of the functions
+<br>&nbsp;
+</p></li>
+<li><p> The construction of the MX_DDEV file driver has changed since
+MagiC V2.10. The sample driver DEV_LPT1 may not be used under MagiC
+V3.00 and higher. Actually the concepts have stayed the same, only a
+few constants have changed. A new sample driver is not yet available
+(at the time this was written).
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>See also: <a href="/os-variants/magic/magic-s-xfs-concept/">MagiC's XFS-concept</a> &nbsp; <a href="/subsystems/gemdos/pipes-test-for/">Test for pipes</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

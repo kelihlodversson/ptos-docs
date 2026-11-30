@@ -1,0 +1,100 @@
+<!--
+{
+  "name": "Syield",
+  "title": "Yield the managed execution slot",
+  "opcode": 255,
+  "prototype": "int Syield(void);",
+  "args": [],
+  "description": [
+    "Gives runnable managed peers an opportunity to run and checks pending group cancellation at a safe boundary. CONF_WITH_PREEMPTION defaults on for eligible x32, ARMv7 and 68040 stack-ABI configurations. Cooperative scheduling is available with preemption disabled."
+  ],
+  "result": "Returns the scheduler result as an int in the SDK. A THREAD cancelled at the boundary does not resume.",
+  "config": "Requires a managed user process with CONF_WITH_MULTITHREADING. This option defaults on for eligible x32, ARMv7 and 68k builds with user address spaces.",
+  "paraTos": "The pTOS-hosted guest dispatcher yields its guest task. The POSIX backend leaves Syield unimplemented.",
+  "sources": [
+    [
+      "ptos",
+      "bdos/mintproc.c",
+      "GEMDOS process dispatcher"
+    ],
+    [
+      "ptos",
+      "bdos/native_sched.c",
+      "Native yield implementation"
+    ],
+    [
+      "ptos",
+      "bdos/Kconfig",
+      "Configuration gates"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "host/posix/sys.c",
+      "POSIX guest Ssystem mode dispatch"
+    ]
+  ],
+  "related": [
+    "Ptermgrp",
+    "Pthjoin",
+    "Pause",
+    "Fselect"
+  ],
+  "legacy": {
+    "id": "Syield",
+    "prototype": "void Syield ( void );",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 255,
+      "args": []
+    },
+    "heading": "Historical MiNT reference"
+  }
+}
+-->
+
+<template data-part="historical-availability">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/syield.ui -->
+In MagiC as of Version 3.0, and when the MiNT cookie is
+present.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-description">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/syield.ui -->
+By calling the Syield function a process releases the CPU, so
+that it can be allocated to other processes (possibly earlier than
+planned).
+<br>&nbsp;
+<br><b>Note:</b> Under <a href="/os-variants/magic/">MagiC</a> this function directly calls the
+AES routine <a href="/subsystems/aes/application-library/appl-yield/">appl_yield</a>, and will be ignored in the Auto folder.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-returns">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/syield.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/syield.ui -->
+<br>&nbsp;
+<pre>move.w    #255,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

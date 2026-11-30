@@ -1,0 +1,41 @@
+<!--
+{
+  "title": "Cookie, MCWR",
+  "path": "bios/cookie/description/MCWR.ui",
+  "id": "Cookie_2C_20MCWR",
+  "subsystem": "BIOS",
+  "description": "Cookie, MCWR",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/MCWR.ui -->
+<p><b>Microwire DMA sound interface</b>
+</p>
+<p>The value of the MCWR cookie is used as values for the MICROWIRE
+interface.
+</p>
+<p>The highest byte represents the total sound volume. The
+following byte represents the volume of the left channel. The byte
+after this represents the volume of the right channel. The last byte
+is divided into two nibbles: The higher value nibble represents the
+strength of bass frequencies, the lower value one the strength of the
+treble frequencies.
+</p>
+<p>The value of the MCWR cookie represents the following structure,
+expressed in 'C':
+</p>
+<pre>typedef struct
+{
+  unsigned volume: 8;
+  unsigned left:   8;
+  unsigned right:  8;
+  unsigned bass:   4;
+  unsigned treble: 4;
+} MCWR;
+</pre>
+<!-- END_TOS.HYP -->
+</template>

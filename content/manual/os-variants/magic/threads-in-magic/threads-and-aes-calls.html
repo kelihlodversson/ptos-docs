@@ -1,0 +1,47 @@
+<!--
+{
+  "title": "Threads and AES calls",
+  "path": "magic/threads/threads.u",
+  "id": "Threads_20and_20AES_20calls",
+  "subsystem": "tos.hyp",
+  "description": "Threads and AES calls",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/threads/threads.u -->
+<p>In the development of users' own programs, it is imperative that
+a multithread-safe library is used. The standard libraries of, say,
+<i>Pure-C</i> are largely unusable in this respect. In particular one
+must ensure that each thread is assigned its own global field. Hence
+the following functions are affected:
+</p>
+<ul>
+<li> <a href="/reference/appl_init/">appl_init</a>
+</li>
+<li> <a href="/subsystems/aes/resource-library/rsrc-free/">rsrc_free</a>
+</li>
+<li> <a href="/subsystems/aes/resource-library/rsrc-gaddr/">rsrc_gaddr</a>
+</li>
+<li> <a href="/subsystems/aes/resource-library/rsrc-load/">rsrc_load</a>
+</li>
+<li> <a href="/subsystems/aes/resource-library/rsrc-rcfix/">rsrc_rcfix</a>
+</li>
+<li> <a href="/subsystems/aes/resource-library/rsrc-saddr/">rsrc_saddr</a>
+</li>
+</ul>
+
+<p><b>Note:</b> The original <a href="/os-variants/magic/">MagiC</a> documentation contains examples
+for multithread-capable AES functions, on whose structure one may
+orient oneself. One should also note that the name of a thread is
+<i>invalid</i> on the AES plane, i.e. it <i>cannot</i> be found with
+<a href="/subsystems/aes/application-library/appl-find/">appl_find</a> or <a href="/subsystems/aes/application-library/appl-search/">appl_search</a>.
+</p>
+<p>See also:
+<br><a href="/os-variants/magic/threads-in-magic/threads-and-vdi-calls/">Threads and VDI calls</a> &nbsp; <a href="/subsystems/gemdos/process-functions/">Process functions</a> &nbsp; <a href="/subsystems/aes/aes-fundamentals/aes-bindings/">AES bindings</a> &nbsp; <a href="/subsystems/gemdos/signals/">Signals</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

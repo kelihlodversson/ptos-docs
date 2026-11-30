@@ -1,0 +1,49 @@
+<!--
+{
+  "title": "SE_ERROR",
+  "path": "protokol/seproto/seproto_en.ui",
+  "id": "SE_ERROR",
+  "subsystem": "tos.hyp",
+  "description": "SE_ERROR",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/seproto/seproto_en.ui -->
+<p>An error has arisen during compilation.
+</p>
+<br>
+<p><u>Make-up of the message:</u>
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Word 3+4:</td>
+<td> A pointer to an info structrure that is built up as follows:
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<a id="ERRINFO"></a>
+<pre>    typedef struct
+    {
+      char *errFile; /* Pointer to the name of the compiled file   */
+      char *errMess; /* Pointer to the error-message               */
+      int errNum;    /* The error number                           */
+      long errLine;  /* The erroneous line                         */
+      int errRow;    /* The column with the error (or 0)           */
+    } ERRINFO;
+</pre>
+<br>
+<p><u>Reply:</u>
+</p>
+<p>The editor confirms the message with <a href="/conventions/protocols/se-protocol/messages-from-the-editor-to-the-shell/es-ack/">ES_ACK</a>.
+</p>
+<br>
+<p><b>Note:</b> If the shell can't or doesn't want to make any
+position specification, it should set the line and column to zero.
+</p>
+<!-- END_TOS.HYP -->
+</template>

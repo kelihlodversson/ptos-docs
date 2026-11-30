@@ -1,0 +1,89 @@
+<!--
+{
+  "title": "SET_ITEM",
+  "path": "gem/aes/structures/set_item.ui",
+  "id": "SET_ITEM",
+  "subsystem": "AES",
+  "description": "SET_ITEM",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/set_item.ui -->
+<pre>typedef int16_t (cdecl *SET_ITEM)( <a href="/subsystems/aes/aes-structures/list-box/">LIST_BOX</a> *box, <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree,
+                                struct _lbox_item *item,
+                                int16_t obj_index, void *user_data,
+                                <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *rect, int16_t first );
+</pre>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>points to the list box structure</td>
+</tr>
+<tr>
+  <td><i>tree</i></td>
+  <td>points to the object tree of the dialog</td>
+</tr>
+<tr>
+  <td><i>item</i></td>
+  <td>points to the <a href="/subsystems/aes/aes-structures/lbox-item/">LBOX_ITEM</a> structure of the entry to be set</td>
+</tr>
+<tr>
+  <td><i>obj_index</i></td>
+  <td>is the number of the object to be set</td>
+</tr>
+<tr>
+  <td><i>user_data</i></td>
+  <td>is the pointer passed by <a href="/subsystems/aes/list-boxes/lbox-create/">lbox_create</a></td>
+</tr>
+<tr>
+  <td><i>rect</i></td>
+  <td>is the pointer to the <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> for the object redraw or 0L</td>
+</tr>
+<tr>
+  <td><i>first</i></td>
+  <td>contains the number of the first visible item for Slider B</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>For a list box that only contains text strings, &lt;set&gt; is
+typically a function that copies a string pointed to by the <a href="/subsystems/aes/aes-structures/lbox-item/">LBOX_ITEM</a>
+structure into the object <i>obj_index</i>.
+</p>
+<p><i>rect</i> is 0L when a redraw of the dialog box is executed
+or when <a href="/subsystems/aes/list-boxes/lbox-update/">lbox_update</a> has been called. <i>rect</i> is not 0L when the
+user has selected or deselected an object, and points to the <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> for
+the redraw.
+</p>
+<p>The return value is the number of the start object for
+<a href="/subsystems/aes/object-library/objc-draw/">objc_draw</a>/<a href="/subsystems/aes/window-dialogs/wdlg-redraw/">wdlg_redraw</a>.
+</p>
+<p>For entries in the list box that consist of several objects it
+is sometimes sensible to reduce the redraw rectangle when selecting/
+deselecting an object, or to alter the start object, to prevent
+unnecessary drawing operations and/or unnecessary flicker. In most
+cases the list box routines call the function <a href="/subsystems/aes/object-library/objc-draw/">objc_draw</a>/<a href="/subsystems/aes/window-dialogs/wdlg-redraw/">wdlg_redraw</a>
+after &lt;set&gt; to display the altered contents.
+</p>
+<p><i>first</i> contains the number of the first visible item for
+Slider B if the list box has two sliders. For a (vertical) list box
+with text strings and two sliders, when calling <a href="/subsystems/aes/list-boxes/lbox-create/">lbox_create</a>, for
+instance, one enters the number of visible characters in
+<i>visible_b</i>, the total string length in <i>entries_b</i> and
+the index of the first visible character in <i>first_b</i>. If the
+text is scrolled horizontally, &lt;set&gt; is called for all visible
+strings and the affected parts of the screen are redrawn or moved. If
+the list box has only one slider, <i>first</i> is always 0.
+</p>
+<p>See also: <a href="/subsystems/aes/list-boxes/">List boxes</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-create/">lbox_create</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

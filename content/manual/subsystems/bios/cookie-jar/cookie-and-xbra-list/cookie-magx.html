@@ -1,0 +1,47 @@
+<!--
+{
+  "title": "Cookie, MagX",
+  "path": "bios/cookie/description/MagX.ui",
+  "id": "Cookie_2C_20MagX",
+  "subsystem": "BIOS",
+  "description": "Cookie, MagX",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/MagX.ui -->
+<a id="MagiC_2C_20Cookie_20from"></a>
+<a id="MAGX_COOKIE"></a>
+<p><b>MagiC operating system</b>
+</p>
+<p>The cookie is installed by the alternative operating system <a href="/os-variants/magic/">MagiC</a>,
+and points to the following structure:
+</p>
+<pre>typedef struct
+{
+   int32_t   config_status;
+   <a href="/subsystems/gemdos/gemdos-structures/dosvars/">DOSVARS</a>  *dosvars;
+   <a href="/conventions/programming-guidelines/type-definitions/aesvars/">AESVARS</a>  *aesvars;
+   void     *res1;
+   void     *hddrv_functions;
+   int32_t   status_bits;
+} MAGX_COOKIE;
+</pre>
+<p><b>Note:</b> The elements <i>res1</i> and
+<i>hddrv_functions</i> are available only since MagiC 3,
+<i><a href="/os-variants/magic/magx-cookie-status-bits/">status_bits</a></i> only since the version of 24.05.1995.
+</p>
+<p><b>Warning:</b> The version number of MagiC, which contains
+the presence of this extended cookie, can, stupidly, not be queried
+via AESVARS, as this pointer to the variables of the AES is still
+NULL at boot-time. Luckily one can access the pointer also via the
+TOS system-header (because this pointer is always valid); this can
+be performed via <a href="/os-variants/magic/aesvars-pointer-to-aesvars/#DOMagixAESVars">DOMagixAESVars</a>.
+</p>
+<p>See also: <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-mgmc/">MgMc</a> &nbsp; <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-mgmx/">MgMx</a> &nbsp; <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-mgpc/">MgPC</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

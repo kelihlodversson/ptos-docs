@@ -1,0 +1,62 @@
+<!--
+{
+  "title": "DTA",
+  "path": "gemdos/structures/DTA.ui",
+  "id": "DTA",
+  "subsystem": "GEMDOS",
+  "description": "DTA",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/structures/DTA.ui -->
+<p>This structure is defined as follows:
+</p>
+<pre>typedef struct
+{
+    int8_t    d_reserved[21];  /* Reserved for <a href="/subsystems/gemdos/">GEMDOS</a> */
+    uint8_t   d_attrib;        /* File attributes     */
+    uint16_t  d_time;          /* Time                */
+    uint16_t  d_date;          /* Date                */
+    uint32_t  d_length;        /* File length         */
+    int8_t    d_fname[14];     /* Filename            */
+} DTA;
+</pre>
+<p><b>Recursive search in folders</b>
+</p>
+<p>In each DTA, all required information is stored that is required
+after a <a href="/subsystems/gemdos/file-functions/fsfirst/">Fsfirst</a> for further <a href="/subsystems/gemdos/file-functions/fsnext/">Fsnext</a> calls. That means that one should
+never call Fsfirst anew for other directories/wildcards as long as
+further Fsnext calls are made in the same directory.
+<br>For a recursive search one must use a new DTA for each new Fsfirst,
+which must be maintained until all Fsnext for the Fsfirst have been
+made. Here an example in pseudo-C:
+</p>
+<pre>void search_directory (int8_t *pfadname)
+{
+  DTA_Record local_dta, saved_dta;
+
+  saved_dta = GetDTA ();
+  SetDTA (local_dta);
+
+  err = <a href="/subsystems/gemdos/file-functions/fsfirst/">Fsfirst</a> (pfadname, ...);
+  while (err == 0) {
+    if (local_dta.attrib == subdir) {
+      // recursive search in sub-dir
+      search_directory (subdir-pfadname);
+    } else {
+      ... evaluate normal file
+    }
+    err = <a href="/subsystems/gemdos/file-functions/fsnext/">Fsnext</a> ();
+  }
+
+  SetDTA (saved_dta);
+}
+</pre>
+<p>See also: <a href="/subsystems/gemdos/file-functions/fgetdta/">Fgetdta</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fsetdta/">Fsetdta</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fsfirst/">Fsfirst</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fsnext/">Fsnext</a> &nbsp; <a href="/subsystems/gemdos/">GEMDOS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

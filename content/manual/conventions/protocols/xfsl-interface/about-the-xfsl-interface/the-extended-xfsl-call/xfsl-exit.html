@@ -1,0 +1,36 @@
+<!--
+{
+  "title": "xfsl_exit",
+  "path": "protokol/xfsl.u",
+  "id": "xfsl_exit",
+  "subsystem": "tos.hyp",
+  "description": "xfsl_exit",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>With the xfsl_exit call the font-selector is removed from the
+screen again:
+</p>
+<blockquote>
+<pre>void xfsl_exit (int xhandle);
+</pre>
+</blockquote>
+<p>Here <i>xhandle</i> is again the handle of the font-selector,
+as returned by <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/xfsl-init/">xfsl_init</a>.
+</p>
+<p>xfsl_exit must be called always when the use of the
+font-selector is to be ended, be it that a font was chosen or 'Cancel'
+was selected, or that <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/xfsl-event/">xfsl_event</a> reported an error. If already the
+<a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/xfsl-init/">xfsl_init</a> call failed, then xfsl_exit may <i>not</i> be called
+(logical, since one has no valid handle).
+</p>
+<p>The call of xfsl_exit should also not be forgotten on arrival of
+the <a href="/subsystems/aes/event-library/messages/#AC_CLOSE">AC_CLOSE</a> and <a href="/subsystems/aes/event-library/messages/#AP_TERM">AP_TERM</a> messages!
+</p>
+<!-- END_TOS.HYP -->
+</template>

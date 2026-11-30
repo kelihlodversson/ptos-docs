@@ -1,0 +1,414 @@
+<!--
+{
+  "title": "Services",
+  "path": "protokol/ssp/ssp.u",
+  "id": "Services",
+  "subsystem": "tos.hyp",
+  "description": "Services",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/ssp/ssp.u -->
+<p>The services are not directly requested by the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>, but
+determined by the Server, from the data identification provided by the
+<a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> in messagebuf[4] when sending <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SRASR">SSP_SRASR</a>.
+</p>
+<ul>
+<a id="SSP_SENDFILE"></a>
+<li><p> SSP_SENDFILE - <a href="/subsystems/gemdos/powerdos/#Send">Send</a> File <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>
+<br>&nbsp;
+<br><u>Interactive <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#IRS">IRS</a></u>
+<br>&nbsp;
+<br>Used to make a networking application send a file to a
+destination (user).
+<br>&nbsp;
+<br>Upon sending of the <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SRASR">SSP_SRASR</a> message from the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> to the
+Server, the <a href="/os-variants/magic/the-drive-u-in-magic/the-directory-u-shm/#Shared_20memory">shared memory</a> block will contain a NULL-terminated filename for
+the file to be sent. <a href="/conventions/protocols/system-services-protocol-ssp/defines-ssp/#dataID">dataID</a> has to be SSP_FILENAME.
+<br>&nbsp;
+<br>The Server will request SSP_RECIPIENTS from the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> with
+<a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a>. The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> then has to provide a shared memory block that
+contains a list of possible recipients separated by CRLF terminated by
+NULL with the <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASI">SSP_SPASI</a> message. The Server will open a list of the
+recipients for the user to choose from.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will then receive a <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSUR">SSP_SSUR</a> message containing the
+number of the recipient from the list in <i>ssp_par1</i>
+(messagebuf[6]). The shared memory block will contain the NULL-
+terminated filename of the file to be sent.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> concludingly has to send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASA">SSP_SPASA</a> to the Server, to
+close the session.
+<br>&nbsp;
+<br>The Server will send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSA">SSP_SSA</a> to the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>, indicating the service
+is in progress and the shared memory file can be closed and deleted by
+the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>.
+<br>&nbsp;
+<br><b>Notes:</b>
+<br>Synchronization of the global contacts and the local contacts of
+the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> can be done at this point.
+<br>Folders: if a directory name instead of a filename is passed, the
+<a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> should try to send the complete file folder, including all
+subdirectories and all files inside.
+<br>&nbsp;
+<a id="SSP_STATUSDISPLAY"></a>
+</p></li>
+<li><p> SSP_STATUSDISPLAY - Status Display <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>
+<br>&nbsp;
+<br><u>Invisible <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#IRS">IRS</a></u>
+<br>&nbsp;
+<br>Used to make any application (preferably those with permanent
+screen displays, for example TaskBar or MultiStrip or any Desktop)
+display status icons of other applications. Also see the Context <a href="/conventions/protocols/xcontrol/xcontrol-functions/popup/">Popup</a>
+<a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>, which applications providing this service should implement to
+be able to request a popup menu in context to the current status from
+the SDS requesting app.
+<br>&nbsp;
+<br>Upon sending of the <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SRASR">SSP_SRASR</a> message, the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>'s <a href="/os-variants/magic/the-drive-u-in-magic/the-directory-u-shm/#Shared_20memory">shared memory</a> block
+will contain icon data.
+<br><b>A <i>dataLen</i> (messagebuf[2]/[3]) value of 0 (zero)
+removes the icon from the status display. This has to be done before
+exiting the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a>!</b>
+<br><a href="/conventions/protocols/system-services-protocol-ssp/defines-ssp/#dataID">dataID</a> has to be SSP_STATUSICON.
+<br>&nbsp;
+<br>The Server will send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a> with SSP_SDS as <i>requestID</i>,
+indicating use of the Status Display <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> with the application id
+of the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> in msgbuf[6] for distinguishing different SRAs on the SPAs
+side (e.g. to maintain consistent status icon positions in the
+display).
+<br><a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a> will be sent to all registered SPAs providing this
+service, that are switched on for SDS by the user. <b>If
+<i>requestID</i> (messagebuf[1]) is SSP_ENDSDS, the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> has to remove
+the icon referring to the status of the application with the
+<i>appl_id</i> sent.</b>
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will answer with <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASI">SSP_SPASI</a> without any further
+parameters.
+<br>&nbsp;
+<br>The Server will then send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSUR">SSP_SSUR</a> containing the application ID
+of the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> in msgbuf[6]. The <a href="/os-variants/magic/the-drive-u-in-magic/the-directory-u-shm/#Shared_20memory">shared memory</a> file will contain the icon data
+(16x16) to display. If <i>requestID</i> in <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a> was SSP_ENDSDS,
+the shm-block contains no data! The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> has then to remove the status
+icon of the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will answer with <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASA">SSP_SPASA</a>
+<br>&nbsp;
+<br>The Server will send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSA">SSP_SSA</a> to the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>, to indicate the status
+display has been updated, and the shm-file can be deleted.
+<br>&nbsp;
+<br><b>Notes:</b>
+<br>Upon registration of the SPAs with the Server, the Server will
+check if any not formerly registered apps providing the Status Display
+<a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> have registered. If so, a list of these SPAs will be presented
+to the user, with the possibility to turn the status display for
+single applications on and off. This makes it possible for the user to
+choose where the status icons are to be displayed. SPAs that are
+switched off for status display will not receive <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a> messages
+from the Server.
+<br>&nbsp;
+<a id="SSP_DISPLAYMESSAGE"></a>
+</p></li>
+<li><p> SSP_DISPLAYMESSAGE - Display <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Message">Message</a> <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>
+<br>&nbsp;
+<br><u>Invisible <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#IRS">IRS</a></u>
+<br>&nbsp;
+<br>Used to make an application display a text message from another
+application in one of their own windows. For example, messages
+received in iconified aICQ windows can be sent to be displayed in
+visible aIRC windows and vice versa.
+<br>&nbsp;
+<br>Upon sending of <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SRASR">SSP_SRASR</a> by the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>, the <a href="/os-variants/magic/the-drive-u-in-magic/the-directory-u-shm/#Shared_20memory">shared memory</a> block will
+contain the text to display. <a href="/conventions/protocols/system-services-protocol-ssp/defines-ssp/#dataID">dataID</a> has to be SSP_TEXT.
+<br>&nbsp;
+<br>The Server will send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a> with the application ID of the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>
+in msgbuf[6] to the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a>
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will answer with <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASI">SSP_SPASI</a>
+<br>&nbsp;
+<br>The Server will send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSUR">SSP_SSUR</a> containing the application ID of
+the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> in msgbuf[6]. The shared memory block will contain the text to
+display.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will display the text and answer with <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASA">SSP_SPASA</a>. It is
+up to the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> to choose one or more of its windows to display the text
+in.
+<br>&nbsp;
+<br>The Server will send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSA">SSP_SSA</a> to the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>.
+<br>&nbsp;
+<br><b>Notes:</b>
+<br>Other than with the send message service, the text message is only
+to be <i>displayed</i> by the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a>, not sent over network connections
+to other users.
+<br>&nbsp;
+<a id="SSP_SENDMESSAGE"></a>
+</p></li>
+<li><p> SSP_SENDMESSAGE - <a href="/subsystems/gemdos/powerdos/#Send">Send</a> <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Message">Message</a> <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>
+<br>&nbsp;
+<br><u>Interactive <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#IRS">IRS</a></u>
+<br>&nbsp;
+<br>Used to make a (network) application post a message from another
+application in one of their own windows to a certain destination. For
+example, a text block selected in an editor can be sent to an online
+user in aICQ or to a channel or chat in aIRC, or as an email by any
+email client.
+<br>&nbsp;
+<br>Upon sending of <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SRASR">SSP_SRASR</a> by the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>, the <a href="/os-variants/magic/the-drive-u-in-magic/the-directory-u-shm/#Shared_20memory">shared memory</a> block will
+contain the text to post. <a href="/conventions/protocols/system-services-protocol-ssp/defines-ssp/#dataID">dataID</a> has to be SSP_TEXT.
+<br>&nbsp;
+<br>The Server will send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a> requesting SSP_RECIPIENTS to the
+<a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a>.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will answer with <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASI">SSP_SPASI</a> providing a list of possible
+destinations in shared memory (e.g. online users in aICQ or open
+channels/chats in aIRC) separated by CRLF terminated by NULL. The
+Server will open a list with possible destinations for the user to
+choose from.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will then receive a <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSUR">SSP_SSUR</a> message containing the
+number of the recipient from the list in <i>ssp_par1</i>
+(messagebuf[6]). The shared memory block will contain a NULL-
+terminated string that is the message to send.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will post the text to the chosen destination and answer
+with <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASA">SSP_SPASA</a>.
+<br>&nbsp;
+<br>The Server will send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSA">SSP_SSA</a> to the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>.
+<br>&nbsp;
+<br><b>Notes:</b>
+<br>Synchronization of global and local contacts can be done at this
+point. The Server might be able to determine if the recipients are
+email addresses (maybe by the SPAs registration information) and
+provide a possibility to type in a new recipient for the user.
+<br>&nbsp;
+<a id="SSP_UPLOADFILE"></a>
+</p></li>
+<li><p> SSP_UPLOADFILE - Upload File <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>
+<br>&nbsp;
+<br><u>Interactive <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#IRS">IRS</a></u>
+<br>&nbsp;
+<br>Used to make a networking application (ftp client or similar)
+upload a file to a destination (Server/directory).
+<br>&nbsp;
+<br>Upon sending of the <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SRASR">SSP_SRASR</a> message from the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> to the
+Server, the <a href="/os-variants/magic/the-drive-u-in-magic/the-directory-u-shm/#Shared_20memory">shared memory</a> block will contain a NULL-terminated filename for
+the file to be uploaded. <a href="/conventions/protocols/system-services-protocol-ssp/defines-ssp/#dataID">dataID</a> has to be SSP_FILENAME.
+<br>&nbsp;
+<br>The Server will request SSP_RECIPIENTS from the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> with
+<a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a>. The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> then has to provide a shared memory block that
+contains a list of possible destination Servers (from the favorites)
+and a list of directories (from the favorites) with the <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASI">SSP_SPASI</a>
+message:
+<br>server|user|pass|directory|directory[CRLF]
+<br>server|user|pass|directory|directory|directory[CRLF]
+<br>server|user|pass|directory[NULL]
+<br>&nbsp;
+<br>The Server will open a list of the destination Servers and
+directories for the user to choose from, and/or provide a text edit
+field for typing in Server, directory and login/password.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will then receive a <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSUR">SSP_SSUR</a> message, the shared memory
+block will contain the NULL-terminated filename of the file to be sent
+followed by the NULL-terminated Server name, NULL- terminated
+directory.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> concludingly has to send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASA">SSP_SPASA</a> to the Server, to
+close the session. The Server will send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSA">SSP_SSA</a> to the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>, indicating
+the service is in progress and the shared memory file can be closed
+and deleted by the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>.
+<br>&nbsp;
+<br><b>Notes:</b>
+<br>The ftp servers, directories and user/pass combinations will be
+held in global contacts as well, at some point. The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will still
+send the local favorites, and the global contacts can be synchronized
+with the local contacts by the Server at this point. Newly entered
+contacts can be integrated into the global contacts.
+<br>&nbsp;
+<br>Folders: if a directory name instead of a filename is passed,
+the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> should try to upload the complete file folder, including all
+subdirectories and all files inside.
+<br>&nbsp;
+<a id="SSP_COMPRESSFILE"></a>
+</p></li>
+<li><p> SSP_COMPRESSFILE - Compress File <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> <u>Interactive
+<a href="/conventions/protocols/system-services-protocol-ssp/glossary/#DRS">DRS</a></u>
+<br>&nbsp;
+<br>Used to make an archiver application compress a file
+<br>&nbsp;
+<br>Upon sending of the <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SRASR">SSP_SRASR</a> message from the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> to the
+Server, the <a href="/os-variants/magic/the-drive-u-in-magic/the-directory-u-shm/#Shared_20memory">shared memory</a> block will contain a NULL-terminated filename for
+the file to be compressed. <a href="/conventions/protocols/system-services-protocol-ssp/defines-ssp/#dataID">dataID</a> has to be SSP_FILENAME.
+<br>&nbsp;
+<br>The Server will request SSP_FORMATS from the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> with <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a>.
+The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> then has to provide a shared memory block that contains a list
+of possible compression formats (for TwoInOne e.g. LZH and ZIP, GuiTar
+TAR, GZ, TGZ) with a <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASI">SSP_SPASI</a> message. The Server will open a list of
+the formats for the user to choose from. The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> can also provide one
+format in different versions, e.g. for compression levels ZIP low,
+medium and high compression.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will then receive a <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSUR">SSP_SSUR</a> message containing the
+number of the format from the list in <i>ssp_par1</i>
+(messagebuf[6]). The shared memory block [shmID]_data.ssp will contain
+the NULL- terminated filename of the file to be sent. Additionally,
+the destination directory and filename for the archive will be
+provided in a shm-block with the name [archiver-
+appl_id]cmpname[sessionID].ssp, for example 25cmpname0.ssp, if the
+archiver has <i>appl_id</i> 25.
+<br>&nbsp;
+<br>After finishing (!!) compression of the file, the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will send
+<a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASA">SSP_SPASA</a>.
+<br>&nbsp;
+<br>The Server will send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSA">SSP_SSA</a> to the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>, indicating the finished
+compression of the file.
+<br>&nbsp;
+<br><b>Notes:</b>
+<br>This service is a <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#DRS">DRS</a>, the acknowledge message is sent by the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a>
+after finished compression of the file. This is because this service
+can be combined with others (<a href="/subsystems/gemdos/powerdos/#Send">Send</a> file or Upload file), so the archive
+file might have to be used for the second service.
+<br>&nbsp;
+<br>Folders: if a directory name instead of a filename is passed,
+the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> should try to compress the complete file folder, including all
+subdirectories and all files inside, incorpoating the directory
+structure of the compression source into the compressed archive.
+<br>&nbsp;
+<a id="SSP_CONTEXT"></a>
+</p></li>
+<li><p> SSP_CONTEXT - Context <a href="/conventions/protocols/xcontrol/xcontrol-functions/popup/">Popup</a> <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> <u>Interactive <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#IRS">IRS</a></u>
+<br>&nbsp;
+<br>Used to make an app display a context menu in context of the
+current status displayed with the Status Display <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> at a certain
+position on screen, and react on the user's choice from the popup.
+<br>&nbsp;
+<br><b>This service will be requested by the application that
+provides the Status Display <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will in this case also be <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>
+and <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> also <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a>.</b>
+<br>&nbsp;
+<br>Upon sending of the <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SRASR">SSP_SRASR</a> message from the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> (the SDS
+providing application) to the Server, there will be no shared memory
+block. <a href="/conventions/protocols/system-services-protocol-ssp/defines-ssp/#dataID">dataID</a> has to be SSP_CONTEXT. messagebuf[6] and [7] have to
+contain the X- and Y-position of the mouse click, messagebuf[8] the
+mouse button vector as returned from <a href="/subsystems/aes/event-library/evnt-button/">evnt_button</a> or <a href="/subsystems/aes/event-library/evnt-multi/">evnt_multi</a>.
+messagebuf[9] has to contain the application ID of the application
+that the status icon refers to. The <i>appl_id</i> for every icon is
+sent with the Status Display <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>. <a href="/conventions/protocols/system-services-protocol-ssp/defines-ssp/#dataID">dataID</a> has to be
+SSP_CONTEXTREQUEST.
+<br>&nbsp;
+<br>The Server will request SSP_POPUP from the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> with <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a>.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> has to answer with an <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASI">SSP_SPASI</a> message. No parameters
+(except <i>requestID</i> and <i>sessionID</i>) will be of any
+meaning in either of the messages.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will then receive a <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSUR">SSP_SSUR</a> message containing the X-
+position of the mouse click in messagebuf[6] and the Y-position in
+messagebuf[7]. Both coordinates are screen coordinates with 0/0 in the
+upper left corner. messagebuf[8] will contain the mouse button vector,
+stating which button(s) have been pressed, as usually returned by the
+AES evnt_xx functions. The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will then display its context popup,
+preferably in context to the current status displayed with the Status
+Display <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>.
+<br>&nbsp;
+<br>After the user has chosen a popup entry, the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will send
+<a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASA">SSP_SPASA</a>.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> (the Status Display <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> providing application) will
+receive <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSA">SSP_SSA</a>.
+<br>&nbsp;
+<br><b>Notes:</b>
+<br>When receiving the <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a> message, the application providing the
+CPS (and hence requesting SDS) service, should open the context popup
+as quickly as possible, to provide responsivity and reasonable user
+feedback.
+<br>&nbsp;
+<br>The context popup should be in context to the current status
+display, for example if aICQs context popup is opened, one menu entry
+for connecting or disconnecting to an ICQ Server should be used,
+saying 'Connect' if aICQ is disconnected, and 'Disconnect' if it is
+already connected. Other possibilities would be to provide the other
+user status modes (Online, Invisible, Do not disturb, etc.) in the
+context popup for quick access, or an entry 'bring to top', that tops
+all aICQ windows. Since the context popup is actually displayed and
+handled by the application that uses the SDS, submenus and
+hierarchical popups are possible and encouraged. Try to keep it
+functional and easy to use, without overloading the context menus with
+options. The application does not need to be fully operateable only by
+the context menu, it's rather a way to make options that are
+status-dependent or are frequently used accessible quickly and easily.
+<br>&nbsp;
+<a id="SSP_DISPLAYINFO"></a>
+</p></li>
+<li><p> SSP_DISPLAYINFO - Display Information <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> <u>Interactive
+<a href="/conventions/protocols/system-services-protocol-ssp/glossary/#IRS">IRS</a></u>
+<br>&nbsp;
+<br>Used to make an app send information (will mostly be used in
+context of the current status displayed with the Status Display
+<a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a>) in the form of ASCII text. Can be used, for example, if a
+<a href="/conventions/protocols/bubblegem/">BubbleGEM</a> event on a Status Icon occurs in TaskBar, to make the
+application requesting the status display send extended information
+about the current status for TaskBar to display.
+<br>&nbsp;
+<br>This service will probably most commonly be requested by the
+application that provides the Status Display <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will in this
+case also be <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> and <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> also <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a>.
+<br>&nbsp;
+<br>Another possibility would be PS-Control-like applications, that
+show system information about running processes (CPU and memory usage,
+etc.). These could then also display information about the
+application's current status. <a href="/os-variants/n-aes/">N.AES</a> could use this service to display
+the current status of the applications when switching apps with
+[Alternate]+[<a href="/subsystems/bios/vt-52-terminal/tab/">Tab</a>].
+<br>&nbsp;
+<br>Upon sending of the <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SRASR">SSP_SRASR</a> message from the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> (the SDS
+providing application) to the Server, the <a href="/os-variants/magic/the-drive-u-in-magic/the-directory-u-shm/#Shared_20memory">shared memory</a> block has to be a
+buffer with space for the maximum size of displayable information and
+read and write access rights.
+<br><a href="/conventions/protocols/system-services-protocol-ssp/defines-ssp/#dataID">dataID</a> has to be SSP_INFOBUF.
+<br>&nbsp;
+<br>The Server will request SSP_<a href="/subsystems/aes/window-library/wind-create/#INFO">INFO</a> from the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> with <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a>.
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> is to prepare the information to display (consider current
+status).
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> has to answer with an <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASI">SSP_SPASI</a> message. No params
+(except <i>requestID, sessionID</i>) have any meaning.
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will then receive a <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSUR">SSP_SSUR</a> message.
+<br><b>messagebuf[7] will contain the maximum length of
+information.</b> The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> is then to copy the information to display
+into the existing shared memory block provided with <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSIR">SSP_SSIR</a>. <b>The
+<a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> doesn't need to create its own shm-block.</b>
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a> will send <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SPASA">SSP_SPASA</a> <b>after copying the string to shm
+and freeing temporary memory.</b>
+<br>&nbsp;
+<br>The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> (e.g. the Status Display <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#Service">Service</a> providing application)
+will receive <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SSA">SSP_SSA</a>. This indicates that the information is now in
+the shared memory file provided at <a href="/conventions/protocols/system-services-protocol-ssp/ssp-messages/#SSP_SRASR">SSP_SRASR</a> and can be displayed, and
+the shm-file deleted.
+<br>&nbsp;
+<br><b>Notes:</b>
+<br><b>Careful with the shared memory on this one!</b> The <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a> has to
+create the shared memory file as <b>read/write</b>! Otherwise the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SPA">SPA</a>
+might not be able to copy the information text to it, if the operating
+system supports access rights for shared memory!
+<br>&nbsp;
+<br>Delays for the information display (e.g. showing the display
+after the mouse has been over the status icon for more than 2 seconds
+or so) will be handled by the <a href="/conventions/protocols/system-services-protocol-ssp/glossary/#SRA">SRA</a>.
+<br>&nbsp;
+<br>The information display should be in context to the current
+status display, for example displaying the current user status mode
+(Online, Invisible, Do not disturb, etc.)
+<br>&nbsp;
+<br>Only display vital information, try not to overload the bubble.
+Use the information to display more details about what the current
+status icon means, things like that.
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

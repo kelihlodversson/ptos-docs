@@ -1,0 +1,179 @@
+<!--
+{
+  "title": "Fcreate",
+  "path": "gemdos/file/fcreate.ui",
+  "id": "Fcreate",
+  "subsystem": "GEMDOS",
+  "description": "Create a file.",
+  "prototype": "int16_t Fcreate ( const int8_t *fname, int16_t attr );",
+  "operation": "Create a file.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/fcreate/bindings-for-fcreate/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 60,
+      "args": [
+        {
+          "width": "L",
+          "operand": "fname"
+        },
+        {
+          "width": "W",
+          "operand": "attr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fcreate.ui -->
+»File create« - Create a file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fcreate.ui -->
+60
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fcreate.ui -->
+The GEMDOS routine Fcreate creates a new file, or truncates an
+existing one, with a given name and attributes. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fname</td>
+<td> Pointer to the filename.
+</td></tr>
+
+<tr><td class="historical-nowrap">attr</td>
+<td> File attributes:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit 0:</td>
+<td> File is write-protected
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 1:</td>
+<td> File is hidden
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 2:</td>
+<td> File is a system file
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 3:</td>
+<td> Volume label (diskette name)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 5:</td>
+<td> Archive bit
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> In a network, the creation of a file sets the
+exclusivity. Whether the underlying GEMDOS is network capable can be
+established via the cookie <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-flk/">_FLK</a>.
+<br>&nbsp;
+<br><b>Note about <a href="/os-variants/magic/">MagiC</a>:</b> If bit 3 in <i>attr</i> is set, then
+the XFS function <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-wlabel/">xfs_wlabel</a> will be called. If this function can be
+executed without an error, then the value 0x0000fffc will be returned.
+This corresponds to a handle for the file NUL: or U:\DEV\NULL.
+However, this feature is only present for reasons of compatibility; as
+of MagiC 3, it is better to fall back on the function <a href="/subsystems/gemdos/directory-functions/dwritelabel/">Dwritelabel</a>.
+<br>&nbsp;
+<br>The specified attributes exist only under DOS file-systems and
+are ignored or emulated by other file-systems. With the Macintosh
+file-system (HFS), for instance, only bit 0 of <i>attr</i> is
+supported.
+<br>&nbsp;
+<br>Incidentally, symbolic links are dereferenced by this function,
+so that if the file already exists as a symbolic link, the file
+referenced from this link will be set to zero length.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fcreate.ui -->
+The function returns the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EPTHNF">EPTHNF</a> :</td>
+<td> Access path is incorrect.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENHNDL">ENHNDL</a> :</td>
+<td> No more file handles left.
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a> :</td>
+<td> Write access denied.
+</td></tr>
+
+<tr><td class="historical-nowrap">Otherwise :</td>
+<td> ID of the file.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fcreate.ui -->
+All GEMDOS versions. However, GEMDOS Version 0.13 creating a
+read-only file returns a handle that is of not much use. <a href="/subsystems/gemdos/">GEMDOS</a>
+versions below 0.15 wrongly allow more than one volume label per disk.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fcreate.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fcreate.ui -->
+<a href="/subsystems/gemdos/file-functions/fcreate/bindings-for-fcreate/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fopen/">Fopen</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/">XFS-concept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fcreate.ui -->
+<br>&nbsp;
+<pre>move.w    attr,-(sp)   ; Offset 6
+pea       fname        ; Offset 2
+move.w    #60,-(sp)    ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fcreate.ui -->
+Handle%=Gemos(&H3c,L:fname%,W:attr)
+<!-- END_TOS.HYP -->
+</template>

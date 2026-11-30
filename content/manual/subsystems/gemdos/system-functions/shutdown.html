@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "Shutdown",
+  "path": "gemdos/system/shutdown.ui",
+  "id": "Shutdown",
+  "subsystem": "GEMDOS",
+  "description": "Kill all processes, sync file-systems then halt or reboot the system.",
+  "prototype": "int32_t Shutdown ( int32_t mode );",
+  "operation": "Kill all processes, sync file-systems then halt\nor reboot the system.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/system-functions/shutdown/bindings-for-shutdown/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 337,
+      "args": [
+        {
+          "width": "L",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/shutdown.ui -->
+»Shutdown« - Kill all processes, sync file-systems then halt
+or reboot the system.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/shutdown.ui -->
+337 (0x0151)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/shutdown.ui -->
+The function Shutdown kills all processes, syncs file-systems
+then halts or reboots the system.
+<br>&nbsp;
+<a id="SHUT_POWER"></a>
+<br>On <i>mode</i> equal to SHUT_POWER (0L), the system will turn
+the power off. The only hardware that supports it at present is CT60
+and the FireBee. If the hardware does not support it, SHUT_HALT will
+be performed. SHUT_POWER mode is recognized as of FreeMiNT version
+1.16a; older versions of the kernel will treat the SHUT_POWER mode as
+SHUT_COLD.
+<br>&nbsp;
+<a id="SHUT_BOOT"></a>
+<br>On <i>mode</i> equal to SHUT_BOOT (1L), the system will reboot
+the machine after shutting everything down.
+<br>&nbsp;
+<a id="SHUT_COLD"></a>
+<br>On <i>mode</i> equal to SHUT_COLD (2L), the system will act the
+same as with the SHUT_BOOT mode, except that a cold start rather than
+the warm start will be performed. SHUT_COLD mode is recognized as of
+FreeMiNT version 1.15.5; older versions of the kernel will treat the
+SHUT_COLD mode as SHUT_BOOT.
+<br>&nbsp;
+<a id="SHUT_HALT"></a>
+<br>On <i>mode</i> equal to SHUT_HALT (3L), the system will shut
+down, then enter a halted condition.
+<br>&nbsp;
+<br>All other values of <i>mode</i> are reserved for future
+definition.
+<br>&nbsp;
+<br>Older versions of MiNT contained a bug that might cause the
+system to crash if you called Shutdown while both <a href="/subsystems/aes/">GEM</a> <a href="/subsystems/aes/">AES</a> and virtual
+console daemon were present.
+<br>&nbsp;
+<br>You need root privileges to shut the system down.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/shutdown.ui -->
+Returns a negative GEMDOS error-code if it fails. On success
+this call obviously never returns.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/shutdown.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/shutdown.ui -->
+<a href="/subsystems/gemdos/system-functions/">System functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/shutdown.ui -->
+<a href="/subsystems/gemdos/system-functions/shutdown/bindings-for-shutdown/">Binding</a> &nbsp; <a href="/subsystems/gemdos/system-functions/sync/">Sync</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/system/shutdown.ui -->
+<br>&nbsp;
+<pre>move.l    mode,-(sp)   ; Offset 2
+move.w    #337,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,142 @@
+<!--
+{
+  "title": "Cursconf",
+  "path": "xbios/bildscrm/cursconf.ui",
+  "id": "Cursconf",
+  "subsystem": "XBIOS",
+  "description": "Sets the working of the VT52 cursor",
+  "prototype": "int16_t Cursconf( int16_t func, int16_t rate );",
+  "operation": "Sets the working of the VT52 cursor",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/screen-functions/cursconf/bindings-for-cursconf/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 21,
+      "args": [
+        {
+          "width": "W",
+          "operand": "func"
+        },
+        {
+          "width": "W",
+          "operand": "rate"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/cursconf.ui -->
+»cursor configuration« - Sets the working of the VT52 cursor
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/cursconf.ui -->
+21
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/cursconf.ui -->
+The XBIOS routine Cursconf alters the appearance and, if
+desired, the blink rate of the cursor. The parameter <i>func</i> can
+take the following values:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">func</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;0</td>
+<td> Switch cursor off (hide it)
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;1</td>
+<td> Switch cursor on
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;2</td>
+<td> Enable cursor blink
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;3</td>
+<td> Disable cursor blink
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;4</td>
+<td> The blink rate of the cursor will be set to the value
+<i>rate</i>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;5</td>
+<td> Returns the current blink rate
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;6</td>
+<td> The blink delay of the cursor will be set to the value
+<i>rate</i>
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;7</td>
+<td> Returns the current blink delay
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The parameter <i>rate</i> should be used in steps
+of the screen repetition frequency.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/cursconf.ui -->
+The function only returns a defined result, namely the blink
+rate, if the number 5 or 7 was passed in the parameter <i>func</i>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/cursconf.ui -->
+All TOS versions.
+<br>Parameters 6 and 7 are available with TOS version &gt;= 1.02.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/cursconf.ui -->
+<a href="/subsystems/xbios/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/cursconf.ui -->
+<a href="/subsystems/xbios/screen-functions/cursconf/bindings-for-cursconf/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/cursconf.ui -->
+<br>&nbsp;
+<pre>move.w    rate,-(sp)   ; Offset 4
+move.w    func,-(sp)   ; Offset 2
+move.w    #21,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

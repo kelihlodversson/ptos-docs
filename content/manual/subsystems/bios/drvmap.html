@@ -1,0 +1,95 @@
+<!--
+{
+  "title": "Drvmap",
+  "path": "bios/function/drvmap.u",
+  "id": "Drvmap",
+  "subsystem": "BIOS",
+  "description": "drive map",
+  "prototype": "int32_t Drvmap ( VOID );",
+  "operation": "drive map",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/bios/drvmap/bindings-for-drvmap/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 10,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/drvmap.u -->
+drive map
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/drvmap.u -->
+10
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/drvmap.u -->
+The BIOS routine Drvmap establishes the mounted drives. For
+each mounted drive one bit is set. Valid are:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit 0:</td>
+<td> Drive A
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit 1:</td>
+<td> Drive B etc. (max 32 devices possible)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The function returns the contents of the system
+variable <a href="/subsystems/bios/the-system-variables/#UDO__drvbits">_drvbits</a>. To determine which drives are recognized by <a href="/subsystems/gemdos/">GEMDOS</a>,
+you have to use the function Dsetdrv.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/drvmap.u -->
+The function returns a bit-vector for the connected (mounted)
+drives.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/drvmap.u -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/drvmap.u -->
+<a href="/subsystems/bios/drvmap/bindings-for-drvmap/">Binding</a> &nbsp; <a href="/subsystems/gemdos/directory-functions/dsetdrv/">Dsetdrv</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/drvmap.u -->
+<br>&nbsp;
+<pre>move.w    #$A,-(sp)     ; Offset 0
+trap      #13           ; Call <a href="/subsystems/bios/">BIOS</a>
+addq.l    #2,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/drvmap.u -->
+Fehler%=Bios(10)
+<!-- END_TOS.HYP -->
+</template>

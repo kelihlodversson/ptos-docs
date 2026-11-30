@@ -1,0 +1,61 @@
+<!--
+{
+  "title": "Contact initiation",
+  "path": "protokol/seproto/seproto_en.ui",
+  "id": "Contact_20initiation",
+  "subsystem": "tos.hyp",
+  "description": "Contact initiation",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/seproto/seproto_en.ui -->
+<p>Initiating contact proceeds as follows:
+</p>
+<p>After startup, the shell sends the message <a href="/conventions/protocols/se-protocol/messages-from-the-shell-to-the-editor/se-init/">SE_INIT</a>. As a reply
+it will then receive the message <a href="/conventions/protocols/se-protocol/messages-from-the-editor-to-the-shell/es-ok/">ES_OK</a>. From the bit-fields of both
+messages the shell can now deduce which commands it can send to the
+editor and which commands are to be expected from the editor. If the
+shell no longer wishes to participate in the <a href="/conventions/protocols/se-protocol/">SE protocol</a> (for instance
+because it is being terminated) then it will send the message <a href="/conventions/protocols/se-protocol/messages-from-the-shell-to-the-editor/se-quit/">SE_QUIT</a>
+to the editor.
+</p>
+<p>After launching, the editor sends the message <a href="/conventions/protocols/se-protocol/messages-from-the-editor-to-the-shell/es-init/">ES_INIT</a>. As a
+reply it will then receive the message <a href="/conventions/protocols/se-protocol/messages-from-the-shell-to-the-editor/se-ok/">SE_OK</a>. From the bit-fields of
+both messages the editor can now deduce which commands it can send to
+the shell and which commands are to be expected from the shell. If the
+editor no longer wishes to participate in the <a href="/conventions/protocols/se-protocol/">SE protocol</a> (for
+instance because it is being terminated) then it will send the message
+<a href="/conventions/protocols/se-protocol/messages-from-the-editor-to-the-shell/es-quit/">ES_QUIT</a> to the editor.
+</p>
+<p>The remaining question is to whom the shell and editor should
+send these messages. The <a href="/conventions/protocols/se-protocol/">SE protocol</a> is best suited for use under a
+multitasking system, in which the AES function <a href="/subsystems/aes/application-library/appl-search/">appl_search</a> will
+normally be available. So the shell and editor should simply send
+their respective init message to all processes (except the system
+processes).
+</p>
+<p>Other possibilities:
+</p>
+<ul>
+<li><p> If the shell knows the name of the editor, it can, of course,
+restrict itself to this and send <a href="/conventions/protocols/se-protocol/messages-from-the-shell-to-the-editor/se-init/">SE_INIT</a> only to it.
+<br>&nbsp;
+</p></li>
+<li><p> If the function <a href="/subsystems/aes/application-library/appl-search/">appl_search</a> is not available, then the XAcc
+protocol provides an alternative for initiating contact: Shell and
+editor should simply send their init messages to every process that
+registers itself via <a href="/conventions/protocols/xacc/">XAcc</a>. The <a href="/conventions/protocols/xacc/">XAcc</a> protocol also provides for a
+machine-readable identification of the program type (XDSC), so that
+one may be able to recognize whether the communication partner one is
+dealing with is a shell (ID `PE' for "Programming
+Environment") or whether it is an editor (ID `ED' for "text
+EDitor").
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

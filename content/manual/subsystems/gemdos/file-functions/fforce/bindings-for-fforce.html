@@ -1,0 +1,40 @@
+<!--
+{
+  "title": "Bindings for Fforce",
+  "path": "gemdos/file/fforce.ui",
+  "id": "Bindings_20for_20Fforce",
+  "subsystem": "GEMDOS",
+  "description": "Bindings for Fforce",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fforce.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/subsystems/gemdos/file-functions/fforce/">Fforce</a> ( int16_t stdh, int16_t nonstdh );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.w    nonstdh,-(sp)  ; Offset 4
+move.w    stdh,-(sp)     ; Offset 2
+move.w    #70,-(sp)      ; Offset 0
+trap      #1             ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #6,sp          ; Correct stack
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap">GFA-Basic</td>
+<td> Fehler%=Gemdos(&amp;H46,W:stdh%,W:nonstdh%)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

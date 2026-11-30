@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "Dreadlabel",
+  "path": "gemdos/dir/dreadlab.ui",
+  "id": "Dreadlabel",
+  "subsystem": "GEMDOS",
+  "description": "Read file-system label.",
+  "prototype": "int32_t Dreadlabel ( CONST int8_t *path, int8_t *label, int16_t\nlength );",
+  "operation": "Read file-system label.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/directory-functions/dreadlabel/bindings-for-dreadlabel/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 338,
+      "args": [
+        {
+          "width": "L",
+          "operand": "path"
+        },
+        {
+          "width": "L",
+          "operand": "label"
+        },
+        {
+          "width": "W",
+          "operand": "length"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+»Dreadlabel« - Read file-system label.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+338 (0x0152)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+The function Dreadlabel returns in <i>label</i> the name of
+the file-system lying in <i>path</i>. The parameter <i>length</i>
+specifies the size of the receiving buffer for <i>label</i>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a> :</td>
+<td> No eror has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENAMETOOLONG">ENAMETOOLONG</a> :</td>
+<td> The name of the file-system is longer than the size of the
+receiving buffer
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+In MagiC as of Version 3.0, from MiNT 1.12 onwards.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+<a href="/subsystems/gemdos/directory-functions/">Directory functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+<a href="/subsystems/gemdos/directory-functions/dreadlabel/bindings-for-dreadlabel/">Binding</a> &nbsp; <a href="/subsystems/gemdos/directory-functions/dwritelabel/">Dwritelabel</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/#XFS-concept_20in_20MagiC">XFS-concept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreadlab.ui -->
+<br>&nbsp;
+<pre>move.w    length,-(sp)  ; Offset 10
+pea       label         ; Offset  6
+pea       path          ; Offset  2
+move.w    #338,-(sp)    ; Offset  0
+trap      #1            ; <a href="/subsystems/gemdos/">GEMDOS</a>
+lea       $C(sp),sp     ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

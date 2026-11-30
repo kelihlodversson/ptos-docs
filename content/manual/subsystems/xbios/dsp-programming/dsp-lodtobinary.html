@@ -1,0 +1,99 @@
+<!--
+{
+  "title": "Dsp_LodToBinary",
+  "path": "xbios/dsp56001/lodtobin.ui",
+  "id": "Dsp_LodToBinary",
+  "subsystem": "XBIOS",
+  "description": "Conversion of a file from the LOD to the binary format",
+  "prototype": "int32_t Dsp_LodToBinary( int8_t *file, int8_t *codeptr );",
+  "operation": "Conversion of a file from the LOD to the\nbinary format",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/dsp-programming/dsp-lodtobinary/bindings-for-dsp-lodtobinary/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 111,
+      "args": [
+        {
+          "width": "L",
+          "operand": "file"
+        },
+        {
+          "width": "L",
+          "operand": "codeptr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+»Dsp_LodToBinary« - Conversion of a file from the LOD to the
+binary format
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+111
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+The function Dsp_LodToBinary converts the (ASCII) contents of
+the .LOD file with the name <i>file</i> to a binary format. The DSP
+program created in this way is stored at the address <i>codeptr.</i>
+This block of memory must be dimensioned large enough to take it.
+After this the program can be executed with <a href="/subsystems/xbios/dsp-programming/dsp-execprog/">Dsp_ExecProg</a> or
+<a href="/subsystems/xbios/dsp-programming/dsp-execboot/">Dsp_ExecBoot</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+The function returns the size of the resulting program in
+DSP-words if successful, or a negative value in case of error.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+The function is available only on computers with the DSP-56001
+signal processor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+<a href="/subsystems/xbios/dsp-programming/">DSP programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+<a href="/subsystems/xbios/dsp-programming/dsp-lodtobinary/bindings-for-dsp-lodtobinary/">Binding</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-lock/">Dsp_Lock</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-unlock/">Dsp_Unlock</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-available/">Dsp_Available</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-reserve/">Dsp_Reserve</a> &nbsp;
+<a href="/subsystems/xbios/dsp-programming/dsp-loadprog/">Dsp_LoadProg</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-execboot/">Dsp_ExecBoot</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-execprog/">Dsp_ExecProg</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/lodtobin.ui -->
+<br>&nbsp;
+<pre>pea       codeptr      ; Offset 6
+pea       file         ; Offset 2
+move.w    #111,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       $A(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

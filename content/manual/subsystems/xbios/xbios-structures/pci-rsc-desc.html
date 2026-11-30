@@ -1,0 +1,191 @@
+<!--
+{
+  "title": "PCI_RSC_DESC",
+  "path": "xbios/structures/PCI_RSC_DESC.ui",
+  "id": "PCI_RSC_DESC",
+  "subsystem": "XBIOS",
+  "description": "PCI_RSC_DESC",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/PCI_RSC_DESC.ui -->
+<pre>typedef struct
+{
+  uint16_t next;      /* Length of this structure in bytes          */
+                      /* Use this to get next descriptor            */
+  uint16_t flags;     /* Type of resource and misc flags            */
+  uint32_t start;     /* Start address of resource in PCI address space */
+  uint32_t length;    /* Length of resource                         */
+  uint32_t offset;    /* Offset from PCI to physical CPU address    */
+  uint32_t dmaoffset; /* Offset for DMA-Memory transfers            */
+} PCI_RSC_DESC;
+</pre>
+<p>The flags field is bit-coded as follows:
+</p>
+<a id="RSC_ROM"></a>
+<a id="RSC_IO"></a>
+<a id="RSC_LAST"></a>
+<a id="FLG_8BIT"></a>
+<a id="FLG_16BIT"></a>
+<a id="FLG_32BIT"></a>
+<a id="FLG_ENDMASK"></a>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>RSC_ROM</td>
+  <td>0x2000</td>
+  <td>This is an expansion ROM (must be Memory, not IO)</td>
+</tr>
+<tr>
+  <td>RSC_IO</td>
+  <td>0x4000</td>
+  <td>This is an IO area (memory area if bit is clear)</td>
+</tr>
+<tr>
+  <td>RSC_LAST</td>
+  <td>0x8000</td>
+  <td>Last resource for this device</td>
+</tr>
+<tr>
+  <td>FLG_8BIT</td>
+  <td>0x0100</td>
+  <td>8-bit accesses are supported</td>
+</tr>
+<tr>
+  <td>FLG_16BIT</td>
+  <td>0x0200</td>
+  <td>16-bit accesses are supported</td>
+</tr>
+<tr>
+  <td>FLG_32BIT</td>
+  <td>0x0400</td>
+  <td>32-bit accesses are supported</td>
+</tr>
+<tr>
+  <td>FLG_ENDMASK</td>
+  <td>0x000F</td>
+  <td>Bit 0..3 specify which byte ordering is used:</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>0: Motorola (big endian)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>1: Intel (little endian), address swapped</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>2: Intel (little endian), lane swapped</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>3..14: Reserved</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>15: Unknown. Access card only via <a href="/subsystems/bios/">BIOS</a> functions</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>The <i>start</i> field contains the start address on the PCI
+bus of the resource. If the resource is not directly accessible, the
+start address is 0.
+</p>
+<p>The <i>length</i> field contains its length.
+</p>
+<p>The <i>offset</i> field contains the offset from physical CPU
+to PCI address for the resource - ie. the value that must be added to
+the PCI address to get the physical address in CPU address space.
+</p>
+<p>The <i>dmaoffset</i> gives the offset that a PCI bus master
+must add to a CPU memory address to access that address in main memory
+over the PCI BUS.
+</p>
+<p><u>What are all these byte orders?</u>
+</p>
+<p>The PCI-bus is defined as a little endian byte ordering bus. The
+most significant byte of a multi-byte number is located at the lowest
+address occupied by this number.
+</p>
+<p>The 68xxx-series CPUs are big endian. PCI-bus and CPU are
+connected together by a host bridge which does some kind of format
+conversion. The <a href="/subsystems/xbios/pci-bios/">PCI-BIOS</a> knows about the format conversion performed
+by the host bridge. The <a href="/subsystems/xbios/pci-bios/">PCI-BIOS</a> does not know about any format
+conversion done (internally) by PCI devices. The driver has to know
+its device's properties and capabilities.
+</p>
+<p>The table shows what 68xxx data byte (top row) is connected to
+what PCI-bus data byte (lower right) by what 68xxx-access and format
+conversion (left column):
+</p>
+<pre>                  68xxx-CPU data bus bits
+                  D31..24  D23..16  D15..8   D7..0
+----------------------------------------------------
+big endian
+32-bit-access +0  D31..24  D23..16  D15..8   D7..0
+16-bit-access +0  D15..8   D7..0
+16-bit-access +2                    D31..24  D23..16
+ 8-bit-access +0  D7..0
+ 8-bit-access +1           D15..8
+ 8-bit-access +2                    D23..16
+ 8-bit-access +3                             D31..24
+----------------------------------------------------
+little endian, lane swapped
+32-bit-access +0  D0..7    D15..8   D23..16  D31..24
+16-bit-access +0  D0..7    D15..8
+16-bit-access +2                    D23..16  D31..24
+ 8-bit-access +0  D0..7
+ 8-bit-access +1           D15..8
+ 8-bit-access +2                    D23..16
+ 8-bit-access +3                             D31..24
+----------------------------------------------------
+little endian, address swapped
+32-bit-access +0  D31..24  D23..16  D15..8   D7..0
+16-bit-access +0  D31..24  D23..16
+16-bit-access +2                    D15..8   D7..0
+ 8-bit-access +0  D31..24
+ 8-bit-access +1           D23..16
+ 8-bit-access +2                    D15..8
+ 8-bit-access +3                             D7..0
+</pre>
+<ul>
+<li><p> "Big endian" makes the PCI-bus appear as a big endian
+resource from the viewpoint of the 68xxx processor. It requires
+dynamic route changes in the host bridge and seems not to be
+implemented by any host bridge.
+<br>&nbsp;
+</p></li>
+<li><p> "Little endian, lane swapped" is the easy way to make
+8 bit per pixel modes work in the frame buffer of a PCI-device (VGA
+controller) which does not have its own format conversion. This mode
+is used in PCI-Macintoshs and for memory and IO accesses in the Milan.
+In this mode, the address needs no modifications. 8-bit accesses work
+normal, on 16 and 32 bit accesses endian conversion must be performed
+on the the read or written data (ror.w #8,d0 for 16 bit, ror.w
+#8,d0:swap d0:ror.w #8,d0 for 32 bit).
+<br>&nbsp;
+</p></li>
+<li><p> "Little endian, address swapped" is the way to go if
+accesses to 32 bit registers or 32 bit per pixel frame buffers have
+top priority. In this mode, 32 bit accesses work without
+modifications. On 16 bit accesses, the address needs to be XOR'd with
+a value of 2, on 8-bit accesses the address is XOR'd with a value of
+3. The data read or written is in correct format.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>See also: <a href="/subsystems/xbios/pci-bios/get-resource/">get_resource</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

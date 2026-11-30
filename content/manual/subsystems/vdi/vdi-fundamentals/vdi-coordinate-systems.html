@@ -1,0 +1,64 @@
+<!--
+{
+  "title": "VDI coordinate systems",
+  "path": "gem/vdi/vdi_en.u",
+  "id": "VDI_20coordinate_20systems",
+  "subsystem": "VDI",
+  "description": "VDI coordinate systems",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<p>The VDI distinguishes two different types of coordinate
+systems:
+</p>
+<ul>
+<a id="Raster_20coordinates"></a>
+<a id="Coordinates_2C_20RC"></a>
+<a id="RC_20coordinates"></a>
+<li><p> <b>Raster coordinates (RC):</b> When using this system one can
+use the exact coordinate system native to the output device. For a
+screen this corresponds to the available horizontal and vertical
+pixels. The point of origin lies in the <i>top</i> left corner.
+<br>The main advantage of raster coordinates is the absolutely exact
+positioning, which alone enables precise work with screen rasters
+(windows etc).
+<br>&nbsp;
+<a id="Normalized_20coordinates"></a>
+<a id="Coordinates_2C_20Normalized"></a>
+<a id="Coordinates_2C_20NDC"></a>
+<a id="NDC_20coordinates"></a>
+</p></li>
+<li><p> <b>Normalized coordinates (NDC):</b> This system always has a
+maximum resolution of 32768*32768 points. When a device driver is
+called the VDI will automatically recalculate to the device's
+physical coordinate system. The origin lies in the <i>bottom</i> left
+corner. For working with the NDC system a GDOS has to have been
+<a href="/subsystems/xbios/sound-routines/installed/">installed</a> - the screen driver in ROM can <i>not</i> handle NDC
+coordinates.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>The following illustration makes the difference between RC and
+NDC coordinates particularly clear:
+</p>
+<p><img src="/source/tos.hyp/bilder/gif/koords_en.gif" alt="koords en" loading="lazy" width="560" height="343"></p>
+<p><b>Note:</b> In practice the NDC system is seldom used.
+Programs that have to offer exact dimensioning (desktop publishing,
+scientific graphics) must in any case use internally their own - finer
+- coordinate representation.
+</p>
+<p>The use of the NDC system would mean that the coordinates would
+have to be converted twice (once from the internal representation in
+NDC coordinates, then to raster coordinates), which would lead to
+superfluous speed losses and rounding errors.
+</p>
+<p>See also: <a href="/subsystems/vdi/vdi-fundamentals/">VDI fundamentals</a> &nbsp; <a href="/conventions/programming-guidelines/style-guidelines/">Style guidelines</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

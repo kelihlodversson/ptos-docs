@@ -1,0 +1,76 @@
+<!--
+{
+  "title": "xfs_attrib",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "xfs_attrib",
+  "subsystem": "tos.hyp",
+  "description": "Required for Fattrib.",
+  "prototype": "",
+  "operation": "Required for Fattrib.",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »xfs_attrib« - Required for <a href="/subsystems/gemdos/file-functions/fattrib/">Fattrib</a>.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-directory-descriptor-dd/">DD</a> *
+</td></tr>
+
+<tr><td class="historical-nowrap">a1 =</td>
+<td> char *name
+</td></tr>
+
+<tr><td class="historical-nowrap">d0 =</td>
+<td> int rwflag
+</td></tr>
+
+<tr><td class="historical-nowrap">d1 =</td>
+<td> int attrib
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; d0 =</td>
+<td> char attr <u>or</u> long errcode
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; a0 =</td>
+<td> SYMLINK *
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> Unlike MiNT, MagiC does not implement this function as <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a>,
+because this can mean a huge overhead in some circumstances. Here
+symbolic links must followed, i.e. the return of ELINK is permissible.
+<br>&nbsp;
+<br>The function xfs_attrib is not yet carried out tidily by
+DOS_XFS, symbolic links are not recognised.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/">Make-up of an XFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/">MagiC's XFS-concept</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fattrib/">Fattrib</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

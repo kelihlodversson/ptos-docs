@@ -1,0 +1,142 @@
+<!--
+{
+  "title": "Fxattr",
+  "path": "gemdos/file/fxattr.ui",
+  "id": "Fxattr",
+  "subsystem": "GEMDOS",
+  "description": "Obtain extended file attributes.",
+  "prototype": "int32_t Fxattr ( int16_t flag, int8_t *name, XATTR *xattr );",
+  "operation": "Obtain extended file attributes.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/fxattr/bindings-for-fxattr/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 300,
+      "args": [
+        {
+          "width": "W",
+          "operand": "flag"
+        },
+        {
+          "width": "L",
+          "operand": "name"
+        },
+        {
+          "width": "L",
+          "operand": "xattr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fxattr.ui -->
+»Fxattr« - Obtain extended file attributes.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fxattr.ui -->
+300
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fxattr.ui -->
+The function Fxattr obtains the extended attributes of the file
+whose complete name is specified in <i>name</i>, and saves these in
+<i>xattr</i>.
+<br>&nbsp;
+<br>The parameter <i>flag</i> specifies how symbolic links are to
+be treated. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">flag</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Symbolic links are followed to the source file and the extended
+attributes are obtained from this file. (This corresponds to the
+procedure <i>stat</i> under UNIX).
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> The extended attributes of the symbolic link itself are
+obtained. (This corresponds to the procedure <i>lstat</i> under
+UNIX).
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> This function is equivalent to a call of <a href="/subsystems/gemdos/file-functions/fcntl/">Fcntl</a>
+(mode F_<a href="/subsystems/gemdos/gemdos-structures/stat/">STAT</a>) with the difference that instead of a filename, the
+handle of an already opened file is passed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fxattr.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a> :</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EFILNF">EFILNF</a> :</td>
+<td> File not found
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EPTHNF">EPTHNF</a> :</td>
+<td> Path to file not found
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fxattr.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.90
+exists and in <a href="/os-variants/magic/">MagiC</a> as of Version 3.0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fxattr.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fxattr.ui -->
+<a href="/subsystems/gemdos/file-functions/fxattr/bindings-for-fxattr/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fattrib/">Fattrib</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fsnext/">Fsnext</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/">XFS-concept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fxattr.ui -->
+<br>&nbsp;
+<pre>pea       xattr        ; Offset 10
+pea       name         ; Offset  6
+move.w    flag,-(sp)   ; Offset  2
+move.w    #300,-(sp)   ; Offset  0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+lea       $C(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

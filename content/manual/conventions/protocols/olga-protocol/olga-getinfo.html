@@ -1,0 +1,95 @@
+<!--
+{
+  "title": "OLGA_GETINFO",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA_GETINFO",
+  "subsystem": "tos.hyp",
+  "description": "Obtain index number for an Info file.",
+  "prototype": "",
+  "operation": "Obtain index number for an Info file.",
+  "function": false,
+  "relatedOrder": 6
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »OLGA_GETINFO« - Obtain index number for an Info file.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Number:</td>
+<td> 0x1247
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> With this message a <a href="/conventions/protocols/olga-protocol/olga-client/">Client</a> can inquire directly of the <a href="/conventions/protocols/olga-protocol/olga-server/">Server</a>
+for an index number of an <a href="/conventions/protocols/olga-protocol/olga-info-file-format/">Info file</a>, provided this has made one known at
+<a href="/conventions/protocols/olga-protocol/olga-update/">OLGA_UPDATE</a>.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>Word 0</td>
+  <td>Message number (0x1247)</td>
+</tr>
+<tr>
+  <td>Word 1</td>
+  <td>AES ID of the program</td>
+</tr>
+<tr>
+  <td>Word 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 3</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 4</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 5</td>
+  <td>Index number of the desired Info file</td>
+</tr>
+<tr>
+  <td>Word 6</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 7</td>
+  <td>0</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> After the receipt of this message the Server can
+construct the corresponding file if this is not present yet.
+Additionally one should note that the passed index number may be
+<i>invalid</i>, in which case it must be ignored by the Server.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/conventions/protocols/olga-protocol/olga-client/">OLGA-Client</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/conventions/protocols/olga-protocol/olga-closedoc/">OLGA_CLOSEDOC</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-link/">OLGA_LINK</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-linkbroken/">OLGA_LINKBROKEN</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-opendoc/">OLGA_OPENDOC</a> &nbsp;
+<a href="/conventions/protocols/olga-protocol/olga-linkrenamed/">OLGA_LINKRENAMED</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-renamelink/">OLGA_RENAMELINK</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-start/">OLGA_START</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-updated/">OLGA_UPDATED</a> &nbsp;
+<a href="/conventions/protocols/olga-protocol/olga-unlink/">OLGA_UNLINK</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

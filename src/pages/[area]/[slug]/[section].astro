@@ -1,16 +1,13 @@
 ---
+import { manualPage } from '../../../data/manual-articles';
 import { formatHistoricalTables } from '../../../data/format-historical-tables';
 import Layout from '../../../components/Layout.astro';
 import CatalogList from '../../../components/CatalogList.astro';
+import ManualSubtopics from '../../../components/ManualSubtopics.astro';
 import ManualIntroduction from '../../../components/ManualIntroduction.astro';
-import BiosCookieJar from '../../../components/BiosCookieJar.astro';
-import BiosSystemVariables from '../../../components/BiosSystemVariables.astro';
-import GemdosProgramFormat from '../../../components/GemdosProgramFormat.astro';
-import GemdosProgramLaunch from '../../../components/GemdosProgramLaunch.astro';
-import GemdosSignals from '../../../components/GemdosSignals.astro';
-import GemdosExternalFilesystems from '../../../components/GemdosExternalFilesystems.astro';
+import SourceList from '../../../components/SourceList.astro';
 import { catalog } from '../../../data/catalog';
-import { chapters, cookieJarPath, extensionDirectories, externalFilesystemsPath, historicalSectionBody, manualBreadcrumbs, systemVariablesPath } from '../../../data/manual-structure';
+import { chapters, cookieJarPath, extensionDirectories, externalFilesystemsPath, manualBreadcrumbs } from '../../../data/manual-structure';
 
 export function getStaticPaths() {
   return chapters.flatMap(chapter => chapter.sections.filter(section => !section.standalone).map(section => ({
@@ -30,17 +27,16 @@ const prgSectionId = programFormat ? 'prg-format' : 'prg-startup';
 const prgSectionTitle = programFormat ? 'Classic GEMDOS PRG format' : 'Classic GEMDOS PRG startup';
 const cookieJar = section.href === cookieJarPath;
 const externalFilesystems = section.href === externalFilesystemsPath;
-const signals = chapter.slug === 'gemdos' && section.slug === 'signals';
 const extensions = extensionDirectories[chapter.slug];
 const extensionDirectory = extensions?.topic.slug === section.slug ? extensions : undefined;
 const extensionParent = extensions?.slugs.includes(section.slug) ? extensions.topic.slug : undefined;
-const historicalBody = section.historicalSlug ? historicalSectionBody(section.historicalSlug) ?? '' : '';
-const HistoricalBody = section.href === systemVariablesPath ? BiosSystemVariables : signals ? GemdosSignals : undefined;
+const content = manualPage(section.href);
+const excerpts = [content?.introduction, content?.section, content?.body];
 ---
 <Layout title={section.name} description={`${section.name} in the ${chapter.name} chapter.`} running={chapter.name}
   breadcrumbs={manualBreadcrumbs(chapter.slug, extensionParent)}>
-  <header class="directory-head"><h1>{section.name}</h1></header>
-  <ManualIntroduction subject={section.slug} />
+  <header class="directory-head"><h1 id={content?.id}>{section.name}</h1></header>
+  <ManualIntroduction href={section.href} />
   {extensionDirectory && <>
     <p>{extensionDirectory.description}</p>
     <ul class="manual-index">
@@ -50,28 +46,22 @@ const HistoricalBody = section.href === systemVariablesPath ? BiosSystemVariable
   </>}
   {chapter.slug === 'gemdos' && section.slug === 'network-functions' &&
     <p>File flushing, file locking and driver identification for older TOS network drivers.</p>}
-  {programFormat && <p>On m68k, pTOS supports ELF executables and legacy GEMDOS PRG programs when their loaders are enabled.
-    On ARM and x32, pTOS can run compatible 68k PRG binaries through ParaTOS when configured as an executable handler.</p>}
-  {programLaunch && <p>Use <a href="/reference/pexecve/">Pexecve</a> for native vector-based launch. On m68k,
-    <a href="/reference/pexec/">Pexec</a> also launches ELF and classic GEMDOS PRG programs when their loaders are enabled.
-    Classic PRG startup places a basepage in the program’s Transient Program Area (TPA).
-    On ARM and x32, pTOS can launch compatible 68k PRG binaries through ParaTOS.</p>}
   {programTopic && <nav aria-label={programFormat ? 'Program formats' : 'Program startup'}>
     <ul class="related-links">
       <li><a href={programFormat ? '#elf-executables' : '#elf-startup'}>{programFormat ? 'ELF executables' : 'ELF startup and memory'}</a></li>
       <li><a href={`#${prgSectionId}`}>{prgSectionTitle}</a></li>
     </ul>
   </nav>}
-  {programFormat && <GemdosProgramFormat />}
-  {programLaunch && <GemdosProgramLaunch />}
+  {content?.section && <Fragment set:html={content.section} />}
+  {content?.sectionSources && <SourceList sources={content.sectionSources} />}
   {programTopic && <h2 id={prgSectionId} class="prm-section-heading ruled">{prgSectionTitle}</h2>}
-  {cookieJar && <BiosCookieJar />}
-  {cookieJar && <h2 class="prm-section-heading ruled">Classic TOS cookie jar</h2>}
-  {externalFilesystems && <GemdosExternalFilesystems />}
   {externalFilesystems && <h2 class="prm-section-heading ruled">MiNT and MagiC compatibility</h2>}
-  {section.historicalSlug && (entries.length === 0 || section.slug === 'xcontrol') &&
-    (HistoricalBody
-      ? <HistoricalBody {historicalBody} />
-      : <div class:list={['historical-body', { 'historical-entry': programTopic || cookieJar || externalFilesystems }]} set:html={formatHistoricalTables(historicalBody)} />)}
+  {content?.body &&
+    <div class:list={['historical-body', { 'historical-entry': programTopic || cookieJar || externalFilesystems }]} set:html={formatHistoricalTables(content.body)} />}
+  {section.slug === 'drive-functions' && <p id="MetaDOS_20functions">
+    See <a href="/subsystems/xbios/metados/">MetaDOS</a> for the driver interface and related disc operations.
+  </p>}
+  {section.slug === 'xcontrol' && <span id="XCONTROL"></span>}
   {entries.length > 0 && <CatalogList records={entries} showSubsystem={false} />}
+  {!extensionDirectory && <ManualSubtopics href={section.href} {excerpts} />}
 </Layout>

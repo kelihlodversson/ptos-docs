@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "pdlg_free_settings",
+  "path": "gem/aes/pdlg_/pdlg_free_settings.ui",
+  "id": "pdlg_free_settings",
+  "subsystem": "AES",
+  "description": "Release memory.",
+  "prototype": "int16_t pdlg_free_settings ( PRN_SETTINGS *settings );",
+  "operation": "Release memory.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/print-dialogs/pdlg-free-settings/bindings-for-pdlg-free-settings/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+»Print dialog - <a href="/subsystems/gemdos/c-task-royal/#Free">Free</a> settings« - Release memory.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+205 (sub-opcode 6)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+The call pdlg_free_setting frees the memory that was reserved
+by the call <a href="/subsystems/aes/print-dialogs/pdlg-new-settings/">pdlg_new_settings</a>. The following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>settings</i></td>
+  <td>Printer settings</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+The function returns the value 1 if all went well, else the
+value 0 in case of error.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+The presence of this function can be checked with <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+<a href="/subsystems/aes/print-dialogs/">Print dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+<a href="/subsystems/aes/print-dialogs/pdlg-free-settings/bindings-for-pdlg-free-settings/">Binding</a> &nbsp; <a href="/os-variants/magic/additional-programs-for-magic/#WDIALOG">WDIALOG</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_free_settings.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/print-dialogs/pdlg-free-settings/">pdlg_free_settings</a> ( <a href="/subsystems/aes/aes-structures/prn-settings/">PRN_SETTINGS</a> *settings )
+{
+   addr_in[0] = settings;
+   int_in[0] = 6;
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (205);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

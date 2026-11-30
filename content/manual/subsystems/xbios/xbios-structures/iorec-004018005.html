@@ -1,0 +1,38 @@
+<!--
+{
+  "title": "IOREC",
+  "path": "xbios/structures/IOREC.ui",
+  "id": "IOREC",
+  "subsystem": "XBIOS",
+  "description": "IOREC",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/IOREC.ui -->
+<pre>typedef struct
+{
+   void    *ibuf;        /* Pointer to buffer      */
+   int16_t ibufsiz;      /* <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Size">Size</a> of buffer         */
+   int16_t ibufhd;       /* Head index             */
+   int16_t ibuftl;       /* Tail index             */
+   int16_t ibuflow;      /* Low-water mark         */
+   int16_t ibufhi;       /* High-water mark        */
+} IOREC;
+</pre>
+<p><b>Note:</b> The serial ports are connected directly to a
+corresponding output buffer. The two last pointers are only used for
+the serial port in XON/XOFF or RTS/CTS operation.
+</p>
+<p>If the buffer fill-level falls below the low-water mark, the
+sender is invited to send further characters; on the other hand, if it
+exceeds the high-water mark then it is signalled not to send any more
+characters.
+</p>
+<p>See also: <a href="/subsystems/xbios/interface-programming/iorec/">Iorec</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "prop_del",
+  "path": "gem/aes/prop_/prop_del.ui",
+  "id": "prop_del",
+  "subsystem": "AES",
+  "description": "Delete setting from the GEM configuration file.",
+  "prototype": "int16_t prop_del ( int8_t *program, int8_t *section, int16_t\noptions );",
+  "operation": "Delete setting from the GEM\nconfiguration file.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/property-library/prop-del/bindings-for-prop-del/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_del.ui -->
+»Property delete« - Delete setting from the GEM
+configuration file.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_del.ui -->
+1012
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_del.ui -->
+The call prop_del serves for deleting settings from the global
+settings file of the AES. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">program</td>
+<td> Name that identifies the program. It should be formed of one or
+more words separated by dots - for example, the DEMO sample uses
+"PTK.DEMO".
+</td></tr>
+
+<tr><td class="historical-nowrap">section</td>
+<td> Name of the field to delete. Again, this should be one or more
+words separated by dots. DEMO uses "Pen.shade",
+"Pen.colour" and "Pen.size".
+</td></tr>
+
+<tr><td class="historical-nowrap">options</td>
+<td> Current user (0) or all users (1). Use 0 if possible although
+multiple user profiles is not yet supported.
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_del.ui -->
+&nbsp;0 = Property delete successfully
+<br>&nbsp;1 = Property was not found
+<br>-1 = File I/O error
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_del.ui -->
+This call is a compile-time option in recent FreeGEM versions.
+To check for this feature, use <a href="/reference/appl_init/">appl_init</a>(xbuf) and check that bit 1 of
+xbuf.abilities is set (<a href="/subsystems/aes/aes-structures/x-buf-v2/#ABLE_PROP">ABLE_PROP</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_del.ui -->
+<a href="/subsystems/aes/property-library/">Property library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_del.ui -->
+<a href="/subsystems/aes/property-library/prop-del/bindings-for-prop-del/">Binding</a> &nbsp; <a href="/subsystems/aes/property-library/prop-get/">prop_get</a> &nbsp; <a href="/subsystems/aes/property-library/prop-put/">prop_put</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/prop_/prop_del.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/property-library/prop-del/">prop_del</a> (int8_t *program, int8_t *section, int16_t options )
+{
+   int_in[0]  = options;
+   addr_in[0] = program;
+   addr_in[1] = section;
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(1012) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,72 @@
+<!--
+{
+  "title": "SLB_BIND",
+  "path": "magic/sharelib.u",
+  "id": "SLB_BIND",
+  "subsystem": "tos.hyp",
+  "description": "SLB_BIND",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 4
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/sharelib.u -->
+<p><b>Warning:</b> The function <a href="/subsystems/gemdos/system-functions/slbopen/">Slbopen</a> contains an additionnal
+parameter <i>param.</i> This no longer appears in the <a href="/os-variants/magic/shared-libraries/slb-h/">SLB.H</a>. Best to
+just simply inore it.
+</p>
+<pre>/*
+*
+* Binding for the use of a "shared library"
+*
+* Andreas Kromke
+* 22.10.97
+*
+*/
+
+#include &lt;mgx_dos.h&gt;
+
+/*****************************************************************
+*
+* Opens a "shared lib".
+*
+* Input:
+*     name             Name of the library, including extension
+*     path             Search path with '\', optional
+*     min_ver          Minimum required version number
+* Returns:
+*     sl               Library descriptor
+*     fn               Function for calling a library function
+*     &lt;ret&gt;            Actual version number, or error code
+*
+*****************************************************************/
+
+LONG <a href="/subsystems/gemdos/system-functions/slbopen/">Slbopen</a>( char *name, char *path, LONG min_ver,
+        SHARED_LIB *sl, SLB_EXEC *fn,
+        LONG param )
+{
+  return(<a href="/subsystems/gemdos/gemdos-trap/#gemdos">gemdos</a>(0x16, name, path, min_ver, sl, fn, param));
+}
+
+
+/*****************************************************************
+*
+* Closes a "shared lib".
+*
+* Returns:
+*     &lt;ret&gt;          <a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a>, if library not opened
+*
+*****************************************************************/
+
+extern LONG <a href="/subsystems/gemdos/system-functions/slbclose/">Slbclose</a>( SHARED_LIB sl )
+
+{
+  return(<a href="/subsystems/gemdos/gemdos-trap/#gemdos">gemdos</a>(0x17, sl));
+}
+
+</pre>
+<!-- END_TOS.HYP -->
+</template>

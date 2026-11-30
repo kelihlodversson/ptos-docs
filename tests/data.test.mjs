@@ -1,31 +1,38 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
+import { manualPage, manualPages } from '../src/data/manual-articles.ts';
+import { nativeCalls, nativePath } from '../src/data/native-calls.ts';
+import { referencePages } from '../src/data/reference-content.ts';
 import { localResult, translationFindings } from '../scripts/translation.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url));
 const json = path => JSON.parse(read(path));
-const samples = json('src/data/toshyp.generated.json');
+const samples = Object.fromEntries(referencePages.map(page => [page.name, page.parts]));
 const abi = json('src/data/abi.json');
-const report = json('public/source/import-report.json');
 
-test('published samples retain byte-exact sources and pinned provenance', () => {
-  assert.deepEqual(report.published, Object.keys(samples));
+test('canonical articles retain provenance and are the only local edition', () => {
   const { tos } = json('src/data/sources.json');
-  assert.equal(report.revision, tos.revision);
   assert.match(tos.revision, /^[a-f0-9]{40}$/);
-  for (const { path, sha256 } of Object.values(samples)) {
-    assert.equal(createHash('sha256').update(read(`public/source/tos.hyp/${path}`)).digest('hex'), sha256);
+  assert.equal(tos.repo, 'freemint/tos.hyp');
+  for (const language of ['en', 'de']) assert.ok(!existsSync(new URL(`../content/${language}/`, import.meta.url)));
+  assert.equal(new Set(manualPages.map(page => page.href)).size, manualPages.length);
+  for (const page of manualPages) {
+    const source = read(page.file).toString();
+    assert.doesNotMatch(source, /"nav":|\/historical\/(?:en|de)\//);
+    const tags = [...source.matchAll(/^<!-- (BEGIN|END)_TOS\.HYP(.*?) -->$/gm)];
+    for (let i = 0; i < tags.length; i += 2) {
+      assert.equal(tags[i][1], 'BEGIN', page.href);
+      assert.ok(tags[i][2].startsWith(` ${tos.revision} `), page.href);
+      assert.equal(tags[i + 1]?.[1], 'END', page.href);
+    }
   }
-  assert.equal(new Set([...report.skipped, ...report.incomplete, ...report.other]).size,
-    report.skipped.length + report.incomplete.length + report.other.length);
 });
 
-test('historical availability and mode restrictions survive conversion', () => {
-  assert.equal(samples.Fclose.availabilityText, 'All GEMDOS versions.');
-  assert.equal(samples.Pexec.availabilityText, 'All GEMDOS versions.');
-  assert.equal(samples.appl_init.availabilityText, 'All AES versions.');
+test('historical availability and mode restrictions survive in the local references', () => {
+  assert.match(samples.Fclose.availability, /All GEMDOS versions/);
+  assert.match(samples.Pexec.availability, /All GEMDOS versions/);
+  assert.match(samples.appl_init.availability, /All AES versions/);
   assert.match(samples.Pexec.description, /GEMDOS Version 0\.15/);
   assert.match(samples.Pexec.description, /Version 0\.19/);
   assert.match(samples.Pexec.description, /300, 301, 401<\/dt><dd><p>Is used internally by MagiC/);
@@ -34,11 +41,13 @@ test('historical availability and mode restrictions survive conversion', () => {
 });
 
 test('GFA editorial changes preserve the exact call and arguments', () => {
-  for (const sample of Object.values(samples).filter(sample => sample.gfa)) {
-    assert.equal(localResult({ original: sample.originalGfa, english: sample.gfa }), sample.gfa);
-  }
-  assert.equal(samples.Fclose.gfa, 'ErrCode%=Gemdos(&H3E,W:handle%)');
-  assert.equal(samples.appl_init.gfa, null);
+  assert.equal(localResult({
+    original: 'Fehler%=Gemdos(&H3E,W:handle%)', english: samples.Fclose.gfa,
+  }), 'ErrCode%=Gemdos(&H3E,W:handle%)');
+  assert.equal(localResult({
+    original: 'Adresse%=Gemdos(&H4B,W:mode%,L:name%,L:cmdline%,L:env)', english: samples.Pexec.gfa,
+  }), 'Address%=Gemdos(&H4B,W:mode%,L:name%,L:cmdline%,L:env)');
+  assert.equal(samples.appl_init.gfa, undefined);
   assert.throws(() => localResult({ original: 'Fehler%=Gemdos(62)', english: 'ErrCode%=Gemdos(63)' }));
 });
 
@@ -46,7 +55,7 @@ test('translation checks flag prose, example locals, comments and broken encodin
   assert.deepEqual(translationFindings('Fehler%=Gemdos(62)\nmove.w d0,d1 ; Hinweis\nDatei öffnen\nÃ¶').map(finding => finding.term),
     ['Fehler', 'Hinweis', 'Datei', 'Ã¶']);
   assert.deepEqual(translationFindings('ErrCode%=Gemdos(&H3E,W:handle%)\nEIHNDL\nph_prgflags'), []);
-  assert.equal(report.translation.Pexec.status, 'needs-review');
+  assert.equal(referencePages.find(page => page.name === 'Pexec').translation, 'needs-review');
 });
 
 function validateBitFields(diagram) {
@@ -87,48 +96,28 @@ test('stack and structure slots match word and pointer sizes', () => {
   assert.equal(abi.elf.alignment, 16);
 });
 
-test('the historical import preserves every UDO node and names its input file', () => {
-  const coverage = json('public/source/historical-report.json');
-  const { tos, udo } = json('src/data/sources.json');
-  assert.equal(coverage.revision, tos.revision);
-  assert.equal(coverage.compiler, udo.revision);
-  for (const language of ['en', 'de']) {
-    const records = read(`src/data/historical/${language}.ndjson`).toString().trimEnd().split('\n').map(JSON.parse);
-    assert.equal(records.length, coverage.languages[language].nodes);
-    assert.equal(records.filter(row => row.function).length, coverage.languages[language].functions);
-    assert.equal(new Set(records.map(row => row.href)).size, records.length);
-    for (const row of records) {
-      assert.match(row.path, /\.ui?$/);
-      assert.ok(row.href.startsWith(`/historical/${language}/`));
-    }
-    assert.deepEqual(coverage.languages[language].missingLinks, []);
-    assert.ok(records.some(row => row.slug === 'contents'));
-    const [tpaFigure] = coverage.languages[language].transcribedFigures;
-    assert.equal(createHash('sha256').update(read('public/source/tos.hyp/' + tpaFigure.path)).digest('hex'), tpaFigure.sha256);
-    const tpa = records.find(row => row.slug === (language === 'en' ? 'program-launch-and-tpa' : 'programmstart-und-tpa'));
-    assert.doesNotMatch(tpa.body, /<img\b/);
-    assert.match(tpa.body, /<caption>.*Mshrink<\/caption>/);
-    assert.match(tpa.body, /p_bbase.*p_dbase.*p_tbase.*p_lowtpa/s);
+test('the canonical process startup page preserves the TPA transcription', () => {
+  const { body } = manualPage('/subsystems/gemdos/program-launch-and-tpa/');
+  assert.doesNotMatch(body, /<img\b/);
+  assert.match(body, /<caption>.*Mshrink<\/caption>/);
+  assert.match(body, /p_bbase.*p_dbase.*p_tbase.*p_lowtpa/s);
+});
+
+test('canonical pages keep legacy declarations and bindings alongside pTOS notes', () => {
+  const fcntl = manualPage('/subsystems/gemdos/file-functions/fcntl/');
+  assert.match(fcntl.facts.find(fact => fact.label === 'Description:').value, /id="F_GETFL"[\s\S]+pTOS return values and XFS commands/);
+  assert.match(fcntl.noteBody, /XFS_IOCTL_INOUT/);
+  for (const href of ['/subsystems/bios/bconin/', '/subsystems/vdi/control-functions/v-opnvwk/',
+    '/subsystems/aes/application-library/appl-find/', '/conventions/protocols/argv-procedure/']) {
+    assert.ok(manualPage(href), href);
   }
-  assert.ok(coverage.languages.en.findings.length > 0);
-  assert.ok(coverage.languages.de.declarationsWithoutExactEnglishMatch.length > 0);
+  const pwaitpid = nativeCalls.find(call => call.name === 'Pwaitpid');
+  assert.match(pwaitpid.legacy.prototype, /Pwaitpid/);
+  assert.match(pwaitpid.parts.assembly, /trap\s+#1/);
+  assert.match(pwaitpid.parts['historical-description'], /Pwaitpid/);
 });
 
-test('historical compiler preserves declarations, availability and original binding references', () => {
-  const records = read('src/data/historical/en.ndjson').toString().trimEnd().split('\n').map(JSON.parse);
-  const fclose = records.find(row => row.slug === 'fclose');
-  assert.match(fclose.prototype, /int16_t Fclose/);
-  assert.match(fclose.facts.find(row => row.label === 'Availability:').value, /All GEMDOS versions/);
-  assert.match(fclose.bindings.assembly, /trap\s+#1/);
-  assert.equal(fclose.bindings.gfa, 'ErrCode%=Gemdos(&H3E,W:handle%)');
-  assert.match(records.find(row => row.slug === 'bindings-for-fclose').body, /ErrCode%=Gemdos/);
-  assert.equal(fclose.native, '/reference/fclose/');
-  const names = new Set(records.map(row => row.title));
-  for (const name of ['Fopen', 'Pwaitpid', 'Bconin', 'v_opnvwk', 'appl_find', 'ARGV procedure']) assert.ok(names.has(name));
-});
-
-test('native callable layouts are contiguous and separate ABI widths from names', async () => {
-  const { nativeCalls, nativePath } = await import('../src/data/native-calls.ts');
+test('native callable layouts are contiguous and separate ABI widths from names', () => {
   assert.equal(new Set(nativeCalls.map(call => nativePath(call.name))).size, nativeCalls.length);
   for (const call of nativeCalls) {
     assert.ok(call.args.length <= 6);
@@ -143,18 +132,16 @@ test('native callable layouts are contiguous and separate ABI widths from names'
   }
 });
 
-test('GFA trap derivation requires the exact historical stack shape', async () => {
-  const { gfaTrap } = await import('../scripts/gfa-trap.mjs');
-  const source = ['pea name', 'move.w mode,-(sp)', 'move.w #$4b,-(sp)', 'trap #1', 'lea $8(sp),sp'].join('\n');
-  assert.deepEqual(gfaTrap(source), {
-    routine: 'GEMDOS', opcode: 75, args: [{ width: 'W', operand: 'mode' }, { width: 'L', operand: 'name' }],
+test('local GFA trap bindings retain their 68k stack argument order', () => {
+  const pexec = referencePages.find(page => page.name === 'Pexec');
+  assert.deepEqual(pexec.gfaTrap, {
+    routine: 'GEMDOS', opcode: 75,
+    args: [{ width: 'W', operand: 'mode' }, { width: 'L', operand: 'prog' },
+      { width: 'L', operand: 'tail' }, { width: 'L', operand: 'env' }],
   });
-  assert.equal(gfaTrap(source.replace('$8(sp)', '$6(sp)')), undefined);
-  assert.equal(gfaTrap(source.replace('trap #1', 'trap #2')), undefined);
-  assert.equal(gfaTrap(source.replace('pea name', 'pea (a0)')), undefined);
-  assert.equal(gfaTrap(source.replace('move.w mode', 'move.w d0')), undefined);
-  const report = json('public/source/historical-report.json');
-  assert.ok(report.languages.en.additionalGfaTrapForms > 0);
+  const fopen = manualPage('/subsystems/gemdos/file-functions/fopen/');
+  assert.equal(fopen.bindings.raw.opcode, 0x3d);
+  assert.deepEqual(fopen.bindings.raw.args.map(({ width }) => width), ['L', 'W']);
 });
 
 test('the compendium bindings have page citations and preserve GFA argument order', () => {

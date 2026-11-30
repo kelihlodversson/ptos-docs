@@ -1,0 +1,175 @@
+<!--
+{
+  "name": "Pwait3",
+  "title": "Wait for and reap a child process",
+  "opcode": 284,
+  "prototype": "long Pwait3(short flags, long *usage);",
+  "args": [
+    [
+      "flags",
+      2,
+      "Bit 0 is WNOHANG. Bit 1 is accepted for compatibility with stopped-child reporting. Other bits return EINVAL."
+    ],
+    [
+      "usage",
+      4,
+      "Null, or a writable array of two 32-bit words for approximate user time in milliseconds and zero system time."
+    ]
+  ],
+  "description": [
+    "Equivalent to Pwaitpid(-1, flags, usage).",
+    "The caller can reap direct children once. A public wait cannot consume the child claimed by synchronous managed Pexecve(0) or native 68k Pexec(0). An optional CUIS notification keeps its independent completion."
+  ],
+  "result": "A successful reap consumes one completion. Bits 31–16 are PID, bits 15–8 are the fault signal, and bits 7–0 are the normal exit code. Failed usage copyout leaves the completion available. No matching unreaped child returns EFILNF.",
+  "config": "Requires a managed user process with CONF_WITH_MULTITHREADING. This option defaults on for eligible x32, ARMv7 and 68k builds with user address spaces.",
+  "paraTos": "The POSIX backend collects eligible staged and native children. Synchronous Pexec reserves its own child. Staged waits report zero resource usage. The pTOS-hosted guest dispatcher handles this call through its guest task wait path.",
+  "sources": [
+    [
+      "ptos",
+      "bdos/mintproc.c",
+      "GEMDOS process dispatcher"
+    ],
+    [
+      "ptos",
+      "doc/mint-calls.txt",
+      "Native PROCESS wait ABI"
+    ],
+    [
+      "ptos",
+      "tests/pclone/process_wait.h",
+      "Native wait regression"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "SDK GEMDOS bindings"
+    ],
+    [
+      "paratos",
+      "host/posix/README.md",
+      "ParaTOS POSIX backend contract"
+    ],
+    [
+      "paratos",
+      "host/ptos/dispatch.c",
+      "pTOS-hosted guest GEMDOS dispatcher"
+    ],
+    [
+      "paratos",
+      "test_programs/syscalls/pfork_waitpid.c",
+      "ParaTOS guest fork and wait test"
+    ]
+  ],
+  "related": [
+    "Pexec",
+    "Pfork",
+    "Pvfork",
+    "Pwaitpid"
+  ],
+  "legacy": {
+    "id": "Pwait3",
+    "prototype": "int32_t Pwait3 ( int16_t flag, int32_t *rusage );",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 284,
+      "args": [
+        {
+          "width": "W",
+          "operand": "flag"
+        },
+        {
+          "width": "L",
+          "operand": "rusage"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="historical-availability">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwait3.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04, and
+<a href="/os-variants/magic/">MagiC</a> as of Version 5.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-description">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwait3.ui -->
+The function Pwait3 is equivalent to a call of <a href="/reference/pwaitpid/">Pwaitpid</a> (-1,
+flag, rusage) and determines with it the exit code as well as the CPU
+load of a terminated or stopped child process.
+<br>&nbsp;
+<br><i>flag</i> is a bit-mask showing the specifics of this call as
+follows:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Value</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> If set, the function will not block the calling process if no
+child has been stopped or terminated, but will just return 0; if not
+set (clear), the process will be blocked until a child of the process
+has been terminated or stopped
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> If set, returns exit codes for processes that have been
+terminated as well as stopped; if clear, only returns exit codes for
+processes that have actually terminated
+
+</td></tr>
+</tbody></table></div>
+
+<br><i>rusage</i> points to an array of two LONGs that are filled
+in with information about resource usage of the stopped or terminated
+process. The first LONG holds the number of milliseconds used by the
+child in user space; the second LONG shows the number of milliseconds
+spent by the process in kernel space. If this information is not
+required, <i>rusage</i> may be set to NULL.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-returns">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwait3.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&gt;0&nbsp;&nbsp;&nbsp; :</td>
+<td> Exit status and PID of the child in the lower and upper 16 bits
+respectively of a 32-bit return code
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;0&nbsp;&nbsp;&nbsp; :</td>
+<td> No child processes have been stopped and/or terminated, or, if
+bit 0 of the parameter <i>flag</i> is set, the function would be
+blocked when waiting for the exit or the stopping of the child process
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EFILNF">EFILNF</a>:</td>
+<td> No child processes exist
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pwait3.ui -->
+<br>&nbsp;
+<pre>pea       rusage       ; Offset 4
+move.w    flag,-(sp)   ; Offset 2
+move.w    #284,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

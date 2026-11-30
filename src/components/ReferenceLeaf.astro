@@ -1,5 +1,4 @@
 ---
-import TableScroll from './TableScroll.astro';
 import { formatHistoricalTables } from '../data/format-historical-tables';
 import Layout from './Layout.astro';
 import Masthead from './Masthead.astro';
@@ -10,23 +9,20 @@ import TargetPanels from './TargetPanels.astro';
 import CallingConvention from './CallingConvention.astro';
 import GfaBinding from './GfaBinding.astro';
 import SourceList from './SourceList.astro';
-import { historicalReference, referenceLocation, referencePath } from '../data/catalog';
-import type { Historical } from '../data/catalog';
-import { elfEntryPath, manualBreadcrumbs } from '../data/manual-structure';
-import { overlays, pexecModes } from '../data/overlays';
-import { cuisPath } from '../data/cuis-calls';
+import { referenceLocation } from '../data/catalog';
+import type { ReferencePage } from '../data/reference-content';
+import { manualBreadcrumbs } from '../data/manual-structure';
 
-interface Props { name: string; record: Historical }
+interface Props { name: string; record: ReferencePage }
 const { name, record } = Astro.props;
-const overlay = overlays[name];
+const { parts, title, operation, targets, paraTos } = record;
 const location = referenceLocation(name);
 const subsystem = location?.chapter?.name ?? 'GEMDOS';
 const group = location?.group ?? subsystem;
-const { title, operation } = record;
 ---
 <Layout title={name} description={operation} running={`${subsystem} — ${group}`}
   breadcrumbs={manualBreadcrumbs(location?.chapter?.slug ?? 'gemdos', location?.section?.slug)}>
-  <article>
+  <article id={name}>
     <Masthead {name} {title} {subsystem} />
     <section aria-labelledby="prm-prototype-heading">
       <h2 id="prm-prototype-heading" class="prm-section-heading">C Prototype</h2>
@@ -36,84 +32,41 @@ const { title, operation } = record;
     <dl class="prm-facts">
       <Fact label="Operation">{operation}</Fact>
       <Fact label="Opcode">{subsystem === 'AES' ? 'Historical AES operation' : 'GEMDOS'}{' '}<code>{record.opcode} ({`0x${Number(record.opcode).toString(16).toUpperCase()}`})</code></Fact>
-      <Fact label="Parameters"><ParameterList entries={overlay.params} /></Fact>
-      <Fact label="Description">
-        <div set:html={formatHistoricalTables(record.description)} />
-      </Fact>
+      <Fact label="Parameters"><ParameterList entries={record.params} /></Fact>
+      <Fact label="Description"><div set:html={formatHistoricalTables(parts.description)} /></Fact>
       <Fact label="Return Value">
-        <div set:html={formatHistoricalTables(record.returns)} />
-        {name === 'Fclose' && <p class="revision-note">The pTOS libcmini binding returns <code>long</code>. Native GEMDOS uses <code>EIHNDL</code> for an invalid handle.</p>}
+        <div set:html={formatHistoricalTables(parts.returns)} />
+        <Fragment set:html={parts['return-note']} />
       </Fact>
       <Fact label="Availability">
-        <Availability history={record.availability} support={overlay.targets} paraTos={overlay.paraTos}>
-          {name === 'Pexec' && <p>On ARM and x32, use <a href={referencePath('Pexecve')}>Pexecve</a> for native program launch.
-            With the matching libcmini, existing <code>Pexec(mode, path, tail, env)</code> source can still use modes 0, 100 and 200.
-            The C wrapper converts counted tails or marker-127 ARGV blocks to vectors. A null environment inherits the caller’s <code>environ</code>.
-            Staged modes return <code>EINVFN</code> through that wrapper.</p>}
-          {name === 'appl_init' && <p>ARM and 68k builds with per-process address spaces lack kernel AES at this revision. Native libaes ports for those configurations are <strong>planned</strong> follow-ups.</p>}
+        <Availability history={parts.availability} support={targets} {paraTos}>
+          <Fragment set:html={parts['availability-note']} />
         </Availability>
       </Fact>
     </dl>
 
-    {name === 'Pexec' && <section aria-labelledby="mode-fields">
-      <h2 id="mode-fields" class="prm-section-heading ruled">Parameter Fields · native 68k pTOS modes</h2>
-      <p>The 68k trap takes the four-argument <code>Pexec(mode, prog, tail, env)</code> form with the slots described below.</p>
-      <TableScroll label="Native 68k pTOS Pexec modes">
-        <table class="prm-rule-table">
-          <thead><tr><th scope="col">Mode</th><th scope="col">Arguments after mode</th><th scope="col">Meaning</th></tr></thead>
-          <tbody>{pexecModes.map(([mode, args, meaning]) => <tr><th scope="row">{mode}</th><td><code>{args}</code></td><td>{meaning}</td></tr>)}</tbody>
-        </table>
-      </TableScroll>
-      <p>Staged starts enter at <code>p_tbase</code> with classic basepage startup, even from a 68k ELF caller.
-        The caller must own the basepage. On classic 68k with a shared address space, mode 4 keeps the image available
-        for another start after it exits. Mode 6 transfers ownership. On MMU builds, the shared-VM path returns
-        <code>EIMBA</code> for a second start of the same basepage and <code>EINVAL</code> for an odd entry address.</p>
-      <p>On classic 68k with a shared address space, <a href={referencePath('Pexecve')}>Pexecve(0)</a> accepts explicit vectors.
-        A <code>Pexec(0)</code> launch can select the same ELF entry convention through the
-        <a href={`${elfEntryPath}#entry-note`}>standard startup note</a>.</p>
-      <p>Mode 200 keeps the existing PROCESS, PID, TID, open files, current directories, parent and children.
-        <code>CONF_WITH_EXEC_REPLACE</code> defaults on with <code>CONF_WITH_MULTITHREADING</code> and the PRG or ELF loader.</p>
-    </section>}
+    <Fragment set:html={parts.section} />
 
     <TargetPanels>
-      <CallingConvention slot="68k" binding={overlay.targets['68k']} example={record.assembly}>
-        {record.legacyBinding && <div set:html={formatHistoricalTables(record.legacyBinding)} />}
-        {record.arrays && <div set:html={formatHistoricalTables(record.arrays)} />}
-        {name === 'Pexec' && <p>Non-MMU 68k keeps its classic staged modes, with 104 and 106 refused. On eligible MMU builds, modes 4 and 104 use the shared-VM PRG path.
-          On MMU builds, mode 200 is available with classic PRG or ELF loading, including PRG-only builds. The replacement format determines the startup ABI.</p>}
+      <CallingConvention slot="68k" binding={targets['68k']} example={parts.assembly}>
+        {parts.legacyBinding && <div set:html={formatHistoricalTables(parts.legacyBinding)} />}
+        {parts.arrays && <div set:html={formatHistoricalTables(parts.arrays)} />}
+        <Fragment set:html={parts['68k-note']} />
       </CallingConvention>
-      <CallingConvention slot="arm" binding={overlay.targets.arm} />
-      <CallingConvention slot="x32" binding={overlay.targets.x32}>
-        {name === 'appl_init' && <p><a href={`${cuisPath}#calling-convention`}>CUIS calling conventions</a> describe
-          the syscall ABI that userspace <code>libaes.so</code> uses to invoke the kernel.</p>}
+      <CallingConvention slot="arm" binding={targets.arm} />
+      <CallingConvention slot="x32" binding={targets.x32}>
+        <Fragment set:html={parts['x32-note']} />
       </CallingConvention>
-      <GfaBinding slot="gfa" code={record.gfa} symbol={name} {subsystem}
-        raw={name === 'Pexec' ? {
-          routine: 'GEMDOS', opcode: 75,
-          args: [{ width: 'W', operand: 'mode' }, { width: 'L', operand: 'prog' },
-            { width: 'L', operand: 'tail' }, { width: 'L', operand: 'env' }],
-        } : undefined} />
+      <GfaBinding slot="gfa" code={parts.gfa} symbol={name} {subsystem} raw={record.gfaTrap} />
     </TargetPanels>
 
     <section aria-labelledby="related-heading">
       <h2 id="related-heading" class="prm-section-heading ruled">See Also</h2>
       <ul class="related-links">
-        {record.related.map(({ label, href }) => <li><a href={historicalReference(label, href)}>{label}</a></li>)}
-        {name === 'Fclose' && <li><a href={referencePath('Pexec')}>Pexec</a></li>}
-        {name === 'Pexec' && <>
-          <li><a href={referencePath('Pexecve')}>Pexecve</a></li>
-          <li><a href={elfEntryPath}>ELF32 process entry</a></li>
-          <li><a href="/reference/pfork/">Pfork</a></li>
-          <li><a href="/reference/pvfork/">Pvfork</a></li>
-          <li><a href="/reference/pwaitpid/">Pwaitpid</a></li>
-        </>}
-        {name === 'appl_init' && <>
-          <li><a href={cuisPath}>CUIS</a></li>
-          <li><a href={`${elfEntryPath}#startup-role`}>ELF program and accessory startup</a></li>
-        </>}
+        {record.related.map(({ label, href }) => <li><a {href}>{label}</a></li>)}
       </ul>
     </section>
 
-    <SourceList sources={overlay.sources} />
+    <SourceList sources={record.sources} />
   </article>
 </Layout>

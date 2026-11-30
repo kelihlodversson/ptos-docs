@@ -1,0 +1,132 @@
+<!--
+{
+  "title": "vqt_extent",
+  "path": "gem/vdi/inquire/vqt_extent.ui",
+  "id": "vqt_extent",
+  "subsystem": "VDI",
+  "description": "Obtain the length of a text string.",
+  "prototype": "void vqt_extent ( int16_t handle, int8_t *string, int16_t\n*extent );",
+  "operation": "Obtain the length of a text string.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_extent.ui -->
+»Inquire text extent« - Obtain the length of a text string.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_extent.ui -->
+116
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_extent.ui -->
+The call vqt_extent returns the minimal bounding box of a
+string of text in pixels. Correct bounding information is also output
+for rotated text.
+<br>&nbsp;
+<br><u>Example:</u>
+<br>&nbsp;
+<p><img src="/source/tos.hyp/bilder/gif/extent_en.gif" alt="extent en" loading="lazy" width="288" height="286"></p>
+<br><b>The function is passed the following parameters:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">string</td>
+<td> Character string
+</td></tr>
+
+<tr><td class="historical-nowrap">extent[0]</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">extent[1]</td>
+<td> Y-coordinate of the bottom left corner
+</td></tr>
+
+<tr><td class="historical-nowrap">extent[2]</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">extent[3]</td>
+<td> Y-coordinate of the bottom right corner
+</td></tr>
+
+<tr><td class="historical-nowrap">extent[4]</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">extent[5]</td>
+<td> Y-coordinate of the top right corner
+</td></tr>
+
+<tr><td class="historical-nowrap">extent[6]</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">extent[7]</td>
+<td> Y-coordinate of the top left corner
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Notes:</b> If the selected font is an outline (vector) font,
+the character widths (<a href="/subsystems/vdi/inquire-functions/vqt-width/">vqt_width</a>) will be added and the string
+(especially the leftmost and the right-most character) might exceed
+the returned rectangle. For this reason it may be better to fall back
+on the <a href="/subsystems/vdi/inquire-functions/vqt-f-extent/">vqt_f_extent</a> function which provides more accurate information
+by taking special factors into account, or the <a href="/subsystems/vdi/inquire-functions/vqt-real-extent/">vqt_real_extent</a>
+function if working under <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a>.
+<br>&nbsp;
+<br>In old GEM versions, incidentally, the function does not work
+correctly if the text string contains <i>umlauts,</i> as old GEM
+versions could not yet handle these properly.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_extent.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_extent.ui -->
+Supported by all drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_extent.ui -->
+<a href="/subsystems/vdi/inquire-functions/">Inquire functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_extent.ui -->
+<a href="/subsystems/vdi/inquire-functions/bindings-for-vqt-extent/">Binding</a> &nbsp; <a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-height/">vst_height</a> &nbsp; <a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-point/">vst_point</a> &nbsp; <a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-rotation/">vst_rotation</a> &nbsp; <a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-font/">vst_font</a> &nbsp;
+<a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-effects/">vst_effects</a> &nbsp; <a href="/subsystems/vdi/inquire-functions/vqt-f-extent/">vqt_f_extent</a> &nbsp; <a href="/subsystems/vdi/inquire-functions/vqt-real-extent/">vqt_real_extent</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

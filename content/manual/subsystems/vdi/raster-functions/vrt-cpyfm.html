@@ -1,0 +1,189 @@
+<!--
+{
+  "title": "vrt_cpyfm",
+  "path": "gem/vdi/raster/vrt_cpyfm.ui",
+  "id": "vrt_cpyfm",
+  "subsystem": "VDI",
+  "description": "Copy a monochrome raster onto a colour raster.",
+  "prototype": "void vrt_cpyfm ( int16_t handle, int16_t vr_mode, int16_t\n*pxyarray, MFDB *psrcMFDB, MFDB *pdesMFDB, int16_t *color_index );",
+  "operation": "Copy a monochrome raster onto a\ncolour raster.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+»Copy raster, transparent« - Copy a monochrome raster onto a
+colour raster.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+121
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+The call vrt_cpyfm copies a monochrome, rectangular raster onto
+another (possibly coloured) raster, paying respect to the <a href="/subsystems/vdi/attribute-functions/superior-attributes/vswr-mode/#Write_20mode">writing modes</a>. The
+following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">vr_mode</td>
+<td> Writing mode:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">1 =</td>
+<td> Replace
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Transparent
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> XOR
+</td></tr>
+
+<tr><td class="historical-nowrap">4 =</td>
+<td> Reverse Transparent
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/vdi/vdi-structures/pxyarray/">pxyarray</a>[0]</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[1]</td>
+<td> Y-coordinate of a corner of the source rectangle
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[2]</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[3]</td>
+<td> Y-coordinate of diagonally opposite corner of the source
+rectangle
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[4]</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[5]</td>
+<td> Y-coordinate of a corner of the destination rectangle
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[6]</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">pxyarray[7]</td>
+<td> Y-coordinate of diagonally opposite corner of the destination
+rectangle
+</td></tr>
+
+<tr><td class="historical-nowrap">psrcMFDB</td>
+<td> Pointer to the source <a href="/subsystems/vdi/vdi-structures/mfdb/">MFDB</a>
+</td></tr>
+
+<tr><td class="historical-nowrap">pdesMFDB</td>
+<td> Pointer to the destination MFDB
+</td></tr>
+
+<tr><td class="historical-nowrap">color_index[0]</td>
+<td> Colour index of the colour which is to be interpreted as set
+</td></tr>
+
+<tr><td class="historical-nowrap">color_index[1]</td>
+<td> Colour index of the colour which is to be interpreted as
+cleared (not set)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> Should the dimensions of the rasters not match,
+then the size of the source raster and the upper left corner of the
+destination raster will be used as a starting point. The screen may
+<i>never</i> be specified as the source raster.
+<br>&nbsp;
+<br>Usually vrt_cpyfm ignores the height and width of the
+destination rectangle and uses the size of the source. If you want to
+scale a bitmap, you have to set the most significant bit in the
+transfer mode (<i>vr_mode</i> | 0x8000). In this case vrt_cpyfm
+scales the bitmap according to the size of the destination rectangle.
+Whether the driver is able to scale or not is returned by <a href="/subsystems/vdi/inquire-functions/vq-extnd/">vq_extnd</a> in
+<i>work_out[30]</i> (you are only allowed to set the upper bit of the
+mode if it is able to).
+<br>&nbsp;
+<br><b>Warning:</b> In some older <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> printer drivers this
+function unfortunately has an error, which results in bitmaps that are
+only a line high possibly not being output. For this reason the passed
+bitmap should be at least two lines high.
+<br>&nbsp;
+<br><b>Note for TC-<a href="/subsystems/vdi/">VDI</a>:</b> TC-<a href="/subsystems/vdi/">VDI</a> has two new modes:
+<br>1 - Copy multi color raster to screen
+<br>Copy <i>psrcMFDB</i> (8bpp, packed pixels) to <i>pdesMFDB</i> (8
+or 32bpp, device-specific format). Convert <a href="/subsystems/vdi/">VDI</a> color numbers to pixel
+values, in 32bpp expand pixel through the software palette.
+<br>Valid modes are: REPLACE, <i>color_index</i> is not used, and
+TRANSPARENT, <i>color_index[0]</i> is the transparent color (source
+pixels with this color are not copied, destination is unchanged).
+<br>Others modes have no action.
+<br>&nbsp;
+<br>2 - Expand packed 24bpp raster to screen
+<br>Copy <i>psrcMFDB</i> (24bpp, packed pixels) to <i>pdesMFDB</i>
+(32bpp, device-specific format). Expand 24bpp source to 32bpp
+destination.
+<br>Valid mode is REPLACE, <i>color_index</i> is not used.
+<br>Others modes have no action.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+Supported by all screen drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+<a href="/subsystems/vdi/raster-functions/">Raster functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/raster/vrt_cpyfm.ui -->
+<a href="/subsystems/vdi/raster-functions/bindings-for-vrt-cpyfm/">Binding</a> &nbsp; <a href="/subsystems/vdi/raster-functions/vro-cpyfm/">vro_cpyfm</a> &nbsp; <a href="/subsystems/vdi/attribute-functions/superior-attributes/vswr-mode/">vswr_mode</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/raster-formats/">Raster formats</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,125 @@
+<!--
+{
+  "title": "Metasetsongtime",
+  "path": "xbios/laufwerk/metasets.ui",
+  "id": "Metasetsongtime",
+  "subsystem": "XBIOS",
+  "description": "Start audio playback of a timed portion of the track.",
+  "prototype": "int32_t Metasetsongtime( int16_t drive, int16_t repeat, int32_t\nstarttime, int32_t endtime );",
+  "operation": "Start audio playback of a timed portion\nof the track.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/drive-functions/metasetsongtime/bindings-for-metasetsongtime/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metasets.ui -->
+»Metasetsongtime« - Start audio playback of a timed portion
+of the track.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metasets.ui -->
+61
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metasets.ui -->
+The function starts audio playback of a specified timed portion
+of an audio track. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">drive</td>
+<td> Desired drive
+</td></tr>
+
+<tr><td class="historical-nowrap">repeat</td>
+<td> Repeat
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>Without repeating</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>With repeating</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">starttime</td>
+<td> BCD start time in MSF coding
+</td></tr>
+
+<tr><td class="historical-nowrap">endtime</td>
+<td> BCD end time in MSF coding
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The repeat mode appears to be supported only by
+CDARGEN.BOS and also only for the Atari CDAR504 drive.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metasets.ui -->
+The function returns a value of the type int32_t.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metasets.ui -->
+This function is only available when <a href="/subsystems/xbios/metados/">MetaDOS</a> has been installed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metasets.ui -->
+<a href="/subsystems/xbios/drive-functions/">Drive functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metasets.ui -->
+<a href="/subsystems/xbios/drive-functions/metasetsongtime/bindings-for-metasetsongtime/">Binding</a> &nbsp; <a href="/subsystems/xbios/drive-functions/metastartaudio/">Metastartaudio</a> &nbsp; <a href="/subsystems/xbios/drive-functions/metastopaudio/">Metastopaudio</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/metasets.ui -->
+<br>&nbsp;
+<pre>move.l    endtime,-(sp)    ; Offset 10
+move.l    starttime,-(sp)  ; Offset  6
+move.w    repeat           ; Offset  4
+move.w    drive            ; Offset  2
+move.w    #61,-(sp)        ; Offset  0
+trap      #14              ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       $E(sp),sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

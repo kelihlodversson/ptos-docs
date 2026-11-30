@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "Operation of file-selectors from MagiC 4 onwards",
+  "path": "gem/aes/fslx_/use.ui",
+  "id": "Operation_20of_20file-selectors_20from_20MagiC_204_20onwards",
+  "subsystem": "AES",
+  "description": "Operation of file-selectors from MagiC 4 onwards",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 0
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/use.ui -->
+<p><a href="/os-variants/magic/">MagiC</a> as from Version 4.0 makes its own file-selector box
+available, which apart from support of long filenames also offers some
+operating niceties otherwise known only from alternative
+file-selectors. The following table gives a synopsis of the more
+important shortcuts:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Key presses</td>
+<td> Function
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Return</td>
+<td> <b>No file selected:</b> Returns the text in the editable
+field to the program.
+<br><b>File selected:</b> Returns the selected file.
+<br><b>Folder selected:</b> Opens the folder.
+</td></tr>
+
+<tr><td class="historical-nowrap">Alt-A..Z</td>
+<td> Opens the respective drive in current directory
+</td></tr>
+
+<tr><td class="historical-nowrap">Ctrl-Esc</td>
+<td> Rereads the directory
+</td></tr>
+
+<tr><td class="historical-nowrap">Ctrl-Backspace</td>
+<td> <u>or</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">Ctrl-H</td>
+<td> Goes back one directory level
+</td></tr>
+
+<tr><td class="historical-nowrap">Ctrl-D</td>
+<td> Deselects all entries. With this one can force the return of
+the input filename in place of the selected file.
+</td></tr>
+
+<tr><td class="historical-nowrap">Cursor up,down</td>
+<td> Moves selection up/down
+</td></tr>
+
+<tr><td class="historical-nowrap">Ctrl-Cursor up,down</td>
+<td> Scrolls up/down
+</td></tr>
+
+<tr><td class="historical-nowrap">Sh-Cursor up,down</td>
+<td> Moves selection by one page
+</td></tr>
+
+<tr><td class="historical-nowrap">Sh-Ctrl-Cursor up,down</td>
+<td> Scrolls page by page
+</td></tr>
+
+<tr><td class="historical-nowrap">Home</td>
+<td> Selects topmost element
+</td></tr>
+
+<tr><td class="historical-nowrap">Sh-Home</td>
+<td> Selects lowest element
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>There are some things to note for the operation of the
+buttons too:</b> A double-click on the 'parent' field jumps back to
+the root directory. A click on a line selects the object. In cases
+where several files are selectable (can be influenced through the
+system call), these can be selected with a [Shift]-click.
+<br>In each case one can deselect one file with [Shift]-click.
+</p>
+<p><b>Further, one should note:</b>
+</p>
+<ul>
+<li><p> Long filenames are returned only if the caller has signalled
+beforehand with <a href="/subsystems/gemdos/process-functions/pdomain/">Pdomain</a>(1) that he could do something with them.
+<br>&nbsp;
+</p></li>
+<li><p> When selecting a folder with [Return], the input field will be
+cleared. If nothing is selected, then 'Cursor down' selects the first
+line, 'Cursor up' the last line.
+<br>&nbsp;
+</p></li>
+<li><p> With the old calls fsel_(ex)input, the sort-mode is set during
+booting to 'By name' and later stored in a global variable, i.e. the
+last set sort-mode is saved until the next boot process.
+<br>&nbsp;
+</p></li>
+<li><p> With the old function fsel_(ex)input the mask '*.*' instead of
+'*' may be returned in some cases.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>See also: <a href="/conventions/programming-guidelines/style-guidelines/key-assignments/">Key assignments</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>
