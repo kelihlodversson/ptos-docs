@@ -1,0 +1,52 @@
+<!--
+{
+  "title": "How can I tell the viewer what is to be shown?",
+  "path": "protokol/view.u",
+  "id": "How_20can_20I_20tell_20the_20viewer_20what_20is_20to_20be_20shown_3F",
+  "subsystem": "tos.hyp",
+  "description": "How can I tell the viewer what is to be shown?",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 2
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/view.u -->
+<p>Because of the XAcc2 protocol, the application knows which
+message- groups are supported and these messages may be used for
+communication if the application has the data already in memory (and
+not within a file).
+</p>
+<p>Use the <a href="/conventions/protocols/view-protocol/the-view-xxx-messages/">VIEW_xxx messages</a> (discussed below) when the data to be viewed is
+contained in a file. With these messages the application has extensive
+control over what is happening. These messages may be used if, and
+<b>only</b> if, the strings '2View' or 'NView' are found in the
+viewer's <a href="/conventions/protocols/xacc/extended-xacc/">Extended XAcc</a> name. This should normally be the case, though.
+</p>
+<p>This may be a problem if the viewer has been started by the
+application. In this case I would suggest to try to send the messages
+and see what happens. If the viewer does not support them, no reaction
+is given (as unknown messages should be ignored!). Otherwise, the
+viewer will send a response.
+</p>
+<p>The viewer is <b>strongly</b> recommended to support the
+<a href="/conventions/protocols/av-protocol/va-functions/va-start/">VA_START</a> message! Of course this has to be tested in its protostatus
+(if possible, see above).
+</p>
+<p>There is no explicit support of the <a href="/conventions/protocols/drag-drop-protocol/">Drag&amp;Drop protocol</a>, as
+it was mainly a MiNT-specific extension (though it is included in
+MultiTOS and later in <a href="/os-variants/magic/">MagiC</a>), but programs running under MiNT should
+understand this protocol!
+</p>
+<p>All other protocols, of course, may be used to communicate with
+the viewer (as long as they provide some method to determine whether
+or not they are supported).
+</p>
+<p><i>Please</i> keep in mind that pointers to strings in AES
+messages have to point to global-readable memory (if running in an
+environment with memory protection)!
+</p>
+<!-- END_TOS.HYP -->
+</template>

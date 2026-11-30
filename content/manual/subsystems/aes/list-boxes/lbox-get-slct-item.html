@@ -1,0 +1,95 @@
+<!--
+{
+  "title": "lbox_get_slct_item",
+  "path": "gem/aes/lbox_/lbox_get_slct_item.ui",
+  "id": "lbox_get_slct_item",
+  "subsystem": "AES",
+  "description": "Return pointer to first selected item.",
+  "prototype": "LBOX_ITEM *lbox_get_slct_item ( LIST_BOX *box );",
+  "operation": "Return pointer to first\nselected item.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/list-boxes/lbox-get-slct-item/bindings-for-lbox-get-slct-item/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_slct_item.ui -->
+»List box get selected item« - Return pointer to first
+selected item.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_slct_item.ui -->
+174 (sub-opcode 8)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_slct_item.ui -->
+The call lbox_get_slct_item obtains a pointer to the first
+selected item of a list box. The following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>Pointer to the list box structure</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_slct_item.ui -->
+The function returns the pointer to the first selected item, or
+NULL if none is selected.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_slct_item.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_slct_item.ui -->
+<a href="/subsystems/aes/list-boxes/">List boxes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_slct_item.ui -->
+<a href="/subsystems/aes/list-boxes/lbox-get-slct-item/bindings-for-lbox-get-slct-item/">Binding</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-get-slct-idx/">lbox_get_slct_idx</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_slct_item.ui -->
+<br>&nbsp;
+<pre><a href="/subsystems/aes/aes-structures/lbox-item/">LBOX_ITEM</a> *<a href="/subsystems/aes/list-boxes/lbox-get-slct-item/">lbox_get_slct_item</a> ( <a href="/subsystems/aes/aes-structures/list-box/">LIST_BOX</a> *box )
+{
+   addr_in[0] = box;
+   int_in[0]  = 8;
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (174);
+
+   return ( addr_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

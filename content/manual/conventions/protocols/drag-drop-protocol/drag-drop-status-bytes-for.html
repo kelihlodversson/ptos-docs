@@ -1,0 +1,46 @@
+<!--
+{
+  "title": "Drag&Drop, Status bytes for",
+  "path": "protokol/dd.u",
+  "id": "Drag_26amp_3BDrop_2C_20Status_20bytes_20for",
+  "subsystem": "tos.hyp",
+  "description": "Drag&Drop, Status bytes for",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/dd.u -->
+<a id="DD_OK"></a>
+<a id="DD_NAK"></a>
+<a id="DD_EXT"></a>
+<a id="DD_LEN"></a>
+<a id="DD_TRASH"></a>
+<a id="DD_PRINTER"></a>
+<a id="DD_CLIPBOARD"></a>
+<p>The following list contains all the status bytes that may occur
+within a Drag&amp;Drop communication:
+</p>
+<pre>#define DD_OK         0    /* OK, - continue                    */
+#define DD_NAK        1    /* Abort Drag&amp;Drop                   */
+#define DD_EXT        2    /* Data format is not accepted       */
+#define DD_LEN        3    /* Request for fewer data            */
+#define DD_TRASH      4    /* Destination is a wastebasket icon */
+#define DD_PRINTER    5    /* Destination is a printer icon     */
+#define DD_CLIPBOARD  6    /* Destination is a clipboard icon   */
+</pre>
+<p>All other values are reserved for future purposes.
+</p>
+<p><b>Note:</b> The status byte DD_EXT is sent when the receiver
+does not like the offered data format. Following this the sender will
+transmit a new header with a different data format, or break off
+transmission on its part. This can be repeated until the sender and
+receiver have agreed on a format, or until it is established that
+there is no possibility of mutual understanding.
+</p>
+<p>See also: <a href="/conventions/protocols/drag-drop-protocol/">Drag&amp;Drop protocol</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

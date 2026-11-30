@@ -1,0 +1,45 @@
+<!--
+{
+  "title": "Cookie, NVDI",
+  "path": "bios/cookie/description/NVDI.ui",
+  "id": "Cookie_2C_20NVDI",
+  "subsystem": "BIOS",
+  "description": "Cookie, NVDI",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/NVDI.ui -->
+<a id="NVDI_2C_20Cookie_20from"></a>
+<p><b><a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a></b> - Fast replacement of the VDI
+</p>
+<p>The cookie is installed by the 'screen speeder' <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a>, and points to
+the following structure:
+</p>
+<a id="NVDI_STRUC"></a>
+<pre>typedef struct
+{
+  uint16_t nvdi_version;      /* Version in BCD format          */
+                              /* (e.g. 0x400 for 4.00)          */
+  uint32_t nvdi_date;         /* Date in BCD format             */
+                              /* (0x18061990 for 18.06.1990)    */
+  struct
+  {
+     unsigned           : 9;  /* Reserved                       */
+     unsigned alert     : 1;  /* Error-messages on/off          */
+     unsigned           : 1;  /* Reserved                       */
+     unsigned linea     : 1;  /* <a href="/subsystems/gemdos/gemdos-structures/line/">LINE</a>-A                         */
+     unsigned mouse     : 1;  /* Dynamic mouse                  */
+     unsigned <a href="/subsystems/gemdos/gemdos-trap/#gemdos">gemdos</a>    : 1;  /* (Fast) <a href="/subsystems/gemdos/">GEMDOS</a> character output */
+     unsigned error     : 1;  /* Error compatibility            */
+     unsigned gdos      : 1;  /* GDOS                           */
+  } nvdi_config;
+} NVDI_STRUC;
+</pre>
+<p>Modifies <a href="/subsystems/aes/">GEM</a>, GEMDOS, BIOS, XBIOS and the LINE-A vector.
+</p>
+<!-- END_TOS.HYP -->
+</template>

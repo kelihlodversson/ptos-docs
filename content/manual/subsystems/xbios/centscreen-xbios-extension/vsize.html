@@ -1,0 +1,86 @@
+<!--
+{
+  "title": "Vsize",
+  "path": "xbios/centscrn/vsize.ui",
+  "id": "Vsize",
+  "subsystem": "XBIOS",
+  "description": "Return the size of the screen",
+  "prototype": "Bindings for Vsize",
+  "operation": "Return the size of the screen",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/centscreen-xbios-extension/vsize/bindings-for-vsize/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vsize.ui -->
+»Vsize« - Return the size of the screen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vsize.ui -->
+84
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vsize.ui -->
+This function allows you to know the size of a screen with
+input parameters.
+<br>&nbsp;
+<br>If you put -1 for handle, the current handle is taken by default
+as a reference.
+<br>&nbsp;
+<br>The function reads only the logical parameter (not if -1) and
+the virtual flag (not if -1).
+<br>&nbsp;
+<br>Parameters:
+<br>Long: in-array
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vsize.ui -->
+D0 hold the size in bytes.
+<br>0 for error (bad parameters ?!)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vsize.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vsize.ui -->
+<a href="/subsystems/xbios/centscreen-xbios-extension/">CENTScreen XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vsize.ui -->
+<a href="/subsystems/xbios/centscreen-xbios-extension/vsize/bindings-for-vsize/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vsize.ui -->
+<br>&nbsp;
+<pre>move.l    #Mode,-(sp) ; Offset 2
+move.w    #84,-(sp)   ; Offset 0
+trap      #14         ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #6,sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

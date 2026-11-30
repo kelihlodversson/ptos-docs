@@ -1,0 +1,95 @@
+<!--
+{
+  "title": "Purpose of XAcc",
+  "path": "protokol/xacc/xacc_en.ui",
+  "id": "Purpose_20of_20XAcc",
+  "subsystem": "tos.hyp",
+  "description": "Purpose of XAcc",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xacc/xacc_en.ui -->
+<p>The GEM AES functions <a href="/subsystems/aes/application-library/appl-write/">appl_write</a> and <a href="/subsystems/aes/application-library/appl-read/">appl_read</a> can be used
+to exchange data between GEM applications running concurrently. In
+practice however, some problems need to be solved to make good use of
+these two functions:
+</p>
+<ul>
+<li><p> There are no standard messages for exchanging data. Their
+definition is the main goal of <a href="/conventions/protocols/xacc/">XAcc</a>.
+<br>&nbsp;
+</p></li>
+<li><p> <a href="/subsystems/aes/application-library/appl-write/">appl_write</a> needs the receiver's application identifier (apID).
+The only way to get this (before AES 4.0) is to call <a href="/subsystems/aes/application-library/appl-find/">appl_find</a>,
+which needs the receiver's name. Thus communication is only possible
+if the sender knows the receiver's name.
+<br>This problem is solved in AES 4.0 by the introduction of the
+function <a href="/subsystems/aes/application-library/appl-search/">appl_search</a>.
+<br>&nbsp;
+</p></li>
+<li><p> The main application does not know when an accessory is
+activated or deactivated. This would often be useful, for example if
+the main application changes system variables that could affect the
+accessory's behaviour. If the main application were informed before
+the accessory gains control, it could reset those to their old values
+and change them back after the accessory is finished.
+<br>Another advantage would be that after an accessory has been
+called, the main application could check if something has been written
+to the clipboard or if other changes to the environment have been
+made.
+<br>&nbsp;
+<br>With multitasking GEM, the situation has changed in several
+important ways. The possibility of using several 'main' applications
+in parallel makes it even more undesirable to let them directly
+manipulate system variables and the like; nevertheless there will
+probably always remain some purposes that require such methods. On the
+other hand, at least for applications using windows (the preferred
+method to get the most out of a multitasking system) it is now
+possible to detect changes of the active application by interpreting
+the new AES messages <a href="/subsystems/aes/event-library/messages/#WM_ONTOP">WM_ONTOP</a> and <a href="/subsystems/aes/event-library/messages/#WM_UNTOPPED">WM_UNTOPPED</a>. Therefore it is not
+considered necessary for XAcc to provide additional means to achieve
+this.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>The communications protocol described in this document solves
+all these problems. It was designed for two distinct purposes:
+</p>
+<ul>
+<li><p> Exchanging data of standard types between programs that have no
+information about each other.
+<br>&nbsp;
+</p></li>
+<li><p> Exchanging data between specific applications known to each
+other. The standard protocol ensures that program combinations from
+different vendors do not interfere with each other.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>A potential problem caused by this protocol should be mentioned
+at this point: for single-tasking GEM versions, it relies on the
+currently undocumented fact that the main application's apID is always
+zero. Without this assumption there is no way to exchange data without
+using <a href="/subsystems/aes/application-library/appl-find/">appl_find</a>. Although this fact is not documented, it holds for
+all single-tasking versions of GEM in existence until now, both for
+MS-DOS and the Atari ST (this information was confirmed by Digital
+Research Germany). Of course the main application's apID may be
+different in future versions, although there is no reason to change
+the current behaviour for single-tasking systems. For AES 4.0 (and
+later) the above assumption is not needed anyway, so no compatibility
+problems are to be expected in the future.
+</p>
+<p>A further requirement is that all programs not using this
+protocol must ignore its messages. This should not be a serious
+problem, as all GEM applications should ignore messages they do not
+understand. At the time of writing no programs are known to violate
+this rule.
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,36 @@
+<!--
+{
+  "title": "KEYCODE",
+  "path": "gem/aes/structures/KEYCODE.ui",
+  "id": "KEYCODE",
+  "subsystem": "AES",
+  "description": "KEYCODE",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/KEYCODE.ui -->
+<p>Keypress description
+</p>
+<pre>typedef struct
+{
+  uint8_t shift;        /* bit 0: Right Shift key held */
+                        /* bit 1: Left Shift key held  */
+                        /* bit 2: Control key held     */
+                        /* bit 3: Alternate key held   */
+  uint8_t scan;         /* Scan code or zero           */
+  uint8_t ascii;        /* ASCII value or zero         */
+} KEYCODE;
+</pre>
+<p><i>ascii</i> is compared first with the ASCII value of the key
+which was pressed. If this fails, the scan code is compared.
+Currently, the key will match if either bit 0 or bit 1 of
+"shift" is set, and either [Shift] key is held by the user.
+</p>
+<p>See also: <a href="/subsystems/aes/application-library/x-appl-flags/">x_appl_flags</a> &nbsp; <a href="/subsystems/aes/aes-structures/appflags/">APPFLAGS</a> &nbsp; <a href="/subsystems/aes/geneva-library/x-settings/">x_settings</a> &nbsp; <a href="/subsystems/aes/aes-structures/settings/">SETTINGS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

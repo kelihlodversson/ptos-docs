@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "fslx_set_flags",
+  "path": "gem/aes/fslx_/fslx_set_flags.ui",
+  "id": "fslx_set_flags",
+  "subsystem": "AES",
+  "description": "Sets certain flags of the file-selector for the whole system.",
+  "prototype": "int16_t fslx_set_flags ( int16_t flags, int16_t *oldval );",
+  "operation": "Sets certain flags of the\nfile-selector for the whole system.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/extended-file-selectors/fslx-set-flags/bindings-for-fslx-set-flags/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+»File selectionX set flags« - Sets certain flags of the
+file-selector for the whole system.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+195
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+The call fslx_set_flags sets certain flags of the file-selector
+box for the whole system. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">flags</td>
+<td> Various flags:
+<a id="SHOW8P3"></a><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+
+<tbody><tr><td class="historical-nowrap">1 =</td>
+<td> SHOW8P3 is valid only for the display of directories on DOS
+drives; it corresponds to the switch "Show TOS Files as
+'8+3'" in Magxdesk
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">oldval</td>
+<td> Previous value
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+The function return the value 0 in case of error, else the
+value 1 for error-free execution.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+<a href="/subsystems/aes/extended-file-selectors/">Extended file-selectors</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+<a href="/subsystems/aes/extended-file-selectors/fslx-set-flags/bindings-for-fslx-set-flags/">Binding</a> &nbsp; <a href="/subsystems/aes/extended-file-selectors/fslx-open/">fslx_open</a> &nbsp; <a href="/subsystems/aes/extended-file-selectors/fslx-close/">fslx_close</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_set_flags.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/extended-file-selectors/fslx-set-flags/">fslx_set_flags</a> ( int16_t flags, int16_t *oldval )
+{
+   int_in[0] = 0;
+   int_in[1] = flags;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (195);
+
+   *oldval = int_out[1];
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

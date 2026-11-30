@@ -1,0 +1,32 @@
+<!--
+{
+  "title": "Cookie, MAGN",
+  "path": "bios/cookie/description/MAGN.ui",
+  "id": "Cookie_2C_20MAGN",
+  "subsystem": "BIOS",
+  "description": "Cookie, MAGN",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/MAGN.ui -->
+<p>This cookie is created if the <b>MAGNUM card</b> has FastRAM
+installed.
+</p>
+<pre>struct
+{
+  uint16_t version;   /* Version number - currently 1 */
+  uint32_t fr_start;  /* Start address of FastRAM     */
+  uint32_t fr_len;    /* Length of FastRAM            */
+} MAGN_cookie;
+</pre>
+<p>This information can be used by hard disk drivers, for instance,
+to transfer data directly via DMA to this memory block. Other programs
+should ignore this cookie and allocate their memory cleanly with
+<a href="/subsystems/gemdos/memory-management/mxalloc/">Mxalloc</a>.
+</p>
+<!-- END_TOS.HYP -->
+</template>

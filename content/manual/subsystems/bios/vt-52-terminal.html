@@ -1,0 +1,306 @@
+<!--
+{
+  "title": "VT-52 terminal",
+  "index": true,
+  "id": "VT-52_20terminal",
+  "sectionOrder": 6
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/vt52.u -->
+<p>The output functions of the GEMDOS or BIOS can emulate a VT52
+video terminal. All control sequences are prefaced by the ESC character
+of the <a href="/conventions/ascii-table/">ASCII code</a>, followed by further characters for the desired
+function. That is why one also speaks about <i><a href="/subsystems/bios/vt-52-terminal/escape-sequences/">Escape sequences</a></i>.
+The ASCII code control sequences are available as well.
+</p>
+<p>The VT52 emulator has the following control sequences available:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Code</td>
+  <td>Name</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>BEL</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/bell/">Bell</a></td>
+  <td>Systemglocke.</td>
+</tr>
+<tr>
+  <td>BS</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/escape-sequences/">Backspace</a></td>
+  <td>Delete character to left of cursor.</td>
+</tr>
+<tr>
+  <td>HT</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/escape-sequences/">Tabulator</a></td>
+  <td>Horizontal tabulator.</td>
+</tr>
+<tr>
+  <td>LF</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/line-feed/">Line feed</a></td>
+  <td>Line feed.</td>
+</tr>
+<tr>
+  <td>VT</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/escape-sequences/">Tabulator</a></td>
+  <td>Vertical tabulator</td>
+</tr>
+<tr>
+  <td>FF</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/escape-sequences/">Formfeed</a></td>
+  <td>Form feed.</td>
+</tr>
+<tr>
+  <td>CR</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/return/#Return_2C_20VT-52">Carriage Return</a></td>
+  <td>Move cursor to the start of the line.</td>
+</tr>
+<tr>
+  <td>ESC A</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/cur-up/">Cursor up</a></td>
+  <td>Move cursor one line upwards.</td>
+</tr>
+<tr>
+  <td>ESC B</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/cur-down/">Cursor down</a></td>
+  <td>Move cursor one line downwards.</td>
+</tr>
+<tr>
+  <td>ESC C</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/cur-right/">Cursor right</a></td>
+  <td>Move cursor one column to the right.</td>
+</tr>
+<tr>
+  <td>ESC D</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/cur-left/">Cursor left</a></td>
+  <td>Move cursor one column to the left.</td>
+</tr>
+<tr>
+  <td>ESC E</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/clear-home/">Clear screen</a></td>
+  <td>Clear screen and place cursor at top left corner.</td>
+</tr>
+<tr>
+  <td>ESC H</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/cur-home/">Cursor home</a></td>
+  <td>Move cursor to the upper left corner.</td>
+</tr>
+<tr>
+  <td>ESC I</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/scroll-up/">Cursor up and insert</a></td>
+  <td>Move cursor one line upwards and scroll.</td>
+</tr>
+<tr>
+  <td>ESC J</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/clear-down/">Clear to end of screen</a></td>
+  <td>Clear screen from cursor onwards.</td>
+</tr>
+<tr>
+  <td>ESC K</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/clear-eol/">Clear to end of line</a></td>
+  <td>Clear line from cursor onwards.</td>
+</tr>
+<tr>
+  <td>ESC L</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/ins-line/">Insert line</a></td>
+  <td>Insert a line.</td>
+</tr>
+<tr>
+  <td>ESC M</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/del-line/">Delete line</a></td>
+  <td>Remove line.</td>
+</tr>
+<tr>
+  <td>ESC Y &lt;y&gt; &lt;x&gt;</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/goto-pos/">Set cursor position</a></td>
+  <td>Position cursor.</td>
+</tr>
+<tr>
+  <td>ESC b &lt;c&gt;</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/ink/">Foreground color</a></td>
+  <td>Set text color.</td>
+</tr>
+<tr>
+  <td>ESC c &lt;c&gt;</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/paper/">Background color</a></td>
+  <td>Set background color.</td>
+</tr>
+<tr>
+  <td>ESC d</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/clear-up/">Clear to start of screen</a></td>
+  <td>Clear screen up to cursor.</td>
+</tr>
+<tr>
+  <td>ESC j</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/save-pos/">Save cursor position</a></td>
+  <td>"Remember" cursor.</td>
+</tr>
+<tr>
+  <td>ESC k</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/load-pos/">Restore cursor position</a></td>
+  <td>Restore cursor.</td>
+</tr>
+<tr>
+  <td>ESC l</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/clear-line/">Clear line</a></td>
+  <td>Clear current line.</td>
+</tr>
+<tr>
+  <td>ESC o</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/clear-sol/">Clear to start of line</a></td>
+  <td>Clear current line up to cursor.</td>
+</tr>
+<tr>
+  <td>ESC p</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/rev-on/">Reverse video</a></td>
+  <td>Switch on inverse video text.</td>
+</tr>
+<tr>
+  <td>ESC q</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/rev-off/">Normal video</a></td>
+  <td>Switch off inverse video text.</td>
+</tr>
+<tr>
+  <td>ESC v</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/wrap-on/">Wrap on</a></td>
+  <td>Enable line wrap.</td>
+</tr>
+<tr>
+  <td>ESC w</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/wrap-off/">Wrap off</a></td>
+  <td>Disable line wrap.</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>ESC e</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/cur-on/">Cur_on</a></td>
+  <td>Show cursor.</td>
+</tr>
+<tr>
+  <td>ESC f</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/cur-off/">Cur_off</a></td>
+  <td>Hide cursor.</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/blink-on/">Blink_on</a></td>
+  <td>Switch on cursor blinking.</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/blink-off/">Blink_off</a></td>
+  <td>Switch off cursor blinking.</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/set-blink/">Set_blink</a></td>
+  <td>Set blink rate.</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td><a href="/subsystems/bios/vt-52-terminal/get-blink/">Get_blink</a></td>
+  <td>Inquire blink rate.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>The VT52 emulation of TosWin2 adds the following extensions:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Code</td>
+  <td>Name</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>ESC 3 &lt;c&gt;</td>
+  <td>ANSI foreground color</td>
+  <td>Set foreground color.</td>
+</tr>
+<tr>
+  <td>ESC 4 &lt;c&gt;</td>
+  <td>ANSI background color</td>
+  <td>Set background color.</td>
+</tr>
+<tr>
+  <td>ESC F</td>
+  <td>Enter graphics mode</td>
+  <td>Start alternate character set.</td>
+</tr>
+<tr>
+  <td>ESC G</td>
+  <td>Exit graphics mode</td>
+  <td>End alternate character set.</td>
+</tr>
+<tr>
+  <td>ESC R &lt;cols,rows&gt; CR</td>
+  <td>Set window size</td>
+  <td>Set window size.</td>
+</tr>
+<tr>
+  <td>ESC S &lt;s&gt; CR</td>
+  <td>Set title bar</td>
+  <td>Set window title.</td>
+</tr>
+<tr>
+  <td>ESC Z</td>
+  <td>Identify</td>
+  <td>Sends response ESC / Z</td>
+</tr>
+<tr>
+  <td>ESC a</td>
+  <td>Delete character</td>
+  <td>Delete character at cursorposition.</td>
+</tr>
+<tr>
+  <td>ESC h</td>
+  <td>Enter insert mode</td>
+  <td>Enter insert mode.</td>
+</tr>
+<tr>
+  <td>ESC i</td>
+  <td>Exit insert mode</td>
+  <td>Exit insert mode.</td>
+</tr>
+<tr>
+  <td>ESC u</td>
+  <td>Original colors</td>
+  <td>Reset colors to original colors.</td>
+</tr>
+<tr>
+  <td>ESC y &lt;c&gt;</td>
+  <td>Set text effects</td>
+  <td>Set text effects.</td>
+</tr>
+<tr>
+  <td>ESC z &lt;c&gt;</td>
+  <td>Clear text effects</td>
+  <td>Clear text effects.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p><b>Note:</b> Programs that use VT52 sequences for drawing the
+screen should, of course, use all of the available area. However, as
+this area can <i>not</i> be ascertained with GEMDOS, BIOS or XBIOS
+functions, the following conventions apply:
+</p>
+<p>If the environment variables LINES (ROWS) and COLUMNS exist,
+then they contain the maximum number of lines or columns respectively.
+</p>
+<p>In the following escape sequence entries, C macros are shown as
+an example. As the call of the escape sequences results in an output
+of the corresponding characters, the C example should be easily ported
+to other languages.
+</p>
+<p>See also: <a href="/conventions/ascii-table/">ASCII table</a> &nbsp; <a href="/conventions/keyboard-scancodes/">Scancode table</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

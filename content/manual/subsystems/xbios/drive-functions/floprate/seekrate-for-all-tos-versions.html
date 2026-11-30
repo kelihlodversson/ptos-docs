@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "Seekrate for all TOS versions",
+  "path": "xbios/laufwerk/floprate.ui",
+  "id": "Seekrate_20for_20all_20TOS_20versions",
+  "subsystem": "XBIOS",
+  "description": "Seekrate for all TOS versions",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/laufwerk/floprate.ui -->
+<pre>/* Portable setting of the floppy seek rate for all <a href="/os-variants/tos-list/">TOS</a> versions
+   (except RAM-<a href="/os-variants/tos-list/">TOS</a> 1.00).
+   Parameters: As for the <a href="/subsystems/xbios/">XBIOS</a> function "<a href="/subsystems/xbios/drive-functions/floprate/">Floprate</a>" */
+
+int16_t SeekRate ( int16_t devno, int16_t newrate )
+{
+  int32_t stack;
+  int16_t version;
+  <a href="/conventions/programming-guidelines/type-definitions/osheader/">OSHEADER</a> *sys;
+
+  /* Get pointer to OS-header */
+  stack = <a href="/subsystems/gemdos/system-functions/super/">Super</a> (0L);
+  sys = *((<a href="/conventions/programming-guidelines/type-definitions/osheader/">OSHEADER</a> **) 0x4f2);
+  version = sys-&gt;os_version;
+  <a href="/subsystems/gemdos/system-functions/super/">Super</a> ((void *)stack);
+
+  /* With newer <a href="/os-variants/tos-list/">TOS</a> simply call "<a href="/subsystems/xbios/drive-functions/floprate/">Floprate</a>"  */
+  if ( version &gt;= 0x0104 )
+    return <a href="/subsystems/xbios/drive-functions/floprate/">Floprate</a> ( devno, newrate );
+  else
+  {
+    /* otherwise calculate pointer to internal <a href="/subsystems/gemdos/">GEMDOS</a> variables */
+    int16_t *sk, merk;
+
+    if ( version == 0x0102 )
+      sk = (int16_t *) 0x0a4e;
+    else
+      sk = (int16_t *) 0x0a08;
+
+    /* Drive B: 2 int16_t follows */
+    if ( devno ) sk = &amp;(sk[2]);
+
+    merk = *sk;
+    /* enter value only if not -1 */
+    if ( newrate != -1 ) *sk = newrate;
+
+    /* always return old value */
+    return merk;
+  }
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

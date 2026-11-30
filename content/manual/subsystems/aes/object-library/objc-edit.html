@@ -1,0 +1,145 @@
+<!--
+{
+  "title": "objc_edit",
+  "path": "gem/aes/objc_/objc_edit.ui",
+  "id": "objc_edit",
+  "subsystem": "AES",
+  "description": "Edit text in an editable text object.",
+  "prototype": "int16_t objc_edit ( OBJECT *ob_edtree, int16_t ob_edobject,\nint16_t ob_edchar, int16_t *ob_edidx, int16_t ob_edkind );",
+  "operation": "Edit text in an editable text object.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/object-library/objc-edit/bindings-for-objc-edit/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_edit.ui -->
+»Object edit« - Edit text in an editable text object.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_edit.ui -->
+46
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_edit.ui -->
+The call objc_edit permits manual text input into objects of
+the type <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-types/#G_FTEXT">G_FTEXT</a> or <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-types/#G_FBOXTEXT">G_FBOXTEXT</a>. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_edtree</td>
+<td> Address of the relevant object tree
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_edobject</td>
+<td> Index of the object to be edited
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_edchar</td>
+<td> Character that was input (<a href="/conventions/keyboard-scancodes/">scancode</a> in the high and ASCII-code in
+the low byte)
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_edidx</td>
+<td> Position of the character in string
+</td></tr>
+
+<tr><td class="historical-nowrap">ob_edkind</td>
+<td> Function selection, as follows:
+<a id="EDSTART"></a>
+<a id="EDINIT"></a>
+<a id="EDCHAR"></a>
+<a id="EDEND"></a>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">EDSTART 0</td>
+<td> Reserved
+</td></tr>
+
+<tr><td class="historical-nowrap">EDINIT 1</td>
+<td> Calculate formatted string, and switch on cursor
+</td></tr>
+
+<tr><td class="historical-nowrap">EDCHAR 2</td>
+<td> Process character and then display string anew
+</td></tr>
+
+<tr><td class="historical-nowrap">EDEND 3</td>
+<td> Switch off cursor
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> <a href="/os-variants/magic/">MagiC</a> as of version 2.0 has an extended function
+<a href="/subsystems/aes/object-library/objc-xedit/">objc_xedit</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_edit.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_edit.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_edit.ui -->
+<a href="/subsystems/aes/object-library/">Object library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_edit.ui -->
+<a href="/subsystems/aes/object-library/objc-edit/bindings-for-objc-edit/">Binding</a> &nbsp; <a href="/subsystems/aes/object-library/objc-wedit/">objc_wedit</a> &nbsp; <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> &nbsp; <a href="/subsystems/aes/aes-structures/tedinfo/">TEDINFO</a> &nbsp; <a href="/subsystems/aes/object-library/objc-xedit/">objc_xedit</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_edit.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/object-library/objc-edit/">objc_edit</a> (<a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *ob_edtree, int16_t ob_edobject,
+                   int16_t ob_edchar, int16_t *ob_edidx,
+                   int16_t ob_edkind)
+{
+   int_in[0]  = ob_edobject;
+   int_in[1]  = ob_edchar;
+   int_in[2]  = *ob_edidx;
+   int_in[3]  = ob_edkind;
+   addr_in[0] = ob_edtree;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (46);
+
+   *ob_edidx = int_out[1];
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

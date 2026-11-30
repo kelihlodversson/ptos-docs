@@ -1,0 +1,202 @@
+<!--
+{
+  "title": "Cconrs",
+  "path": "gemdos/chrinout/cconrs.ui",
+  "id": "Cconrs",
+  "subsystem": "GEMDOS",
+  "description": "Read a string from the standard input.",
+  "prototype": "int32_t Cconrs ( LINE *buf );",
+  "operation": "Read a string from the\nstandard input.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/character-input-output/cconrs/bindings-for-cconrs/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 10,
+      "args": [
+        {
+          "width": "L",
+          "operand": "buf"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+»Character console read string« - Read a string from the
+standard input.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+10
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+The GEMDOS routine Cconrs reads a string from the standard
+input stream (GEMDOS handle 0) - normally the keyboard - and echoes it
+to the standard output stream (GEMDOS handle 1) - normally the screen.
+<br>&nbsp;
+<br>To do this one writes in the component <i>maxlen</i> of <a href="/subsystems/gemdos/gemdos-structures/line/">LINE</a>
+the number of bytes to be read in - 1. The input will be terminated by
+the function when the Return key is pressed or the maximum input
+length has been exceeded.
+<br>&nbsp;
+<br>'Special' key combinations cause various actions. In detail:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Input</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Return</td>
+<td> End of input; don't place Return in buffer
+</td></tr>
+
+<tr><td class="historical-nowrap">Control-J</td>
+<td> End of line; don't place Ctrl-J in buffer
+</td></tr>
+
+<tr><td class="historical-nowrap">Control-H</td>
+<td> Kill last character (= Delete)
+</td></tr>
+
+<tr><td class="historical-nowrap">Backspace</td>
+<td> Delete last character
+</td></tr>
+
+<tr><td class="historical-nowrap">Control-U/X</td>
+<td> Delete whole line and start over
+</td></tr>
+
+<tr><td class="historical-nowrap">Control-R</td>
+<td> Echo input line and start over
+</td></tr>
+
+<tr><td class="historical-nowrap">Control-C</td>
+<td> Terminate program (!)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> Umlauts are handled correctly by the function only
+as of GEMDOS Version 0.15. On earlier versions a possible end-of-file
+will not be recognised, and read characters will be output to the
+screen even if the standard output has been redirected.
+<br>&nbsp;
+<br><b>In <a href="/os-variants/magic/">MagiC</a> the function has been greatly extended; here the
+following apply:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Input</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Cursor up/down</td>
+<td> Get back last input
+</td></tr>
+
+<tr><td class="historical-nowrap">Cursor left/right</td>
+<td> Move cursor by one character L/R
+</td></tr>
+
+<tr><td class="historical-nowrap">ditto with Shift</td>
+<td> Cursor to start/end of line
+</td></tr>
+
+<tr><td class="historical-nowrap">ClrHome</td>
+<td> Cursor to start of line
+</td></tr>
+
+<tr><td class="historical-nowrap">Insert</td>
+<td> Insert mode
+</td></tr>
+
+<tr><td class="historical-nowrap">Shift-Insert</td>
+<td> Overwrite mode
+</td></tr>
+
+<tr><td class="historical-nowrap">Shift-Clear</td>
+<td> Delete input
+</td></tr>
+
+<tr><td class="historical-nowrap">Tabulator</td>
+<td> Alternate line-start/-end
+</td></tr>
+
+<tr><td class="historical-nowrap">Undo</td>
+<td> Undo last input
+</td></tr>
+
+<tr><td class="historical-nowrap">Delete/Backspace</td>
+<td> Delete char. under/before cursor
+</td></tr>
+
+<tr><td class="historical-nowrap">F1..F10</td>
+<td> Call environmental variables F1..F10
+
+</td></tr>
+</tbody></table></div>
+
+<br>With normal files MagiC will read up to the first LF, while CR
+is skipped. The environmental variables can be assigned with any
+desired command interpreter (e.g. the <i>Mupfel</i>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+The function returns the value 0L on successful conclusion, or
+a negative number in case of error.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+<a href="/subsystems/gemdos/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+<a href="/subsystems/gemdos/character-input-output/cconrs/bindings-for-cconrs/">Binding</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/cconws/">Cconws</a> &nbsp; <a href="/os-variants/magic/">MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconrs.ui -->
+<br>&nbsp;
+<pre>pea       buf          ; Offset 2
+move.w    #10,-(sp)    ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

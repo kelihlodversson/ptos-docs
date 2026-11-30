@@ -1,0 +1,32 @@
+<!--
+{
+  "title": "File-selector in a window",
+  "path": "gem/aes/fslx_/use.ui",
+  "id": "File-selector_20in_20a_20window",
+  "subsystem": "AES",
+  "description": "File-selector in a window",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 2
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/use.ui -->
+<pre>fsel = <a href="/subsystems/aes/extended-file-selectors/fslx-open/">fslx_open</a>(...);
+if (fsel)
+{
+   do {
+      evnt.mwhich = <a href="/subsystems/aes/event-library/evnt-multi/">evnt_multi</a>(...);
+      rv = <a href="/subsystems/aes/extended-file-selectors/fslx-evnt/">fslx_evnt</a>(fsel, &amp;evnt, ..., &amp;nfiles, ...);
+
+      /* Evaluate bits for own windows/menus */
+   } while (rv);
+
+   while (--nfiles) <a href="/subsystems/aes/extended-file-selectors/fslx-getnxtfile/">fslx_getnxtfile</a>(...);
+   <a href="/subsystems/aes/extended-file-selectors/fslx-close/">fslx_close</a>(fsel);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

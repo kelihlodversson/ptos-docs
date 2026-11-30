@@ -1,0 +1,63 @@
+<!--
+{
+  "title": "OLGA_RELEASENOTIFICATION",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA_RELEASENOTIFICATION",
+  "subsystem": "tos.hyp",
+  "description": "OLGA_RELEASENOTIFICATION",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 26
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<p>An application can switch notification off again for certain
+filetypes (previously requested with <a href="/conventions/protocols/olga-protocol/olga-requestnotification/">OLGA_REQUESTNOTIFICATION</a>) or for
+all of them (if four nullbytes are passed) with the following message
+to the Manager:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>WORD 0</td>
+  <td>Message number (0x1251)</td>
+</tr>
+<tr>
+  <td>WORD 1</td>
+  <td>AES ID of own program (apID)</td>
+</tr>
+<tr>
+  <td>WORD 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 3+4</td>
+  <td>Extension (e.g. '.TIF') or NULL (='*.*')</td>
+</tr>
+<tr>
+  <td>WORD 5</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 6</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>WORD 7</td>
+  <td>0</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>This function was added to OLGA in Rev 1.2 (1996-11-20).
+</p>
+<p>See also: <a href="/conventions/protocols/olga-protocol/">OLGA protocol</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-requestnotification/">OLGA_REQUESTNOTIFICATION</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-notify/">OLGA_NOTIFY</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

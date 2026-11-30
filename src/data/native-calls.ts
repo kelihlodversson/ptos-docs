@@ -18,7 +18,7 @@ export interface NativeCall {
   related: string[];
   modes?: [mode: string, description: string][];
   eventFlags?: [name: string, value: number, detail: string][];
-  legacy?: { id?: string; prototype: string; raw?: GfaTrap };
+  legacy?: { id?: string; prototype: string; raw?: GfaTrap; heading?: string };
   parts: Record<string, string>;
   mode?: number;
   embeddedInSsystem?: true;

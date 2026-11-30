@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "PRN_ENTRY",
+  "path": "gem/aes/structures/prn_entry.ui",
+  "id": "PRN_ENTRY",
+  "subsystem": "AES",
+  "description": "PRN_ENTRY",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/prn_entry.ui -->
+<pre>typedef struct _prn_entry
+{
+   /* Pointer to next device description*/
+   struct _prn_entry *next;
+   /* Structure length */
+   int32_t     length;
+   /* Data format */
+   int32_t     format;
+   /* Reserved */
+   int32_t     reserved;
+   /* Driver ID */
+   int16_t     driver_id;
+   /* Driver type */
+   int16_t     driver_type;
+   /* Printer ID */
+   int32_t     printer_id;
+   /* Printer capabilities */
+   int32_t     printer_capabilities;
+   /* Reserved  */
+   int32_t     reserved1;
+   /* Various flags  */
+   int32_t     flags;
+   /* Pointer to list of sub-dialogs for this printer */
+   struct _pdlg_sub  *sub_dialogs;
+   /* Initialize sub-dialog at printer change */
+   <a href="/subsystems/aes/aes-structures/prn-switch/">PRN_SWITCH</a>  setup_panel;
+   /* Close sub-dialog at printer change */
+   <a href="/subsystems/aes/aes-structures/prn-switch/">PRN_SWITCH</a>  close_panel;
+   /* List of available resolutions */
+   <a href="/subsystems/aes/aes-structures/prn-mode/">PRN_MODE</a>    *modes;
+   /* List of available paper formats */
+   <a href="/subsystems/aes/aes-structures/media-size/">MEDIA_SIZE</a>  *papers;
+   /* List of feed trays */
+   <a href="/subsystems/aes/aes-structures/prn-tray/">PRN_TRAY</a>    *input_trays;
+   /* List of output trays */
+   <a href="/subsystems/aes/aes-structures/prn-tray/">PRN_TRAY</a>    *output_trays;
+   /* Name of the printer */
+   int8_t      name[32];
+} PRN_ENTRY;
+</pre>
+<p>See also: <a href="/subsystems/aes/print-dialogs/">Print dialogs</a> &nbsp; <a href="/subsystems/aes/print-dialogs/pdlg-add-printers/">pdlg_add_printers</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

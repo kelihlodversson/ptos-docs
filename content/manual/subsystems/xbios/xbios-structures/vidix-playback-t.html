@@ -1,0 +1,39 @@
+<!--
+{
+  "title": "vidix_playback_t",
+  "path": "xbios/structures/vidix_playback.ui",
+  "id": "vidix_playback_t",
+  "subsystem": "XBIOS",
+  "description": "vidix_playback_t",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/vidix_playback.ui -->
+<pre>typedef struct vidix_playback_s
+{
+   unsigned fourcc;           /* app -&gt; driver: movies's fourcc */
+   unsigned capability;       /* app -&gt; driver: what capability to use */
+   unsigned blend_factor;     /* app -&gt; driver: blending factor */
+   vidix_rect_t src;          /* app -&gt; driver: original movie size */
+   vidix_rect_t dest;         /* app -&gt; driver: destinition movie size. driver-&gt;app dest_pitch */
+#define VID_PLAY_INTERLEAVED_UV 0x00000001    /* driver -&gt; app: interleaved UV planes */
+#define INTERLEAVING_UV         0x00001000    /* UVUVUVUVUV used by Matrox G200 */
+#define INTERLEAVING_VU         0x00001001    /* VUVUVUVUVU */
+   int        flags;
+   /* memory model */
+   unsigned frame_size;       /* driver -&gt; app: destinition frame size */
+   unsigned num_frames;       /* app -&gt; driver: after call: driver -&gt; app */
+#define VID_PLAY_MAXFRAMES 64 /* reasonable limitation for decoding ahead */
+   unsigned offsets[VID_PLAY_MAXFRAMES];    /* driver -&gt; app */
+   vidix_yuv_t    offset;     /* driver -&gt; app: relative offsets within frame for yuv planes */
+   void    *dga_addr;         /* driver -&gt; app: linear address */
+}vidix_playback_t;
+</pre>
+<p>See also: <a href="/subsystems/xbios/vidix-xbios-extension/">VIDIX XBIOS extension</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

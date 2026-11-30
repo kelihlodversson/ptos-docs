@@ -1,0 +1,123 @@
+<!--
+{
+  "title": "Ddelete",
+  "path": "gemdos/dir/ddelete.ui",
+  "id": "Ddelete",
+  "subsystem": "GEMDOS",
+  "description": "Delete a directory.",
+  "prototype": "int32_t Ddelete ( CONST int8_t *path );",
+  "operation": "Delete a directory.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/directory-functions/ddelete/bindings-for-ddelete/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 58,
+      "args": [
+        {
+          "width": "L",
+          "operand": "path"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/ddelete.ui -->
+»Delete directory« - Delete a directory.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/ddelete.ui -->
+58
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/ddelete.ui -->
+The GEMDOS routine Ddelete deletes a directory with the
+pathname <i>path</i>, which may not contain any files or
+subdirectories. The string <i>path</i> must be terminated with the
+ASCII character 0.
+<br>&nbsp;
+<br><b>Note:</b> In GEMDOS Versions &lt; 0.15 a call of <a href="/subsystems/gemdos/directory-functions/dcreate/">Dcreate</a>
+with an immediately following Ddelete did not work - only a further
+Ddelete achieved the desired result.
+<br>&nbsp;
+<br>In <a href="/os-variants/magic/">MagiC</a> the kernel first checks whether the directory is a
+current path and if appropriate returns an error-message. If possible,
+only empty directories should be deleted; this is however up to the
+XFS. As of MagiC Version 4.01, symbolic links too can be deleted with
+this function; older versions always deleted the directory to which
+the link pointed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/ddelete.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a></td>
+<td> No eror has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EPTHNF">EPTHNF</a></td>
+<td> Directory not found
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a></td>
+<td> Access denied
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EINTRN">EINTRN</a></td>
+<td> Internal error of the GEMDOS
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/ddelete.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/ddelete.ui -->
+<a href="/subsystems/gemdos/directory-functions/">Directory functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/ddelete.ui -->
+<a href="/subsystems/gemdos/directory-functions/ddelete/bindings-for-ddelete/">Binding</a> &nbsp; <a href="/subsystems/gemdos/directory-functions/dcreate/">Dcreate</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/">XFS-concept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/ddelete.ui -->
+<br>&nbsp;
+<pre>pea       path         ; Offset 2
+move.w    #58,-(sp)    ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/ddelete.ui -->
+Fehler%=Gemdos(&H3A,L:path%)
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,90 @@
+<!--
+{
+  "title": "Pgetegid",
+  "path": "gemdos/prozess/pgetegid.ui",
+  "id": "Pgetegid",
+  "subsystem": "GEMDOS",
+  "description": "Get effective group ID of a process.",
+  "prototype": "int32_t Pgetegid ( void );",
+  "operation": "Get effective group ID of a process.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/process-functions/pgetegid/bindings-for-pgetegid/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 313,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+»Pgetegid« - Get effective group ID of a process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+313
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+The function Pgetegid returns the effective group ID of the
+current process and resembles the system call <a href="/subsystems/gemdos/process-functions/pgetgid/">Pgetgid</a>. The difference
+lies in that here the effective group ID is returned.
+<br>&nbsp;
+<br>This is normally identical to the actual group ID; however, if a
+program is running that has set the setgid bit, its effective group ID
+is equal to the (actual) ID of the owner of this program file.
+<br>&nbsp;
+<br>File accesses are based, among other things, on the effective
+group ID, so that the setgid mechanism allows users (particularly the
+super-user) to permit access by other users.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+The return value is the effective group ID of the process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.95
+exists.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+<a href="/subsystems/gemdos/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+<a href="/subsystems/gemdos/process-functions/pgetegid/bindings-for-pgetegid/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/pgetuid/">Pgetuid</a> &nbsp; <a href="/subsystems/gemdos/process-functions/pgetgid/">Pgetgid</a> &nbsp; <a href="/subsystems/gemdos/process-functions/pgeteuid/">Pgeteuid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pgetegid.ui -->
+<br>&nbsp;
+<pre>move.w    #313,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

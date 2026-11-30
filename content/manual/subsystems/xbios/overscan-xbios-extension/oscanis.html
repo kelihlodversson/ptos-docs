@@ -1,0 +1,85 @@
+<!--
+{
+  "title": "Oscanis",
+  "path": "xbios/overscan/oscanis.ui",
+  "id": "Oscanis",
+  "subsystem": "XBIOS",
+  "description": "Return OverScan's version number.",
+  "prototype": "int16_t Oscanis( void );",
+  "operation": "Return OverScan's version number.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/overscan-xbios-extension/oscanis/bindings-for-oscanis/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 4200,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanis.ui -->
+»Oscanis« - Return OverScan's version number.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanis.ui -->
+4200 (old: 84)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanis.ui -->
+The function returns the (hexadecimal) version number of
+OverScan. A value of 0x300 corresponds here to Version 3.0.
+<br>&nbsp;
+<br>As this function is based on an undocumented feature, it is
+better to make use of the <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-over/">OVER</a> cookie if possible.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanis.ui -->
+The function (normally) returns the value 4200 when OverScan is
+not installed, otherwise its version number.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanis.ui -->
+If the <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-over/">cookie</a> 'OVER is present and since the version 1.8.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanis.ui -->
+<a href="/subsystems/xbios/overscan-xbios-extension/">OverScan XBIOS functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanis.ui -->
+<a href="/subsystems/xbios/overscan-xbios-extension/oscanis/bindings-for-oscanis/">Binding</a> &nbsp; <a href="/subsystems/xbios/overscan-xbios-extension/oscanpatch/">Oscanpatch</a> &nbsp; <a href="/subsystems/xbios/overscan-xbios-extension/oscanphy/">Oscanphy</a> &nbsp; <a href="/subsystems/xbios/overscan-xbios-extension/oscanscr/">Oscanscr</a> &nbsp; <a href="/subsystems/xbios/overscan-xbios-extension/oscanswitch/">Oscanswitch</a> &nbsp;
+<a href="/subsystems/xbios/overscan-xbios-extension/oscantab/">Oscantab</a> &nbsp; <a href="/subsystems/xbios/overscan-xbios-extension/oscanvb/">Oscanvb</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/overscan/oscanis.ui -->
+<br>&nbsp;
+<pre>move.w    #4200,-(sp)  ; Offset 0
+trap      #14          ; <a href="/subsystems/xbios/">XBIOS</a> aufrufen
+addq.l    #2,sp        ; Stack korrigieren
+</pre>
+<!-- END_TOS.HYP -->
+</template>

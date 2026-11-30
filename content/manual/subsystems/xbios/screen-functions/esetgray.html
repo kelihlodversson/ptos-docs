@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "EsetGray",
+  "path": "xbios/bildscrm/esetgray.ui",
+  "id": "EsetGray",
+  "subsystem": "XBIOS",
+  "description": "Switches on or off the colour interpretation in the video shifter.",
+  "prototype": "int16_t EsetGray( int16_t switch );",
+  "operation": "Switches on or off the colour\ninterpretation in the video shifter.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/screen-functions/esetgray/bindings-for-esetgray/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 86,
+      "args": [
+        {
+          "width": "W",
+          "operand": "switch"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+»Set/clear gray mode« - Switches on or off the colour
+interpretation in the video shifter.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+86
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+The XBIOS routine EsetGray switches on (1) or off (0) the
+colour interpretation in the colour table as a greytone. A negative
+value returns the grey bit of the video shifter but does not alter the
+setting.
+<br>&nbsp;
+<br>In greytone mode one can select from a palette of 256 greytones
+(0-255) instead of 4096 colours (RGB 0-15).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+The function returns the previous value of the video shifter's
+grey bit.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+The function is available only in the TOS of the Atari TT
+(when the high word of the '_VDO' cookie has the value of 2).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+<a href="/subsystems/xbios/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+<a href="/subsystems/xbios/screen-functions/esetgray/bindings-for-esetgray/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/esetgray.ui -->
+<br>&nbsp;
+<pre>move.w    switch,-(sp) ; Offset 2
+move.w    #86,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

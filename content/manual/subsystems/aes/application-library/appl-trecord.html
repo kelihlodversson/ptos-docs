@@ -1,0 +1,99 @@
+<!--
+{
+  "title": "appl_trecord",
+  "path": "gem/aes/appl_/appl_trecord.ui",
+  "id": "appl_trecord",
+  "subsystem": "AES",
+  "description": "Record AES events.",
+  "prototype": "int16_t appl_trecord ( APPLRECORD *ap_tbuffer, int16_t\nap_trcount );",
+  "operation": "Record AES events.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/application-library/appl-trecord/bindings-for-appl-trecord/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_trecord.ui -->
+»Application record« - Record AES events.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_trecord.ui -->
+15
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_trecord.ui -->
+The call appl_trecord serves for recording user actions to be
+able to play them back again later. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_tbuffer</td>
+<td> Address of memory block in which the events are to be stored
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_trcount</td>
+<td> Number of events to be stored
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_trecord.ui -->
+The number of events actually recorded.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_trecord.ui -->
+All AES versions. The function is only implemented properly
+as of GEM Version 1.2.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_trecord.ui -->
+<a href="/subsystems/aes/application-library/">Application library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_trecord.ui -->
+<a href="/subsystems/aes/application-library/appl-trecord/bindings-for-appl-trecord/">Binding</a> &nbsp; <a href="/subsystems/aes/application-library/appl-tplay/">appl_tplay</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_trecord.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/application-library/appl-trecord/">appl_trecord</a> (<a href="/subsystems/aes/aes-structures/applrecord/">APPLRECORD</a> *ap_tbuffer,
+                      int16_t ap_trcount)
+{
+   int_in[0]  = ap_trcount;
+   addr_in[0] = ap_tbuffer;
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(15) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

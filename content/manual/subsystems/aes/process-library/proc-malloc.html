@@ -1,0 +1,84 @@
+<!--
+{
+  "title": "proc_malloc",
+  "path": "gem/aes/proc_/proc_malloc.ui",
+  "id": "proc_malloc",
+  "subsystem": "AES",
+  "description": "Allocate memory",
+  "prototype": "void *proc_malloc ( int32_t size, int32_t *ret_size );",
+  "operation": "Allocate memory",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/process-library/proc-malloc/bindings-for-proc-malloc/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+»Process memory allocation« - Allocate memory
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+64
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+The call proc_malloc allocates a memory block of <i>size</i>
+bytes.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+The function returns a pointer to the allocated memory block,
+or 0 if failed. <i>ret_size</i> is filled with either the size of the
+allocated memory block, or with the maximum available size.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+The function is only available under GEM XM and FreeGEM/XM.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+<a href="/subsystems/aes/process-library/">Process library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+<a href="/subsystems/aes/process-library/proc-malloc/bindings-for-proc-malloc/">Binding</a> &nbsp; <a href="/subsystems/aes/process-library/proc-mfree/">proc_mfree</a> &nbsp; <a href="/subsystems/aes/process-library/proc-setblock/">proc_setblock</a> &nbsp; <a href="/subsystems/aes/process-library/proc-shrink/">proc_shrink</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/proc_/proc_malloc.ui -->
+<br>&nbsp;
+<pre>void *<a href="/subsystems/aes/process-library/proc-malloc/">proc_malloc</a> (int32_t size, int32_t *ret_size)
+{
+   addr_in[0] = size;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(64);
+
+   *ret_size = addr_out[1];
+
+   return ( addr_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

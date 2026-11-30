@@ -1,0 +1,101 @@
+<!--
+{
+  "title": "Psetregid",
+  "path": "gemdos/prozess/psetregi.ui",
+  "id": "Psetregid",
+  "subsystem": "GEMDOS",
+  "description": "Set the real and/or effective group ID for the calling process.",
+  "prototype": "int32_t Psetregid ( int16_t rgid, int16_t egid);",
+  "operation": "Set the real and/or effective group ID for the\ncalling process.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/process-functions/psetregid/bindings-for-psetregid/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 335,
+      "args": [
+        {
+          "width": "W",
+          "operand": "rgid"
+        },
+        {
+          "width": "W",
+          "operand": "egid"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetregi.ui -->
+»Psetregid« - Set the real and/or effective group ID for the
+calling process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetregi.ui -->
+335 (0x014f)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetregi.ui -->
+The function Psetregid sets the real and/or effective group ID
+for the calling process.
+<br>&nbsp;
+<br><i>rgid</i> specifies the new real group ID and <i>egid</i>
+specifies the new effective group ID for the calling process. If
+either argument is -1, only the other gets changed
+<br>&nbsp;
+<br>Setting group IDs needs root privileges.
+<br>&nbsp;
+<br>This call is often used by daemon processes to downgrade their
+privileges to user level.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetregi.ui -->
+Returns <a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a> on success or a negative error-code otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetregi.ui -->
+As of MiNT 1.12.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetregi.ui -->
+<a href="/subsystems/gemdos/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetregi.ui -->
+<a href="/subsystems/gemdos/process-functions/psetregid/bindings-for-psetregid/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psetreuid/">Psetreuid</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psetegid/">Psetegid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/psetregi.ui -->
+<br>&nbsp;
+<pre>move.w    egid,-(sp)   ; Offset 4
+move.w    rgid,-(sp)   ; Offset 2
+move.w    #335,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

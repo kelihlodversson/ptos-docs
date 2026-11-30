@@ -1,5 +1,5 @@
 ---
-import { manualHtml } from '../../../data/manual-routes';
+import { manualPage } from '../../../data/manual-articles';
 import { formatHistoricalTables } from '../../../data/format-historical-tables';
 import Layout from '../../../components/Layout.astro';
 import CatalogList from '../../../components/CatalogList.astro';
@@ -7,7 +7,7 @@ import ManualSubtopics from '../../../components/ManualSubtopics.astro';
 import ManualIntroduction from '../../../components/ManualIntroduction.astro';
 import SourceList from '../../../components/SourceList.astro';
 import { catalog } from '../../../data/catalog';
-import { chapters, cookieJarPath, englishPage, extensionDirectories, externalFilesystemsPath, manualBreadcrumbs } from '../../../data/manual-structure';
+import { chapters, cookieJarPath, extensionDirectories, externalFilesystemsPath, manualBreadcrumbs } from '../../../data/manual-structure';
 
 export function getStaticPaths() {
   return chapters.flatMap(chapter => chapter.sections.filter(section => !section.standalone).map(section => ({
@@ -30,15 +30,13 @@ const externalFilesystems = section.href === externalFilesystemsPath;
 const extensions = extensionDirectories[chapter.slug];
 const extensionDirectory = extensions?.topic.slug === section.slug ? extensions : undefined;
 const extensionParent = extensions?.slugs.includes(section.slug) ? extensions.topic.slug : undefined;
-const content = section.historicalSlug ? englishPage(section.historicalSlug) : undefined;
-const hasSectionNotes = ['xcontrol', 'bsim-bios-extension', 'xhdi-functions', 'xaaes-deprecated-functions'].includes(section.slug);
-const historicalBody = !content?.sectionReplacesBody && (entries.length === 0 || hasSectionNotes) ? content?.body : undefined;
-const excerpts = [content?.introduction, content?.section, historicalBody];
+const content = manualPage(section.href);
+const excerpts = [content?.introduction, content?.section, content?.body];
 ---
 <Layout title={section.name} description={`${section.name} in the ${chapter.name} chapter.`} running={chapter.name}
   breadcrumbs={manualBreadcrumbs(chapter.slug, extensionParent)}>
   <header class="directory-head"><h1 id={content?.id}>{section.name}</h1></header>
-  <ManualIntroduction subject={section.slug} />
+  <ManualIntroduction href={section.href} />
   {extensionDirectory && <>
     <p>{extensionDirectory.description}</p>
     <ul class="manual-index">
@@ -54,12 +52,12 @@ const excerpts = [content?.introduction, content?.section, historicalBody];
       <li><a href={`#${prgSectionId}`}>{prgSectionTitle}</a></li>
     </ul>
   </nav>}
-  {content?.section && <Fragment set:html={manualHtml(content.section)} />}
+  {content?.section && <Fragment set:html={content.section} />}
   {content?.sectionSources && <SourceList sources={content.sectionSources} />}
   {programTopic && <h2 id={prgSectionId} class="prm-section-heading ruled">{prgSectionTitle}</h2>}
   {externalFilesystems && <h2 class="prm-section-heading ruled">MiNT and MagiC compatibility</h2>}
-  {historicalBody &&
-    <div class:list={['historical-body', { 'historical-entry': programTopic || cookieJar || externalFilesystems }]} set:html={formatHistoricalTables(historicalBody)} />}
+  {content?.body &&
+    <div class:list={['historical-body', { 'historical-entry': programTopic || cookieJar || externalFilesystems }]} set:html={formatHistoricalTables(content.body)} />}
   {section.slug === 'drive-functions' && <p id="MetaDOS_20functions">
     See <a href="/subsystems/xbios/metados/">MetaDOS</a> for the driver interface and related disc operations.
   </p>}

@@ -1,0 +1,143 @@
+<!--
+{
+  "title": "Bindings for appl_options",
+  "path": "gem/aes/appl_/appl_options.ui",
+  "id": "Bindings_20for_20appl_options",
+  "subsystem": "AES",
+  "description": "Bindings for appl_options",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_options.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/subsystems/aes/application-library/appl-options/">appl_options</a>(int16_t mode, int16_t aopts0, int16_t
+aopts1, int16_t aopts2, int16_t aopt3, int16_t *out0, int16_t *out1,
+int16_t *out2, int16_t *out3);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/application-library/appl-options/">appl_options</a>(int16_t mode,
+                int16_t aopts0, int16_t aopts1,
+                int16_t aopts2, int16_t aopt3,
+                int16_t *out0, int16_t *out1,
+                int16_t *out2, int16_t *out3)
+{
+   int_in[0]  = mode;
+   int_in[1]  = aopts0;
+   int_in[2]  = aopts1;
+   int_in[3]  = aopts2;
+   int_in[4]  = aopts3;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(137);
+
+  *out0 = int_out[1];
+  *out1 = int_out[2];
+  *out2 = int_out[3];
+  *out3 = int_out[4];
+
+  return ( int_out[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/aes/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td>control</td>
+  <td>control[0]</td>
+  <td>137   # Function opcode</td>
+</tr>
+<tr>
+  <td>control+2</td>
+  <td>control[1]</td>
+  <td>5     # Entry in int_in</td>
+</tr>
+<tr>
+  <td>control+4</td>
+  <td>control[2]</td>
+  <td>5     # Entry in int_out</td>
+</tr>
+<tr>
+  <td>control+6</td>
+  <td>control[3]</td>
+  <td>0     # Entry in addr_in</td>
+</tr>
+<tr>
+  <td>control+8</td>
+  <td>control[4]</td>
+  <td>0     # Entry in addr_out</td>
+</tr>
+<tr>
+  <td>int_in</td>
+  <td>int_in[0]</td>
+  <td>mode</td>
+</tr>
+<tr>
+  <td>int_in+2</td>
+  <td>int_in[1]</td>
+  <td>aopts0</td>
+</tr>
+<tr>
+  <td>int_in+4</td>
+  <td>int_in[2]</td>
+  <td>aopts1</td>
+</tr>
+<tr>
+  <td>int_in+6</td>
+  <td>int_in[3]</td>
+  <td>aopts2</td>
+</tr>
+<tr>
+  <td>int_in+8</td>
+  <td>int_in[4]</td>
+  <td>aopts3</td>
+</tr>
+<tr>
+  <td>int_out</td>
+  <td>int_out[0]</td>
+  <td>Return value</td>
+</tr>
+<tr>
+  <td>int_out+2</td>
+  <td>int_out[1]</td>
+  <td>out0</td>
+</tr>
+<tr>
+  <td>int_out+4</td>
+  <td>int_out[2]</td>
+  <td>out1</td>
+</tr>
+<tr>
+  <td>int_out+6</td>
+  <td>int_out[3]</td>
+  <td>out2</td>
+</tr>
+<tr>
+  <td>int_out+8</td>
+  <td>int_out[4]</td>
+  <td>out3</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

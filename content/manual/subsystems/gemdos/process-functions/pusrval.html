@@ -1,0 +1,91 @@
+<!--
+{
+  "title": "Pusrval",
+  "path": "gemdos/prozess/pusrval.ui",
+  "id": "Pusrval",
+  "subsystem": "GEMDOS",
+  "description": "Set/interrogate specific process information.",
+  "prototype": "int32_t Pusrval ( int32_t val );",
+  "operation": "Set/interrogate specific process information.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/process-functions/pusrval/bindings-for-pusrval/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 280,
+      "args": [
+        {
+          "width": "L",
+          "operand": "val"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pusrval.ui -->
+»Pusrval« - Set/interrogate specific process information.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pusrval.ui -->
+280
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pusrval.ui -->
+The function Pusrval permits the setting or interrogation of
+process-specific information. These are stored in a LONGword, and
+inherited by all child processes.
+<br>&nbsp;
+<br>The meaning of the value can be freely determined by the calling
+program.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pusrval.ui -->
+The function returns the old value.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pusrval.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04, and
+<a href="/os-variants/magic/">MagiC</a> as of Version 5.04.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pusrval.ui -->
+<a href="/subsystems/gemdos/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pusrval.ui -->
+<a href="/subsystems/gemdos/process-functions/pusrval/bindings-for-pusrval/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pusrval.ui -->
+<br>&nbsp;
+<pre>move.l    val,-(sp)    ; Offset 2
+move.w    #280,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

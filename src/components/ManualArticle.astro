@@ -9,7 +9,7 @@ import GfaBinding from './GfaBinding.astro';
 import HistoricalNativeTarget from './HistoricalNativeTarget.astro';
 import HistoricalPtosAvailability from './HistoricalPtosAvailability.astro';
 import SourceList from './SourceList.astro';
-import { articleBreadcrumbs, manualHtml, manualLink } from '../data/manual-routes';
+import { articleBreadcrumbs } from '../data/manual-routes';
 import type { ManualArticle as Article } from '../data/manual-routes';
 
 interface Props { article: Article }
@@ -17,7 +17,7 @@ const { article } = Astro.props;
 const { page } = article;
 const description = page.description || page.title;
 const breadcrumbs = articleBreadcrumbs(article);
-const binding = page.bindings && manualLink(page.bindings.href);
+const binding = page.bindings?.href;
 const subsystem = breadcrumbs[1]?.label ?? page.subsystem;
 const excerpts = [page.body, page.noteBody, page.bindings?.assembly, binding, ...page.facts.map(fact => fact.value)];
 const availability = page.function ? page.facts.findIndex(({ label }) => /^Availability:?$/.test(label)) : -1;
@@ -41,9 +41,9 @@ const availability = page.function ? page.facts.findIndex(({ label }) => /^Avail
     </dl>}
     {page.notes ? <section aria-labelledby={page.notes.id}>
       <h2 id={page.notes.id} class="prm-section-heading ruled">{page.notes.title}</h2>
-      <Fragment set:html={manualHtml(page.noteBody)} />
+      <Fragment set:html={page.noteBody} />
       {page.notes.sources && <SourceList sources={page.notes.sources} />}
-    </section> : <Fragment set:html={manualHtml(page.noteBody)} />}
+    </section> : <Fragment set:html={page.noteBody} />}
     {page.body && <div class="historical-body" set:html={formatHistoricalTables(page.body, page.language)} />}
     {page.function && <TargetPanels>
       <div slot="68k">

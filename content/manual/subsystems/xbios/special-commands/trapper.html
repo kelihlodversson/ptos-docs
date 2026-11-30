@@ -1,0 +1,86 @@
+<!--
+{
+  "title": "Trapper",
+  "path": "xbios/spezial/trapper.ui",
+  "id": "Trapper",
+  "subsystem": "XBIOS",
+  "description": "Hook into system functions.",
+  "prototype": "int32_t xbios( 555, int16_t layer, int16_t install, int16_t\nopcode, void *function );",
+  "operation": "Hook into system functions.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/special-commands/trapper/bindings-for-trapper/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+»Trapper« - Hook into system functions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+555
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+With the aid of Trapper, other programs can hook themselves
+simply and effectively before and after system calls - even completely
+replace them - or add new system calls to the system.
+<br>&nbsp;
+<br>With Trapper we are dealing with an external program!
+<br>&nbsp;
+<br>More information in the instructions to be found there.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+The function is only present on computers on which the program
+Trapper has been <a href="/subsystems/xbios/sound-routines/installed/">installed</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+<a href="/subsystems/xbios/special-commands/">Special commands</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See Also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+<a href="/subsystems/xbios/special-commands/trapper/bindings-for-trapper/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/spezial/trapper.ui -->
+<br>&nbsp;
+<pre>pea (a2)                  ; <a href="/os-variants/tos-list/">TOS</a> does not save A2 in traps
+move.l    function,-(sp)  ; Offset 8
+move.w    opcode,-(sp)    ; Offset 6
+move.w    install,-(sp)   ; Offset 4
+move.w    layer,-(sp)     ; Offset 2
+move.w    #555,-(sp)      ; Offset 0
+trap      #14             ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       12(sp),sp       ; Correct stack
+move.l    (sp)+,a2        ; restore A2
+</pre>
+<!-- END_TOS.HYP -->
+</template>

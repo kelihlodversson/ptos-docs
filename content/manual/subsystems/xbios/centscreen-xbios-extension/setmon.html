@@ -1,0 +1,99 @@
+<!--
+{
+  "title": "SetMon",
+  "path": "xbios/centscrn/setmon.ui",
+  "id": "SetMon",
+  "subsystem": "XBIOS",
+  "description": "Set the monitor type.",
+  "prototype": "int16_t SetMon( int16_t MontType );",
+  "operation": "Set the monitor type.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/centscreen-xbios-extension/setmon/bindings-for-setmon/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+»SetMon« - Set the monitor type.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+81
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+Set the monitor type.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">MontType</td>
+  <td>New type of monitor</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>SM124 SM124 (prehistoric screen of the ST)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>RGB (TV-like screen, ideal to make one blind...)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>VGA (a real monitor to work with!)</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>TV (worst RGB, makes all users blind...)</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+The type of screen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+<a href="/subsystems/xbios/centscreen-xbios-extension/">CENTScreen XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+<a href="/subsystems/xbios/centscreen-xbios-extension/setmon/bindings-for-setmon/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/setmon.ui -->
+<br>&nbsp;
+<pre>move.w    #MontType,-(sp) ; Offset 2
+move.w    #81,-(sp)       ; Offset 0
+trap      #14             ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp           ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

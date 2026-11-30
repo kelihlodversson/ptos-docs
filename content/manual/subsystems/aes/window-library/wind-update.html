@@ -1,0 +1,144 @@
+<!--
+{
+  "title": "wind_update",
+  "path": "gem/aes/wind_/wind_update.ui",
+  "id": "wind_update",
+  "subsystem": "AES",
+  "description": "Blocks or releases screen operations.",
+  "prototype": "int16_t wind_update ( int16_t wi_ubegend );",
+  "operation": "Blocks or releases screen operations.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/window-library/wind-update/bindings-for-wind-update/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+»Update window« - Blocks or releases screen operations.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+107
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+The call wind_update signals the AES that a user application
+is currently redrawing the screen. Following this, the AES
+restricts its own graphical 'activities' such as the dropping down of
+menus or the moving of windows, for instance.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">wi_ubegend</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">END_UPDATE (0)</td>
+<td> Screen redraw is compete and the flag set by BEG_UPDATE is
+reset
+</td></tr>
+
+<tr><td class="historical-nowrap">BEG_UPDATE (1)</td>
+<td> Screen redraw starts, rectangle lists are frozen, flag is set
+to prevent any other processes updating the screen
+</td></tr>
+
+<tr><td class="historical-nowrap">END_MCTRL (2)</td>
+<td> Application releases control of the mouse to the AES and
+resumes mouse click message reactions
+</td></tr>
+
+<tr><td class="historical-nowrap">BEG_MCTRL (3)</td>
+<td> The application wants to have sole control over mouse button
+messages
+
+</td></tr>
+</tbody></table></div>
+
+<br><a href="/os-variants/magic/">MagiC</a> implements the <b>'check and set mode'</b> of AES
+4.00. The call then is wind_update (BEG_UPDATE|0x100) or and_update
+(BEG_MCTRL|0x100), i.e. a logical OR with a NO_BLOCK mask (0x100).
+Here the update control is only applied if no other application has
+control of the screen semaphore. If it has, the function returns at
+once with an error-value of 0.
+<br>&nbsp;
+<br><b>Note:</b> It is recommended that this function be used only
+for time-sensitive applications (e.g. terminal programs etc.) where
+long redraws by another applications could cause a timeout.
+<br>&nbsp;
+<br>All wind_update modes nest, so to release the screen semaphore
+the same number of END_UPDATE calls must be received as BEG_UPDATEs
+were made, but it is preferable to design applications that avoid
+nesting these calls.
+<br>&nbsp;
+<br>Both the BEG_xxx calls should be used before displaying a form
+or a popup to stop them from being overwritten, or mouse clicks to
+them being passed to other applications. Also, make sure you wait
+until <i>after</i> BEG_UPDATE has been called before turning off the
+mouse cursor when updating the screen.
+<br>&nbsp;
+<br>The presence of this feature can be inquired for with <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_11">appl_getinfo</a>
+(opcode 11).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+<a href="/subsystems/aes/window-library/">Window library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+<a href="/subsystems/aes/window-library/wind-update/bindings-for-wind-update/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+<a id="BEG_MCTRL"></a>
+<a id="BEG_UPDATE"></a>
+<a id="END_MCTRL"></a>
+<a id="END_UPDATE"></a>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_update.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/window-library/wind-update/">wind_update</a> (int16_t wi_ubegend)
+{
+   int_in[0] = wi_ubegend;
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(107) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

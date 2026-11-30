@@ -1,0 +1,96 @@
+<!--
+{
+  "title": "recmode",
+  "path": "xbios/startrac/recmode.ui",
+  "id": "recmode",
+  "subsystem": "XBIOS",
+  "description": "Recording mode",
+  "prototype": "int32_t xbios ( 500, 26, int16_t mrec );",
+  "operation": "Recording mode",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/recmode/bindings-for-recmode/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#26"
+        },
+        {
+          "width": "W",
+          "operand": "mrec"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/recmode.ui -->
+»recmode« - Recording mode
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/recmode.ui -->
+500, 26
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/recmode.ui -->
+<i>mrec</i>: Recording type
+<br>0 - Normal - 2-channel recording in 64-bit mode
+<br>1 - Four - 4-channel recording in 64-bit mode via A/D and
+digital-in
+<br>2 - Eight - 8-channel recording in 128-bit mode
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/recmode.ui -->
+0 - No error
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/recmode.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/recmode.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/recmode.ui -->
+<a href="/subsystems/xbios/sound-routines/recmode/bindings-for-recmode/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/recmode.ui -->
+<br>&nbsp;
+<pre>move.w    mrec,-(sp)   ; Offset 4
+move.w    #26,-(sp)    ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

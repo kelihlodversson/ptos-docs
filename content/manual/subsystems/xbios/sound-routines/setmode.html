@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "setmode",
+  "path": "xbios/sound/setmode.ui",
+  "id": "setmode",
+  "subsystem": "XBIOS",
+  "description": "Select record/playback mode",
+  "prototype": "int32_t setmode( int16_t mode );",
+  "operation": "Select record/playback mode",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/setmode/bindings-for-setmode/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 132,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmode.ui -->
+»setmode« - Select record/playback mode
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmode.ui -->
+132
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmode.ui -->
+The XBIOS routine setmode sets the mode of operation of the
+record and playback registers.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">mode</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>&nbsp;8 Bit stereo</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>16 Bit stereo</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>&nbsp;8 Bit mono</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>If bit 5 of the '<a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-snd/">_SND</a>' cookie is set, there may be further
+modes available that set playback and record modes separately in the
+low and high byte of <i>mode.</i> If the value of -1 is passed for
+<i>mode</i>, then the current setting will be returned without
+change.
+<br>&nbsp;
+<br>0x0003 16 Bit mono playback
+<br>0x0004 24 Bit stereo playback
+<br>0x0005 32 Bit stereo playback
+<br>0x0006 24 Bit mono playback
+<br>0x0007 32 Bit mono playback
+<br>
+<br>&nbsp;
+<br>0x0000 16 Bit stereo record
+<br>0x0100 &nbsp;8 Bit stereo record
+<br>0x0200 &nbsp;8 Bit mono record
+<br>0x0300 16 Bit mono record
+<br>0x0400 24 Bit stereo record
+<br>0x0500 32 Bit stereo record
+<br>0x0600 24 Bit mono record
+<br>0x0700 32 Bit mono record
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmode.ui -->
+If successful the function returns the value 0, or non-zero
+otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmode.ui -->
+The function is only available on computers of the Falcon
+series, or with extended XBIOS routines (<a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-snd/">_SND</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmode.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmode.ui -->
+<a href="/subsystems/xbios/sound-routines/setmode/bindings-for-setmode/">Binding</a> &nbsp; <a href="/subsystems/xbios/sound-routines/buffoper/">buffoper</a> &nbsp; <a href="/subsystems/xbios/sound-routines/buffptr/">buffptr</a> &nbsp; <a href="/subsystems/xbios/sound-routines/devconnect/">devconnect</a> &nbsp; <a href="/subsystems/xbios/sound-routines/dsptristate/">dsptristate</a> &nbsp; <a href="/subsystems/xbios/sound-routines/gpio/">gpio</a> &nbsp;
+<a href="/subsystems/xbios/sound-routines/locksnd/">locksnd</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setbuffer/">setbuffer</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setinterrupt/">setinterrupt</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setmontracks/">setmontracks</a> &nbsp; <a href="/subsystems/xbios/sound-routines/settracks/">settracks</a> &nbsp;
+<a href="/subsystems/xbios/sound-routines/sndstatus/">sndstatus</a> &nbsp; <a href="/subsystems/xbios/sound-routines/soundcmd/">soundcmd</a> &nbsp; <a href="/subsystems/xbios/sound-routines/unlocksnd/">unlocksnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmode.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)   ; Offset 2
+move.w    #132,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,107 @@
+<!--
+{
+  "title": "Bindings for vsf_xperimeter",
+  "path": "gem/vdi/attribut/fill/vsf_xperimeter.ui",
+  "id": "Bindings_20for_20vsf_xperimeter",
+  "subsystem": "VDI",
+  "description": "Bindings for vsf_xperimeter",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 11
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/fill/vsf_xperimeter.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/subsystems/vdi/attribute-functions/superior-attributes/vsf-xperimeter/">vsf_xperimeter</a> ( int16_t handle, int16_t on_off,
+int16_t f_or_l );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/vdi/attribute-functions/superior-attributes/vsf-xperimeter/">vsf_xperimeter</a> (int16_t handle, int16_t on_off,
+                        int16_t f_or_l )
+{
+   <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0] = on_off;
+   <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[1] = f_or_l;
+
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 104;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = 2;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a> ();
+
+   return ( <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0] );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/aes/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>104   # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # entry in <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # entry in <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>2     # entry in <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>1     # entry in <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0]</td>
+  <td>on_off</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[1]</td>
+  <td>f_or_l</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0]</td>
+  <td>Return Value</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

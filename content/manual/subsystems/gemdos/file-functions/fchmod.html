@@ -1,0 +1,217 @@
+<!--
+{
+  "title": "Fchmod",
+  "path": "gemdos/file/fchmod.ui",
+  "id": "Fchmod",
+  "subsystem": "GEMDOS",
+  "description": "Set permissions for file access.",
+  "prototype": "int32_t Fchmod ( int8_t *name, int16_t mode );",
+  "operation": "Set permissions for file access.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/fchmod/bindings-for-fchmod/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 306,
+      "args": [
+        {
+          "width": "L",
+          "operand": "name"
+        },
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchmod.ui -->
+»Fchmod« - Set permissions for file access.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchmod.ui -->
+306
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchmod.ui -->
+The function alters the access rights for the GEMDOS file
+<i>name</i>. The parameter <i>mode</i> contains the new access
+rights:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Access by</td>
+  <td>mode</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>Owner of the</td>
+  <td>0400</td>
+  <td>Read permission</td>
+</tr>
+<tr>
+  <td>file</td>
+  <td>0200</td>
+  <td>Write permission</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0100</td>
+  <td>Execution permission</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>Group of the</td>
+  <td>0040</td>
+  <td>Read permission</td>
+</tr>
+<tr>
+  <td>file</td>
+  <td>0020</td>
+  <td>Write permission</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0010</td>
+  <td>Execution permission</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>All other</td>
+  <td>0004</td>
+  <td>Read permission</td>
+</tr>
+<tr>
+  <td>users</td>
+  <td>0002</td>
+  <td>Write permission</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>0001</td>
+  <td>Execution permission</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>For executable files the following applies:</b>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">mode</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">04000</td>
+<td> Set effective UID of the process to the UID of whatever
+executes this process
+</td></tr>
+
+<tr><td class="historical-nowrap">02000</td>
+<td> Set effective GID of the process to the GID of whatever
+executes this process
+</td></tr>
+
+<tr><td class="historical-nowrap">01000</td>
+<td> The file is a directory.
+<br>Only the owner of the file or directory (or root) can delete files
+in this directory.
+</td></tr>
+
+<tr><td class="historical-nowrap">????</td>
+<td> The file is a shared-text program.
+<br>The program is not removed from memory after it has been executed
+and therefore need not be reloaded for repeat use.
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> Not all file-systems need to support all the
+options. Unsupported access rights are then ignored. Execution rights
+for a directory mean that one may search in this directory for a name
+or name component.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchmod.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a>&nbsp;&nbsp;&nbsp;:</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EFILNF">EFILNF</a> :</td>
+<td> File not found
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EPTHNF">EPTHNF</a> :</td>
+<td> Path to file not found
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a> :</td>
+<td> The EUID of the called process differs from the UID of the file
+owner and is also not that of the kernel (0)
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchmod.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.90
+exists.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchmod.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchmod.ui -->
+<a href="/subsystems/gemdos/file-functions/fchmod/bindings-for-fchmod/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fattrib/">Fattrib</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/">XFS-concept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchmod.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)   ; Offset 6
+pea       name         ; Offset 2
+move.w    #306,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #8,sp        ; correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

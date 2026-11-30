@@ -1,0 +1,148 @@
+<!--
+{
+  "title": "form_wkeybd",
+  "path": "gem/aes/form_/form_wkeybd.ui",
+  "id": "form_wkeybd",
+  "subsystem": "AES",
+  "description": "Process keyboard input into a form in a window.",
+  "prototype": "int16_t form_wkeybd ( OBJECT *fo_ktree, int16_t fo_kobject,\nint16_t fo_kobnext, int16_t fo_kchar, int16_t *fo_knxtobject, int16_t\n*fo_knxtchar, int16_t whandle );",
+  "operation": "Process keyboard input into a form\nin a window.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/form-library/form-wkeybd/bindings-for-form-wkeybd/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_wkeybd.ui -->
+»Form window keyboard« - Process keyboard input into a form
+in a window.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_wkeybd.ui -->
+64
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_wkeybd.ui -->
+The call form_wkeybd processes keyboard input into a form in a
+window. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_ktree</td>
+<td> Address of the object tree
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_kobject</td>
+<td> Index of the editable object
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_kobnext</td>
+<td> Unused, should be 0
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_kchar</td>
+<td> Pressed key's <a href="/conventions/keyboard-scancodes/">scancode</a> and ASCII value (as from <a href="/subsystems/aes/event-library/evnt-keybd/">evnt_keybd</a> or
+<a href="/subsystems/aes/event-library/evnt-multi/">evnt_multi</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_knxtobject</td>
+<td> Editable object for next call
+</td></tr>
+
+<tr><td class="historical-nowrap">fo_knxtchar</td>
+<td> 0 = Pressed key was a cursor key, [Tab] or [Return],
+processed and handled by the call
+<br>&gt;0 = Character passed to obj_edit without processing
+</td></tr>
+
+<tr><td class="historical-nowrap">whandle</td>
+<td> Window ID
+
+</td></tr>
+</tbody></table></div>
+
+<br>User input may change the editable object (cursor or [Tab]
+keys), or select the default object (Return).
+<br>&nbsp;
+<br><b>Note about <a href="/os-variants/magic/">MagiC</a>, XaAES:</b> If the value 0x8765 is
+specified as the object index, then keys will be processed that are
+pressed together with the [Alternate] key. If a matching object is
+found then the value 1 will be returned, the character deleted and the
+appertaining object index passed in <i>fo_knxtobject.</i>
+<br>&nbsp;
+<br>This function essentially corresponds to <a href="/subsystems/aes/form-library/form-keybd/">form_keybd</a> with the
+difference that here the rectangle list of a window is taken into
+account.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_wkeybd.ui -->
+The function returns 0 if an <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-flags/#EXIT">EXIT</a> object was selected, else a
+positive number if the dialog should continue to be processed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_wkeybd.ui -->
+As of <a href="/os-variants/magic/">MagiC</a> Version 5.10, XaAES.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_wkeybd.ui -->
+<a href="/subsystems/aes/form-library/">Form library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_wkeybd.ui -->
+<a href="/subsystems/aes/form-library/form-wkeybd/bindings-for-form-wkeybd/">Binding</a> &nbsp; <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> &nbsp; <a href="/subsystems/aes/object-library/objc-edit/">objc_edit</a> &nbsp; <a href="/subsystems/aes/form-library/form-button/">form_button</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/form_wkeybd.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/form-library/form-wkeybd/">form_wkeybd</a> (<a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *fo_ktree, int16_t fo_kobject,
+                     int16_t fo_kobnext, int16_t fo_kchar,
+                     int16_t *fo_knxtobject,
+                     int16_t *fo_knxtchar, int16_t whandle)
+{
+   int_in[0]  = fo_kobject;
+   int_in[1]  = fo_kchar;
+   int_in[2]  = fo_kobnext;
+   int_in[3]  = whandle;
+
+   addr_in[0] = fo_ktree;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (64);
+
+   *fo_knxtobject = int_out[1];
+   *fo_knxtchar   = int_out[2];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

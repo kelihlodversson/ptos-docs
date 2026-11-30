@@ -1,0 +1,99 @@
+<!--
+{
+  "title": "vq_page_name",
+  "path": "gem/vdi/escape/graphic/vq_page_name.ui",
+  "id": "vq_page_name",
+  "subsystem": "VDI",
+  "description": "Obtain name and size of a page format.",
+  "prototype": "int16_t vq_page_name ( int16_t handle, int16_t page_id, int8_t\n*page_name, int32_t *page_width, int32_t *page_height )",
+  "operation": "Obtain name and size of a page format.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_page_name.ui -->
+»Inquire page name« - Obtain name and size of a page format.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_page_name.ui -->
+5 (Escape 38)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_page_name.ui -->
+The call vq_page_name obtains the name and the physical size of
+a page format. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">page_id</td>
+<td> Paper format
+</td></tr>
+
+<tr><td class="historical-nowrap">page_name</td>
+<td> Pointer to the name, or NULL
+</td></tr>
+
+<tr><td class="historical-nowrap">page_width</td>
+<td> Page width in microns (1/1000 mm)
+</td></tr>
+
+<tr><td class="historical-nowrap">page_height</td>
+<td> Page height in microns (1/1000 mm)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The data for the paper size include also the
+non-printable margins.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_page_name.ui -->
+The function returns the current paper format. A value of -1
+means that the specified page format is not known to the driver; in
+that case no values will be returned in <i>page_width</i> or
+<i>page_height.</i>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_page_name.ui -->
+The function is only present if contrl[4] has a non-zero value.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_page_name.ui -->
+<a href="/subsystems/vdi/escape-functions/special-graphic-functions/">Special graphic functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/vq_page_name.ui -->
+<a href="/subsystems/vdi/escape-functions/special-graphic-functions/bindings-for-vq-page-name/">Binding</a> &nbsp; <a href="/subsystems/vdi/control-functions/v-opnwk/">v_opnwk</a> &nbsp; <a href="/subsystems/vdi/inquire-functions/vq-extnd/">vq_extnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

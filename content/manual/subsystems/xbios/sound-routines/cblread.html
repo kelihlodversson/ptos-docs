@@ -1,0 +1,105 @@
+<!--
+{
+  "title": "cblread",
+  "path": "xbios/startrac/cblread.ui",
+  "id": "cblread",
+  "subsystem": "XBIOS",
+  "description": "Read out the channel status bytes",
+  "prototype": "int32_t xbios ( 500, 44 );",
+  "operation": "Read out the channel status bytes",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/cblread/bindings-for-cblread/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#44"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cblread.ui -->
+»cblread« - Read out the channel status bytes
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cblread.ui -->
+500, 44
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cblread.ui -->
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cblread.ui -->
+Points to the start address where the 24 status bytes are
+stored:
+<br>&nbsp;
+<br>int8_t cbl0 : Channel status byte 0 : Bit 7 -&gt; Channel status
+bit 0
+<br>int8_t cbl0 : Channel status byte 0 : Bit 6 -&gt; Channel status
+bit 1
+<br>int8_t cbl0 : Channel status byte 0 : Bit 5 -&gt; Channel status
+bit 2
+<br>int8_t cbl0 : Channel status byte 0 : Bit 4 -&gt; Channel status
+bit 3
+<br>int8_t cbl0 : Channel status byte 0 : Bit 3 -&gt; Channel status
+bit 4
+<br>int8_t cbl0 : Channel status byte 0 : Bit 2 -&gt; Channel status
+bit 5
+<br>int8_t cbl0 : Channel status byte 0 : Bit 1 -&gt; Channel status
+bit 6
+<br>int8_t cbl0 : Channel status byte 0 : Bit 0 -&gt; Channel status
+bit 7
+<br>... int8_t cbl23 : Channel status byte 23
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cblread.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cblread.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cblread.ui -->
+<a href="/subsystems/xbios/sound-routines/cblread/bindings-for-cblread/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/cblread.ui -->
+<br>&nbsp;
+<pre>move.w    #44,-(sp)    ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

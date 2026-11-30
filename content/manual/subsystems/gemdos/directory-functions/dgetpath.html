@@ -1,0 +1,144 @@
+<!--
+{
+  "title": "Dgetpath",
+  "path": "gemdos/dir/dgetpath.ui",
+  "id": "Dgetpath",
+  "subsystem": "GEMDOS",
+  "description": "Obtain current path specification.",
+  "prototype": "int16_t Dgetpath ( int8_t *path, int16_t driveno );",
+  "operation": "Obtain current path specification.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/directory-functions/dgetpath/bindings-for-dgetpath/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 71,
+      "args": [
+        {
+          "width": "L",
+          "operand": "path"
+        },
+        {
+          "width": "W",
+          "operand": "driveno"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetpath.ui -->
+»Get path« - Obtain current path specification.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetpath.ui -->
+71
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetpath.ui -->
+The GEMDOS routine Dgetpath obtains the current directory on
+the drive <i>driveno</i>. The designation of the drives are coded in
+the parameter <i>driveno</i> as follows:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">driveno</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Current drive
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Drive A:
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> Drive B:
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> Drive C: (etc.)
+
+</td></tr>
+</tbody></table></div>
+
+<br>The path is stored in buffer <i>path</i> as a string. As the
+maximum path length is not restricted in GEMDOS, and can be obtained
+only with the existence of the function <a href="/subsystems/gemdos/directory-functions/dpathconf/">Dpathconf</a>, the receiving
+buffer should offer sufficient space (256 bytes ought to be enough).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetpath.ui -->
+The function can return the following results:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a></td>
+  <td>:</td>
+  <td>No eror has arisen</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/gemdos/gemdos-error-messages/#EDRIVE">EDRIVE</a></td>
+  <td>:</td>
+  <td>Invalid drive number</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetpath.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetpath.ui -->
+<a href="/subsystems/gemdos/directory-functions/">Directory functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetpath.ui -->
+<a href="/subsystems/gemdos/directory-functions/dgetpath/bindings-for-dgetpath/">Binding</a> &nbsp; <a href="/subsystems/gemdos/directory-functions/dsetpath/">Dsetpath</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetpath.ui -->
+<br>&nbsp;
+<pre>move.w    driveno,-(sp)  ; Offset 6
+pea       path           ; Offset 2
+move.w    #71,-(sp)      ; Offset 0
+trap      #1             ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #8,sp          ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dgetpath.ui -->
+Fehler%=Gemdos(&H47,L;path%,W:driveno%)
+<!-- END_TOS.HYP -->
+</template>

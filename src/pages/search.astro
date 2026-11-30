@@ -11,7 +11,7 @@ const topics = new Map(chapters.flatMap(chapter => [chapter, ...chapter.sections
 }])));
 const sections = manualArticles.flatMap(({ page, href }) => {
   if (page.function || topics.has(href)) return [];
-  const { chapter, section } = location(page.slug);
+  const { chapter, section } = location(href);
   return [{
     name: page.title, description: '', subsystem: chapter?.name ?? '', group: section?.name ?? chapter?.name ?? '', href,
   }];

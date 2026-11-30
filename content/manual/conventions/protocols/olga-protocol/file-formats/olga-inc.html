@@ -1,0 +1,116 @@
+<!--
+{
+  "title": "OLGA.INC",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA.INC",
+  "subsystem": "tos.hyp",
+  "description": "OLGA.INC",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<pre>/* OLGA Rev 1.2 (11/20/96)                       */
+/* Thomas_Much                                   */
+/* http://www.uni-karlsruhe.de/~Thomas.Much/OLGA */
+
+const
+
+        <a href="/conventions/protocols/olga-protocol/ole-init/">OLE_INIT</a>                 = 0x4950;
+        <a href="/conventions/protocols/olga-protocol/ole-exit/">OLE_EXIT</a>                 = 0x4951;
+        <a href="/conventions/protocols/olga-protocol/ole-new/">OLE_NEW</a>                  = 0x4952;
+
+        <a href="/conventions/protocols/olga-protocol/olga-init/">OLGA_INIT</a>                = 0x1236;
+        <a href="/conventions/protocols/olga-protocol/olga-update/">OLGA_UPDATE</a>              = $1238;
+        <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-activate/#OLGA_ACK">OLGA_ACK</a>                 = $1239;
+        <a href="/conventions/protocols/olga-protocol/olga-rename/">OLGA_RENAME</a>              = $123a;
+        <a href="/conventions/protocols/olga-protocol/olga-opendoc/">OLGA_OPENDOC</a>             = $123b;
+        <a href="/conventions/protocols/olga-protocol/olga-closedoc/">OLGA_CLOSEDOC</a>            = $123c;
+        <a href="/conventions/protocols/olga-protocol/olga-link/">OLGA_LINK</a>                = $123d;
+        <a href="/conventions/protocols/olga-protocol/olga-unlink/">OLGA_UNLINK</a>              = $123e;
+        <a href="/conventions/protocols/olga-protocol/olga-updated/">OLGA_UPDATED</a>             = $123f;
+        <a href="/conventions/protocols/olga-protocol/olga-renamelink/">OLGA_RENAMELINK</a>          = $1240;
+        <a href="/conventions/protocols/olga-protocol/olga-linkrenamed/">OLGA_LINKRENAMED</a>         = $1241;
+        <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-getobjects/">OLGA_GETOBJECTS</a>          = $1242;
+        <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-getobjects/#OLGA_OBJECTS">OLGA_OBJECTS</a>             = $1243;
+        <a href="/conventions/protocols/olga-protocol/olga-breaklink/">OLGA_BREAKLINK</a>           = $1244;
+        <a href="/conventions/protocols/olga-protocol/olga-linkbroken/">OLGA_LINKBROKEN</a>          = $1245;
+        <a href="/conventions/protocols/olga-protocol/olga-start/">OLGA_START</a>               = $1246;
+        <a href="/conventions/protocols/olga-protocol/olga-getinfo/">OLGA_GETINFO</a>             = $1247;
+        <a href="/conventions/protocols/olga-protocol/olga-info/">OLGA_INFO</a>                = $1248;
+        <a href="/conventions/protocols/olga-protocol/idle-test/#OLGA_IDLE">OLGA_IDLE</a>                = $1249;
+        <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-activate/">OLGA_ACTIVATE</a>            = $124a;
+        <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/">OLGA_EMBED</a>               = $124b;
+        <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embedded/">OLGA_EMBEDDED</a>            = $124c;
+        <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-unembed/">OLGA_UNEMBED</a>             = $124d;
+        <a href="/conventions/protocols/olga-protocol/configuration-inquiry/#OLGA_GETSETTINGS">OLGA_GETSETTINGS</a>         = $124e;
+        <a href="/conventions/protocols/olga-protocol/configuration-inquiry/#OLGA_SETTINGS">OLGA_SETTINGS</a>            = $124f;
+        <a href="/conventions/protocols/olga-protocol/olga-requestnotification/">OLGA_REQUESTNOTIFICATION</a> = $1250;
+        <a href="/conventions/protocols/olga-protocol/olga-releasenotification/">OLGA_RELEASENOTIFICATION</a> = $1251;
+        <a href="/conventions/protocols/olga-protocol/olga-notify/">OLGA_NOTIFY</a>              = $1252;
+        <a href="/conventions/protocols/olga-protocol/olga-notify/#OLGA_NOTIFIED">OLGA_NOTIFIED</a>            = $1253;
+        <a href="/conventions/protocols/olga-protocol/olga-serverterminated/">OLGA_SERVERTERMINATED</a>    = $1254;
+        <a href="/conventions/protocols/olga-protocol/olga-clientterminated/">OLGA_CLIENTTERMINATED</a>    = $1255;
+        <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-inplaceupdate/">OLGA_INPLACEUPDATE</a>       = $1256;
+
+        <a href="/conventions/protocols/olga-protocol/ol-server/">OL_SERVER</a>                = $0001;
+        <a href="/conventions/protocols/olga-protocol/ol-client/">OL_CLIENT</a>                = $0002;
+        <a href="/conventions/protocols/olga-protocol/ol-peer/">OL_PEER</a>                  = <a href="/conventions/protocols/olga-protocol/ol-server/">OL_SERVER</a> or <a href="/conventions/protocols/olga-protocol/ol-client/">OL_CLIENT</a>;
+        <a href="/conventions/protocols/olga-protocol/ol-idle/">OL_IDLE</a>                  = $0800;
+        <a href="/conventions/protocols/olga-protocol/ol-pipes/">OL_PIPES</a>                 = $1000;
+        <a href="/conventions/protocols/olga-protocol/ol-start/">OL_START</a>                 = $2000;
+        <a href="/conventions/protocols/olga-protocol/ol-manager/">OL_MANAGER</a>               = $4000;
+        <a href="/conventions/protocols/olga-protocol/ol-oep/">OL_OEP</a>                   = $0001;
+
+        <a href="/conventions/protocols/olga-protocol/olga-start/ols-type/">OLS_TYPE</a>                 =     1;
+        <a href="/conventions/protocols/olga-protocol/olga-start/ols-extension/">OLS_EXTENSION</a>            =     2;
+        <a href="/conventions/protocols/olga-protocol/olga-start/ols-name/">OLS_NAME</a>                 =     3;
+
+
+type
+
+        GRECTPtr = ^<a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a>;
+        <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a>    = record
+                X,Y,W,H,
+                X1,Y1,X2,Y2: integer
+        end;
+
+        POLGAInfHeader = ^TOLGAInfHeader;
+        TOLGAInfHeader = record
+                Magic  : array [0..3] of char;
+                Version,
+                Skip   : word
+        end;
+
+        POLGABlockHeader = ^TOLGABlockHeader;
+        TOLGABlockHeader = record
+                ID    : array [0..3] of char;
+                Length: longint
+        end;
+
+        POLGAObjectInfo = ^TOLGAObjectInfo;
+        TOLGAObjectInfo = record
+                Filename   : PChar;
+                <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/#ClientGEMPB">ClientGEMPB</a>: AESPBPtr;
+                <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/#ClientData">ClientData</a>,
+                <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embedded/#ServerData">ServerData</a> : longint;
+                <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/id4-client/#CBLock">CBLock</a>,
+                CBCount    : integer;
+                <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/">CBDraw</a>     : procedure(d1,d2: pointer; d3,d4,d5: longint;
+                                       objectinfo: POLGAObjectInfo;
+                                       <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#outScreen">outScreen</a>,
+                                       <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#outHandle">outHandle</a>,
+                                       <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#outDevID">outDevID</a>: integer;
+                                       <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Size">Size</a>,
+                                       <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Clip">Clip</a>: GRECTPtr);
+                <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbunembed/">CBUnembed</a>  : procedure(d1,d2: pointer; d3,d4,d5: longint;
+                                       objectinfo: POLGAObjectInfo);
+        end;
+</pre>
+<p>See also: <a href="/conventions/protocols/olga-protocol/">OLGA protocol</a> &nbsp; <a href="/conventions/protocols/olga-protocol/file-formats/olga-h/">OLGA.H</a> &nbsp; <a href="/conventions/protocols/olga-protocol/file-formats/olga-inf/">OLGA.INF</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

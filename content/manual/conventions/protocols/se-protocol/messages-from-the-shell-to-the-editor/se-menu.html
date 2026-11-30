@@ -1,0 +1,65 @@
+<!--
+{
+  "title": "SE_MENU",
+  "path": "protokol/seproto/seproto_en.ui",
+  "id": "SE_MENU",
+  "subsystem": "tos.hyp",
+  "description": "SE_MENU",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/seproto/seproto_en.ui -->
+<p>The shell tells the editor what it should enter for individual
+programs in its menu. This way the editor can use the same texts as
+the shell for those menu entries that trigger an action in the shell.
+</p>
+<br>
+<p><u>Make-up of the message:</u>
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Word 3+4:</td>
+<td> A pointer to an info structure, which is built up as follows:
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<a id="SEMENUINFO"></a>
+<pre>  typedef struct
+  {
+    char *compStr;      /* Text for the menu entry "Compiler"       */
+    char *makeStr;      /* Text for the menu entry "Makefile"       */
+    char *makeAllStr;   /* Text for the menu entry "Make all"       */
+    char *linkStr;      /* Text for the menu entry "Linker"         */
+    char *execStr;      /* Text for the menu entry "Execute"        */
+    char *makeExecStr;  /* Text for the menu entry "Make &amp; Execute" */
+    char *progName;     /* Name of the shell (from version 1.04 on) */
+    char *shellCtrlStr; /* Text for the menu entry "Shell Control"  */
+                        /* (from version 1.05 on)                   */
+  } SEMENUINFO;
+</pre>
+<br>
+<p><u>Reply:</u>
+</p>
+<p>The editor confirms the message with <a href="/conventions/protocols/se-protocol/messages-from-the-editor-to-the-shell/es-ack/">ES_ACK</a>.
+</p>
+<br>
+<p><b>Note:</b> The texts are all optional and can also be NULL if
+the shell has no corresponding menu entry. This does not mean,
+however, that the shell does not offer this functionality. Therefore
+the editor should insert defaults for all texts if necessary.
+</p>
+<p>This message exists only from protocol Version 1.02 onwards. But
+a test if the corresponding bit in <a href="/conventions/protocols/se-protocol/messages-from-the-editor-to-the-shell/es-init/">ES_INIT</a> or <a href="/conventions/protocols/se-protocol/messages-from-the-editor-to-the-shell/es-ok/">ES_OK</a> is set is
+sufficient.
+</p>
+<p>When accessing <i>progName</i> and <i>shellCtrlStr</i> one has
+to ensure that the communications partner also supports these already
+(test the protocol version)!
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,101 @@
+<!--
+{
+  "title": "OLGA_UPDATED",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA_UPDATED",
+  "subsystem": "tos.hyp",
+  "description": "Server has altered a file.",
+  "prototype": "",
+  "operation": "Server has altered a file.",
+  "function": false,
+  "relatedOrder": 13
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »OLGA_UPDATED« - Server has altered a file.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Number:</td>
+<td> 0x123f
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> This message is received by the <a href="/conventions/protocols/olga-protocol/olga-client/">Client</a> from the Manager when
+the <a href="/conventions/protocols/olga-protocol/olga-server/">Server</a> has altered a file to which a link is set.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>Word 0</td>
+  <td>Message number (0x123f)</td>
+</tr>
+<tr>
+  <td>Word 1</td>
+  <td>AES ID of the program</td>
+</tr>
+<tr>
+  <td>Word 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 3+4</td>
+  <td>Pointer to filename, including the absolute</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>path of the file which has been changed</td>
+</tr>
+<tr>
+  <td>Word 5</td>
+  <td>0, or an index number, if an <a href="/conventions/protocols/olga-protocol/olga-info-file-format/">Info file</a></td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>can be obtained</td>
+</tr>
+<tr>
+  <td>Word 6</td>
+  <td>AES identifier of the Server</td>
+</tr>
+<tr>
+  <td>Word 7</td>
+  <td>Group ID of the document</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> When the <a href="/conventions/protocols/olga-protocol/olga-client/">Client</a> receives this message, it
+therefore should display the associated document anew. Incidentally,
+the pointer remains valid as long as the link exists.
+<br>&nbsp;
+<br>The identifier of the Server (WORD 6) is guaranteed to be set if
+WORD 5 has a non-zero value. To this ID (i.e. <i>directly</i> to the
+Server) one can then send an <a href="/conventions/protocols/olga-protocol/olga-getinfo/">OLGA_GETINFO</a> message.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/conventions/protocols/olga-protocol/olga-client/">OLGA-Client</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/conventions/protocols/olga-protocol/olga-closedoc/">OLGA_CLOSEDOC</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-getinfo/">OLGA_GETINFO</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-link/">OLGA_LINK</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-linkbroken/">OLGA_LINKBROKEN</a> &nbsp;
+<a href="/conventions/protocols/olga-protocol/olga-linkrenamed/">OLGA_LINKRENAMED</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-opendoc/">OLGA_OPENDOC</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-renamelink/">OLGA_RENAMELINK</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-start/">OLGA_START</a> &nbsp;
+<a href="/conventions/protocols/olga-protocol/olga-unlink/">OLGA_UNLINK</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

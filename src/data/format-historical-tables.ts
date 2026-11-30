@@ -1,7 +1,6 @@
 import { defaultTreeAdapter as tree, html, parseFragment, serialize } from 'parse5';
 import type { DefaultTreeAdapterTypes } from 'parse5';
-import { manualHtml } from './manual-routes.ts';
-import type { Edition } from './historical.ts';
+import type { Edition } from './manual-articles.ts';
 import { elements as direct, takeTrailingAnchors } from './historical-table.ts';
 
 type Tree = DefaultTreeAdapterTypes.DefaultTreeAdapterMap;
@@ -392,9 +391,8 @@ function normalizeTable(table: Element, german: boolean) {
 
 // Format excerpts from the local manual files without changing their markup on disk.
 export function formatHistoricalTables(html: string | null | undefined, language: Edition = 'en') {
-  const linked = manualHtml(html);
-  if (!linked?.includes('<table')) return linked;
-  const fragment = parseFragment(linked);
+  if (!html?.includes('<table')) return html;
+  const fragment = parseFragment(html);
   const tables = [...descendants(fragment)].filter((node): node is Element => tree.isElementNode(node) && node.tagName === 'table');
   for (const table of tables.reverse()) normalizeTable(table, language === 'de');
   return serialize(fragment);

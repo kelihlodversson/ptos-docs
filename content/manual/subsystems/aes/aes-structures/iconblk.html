@@ -1,0 +1,86 @@
+<!--
+{
+  "title": "ICONBLK",
+  "path": "gem/aes/structures/iconblk.ui",
+  "id": "ICONBLK",
+  "subsystem": "AES",
+  "description": "ICONBLK",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/iconblk.ui -->
+<pre>typedef struct
+{
+  uint16_t  *ib_pmask;    /* Pointer to the icon mask           */
+  uint16_t  *ib_pdata;    /* Pointer to the icon image          */
+  int8_t    *ib_ptext;    /* Pointer to the icon text           */
+  uint16_t  ib_char;      /* Character that is to appear in the
+                             icon, as well as the foreground
+                             and background colour of the Icon  */
+  uint16_t  ib_xchar;     /* X-coordinate of the character      */
+  uint16_t  ib_ychar;     /* Y-coordinate of the character      */
+  uint16_t  ib_xicon;     /* X-coordinate of the icon           */
+  uint16_t  ib_yicon;     /* Y-coordinate of the icon           */
+  uint16_t  ib_wicon;     /* Width of the icon                  */
+  uint16_t  ib_hicon;     /* Height of the icon                 */
+  int16_t   ib_xtext;     /* X-coordinate of the text           */
+  int16_t   ib_ytext;     /* Y-coordinate of the text           */
+  uint16_t  ib_wtext;     /* Width of the text                  */
+  uint16_t  ib_htext;     /* Height of the text                 */
+  uint16_t  ib_resvd;     /* Reserved                           */
+} ICONBLK;
+</pre>
+<p><b>Notes about individual components:</b>
+</p>
+<ul>
+<li><p> <i>ib_pmask:</i> Pointer to a field of 16-bit values in which
+the bit-image of the icon mask is stored. The icon mask determines at
+which positions the icon is to be drawn, and which pixels are to
+remain transparent. This effect is achieved by first ANDing the icon
+background with the bits of the mask and then ORing this with the icon
+data.
+<br>&nbsp;
+</p></li>
+<li><p> <b>ib_char:</b>
+<br>&nbsp;
+<br><br>
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Bits</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>15..12</td>
+  <td>Foreground colour of the icon</td>
+</tr>
+<tr>
+  <td>11..08</td>
+  <td>Background colour of the icon</td>
+</tr>
+<tr>
+  <td>&nbsp;7..&nbsp;0</td>
+  <td>Character that is to appear in icon</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p></p></li>
+<li><p> <i>ib_resvd:</i> Unused, though it is recorded by most RCS
+(<b>R</b>esource <b>C</b>onstruction <b>S</b>et) programs when
+writing to the resource file.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>For a colour icon under PC-GEM the following applies: In a
+colour icon, <i>ib_pdata</i> and <i>ib_pmask</i> point to <a href="/subsystems/vdi/vdi-structures/mfdb/">MFDB</a>
+objects. Otherwise, they point to the lines of the bitmap.
+</p>
+<p>See also: <a href="/subsystems/aes/aes-structures/ciconblk/">CICONBLK</a> &nbsp; <a href="/subsystems/aes/aes-structures/object/">OBJECT</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

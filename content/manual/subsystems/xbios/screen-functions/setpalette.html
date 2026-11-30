@@ -1,0 +1,98 @@
+<!--
+{
+  "title": "Setpalette",
+  "path": "xbios/bildscrm/setpalet.ui",
+  "id": "Setpalette",
+  "subsystem": "XBIOS",
+  "description": "Selects 16 colours.",
+  "prototype": "void Setpalette( void *pallptr );",
+  "operation": "Selects 16 colours.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/screen-functions/setpalette/bindings-for-setpalette/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 6,
+      "args": [
+        {
+          "width": "L",
+          "operand": "pallptr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setpalet.ui -->
+»set palette« - Selects 16 colours.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setpalet.ui -->
+6
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setpalet.ui -->
+The XBIOS routine Setpalette permits the passing of a new
+colour palette to the video hardware.
+<br>&nbsp;
+<br>The parameter <i>pallptr</i> points to a table of sixteen
+16-bit words that contain the new palette. The lowest 12-bits are used
+here for the RGB values. <i>pallptr</i> must point to an even
+address.
+<br>&nbsp;
+<br>As the function's data are not processed immediately, one has to
+ensure that the pointer <i>pallptr</i> still points to something
+sensible in the next vertical blank.
+<br>&nbsp;
+<br><b>Note:</b> It is better to make use of the corresponding
+functions of the <a href="/subsystems/vdi/">VDI</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setpalet.ui -->
+The function does not return a value.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setpalet.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setpalet.ui -->
+<a href="/subsystems/xbios/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setpalet.ui -->
+<a href="/subsystems/xbios/screen-functions/setpalette/bindings-for-setpalette/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/setpalet.ui -->
+<br>&nbsp;
+<pre>pea       pallptr      ; Offset 2
+move.w    #6,-(sp)     ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

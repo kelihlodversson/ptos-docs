@@ -1,0 +1,58 @@
+<!--
+{
+  "title": "The make-up of an XFS",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "The_20make-up_20of_20an_20XFS",
+  "subsystem": "tos.hyp",
+  "description": "The make-up of an XFS",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<a id="MagiC_2C_20Make-up_20of_20an_20XFS_20in"></a>
+<p>Since the implementation of an <a href="/os-variants/magic/magic-s-xfs-concept/">XFS</a> can only be performed in
+Assembler, its description is given in Assembler syntax:
+</p>
+<pre><a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-name/">xfs_name</a>:       DS.B      8    /* Name of the filesystem              */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-next/">xfs_next</a>:       DS.L      1    /* Next driver                         */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-flags/">xfs_flags</a>:      DS.L      1    /* Flags, analogous to MiNT            */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-init/">xfs_init</a>:       DS.L      1    /* <a href="/subsystems/line-a/initialization/">Initialization</a>                      */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-sync/">xfs_sync</a>:       DS.L      1    /* Synchronization of the filesystem   */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-pterm/">xfs_pterm</a>:      DS.L      1    /* Notifies a program termination      */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-garbcoll/">xfs_garbcoll</a>:   DS.L      1    /* Garbage collection, or NULL         */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-freedd/">xfs_freeDD</a>:     DS.L      1    /* Releases DD                         */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-drv-open/">xfs_drv_open</a>:   DS.L      1    /* Tests/initializes DMD (<a href="/subsystems/bios/mediach/">Mediach</a>)     */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-drv-close/">xfs_drv_close</a>:  DS.L      1    /* Forces a disk media change          */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-path2dd/">xfs_path2DD</a>:    DS.L      1    /* Returns a DD to a pathname          */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-sfirst/">xfs_sfirst</a>:     DS.L      1    /* Searches for first matching file    */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-snext/">xfs_snext</a>:      DS.L      1    /* Searches for next matching file     */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-fopen/">xfs_fopen</a>:      DS.L      1    /* Opens or creates a file             */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-fdelete/">xfs_fdelete</a>:    DS.L      1    /* Deletes a file                      */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-link/">xfs_link</a>:       DS.L      1    /* Required for <a href="/subsystems/gemdos/file-functions/frename/">Frename</a> and <a href="/subsystems/gemdos/file-functions/flink/">Flink</a>      */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-xattr/">xfs_xattr</a>:      DS.L      1    /* Required for <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a>                 */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-attrib/">xfs_attrib</a>:     DS.L      1    /* Required for <a href="/subsystems/gemdos/file-functions/fattrib/">Fattrib</a>                */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-chown/">xfs_chown</a>:      DS.L      1    /* Required for <a href="/subsystems/gemdos/file-functions/fchown/">Fchown</a>                 */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-chmod/">xfs_chmod</a>:      DS.L      1    /* Required for <a href="/subsystems/gemdos/file-functions/fchmod/">Fchmod</a>                 */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-dcreate/">xfs_dcreate</a>:    DS.L      1    /* Creates a directory                 */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-ddelete/">xfs_ddelete</a>:    DS.L      1    /* Deletes a directory                 */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-dd2name/">xfs_DD2name</a>:    DS.L      1    /* Returns the absolute pathname       */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-dopendir/">xfs_dopendir</a>:   DS.L      1    /* Opens a directory                   */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-dreaddir/">xfs_dreaddir</a>:   DS.L      1    /* Reads the next directory entry      */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-drewinddir/">xfs_drewinddir</a>: DS.L      1    /* Sets the dirhandle to 1st entry     */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-dclosedir/">xfs_dclosedir</a>:  DS.L      1    /* Closes the dirhandle                */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-dpathconf/">xfs_dpathconf</a>:  DS.L      1    /* Obtains various limits              */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-dfree/">xfs_dfree</a>:      DS.L      1    /* Obtains number of free blocks etc.  */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-wlabel/">xfs_wlabel</a>:     DS.L      1    /* Writes the disk name                */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-rlabel/">xfs_rlabel</a>:     DS.L      1    /* Reads the disk name                 */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-symlink/">xfs_symlink</a>:    DS.L      1    /* Creates a symbolic link             */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-readlink/">xfs_readlink</a>:   DS.L      1    /* Reads a symbolic link               */
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-dcntl/">xfs_dcntl</a>:      DS.L      1    /* Required for <a href="/subsystems/gemdos/directory-functions/dcntl/">Dcntl</a>                  */
+</pre>
+<p>See also: <a href="/os-variants/magic/magic-s-dfs-concept/the-make-up-of-a-dfs/">Make-up of a DFS</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/">MagiC's XFS-concept</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

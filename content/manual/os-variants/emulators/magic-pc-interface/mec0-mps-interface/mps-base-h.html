@@ -1,0 +1,80 @@
+<!--
+{
+  "title": "mps_base.h",
+  "path": "magic/MagiC_PC/magicpc_en.ui",
+  "id": "mps_base.h",
+  "subsystem": "tos.hyp",
+  "description": "mps_base.h",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_PC/magicpc_en.ui -->
+<pre>// <a href="/subsystems/bios/vt-52-terminal/tab/">Tab</a> size: 3
+
+// Last change:  15.08.96
+// Author:   FS
+
+// ------------------------------------------------------------------------
+//
+// The <a href="/os-variants/magic/">MagiC</a> PC programmer's interface
+//
+// mps_base.h: Basic include     !! ADOPT UNALTERED !!
+//                               =====================
+
+#ifdef __cplusplus
+   extern "C" {
+#endif
+
+/* ========================================================================
+   The DLL functions freely definable by the user have the form:
+   void mps_function(MPS_motregs *r),
+   where r represents a pointer to the 16 Motorola registers, so:
+*/
+   typedef struct {              // MPS_motregs = The Motorola registers
+     long d0,d1,d2,d3,d4,d5,d6,d7;
+     long a0,a1,a2,a3,a4,a5,a6,a7;
+     } MPS_motregs;
+                                 // MPS_fuptr = Pointer to a MPS_function:
+   typedef void (*MPS_fuptr)(MPS_motregs *);
+
+
+/* ======================================================================
+   The DLL basic function mps_info is passed the following info block
+   MPS_infostr:
+*/
+   typedef struct {
+     DWORD sizeof_str;           // <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Size">Size</a> of MPS_infostr
+     DWORD magic_version;        // e.g. 0x010001
+     DWORD magic_date;           // e.g. 19960815  (ascending)
+     BYTE  is_demo;              // Is it a demo-version?
+     BYTE  uu1, uu2, uu3;        // Still unused, 0
+
+     BYTE *(*intel_adr)(DWORD motadr); // Convert address Motorola -&gt; Intel
+     BYTE *(*intel_ptr)(DWORD motptr); // Convert pointer Motorola -&gt; Intel
+
+     WORD (*swap_word)(WORD w);           // Swap one WORD
+     DWORD (*swap_long)(DWORD dw);        // Swap one LONGword
+     } <a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/#MPS_magicinfo">MPS_magicinfo</a>;
+
+// =============== 3 basic functions to be exported: ==================
+//
+   int mps_get_type();                                             // @101
+   int mps_get_functionlist(DWORD *mps_dll_id,
+                            MPS_fuptr **p_functionslist);          // @102
+   void mps_magicinfo(<a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/#MPS_magicinfo">MPS_magicinfo</a> *is);                          // @103
+//
+// See also <a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/mps-base-cpp/">mps_base.cpp</a>, <a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/mps-base-def/">mps_base.def</a>
+
+
+#ifdef __cplusplus
+   }
+#endif
+</pre>
+<p>See also: <a href="/os-variants/emulators/magic-pc-interface/">MagiC PC interface</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

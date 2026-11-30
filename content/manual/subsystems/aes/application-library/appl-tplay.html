@@ -1,0 +1,104 @@
+<!--
+{
+  "title": "appl_tplay",
+  "path": "gem/aes/appl_/appl_tplay.ui",
+  "id": "appl_tplay",
+  "subsystem": "AES",
+  "description": "Play back AES events.",
+  "prototype": "int16_t appl_tplay ( APPLRECORD *ap_tpmem, int16_t ap_tpnum,\nint16_t ap_tpscale );",
+  "operation": "Play back AES events.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/application-library/appl-tplay/bindings-for-appl-tplay/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_tplay.ui -->
+»Application play« - Play back AES events.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_tplay.ui -->
+14
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_tplay.ui -->
+The call appl_tplay offers the possibility to play back user
+actions recorded with <a href="/subsystems/aes/application-library/appl-trecord/">appl_trecord</a>. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_tpmem</td>
+<td> Address of the buffer that contains the events to be replayed
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_tpnum</td>
+<td> Number of events to be executed
+</td></tr>
+
+<tr><td class="historical-nowrap">ap_tpscale</td>
+<td> Speed factor for how fast AES will <i>try</i> to replay the
+events (0..10000); a value of 100 = normal speed
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_tplay.ui -->
+The function always returns the value 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_tplay.ui -->
+All AES versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_tplay.ui -->
+<a href="/subsystems/aes/application-library/">Application library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_tplay.ui -->
+<a href="/subsystems/aes/application-library/appl-tplay/bindings-for-appl-tplay/">Binding</a> &nbsp; <a href="/subsystems/aes/application-library/appl-trecord/">appl_trecord</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_tplay.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/application-library/appl-tplay/">appl_tplay</a> (<a href="/subsystems/aes/aes-structures/applrecord/">APPLRECORD</a> *ap_tpmem, int16_t ap_tpnum,
+                    int16_t ap_tpscale)
+{
+   int_in[0]  = ap_tpnum;
+   int_in[1]  = ap_tpscale;
+   addr_in[0] = ap_tpmem;
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(14) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

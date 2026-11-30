@@ -1,0 +1,105 @@
+<!--
+{
+  "title": "fast_read_config_longword",
+  "path": "xbios/pci_bios/fast_read_config_longword.ui",
+  "id": "fast_read_config_longword",
+  "subsystem": "XBIOS",
+  "description": "»Read configuration longword fast«",
+  "prototype": "int32_t fast_read_config_longword (int32_t handle, uint8_t\nreg);",
+  "operation": "»Read configuration longword fast«",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/pci-bios/fast-read-config-longword/bindings-for-fast-read-config-longword/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 307,
+      "args": [
+        {
+          "width": "L",
+          "operand": "handle"
+        },
+        {
+          "width": "W",
+          "operand": "reg"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_longword.ui -->
+»Read configuration longword fast«
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_longword.ui -->
+307
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_longword.ui -->
+This function reads data from the PCI configuration space of a
+given card. It does only minimal error checking and is meant to be
+used only when access to configuration space is needed in interrupt
+handlers.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">handle</td>
+<td> Device handle
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">reg</td>
+<td> Register number (0,4,8,... for longword access)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_longword.ui -->
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_longword.ui -->
+PCI-BIOS
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_longword.ui -->
+<a href="/subsystems/xbios/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_longword.ui -->
+<a href="/subsystems/xbios/pci-bios/fast-read-config-longword/bindings-for-fast-read-config-longword/">Binding</a> &nbsp; <a href="/subsystems/xbios/pci-bios/read-config-byte/">read_config_byte</a> &nbsp; <a href="/subsystems/xbios/pci-bios/fast-read-config-byte/">fast_read_config_byte</a> &nbsp;
+<a href="/subsystems/xbios/pci-bios/read-config-word/">read_config_word</a> &nbsp; <a href="/subsystems/xbios/pci-bios/fast-read-config-word/">fast_read_config_word</a> &nbsp; <a href="/subsystems/xbios/pci-bios/read-config-longword/">read_config_longword</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fast_read_config_longword.ui -->
+<br>&nbsp;
+<pre>move.w    reg,-(sp)     ; Offset 6
+move.l    handle,-(sp)  ; Offset 2
+move.w    #307,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #8,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

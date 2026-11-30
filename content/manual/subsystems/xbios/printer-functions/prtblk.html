@@ -1,0 +1,99 @@
+<!--
+{
+  "title": "Prtblk",
+  "path": "xbios/drucker/prtblk.ui",
+  "id": "Prtblk",
+  "subsystem": "XBIOS",
+  "description": "Hardcopy print-out",
+  "prototype": "int16_t Prtblk( PBDEF *par );",
+  "operation": "Hardcopy print-out",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/printer-functions/prtblk/bindings-for-prtblk/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 36,
+      "args": [
+        {
+          "width": "L",
+          "operand": "par"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+»Print screen dump« - Hardcopy print-out
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+36
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+The XBIOS routine Prtblk prints out a given segment of the
+memory. The pointer <i>par</i> serves to describe the structure of
+the screen build-up.
+<br>&nbsp;
+<br>The print process can be terminated with the key combination
+Alternate/Help.
+<br>&nbsp;
+<br><b>Note:</b> Before calling this function the system variable
+<a href="/subsystems/bios/the-system-variables/#prt_cnt">prt_cnt</a> should be set to 1 to make anything at all happen. After
+return of the function the variable should be set back to -1.
+<br>&nbsp;
+<br><b>Warning:</b> As of <a href="/os-variants/magic/">MagiC</a> 3, this function is only present as
+a dummy routine; possibly the desired functionality may be restored by
+an external program.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+The function returns 0 if the printout was successful,
+otherwise a non-zero value.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+<a href="/subsystems/xbios/printer-functions/">Printer functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+<a href="/subsystems/xbios/printer-functions/prtblk/bindings-for-prtblk/">Binding</a> &nbsp; <a href="/os-variants/magic/additional-programs-for-magic/#HARDCOPY">HARDCOPY</a> &nbsp; <a href="/os-variants/magic/">MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/drucker/prtblk.ui -->
+<br>&nbsp;
+<pre>pea       par          ; Offset 2
+move.w    #36,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,44 @@
+<!--
+{
+  "title": "Positioning of vector text",
+  "path": "gem/vdi/vdi_en.u",
+  "id": "Positioning_20of_20vector_20text",
+  "subsystem": "VDI",
+  "description": "Positioning of vector text",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<p>When outputting vector fonts the VDI works internally with
+resolution steps of 1/65536 of a pixel, to ensure precise character
+positioning irrespective of the output device used and its actual
+resolution.
+</p>
+<p>To output the bitmaps for individual characters, these
+fixed-point values are converted to pixels by adding 32768 and then
+dividing by 65536.
+</p>
+<ul>
+<li><p> When track kerning is switched on, an offset that is obtained
+from <a href="/subsystems/vdi/inquire-functions/vqt-trackkern/">vqt_trackkern</a> is added to each character position.
+<br>&nbsp;
+</p></li>
+<li><p> When pair kerning is switched on, an offset that is returned by
+<a href="/subsystems/vdi/inquire-functions/vqt-pairkern/">vqt_pairkern</a> is added to each character position.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>Warning:</b> Pair/track kerning and the positioning in
+1/65536 of a pixel will only be applied if <a href="/subsystems/vdi/output-functions/v-ftext/">v_ftext</a> is called! With
+<a href="/subsystems/vdi/output-functions/v-gtext/">v_gtext</a>, vector fonts behave mostly like bitmap fonts and neither
+kerning nor exact positio- ning are used.
+</p>
+<p>See also: <a href="/subsystems/vdi/vdi-fundamentals/details-about-vector-fonts/kerning/#Pair_20kerning">Pair kerning</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/details-about-vector-fonts/kerning/#Track_20kerning">Track kerning</a> &nbsp; <a href="/subsystems/vdi/vdi-structures/fix31/">fix31 format</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

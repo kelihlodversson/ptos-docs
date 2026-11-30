@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "The background-DMA of MagiC",
+  "index": true,
+  "id": "The_20background-DMA_20of_20MagiC",
+  "sectionOrder": 13
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/magic_en.u -->
+<a id="Background-DMA_20in_20MagiC"></a>
+<p>As of <a href="/os-variants/magic/">MagiC</a> 3, the whole of the DOS, inclusive of access to DOS
+file systems, is reentrant and runs in the background. Thus it is
+possible to edit files on Drive A: without perceptibly slowing down
+the computer at floppy disk accesses. A prerequisite for this,
+however, are floppy and hard drive routines that work in the
+background.
+</p>
+<p>So that the hard disk driver does not need to make these
+functions available, the BIOS of MagiC contains all the required
+functions. Via the <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-magx/">MagX cookie</a> (component <i>hddrv_functions</i>) one
+obtains access to the following structure, which contains pointers to
+the important routines of the background-DMA:
+</p>
+<pre>typedef struct
+{
+    LONG dma_begin ( VOID);
+    LONG dma_end   ( VOID );
+    LONG dma_wait  ( d0 = LONG ticks_200hz );
+    LONG ncr_begin ( VOID );
+    LONG ncr_end   ( VOID );
+    LONG ncr_wait  ( d0 = LONG ticks_200hz );
+} <a href="/conventions/programming-guidelines/type-definitions/hdfuncs/">HDFUNCS</a>;
+</pre>
+<p><b>Note:</b> Directly before the structure (2 bytes before)
+lies a WORD that gives the length of the table in LONGs (in this case
+6). All of the 6 pointers lie in the system variables region and may
+be changed in case of need. The internal functions for the floppy
+drive also jump via the 6 pointers. <b>Important:</b> The
+<i>hddrv_functions</i> pointer in <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-magx/">MagX cookie</a> may not be altered!
+</p>
+<p>At boot-time the preemptive multitasking is switched off
+(actually the multitasking itself is switched off) but the routines
+also work before installation of the AES, whereby the wait routines
+then do a 'busy waiting' (as they do when switching off the preemptive
+multitasking), and the semaphore routines simply do nothing (apart
+from setting and clearing <a href="/subsystems/bios/the-system-variables/#flock">flock</a>).
+</p>
+<p>This hypertext contains <a href="/os-variants/magic/extract-from-magic-s-bios/">extracts from MagiC's BIOS</a> that should demonstrate how the
+whole thing works. A few words about this:
+</p>
+<ul>
+<li><p> The routines acsi_xxx are both for ACSI and FDC, i.e. dma_begin
+sets flock, dma_end clears it again
+<br>&nbsp;
+</p></li>
+<li><p> The routines ncr_xxx are for TT-SCSI
+<br>&nbsp;
+</p></li>
+<li><p> The functions xxx_begin reserve the relevant semaphores. The
+following applies for the return values:
+<br>&nbsp;
+<br><br>
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Value</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>-1</td>
+  <td><a href="/subsystems/gemdos/powerdos/#Semaphore">Semaphore</a> is already in possession</td>
+</tr>
+<tr>
+  <td>&nbsp;0</td>
+  <td>Ok</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Apart from d0, the routines do not alter any registers
+<br>&nbsp;
+<p></p></li>
+<li><p> The functions xxx_end release the semaphores again; here too no
+registers are altered
+<br>&nbsp;
+</p></li>
+<li><p> dma_wait waits for an interrupt of the ACSI-DMA (or FDC)
+controller; ncr_wait is for the SCSI bus of the Atari-TT. The
+following applies for the return values:
+<br>&nbsp;
+<br><br>
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Value</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>-2</td>
+  <td>Bus error (interrupt of TT-SCSI)</td>
+</tr>
+<tr>
+  <td>-1</td>
+  <td>Timeout</td>
+</tr>
+<tr>
+  <td>&nbsp;0</td>
+  <td>Ok</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p></p></li>
+</ul>
+
+<p>See also: <a href="/subsystems/bios/">About the BIOS</a> &nbsp; <a href="/subsystems/gemdos/">About the GEMDOS</a> &nbsp; <a href="/os-variants/magic/">MagiC</a>'s
+XFS-concept
+</p>
+<!-- END_TOS.HYP -->
+</template>

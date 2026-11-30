@@ -1,0 +1,80 @@
+<!--
+{
+  "title": "Getmpb",
+  "path": "bios/function/getmpb.u",
+  "id": "Getmpb",
+  "subsystem": "BIOS",
+  "description": "Get memory parameter block",
+  "prototype": "VOID Getmpb ( MPB *ptr );",
+  "operation": "Get memory parameter block",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/bios/getmpb/bindings-for-getmpb/",
+    "raw": {
+      "routine": "BIOS",
+      "opcode": 0,
+      "args": [
+        {
+          "width": "L",
+          "operand": "ptr"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+Get memory parameter block
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+0
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+The BIOS routine Getmpb serves for initialising the memory
+management and is called at bootup by <a href="/subsystems/gemdos/">GEMDOS</a> to create the original
+TPA. After this, Getmbp may <i>not</i> be used any more.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+This function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+<a href="/subsystems/bios/getmpb/bindings-for-getmpb/">Binding</a> &nbsp; <a href="/subsystems/bios/getbpb/">Getbpb</a> &nbsp; <a href="/subsystems/gemdos/program-launch-and-tpa/">Program launch and TPA</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+<br>&nbsp;
+<pre>pea       ptr          ; Offset 2
+move.w    #0,-(sp)     ; Offset 0
+trap      #13          ; Call <a href="/subsystems/bios/">BIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

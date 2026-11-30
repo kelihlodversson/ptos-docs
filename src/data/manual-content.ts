@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 
 const contentRoot = join(process.cwd(), 'content');
 const metadataBlock = /^<!--\n([\s\S]*?)\n-->\n/;
@@ -26,6 +26,8 @@ export function readDocument<T>(directory: string, slug: string) {
   return { metadata, facts, parts };
 }
 
-export function documentSlugs(directory: string) {
-  return readdirSync(join(contentRoot, directory)).filter(file => file.endsWith('.html')).map(file => file.slice(0, -5));
+export function documentSlugs(directory: string, { recursive = false } = {}) {
+  return readdirSync(join(contentRoot, directory), { recursive, encoding: 'utf8' })
+    .filter(file => file.endsWith('.html'))
+    .map(file => file.slice(0, -5).split(sep).join('/'));
 }

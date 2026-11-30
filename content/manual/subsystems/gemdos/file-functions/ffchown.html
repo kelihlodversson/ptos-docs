@@ -1,0 +1,102 @@
+<!--
+{
+  "title": "Ffchown",
+  "path": "gemdos/file/ffchown.ui",
+  "id": "Ffchown",
+  "subsystem": "GEMDOS",
+  "description": "Changes ownership of an open file to uid and gid respectively.",
+  "prototype": "int32_t Ffchown ( int16_t fd, int16_t uid, int16_t gid );",
+  "operation": "Changes ownership of an open file to uid and gid\nrespectively.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/ffchown/bindings-for-ffchown/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 257,
+      "args": [
+        {
+          "width": "W",
+          "operand": "fd"
+        },
+        {
+          "width": "W",
+          "operand": "uid"
+        },
+        {
+          "width": "W",
+          "operand": "gid"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchown.ui -->
+»Ffchown« - Changes ownership of an open file to uid and gid
+respectively.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchown.ui -->
+257 (0x0101)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchown.ui -->
+This function changes ownership of an open file to <i>uid</i>
+and <i>gid</i> respectively.
+<br>&nbsp;
+<br>A non-privileged process can only change the ownership of a file
+that is owned by this user to the effective group id of the process or
+one of its supplementary groups.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchown.ui -->
+Returns <a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a> on success or a negative GEMDOS error code
+otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchown.ui -->
+Available as of FreeMiNT version 1.15.2
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchown.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchown.ui -->
+<a href="/subsystems/gemdos/file-functions/ffchown/bindings-for-ffchown/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/ffchmod/">Ffchmod</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fchown/">Fchown</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/ffchown.ui -->
+<br>&nbsp;
+<pre>move.w    gid,-(sp)    ; Offset 6
+move.w    uid,-(sp)    ; Offset 4
+move.w    fd,-(sp)     ; Offset 2
+move.w    #257,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

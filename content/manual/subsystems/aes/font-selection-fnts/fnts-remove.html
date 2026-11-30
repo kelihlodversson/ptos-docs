@@ -1,0 +1,96 @@
+<!--
+{
+  "title": "fnts_remove",
+  "path": "gem/aes/fnts_/fnts_remove.ui",
+  "id": "fnts_remove",
+  "subsystem": "AES",
+  "description": "Remove user's fonts from the font list.",
+  "prototype": "void fnts_remove ( FNT_DIALOG *fnt_dialog );",
+  "operation": "Remove user's fonts from\nthe font list.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/font-selection-fnts/fnts-remove/bindings-for-fnts-remove/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_remove.ui -->
+»Font selector remove user fonts« - Remove user's fonts from
+the font list.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_remove.ui -->
+185 (sub-opcode 1)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_remove.ui -->
+The call fnts_remove removes the fonts registered with <a href="/subsystems/aes/font-selection-fnts/fnts-add/">fnts_add</a>
+from the font list. The following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>fnt_dialog</i></td>
+  <td>Pointer to management structure</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hint:</b> If a program's user fonts have been installed, then
+fnts_remove must be called before <a href="/subsystems/aes/font-selection-fnts/fnts-delete/">fnts_delete</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_remove.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_remove.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_remove.ui -->
+<a href="/subsystems/aes/font-selection-fnts/">Font selection</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_remove.ui -->
+<a href="/subsystems/aes/font-selection-fnts/fnts-remove/bindings-for-fnts-remove/">Binding</a> &nbsp; <a href="/subsystems/aes/font-selection-fnts/fnts-delete/">fnts_delete</a> &nbsp; <a href="/subsystems/aes/font-selection-fnts/fnts-add/">fnts_add</a> &nbsp; <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/">xFSL interface</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_remove.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/aes/font-selection-fnts/fnts-remove/">fnts_remove</a> ( <a href="/subsystems/aes/aes-structures/fnt-dialog/">FNT_DIALOG</a> *fnt_dialog )
+{
+   addr_in[0] = fnt_dialog;
+   int_in[0] = 1;
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (185);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

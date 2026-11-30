@@ -1,0 +1,39 @@
+<!--
+{
+  "title": "SCRMEMBLK",
+  "path": "xbios/structures/SCRMEMBLK.ui",
+  "id": "SCRMEMBLK",
+  "subsystem": "XBIOS",
+  "description": "SCRMEMBLK",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/SCRMEMBLK.ui -->
+<a id="BLK_ERR"></a>
+<a id="BLK_OK"></a>
+<a id="BLK_CLEARED"></a>
+<pre> #define BLK_ERR      0
+ #define BLK_OK       1
+ #define BLK_CLEARED  2
+
+typedef struct _scrblk
+{
+  int32_t size;              /* <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Size">Size</a> of strukture                  */
+  int32_t blk_status;        /* Status bits of blk                 */
+  int32_t blk_start;         /* Start adress                       */
+  int32_t blk_len;           /* Length of memblk                   */
+  int32_t blk_x;             /* X pos in total screen              */
+  int32_t blk_y;             /* Y pos in total screen              */
+  int32_t blk_w;             /* Width                              */
+  int32_t blk_h;             /* Height                             */
+  int32_t blk_wrap;          /* Width in bytes, from: 2000-01-13   */
+} SCRMEMBLK;
+</pre>
+<p>See also: <a href="/subsystems/xbios/screen-functions/setscreen-milan/">Setscreen, Milan</a> &nbsp; <a href="/subsystems/xbios/screen-functions/setscreen-ct60/">Setscreen, ct60</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

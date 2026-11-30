@@ -1,0 +1,173 @@
+<!--
+{
+  "title": "hardplay",
+  "path": "xbios/startrac/hardplay.ui",
+  "id": "hardplay",
+  "subsystem": "XBIOS",
+  "description": "HD-play ohne Interrupt",
+  "prototype": "int32_t xbios ( 500, 116, int32_t startadr, int32_t len,\nint32_t sectors, int32_t seek, int16_t handle, int16_t step, int16_t\nmode, int16_t midi );",
+  "operation": "HD-play ohne Interrupt",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/hardplay/bindings-for-hardplay/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#116"
+        },
+        {
+          "width": "L",
+          "operand": "startadr"
+        },
+        {
+          "width": "L",
+          "operand": "len"
+        },
+        {
+          "width": "L",
+          "operand": "sectors"
+        },
+        {
+          "width": "L",
+          "operand": "seek"
+        },
+        {
+          "width": "W",
+          "operand": "handle"
+        },
+        {
+          "width": "W",
+          "operand": "step"
+        },
+        {
+          "width": "W",
+          "operand": "mode"
+        },
+        {
+          "width": "W",
+          "operand": "midi"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardplay.ui -->
+»hardplay« - HD-play ohne Interrupt
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardplay.ui -->
+500, 116
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardplay.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">startadr</td>
+<td> Playback buffer start address
+</td></tr>
+
+<tr><td class="historical-nowrap">len</td>
+<td> Playback buffer length (plays backwards if negative)
+</td></tr>
+
+<tr><td class="historical-nowrap">sectors</td>
+<td> Number of sectors
+</td></tr>
+
+<tr><td class="historical-nowrap">seek</td>
+<td> File start position
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Handle of playback file
+</td></tr>
+
+<tr><td class="historical-nowrap">step</td>
+<td> Speed of playback (0..x)
+<br>0 = Normal
+<br>1 = Double
+<br>2 = Triple etc...
+</td></tr>
+
+<tr><td class="historical-nowrap">mode</td>
+<td> bit 0 -&gt; Loop
+<br>bit 1 -&gt; Crossplay
+<br>bit 2 -&gt; MIDI
+<br>bit 3 -&gt; Break
+</td></tr>
+
+<tr><td class="historical-nowrap">midi</td>
+<td> MIDI note, at which playback is to start, is only specified
+when <i>mode)</i> bit 2 is set!
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Warning:</b> Dropout due to too small FIFO!
+<br>No reverse playback at present!
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardplay.ui -->
+Address return values, -1 = Error
+<br>int32_t 0 Number of sectors played back
+<br>int32_t 4 Loops (1 = played once, 2 = twice etc.)
+<br>Each crossplay = two loops (for forwards &amp; backwards)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardplay.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardplay.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardplay.ui -->
+<a href="/subsystems/xbios/sound-routines/hardplay/bindings-for-hardplay/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/hardplay.ui -->
+<br>&nbsp;
+<pre>move.w    midi,-(sp)      ; Offset 26
+move.w    mode,-(sp)      ; Offset 24
+move.w    step,-(sp)      ; Offset 22
+move.w    handle,-(sp)    ; Offset 20
+move.l    seek,-(sp)      ; Offset 16
+move.l    sectors,-(sp)   ; Offset 12
+move.l    len,-(sp)       ; Offset 8
+move.l    startadr,-(sp)  ; Offset 4
+move.w    #116,-(sp)      ; Offset 2
+move.w    #500,-(sp)      ; Offset 0
+trap      #14             ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       28(sp),sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

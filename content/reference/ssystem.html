@@ -221,7 +221,7 @@ string gives a 4-character ID. For MiNT the returned value is
 returns zero or a negative value, that means that no subtype is
 available. Otherwise the returned value, when interpreted as an ASCII
 string, gives a 4-character subtype ID. For FreeMiNT, being a
-derivative of the MiNT, the returned value is 0x46726565 ('<a href="/historical/en/c-task-royal/#Free">Free</a>').
+derivative of the MiNT, the returned value is 0x46726565 ('<a href="/subsystems/gemdos/c-task-royal/#Free">Free</a>').
 <br>&nbsp;
 <br>If a subtype ID is less than 4 characters long, it should be
 padded with zeros.
@@ -447,7 +447,7 @@ series, values are as follows:
 </tbody></table></div>
 </div>
 
-<br>This is not the same as the <a href="/historical/en/cookie-cpu/">_CPU</a> cookie value. The _CPU
+<br>This is not the same as the <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-cpu/">_CPU</a> cookie value. The _CPU
 cookie specifies the CPU physically present in the machine, while the
 S_OSCOMPILE indicates the processor type selected at the time when the
 system was compiled. In other words, running a 68000-compiled kernel
@@ -471,7 +471,7 @@ features. Encoding:
 </td></tr>
 
 <tr><td class="historical-nowrap">0</td>
-<td> <a href="/historical/en/the-program-flags/#Memory_20protection">Memory protection</a> (1 = turned on)
+<td> <a href="/subsystems/gemdos/the-program-format/the-program-flags/#Memory_20protection">Memory protection</a> (1 = turned on)
 </td></tr>
 
 <tr><td class="historical-nowrap">1</td>
@@ -521,7 +521,7 @@ returned is defined by <i>arg2</i>. If this is a zero, the call
 returns its values in the GEMDOS return value (d0). If <i>arg2</i> is
 not a zero, it is interpreted as a pointer to a memory location where
 the slot tag or its value should be written to. The return value is 0
-(<a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a>) if everything went OK, or -1 otherwise.
+(<a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a>) if everything went OK, or -1 otherwise.
 <br>&nbsp;
 <br>This behaviour (where <i>arg2</i> != NULL) is not implemented
 in MiNT versions below 1.14.8.
@@ -532,12 +532,12 @@ in MiNT versions below 1.14.8.
 <tr><td class="historical-nowrap">S_SETCOOKIE(0x0009)</td>
 <td> Places a tag ID specified by <i>arg1</i> with the value of
 <i>arg2</i> in the cookie jar. If a slot with the specified tag ID
-already exists, it will be replaced with the new value. <a href="/historical/en/cookie-jar/#NULL-cookie">NULL-cookie</a> is
+already exists, it will be replaced with the new value. <a href="/subsystems/bios/cookie-jar/#NULL-cookie">NULL-cookie</a> is
 reallocated automatically and its value is adjusted. If there are no
-more free slots, no action is performed and <a href="/historical/en/gemdos-error-messages/#ENOMEM">ENOMEM</a> is returned
+more free slots, no action is performed and <a href="/subsystems/gemdos/gemdos-error-messages/#ENOMEM">ENOMEM</a> is returned
 instead.
 <br>&nbsp;
-<br>S_SETCOOKIE requires root euid, <a href="/historical/en/gemdos-error-messages/#EACCES">EACCES</a> is returned otherwise and
+<br>S_SETCOOKIE requires root euid, <a href="/subsystems/gemdos/gemdos-error-messages/#EACCES">EACCES</a> is returned otherwise and
 no action is performed.
 <br>&nbsp;
 <br>The call refuses to place a cookie (a value of -1 is returned)
@@ -557,7 +557,7 @@ initial PC value and the initial stack pointer value stored at
 require root euid.
 <br>&nbsp;
 <br>If the desired address is LONGword aligned, LONGwords can be
-also retrieved from the supervisor area using <a href="/historical/en/setexc/">Setexc</a>.
+also retrieved from the supervisor area using <a href="/subsystems/bios/setexc/">Setexc</a>.
 <br>&nbsp;
 <a id="S_GETWVAL"></a>
 </td></tr>
@@ -592,7 +592,7 @@ respectively. Reading a hidden value may require root euid.
 specified as 16-bit integer by <i>arg1</i>. Bit 0 and bits 16-31 of
 the <i>arg1</i> are masked out (ignored). Since this call is designed
 to manipulate operating system variables located within the supervisor
-area (first 32k), it is restricted to root euid and returns <a href="/historical/en/gemdos-error-messages/#EACCES">EACCES</a> if
+area (first 32k), it is restricted to root euid and returns <a href="/subsystems/gemdos/gemdos-error-messages/#EACCES">EACCES</a> if
 called by an unprivileged process.
 <br>&nbsp;
 <a id="S_SETWVAL"></a>
@@ -603,7 +603,7 @@ called by an unprivileged process.
 specified as 16-bit integer by <i>arg1</i>. Bit 0 and bits 16-31 of
 the <i>arg1</i> are masked out (ignored). Since this call is designed
 to manipulate operating system variables located within the supervisor
-area (first 32k), it is restricted for root euid and returns <a href="/historical/en/gemdos-error-messages/#EACCES">EACCES</a> if
+area (first 32k), it is restricted for root euid and returns <a href="/subsystems/gemdos/gemdos-error-messages/#EACCES">EACCES</a> if
 called by an unprivileged process.
 <br>&nbsp;
 <a id="S_SETBVAL"></a>
@@ -614,7 +614,7 @@ called by an unprivileged process.
 specified as 16-bit integer by <i>arg1</i>. Bits 16-31 of the
 <i>arg1</i> are masked out (ignored). Since this call is designed to
 manipulate operating system variables located within the supervisor
-area (first 32k), it is restricted for root euid and returns <a href="/historical/en/gemdos-error-messages/#EACCES">EACCES</a> if
+area (first 32k), it is restricted for root euid and returns <a href="/subsystems/gemdos/gemdos-error-messages/#EACCES">EACCES</a> if
 called by an unprivileged process.
 <br>&nbsp;
 <a id="S_SECLEVEL"></a>
@@ -628,14 +628,14 @@ called by an unprivileged process.
 is a 'MultiTOS compatibility' mode.
 <br>&nbsp;
 <br>1: BIOS and XBIOS calls require root privileges; any call
-except <a href="/historical/en/supexec/">Supexec</a> and <a href="/historical/en/super/">Super</a> returns <a href="/historical/en/gemdos-error-messages/#EACCES">EACCES</a> if called by an unprivileged
-process. This does not apply to <a href="/historical/en/setexc/">Setexc</a>, which sends <a href="/historical/en/signals/#SIGSYS">SIGSYS</a> to the
+except <a href="/subsystems/xbios/special-commands/supexec/">Supexec</a> and <a href="/subsystems/gemdos/system-functions/super/">Super</a> returns <a href="/subsystems/gemdos/gemdos-error-messages/#EACCES">EACCES</a> if called by an unprivileged
+process. This does not apply to <a href="/subsystems/bios/setexc/">Setexc</a>, which sends <a href="/subsystems/gemdos/signals/#SIGSYS">SIGSYS</a> to the
 caller if a change of an exception vector was attempted.
 <br>&nbsp;
 <br>2: as above, with except that Supexec and Super generates SIGSYS
 in order to kill the calling process.
 <br>&nbsp;
-<br>On values bigger than 2, <a href="/historical/en/gemdos-error-messages/#EACCES">EACCES</a> is returned. If <i>arg1</i> is
+<br>On values bigger than 2, <a href="/subsystems/gemdos/gemdos-error-messages/#EACCES">EACCES</a> is returned. If <i>arg1</i> is
 equal to -1, the current security level value is returned.
 <br>&nbsp;
 <br>The call absolutely needs root privileges - user processes
@@ -743,8 +743,8 @@ set indicates that a cache function defined by the same bit in the
 Cache Control Word is valid for the processor the MiNT is currently
 running on.
 <br>&nbsp;
-<br>If both arguments are negative, the call simply returns <a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a> if
-it is valid at all, or <a href="/historical/en/gemdos-error-messages/#ENOSYS">ENOSYS</a> otherwise. This is the acknowledge mode
+<br>If both arguments are negative, the call simply returns <a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a> if
+it is valid at all, or <a href="/subsystems/gemdos/gemdos-error-messages/#ENOSYS">ENOSYS</a> otherwise. This is the acknowledge mode
 of the S_CTRLCACHE.
 <br>&nbsp;
 <br>Bits in either argument are defined as follows:
@@ -1026,7 +1026,7 @@ S_CTRLCACHE control mode.
 amount of memory (in bytes) allocated for TPA space, as in the
 INITIALMEM keyword of the mint.cnf file. A negative value allows one
 to interrogate the value currently set. A value of 0 is illegal and
-will cause the call to fail and return <a href="/historical/en/gemdos-error-messages/#EBADARG">EBADARG</a>. Note that even if you
+will cause the call to fail and return <a href="/subsystems/gemdos/gemdos-error-messages/#EBADARG">EBADARG</a>. Note that even if you
 define a very small value, like 1 or 2 bytes, the system will round
 this up to the smallest size of a memory block possible to allocate.
 <br>&nbsp;
@@ -1044,9 +1044,9 @@ this up to the smallest size of a memory block possible to allocate.
 <tr><td class="historical-nowrap">S_DELCOOKIE(0x001a)</td>
 <td> Removes a tag ID specified by <i>arg1</i> from the cookie jar.
 If there is no slot with the specified tag ID, no action is performed
-and <a href="/historical/en/gemdos-error-messages/#EINVAL">EINVAL</a> is returned instead.
+and <a href="/subsystems/gemdos/gemdos-error-messages/#EINVAL">EINVAL</a> is returned instead.
 <br>&nbsp;
-<br>S_DELCOOKIE requires root euid, <a href="/historical/en/gemdos-error-messages/#EPERM">EPERM</a> is returned otherwise and
+<br>S_DELCOOKIE requires root euid, <a href="/subsystems/gemdos/gemdos-error-messages/#EPERM">EPERM</a> is returned otherwise and
 no action is performed.
 <br>&nbsp;
 <a id="S_LOADKBD"></a>
@@ -1056,17 +1056,17 @@ no action is performed.
 <td> Load the keyboard table into memory. <i>arg1</i> specify the
 address of the complete path to the keyboard table or NULL. If path is
 NULL the default path of &lt;sysdir&gt;/keyboard.tbl is used. Returns
-a negative <a href="/historical/en/gemdos/">GEMDOS</a> error-code if it fails. On success this call returns
+a negative <a href="/subsystems/gemdos/">GEMDOS</a> error-code if it fails. On success this call returns
 0 and _AKP and _ISO cookies are updated.
 <br>&nbsp;
-<br>S_LOADKBD requires root euid, <a href="/historical/en/gemdos-error-messages/#EPERM">EPERM</a> is returned otherwise and no
+<br>S_LOADKBD requires root euid, <a href="/subsystems/gemdos/gemdos-error-messages/#EPERM">EPERM</a> is returned otherwise and no
 action is performed.
 <br>&nbsp;
 <a id="S_SETEXC"></a>
 </td></tr>
 
 <tr><td class="historical-nowrap">S_SETEXC(0x001c)</td>
-<td> Allow <a href="/historical/en/setexc/">Setexc</a>(). Valid <i>argc1</i> values are as follows:
+<td> Allow <a href="/subsystems/bios/setexc/">Setexc</a>(). Valid <i>argc1</i> values are as follows:
 <br>&nbsp;
 <div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
 <tbody><tr><td class="historical-nowrap">Value</td>
@@ -1095,10 +1095,10 @@ action is performed.
 </td></tr>
 </tbody></table></div>
 
-<br>Returns <a href="/historical/en/gemdos-error-messages/#EBADARG">EBADARG</a> if <i>arg1</i> is greater than 2, or 0 on
+<br>Returns <a href="/subsystems/gemdos/gemdos-error-messages/#EBADARG">EBADARG</a> if <i>arg1</i> is greater than 2, or 0 on
 success.
 <br>&nbsp;
-<br>S_SETEXC requires root euid, <a href="/historical/en/gemdos-error-messages/#EPERM">EPERM</a> is returned otherwise and no
+<br>S_SETEXC requires root euid, <a href="/subsystems/gemdos/gemdos-error-messages/#EPERM">EPERM</a> is returned otherwise and no
 action is performed.
 <br>&nbsp;
 <a id="S_GETBOOTLOG"></a>
@@ -1110,10 +1110,10 @@ action is performed.
 a memory buffer where a NULL-terminated ASCII string will be written
 identifying the full name of the bootlog file. If the memory buffer is
 not long enough to hold the entire string, the string is truncated
-down to the buffer size. Returns <a href="/historical/en/gemdos-error-messages/#EBADARG">EBADARG</a> if <i>arg1</i> is null or if
+down to the buffer size. Returns <a href="/subsystems/gemdos/gemdos-error-messages/#EBADARG">EBADARG</a> if <i>arg1</i> is null or if
 <i>arg2</i> is 0. On success this call returns 0.
 <br>&nbsp;
-<br>S_GETBOOTLOG requires root euid, <a href="/historical/en/gemdos-error-messages/#EPERM">EPERM</a> is returned otherwise and
+<br>S_GETBOOTLOG requires root euid, <a href="/subsystems/gemdos/gemdos-error-messages/#EPERM">EPERM</a> is returned otherwise and
 no action is performed.
 <br>&nbsp;
 <a id="S_CLOCKUTC"></a>
@@ -1239,9 +1239,9 @@ what you're doing.
 <td> Dump out kmalloc'ed blocks with size and caller (debug kernel).
 <i>arg1</i> specify the address of the kmalloc'ed block to check and
 <i>arg2</i> specify the memory buffer where the dump will be written.
-Returns <a href="/historical/en/gemdos-error-messages/#ENOENT">ENOENT</a> if it fails. On success this call returns 0.
+Returns <a href="/subsystems/gemdos/gemdos-error-messages/#ENOENT">ENOENT</a> if it fails. On success this call returns 0.
 <br>&nbsp;
-<br>S_DEBUGKMTRACE requires root euid, <a href="/historical/en/gemdos-error-messages/#EPERM">EPERM</a> is returned otherwise
+<br>S_DEBUGKMTRACE requires root euid, <a href="/subsystems/gemdos/gemdos-error-messages/#EPERM">EPERM</a> is returned otherwise
 and no action is performed.
 <br>&nbsp;
 <a id="S_TIOCMGET"></a>
@@ -1304,7 +1304,7 @@ exists.
 move.l    arg1,-(sp)   ; Offset 4
 move.w    mode,-(sp)   ; Offset 2
 move.w    #340,-(sp)   ; Offset 0
-trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
 lea       $0c(sp),sp   ; Correct stack
 </pre>
 <!-- END_TOS.HYP -->

@@ -1,0 +1,88 @@
+<!--
+{
+  "title": "CPUFreq",
+  "path": "xbios/dhs/frequenc.ui",
+  "id": "CPUFreq",
+  "subsystem": "XBIOS",
+  "description": "Set Hatari CPU frequency.",
+  "prototype": "See Bindings for CPUFreq",
+  "operation": "Set Hatari CPU frequency.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/hatari-dhs-xbios-extension/cpufreq/bindings-for-cpufreq/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 249,
+      "args": [
+        {
+          "width": "W",
+          "operand": "frequency"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/frequenc.ui -->
+»Set Frequency« - Set Hatari CPU frequency.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/frequenc.ui -->
+249 (0x00f9)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/frequenc.ui -->
+Set Hatari CPU frequency.
+<br>&nbsp;
+<br>Maximum <i>frequency</i> is 511 MHz. The frequency can be set
+up to 128 MHz in the SDL and the OSX GUI.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/frequenc.ui -->
+None.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/frequenc.ui -->
+Hatari for Mac OS X with specific patches by DHS.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/frequenc.ui -->
+<a href="/subsystems/xbios/hatari-dhs-xbios-extension/">Hatari DHS XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/frequenc.ui -->
+<a href="/subsystems/xbios/hatari-dhs-xbios-extension/cpufreq/bindings-for-cpufreq/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dhs/frequenc.ui -->
+<br>&nbsp;
+<pre>move.w    frequency,-(sp) ; Offset 2
+move.w    #249,-(sp)      ; Offset 0
+trap      #14             ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp           ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,26 @@
+<!--
+{
+  "title": "C-string to VDI-string",
+  "path": "gem/vdi/vdi_en.u",
+  "id": "C-string_20to_20VDI-string",
+  "subsystem": "VDI",
+  "description": "C-string to VDI-string",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<pre>int16_t c_str_to_<a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>( UBYTE *src, UWORD *des )
+{
+   int16_t  len;
+
+   while (( *des++ = *src++ ) != 0 )
+      len++;
+   return (len); /* Length of the string without NULL byte */
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

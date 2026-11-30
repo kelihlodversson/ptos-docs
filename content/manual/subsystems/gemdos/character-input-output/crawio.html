@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "Crawio",
+  "path": "gemdos/chrinout/crawio.ui",
+  "id": "Crawio",
+  "subsystem": "GEMDOS",
+  "description": "Permit unbuffered input/output.",
+  "prototype": "int32_t Crawio ( int16_t w );",
+  "operation": "Permit unbuffered\ninput/output.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/character-input-output/crawio/bindings-for-crawio/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 6,
+      "args": [
+        {
+          "width": "W",
+          "operand": "w"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawio.ui -->
+»Character raw input output« - Permit unbuffered
+input/output.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawio.ui -->
+6
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawio.ui -->
+The GEMDOS routine Crawio combines unbuffered console input and
+output in one function. The following applies for the parameter
+<i>w</i>, of which only the lower 8 bits are significant (others
+should be 0):
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Value</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0xff</td>
+<td> Read character from standard input
+</td></tr>
+
+<tr><td class="historical-nowrap">else</td>
+<td> Output character to standard output
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The function works correctly with input/output
+redirection only as of GEMDOS Version 0.15.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawio.ui -->
+If the parameter <i>w</i> has the value 0xff, the function
+returns a bit-array LONG with the ASCII-code of the character in the
+lower WORD (bits 0 .. 7). If the read character originates from the
+keyboard, then the lower 8 bits of the higher WORD (bits 16 .. 23)
+will contain the scancode of the keyboard, with Shift-key status in
+the upper 8 bits provided bit 3 of the system variable <i><a href="/subsystems/bios/the-system-variables/#conterm">conterm</a></i>
+is set. Note that if a non-ASCII key is pressed, the ASCII-code
+returned will be 0. A return value of 0 means that no character is
+available.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawio.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawio.ui -->
+<a href="/subsystems/gemdos/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawio.ui -->
+<a href="/subsystems/gemdos/character-input-output/crawio/bindings-for-crawio/">Binding</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/cconin/">Cconin</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/cconout/">Cconout</a> &nbsp; <a href="/subsystems/bios/vt-52-terminal/">VT-52 terminal</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawio.ui -->
+<br>&nbsp;
+<pre>move.w    w,-(sp)      ; Offset 2
+move.w    #6,-(sp)     ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

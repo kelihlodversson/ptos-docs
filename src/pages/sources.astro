@@ -2,6 +2,9 @@
 import Layout from '../components/Layout.astro';
 import revisions from '../data/sources.json';
 import { gfaSource } from '../data/gfa-reference';
+
+const { tos, ...implementationSources } = revisions;
+const tosCommit = `https://github.com/${tos.repo}/commit/${tos.revision}`;
 ---
 <Layout title="Sources and licensing" description="Revision, attribution and license details for the pTOS Programmer’s Reference Manual.">
   <header class="directory-head"><h1>Sources and Licensing</h1></header>
@@ -13,20 +16,16 @@ import { gfaSource } from '../data/gfa-reference';
     <li><a href="https://freemint.github.io/tos.hyp/">Read tos.hyp on FreeMiNT</a></li>
     <li><a href={`https://github.com/${revisions.tos.repo}/blob/${revisions.tos.revision}/anhang/hilfe.u`}>Upstream foreword and licensing notice</a></li>
     <li><a href="/source/tos.hyp/COPYING.GPL">GNU General Public License, version 2</a></li>
-    <li><a href="/source/historical-report.json">Archived coverage and translation review</a></li>
-    <li><a href="/source/import-report.json">Editorial review and changes for the pilot entries</a></li>
   </ul>
-  <p>The pTOS team edits, organizes and extends the adapted articles as part of this manual.
-    The local article sources identify adapted text by the original revision and file. The archived reports record historical coverage,
-    figure provenance and translation review, including the two GFA BASIC example edits.</p>
-  <p><a href={`https://github.com/${revisions.tos.repo}/archive/${revisions.tos.revision}.tar.gz`}>Download the pinned tos.hyp source archive</a></p>
+  <p>The manual is based on upstream <code>{tos.repo}</code> commit <a href={tosCommit}><code>{tos.revision}</code></a>.
+    The pTOS team edits, organizes and extends this material. The local article files mark adapted passages with their upstream revision and file path.</p>
   <h2 class="prm-section-heading ruled">GFA BASIC</h2>
   <p>The <a href="/gfa-basic/">GFA BASIC reference</a> cites <cite>{gfaSource.title}</cite>,
     credited to {gfaSource.originalAuthor} with the hypertext port by {gfaSource.portCredits}.
     Consult BAFO for the source. <a href={gfaSource.url}>{gfaSource.url}</a></p>
   <h2 class="prm-section-heading ruled">Pinned sources</h2>
   <ul class="source-revisions">
-    {Object.values(revisions).map(({ repo, revision }) => <li><a href={`https://github.com/${repo}/tree/${revision}`}>{repo}</a> <code>{revision}</code></li>)}
+    {Object.values(implementationSources).map(({ repo, revision }) => <li><a href={`https://github.com/${repo}/tree/${revision}`}>{repo}</a> <code>{revision}</code></li>)}
   </ul>
   <p>The implementation and startup notes use the pinned pTOS and libcmini master revisions above.
     <a href={`https://github.com/${revisions.ptos.repo}/tree/${revisions.ptos.branch}`}>pTOS master on GitHub</a> ·

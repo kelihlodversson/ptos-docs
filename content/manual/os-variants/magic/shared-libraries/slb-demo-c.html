@@ -1,0 +1,148 @@
+<!--
+{
+  "title": "SLB_DEMO.C",
+  "path": "magic/sharelib.u",
+  "id": "SLB_DEMO.C",
+  "subsystem": "tos.hyp",
+  "description": "SLB_DEMO.C",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 0
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/sharelib.u -->
+<pre>/*
+*
+* Body of a "shared library"
+*
+* Andreas Kromke
+* 22.10.97
+*
+*/
+
+#include &lt;portab.h&gt;
+#include &lt;tos.h&gt;
+#include &lt;tosdefs.h&gt;
+#pragma warn -par
+
+typedef void *<a href="/subsystems/gemdos/gemdos-structures/process-descriptor-pd-resp-basepage/#PD">PD</a>;
+
+char *mem;               /* Here global memory */
+
+/*****************************************************************
+*
+* The init-function is called once during loading the library.
+* For this it runs as a process of the library, i.e. files can
+* be opened and memory can be reserved that belong to the library
+* in each case.
+* Warning: The files opened in this way may _NOT_ be accessed
+*          by the library functions, because these run in the
+*          context of the caller.
+*
+* Warning: The init-function runs in supervisor mode, as a
+*          library generally does not have a user stack.
+*          Hence it must not use too much stack space (max. 1kB)
+*          and may not run too long (because multitasking is
+*          blocked in supervisor mode).
+*          But if necessary a user stack can be allocated and one
+*          can then switch to user mode.
+*
+*****************************************************************/
+
+extern LONG cdecl slb_init( void )
+{
+     mem = <a href="/subsystems/gemdos/memory-management/malloc/">Malloc</a>(4096L);
+     if     (mem)
+          return(<a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a>);
+     else     return(<a href="/subsystems/gemdos/gemdos-error-messages/#ENSMEM">ENSMEM</a>);
+}
+
+/*****************************************************************
+*
+* The exit-function is called once during releasing the library.
+* For this it runs as a process of the library, i.e. files can
+* be opened and memory can be reserved that belong to the library
+* in each case.
+*
+* Warning: The exit-function runs in supervisor mode, as a
+*          library generally does not have a user stack.
+*          Hence it must not use too much stack space (max. 1kB)
+*          and may not run too long (because multitasking is
+*          blocked in supervisor mode).
+*          But if necessary a user stack can be allocated and one
+*          can then switch to user mode.
+*
+*****************************************************************/
+
+extern void cdecl slb_exit( void )
+{
+     <a href="/subsystems/gemdos/memory-management/mfree/">Mfree</a>(mem);
+}
+
+
+/*****************************************************************
+*
+* The open-function is called once during opening of the library
+* by an application process. For this it runs as a process of the
+* caller, i.e. files can be opened and memory can be reserved that
+* belong to the caller in each case.
+*
+* The kernel ensures that each process does not open the library
+* several times, and that the library is always closed properly.
+*
+* Warning: The open-function runs in user mode, and actually with
+*          the user stack of the caller. This means that the caller,
+*          even when running in supervisor mode, always has to make
+*          a sufficiently large usp available.
+*
+*****************************************************************/
+
+extern LONG cdecl slb_open( <a href="/subsystems/gemdos/gemdos-structures/process-descriptor-pd-resp-basepage/#PD">PD</a> *pd )
+{
+     return(<a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a>);
+}
+
+
+/*****************************************************************
+*
+* The close-function is called once during closing of the library
+* by an application process. For this it runs as a process of the
+* caller, i.e. files can be opened and memory can be reserved and
+* released, that belongs to the caller in each case.
+*
+* Warning: The close-function runs in user mode, and actually with
+*          the user stack of the caller. This means that the caller,
+*          even when running in supervisor mode, always has to make
+*          a sufficiently large usp available.
+*
+*****************************************************************/
+
+extern void cdecl slb_close( <a href="/subsystems/gemdos/gemdos-structures/process-descriptor-pd-resp-basepage/#PD">PD</a> *pd )
+{
+}
+
+
+/*****************************************************************
+*
+* An example library function.
+* It is executed in the context of the caller, and actually with
+* the stack of the caller (depending on status usp or ssp).
+*
+* It is strongly recommended to call the functions of an SLB only in
+* user mode, so as to ensure compatibility to later implementations.
+*
+*****************************************************************/
+
+extern LONG cdecl slb_fn0( <a href="/subsystems/gemdos/gemdos-structures/process-descriptor-pd-resp-basepage/#PD">PD</a> *pd, LONG fn, WORD nargs, char *s )
+{
+     <a href="/subsystems/gemdos/character-input-output/cconws/">Cconws</a>(s);
+     <a href="/subsystems/gemdos/character-input-output/cconws/">Cconws</a>("\r\n Key: ");
+     <a href="/subsystems/gemdos/character-input-output/cconin/">Cconin</a>();
+     return(<a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a>);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

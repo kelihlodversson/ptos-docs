@@ -1,0 +1,81 @@
+<!--
+{
+  "title": "VA_PROGSTART",
+  "path": "protokol/AV/av_en.ui",
+  "id": "VA_PROGSTART",
+  "subsystem": "tos.hyp",
+  "description": "»VA_PROGSTART«",
+  "prototype": "",
+  "operation": "»VA_PROGSTART«",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/AV/av_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »VA_PROGSTART«
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Number:</td>
+<td> 0x4723
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> The AV-Server informs an application whether a specified
+program was started.
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>WORD 3</td>
+  <td>&nbsp;0&nbsp; = Error</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&lt;&gt;0 = Program started</td>
+</tr>
+<tr>
+  <td>WORD 4</td>
+  <td>Return code of the program (where available)</td>
+</tr>
+<tr>
+  <td>WORD 7</td>
+  <td>16-bit WORD from <a href="/conventions/protocols/av-protocol/av-functions/av-startprog/">AV_STARTPROG</a></td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>In general the application will receive a message immediately in
+case of error; but if the program is started, then the application
+receives this message only after the start of the program, since the
+routine which executes the <a href="/reference/pexec/">Pexec</a> can no longer know that an
+application still has to get a message quickly. With a GEM program
+one can recognize a success also from the <a href="/subsystems/aes/event-library/messages/#AC_CLOSE">AC_CLOSE</a> message.
+<br>&nbsp;
+<br>The error recognition unfortunately is sub-optimal; furthermore
+the return value does not indicate whether the program has run free of
+error.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/conventions/protocols/av-protocol/va-functions/">VA functions</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/conventions/protocols/av-protocol/av-functions/av-startprog/">AV_STARTPROG</a> &nbsp; <a href="/conventions/protocols/av-protocol/va-functions/va-start/">VA_START</a> &nbsp; <a href="/conventions/protocols/av-protocol/">AV protocol</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

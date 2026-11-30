@@ -1,0 +1,92 @@
+<!--
+{
+  "title": "Request/Reply protocol",
+  "path": "protokol/xacc/xacc_en.ui",
+  "id": "Request_2FReply_20protocol",
+  "subsystem": "tos.hyp",
+  "description": "Request/Reply protocol",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xacc/xacc_en.ui -->
+<p>Two further messages were introduced to enable a general data
+exchange:
+</p>
+<a id="ACC_REQUEST"></a>
+<a id="ACC_REPLY"></a>
+<pre>#define ACC_REQUEST     0x480
+#define ACC_REPLY       0x481
+</pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><b>ACC_REQUEST</b></td>
+<td>
+<br>&nbsp;
+<br>With this message one requests a service from another
+application. The makeup of this message is as follows:
+<br>&nbsp;
+<pre>      msg[0]:     ACC_REQUEST (0x480)
+      msg[1]:     Application ID of the sender
+      msg[2]:     0
+      msg[3]:     The high-byte is free for application-specific
+                  information, and in the low-byte the type of the
+                  data is coded that are sent with this message:
+                  0x01  String, i.e. msg[4]+msg[5] is a
+                        pointer to the string
+                  0x02  EEnv-string, i.e. msg[4]+msg[5] is
+                        a pointer to the Env-string (multiple
+                        strings separated by '\0', with a
+                        terminating double '\0'-bytes)
+                  0x03  Binary data, i.e. msg[4]+msg[5] is
+                        a pointer to the binary data. In this
+                        case the receiver naturally has to be
+                        aware of the data structure! (Local
+                        type differentiation is possible by means
+                        of the high-byte, for instance)
+                  0x04  Code, i.e. msg[4] to msg[7] directly
+                        contain the data (useful for transmission
+                        of data amounts up to 8 bytes)
+      msg[4,5]:   Pointer to the data (except type 0x04)
+      msg[6,7]:   Length of data area, incl. possible '\0'-bytes
+                  (except type 0x04)
+</pre>
+<br>There are two different options for replying to this message:
+<br>&nbsp;
+<ul>
+<li><p> <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/message-group-1/#ACC_ACK">ACC_ACK</a> with msg[3]=0, if the receiving application cannot
+process this message
+<br>&nbsp;
+</p></li>
+<li><p> ACC_REPLY, if the message could be processed and a reply has
+been sent back
+<br>&nbsp;
+</p></li>
+</ul>
+
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>ACC_REPLY</b></td>
+<td>
+<br>&nbsp;
+<br>A successful ACC_REQUEST request is answered with this message.
+The makeup of this message is as follows:
+<br>&nbsp;
+<pre>            msg[0]:     ACC_REPLY (0x481)
+            msg[1]:
+                .
+                .       see ACC_REQUEST!
+                .
+            msg[7]:
+</pre>
+
+</td></tr>
+</tbody></table></div>
+
+<p>Applications that support the protocol elements described above
+have to contain the <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/extended-names/#Extended_20feature">Extended feature</a> 'RQ' in their XDSC description.
+</p>
+<!-- END_TOS.HYP -->
+</template>

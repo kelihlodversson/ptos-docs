@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "buffoper",
+  "path": "xbios/sound/buffoper.ui",
+  "id": "buffoper",
+  "subsystem": "XBIOS",
+  "description": "Set or read record/playback mode",
+  "prototype": "int32_t buffoper( int16_t mode );",
+  "operation": "Set or read record/playback mode",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/buffoper/bindings-for-buffoper/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 136,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffoper.ui -->
+»buffoper« - Set or read record/playback mode
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffoper.ui -->
+136
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffoper.ui -->
+The XBIOS routine buffoper sets or reads the record and
+playback mode of the harware sound system.
+<br>&nbsp;
+<br>If the value -1 is passed for <i>mode</i>, then the current
+setting will be established. Otherwise <i>mode</i> is coded as
+follows:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Bit</td>
+  <td>Operation</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>DMA sound playback</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>Loop playback of sound currently playing</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>DMA sound recording</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>Loop recording within the currently set record</td>
+</tr>
+<tr>
+  <td class="historical-align-center">&nbsp;</td>
+  <td>buffer (as set by Buffptr)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Set bits switch an operation on, cleared bits off.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffoper.ui -->
+If successfull the function returns the value 0. If -1 was
+passed for <i>mode</i>, the return will show the current state of the
+sound system, whose coding corresponds to the parameter <i>mode.</i>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffoper.ui -->
+The function is only available on computers of the Falcon
+series, or with extended XBIOS routines (<a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-snd/">_SND</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffoper.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffoper.ui -->
+<a href="/subsystems/xbios/sound-routines/buffoper/bindings-for-buffoper/">Binding</a> &nbsp; <a href="/subsystems/xbios/sound-routines/buffptr/">buffptr</a> &nbsp; <a href="/subsystems/xbios/sound-routines/devconnect/">devconnect</a> &nbsp; <a href="/subsystems/xbios/sound-routines/dsptristate/">dsptristate</a> &nbsp; <a href="/subsystems/xbios/sound-routines/gpio/">gpio</a> &nbsp; <a href="/subsystems/xbios/sound-routines/locksnd/">locksnd</a> &nbsp;
+<a href="/subsystems/xbios/sound-routines/setbuffer/">setbuffer</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setinterrupt/">setinterrupt</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setmontracks/">setmontracks</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setmode/">setmode</a> &nbsp; <a href="/subsystems/xbios/sound-routines/settracks/">settracks</a> &nbsp;
+<a href="/subsystems/xbios/sound-routines/sndstatus/">sndstatus</a> &nbsp; <a href="/subsystems/xbios/sound-routines/soundcmd/">soundcmd</a> &nbsp; <a href="/subsystems/xbios/sound-routines/unlocksnd/">unlocksnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/buffoper.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)   ; Offset 2
+move.w    #136,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

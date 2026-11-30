@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "volad",
+  "path": "xbios/startrac/volad.ui",
+  "id": "volad",
+  "subsystem": "XBIOS",
+  "description": "Volume controller for input",
+  "prototype": "int32_t xbios ( 500, 50, int16_t lvol, int16_t rvol );",
+  "operation": "Volume controller for input",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/volad/bindings-for-volad/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#50"
+        },
+        {
+          "width": "W",
+          "operand": "lvol"
+        },
+        {
+          "width": "W",
+          "operand": "rvol"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/volad.ui -->
+»volad« - Volume controller for input
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/volad.ui -->
+500, 50
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/volad.ui -->
+<i>lvol</i>: Volume of left channel in 0.5db steps (0-255)
+<br><i>rvol</i>: Volume of right channel in 0.5db steps (0-255)
+<br>&nbsp;
+<br>The volume controller can operate in the region of -96dB to
++32dB:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-right">Value</td>
+  <td>dB</td>
+</tr>
+<tr>
+  <td class="historical-align-right">0</td>
+  <td>-96</td>
+</tr>
+<tr>
+  <td class="historical-align-right">192</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td class="historical-align-right">255</td>
+  <td>+31.5</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/volad.ui -->
+0 - No error
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/volad.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/volad.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/volad.ui -->
+<a href="/subsystems/xbios/sound-routines/volad/bindings-for-volad/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/volad.ui -->
+<br>&nbsp;
+<pre>move.w    rvol,-(sp)   ; Offset 6
+move.w    lvol,-(sp)   ; Offset 4
+move.w    #50,-(sp)    ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

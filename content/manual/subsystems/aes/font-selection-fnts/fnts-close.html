@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "fnts_close",
+  "path": "gem/aes/fnts_/fnts_close.ui",
+  "id": "fnts_close",
+  "subsystem": "AES",
+  "description": "Close font selector window.",
+  "prototype": "int16_t fnts_close ( FNT_DIALOG *fnt_dialog, int16_t *x,\nint16_t *y );",
+  "operation": "Close font selector window.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/font-selection-fnts/fnts-close/bindings-for-fnts-close/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_close.ui -->
+»Font selector close window« - Close font selector window.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_close.ui -->
+183
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_close.ui -->
+The call fnts_close closes the window of the font selector. The
+following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>fnt_dialog</i></td>
+  <td>Pointer to management structure</td>
+</tr>
+<tr>
+  <td><i>x</i></td>
+  <td>Last x-coordinate of the dialog</td>
+</tr>
+<tr>
+  <td><i>y</i></td>
+  <td>Last y-coordinate of the dialog</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hint:</b> Old <a href="/os-variants/magic/additional-programs-for-magic/#WDIALOG">WDIALOG</a> versions do not return the window
+coordinates. In that case the binding enters -1, so that the dialog
+will be centred automatically at the next call.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_close.ui -->
+This function returns always 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_close.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_close.ui -->
+<a href="/subsystems/aes/font-selection-fnts/">Font selection</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_close.ui -->
+<a href="/subsystems/aes/font-selection-fnts/fnts-close/bindings-for-fnts-close/">Binding</a> &nbsp; <a href="/subsystems/aes/font-selection-fnts/fnts-open/">fnts_open</a> &nbsp; <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/">xFSL interface</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_close.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/font-selection-fnts/fnts-close/">fnts_close</a> ( <a href="/subsystems/aes/aes-structures/fnt-dialog/">FNT_DIALOG</a> *fnt_dialog, int16_t *x,
+                     int16_t *y )
+{
+   int_out[1] = -1;
+   int_out[2] = -1;
+
+   addr_in[0] = fnt_dialog;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (183);
+
+   *x = int_out[1];
+   *y = int_out[2];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

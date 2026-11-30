@@ -1,0 +1,65 @@
+<!--
+{
+  "title": "Cookie, Gnva",
+  "path": "bios/cookie/description/Gnva.ui",
+  "id": "Cookie_2C_20Gnva",
+  "subsystem": "BIOS",
+  "description": "Cookie, Gnva",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/Gnva.ui -->
+<p><b>Geneva multi-tasking AES</b>
+</p>
+<p>This cookie either contains a pointer to the G_COOKIE structure
+or it contains zero. If it contains zero, this means that Geneva was
+previously installed, but is no longer.
+</p>
+<pre>typedef struct
+{
+  int16_t ver;
+  int8_t *process_name;
+  int16_t apid;
+  int16_t (**<a href="/subsystems/aes/aes-fundamentals/aes-bindings/#aes">aes</a>_funcs)();
+  int16_t (**xaes_funcs)();
+  struct <a href="/subsystems/aes/aes-structures/g-vectors/#G_vectors">G_vectors</a> *vectors;    /* Release 004 */
+} G_COOKIE;
+</pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">ver</td>
+<td> Geneva version, 0x0102 means 1.02
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">process_name</td>
+<td> Points to the name of the process currently using Geneva; this
+is in <a href="/subsystems/aes/application-library/appl-find/">appl_find</a> format
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">apid</td>
+<td> Application ID of the process
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/aes/aes-fundamentals/aes-bindings/#aes">aes</a>_funcs</td>
+<td> Internal table of AES functions
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">xaes_funcs</td>
+<td> Internal table of extended functions
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Note:</b> The function tables are subject to change in
+future versions.
+</p>
+<!-- END_TOS.HYP -->
+</template>

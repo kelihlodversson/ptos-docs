@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "Dsp_MultBlocks",
+  "path": "xbios/dsp56001/multbloc.ui",
+  "id": "Dsp_MultBlocks",
+  "subsystem": "XBIOS",
+  "description": "Data transfer of multiple blocks from and to the DSP",
+  "prototype": "void Dsp_MultBlocks( int32_t numsend, int32_t numreceive,\nDSPBLOCK *sendblocks, DSPBLOCK *receiveblocks );",
+  "operation": "Data transfer of multiple blocks from and\nto the DSP",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/dsp-programming/dsp-multblocks/bindings-for-dsp-multblocks/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 127,
+      "args": [
+        {
+          "width": "L",
+          "operand": "numsend"
+        },
+        {
+          "width": "L",
+          "operand": "numreceive"
+        },
+        {
+          "width": "L",
+          "operand": "sendblocks"
+        },
+        {
+          "width": "L",
+          "operand": "receiveblocks"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+»Dsp_MultBlocks« - Data transfer of multiple blocks from and
+to the DSP
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+127
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+The function Dsp_MultBlocks sends and receives multiple blocks
+of DSP data of varying size from and to the DSP. <i>numsend</i> is
+the number of blocks to be sent and <i>numreceive</i> the number to
+be received. <i>sendblocks</i> and <i>receiveblocks</i> are pointers
+to arrays that describe the buffers and blocks.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+The function is available only on computers with the DSP-56001
+signal processor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+<a href="/subsystems/xbios/dsp-programming/">DSP programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+<a href="/subsystems/xbios/dsp-programming/dsp-multblocks/bindings-for-dsp-multblocks/">Binding</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-doblock/">Dsp_DoBlock</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-blkunpacked/">Dsp_BlkUnpacked</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-blkhandshake/">Dsp_BlkHandShake</a> &nbsp;
+<a href="/subsystems/xbios/dsp-programming/dsp-blkwords/">Dsp_BlkWords</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-instream/">Dsp_InStream</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-outstream/">Dsp_OutStream</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-iostream/">Dsp_IOStream</a> &nbsp;
+<a href="/subsystems/xbios/dsp-programming/dsp-getwordsize/">Dsp_GetWordSize</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-blkbytes/">Dsp_BlkBytes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/multbloc.ui -->
+<br>&nbsp;
+<pre>pea       receiveblocks     ; Offset 14
+pea       sendblocks        ; Offset 10
+move.l    numreceive,-(sp)  ; Offset  6
+move.l    numsend,-(sp)     ; Offset  2
+move.w    #127,-(sp)        ; Offset  0
+trap      #14               ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       $12(sp),sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,86 @@
+<!--
+{
+  "title": "XHNewCookie",
+  "path": "anhang/anhang/xhdi/xhdi_en.ui",
+  "id": "XHNewCookie",
+  "subsystem": "tos.hyp",
+  "description": "Install additional XHDI handler.",
+  "prototype": "LONG XHNewCookie ( ULONG newcookie );",
+  "operation": "Install additional XHDI handler.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+»XHNewCookie« - <a href="/subsystems/gemdos/c-task-royal/#Install">Install</a> additional XHDI handler.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+9
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+XHNewCookie installs an additional XHDI handler. Advantage:
+The <a href="/subsystems/xhdi/xhdi-cookie/">XHDI cookie</a> continues to point to the same address. Those who want
+to support this function must do the following:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">1.</td>
+<td> <b>If this is the first call of this kind:</b> Proceed
+subsequently as if the XHDI cookie had already pointed to <i>newcookie</i>
+at the time of installation.
+</td></tr>
+
+<tr><td class="historical-nowrap">2.</td>
+<td> <b>If not:</b> Pass function on to 'next' handler.
+
+</td></tr>
+</tbody></table></div>
+
+<br>Those who would like to perform a multiple installation should
+proceed as follows:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">1.</td>
+<td> Test whether XHNewCookie leads to success.
+</td></tr>
+
+<tr><td class="historical-nowrap">2.</td>
+<td> Otherways displace the cookie `by hand'.
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> This function is optional and may return <a href="/subsystems/gemdos/gemdos-error-messages/#EINVFN">EINVFN</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/subsystems/xhdi/xhdi-functions/#XHDI_20error-codes">XHDI error-codes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/subsystems/xhdi/xhdi-functions/">XHDI functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/subsystems/xhdi/arbitration/">Arbitration</a> &nbsp; <a href="/subsystems/bios/the-system-variables/#UDO__drvbits">_drvbits</a> &nbsp; <a href="/subsystems/xhdi/recommended-partition-types/">Partition types</a> &nbsp; <a href="/subsystems/bios/the-system-variables/">System variables</a> &nbsp; <a href="/subsystems/xhdi/xhdi-cookie/">XHDI cookie</a> &nbsp; <a href="/subsystems/xhdi/#XHDI">XHDI</a>
+terminology
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

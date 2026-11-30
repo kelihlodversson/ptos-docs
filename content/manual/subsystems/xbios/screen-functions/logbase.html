@@ -1,0 +1,82 @@
+<!--
+{
+  "title": "Logbase",
+  "path": "xbios/bildscrm/logbase.ui",
+  "id": "Logbase",
+  "subsystem": "XBIOS",
+  "description": "Returns a pointer to the logical start address of the video memory.",
+  "prototype": "void *Logbase( void );",
+  "operation": "Returns a pointer to the logical\nstart address of the video memory.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/screen-functions/logbase/bindings-for-logbase/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 3,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+»logical screen RAM base« - Returns a pointer to the logical
+start address of the video memory.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+3
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+The XBIOS routine Logbase obtains the logical start address of
+the RAM region currently being used for the video memory.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+The function returns the start address of the logical screen
+memory.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+All TOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+<a href="/subsystems/xbios/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+<a href="/subsystems/xbios/screen-functions/logbase/bindings-for-logbase/">Binding</a> &nbsp; <a href="/subsystems/xbios/screen-functions/physbase/">Physbase</a> &nbsp; <a href="/subsystems/xbios/screen-functions/setscreen/">Setscreen</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/logbase.ui -->
+<br>&nbsp;
+<pre>move.w    #3,-(sp)     ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

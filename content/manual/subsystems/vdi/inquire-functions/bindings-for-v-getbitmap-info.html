@@ -1,0 +1,141 @@
+<!--
+{
+  "title": "Bindings for v_getbitmap_info",
+  "path": "gem/vdi/inquire/v_getbitmap_info.ui",
+  "id": "Bindings_20for_20v_getbitmap_info",
+  "subsystem": "VDI",
+  "description": "Bindings for v_getbitmap_info",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 44
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/v_getbitmap_info.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/subsystems/vdi/inquire-functions/v-getbitmap-info/">v_getbitmap_info</a> ( int16_t handle, int16_t ch, <a href="/subsystems/vdi/vdi-structures/fix31/">fix31</a>
+*advx, <a href="/subsystems/vdi/vdi-structures/fix31/">fix31</a> *advy, <a href="/subsystems/vdi/vdi-structures/fix31/">fix31</a> *xoff, <a href="/subsystems/vdi/vdi-structures/fix31/">fix31</a> *yoff, int16_t *width, int16_t
+*height, int16_t **bitmap );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>void <a href="/subsystems/vdi/inquire-functions/v-getbitmap-info/">v_getbitmap_info</a> (int16_t handle, int16_t ch,
+                       <a href="/subsystems/vdi/vdi-structures/fix31/">fix31</a> *advx, <a href="/subsystems/vdi/vdi-structures/fix31/">fix31</a> *advy,
+                       <a href="/subsystems/vdi/vdi-structures/fix31/">fix31</a> *xoff, <a href="/subsystems/vdi/vdi-structures/fix31/">fix31</a> *yoff,
+                       int16_t *width, int16_t *height,
+                       int16_t **bitmap)
+{
+   <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0] = ch;
+
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 239;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = 1;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a> ();
+
+   *width  = <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0];
+   *height = <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[1];
+   *advx   = <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[2..3];
+   *advy   = <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[4..5];
+   *xoff   = <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[6..7];
+   *yoff   = <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[8..9];
+   *bitmap = <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[10..11];
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/aes/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>239   # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # Entry in <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # Entry in <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>1     # Entry in <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>12    # Entry in <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0]</td>
+  <td>ch</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0]</td>
+  <td>width</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[1]</td>
+  <td>height</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[2..3]</td>
+  <td>advx</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>+8</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[4..5]</td>
+  <td>advy</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>+12</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[6..7]</td>
+  <td>xoff</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>+16</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[8..9]</td>
+  <td>yoff</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>+20</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[10..11]</td>
+  <td>bitmap</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

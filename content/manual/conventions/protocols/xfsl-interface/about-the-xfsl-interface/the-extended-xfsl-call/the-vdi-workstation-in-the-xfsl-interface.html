@@ -1,0 +1,55 @@
+<!--
+{
+  "title": "The VDI workstation in the xFSL interface",
+  "path": "protokol/xfsl.u",
+  "id": "The_20VDI_20workstation_20in_20the_20xFSL_20interface",
+  "subsystem": "tos.hyp",
+  "description": "The VDI workstation in the xFSL interface",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 1
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>With the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-simplified-call-xfsl-input/#xfsl_input">xfsl_input</a> and <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/xfsl-init/">xfsl_init</a> calls one can pass the handle
+of a virtual VDI workstation already opened by the user in each
+case.
+</p>
+<p>The further behaviour of the font-selector depends on whether
+one actually passes a workstation handle or just a NULL:
+</p>
+<p>If one passes a valid handle, then the font-selector will try to
+ascertain the current font on the corresponding workstation and then -
+provided it matches the passed <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-font-flags/">font-flags</a> - to also set it and offer it
+for selection. If the current font does not match the
+<i>fontflags</i> setting (say if only vector fonts are to be offered
+but the current font is a bitmap font), then the font-selector will
+select a font from those on offer and present it as the current font.
+</p>
+<p>If the user now selects a font and closes the font-selector with
+'OK' then this font will also be set immediately on the passed
+workstation, so that the calling program no longer has to do this.
+</p>
+<p>For this one should note that the font-selector also opens its
+own VDI workstation and uses this internally and for the selection
+of the fonts. Amongst other things it will also call <a href="/subsystems/vdi/control-functions/vst-load-fonts/">vst_load_fonts</a>
+for this workstation (provided a GDOS is installed). This can lead to
+some unexpected results if no <a href="/subsystems/vdi/control-functions/vst-load-fonts/">vst_load_fonts</a> has been called yet on
+the passed workstation and the user selects a font in the
+font-selector that only becomes available after a <a href="/subsystems/vdi/control-functions/vst-load-fonts/">vst_load_fonts</a> call!
+</p>
+<br>
+<p>Instead of a workstation handle however one can also simply pass
+a NULL. The font-selector will then ascertain the current font from
+the passed parameters (for a <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-simplified-call-xfsl-input/#xfsl_input">xfsl_input</a> call) or from the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a>
+structure (for a <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/xfsl-init/">xfsl_init</a> call).
+</p>
+<p>The selected font will then (logically) only be returned in the
+parameters or the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a> structure and the caller then has to set it
+him/herself.
+</p>
+<!-- END_TOS.HYP -->
+</template>

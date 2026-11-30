@@ -1,0 +1,71 @@
+<!--
+{
+  "title": "fix31",
+  "path": "gem/vdi/structures/fix31.ui",
+  "id": "fix31",
+  "subsystem": "VDI",
+  "description": "fix31",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/structures/fix31.ui -->
+<p>The data type fix31 corresponds to the type LONG, and is
+required in connection with vector fonts where one calculates
+positions and steps in 1/65536. Here the width of a pixel corresponds
+to the value 65536. The upper 16 bits represent the <b>whole number
+part</b> and the lower 16 bits the <b>decimal part</b> of the number.
+</p>
+<p>Examples:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Hex</td>
+  <td>Dec</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td>$00010000</td>
+  <td>65536</td>
+  <td>1.0 pixels</td>
+</tr>
+<tr>
+  <td>$0001c000</td>
+  <td>114688</td>
+  <td>1.75 pixels</td>
+</tr>
+<tr>
+  <td>$fffec000</td>
+  <td>-81920</td>
+  <td>-1.25 pixels</td>
+</tr>
+<tr>
+  <td>$fffe4000</td>
+  <td>-114688</td>
+  <td>-1.75 pixels</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p><b>Important:</b> The decimal part may <i>never</i> be cut
+off!
+</p>
+<p>If you add advance widths (returned by <a href="/subsystems/vdi/inquire-functions/vqt-advance/">vqt_advance</a>) and you
+would like to determine the discrete coordinate for cursor placement,
+you should use the following code:
+</p>
+<pre>int16_t fix31_to_pixel( fix31 a )
+{
+   int16_t b;
+
+   b = (int16_t) (( a + 32768L ) &gt;&gt; 16 ); /* Round !! */
+   return( b );                           /* Return pixel value */
+}
+</pre>
+<p>See also: <a href="/subsystems/vdi/vdi-fundamentals/about-the-gdos/">GDOS</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/speedogdos/">SpeedoGDOS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

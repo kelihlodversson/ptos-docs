@@ -1,16 +1,23 @@
 import { parseFragment } from 'parse5';
-import { pages } from '../src/data/historical.ts';
+import { manualPages } from '../src/data/manual-articles.ts';
+import { nativeCalls, nativePath } from '../src/data/native-calls.ts';
 import { referencePages } from '../src/data/reference-content.ts';
 import { translationFindings } from './translation.mjs';
 
 const requested = new Set(process.argv.slice(2));
 const entries = [
-  ...pages('en').map(page => ({
-    slug: page.slug,
-    file: `content/en/${page.slug}.html`,
+  ...manualPages.map(page => ({
+    slug: page.href.split('/').at(-2),
+    file: page.file,
     markup: [page.introduction, ...page.facts.map(({ label, value }) => `${label}\n${value}`),
       page.noteBody, page.section, page.body, page.bindings?.assembly],
     text: [page.title, page.operation, page.prototype, page.bindings?.gfa],
+  })),
+  ...nativeCalls.map(call => ({
+    slug: nativePath(call.name).split('/').at(-2),
+    file: `content/native/${nativePath(call.name).split('/').at(-2)}.html`,
+    markup: Object.entries(call.parts).filter(([name]) => name !== 'gfa').map(([, value]) => value),
+    text: [call.title, call.prototype, call.parts.gfa],
   })),
   ...referencePages.map(page => ({
     slug: page.name.toLowerCase(),

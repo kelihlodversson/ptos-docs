@@ -12,7 +12,7 @@ import NativeTarget from './NativeTarget.astro';
 import { catalog, paratosSourceTree, ptosSourceTree } from '../data/catalog';
 import { nativeCalls, nativePath } from '../data/native-calls';
 import type { NativeCall } from '../data/native-calls';
-import { englishPage, manualBreadcrumbs, nativeSection } from '../data/manual-structure';
+import { manualBreadcrumbs, nativeSection } from '../data/manual-structure';
 import { ssystemModePath } from '../data/ssystem-modes';
 
 interface Props { call: NativeCall }
@@ -22,18 +22,12 @@ const params: [string, string][] = call.params ?? call.args.map(([name, , info])
 const relatedPath = (name: string) => nativeCalls.some(entry => entry.name === name && entry.embeddedInSsystem)
   ? ssystemModePath(name)
   : catalog.find(entry => entry.name === name)?.href ?? nativePath(name);
-const adapted = englishPage(call.name.toLowerCase());
-const legacyArticle = adapted?.native === nativePath(call.name) ? adapted : undefined;
-const historicalFact = (label: string) => legacyArticle?.facts.find(fact => fact.label === label)?.value;
-const historicalAvailability = parts['historical-availability'];
-const assembly = parts.assembly ?? legacyArticle?.bindings?.assembly;
-const legacyPrototype = legacy?.prototype ?? legacyArticle?.prototype;
-const legacyDescription = parts['historical-description'] ?? historicalFact('Description:');
-const legacyReturns = parts['historical-returns'] ?? historicalFact('Return value:');
+const { assembly, gfa, 'historical-availability': historicalAvailability,
+  'historical-description': legacyDescription, 'historical-returns': legacyReturns } = parts;
 ---
 <Layout title={call.name} description={call.title} running="GEMDOS"
   breadcrumbs={manualBreadcrumbs('gemdos', nativeSection(call.name))}>
-  <article id={legacy?.id ?? legacyArticle?.id}>
+  <article id={legacy?.id}>
     <Masthead name={call.name} title={call.title} subsystem="GEMDOS" />
     <section aria-labelledby="prm-prototype-heading">
       <h2 id="prm-prototype-heading" class="prm-section-heading">C Prototype</h2>
@@ -80,8 +74,8 @@ const legacyReturns = parts['historical-returns'] ?? historicalFact('Return valu
       </NativeTarget>
       <NativeTarget slot="arm" {call} cpu="arm" />
       <NativeTarget slot="x32" {call} cpu="x32" />
-      <GfaBinding slot="gfa" symbol={call.name} subsystem="GEMDOS" code={parts.gfa ?? legacyArticle?.bindings?.gfa}
-        raw={legacy?.raw ?? legacyArticle?.bindings?.raw ?? (call.status !== 'experimental' && !call.targets?.['68k'] ? {
+      <GfaBinding slot="gfa" symbol={call.name} subsystem="GEMDOS" code={gfa}
+        raw={legacy?.raw ?? (call.status !== 'experimental' && !call.targets?.['68k'] ? {
           routine: 'GEMDOS', opcode: call.opcode,
           args: call.args.map(([operand, bytes], index) => ({
             width: bytes === 2 ? 'W' : 'L',
@@ -91,8 +85,8 @@ const legacyReturns = parts['historical-returns'] ?? historicalFact('Return valu
         discardResult={/^void\s/.test(call.prototype)} />
     </TargetPanels>
     {legacyDescription && <section class="historical-entry" aria-labelledby="historical-mint">
-      <h2 id="historical-mint" class="prm-section-heading ruled">Historical {legacy ? 'MiNT ' : ''}reference</h2>
-      {legacyPrototype && <p>Historical C declaration <code>{legacyPrototype}</code></p>}
+      <h2 id="historical-mint" class="prm-section-heading ruled">{legacy?.heading ?? 'Historical reference'}</h2>
+      {legacy?.prototype && <p>Historical C declaration <code>{legacy.prototype}</code></p>}
       <div set:html={formatHistoricalTables(legacyDescription)} />
       <h3 class="prm-section-heading">Historical return values</h3>
       <div set:html={formatHistoricalTables(legacyReturns)} />

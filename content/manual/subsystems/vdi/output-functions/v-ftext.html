@@ -1,0 +1,100 @@
+<!--
+{
+  "title": "v_ftext",
+  "path": "gem/vdi/output/v_ftext.ui",
+  "id": "v_ftext",
+  "subsystem": "VDI",
+  "description": "Output an outline (vector) font text.",
+  "prototype": "void v_ftext ( int16_t handle, int16_t x, int16_t y, int8_t\n*string );",
+  "operation": "Output an outline (vector) font\ntext.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_ftext.ui -->
+»Output Outlined Text« - Output an outline (vector) font
+text.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_ftext.ui -->
+241
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_ftext.ui -->
+The call v_ftext outputs an outline (vector) text string
+(NULL-terminated) to a workstation, paying regard to spacing
+remainders. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">x</td>
+<td> X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">y</td>
+<td> Y-coordinate of starting position
+</td></tr>
+
+<tr><td class="historical-nowrap">string</td>
+<td> Pointer to text string (NULL-terminated)
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Notes:</b> In contrast to <a href="/subsystems/vdi/output-functions/v-gtext/">v_gtext</a>, the function respects
+also the set kerning attributes, and takes the remainder amounts from
+<a href="/subsystems/vdi/inquire-functions/vqt-f-extent/">vqt_f_extent</a> into account; it also calculates internally with a
+precision of 1/65536 pixels, both of which ensure better positioning
+of the individual characters.
+<br>&nbsp;
+<br>To output 16-bit Speedo character strings, you can use
+v_ftext16.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_ftext.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_ftext.ui -->
+FSMGDOS, <a href="/subsystems/vdi/vdi-fundamentals/speedogdos/">SpeedoGDOS</a> 4.00 onwards, and as of <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> 3.00.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_ftext.ui -->
+<a href="/subsystems/vdi/output-functions/">Output functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_ftext.ui -->
+<a href="/subsystems/vdi/output-functions/bindings-for-v-ftext/">Binding</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-gtext/">v_gtext</a> &nbsp; <a href="/subsystems/vdi/output-functions/v-ftext-offset/">v_ftext_offset</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/speedogdos/">SpeedoGDOS</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> &nbsp; <a href="/subsystems/vdi/vdi-structures/fix31/">fix31</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

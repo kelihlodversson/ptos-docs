@@ -1,0 +1,100 @@
+<!--
+{
+  "title": "Fsnext",
+  "path": "gemdos/file/fsnext.ui",
+  "id": "Fsnext",
+  "subsystem": "GEMDOS",
+  "description": "Search for next file entry.",
+  "prototype": "int16_t Fsnext ( void );",
+  "operation": "Search for next file entry.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/fsnext/bindings-for-fsnext/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 79,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+»search next file« - Search for next file entry.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+79
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+The GEMDOS routine Fsnext searches for the next file entry that
+matches the criteria specified in <a href="/subsystems/gemdos/file-functions/fsfirst/">Fsfirst</a>. It should be called as
+often as necessary after a <a href="/subsystems/gemdos/file-functions/fsfirst/">Fsfirst</a> call to find all files that match
+the search criteria.
+<br>&nbsp;
+<br>Be aware that this function uses the application's DTA which
+initially shares its memory location with the processes' command line.
+Hence using this function without first assigning a new DTA will
+corrupt the command line.
+<br>&nbsp;
+<br><b>Note:</b> If the program runs in the <a href="/subsystems/gemdos/process-functions/pdomain/#MiNT-domain">MiNT-domain</a>, Fsnext
+will return lower case filenames. As <a href="/subsystems/gemdos/support-for-alternative-file-systems/#File-systems">file-systems</a> exist that are case
+sensitive, you should avoid making such conversions manually. However,
+if you absolutely need upper case filenames you should use <a href="/subsystems/gemdos/process-functions/pdomain/">Pdomain</a> to
+make your program run in the <a href="/subsystems/gemdos/process-functions/pdomain/#TOS-domain">TOS-domain</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+The function returns 0 if a matching file was found, else a
+negative error-message.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+<a href="/subsystems/gemdos/file-functions/fsnext/bindings-for-fsnext/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fgetdta/">Fgetdta</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fsetdta/">Fsetdta</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fsfirst/">Fsfirst</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+<br>&nbsp;
+<pre>move.w    #79,-(sp)    ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fsnext.ui -->
+Fehler%=Gemdos(&H4F)
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,45 @@
+<!--
+{
+  "title": "stackLoad",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "stackLoad",
+  "subsystem": "tos.hyp",
+  "description": "stackLoad",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p><i>stackLoad</i> activates a new CPU stack (a7).
+</p>
+<p>This is required when one wants to call a routine in the Atari
+context from a Mac context during which an arbitrary CPU stack is
+active, i.e. before a mode-change with '<a href="/os-variants/emulators/magic-mac-specifics/the-magic-mac-cookie/modeatari/">modeAtari</a>' has been performed.
+A switch to another stack is necessary then, because the memory area
+that a7 is currently using may be blanked out through the switch to
+Atari-mode, which could lead to the CPU freezing (see also the
+relevant parts of '<a href="/os-variants/emulators/magic-mac-specifics/exceptions-under-magic-mac/">Exceptions under MagiC Mac</a>').
+</p>
+<p>Instead of simply placing the a7 onto the new stack, one should
+use 'stackLoad'. Basically this function does the same thing, but it
+also informs the MacOS about this (by setting some global variables).
+As a result the MacOS does not check a7 periodically in the meantime.
+The reason is because otherwise, with certain MacOS versions (prior to
+7.5 and again as of 7.5.3), the MacOS would issue a stack overflow
+message even though this has not occurred.
+</p>
+<p>If virtual memory is active, this call also prevents this stack
+area being offloaded, which could result in the computer freezing in
+some circumstances.
+</p>
+<p>Usage: In a0 one should pass a pointer to a MemArea structure
+(see above). This must contain a pointer to the start (lowest address)
+of the stack as well as its length (respect '<a href="/os-variants/emulators/magic-mac-specifics/the-magic-mac-cookie/minstacksize/">minStackSize</a>'!). The
+routine will destroy the registers a0 and a1 and sets a7 to the value
+of &lt;MemArea.start+MemArea.length&gt;.
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -24,6 +24,8 @@ interface ReferenceDetails {
 interface ReferenceMetadata extends ReferenceDetails {
   name: string;
   subsystem: string;
+  section: string;
+  translation?: 'verified' | 'needs-review';
   title: string;
   operation: string;
   syntax: string;
@@ -41,6 +43,3 @@ function readReference(slug: string) {
 
 export const referencePages = documentSlugs('reference').filter(slug => slug !== 'ssystem').map(readReference);
 export const ssystemReference = readDocument<ReferenceDetails & { id?: string; gfaTrap?: GfaTrap }>('reference', 'ssystem');
-const details = new Map<string, ReferenceDetails>(referencePages.map(page => [page.name, page]));
-details.set('Ssystem', ssystemReference.metadata);
-export const referenceDetails = (name: string) => details.get(name);

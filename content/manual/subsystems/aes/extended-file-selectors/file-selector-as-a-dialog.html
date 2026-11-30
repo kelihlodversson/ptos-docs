@@ -1,0 +1,31 @@
+<!--
+{
+  "title": "File-selector as a dialog",
+  "path": "gem/aes/fslx_/use.ui",
+  "id": "File-selector_20as_20a_20dialog",
+  "subsystem": "AES",
+  "description": "File-selector as a dialog",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 1
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/use.ui -->
+<pre>fsel = <a href="/subsystems/aes/extended-file-selectors/fslx-do/">fslx_do</a>(..., &amp;button, &amp;nfiles, ...);
+
+if (fsel) /* Was the selector open? */
+{
+   if (button)
+   {
+      while (--nfiles) /* Several files? */
+         <a href="/subsystems/aes/extended-file-selectors/fslx-getnxtfile/">fslx_getnxtfile</a>(...);   /* Get them all */
+   }
+
+   <a href="/subsystems/aes/extended-file-selectors/fslx-close/">fslx_close</a>(fsel); /* Release everything again */
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

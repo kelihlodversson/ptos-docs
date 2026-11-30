@@ -1,0 +1,114 @@
+<!--
+{
+  "title": "Bindings for vq_devinfo",
+  "path": "gem/vdi/inquire/vq_devinfo.ui",
+  "id": "Bindings_20for_20vq_devinfo",
+  "subsystem": "VDI",
+  "description": "Bindings for vq_devinfo",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 36
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vq_devinfo.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/subsystems/vdi/inquire-functions/vq-devinfo/">vq_devinfo</a> ( int16_t handle, int16_t device, int16_t
+*dev_open, int8_t *file_name, int8_t *device_name );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>void <a href="/subsystems/vdi/inquire-functions/vq-devinfo/">vq_devinfo</a> (int16_t handle, int16_t device,
+                 int16_t *dev_open, int8_t *file_name,
+                 int8_t *device_name)
+{
+   <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0] = device;
+
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 248;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = 1;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a> ();
+
+   *dev_open = <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>[0];
+   dev_name[0..p]    = <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>[1..p-1];
+   file_name[0..i-1] = <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0..i-1]
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/aes/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>248   # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # Entry in <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>p     # Entry in <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>1     # Entry in <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>i     # Entry in <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0]</td>
+  <td>device</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0..i-1]</td>
+  <td>file_name[0..i-1]</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>[0]</td>
+  <td>dev_open</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>[1..p-1]</td>
+  <td>device_name[0..p-2]</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

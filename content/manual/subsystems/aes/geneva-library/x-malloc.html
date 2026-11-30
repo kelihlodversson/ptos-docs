@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "x_malloc",
+  "path": "gem/aes/geneva_/x_malloc.ui",
+  "id": "x_malloc",
+  "subsystem": "AES",
+  "description": "Allocate memory from Geneva.",
+  "prototype": "void x_malloc( void **addr, int32_t size );",
+  "operation": "Allocate memory from Geneva.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/geneva-library/x-malloc/bindings-for-x-malloc/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_malloc.ui -->
+»memory allocation« - Allocate memory from Geneva.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_malloc.ui -->
+29062
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_malloc.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">size</td>
+<td> Number of bytes to be reserved
+</td></tr>
+
+<tr><td class="historical-nowrap">addr</td>
+<td> Pointer to a pointer which receives the address of an allocated
+block, or 0L
+
+</td></tr>
+</tbody></table></div>
+
+<br>This function allocates memory, much in the same way <a href="/subsystems/gemdos/memory-management/malloc/">Malloc</a> or
+malloc does. The only major difference is that it comes without the
+extra overhead of malloc. Since Geneva takes this memory from the same
+pool as the rest of its memory, it is also not as likely to cause
+memory fragmentation if the application allocates lots of small blocks
+using this call as it is when doing so with <a href="/subsystems/gemdos/memory-management/malloc/">Malloc</a>.
+<br>&nbsp;
+<br>If no memory could be allocated, the <i>addr</i> is set to NULL
+(0L).
+<br>&nbsp;
+<br>Unlike the <a href="/subsystems/gemdos/">GEMDOS</a> <a href="/subsystems/gemdos/memory-management/malloc/">Malloc</a> function, this function does not accept
+the "size" -1L.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_malloc.ui -->
+The function have no return value.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_malloc.ui -->
+The function is only available under Geneva since Release 004.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_malloc.ui -->
+<a href="/subsystems/aes/geneva-library/">Geneva library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_malloc.ui -->
+<a href="/subsystems/aes/geneva-library/x-malloc/bindings-for-x-malloc/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/geneva_/x_malloc.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/aes/geneva-library/x-malloc/">x_malloc</a>( void **addr, int32_t size )
+{
+   (int32_t)int_in[0] = size;
+
+   addr_in[0] = addr;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(29062);
+
+   return;
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

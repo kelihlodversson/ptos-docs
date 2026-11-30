@@ -1,0 +1,34 @@
+<!--
+{
+  "title": "Bindings for Getmpb",
+  "path": "bios/function/getmpb.u",
+  "id": "Bindings_20for_20Getmpb",
+  "subsystem": "BIOS",
+  "description": "Bindings for Getmpb",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/function/getmpb.u -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> VOID <a href="/subsystems/bios/getmpb/">Getmpb</a> ( <a href="/subsystems/bios/bios-structures/mpb/">MPB</a> *ptr );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       ptr          ; Offset 2
+move.w    #0,-(sp)     ; Offset 0
+trap      #13          ; Call <a href="/subsystems/bios/">BIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

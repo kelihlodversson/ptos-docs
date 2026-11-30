@@ -1,0 +1,92 @@
+<!--
+{
+  "title": "read_rlow",
+  "path": "xbios/startrac/read_rlo.ui",
+  "id": "read_rlow",
+  "subsystem": "XBIOS",
+  "description": "Read low register",
+  "prototype": "int32_t xbios ( 500, 200 );",
+  "operation": "Read low register",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/read-rlow/bindings-for-read-rlow/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 500,
+      "args": [
+        {
+          "width": "W",
+          "operand": "#200"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rlo.ui -->
+»read_rlow« - Read low register
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rlo.ui -->
+500, 200
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rlo.ui -->
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rlo.ui -->
+bit 0 -&gt; SWAES
+<br>bit 1 -&gt; SWDIGIN
+<br>bit 2 -&gt; TAKT0
+<br>bit 3 -&gt; TAKT1
+<br>bit 4 -&gt; EXTAKT
+<br>bit 5 -&gt; EXTEX
+<br>bit 6 -&gt; EXTTF
+<br>bit 7 -&gt; EXTTW
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rlo.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rlo.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See Also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rlo.ui -->
+<a href="/subsystems/xbios/sound-routines/read-rlow/bindings-for-read-rlow/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/read_rlo.ui -->
+<br>&nbsp;
+<pre>move.w    #200,-(sp)   ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,338 @@
+<!--
+{
+  "title": "Messages from Geneva",
+  "path": "gem/aes/evnt_/messages/description/geneva.ui",
+  "id": "Messages_20from_20Geneva",
+  "subsystem": "AES",
+  "description": "Messages from Geneva",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/messages/description/geneva.ui -->
+<dl>
+<dd><a id="X_MN_SELECTED"></a></dd>
+<dt><b>X_MN_SELECTED (0xE000)</b></dt>
+<dd>
+<p>
+<br>This message is either accompanied by the <a href="/subsystems/aes/event-library/evnt-multi/#MU_MESAG">MU_MESAG</a> bit of an
+<a href="/subsystems/aes/event-library/evnt-multi/">evnt_multi</a> return, or is returned by the <a href="/subsystems/aes/event-library/evnt-mesag/">evnt_mesag</a> call. When this
+message occurs, the message buffer contains:
+<br>&nbsp;
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Portion</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td>msg[0]</td>
+  <td>0xE000</td>
+</tr>
+<tr>
+  <td>msg[3]</td>
+  <td>The object index of the menu title selected</td>
+</tr>
+<tr>
+  <td>msg[4]</td>
+  <td>The object index of the selected menu item</td>
+</tr>
+<tr>
+  <td>msg[5], [6]</td>
+  <td>The object tree of the menu item selected</td>
+</tr>
+<tr>
+  <td>msg[7]</td>
+  <td>The handle of the window containing the menu</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>This feature is used in conjunction with the <a href="/subsystems/aes/window-library/wind-set/">wind_set</a> option
+<a href="/subsystems/aes/window-library/overview-of-the-wind-get-set-subfunctions/#X_WF_MENU">X_WF_MENU</a>, described in detail, below.
+<br>&nbsp;
+</dd><dd><a id="X_WM_SELECTED"></a></dd>
+<p></p>
+
+
+<dt><b>X_WM_SELECTED (0xE100)</b></dt>
+<dd>
+<p>
+<br>This message is received when the user clicks on a window gadget
+in a window whose flags were modified with the wind_tree function. It
+only occurs when the <a href="/subsystems/aes/aes-structures/wind-tree/#X_WTFL_CLICKS">X_WTFL_CLICKS</a> attribute is off. If the user
+clicks on one of the normal scroll gadgets or arrows, a standard
+<a href="/subsystems/aes/event-library/messages/#WM_ARROWED">WM_ARROWED</a> message is sent to the application. However, when the user
+clicks on any other gadget, an X_WM_SELECTED message is sent:
+<br>&nbsp;
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Portion</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td>msg[0]</td>
+  <td>0xE100</td>
+</tr>
+<tr>
+  <td>msg[3]</td>
+  <td>The handle of the window containing the gadget</td>
+</tr>
+<tr>
+  <td>msg[4]</td>
+  <td>The object index of the window tree object the user</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>clicked on</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>This feature is used by the Task Manager's
+"Keyboard..." dialog.
+<br>&nbsp;
+</dd><dd><a id="X_GET_HELP"></a></dd>
+<p></p>
+
+
+<dt><b>X_GET_HELP (0xE200)</b></dt>
+<dd>
+<p>
+<br>This message is sent to the Help display program when the user
+requests help on a certain topic. The message is actually comprised of
+two parts. When the application sees the X_GET_HELP message, it must
+then use the <a href="/subsystems/aes/application-library/appl-read/">appl_read</a> function to get the entire remainder of the
+message, whether it intends to use the whole thing or not. The first
+part of the message is comprised of the following values:
+<br>&nbsp;
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Portion</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td>msg[0]</td>
+  <td>0xE200</td>
+</tr>
+<tr>
+  <td>msg[1]</td>
+  <td>Application ID</td>
+</tr>
+<tr>
+  <td>msg[2]</td>
+  <td>Length of the second part ofthe message</td>
+</tr>
+<tr>
+  <td>msg[3]</td>
+  <td>Length of the topic portion of the message, including</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>the NUL terminator</td>
+</tr>
+<tr>
+  <td>msg[4]</td>
+  <td>Length of the filename portion of the message, including</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>the NUL terminator</td>
+</tr>
+<tr>
+  <td>msg[5]</td>
+  <td>Upper/lowercase sensitivity. If non-zero, the topic is</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>case-sensitive.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>The second part of the message contains the actual text of the
+topic and filename fields. This can be read with one or more calls to
+<a href="/subsystems/aes/application-library/appl-read/">appl_read</a>.
+<br>&nbsp;
+<br>Example:
+<br>&nbsp;
+<pre>    void read_string( char *s, int max, int size )
+    {
+      char dummy;
+
+      if( size&lt;=max )               /* the whole string fits */
+        <a href="/subsystems/aes/application-library/appl-read/">appl_read</a>( my_application_id, size, s );
+      else
+      {
+        /* read what we can */
+        <a href="/subsystems/aes/application-library/appl-read/">appl_read</a>( my_application_id, max-1, s);
+        s[max-1] = '\0';            /* terminate the string   */
+        /* now, get the remaining bytes of the string         */
+        for( size=size-(max-1); size&gt;0; size-- )
+           <a href="/subsystems/aes/application-library/appl-read/">appl_read</a>( my_application_id, 1, &amp;dummy );
+      }
+    }
+
+    main()
+    {
+      int msg[8], caps_sens;
+      char topic[20], filename[100];
+
+      <a href="/subsystems/aes/event-library/evnt-mesag/">evnt_mesag</a>( msg );
+      switch( msg[0] )
+      {
+        case X_GET_HELP:
+           caps_sens = msg[5];
+          /* Read the topic portion */
+           read_string( topic, sizeof(topic), msg[3] );
+          /* Read the filename portion */
+            read_string( filename, sizeof(filename). msg[4] );
+          /* Do whatever with it... */
+</pre>
+</dd><dd><a id="X_WM_HSPLIT"></a></dd>
+<p></p>
+
+
+<dt><b>X_WM_HSPLIT (0xE400)</b></dt>
+<dd>
+<p>
+<br>This message is sent to an application when the position of the
+horizontal split bar has changed:
+<br>&nbsp;
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Portion</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td>msg[0]</td>
+  <td>0xE400</td>
+</tr>
+<tr>
+  <td>msg[1]</td>
+  <td>Application ID</td>
+</tr>
+<tr>
+  <td>msg[2]</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>msg[3]</td>
+  <td>Handle of the window being affected</td>
+</tr>
+<tr>
+  <td>msg[4]</td>
+  <td>The new offset (in pixels) of the split bar</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>The application is then free to either act upon this message and
+change the split bar position with <a href="/subsystems/aes/window-library/wind-set/">wind_set</a>(<a href="/subsystems/aes/window-library/overview-of-the-wind-get-set-subfunctions/#X_WF_HSPLIT">X_WF_HSPLIT</a>), or to ignore
+the message completely.
+<br>&nbsp;
+<br>See the <a href="/subsystems/aes/window-library/x-wind-create/">x_wind_create</a> function for more information.
+<br>&nbsp;
+</dd><dd><a id="X_WM_ARROWED2"></a></dd>
+<p></p>
+
+
+<dt><b>X_WM_ARROWED2 (0xE600)</b></dt>
+<dd>
+<p>
+<br>This message is sent to an application when the user has licked on
+one of the arrow or scroll bar gadgets which are not reported by the
+normal <a href="/subsystems/aes/event-library/messages/#WM_ARROWED">WM_ARROWED</a> message. X_WM_ARROWED2 reports changes in gadgets
+which are below a vertical split bar and/or to the right of a
+horizontal split bar. The format of a X_WM_ARROWED2 message is
+identical to that of <a href="/subsystems/aes/event-library/messages/#WM_ARROWED">WM_ARROWED</a>.
+<br>&nbsp;
+<br>See the <a href="/subsystems/aes/window-library/x-wind-create/">x_wind_create</a> function for more information.
+<br>&nbsp;
+</p></dd><dd><a id="X_WM_HSLID2"></a></dd>
+<p></p>
+
+
+<dt><b>X_WM_HSLID2 (0xE700)</b></dt>
+<dd>
+<p>
+<br>This message is sent to an application when the user has dragged
+the second horizontal scroll gadget, which appears to the right of a
+horizontal split bar. The format of this message is identical to that
+of <a href="/subsystems/aes/event-library/messages/#WM_HSLID">WM_HSLID</a>.
+<br>&nbsp;
+<br>See the <a href="/subsystems/aes/window-library/x-wind-create/">x_wind_create</a> function for more information.
+<br>&nbsp;
+</p></dd><dd><a id="X_WM_VSLID2"></a></dd>
+<p></p>
+
+
+<dt><b>X_WM_VSLID2 (0xE800)</b></dt>
+<dd>
+<p>
+<br>This message is sent to an application when the user has dragged
+the second vertical scroll gadget, which appears below a vertical
+split bar. The format of this message is identical to that of
+<a href="/subsystems/aes/event-library/messages/#WM_VSLID">WM_VSLID</a>.
+<br>&nbsp;
+<br>See the <a href="/subsystems/aes/window-library/x-wind-create/">x_wind_create</a> function for more information.
+<br>&nbsp;
+</p></dd><dd><a id="X_WM_OBJECT"></a></dd>
+<p></p>
+
+
+<dt><b>X_WM_OBJECT (0xE900) (since Release 003)</b></dt>
+<dd>
+<p>
+<br>This message type is returned to an application when it uses
+<a href="/subsystems/aes/window-library/wind-set/">wind_set</a> mode <a href="/subsystems/aes/window-library/overview-of-the-wind-get-set-subfunctions/#X_WF_OBJHAND">X_WF_OBJHAND</a> to affect the manner in which window
+gadgets are handled.
+<br>&nbsp;
+<br>If an application receives this message, it is because the
+object tree handler routine instructed Geneva not to process the mouse
+click on a window gadget as a normal event. Instead, a special message
+is returned to the application:
+<br>&nbsp;
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Portion</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td>msg[0]</td>
+  <td>0xE900</td>
+</tr>
+<tr>
+  <td>msg[1]</td>
+  <td>Application ID</td>
+</tr>
+<tr>
+  <td>msg[2]</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>msg[3]</td>
+  <td>Handle of the window containing the object</td>
+</tr>
+<tr>
+  <td>msg[4]</td>
+  <td>Object tree index of the object which was clicked</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Note that in order for Geneva to determine that the mouse has
+been clicked on an object in a window's tree structure, it must be of
+type <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-flags/#EXIT">EXIT</a> or <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-flags/#TOUCHEXIT">TOUCHEXIT</a>. Geneva's default window gadgets already have
+these attributes set correctly.
+<br>&nbsp;
+<br>See also: <a href="/subsystems/aes/window-library/wind-set/">wind_set</a> mode &nbsp; <a href="/subsystems/aes/window-library/overview-of-the-wind-get-set-subfunctions/#X_WF_OBJHAND">X_WF_OBJHAND</a>.
+<br>&nbsp;
+<p></p>
+
+</dd>
+</dl>
+<!-- END_TOS.HYP -->
+</template>

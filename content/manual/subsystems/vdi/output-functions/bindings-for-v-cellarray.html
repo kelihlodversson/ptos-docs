@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "Bindings for v_cellarray",
+  "path": "gem/vdi/output/v_cellarray.ui",
+  "id": "Bindings_20for_20v_cellarray",
+  "subsystem": "VDI",
+  "description": "Bindings for v_cellarray",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 5
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/output/v_cellarray.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/subsystems/vdi/output-functions/v-cellarray/">v_cellarray</a> ( int16_t handle, int16_t *<a href="/subsystems/vdi/vdi-structures/pxyarray/">pxyarray</a>, int16_t
+row_length, int16_t el_used, int16_t num_rows, int16_t wrt_mode,
+int16_t *colarray );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>void <a href="/subsystems/vdi/output-functions/v-cellarray/">v_cellarray</a> (int16_t handle, int16_t *<a href="/subsystems/vdi/vdi-structures/pxyarray/">pxyarray</a>,
+                  int16_t row_length, int16_t el_used,
+                  int16_t num_rows,  int16_t wrt_mode,
+                  int16_t *colarray)
+{
+   int16_t n;
+
+   n = row_length * num_rows;
+
+   <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0..n-1] = colarray[0..n-1];
+   <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[0..3] = <a href="/subsystems/vdi/vdi-structures/pxyarray/">pxyarray</a>[0..3];
+
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0]  = 10;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1]  = 2;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3]  = n;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6]  = handle;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[7]  = row_length;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[8]  = el_used;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[9]  = num_rows;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[10] = wrt_mode;
+
+   <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a> ();
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/aes/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>10    # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>2     # entry in <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # entry in <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>n     # entry in <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>0     # entry in <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+14</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[7]</td>
+  <td>row_length</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+16</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[8]</td>
+  <td>el_used</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+18</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[9]</td>
+  <td>num_rows</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+20</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[10]</td>
+  <td>wrt_mode</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0..n-1]</td>
+  <td>colarray[0..n-1]</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[0..3]</td>
+  <td><a href="/subsystems/vdi/vdi-structures/pxyarray/">pxyarray</a>[0..3]</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> n is here the number of lines * number of columns
+of the cell array.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

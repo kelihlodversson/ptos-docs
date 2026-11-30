@@ -1,0 +1,39 @@
+<!--
+{
+  "title": "Bit-image drivers",
+  "path": "gem/vdi/vdi_en.u",
+  "id": "Bit-image_20drivers",
+  "subsystem": "VDI",
+  "description": "Bit-image drivers",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 2
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<a id="GDOS_20Driver_2C_20Bit-Image"></a>
+<a id="Drivers_2C_20Bit-image"></a>
+<p>With the aid of a bit-image driver, all applications that can
+output via GDOS can print directly to a file.
+</p>
+<p>With <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> drivers, one can set the page format and the name of
+the bit-image file for <a href="/subsystems/vdi/control-functions/v-opnwk/">v_opnwk</a>. The filename can also be passed with
+the help of <a href="/subsystems/vdi/inquire-functions/vq-extnd/">vq_extnd</a>:
+</p>
+<pre><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1]   = 4;
+<a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[2]    = 1157;
+<a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[3..4] = Pointer to the filename (BYTE *);
+<a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[5..6] = Pointer to the error variable (int16_t *);
+<a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[7]    = 0;
+</pre>
+<p><b>Note:</b> One can certainly argue about the sense or
+nonsense of this feature, since <a href="/subsystems/vdi/inquire-functions/vq-extnd/">vq_extnd</a> is actually a pure
+information function!
+</p>
+<p>See lso: <a href="/subsystems/vdi/vdi-fundamentals/gdos-drivers/">GDOS drivers</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/the-make-up-of-the-assign-sys-file/">ASSIGN.SYS file</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

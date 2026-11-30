@@ -1,0 +1,33 @@
+<!--
+{
+  "title": "The directory handle descriptor (DHD)",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "The_20directory_20handle_20descriptor_20_28DHD_29",
+  "subsystem": "tos.hyp",
+  "description": "The directory handle descriptor (DHD)",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<a id="Directory_20handle_20descriptor"></a>
+<a id="Descriptor_2C_20Directory_20handle"></a>
+<p>The directory handles are required for
+<a href="/subsystems/gemdos/directory-functions/dopendir/">Dopendir</a>/<a href="/subsystems/gemdos/directory-functions/dclosedir/">Dclosedir</a>/<a href="/subsystems/gemdos/directory-functions/drewinddir/">Drewinddir</a>. Unlike the file descriptors (FDs) the
+kernel does not hold a list of opened directory handles (DH). When a
+process terminates, the <a href="/os-variants/magic/magic-s-xfs-concept/">XFS</a> is called via the function <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-pterm/">xfs_pterm</a>
+and must release all DHs created for the process.
+</p>
+<p>The XFS can obtain the owner of a DH with the kernel pointer
+<i>act_pd.</i> For the kernel a DH looks like the following; these
+entries have to be created by the XFS:
+</p>
+<pre><a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-directory-handle-descriptor-dhd/dhd-dmd/">dhd_dmd</a>:  DS.L   1   /* 0x00: Pointer to DMD  */
+</pre>
+<p>See also: <a href="/os-variants/magic/magic-s-xfs-concept/">MagiC's XFS-concept</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/">DMD</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

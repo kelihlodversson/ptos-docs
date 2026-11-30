@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "EgetShift",
+  "path": "xbios/bildscrm/egetshif.ui",
+  "id": "EgetShift",
+  "subsystem": "XBIOS",
+  "description": "Reads the shift mode register (the current mode of the video shifter).",
+  "prototype": "int16_t EgetShift( void );",
+  "operation": "Reads the shift mode\nregister (the current mode of the video shifter).",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/screen-functions/egetshift/bindings-for-egetshift/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 81,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+»Get current shift mode value« - Reads the shift mode
+register (the current mode of the video shifter).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+81
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+The XBIOS routine EgetShift reads out the shift mode register
+and returns the contents of the register.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+The function returns the value of the register, with the
+following assignments:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Bit</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>0..3</td>
+  <td>Number of the colour register bank</td>
+</tr>
+<tr>
+  <td>8..10</td>
+  <td>Mode, according to <a href="/subsystems/xbios/screen-functions/getrez/">Getrez</a></td>
+</tr>
+<tr>
+  <td>12</td>
+  <td>Hyper-mono (c.f. <a href="/subsystems/xbios/screen-functions/esetgray/">EsetGray</a>)</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td>Smear mode (c.f. <a href="/subsystems/xbios/screen-functions/esetsmear/">EsetSmear</a>)</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+The function is available only in the TOS of the Atari TT.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+<a href="/subsystems/xbios/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+<a href="/subsystems/xbios/screen-functions/egetshift/bindings-for-egetshift/">Binding</a> &nbsp; <a href="/subsystems/xbios/screen-functions/esetshift/">EsetShift</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/egetshif.ui -->
+<br>&nbsp;
+<pre>move.w    #81,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

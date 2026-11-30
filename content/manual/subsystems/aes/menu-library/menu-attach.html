@@ -1,0 +1,152 @@
+<!--
+{
+  "title": "menu_attach",
+  "path": "gem/aes/menu_/menu_attach.ui",
+  "id": "menu_attach",
+  "subsystem": "AES",
+  "description": "Add, alter, delete or obtain information about a submenu.",
+  "prototype": "int16_t menu_attach ( int16_t mode, OBJECT *tree, int16_t item,\nMENU *mdata );",
+  "operation": "Add, alter, delete or obtain information\nabout a submenu.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/menu-library/menu-attach/bindings-for-menu-attach/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_attach.ui -->
+»Menu attach« - Add, alter, delete or obtain information
+about a submenu.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_attach.ui -->
+37
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_attach.ui -->
+The call menu_attach permits adding, deleting or altering a
+submenu. In addition one can obtain information about a submenu. The
+following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">mode</td>
+<td> <b>Desired action:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Get information about a submenu and store it in <i>mdata</i>
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Add to, or alter, a submenu whose description is stored in
+<i>mdata</i>; if <i>mdata</i> has the value NULL, the submenu will
+be removed
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Direct removal of a submenu; <i>mdata</i> should be a
+NULL-pointer
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">tree</td>
+<td> Address of the menu object tree
+</td></tr>
+
+<tr><td class="historical-nowrap">item</td>
+<td> Index of the object with which the submenu is (or should
+become) connected, or from which the submenu should be removed or
+altered
+</td></tr>
+
+<tr><td class="historical-nowrap">mdata</td>
+<td> <a href="/subsystems/aes/aes-structures/menu/">MENU</a> structure of the submenu
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> If possible, not more than <i>one</i> submenu
+level should be created for a menu entry, though up to <i>four</i>
+levels are supported. The number of submenus per menu is restricted to
+64.
+<br>&nbsp;
+<br>If a menu item is expected to have a submenu attachment, the
+<a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-types/#G_STRING">G_STRING</a> must be padded with blanks to the width of the menu.
+<br>&nbsp;
+<br>Attaching a submenu to a menu item is done by calling
+menu_attach(). A submenu is associated to a menu item by placing a
+right arrow two characters in front of the right edge. Any character
+at that location will be overwritten.
+<br>&nbsp;
+<br>When detaching a submenu the right arrow will be overwritten
+with a blank.
+<br>&nbsp;
+<br>The <i>ob_x</i> and <i>ob_y</i> fields of the root object
+should always be set to 0 before making a menu_attach call.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_attach.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_attach.ui -->
+This function is available only from AES version 3.30
+onwards. In AES versions 4.0 and greater <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_9">appl_getinfo</a> (opcode 9) should
+be used to determine its exact functionality.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_attach.ui -->
+<a href="/subsystems/aes/menu-library/">Menu library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_attach.ui -->
+<a href="/subsystems/aes/menu-library/menu-attach/bindings-for-menu-attach/">Binding</a> &nbsp; <a href="/subsystems/aes/menu-library/menu-istart/">menu_istart</a> &nbsp; <a href="/subsystems/aes/menu-library/menu-settings/">menu_settings</a> &nbsp; <a href="/subsystems/aes/menu-library/menu-popup/">menu_popup</a> &nbsp; <a href="/os-variants/magic/additional-programs-for-magic/#XMEN_MGR">XMEN_MGR</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/menu_/menu_attach.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/menu-library/menu-attach/">menu_attach</a> (int16_t mode, <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int16_t item,
+                     <a href="/subsystems/aes/aes-structures/menu/">MENU</a> *mdata)
+{
+   int_in[0]  = mode;
+   int_in[1]  = item;
+   addr_in[0] = tree;
+   addr_in[1] = mdata;
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(37) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

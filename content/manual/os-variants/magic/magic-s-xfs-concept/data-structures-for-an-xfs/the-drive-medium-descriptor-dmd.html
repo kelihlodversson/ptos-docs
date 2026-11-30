@@ -1,0 +1,40 @@
+<!--
+{
+  "title": "The Drive Medium Descriptor (DMD)",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "The_20Drive_20Medium_20Descriptor_20_28DMD_29",
+  "subsystem": "tos.hyp",
+  "description": "The Drive Medium Descriptor (DMD)",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<a id="Drive_20medium_20descriptor"></a>
+<a id="Descriptor_2C_20Drive_20medium"></a>
+<p>The DMD is created by the kernel (!) for each opened drive and
+also released again if necessary. The <a href="/os-variants/magic/magic-s-xfs-concept/">XFS</a> stores all data here that
+it has to memorize for the drive. The following fields are the ones
+that the kernel requires (the ancestor object from which the XFS
+derives its XFS-DMD):
+</p>
+<pre><a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-xfs/">d_xfs</a>:      DS.L   1    /* 0x00: The filesystem driver            */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-drive/">d_drive</a>:    DS.W   1    /* 0x04: Drive number 0..25               */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-root/">d_root</a>:     DS.L   1    /* 0x06: Pointer to DD of the root        */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-biosdev/">d_biosdev</a>:  DS.W   1    /* 0x0a: <a href="/subsystems/bios/">BIOS</a> drive, or -1                */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-driver/">d_driver</a>:   DS.L   1    /* 0x0c: With devcode, defines the medium */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-devcode/">d_devcode</a>:  DS.L   1    /* 0x10: e.g. SCSI target and drive       */
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-dfs/">d_dfs</a>:      DS.L   1    /* 0x14: DOS-specific filesystem driver   */
+</pre>
+<p>Other XFSs or DFSs enter further data into the DMD. One can
+envisage the DMD as an object class. A DMD derived for the DOS_XFS
+only has the additional entry <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-dfs/">d_dfs</a>. The FAT enters extra data such as
+the cluster size and the number of sectors.
+</p>
+<p>See also: <a href="/os-variants/magic/magic-s-xfs-concept/">MagiC's XFS-concept</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-directory-descriptor-dd/">DD</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

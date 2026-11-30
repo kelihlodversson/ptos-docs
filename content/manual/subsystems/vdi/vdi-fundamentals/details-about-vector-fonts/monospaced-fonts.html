@@ -1,0 +1,48 @@
+<!--
+{
+  "title": "Monospaced fonts",
+  "path": "gem/vdi/vdi_en.u",
+  "id": "Monospaced_20fonts",
+  "subsystem": "VDI",
+  "description": "Monospaced fonts",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<p>Some applications can only run with monospaced fonts or they can
+run faster when they recognize that a font is monospaced. The
+appropriate proceeding is the following one:
+</p>
+<ul>
+<li><p> If an extended version of <a href="/subsystems/vdi/inquire-functions/vqt-name/">vqt_name</a> exists (35 entries in
+<a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>), you should check the monospace-bit in intout[34].
+<br>&nbsp;
+</p></li>
+<li><p> If <a href="/subsystems/vdi/inquire-functions/vqt-name/">vqt_name</a> only offers the information that it refers to a
+vector font (34 entries in <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>, intout[33] != 0), then for vector
+fonts one should call <a href="/subsystems/vdi/inquire-functions/vqt-fontheader/">vqt_fontheader</a>, and check bit 1 of FH_CLFGS.
+<br>&nbsp;
+</p></li>
+<li><p> If the font is not a vector font and the first two points above
+do not apply, the character widths have to be obtained individu- ally
+with <a href="/subsystems/vdi/inquire-functions/vqt-width/">vqt_width</a> and one should compare the character widths.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>If you use <a href="/subsystems/vdi/output-functions/v-ftext/">v_ftext</a> to display characters of a monospaced vector
+font, the width of the string can not be calculated with the return
+values of <a href="/subsystems/vdi/inquire-functions/vqt-width/">vqt_width</a> or <a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-height/">vst_height</a> but width <a href="/subsystems/vdi/inquire-functions/vqt-advance32/">vqt_advance32</a>, because
+characters of a vector font can have fractional widths - even if the
+font is monospaced - and <a href="/subsystems/vdi/output-functions/v-ftext/">v_ftext</a> uses these fractional width to place
+the characters.
+</p>
+<p>See also: <a href="/subsystems/vdi/vdi-fundamentals/details-about-vector-fonts/">Vector fonts</a> &nbsp; <a href="/subsystems/vdi/">About the VDI</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/about-the-gdos/">GDOS</a> &nbsp; <a href="/conventions/programming-guidelines/style-guidelines/">Style guidelines</a> &nbsp;
+<a href="/subsystems/vdi/vdi-structures/fix31/">fix31</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

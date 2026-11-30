@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "vst_ex_load_fonts",
+  "path": "gem/vdi/control/vst_ex_load_fonts.ui",
+  "id": "vst_ex_load_fonts",
+  "subsystem": "VDI",
+  "description": "Extended version of additional font loading routine.",
+  "prototype": "int16_t vst_ex_load_fonts ( int16_t handle, int16_t select,\nint16_t font_max, int16_t font_free );",
+  "operation": "Extended version of additional font loading\nroutine.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+»Load fonts« - Extended version of additional font loading
+routine.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+119
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+The call vst_ex_load_fonts is an extension of the existing
+<a href="/subsystems/vdi/control-functions/vst-load-fonts/">vst_load_fonts</a> call, with two additional input arguments to provide
+control over font paging memory. The current defaults in units of
+paragraphs are:
+<br>&nbsp;
+<pre>                  font_max     font_free
+For screens:     5120 (80K)         0
+For printers:      32767       640 (10K)
+</pre>
+<br>The GDOS attempts to allocate <i>font_max</i> paragraphs or all
+of available menory (whichever is smaller) less <i>font_free</i>
+paragraphs, and use this amount for font paging.
+<br>&nbsp;
+<br>Depending on your needs, you can use either version of this
+call. Note that both version use the same opcode.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">select</td>
+<td> Reserved, should be 0
+</td></tr>
+
+<tr><td class="historical-nowrap">font_max</td>
+<td> Maximum number of paragraphs to allocate
+</td></tr>
+
+<tr><td class="historical-nowrap">font_free</td>
+<td> Minimum number of paragraphs to leave free
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+The number of loaded fonts.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+GEM/3 Release 3.1
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+<a href="/subsystems/vdi/control-functions/">Control functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/control/vst_ex_load_fonts.ui -->
+<a href="/subsystems/vdi/control-functions/bindings-for-vst-ex-load-fonts/">Binding</a> &nbsp; <a href="/subsystems/vdi/control-functions/vst-unload-fonts/">vst_unload_fonts</a> &nbsp; <a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-font/">vst_font</a> &nbsp; <a href="/subsystems/vdi/inquire-functions/vqt-name/">vqt_name</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/the-make-up-of-the-assign-sys-file/">ASSIGN.SYS file</a> &nbsp;
+<a href="/subsystems/vdi/vdi-fundamentals/about-the-gdos/">GDOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,111 @@
+<!--
+{
+  "title": "pdlg_close",
+  "path": "gem/aes/pdlg_/pdlg_close.ui",
+  "id": "pdlg_close",
+  "subsystem": "AES",
+  "description": "Close print dialog.",
+  "prototype": "int16_t pdlg_close ( PRN_DIALOG *prn_dialog, int16_t *x,\nint16_t *y );",
+  "operation": "Close print dialog.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/print-dialogs/pdlg-close/bindings-for-pdlg-close/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_close.ui -->
+»Print dialog - Close window« - Close print dialog.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_close.ui -->
+203
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_close.ui -->
+The call pdlg_close closes the window of the print dialog. The
+following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>prn_dialog</i></td>
+  <td>Pointer to management structure</td>
+</tr>
+<tr>
+  <td><i>x</i></td>
+  <td>X-coordinate of the window</td>
+</tr>
+<tr>
+  <td><i>y</i></td>
+  <td>Y-coordinate of the window</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>The parameters <i>x</i> and <i>y</i> are those of the last
+position of the print dialog.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_close.ui -->
+The function always returns the value 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_close.ui -->
+The presence of this function can be checked with <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_close.ui -->
+<a href="/subsystems/aes/print-dialogs/">Print dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_close.ui -->
+<a href="/subsystems/aes/print-dialogs/pdlg-close/bindings-for-pdlg-close/">Binding</a> &nbsp; <a href="/os-variants/magic/additional-programs-for-magic/#WDIALOG">WDIALOG</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/pdlg_/pdlg_close.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/print-dialogs/pdlg-close/">pdlg_close</a> ( <a href="/subsystems/aes/aes-structures/prn-dialog/">PRN_DIALOG</a> *prn_dialog, int16_t *x,
+                     int16_t *y )
+{
+   int_out[1] = -1;
+   int_out[2] = -1;
+
+   addr_in[0] = prn_dialog;
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (203);
+
+   *x = int_out[1];
+   *y = int_out[2];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

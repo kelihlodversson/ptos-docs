@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "mon_type",
+  "path": "xbios/bildscrm/mon_type.ui",
+  "id": "mon_type",
+  "subsystem": "XBIOS",
+  "description": "Identify the monitor type.",
+  "prototype": "int16_t mon_type( void );",
+  "operation": "Identify the monitor type.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/screen-functions/mon-type/bindings-for-mon-type/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 89,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+»mon_type« - Identify the monitor type.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+89
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+The XBIOS function mon_type identifies the type of monitor
+connected, based on pin 18(M1) and 19(M0) of the video port. A 0-bit
+means ground at the corresponding pin, a 1-bit means no connection.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+The function returns the type of monitor connected. The
+following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td class="historical-align-center">Value</td>
+  <td>Meaning</td>
+  <td>Pin</td>
+</tr>
+<tr>
+  <td class="historical-align-center">0</td>
+  <td>ST monochrome monitor</td>
+  <td>M1:0 M0:0</td>
+</tr>
+<tr>
+  <td class="historical-align-center">1</td>
+  <td>ST colour monitor</td>
+  <td>M1:0 M0:1</td>
+</tr>
+<tr>
+  <td class="historical-align-center">2</td>
+  <td>VGA monitor</td>
+  <td>M1:1 M0:0</td>
+</tr>
+<tr>
+  <td class="historical-align-center">3</td>
+  <td>TV devicet</td>
+  <td>M1:1 M0:1</td>
+</tr>
+<tr>
+  <td class="historical-align-center">4</td>
+  <td>LCD</td>
+  <td>&nbsp;</td>
+</tr>
+<tr>
+  <td class="historical-align-center">5</td>
+  <td>DVI</td>
+  <td>&nbsp;</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Value four and five only available with ct60 and Radeon driver.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+The function is only available on computers of the Falcon
+series.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+<a href="/subsystems/xbios/screen-functions/">Screen functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+<a href="/subsystems/xbios/screen-functions/mon-type/bindings-for-mon-type/">Binding</a> &nbsp; <a href="/subsystems/xbios/screen-functions/vsetsync/">VsetSync</a> &nbsp; <a href="/subsystems/xbios/screen-functions/vsetmode/">VsetMode</a> &nbsp; <a href="/subsystems/xbios/screen-functions/vgetsize/">VgetSize</a> &nbsp; <a href="/subsystems/xbios/screen-functions/vgetrgb/">VgetRGB</a> &nbsp; <a href="/subsystems/xbios/screen-functions/vsetrgb/">VsetRGB</a> &nbsp;
+<a href="/subsystems/xbios/screen-functions/vsetmask/">VsetMask</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/bildscrm/mon_type.ui -->
+<br>&nbsp;
+<pre>move.w    #89,-(sp)    ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

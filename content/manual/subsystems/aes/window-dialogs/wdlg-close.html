@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "wdlg_close",
+  "path": "gem/aes/wdlg_/wdlg_close.ui",
+  "id": "wdlg_close",
+  "subsystem": "AES",
+  "description": "Close a window-dialog",
+  "prototype": "int16_t wdlg_close ( DIALOG *dialog, int16_t *x, int16_t *y );",
+  "operation": "Close a window-dialog",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/window-dialogs/wdlg-close/bindings-for-wdlg-close/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_close.ui -->
+»Window-dialog close« - Close a window-dialog
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_close.ui -->
+162
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_close.ui -->
+The function wdlg_close closes the window-dialog
+<i>dialog.</i> The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">dialog</td>
+<td> Pointer to the dialog structure
+</td></tr>
+
+<tr><td class="historical-nowrap">x</td>
+<td> Last X-coordinate, <u>and</u>
+</td></tr>
+
+<tr><td class="historical-nowrap">y</td>
+<td> Last Y-coordinate of the dialog's top left corner
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> Old <a href="/os-variants/magic/additional-programs-for-magic/#WDIALOG">WDIALOG</a> versions do not return the window
+coordinates. In that case the binding enters -1, so that the dialog
+will be centred automatically at the next call.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_close.ui -->
+The function always returns the value 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_close.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_close.ui -->
+<a href="/subsystems/aes/window-dialogs/">Window-dialogs</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_close.ui -->
+<a href="/subsystems/aes/window-dialogs/wdlg-close/bindings-for-wdlg-close/">Binding</a> &nbsp; <a href="/subsystems/aes/window-dialogs/wdlg-open/">wdlg_open</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wdlg_/wdlg_close.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/window-dialogs/wdlg-close/">wdlg_close</a> ( <a href="/subsystems/aes/aes-structures/dialog/">DIALOG</a> *dialog, int16_t *x, int16_t *y )
+{
+  int_out[1] = -1;
+  int_out[2] = -1;
+
+  addr_in[0] = dialog;
+  <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (162);
+
+  *x = int_out[1];
+  *y = int_out[2];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

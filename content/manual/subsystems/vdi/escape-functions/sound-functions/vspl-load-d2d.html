@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "vspl_load_d2d",
+  "path": "gem/vdi/escape/sound/vspl_load_d2d.ui",
+  "id": "vspl_load_d2d",
+  "subsystem": "VDI",
+  "description": "Loads an audio file",
+  "prototype": "int16_t vspl_load_d2d( int16_t handle, int8_t *fname, uint32_t\nposition );",
+  "operation": "Loads an audio file",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/vdi/escape-functions/sound-functions/vspl-load-d2d/bindings-for-vspl-load-d2d/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+»Prepare D2D playback« - Loads an audio file
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+5 (Escape 3011)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+The call vspl_load_d2d loads the file <i>fname</i> from the
+position <i>position</i> into memory for D2D playback.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+<a href="/subsystems/vdi/vdi-fundamentals/speedogdos/">SpeedoGDOS</a> with sound driver.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+<a href="/subsystems/vdi/escape-functions/sound-functions/">Sound functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+<a href="/subsystems/vdi/escape-functions/sound-functions/vspl-load-d2d/bindings-for-vspl-load-d2d/">Binding</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vqspl-position-d2d/">vqspl_position_d2d</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vqspl-status-d2d/">vqspl_status_d2d</a> &nbsp;
+<a href="/subsystems/vdi/escape-functions/sound-functions/vqspl-time-left-d2d/">vqspl_time_left_d2d</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vspl-make-d2d/">vspl_make_d2d</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vspl-pause-d2d/">vspl_pause_d2d</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vspl-play-d2d/">vspl_play_d2d</a> &nbsp;
+<a href="/subsystems/vdi/escape-functions/sound-functions/vspl-stop-d2d/">vspl_stop_d2d</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vspl-unload-d2d/">vspl_unload_d2d</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_load_d2d.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/vdi/escape-functions/sound-functions/vspl-load-d2d/">vspl_load_d2d</a> (int16_t handle, int8_t *fname, uint32_t position)
+{
+   int16_t tmp;
+
+   <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0..1] = position;
+
+   tmp = 2;
+   while (<a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[tmp++] = *fname++)
+      ;
+
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 5;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = --tmp;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5] = 3011;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>();
+
+   return ( <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

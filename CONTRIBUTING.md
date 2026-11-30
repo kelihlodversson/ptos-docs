@@ -8,23 +8,23 @@ from this repository with Astro. There is no historical import step.
 
 | Location | Content |
 | --- | --- |
-| `content/en/` | Articles, including pTOS introductions, notes and historical bindings |
-| `content/de/` | German source retained for attribution and editorial review |
+| `content/manual/` | Canonical sections and articles, stored by their published path |
 | `content/reference/` | Fclose, Pexec, appl_init and Ssystem, with their historical text and pTOS parameters, targets and sources |
 | `content/native/` | Native GEMDOS calls, their ABI data and any historical material included on the same page |
-| `content/introductions/` | Introductions without a corresponding article |
 
-For example, edit `content/en/fcntl.html` to change the historical command
-descriptions or the pTOS XFS notes. Edit `content/reference/pexec.html` to change
+For example, edit
+`content/manual/subsystems/gemdos/file-functions/fcntl.html` to change the
+command descriptions or the pTOS XFS notes. Edit `content/reference/pexec.html` to change
 the main Pexec reference, including its pTOS availability and mode table. Each
 file begins with a JSON metadata comment. Its HTML templates hold the body,
 facts, notes and calling convention excerpts. Annotate facts with `data-label`
 and keep their order in the file. The file name provides the article slug.
-The `parent` field places an article in its section and controls its public URL.
-`src/data/manual-structure.ts` defines the chapter indexes and
-`src/data/manual-routes.ts` resolves relocated articles and old bookmarks.
-Use canonical section links in new text. Keep slugs, heading IDs and anchors
-stable so existing links continue to work.
+A file’s path inside `content/manual/` determines its URL. The `index` flag
+marks a chapter or section index. Set `sectionOrder` for direct links in a
+chapter’s overview. Set `relatedOrder` when sibling articles have a specific
+reading order. `src/data/manual-structure.ts` defines the grouped chapter
+indexes. Old bookmarks use `src/data/legacy-redirects.json`. Use canonical links
+and keep slugs, heading IDs and anchors stable.
 
 Adapted historical passages are marked with
 `<!-- BEGIN_TOS.HYP <commit> <source-path> -->` and `<!-- END_TOS.HYP -->`.
@@ -35,11 +35,10 @@ print layout in the preview.
 
 ## Sources, licensing and editorial review
 
-The upstream foreword and license links are listed on
-[Sources and Licensing](https://docs.ptos.dev/sources/). The archived coverage
-and editorial reports record the original source revision, file provenance,
-figure checksums and translation review. New editorial corrections go directly
-in the article. Run `npm run review:translations` to flag possible German text
+The pinned `freemint/tos.hyp` commit is recorded in `src/data/sources.json`
+and on [Sources and Licensing](https://docs.ptos.dev/sources/) alongside the
+upstream foreword and license. Make editorial corrections in the canonical
+article. Run `npm run review:translations` to flag possible German text
 and broken encoding, or add `-- fcntl` to review an individual article. The
 report shows text for editorial review and leaves the sources untouched.
 

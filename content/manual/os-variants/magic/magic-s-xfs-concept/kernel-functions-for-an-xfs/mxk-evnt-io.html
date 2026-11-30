@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "mxk_evnt_IO",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "mxk_evnt_IO",
+  "subsystem": "tos.hyp",
+  "description": "»evnt_IO«",
+  "prototype": "",
+  "operation": "»evnt_IO«",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »evnt_IO«
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">d0 =</td>
+<td> long ticks_50hz
+</td></tr>
+
+<tr><td class="historical-nowrap">a0 =</td>
+<td> void *unsel
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> mxk_evnt_IO makes it possible to wait for <i>one</i> external
+event. The external event in question is either an interrupt or
+another application (which perhaps writes to a pipe for awakening).
+The function is used for the creation of device drivers:
+<br>&nbsp;
+<br><b>Procedure (see DEV_LPT1 as an example):</b>
+<br>&nbsp;
+
+<ol>
+<li> Block interrupts.
+</li>
+<li> Inquire whether the event (in the case of DEV_LPT1 the event is
+called: 'Centronics busy off') has arrived.
+</li>
+<li> If so, free interrupts and perform the action (in the case of
+DEV_LPT1: print character).
+</li>
+<li> If not, set up interrupt routine (in the case of DEV_LPT1:
+MFP-I0, i.e. 'Activate Centronics busy interrupt') and make available
+to it the current application (act_appl) and also a LONGword address
+into which the interrupt routine can write return messages. This
+address should have written to it the address of a routine that
+deinstalls the interrupt again, and can be followed by some user
+requirements. i.e. some further data. The unselect routine later gets
+a pointer to all this data and can evaluate the optional parameters
+for instance. The whole mechanism is required to guarantee a corrrect
+deinitialization of the interrupt in each case.
+</li>
+<li> Release interrupts.
+</li>
+<li> Call evnt_IO. In d0.w specify the number of 50Hz ticks for the
+timeout; 0 means 'no timeout'. In a0 give the address of the LONGword
+containing the address of the clean-up routine that deinstalls the
+interrupt again (which is followed by optional further parameters,
+provided the unselect routine understands these). In the case of
+incorporation of device drivers for <a href="/subsystems/gemdos/file-functions/fselect/">Fselect</a>, only one optional
+LONGword is possible.
+<br>On arrival of the interrupt, the interrupt routine writes a
+status &lt; 0L (error) or 1L (OK) in place of the deinitialization
+routine into the status LONGword (which previously contained its own
+start address). Following this the routine will deinstall itself or
+make sure that no actions are performed on following interrupts.
+Finally the interrupt routine awakens the application assigned to the
+interrupt, using the call appl_IOcomplete with the application as
+parameter.
+</li>
+<li> evnt_IO returns either the value 0L (timeout, the interrupt has
+not arrived) or &lt; 0 (the interrupt has written an error-code to the
+status LONGword) or 1L (the interrupt has written a 1L into the status
+LONGword). Deinstallation of the interrupt is no longer required as
+the kernel has taken care of this if the interrupt routine did not do
+this itself on arrival of the interrupt.
+</li>
+</ol>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/kernel-functions-for-an-xfs/">Kernel functions</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> —
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

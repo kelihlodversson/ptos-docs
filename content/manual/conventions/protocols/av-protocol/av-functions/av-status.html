@@ -1,0 +1,70 @@
+<!--
+{
+  "title": "AV_STATUS",
+  "path": "protokol/AV/av_en.ui",
+  "id": "AV_STATUS",
+  "subsystem": "tos.hyp",
+  "description": "»AV_STATUS«",
+  "prototype": "",
+  "operation": "»AV_STATUS«",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/AV/av_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »AV_STATUS«
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Number:</td>
+<td> 0x4704
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> An accessory can give its current state to Venus, which will
+store it in the INF-file and can be restored using <a href="/conventions/protocols/av-protocol/av-functions/av-getstatus/">AV_GETSTATUS</a>.
+Before sending AV_STATUS it <i>must</i> send <a href="/conventions/protocols/av-protocol/av-functions/av-protokoll/">AV_PROTOKOLL</a> to Venus!
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>WORD 3+4</td>
+  <td>A pointer to a string, which must not contain</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>any control characters and must not be longer</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>than 256 characters; the pointer may be NULL</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>The application must first have registered itself with the
+Server via AV_PROTOKOLL.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/conventions/protocols/av-protocol/av-functions/">AV functions</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/conventions/protocols/av-protocol/av-functions/av-getstatus/">AV_GETSTATUS</a> &nbsp; <a href="/conventions/protocols/av-protocol/av-functions/av-protokoll/">AV_PROTOKOLL</a> &nbsp; <a href="/conventions/protocols/av-protocol/">AV protocol</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

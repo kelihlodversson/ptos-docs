@@ -1,0 +1,42 @@
+<!--
+{
+  "title": "The VIEW_XXX messages",
+  "path": "protokol/view.u",
+  "id": "The_20VIEW_XXX_20messages",
+  "subsystem": "tos.hyp",
+  "description": "The VIEW_XXX messages",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/view.u -->
+<p>This is a description of the <a href="/conventions/protocols/view-protocol/">View protocol</a> messages. In contrast
+to to the <a href="/conventions/protocols/av-protocol/va-functions/va-start/">VA_START</a> and <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/">XAcc messages</a>, these messages provide more
+refined control of what happens to the viewed file.
+</p>
+<p>Please remember that these messages may be used if, and
+<b>only</b> if, the strings '2View' or 'NView' are found in the
+viewer's <a href="/conventions/protocols/xacc/extended-xacc/">Extended XAcc</a> name as described above.
+</p>
+<p>In general, there are four messages; <a href="/conventions/protocols/view-protocol/the-view-protocol-messages/#VIEW_FILE">VIEW_FILE</a>, which may be
+sent to the viewer, and <a href="/conventions/protocols/view-protocol/the-view-protocol-messages/#VIEW_FAILED">VIEW_FAILED</a>, <a href="/conventions/protocols/view-protocol/the-view-protocol-messages/#VIEW_OPEN">VIEW_OPEN</a> and <a href="/conventions/protocols/view-protocol/the-view-protocol-messages/#VIEW_CLOSED">VIEW_CLOSED</a> that
+are used to inform the application of what has happened to its file.
+</p>
+<p>The viewer is expected to answer <b>every</b> VIEW_FILE message it
+receives. At the very least, it should send a
+<a href="/conventions/protocols/view-protocol/the-view-protocol-messages/#VIEW_FAILED">VIEW_FAILED</a>(<a href="/conventions/protocols/view-protocol/the-view-protocol-messages/#VIEWERR_ERROR">VIEWERR_ERROR</a>) message (see below). However, if the viewer
+does not send an answer and the application expects one, the
+application should recover by using a timeout value (ten seconds
+should be sufficient).
+</p>
+<p>It is possible for the viewer to send other messages (for
+example <a href="/conventions/protocols/av-protocol/av-functions/av-accwindopen/">AV_ACCWINDOPEN</a>) before answering the <a href="/conventions/protocols/view-protocol/the-view-protocol-messages/#VIEW_FILE">VIEW_FILE</a> message!
+</p>
+<p><b>Note:</b> All strings are NULL-terminated (as in the 'C'
+programming language).
+</p>
+<!-- END_TOS.HYP -->
+</template>

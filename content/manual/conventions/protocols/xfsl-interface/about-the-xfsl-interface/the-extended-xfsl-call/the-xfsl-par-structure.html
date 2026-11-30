@@ -1,0 +1,203 @@
+<!--
+{
+  "title": "The xFSL_PAR structure",
+  "path": "protokol/xfsl.u",
+  "id": "The_20xFSL_PAR_20structure",
+  "subsystem": "tos.hyp",
+  "description": "The xFSL_PAR structure",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 2
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<a id="xFSL_PAR"></a>
+<p>With this structure you have extensive influence on the
+behaviour of the font-selector and the type of fonts displayed.
+Therefore the description of the options is somewhat on the long side
+...
+</p>
+<blockquote>
+<pre>typedef struct
+{
+ int            par_size;    /* <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Size">Size</a> of xFSL_PAR structure     */
+ int            pfi_size;    /* <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Size">Size</a> of <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a> structure    */
+ unsigned long  control;     /* Control-flags                  */
+ const char    *headline;    /* Header, or 0L                  */
+ const char    *example;     /* Sample text, or 0L             */
+ const char    *helptext;    /* Text of the HELP button, or 0L */
+ <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a>     *font;        /* Pointer to Fontinfo structure  */
+ unsigned int   fontflags;   /* Permitted font types           */
+ const char    *poptext;     /* Text before the popup, or 0L   */
+ int            num_entries; /* Number of entries (0..n)       */
+ int            sel_entry;   /* Selected entry (0..n-1)        */
+ <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-user-popup/#xFSL_PENTRY">xFSL_PENTRY</a>   *popup;       /* Pointer to a popup, or 0L      */
+ char          *helpinfo;    /* Pointer to Help-file/-page     */
+} xFSL_PAR;
+</pre>
+</blockquote>
+<p>Despite the multitude of entries everything is really quite
+simple, the more so that the fields that you do not need, or whose
+meaning is not yet clear to you, can simply be filled with zeros,
+whereupon the font-selector will then assume sensible default values.
+</p>
+<p>The fields in detail:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><code>par_size</code></td>
+<td> This field may not be set to zero; here the size of the
+xFSL_PAR structure in bytes is entered, so that in C one can simply
+write:
+<br>&nbsp;
+<blockquote>
+<pre>xpar.par_size=sizeof(xFSL_PAR);
+</pre>
+</blockquote>
+<br>The size of the structure currently comprises 42 bytes. Should
+the structure be extended at some time, then the font-selector can
+recognize from the size specification whether it is dealing with the
+old or the new structure.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>pfi_size</code></td>
+<td> This field too may not be zero; here one has to enter the size
+of the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a> structure, so in C:
+<br>&nbsp;
+<blockquote>
+<pre>xpar.pfi_size=sizeof(<a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a>);
+</pre>
+</blockquote>
+<br>The current size of the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a> structure comprises 38 bytes
+and might also be extended in the future.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>control</code></td>
+<td> These are the so-called control-flags, with which the behaviour
+of the font-selector can be influenced (e.g. whether it is to appear
+as a window or a dialog).
+<br>&nbsp;
+<br>These flags are described in greater detail in their <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-control-flags/">dedicated section</a>
+below.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>headline</code></td>
+<td> This, as already familiar from the simplified call, is a
+pointer to a header line for the font-selector. If this is missing
+(<i>headline</i> contains 0L), then a default text header will
+inserted.
+<br>&nbsp;
+<br>The length of the header should be within the limit set by <a href="/conventions/protocols/xfsl-interface/ufsl-xfsl-program-overview/font-selector-overview/#UFSL">UFSL</a>
+(34 characters), though the font-selector will truncate longer headers
+if necessary.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>example</code></td>
+<td> A pointer to a sample text. The font-selector displays an
+example of glyphs in the currently selected font making up a text that
+may be specified here. If this text is missing (i.e. <i>example</i>
+contains zero) then the font- selector will display a default text
+(e.g. the name of the current font in each case).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>helptext</code></td>
+<td> This is the text for a button that can be displayed at bottom
+left of the font-selector. Normally one will want to display a button
+labelled 'HELP' (or 'HILFE'), which explains to the user the function
+of the font-selector, and what the selected font is to be used for.
+<br>&nbsp;
+<br>If this text is missing (i.e. <i>helptext</i> contains zero),
+then no HELP button will be displayed and also <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/xfsl-event/">xfsl_event</a> will not
+return a value for xFS_HELP.
+<br>&nbsp;
+<br>One should choose a short text (around 8 characters), though the
+font-selector will truncate longer texts if necessary.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>font</code></td>
+<td> This is a pointer to a structure (<a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a>) which describes a
+font. The structure is used both for passing values to the
+font-selector as well as returning the selected font.
+<br>&nbsp;
+<br>This structure too is described in greater detail in its <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/">dedicated section</a>
+below.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>fontflags</code></td>
+<td> These are once more the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-font-flags/">font-flags</a>, familiar from the simplified
+call, with which you can influence the fonts available for selection.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>poptext</code>, <code>num_entries</code>, <code>sel_entry</code>, <code>popup</code>:</td>
+<td> With these four parameters an additional popup can be made to
+appear in the font- selector. Due to the manifold options there is
+again a <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-user-popup/">dedicated section</a> below for this.
+<br>&nbsp;
+<br>If you do not want a popup, then simply set these four values to
+zero.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>helpinfo</code></td>
+<td> This is a pure output parameter: If the HELP button was
+selected (provided it is present, see `<i>helptext</i>'), then one
+will find here a pointer to a filename of a Help-file and the name of
+a page to be displayed. The filename is specified without a path or
+extension, with the page name following directly after it, separated
+by a comma.
+<br>&nbsp;
+<blockquote>
+<b>The string may only be read, but not altered!</b>
+<br>&nbsp;
+</blockquote>
+<br>If you do not want to display Help yourself with xFS_HELP then
+you can use the information to call up a help-system (e.g. ST-Guide).
+<br>&nbsp;
+<br><b>Example:</b> <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/xfsl-event/">xfsl_event</a> returns xFS_HELP, in
+<i>helpinfo</i> there is a pointer to the string:
+<br>&nbsp;
+<blockquote>
+<pre>fine,The finest font-selector of all time
+</pre>
+</blockquote>
+<br>From this one can create the following call for ST-Guide:
+<br>&nbsp;
+<blockquote>
+<pre>*:\fine.hyp The finest font-selector of all time
+</pre>
+</blockquote>
+<br>So one appends the extension for the relevant help-system to the
+filename and passes the post-comma portion as a page-name.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br>
+<p>To stress once more: Fields that you do not require or do not
+yet understand can simply be set to zero at first. Exceptions are
+only:
+</p>
+<ul>
+<li><p> <i>par_size</i>, the size of the xFSL_PAR structure itself
+<br>&nbsp;
+</p></li>
+<li><p> <i>pfi_size</i>, the size of the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a> structure
+<br>&nbsp;
+</p></li>
+<li><p> <i>font</i>, the pointer to the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a> structure
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

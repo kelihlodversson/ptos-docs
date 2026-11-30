@@ -1,0 +1,45 @@
+<!--
+{
+  "title": "struct sigaction",
+  "path": "gemdos/structures/sigaction.ui",
+  "id": "struct_20sigaction",
+  "subsystem": "GEMDOS",
+  "description": "struct sigaction",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/structures/sigaction.ui -->
+<a id="sigaction"></a>
+<p>This structure is defined as follows:
+</p>
+<pre>struct sigaction
+{
+   void cdecl (*sa_handler)(int32_t sig);
+   int32_t    sa_mask;
+   int16_t    sa_flags;
+};
+</pre>
+<p><b>Note:</b> The component <i>sa_handler</i> can assume
+various values here. A value of 0 means default signal-handling by the
+system, with a value of 1 the signal will be ignored; any other value
+will be interpreted as the address of a signal handling routine, which
+is then called.
+</p>
+<p>The component <i>sa_mask</i> contains additionally (to the
+signal currently being processed) the signals to be masked during the
+signal handling. In that case mask = oldmask+(1&lt;&lt;sig)+sa_mask).
+With <i>sa_flags</i> one can influence the behaviour of a signal
+further. A value of 1 for <i>sa_flags</i> means in MiNT that the
+signal <a href="/subsystems/gemdos/signals/#SIGCHLD">SIGCHLD</a> is triggered only on termination and not on stopping
+the child; other values for <i>sa_flags</i> are not yet defined at
+the present time.
+</p>
+<p>See also: <a href="/subsystems/gemdos/signals/">Signals</a> &nbsp; <a href="/subsystems/gemdos/signals/signal-handler-in-magic/">Signal-handler in MagiC</a> &nbsp; <a href="/subsystems/gemdos/">GEMDOS</a> &nbsp;
+<a href="/subsystems/gemdos/process-functions/psigaction/">Psigaction</a> &nbsp; <a href="/subsystems/gemdos/process-functions/">Process functions</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

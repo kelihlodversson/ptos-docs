@@ -1,0 +1,37 @@
+<!--
+{
+  "title": "Bindings for phys_to_virt",
+  "path": "xbios/pci_bios/phys_to_virt.ui",
+  "id": "Bindings_20for_20phys_to_virt",
+  "subsystem": "XBIOS",
+  "description": "Bindings for phys_to_virt",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/phys_to_virt.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> #include &lt;tos.h&gt;
+<br>&nbsp;
+<br>int32_t <a href="/subsystems/xbios/pci-bios/phys-to-virt/">phys_to_virt</a> (uint32_t address, uint32_t *pointer);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       pointer       ; Offset 6
+move.l    address,-(sp) ; Offset 2
+move.w    #342,-(sp)    ; Offset 0
+trap      #14           ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       10(sp),sp     ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

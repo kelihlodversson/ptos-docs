@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "OLGA.H",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA.H",
+  "subsystem": "tos.hyp",
+  "description": "OLGA.H",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<pre>/* OLGA Rev 1.2 (11/20/96)                       */
+/* Thomas_Much                                   */
+/* http://www.uni-karlsruhe.de/~Thomas.Much/OLGA */
+
+#ifndef OLGA_H
+#define OLGA_H
+
+
+#define <a href="/conventions/protocols/olga-protocol/ole-init/">OLE_INIT</a>                 0x4950
+#define <a href="/conventions/protocols/olga-protocol/ole-exit/">OLE_EXIT</a>                 0x4951
+#define <a href="/conventions/protocols/olga-protocol/ole-new/">OLE_NEW</a>                  0x4952
+
+#define <a href="/conventions/protocols/olga-protocol/olga-init/">OLGA_INIT</a>                0x1236
+#define <a href="/conventions/protocols/olga-protocol/olga-update/">OLGA_UPDATE</a>              0x1238
+#define <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-activate/#OLGA_ACK">OLGA_ACK</a>                 0x1239
+#define <a href="/conventions/protocols/olga-protocol/olga-rename/">OLGA_RENAME</a>              0x123a
+#define <a href="/conventions/protocols/olga-protocol/olga-opendoc/">OLGA_OPENDOC</a>             0x123b
+#define <a href="/conventions/protocols/olga-protocol/olga-closedoc/">OLGA_CLOSEDOC</a>            0x123c
+#define <a href="/conventions/protocols/olga-protocol/olga-link/">OLGA_LINK</a>                0x123d
+#define <a href="/conventions/protocols/olga-protocol/olga-unlink/">OLGA_UNLINK</a>              0x123e
+#define <a href="/conventions/protocols/olga-protocol/olga-updated/">OLGA_UPDATED</a>             0x123f
+#define <a href="/conventions/protocols/olga-protocol/olga-renamelink/">OLGA_RENAMELINK</a>          0x1240
+#define <a href="/conventions/protocols/olga-protocol/olga-linkrenamed/">OLGA_LINKRENAMED</a>         0x1241
+#define <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-getobjects/">OLGA_GETOBJECTS</a>          0x1242
+#define <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-getobjects/#OLGA_OBJECTS">OLGA_OBJECTS</a>             0x1243
+#define <a href="/conventions/protocols/olga-protocol/olga-breaklink/">OLGA_BREAKLINK</a>           0x1244
+#define <a href="/conventions/protocols/olga-protocol/olga-linkbroken/">OLGA_LINKBROKEN</a>          0x1245
+#define <a href="/conventions/protocols/olga-protocol/olga-start/">OLGA_START</a>               0x1246
+#define <a href="/conventions/protocols/olga-protocol/olga-getinfo/">OLGA_GETINFO</a>             0x1247
+#define <a href="/conventions/protocols/olga-protocol/olga-info/">OLGA_INFO</a>                0x1248
+#define <a href="/conventions/protocols/olga-protocol/idle-test/#OLGA_IDLE">OLGA_IDLE</a>                0x1249
+#define <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-activate/">OLGA_ACTIVATE</a>            0x124a
+#define <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/">OLGA_EMBED</a>               0x124b
+#define <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embedded/">OLGA_EMBEDDED</a>            0x124c
+#define <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-unembed/">OLGA_UNEMBED</a>             0x124d
+#define <a href="/conventions/protocols/olga-protocol/configuration-inquiry/#OLGA_GETSETTINGS">OLGA_GETSETTINGS</a>         0x124e
+#define <a href="/conventions/protocols/olga-protocol/configuration-inquiry/#OLGA_SETTINGS">OLGA_SETTINGS</a>            0x124f
+#define <a href="/conventions/protocols/olga-protocol/olga-requestnotification/">OLGA_REQUESTNOTIFICATION</a> 0x1250
+#define <a href="/conventions/protocols/olga-protocol/olga-releasenotification/">OLGA_RELEASENOTIFICATION</a> 0x1251
+#define <a href="/conventions/protocols/olga-protocol/olga-notify/">OLGA_NOTIFY</a>              0x1252
+#define <a href="/conventions/protocols/olga-protocol/olga-notify/#OLGA_NOTIFIED">OLGA_NOTIFIED</a>            0x1253
+#define <a href="/conventions/protocols/olga-protocol/olga-serverterminated/">OLGA_SERVERTERMINATED</a>    0x1254
+#define <a href="/conventions/protocols/olga-protocol/olga-clientterminated/">OLGA_CLIENTTERMINATED</a>    0x1255
+#define <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-inplaceupdate/">OLGA_INPLACEUPDATE</a>       0x1256
+
+#define <a href="/conventions/protocols/olga-protocol/ol-server/">OL_SERVER</a>                0x0001
+#define <a href="/conventions/protocols/olga-protocol/ol-client/">OL_CLIENT</a>                0x0002
+#define <a href="/conventions/protocols/olga-protocol/ol-peer/">OL_PEER</a>          (<a href="/conventions/protocols/olga-protocol/ol-server/">OL_SERVER</a> | <a href="/conventions/protocols/olga-protocol/ol-client/">OL_CLIENT</a>)
+#define <a href="/conventions/protocols/olga-protocol/ol-idle/">OL_IDLE</a>                  0x0800
+#define <a href="/conventions/protocols/olga-protocol/ol-pipes/">OL_PIPES</a>                 0x1000
+#define <a href="/conventions/protocols/olga-protocol/ol-start/">OL_START</a>                 0x2000
+#define <a href="/conventions/protocols/olga-protocol/ol-manager/">OL_MANAGER</a>               0x4000
+#define <a href="/conventions/protocols/olga-protocol/ol-oep/">OL_OEP</a>                   0x0001
+
+#define <a href="/conventions/protocols/olga-protocol/olga-start/ols-type/">OLS_TYPE</a>                 1
+#define <a href="/conventions/protocols/olga-protocol/olga-start/ols-extension/">OLS_EXTENSION</a>            2
+#define <a href="/conventions/protocols/olga-protocol/olga-start/ols-name/">OLS_NAME</a>                 3
+
+
+typedef struct
+{
+        int x,y,w,h,
+            x1,y1,x2,y2;
+} <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a>;
+
+
+typedef struct
+{
+        long         magic;
+        unsigned int version,
+                     skip;
+} <a href="/conventions/protocols/olga-protocol/olgainfheader/">OLGAInfHeader</a>;
+
+
+typedef struct
+{
+        long id,
+             length;
+} <a href="/conventions/protocols/olga-protocol/olgablockheader/">OLGABlockHeader</a>;
+
+
+typedef struct ObjectInfo
+{
+        char  *Filename;
+        <a href="/subsystems/aes/aes-structures/aespb/">AESPB</a> *<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/#ClientGEMPB">ClientGEMPB</a>;
+        long   <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/#ClientData">ClientData</a>,
+               <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embedded/#ServerData">ServerData</a>;
+        int    <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/id4-client/#CBLock">CBLock</a>,
+               CBCount;
+        void   cdecl (*<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/">CBDraw</a>)    (ObjectInfo *objectinfo,
+                                   int <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#outScreen">outScreen</a>,
+                                   int <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#outHandle">outHandle</a>,
+                                   int <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#outDevID">outDevID</a>,
+                                   <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Size">Size</a>,
+                                   <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Clip">Clip</a>);
+        void   cdecl (*<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbunembed/">CBUnembed</a>) (ObjectInfo *objectinfo);
+} <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/id4-client/#OLGAObjectInfo">OLGAObjectInfo</a>;
+
+
+#endif
+</pre>
+<p>See also: <a href="/conventions/protocols/olga-protocol/">OLGA protocol</a> &nbsp; <a href="/conventions/protocols/olga-protocol/file-formats/olga-inc/">OLGA.INC</a> &nbsp; <a href="/conventions/protocols/olga-protocol/file-formats/olga-inf/">OLGA.INF</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

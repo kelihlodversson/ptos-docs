@@ -1,0 +1,114 @@
+<!--
+{
+  "title": "Prenice",
+  "path": "gemdos/prozess/prenice.ui",
+  "id": "Prenice",
+  "subsystem": "GEMDOS",
+  "description": "Adjust priority of a specified process.",
+  "prototype": "int32_t Prenice ( int16_t pid, int16_t delta );",
+  "operation": "Adjust priority of a specified process.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/process-functions/prenice/bindings-for-prenice/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 295,
+      "args": [
+        {
+          "width": "W",
+          "operand": "pid"
+        },
+        {
+          "width": "W",
+          "operand": "delta"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/prenice.ui -->
+»Prenice« - Adjust priority of a specified process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/prenice.ui -->
+295
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/prenice.ui -->
+The function Prenice alters the priority of the process with
+the ID <i>pid</i> by the value <i>delta</i>. A higher priority means
+that the process receives a larger time-slice, i.e. it is not switched
+over so often. In the same way, a lower priority means that the
+time-slice of the process is reduced, and so it must yield time to the
+CPU more often.
+<br>&nbsp;
+<br>For the parameter <i>delta</i> the following must apply:
+<br>- 20 &lt;= delta &lt;= 20.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/prenice.ui -->
+The function returns the current process switching priority.
+This is set to 0 by default. Higher or lower values mean that the
+process is allocated respectively a larger or smaller time-slice.
+<br>&nbsp;
+<br>In case of error the function returns:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EFILNF">EFILNF</a>:</td>
+<td> The specified process does not exist
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a>:</td>
+<td> The specified process has a different user ID than the calling
+process
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/prenice.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.90
+exists and <a href="/os-variants/magic/">MagiC</a> since version 6.20 (2000-01-02).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/prenice.ui -->
+<a href="/subsystems/gemdos/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/prenice.ui -->
+<a href="/subsystems/gemdos/process-functions/prenice/bindings-for-prenice/">Bindings for Prenice</a> &nbsp; <a href="/subsystems/gemdos/process-functions/pnice/">Pnice</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/prenice.ui -->
+<br>&nbsp;
+<pre>move.w    delta,-(sp)  ; Offset 4
+move.w    pid,-(sp)    ; Offset 2
+move.w    #295,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

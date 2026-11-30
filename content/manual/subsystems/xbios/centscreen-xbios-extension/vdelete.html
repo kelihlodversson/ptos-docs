@@ -1,0 +1,77 @@
+<!--
+{
+  "title": "Vdelete",
+  "path": "xbios/centscrn/vdelete.ui",
+  "id": "Vdelete",
+  "subsystem": "XBIOS",
+  "description": "Delete a video mode",
+  "prototype": "int16_t Vdelete( int16_t Handle);",
+  "operation": "Delete a video mode",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/centscreen-xbios-extension/vdelete/bindings-for-vdelete/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vdelete.ui -->
+»Vdelete« - Delete a video mode
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vdelete.ui -->
+69
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vdelete.ui -->
+Doesn't move the handles but compresses the internal data. The
+handles may change after a save-load sequence.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vdelete.ui -->
+&nbsp;0: No error
+<br>-1: Bad handle
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vdelete.ui -->
+CENTScreen
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vdelete.ui -->
+<a href="/subsystems/xbios/centscreen-xbios-extension/">CENTScreen XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vdelete.ui -->
+<a href="/subsystems/xbios/centscreen-xbios-extension/vdelete/bindings-for-vdelete/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/centscrn/vdelete.ui -->
+<br>&nbsp;
+<pre>move.w    #Handle,-(sp)   ; Offset 2
+move.w    #69,-(sp)       ; Offset 0
+trap      #14             ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp           ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

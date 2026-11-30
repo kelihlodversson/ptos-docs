@@ -1,0 +1,99 @@
+<!--
+{
+  "title": "vsf_udpat",
+  "path": "gem/vdi/attribut/fill/vsf_udpat.ui",
+  "id": "vsf_udpat",
+  "subsystem": "VDI",
+  "description": "Define a new fill-pattern.",
+  "prototype": "void vsf_udpat ( int16_t handle, int16_t *pfill_pat, int16_t\nplanes );",
+  "operation": "Define a new fill-pattern.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/fill/vsf_udpat.ui -->
+»Set user-defined fill-pattern« - Define a new fill-pattern.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/fill/vsf_udpat.ui -->
+112
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/fill/vsf_udpat.ui -->
+The call vsf_udpat sets up a new fill-pattern, freely defined
+by the user. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">pfill_pat</td>
+<td> Pointer to an array of 16 * <i>planes</i> WORDs that define
+the bit pattern for a line of the fill
+</td></tr>
+
+<tr><td class="historical-nowrap">planes</td>
+<td> Number of colour planes
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Notes:</b> Each line reproduces the fill-pattern for one
+colour plane. The first entry of a line corresponds here to the first
+line of the pattern, etc.
+<br>&nbsp;
+<br>Patterns with multiple colours have to be stored in standard
+format and must have the same number of planes as the device.
+Exception: If the device is a HiColor or TrueColor device (direct
+colour mapping) you always pass a pattern width of 32-bit pixels
+(xrgb) and <i>pfill_pat</i> points to a 16 * 16 array of LONGs.
+<br>&nbsp;
+<br>If you use a pattern with multiple colours you should select
+colour index 1 and <a href="/subsystems/vdi/attribute-functions/superior-attributes/vswr-mode/#Write_20mode">writing mode</a> REPLACE.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/fill/vsf_udpat.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/fill/vsf_udpat.ui -->
+Supported by all drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/fill/vsf_udpat.ui -->
+<a href="/subsystems/vdi/attribute-functions/fill-attributes/">Fill attributes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/fill/vsf_udpat.ui -->
+<a href="/subsystems/vdi/attribute-functions/superior-attributes/bindings-for-vsf-udpat/">Binding</a> &nbsp; <a href="/subsystems/vdi/attribute-functions/superior-attributes/vsf-interior/">vsf_interior</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

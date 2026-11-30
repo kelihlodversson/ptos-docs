@@ -47,7 +47,16 @@
     "Ptermgrp",
     "Pthjoin",
     "Pwaitpid"
-  ]
+  ],
+  "legacy": {
+    "id": "Pterm0",
+    "prototype": "void Pterm0 ( void );",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 0,
+      "args": []
+    }
+  }
 }
 -->
 
@@ -55,5 +64,33 @@
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm0.ui -->
 All GEMDOS versions.
 <br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-description">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm0.ui -->
+The GEMDOS routine Pterm0 terminates a TOS program and does
+not return again. The routine returns an exit code of 0.
+<br>&nbsp;
+<br><b>Note:</b> In <a href="/os-variants/magic/">MagiC</a> this function is executed directly as
+<a href="/reference/pterm/">Pterm</a>(0).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="historical-returns">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm0.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pterm0.ui -->
+<br>&nbsp;
+<pre>move.w    #0,-(sp)     ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
 <!-- END_TOS.HYP -->
 </template>

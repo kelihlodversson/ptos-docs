@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "setmontracks",
+  "path": "xbios/sound/setmontr.ui",
+  "id": "setmontracks",
+  "subsystem": "XBIOS",
+  "description": "Set playback track for internal loudspeaker",
+  "prototype": "int32_t setmontracks( int16_t montrack );",
+  "operation": "Set playback track for internal loudspeaker",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/setmontracks/bindings-for-setmontracks/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 134,
+      "args": [
+        {
+          "width": "W",
+          "operand": "montrack"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+»setmontracks« - Set playback track for internal loudspeaker
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+134
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+The XBIOS routine setmontracks specifies which track should be
+output via the internal loudspeaker. This can only play back one track
+at a time.
+<br>&nbsp;
+<br><i>montrack</i> determines one of the four available tracks to
+monitor, which are numbered from 0 to 3.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+If successful the function returns the value 0, or non-zero
+otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+The function is only available on computers of the Falcon
+series, or with extended XBIOS routines (<a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-snd/">_SND</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+<a href="/subsystems/xbios/sound-routines/setmontracks/bindings-for-setmontracks/">Binding</a> &nbsp; <a href="/subsystems/xbios/sound-routines/buffoper/">buffoper</a> &nbsp; <a href="/subsystems/xbios/sound-routines/buffptr/">buffptr</a> &nbsp; <a href="/subsystems/xbios/sound-routines/devconnect/">devconnect</a> &nbsp; <a href="/subsystems/xbios/sound-routines/dsptristate/">dsptristate</a> &nbsp; <a href="/subsystems/xbios/sound-routines/gpio/">gpio</a> &nbsp;
+<a href="/subsystems/xbios/sound-routines/locksnd/">locksnd</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setbuffer/">setbuffer</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setinterrupt/">setinterrupt</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setmode/">setmode</a> &nbsp; <a href="/subsystems/xbios/sound-routines/settracks/">settracks</a> &nbsp; <a href="/subsystems/xbios/sound-routines/sndstatus/">sndstatus</a> &nbsp;
+<a href="/subsystems/xbios/sound-routines/soundcmd/">soundcmd</a> &nbsp; <a href="/subsystems/xbios/sound-routines/unlocksnd/">unlocksnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/setmontr.ui -->
+<br>&nbsp;
+<pre>move.w    montrack,-(sp)  ; Offset 2
+move.w    #134,-(sp)      ; Offset 0
+trap      #14             ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp           ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

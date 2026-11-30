@@ -1,0 +1,148 @@
+<!--
+{
+  "title": "About the GDOS",
+  "path": "gem/vdi/vdi_en.u",
+  "id": "About_20the_20GDOS",
+  "subsystem": "VDI",
+  "description": "About the GDOS",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<a id="FontGDOS"></a>
+<a id="FSM-GDOS"></a>
+<a id="AMC-GDOS"></a>
+<a id="GDOS_2C_20Font-"></a>
+<a id="GDOS_2C_20FSM-"></a>
+<a id="GDOS_2C_20AMC-"></a>
+<p>Several functions of the VDI can only be used properly after
+the installation of a GDOS from the AUTO folder. Basically a GDOS
+(<b>G</b>raphics <b>D</b>evice <b>O</b>perating <b>S</b>ystem)
+allows the loading of various device drivers and fonts, and then to
+use them.
+</p>
+<p>The GDOS itself is completely independent of the device used.
+Only the post-loaded drivers that realize the VDI functions on the
+correspon- ding device are device-specific. With detailed knowledge of
+the driver format it is possible to use any - even exotic - output
+devices as a VDI output device.
+</p>
+<p>With resident GDOS the number of available VDI functions
+increases, while all other functions remain fully functional or
+contain extended output capabilities. However this is not the case the
+other way round, functions that require GDOS lead to a crash of the
+computer if GDOS is not resident.
+</p>
+<a id="GDOS_2C_20Family_20of"></a>
+<p><img src="/source/tos.hyp/bilder/gif/gdos_ahn.gif" alt="The family tree of the GDOS family" loading="lazy" width="394" height="282"></p>
+<a id="vq_gdos"></a>
+<p><b>Therefore it is important to know in some cases whether a
+complete GDOS is <a href="/subsystems/xbios/sound-routines/installed/">installed</a> at all.</b> Atari has documented the
+following procedure for this purpose: The trap-dispatcher alters the
+input value -2 for register d0 only when a GDOS is <a href="/subsystems/xbios/sound-routines/installed/">installed</a>. Many
+compilers make the function <b>vq_gdos</b> available, which returns a
+value of 0 when <i>no</i> GDOS is <a href="/subsystems/xbios/sound-routines/installed/">installed</a>. This functions is based
+essentially on the following code:
+</p>
+<pre>vq_gdos:      move.w   #-2,d0
+              trap     #2
+              cmp.w    #-2,d0
+              sne      d0
+              ext.w    d0
+              rts
+</pre>
+<p><b>Important note:</b> vq_gdos only returns the information
+whether a GDOS is present, or not. <i>Nothing</i> is said about which
+GDOS is loaded or which capabilities the GDOS offers. So with the aid
+of this function it is <i>not</i> possible, for instance, to
+differentiate between AMC-GDOS and <a href="/subsystems/vdi/vdi-fundamentals/speedogdos/">SpeedoGDOS</a> or <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a>.
+</p>
+<a id="ABC-GEM"></a>
+<p><b>Attention:</b> The <a href="/subsystems/aes/">GEM</a> versions of the Dutch software house
+"ABC" (ABC-GEM 2.x) will crash at this call!
+</p>
+<a id="vq_vgdos"></a>
+<a id="UDO__vq_gdos"></a>
+<p>Alternatively there is also vq_vgdos (_vq_gdos):
+</p>
+<pre>vq_vgdos:     move.w   #-2,d0
+              trap     #2
+              rts
+</pre>
+<a id="GDOS_NONE"></a>
+<a id="GDOS_ATARI"></a>
+<a id="GDOS_AMC"></a>
+<a id="GDOS_AMCLIGHT"></a>
+<a id="GDOS_FNT"></a>
+<a id="GDOS_FSM"></a>
+<p>As return one receives:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Name</td>
+  <td>Value</td>
+  <td>GDOS Type</td>
+</tr>
+<tr>
+  <td>GDOS_NONE</td>
+  <td>-2</td>
+  <td>GDOS not installed.</td>
+</tr>
+<tr>
+  <td>-</td>
+  <td>Any other value.</td>
+  <td>GDOS 1.0  or 1.2</td>
+</tr>
+<tr>
+  <td>GDOS_ATARI</td>
+  <td>0x0007E88A</td>
+  <td>GDOS 1.1 from Atari Corp.</td>
+</tr>
+<tr>
+  <td>GDOS_AMC</td>
+  <td>0x0007E864</td>
+  <td>AMC-GDOS from Arnd Beissner</td>
+</tr>
+<tr>
+  <td>GDOS_AMCLIGHT</td>
+  <td>0x0007E8BA</td>
+  <td>GEMINI-special GDOS from Arnd Beissner</td>
+</tr>
+<tr>
+  <td>-</td>
+  <td>0x3e5d0957</td>
+  <td>ttf-gdos from Trevor Blight</td>
+</tr>
+<tr>
+  <td>GDOS_FNT</td>
+  <td>0x5F464E54 ('_FNT')</td>
+  <td>FONTGDOS</td>
+</tr>
+<tr>
+  <td>GDOS_FSM</td>
+  <td>0x5F46534D ('_FSM')</td>
+  <td>FSMGDOS</td>
+</tr>
+<tr>
+  <td>-</td>
+  <td>0x66564449 ('fVDI')</td>
+  <td>fVDI</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>The current (and more efficient) versions of GDOS are SpeedoGDOS and
+NVDI (as of Version 3.0), that, amid other things, permit handling
+vector fonts in TrueType, Type-1 or Speedo format. NVDI is also
+available in a special <i>Macintosh version</i> (<a href="/subsystems/vdi/vdi-fundamentals/nvdi/#NVDIMac">NVDIMac</a>), and
+permits any program that can ouput via GDOS (in conjunction with <a href="/os-variants/magic/">MagiC</a>
+Mac) to make its output on Apple printers and in a network as well.
+</p>
+<p>See also: <a href="/subsystems/vdi/vdi-fundamentals/the-make-up-of-the-assign-sys-file/">ASSIGN.SYS file</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/">VDI fundamentals</a> &nbsp; <a href="/conventions/programming-guidelines/style-guidelines/">Style guidelines</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

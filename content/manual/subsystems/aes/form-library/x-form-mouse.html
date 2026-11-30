@@ -1,0 +1,155 @@
+<!--
+{
+  "title": "x_form_mouse",
+  "path": "gem/aes/form_/x_form_mouse.ui",
+  "id": "x_form_mouse",
+  "subsystem": "AES",
+  "description": "Handle mouse clicks in a dialog, including editable cursor movement.",
+  "prototype": "int16_t x_form_mouse( OBJECT *tree, int16_t mouse_x, int16_t\nmouse_y, int16_t clicks, int16_t *edit_obj, int16_t *next_obj, int16_t\n*edit_idx );",
+  "operation": "Handle mouse clicks in a dialog, including\neditable cursor movement.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/form-library/x-form-mouse/bindings-for-x-form-mouse/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/x_form_mouse.ui -->
+»XForm mouse« - Handle mouse clicks in a dialog, including
+editable cursor movement.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/x_form_mouse.ui -->
+28997
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/x_form_mouse.ui -->
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">tree</td>
+<td> Object tree of the dialog
+</td></tr>
+
+<tr><td class="historical-nowrap">mouse_x</td>
+<td> X coordinate of the mouse pointer
+</td></tr>
+
+<tr><td class="historical-nowrap">mouse_y</td>
+<td> Y coordinate of the mouse pointer
+</td></tr>
+
+<tr><td class="historical-nowrap">clicks</td>
+<td> Number of clicks to be processed
+</td></tr>
+
+<tr><td class="historical-nowrap">edit_obj</td>
+<td> Object currently having the edit cursor
+</td></tr>
+
+<tr><td class="historical-nowrap">next_obj</td>
+<td> Object selected with the mouse
+</td></tr>
+
+<tr><td class="historical-nowrap">edit_idx</td>
+<td> Position of edit cursor within field
+
+</td></tr>
+</tbody></table></div>
+
+<br>This function begins by calling <a href="/subsystems/aes/form-library/form-button/">form_button</a>. If neither an <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-flags/#EXIT">EXIT</a>
+nor a <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-flags/#TOUCHEXIT">TOUCHEXIT</a> button is selected, and the object is <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-flags/#EDITABLE">EDITABLE</a>, then
+the editable cursor is moved to the character within the editable
+field which is under the mouse pointer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/x_form_mouse.ui -->
+0 = An object was selected
+<br>1 = No object
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">edit_obj</td>
+<td> New object having the edit cursor
+</td></tr>
+
+<tr><td class="historical-nowrap">next_obj</td>
+<td> Selected object, or 0 for none
+</td></tr>
+
+<tr><td class="historical-nowrap">edit_idx</td>
+<td> New edit cursor position
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/x_form_mouse.ui -->
+The function is only available under Geneva.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/x_form_mouse.ui -->
+<a href="/subsystems/aes/form-library/">Form library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/x_form_mouse.ui -->
+<a href="/subsystems/aes/form-library/x-form-mouse/bindings-for-x-form-mouse/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/form_/x_form_mouse.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/form-library/x-form-mouse/">x_form_mouse</a>( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int16_t mouse_x, int16_t
+mouse_y, int16_t clicks, int16_t *edit_obj, int16_t *next_obj,
+int16_t *edit_idx )
+{
+   int_in[0] = mouse_x;
+   int_in[1] = mouse_y;
+   int_in[2] = clicks;
+   int_in[3] = edit_obj;
+   int_in[4] = next_obj;
+   int_in[5] = edit_idx;
+
+   addr_in[0] = tree;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(28997);
+
+   *edit_obj = int_out[1];
+   *next_obj = int_out[2];
+   *edit_idx = int_out[3];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

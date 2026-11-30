@@ -16,15 +16,15 @@
     },
     {
       "label": "appl_find",
-      "href": "/historical/en/appl-find/"
+      "href": "/subsystems/aes/application-library/appl-find/"
     },
     {
       "label": "appl_search",
-      "href": "/historical/en/appl-search/"
+      "href": "/subsystems/aes/application-library/appl-search/"
     },
     {
       "label": "appl_exit",
-      "href": "/historical/en/appl-exit/"
+      "href": "/subsystems/aes/application-library/appl-exit/"
     },
     {
       "label": "CUIS",
@@ -134,7 +134,8 @@
       "Native desktop client regression"
     ]
   ],
-  "paraTos": "ParaTOS appl_init coverage is unverified in this edition."
+  "paraTos": "ParaTOS appl_init coverage is unverified in this edition.",
+  "section": "application-library"
 }
 -->
 
@@ -142,15 +143,15 @@
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_init.ui -->
 The call appl_init registers the program with the AES, and
 initializes the internal parameter passing fields. It should be the
-first function called by any application that wants to use <a href="/historical/en/gem/">GEM</a> calls.
+first function called by any application that wants to use <a href="/subsystems/aes/">GEM</a> calls.
 As first prototyped, the function accepted no parameters; however all
 'C' compilers use this call to set up internal information as well as
 to update the application's global array.
 <br>&nbsp;
-<br>The extra parameter to an <a href="/historical/en/x-buf-v2/">X_BUF_V2</a> is an extension in the
-FreeGEM AES. If addr_in[0] is set to 1 and an initialized <a href="/historical/en/x-buf-v2/">X_BUF_V2</a>
+<br>The extra parameter to an <a href="/subsystems/aes/aes-structures/x-buf-v2/">X_BUF_V2</a> is an extension in the
+FreeGEM AES. If addr_in[0] is set to 1 and an initialized <a href="/subsystems/aes/aes-structures/x-buf-v2/">X_BUF_V2</a>
 structure is passed in, then on return its <i>arch</i> member will be
-0 for DRI GEM or <a href="/historical/en/the-various-gem-versions/#ViewMAX">ViewMAX</a>, and 16 or 32 for FreeGEM.
+0 for DRI GEM or <a href="/os-variants/tos-list/gem-versions/#ViewMAX">ViewMAX</a>, and 16 or 32 for FreeGEM.
 <br>&nbsp;
 <br><b>Note:</b> The version number of the AES can be inquired
 after this call via the global field (global[0]).

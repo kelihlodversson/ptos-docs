@@ -1,0 +1,80 @@
+<!--
+{
+  "title": "ReadMode",
+  "path": "xbios/crazydot/readmode.ui",
+  "id": "ReadMode",
+  "subsystem": "XBIOS",
+  "description": "ReadMode",
+  "prototype": "See Bindings for ReadMode",
+  "operation": "",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/crazy-dots-xbios-extension/readmode/bindings-for-readmode/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+»ReadMode« -
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+198
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+Lists the graphics mode described by (<a href="/subsystems/xbios/xbios-structures/mod-desc/">MOD_DESC</a> *) <a href="/subsystems/xbios/crazy-dots-xbios-extension/getpmode/">GetPMode</a> in a
+buffer (<a href="/subsystems/xbios/xbios-structures/pmode/">PMODE</a> structure).
+<br>&nbsp;
+<br><i>n</i>: Number of the modes (0 &lt;= <i>n</i> &lt;=
+<a href="/subsystems/xbios/crazy-dots-xbios-extension/getnumberofpmodes/">GetNumberofPModes</a>)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+Pointer to a <a href="/subsystems/xbios/xbios-structures/pmode/">PMODE</a> structure.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+This function is only available if the driver for the
+Crazy-Dots graphics card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Gruppe:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+<a href="/subsystems/xbios/crazy-dots-xbios-extension/">Crazy-Dots XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+<a href="/subsystems/xbios/crazy-dots-xbios-extension/readmode/bindings-for-readmode/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/crazydot/readmode.ui -->
+<br>&nbsp;
+<pre>move.w    n,-(sp)      ; Offset 2
+move.w    #198,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

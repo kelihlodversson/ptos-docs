@@ -1,0 +1,113 @@
+<!--
+{
+  "title": "Dsp_OutStream",
+  "path": "xbios/dsp56001/outstrea.ui",
+  "id": "Dsp_OutStream",
+  "subsystem": "XBIOS",
+  "description": "Data transfer from DSP via an interrupt handler to a given buffer",
+  "prototype": "void Dsp_OutStream( int8_t *data_out, int32_t block_size,\nint32_t num_blocks, int32_t *blocks_done );",
+  "operation": "Data transfer from DSP via an interrupt\nhandler to a given buffer",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/dsp-programming/dsp-outstream/bindings-for-dsp-outstream/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 100,
+      "args": [
+        {
+          "width": "L",
+          "operand": "data_out"
+        },
+        {
+          "width": "L",
+          "operand": "block_size"
+        },
+        {
+          "width": "L",
+          "operand": "num_blocks"
+        },
+        {
+          "width": "L",
+          "operand": "blocks_done"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/outstrea.ui -->
+»Dsp_OutStream« - Data transfer from DSP via an interrupt
+handler to a given buffer
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/outstrea.ui -->
+100
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/outstrea.ui -->
+The function copies via a DSP interrupt handler
+<i>num_blocks</i> data blocks with a size of <i>block_size</i>
+DSP-words from the DSP into the buffer <i>data_out.</i> For each
+interrupt one block will be transferred. At the same time the counter
+<i>blocks_done</i>, which keeps track of the number of blocks
+transferred, will be incremen- ted. As the data is transferred via an
+interrupt, the function does not have to wait. Via <i>blocks_done</i>
+the program can then determine whether the transfer has been
+completed.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/outstrea.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/outstrea.ui -->
+The function is available only on computers with the DSP-56001
+signal processor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/outstrea.ui -->
+<a href="/subsystems/xbios/dsp-programming/">DSP programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/outstrea.ui -->
+<a href="/subsystems/xbios/dsp-programming/dsp-outstream/bindings-for-dsp-outstream/">Binding</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-doblock/">Dsp_DoBlock</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-blkunpacked/">Dsp_BlkUnpacked</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-blkhandshake/">Dsp_BlkHandShake</a> &nbsp;
+<a href="/subsystems/xbios/dsp-programming/dsp-blkwords/">Dsp_BlkWords</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-blkbytes/">Dsp_BlkBytes</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-instream/">Dsp_InStream</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-iostream/">Dsp_IOStream</a> &nbsp;
+<a href="/subsystems/xbios/dsp-programming/dsp-getwordsize/">Dsp_GetWordSize</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-setvectors/">Dsp_SetVectors</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-removeinterrupts/">Dsp_RemoveInterrupts</a> &nbsp;
+<a href="/subsystems/xbios/dsp-programming/dsp-multblocks/">Dsp_MultBlocks</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/outstrea.ui -->
+<br>&nbsp;
+<pre>pea       blocks_done       ; Offset 14
+move.l    num_blocks,-(sp)  ; Offset 10
+move.l    block_size,-(sp)  ; Offset  6
+pea       data_out          ; Offset  2
+move.w    #100,-(sp)        ; Offset  0
+trap      #14               ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       $12(sp),sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,168 @@
+<!--
+{
+  "title": "Inquiry protocol",
+  "path": "protokol/xacc/xacc_en.ui",
+  "id": "Inquiry_20protocol",
+  "subsystem": "tos.hyp",
+  "description": "Inquiry protocol",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xacc/xacc_en.ui -->
+<a id="ACC_GETDSI"></a>
+<a id="ACC_DSINFO"></a>
+<a id="ACC_FILEINFO"></a>
+<p>In principle the whole Inquiry protocol proceeds in 2 steps.
+First the data of the available databases are obtained, and
+subsequently (completely independent of each other timewise) the
+individual fields of a selected database are inquired for.
+</p>
+<p>So part 1 (as example of TA and TW):
+</p>
+<pre>            TA                  |                   TW
+--------------------------------+------------------------------------
+                            ACC_GETDSI
+            &lt;----------------------------------------
+
+                            ACC_DSINFO
+            ----------------------------------------&gt;
+
+                            <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/message-group-1/#ACC_ACK">ACC_ACK</a>
+            &lt;----------------------------------------
+
+    {
+                            ACC_FILEINFO
+            ----------------------------------------&gt;
+
+                            <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/message-group-1/#ACC_ACK">ACC_ACK</a>
+            &lt;----------------------------------------
+
+    }   /* 'n' times, where n was passed at ACC_DSINFO */
+</pre>
+<p>Explanation of the individual protocol elements:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><b>ACC_GETDSI</b></td>
+<td>
+<br>&nbsp;
+<br>This initiates the Inquiry protocol. This message contains a
+pointer to a variable of the type <a href="/conventions/protocols/xacc/xacc-h/#Xacc_Dsi_Request">Xacc_Dsi_Request</a>, containing coding
+of which fields of what type are desired.
+<br>&nbsp;
+<pre>        msg[0]            = ACC_GETDSI (0x510)
+        msg[1]            = Application ID
+        msg[4] and msg[5] = Pointer to the desired
+                            field types (see <a href="/conventions/protocols/xacc/xacc-h/">XACC.H</a>)
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>ACC_DSINFO</b></td>
+<td>
+<br>&nbsp;
+<br>The inquired application replies to an ACC_GETDSI with this
+message, in which a pointer is passed to the inquiring application to
+a variable of the type <a href="/conventions/protocols/xacc/xacc-h/#Xacc_Dsinfo">Xacc_Dsinfo</a> if the inquiry could be answered,
+or a NULL-pointer if the inquiry could not be answered.
+<br>&nbsp;
+<pre>        msg[0]            = ACC_DSINFO (0x511)
+        msg[4] and msg[5] = Pointer to <a href="/conventions/protocols/xacc/xacc-h/#Xacc_Dsinfo">Xacc_Dsinfo</a> structure
+                            (see <a href="/conventions/protocols/xacc/xacc-h/">XACC.H</a>), or NULL
+</pre>
+<br>The inquired application in turn answers all its replies with an
+ACC_ACK message:
+<br>&nbsp;
+<pre>        msg[0]            = <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/message-group-1/#ACC_ACK">ACC_ACK</a>
+        msg[3]            = 1     If all is OK
+                          = 0     If an error has arisen (this terminates
+                                  the protocol)
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>ACC_FILEINFO</b></td>
+<td>
+<br>&nbsp;
+<br>When the ACC_DSINFO message from the inquiring application has
+been confirmed, then for each available file an ACC_FILEINFO message
+with a pointer to a variable of the type <a href="/conventions/protocols/xacc/xacc-h/#Xacc_File_Info">Xacc_File_Info</a>, or a NULL-
+pointer for an error, is sent to the inquiring application.
+<br>&nbsp;
+<br>As mentioned above, each of these messages must be confirmed
+with <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/message-group-1/#ACC_ACK">ACC_ACK</a> from the inquiring application.
+<br>&nbsp;
+<pre>        msg[0]            = ACC_FILEINFO (0x512)
+        msg[4] and msg[5] = Pointer to <a href="/conventions/protocols/xacc/xacc-h/#Xacc_File_Info">Xacc_File_Info</a> structure (see
+                            <a href="/conventions/protocols/xacc/xacc-h/">XACC.H</a>), or NULL
+</pre>
+
+</td></tr>
+</tbody></table></div>
+
+<a id="ACC_GETFIELDS"></a>
+<a id="ACC_FIELDINFO"></a>
+<p>When the first part of the Inquiry protocol has been completed
+successfully, then the inquiring application can present the user with
+a list of the available databases and the information they contain,
+and let him make a selection.
+</p>
+<p>If the user does this, then the second part of the Inquiry
+protocol proceeds (again an example of TA and TW):
+</p>
+<pre>            TA                  |                   TW
+--------------------------------+------------------------------------
+                            ACC_GETFIELDS
+            &lt;----------------------------------------
+
+    {
+                            ACC_FIELDINFO
+            ----------------------------------------&gt;
+
+                            <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/message-group-1/#ACC_ACK">ACC_ACK</a>
+            &lt;----------------------------------------
+
+    }   /* 'n' times, wher n was passed at ACC_FILEINFO */
+</pre>
+<p>Explanation of the individual protocol elements:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><b>ACC_GETFIELDS</b></td>
+<td>
+<br>&nbsp;
+<br>With this the inquiring application selects a database (the
+relevant database ID was received in the ACC_FILEINFO message in the
+structure <a href="/conventions/protocols/xacc/xacc-h/#Xacc_File_Info">Xacc_File_Info</a>)) and now tells the inquired application that
+it should now transmit the individual field information.
+<br>&nbsp;
+<pre>        msg[0]            = ACC_GETFIELDS (0x513)
+        msg[1]            = Application ID
+        msg[3]            = ID of the desired database
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><b>ACC_FIELDINFO</b></td>
+<td>
+<br>&nbsp;
+<br>When the ACC_GETFIELDS message has been confirmed by the
+inquiring application, then for each field an ACC_FIELDINFO message
+with a pointer to a variable of the type <a href="/conventions/protocols/xacc/xacc-h/#Xacc_Field_Info">Xacc_Field_Info</a>, or a NULL-
+pointer at an error, is sent to the inquiring application.
+<br>&nbsp;
+<br>As mentioned above, each of these messages must be confirmed
+with <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/message-group-1/#ACC_ACK">ACC_ACK</a> from the inquiring application.
+<br>&nbsp;
+<pre>        msg[0]            = ACC_FIELDINFO (0x514)
+        msg[4] and msg[5] = Pointer to <a href="/conventions/protocols/xacc/xacc-h/#Xacc_Field_Info">Xacc_Field_Info</a> structure (see
+                            <a href="/conventions/protocols/xacc/xacc-h/">XACC.H</a>), or NULL
+</pre>
+
+</td></tr>
+</tbody></table></div>
+
+<p>In <i>That's</i>/<i>no|Address</i> at present the field types
+FT_CHAR, FT_DATE and FT_TIME are implemented.
+</p>
+<!-- END_TOS.HYP -->
+</template>

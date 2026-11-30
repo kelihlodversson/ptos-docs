@@ -77,7 +77,8 @@
       "routine": "GEMDOS",
       "opcode": 275,
       "args": []
-    }
+    },
+    "heading": "Historical MiNT reference"
   }
 }
 -->
@@ -103,7 +104,7 @@ made, the child is placed in user-mode anyway.
 <br>As both processes share the same address space (and stack),
 problems would arise if both ran at the same time. For this reason the
 parent is paused until the child process is either terminated or uses
-<a href="/historical/en/pexec/">Pexec</a> (mode 200) to write itself as a new process to a new address
+<a href="/reference/pexec/">Pexec</a> (mode 200) to write itself as a new process to a new address
 space.
 <br>&nbsp;
 <!-- END_TOS.HYP -->
@@ -114,7 +115,7 @@ space.
 The function can return the following results:
 <br>&nbsp;
 <div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
-<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a>&nbsp; :</td>
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a>&nbsp; :</td>
 <td> In child process
 </td></tr>
 
@@ -122,7 +123,7 @@ The function can return the following results:
 <td> New process ID in parent process
 </td></tr>
 
-<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#ENSMEM">ENSMEM</a>:</td>
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENSMEM">ENSMEM</a>:</td>
 <td> Not enough memory available to create a new process
 
 </td></tr>
@@ -134,7 +135,7 @@ The function can return the following results:
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pvfork.ui -->
 <br>&nbsp;
 <pre>move.w    #275,-(sp)   ; Offset 0
-trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
 addq.l    #2,sp        ; Correct stack
 </pre>
 <!-- END_TOS.HYP -->

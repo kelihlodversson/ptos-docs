@@ -1,0 +1,117 @@
+<!--
+{
+  "title": "find_pci_device",
+  "path": "xbios/pci_bios/fpdevice.ui",
+  "id": "find_pci_device",
+  "subsystem": "XBIOS",
+  "description": "Returns a device handle for a device that matches the given device and vendor ID.",
+  "prototype": "int32_t find_pci_device( int32_t id, int16_t index);",
+  "operation": "Returns a device handle for a device that\nmatches the given device and vendor ID.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/pci-bios/find-pci-device/bindings-for-find-pci-device/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 300,
+      "args": [
+        {
+          "width": "L",
+          "operand": "id"
+        },
+        {
+          "width": "W",
+          "operand": "index"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+»find_pci_device« - Returns a device handle for a device that
+matches the given device and vendor ID.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+300
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+This functions returns a device handle for a device that
+matches the given device and vendor ID. A driver can query multiple
+devices with the same device and vendor ID by starting with index =
+0,1,2,... and calling this function until <a href="/subsystems/xbios/pci-bios/pci-bios-error-codes/#PCI_DEVICE_NOT_FOUND">PCI_DEVICE_NOT_FOUND</a> is
+returned.
+<br>&nbsp;
+<br>As a special case, Vendor ID $FFFF can be used to query all
+cards found in the system, the specified Device ID is ignored in that
+case.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">id</td>
+<td> Device ID in bits 31..16 (0 - $FFFF)
+<br>Vendor ID in bits 15..0 (0 - $FFFE)
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">index</td>
+<td> Index of card (0 - number of cards with these IDs)
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+Device handle for a device or <a href="/subsystems/xbios/pci-bios/pci-bios-error-codes/#PCI_DEVICE_NOT_FOUND">PCI_DEVICE_NOT_FOUND</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+PCI-BIOS V2.00
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+<a href="/subsystems/xbios/pci-bios/">PCI-BIOS</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+<a href="/subsystems/xbios/pci-bios/find-pci-device/bindings-for-find-pci-device/">Binding</a> &nbsp; <a href="/subsystems/xbios/pci-bios/find-pci-classcode/">find_pci_classcode</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/pci_bios/fpdevice.ui -->
+<br>&nbsp;
+<pre>move.w    index,-(sp)  ; Offset 6
+move.l    id,-(sp)     ; Offset 2
+move.w    #300,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

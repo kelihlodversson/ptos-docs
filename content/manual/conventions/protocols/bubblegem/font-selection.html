@@ -1,0 +1,47 @@
+<!--
+{
+  "title": "Font-selection",
+  "path": "protokol/BubbleGEM/bubble_en.ui",
+  "id": "Font-selection",
+  "subsystem": "tos.hyp",
+  "description": "Font-selection",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/BubbleGEM/bubble_en.ui -->
+<a id="BUBBLEGEM_ASKFONT"></a>
+<a id="BUBBLEGEM_FONT"></a>
+<p>On starting BubbleGEM a BUBBLEGEM_ASKFONT message will be sent to
+the AV-Server or the application with the AES ID 0. This should be
+answered with a BUBBLEGEM_FONT message (Jinnee supports this).
+</p>
+<pre>msg[0] = BUBBLEGEM_ASKFONT;
+msg[1] = apID;
+msg[2] = 0;
+msg[3] = 0;
+msg[4] = 0;
+msg[5] = 0;
+msg[6] = 0;
+msg[7] = 0;
+
+msg[0] = BUBBLEGEM_FONT;
+msg[1] = apID;
+msg[2] = 0;
+msg[3] = FontID;
+msg[4] = FontPt;
+msg[5] = 0;
+msg[6] = 0;
+msg[7] = 0;
+</pre>
+<p>If BubbleGEM receives this message, it immediately takes the font
+with the ID msg[3] and the point size from msg[4] to display help
+bubbles. The ID and point size is adopted without checking validity.
+Additionally BubbleGEM reacts to <a href="/conventions/protocols/font-protocol/#FONT_CHANGED">FONT_CHANGED</a> if the corresponding
+checkbox is active in the CPX module.
+</p>
+<!-- END_TOS.HYP -->
+</template>

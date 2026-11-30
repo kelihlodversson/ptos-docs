@@ -1,0 +1,48 @@
+<!--
+{
+  "title": "Startup-code for accessories",
+  "path": "gem/aes/aes_en.u",
+  "id": "Startup-code_20for_20accessories",
+  "subsystem": "AES",
+  "description": "Startup-code for accessories",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/aes_en.u -->
+<a id="Accessories_2C_20Startup-code_20for"></a>
+<p>To test whether an application was launched as a program or as a
+desk accessory, one can proceed as follows:
+</p>
+<ul>
+<li><p> If the register a0 has the value zero at program startup, then
+we are dealing with a normal program launch.
+<br>&nbsp;
+</p></li>
+<li><p> Otherwise we are dealing with a desk accessory, and register a0
+contains a pointer to the (incompletely) filled <a href="/subsystems/gemdos/gemdos-structures/process-descriptor-pd-resp-basepage/#BASEPAGE">BASEPAGE</a>. The TPA has
+already been shrunk appropriately (to the sum of basepage size and the
+length of the three program segments), but a stack still has to be
+created.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>Note:</b> With this information there is no problem in
+creating the start- up code for a program in such a way that it
+recognizes automatically how the application was launched, and to
+continue the initialization appropriately. With most C compilers the
+external variable <i>_app</i> in the startup code is initialized
+automatically, which has the value 0 when the application was launched
+as a desk accessory. This makes it possible to develop applications so
+that they may be launched either as desk accessories or as normal
+programs.
+</p>
+<p>See also:
+<br><a href="/subsystems/aes/">About the AES</a> &nbsp; <a href="/subsystems/aes/aes-fundamentals/accessories/accessories-in-magic/">Accessories in MagiC</a> &nbsp; <a href="/subsystems/gemdos/program-launch-and-tpa/">Program launch and TPA</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

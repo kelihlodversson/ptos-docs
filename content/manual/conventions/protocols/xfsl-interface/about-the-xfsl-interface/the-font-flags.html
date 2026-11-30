@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "The font-flags",
+  "path": "protokol/xfsl.u",
+  "id": "The_20font-flags",
+  "subsystem": "tos.hyp",
+  "description": "The font-flags",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>With the font-flags one can restrict the fonts offered for
+selection:
+</p>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Name</td>
+  <td>Value</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>FF_SYSTEM</td>
+  <td>0x0001</td>
+  <td>Show system font (additionally)</td>
+</tr>
+<tr>
+  <td>FF_MONOSPACED</td>
+  <td>0x0002</td>
+  <td>Show monospaced fonts</td>
+</tr>
+<tr>
+  <td>FF_PROPORTIONAL</td>
+  <td>0x0004</td>
+  <td>Show proportional fonts</td>
+</tr>
+<tr>
+  <td>FF_BITMAP</td>
+  <td>0x0008</td>
+  <td>Show bitmap fonts</td>
+</tr>
+<tr>
+  <td>FF_SPD</td>
+  <td>0x0010</td>
+  <td>Show Speedo fonts</td>
+</tr>
+<tr>
+  <td>FF_TTF</td>
+  <td>0x0020</td>
+  <td>Show TrueType fonts</td>
+</tr>
+<tr>
+  <td>FF_PFB</td>
+  <td>0x0040</td>
+  <td>Show Type-1 fonts</td>
+</tr>
+<tr>
+  <td>FF_CFN</td>
+  <td>0x0080</td>
+  <td>Show Calamus fonts (not implemented yet)</td>
+</tr>
+<tr>
+  <td>FF_VECTOR</td>
+  <td>0x00F0</td>
+  <td>Show all vector fonts</td>
+</tr>
+<tr>
+  <td>FF_ALL</td>
+  <td>0x00FE</td>
+  <td>Show all fonts</td>
+</tr>
+<tr>
+  <td>FF_CHANGED</td>
+  <td>0x8000</td>
+  <td>Change made (only in the popup)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>The values have been chosen in such a way that the individual
+flags may be OR'd with each other. So, for instance if one uses for
+the font-flags FF_MONOSPACED|FF_VECTOR, then only non-proportional
+vector fonts will be offered for selection.
+</p>
+<p>In addition the following applies:
+</p>
+<ul>
+<li><p> FF_SYSTEM has priority, i.e. if this flag is set then the
+system font will be made available for selection too in any event.
+<br>&nbsp;
+</p></li>
+<li><p> If FF_SYSTEM is not set, then the system font will be offered
+for selection only when its properties correspond to the set flags.
+<br>&nbsp;
+</p></li>
+<li><p> If neither FF_MONOSPACED nor FF_PROPORTIONAL is set, then the
+font-flags are treated as if both flags are set.
+<br>&nbsp;
+<br>This applies in a similar way for FF_VECTOR and FF_BITMAP.
+<br>&nbsp;
+</p></li>
+<li><p> If FF_VECTOR is set, the all vector font formats will be
+offered automatically. A finer subdivision is possible with the flags
+FF_SPD, ..., FF_CFN, if desired.
+<br>&nbsp;
+<br><b>Please note:</b> Calamus fonts (and therefore the FF_CFN
+flag) are not supported by any GDOS at present!
+<br>&nbsp;
+</p></li>
+<li><p> The flag FF_CHANGED is only used to mark in the user-popup the
+settings that have changed. The font-selector only sets this flag but
+does not itself evaluate it.
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

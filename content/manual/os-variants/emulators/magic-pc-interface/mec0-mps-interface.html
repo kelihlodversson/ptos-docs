@@ -1,0 +1,242 @@
+<!--
+{
+  "title": "mec0 (MPS) interface",
+  "path": "magic/MagiC_PC/magicpc_en.ui",
+  "id": "mec0_20_28MPS_29_20interface",
+  "subsystem": "tos.hyp",
+  "description": "mec0 (MPS) interface",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_PC/magicpc_en.ui -->
+<p><u>0. General remarks</u>
+</p>
+<p>MPS = Magic_Programmier_Schnittstelle = MagiC programmer's
+interface
+</p>
+<p>Files of the demo example:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/mps-base-def/">mps_base.def</a></td>
+<td> The export list of the DLL, <i>DO NOT ALTER!</i>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/mps-base-h/">mps_base.h</a></td>
+<td> Definition of the MPS interface, <i>DO NOT ALTER!</i>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/mps-base-cpp/">mps_base.cpp</a></td>
+<td> Basic functions of the DLL, <i>DO NOT ALTER!</i>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/mps-demo-h/">mps_demo.h</a></td>
+<td> Definitions for the demo-DLL
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/mps-demo-cpp/">mps_demo.cpp</a></td>
+<td> The MPS_functions of the demo-DLL
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/testmps-s/">testmps.s</a></td>
+<td> Motorola - Example for calling the MPS functions of the demo
+
+</td></tr>
+</tbody></table></div>
+
+<p>To develop your own MPS_DLLs, please use mps_base.def, mps_base.h and
+mps_base.cpp <i>unaltered.</i> You can alter/supplement mps_demo.h and mps_demo.cpp.
+In particular, please choose your own DLL_ID in <a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/mps-demo-h/">mps_demo.h</a> for
+differentiation from other MPS_DLLs.
+</p>
+<p><u>I. Concept</u>
+</p>
+<p>Windows-side one can use dynamic link libraries (DLLs) to
+establish any number of functions (called 'MPS_functions' in the
+following) which can be called within MagiC PC (Motorola-side).
+</p>
+<p>In the start-up phase MagiC PC attempts to load and start all
+DLLs in the MPS subdirectory. For this MagiC PC calls three functions
+to be exported from the DLL (in this order):
+</p>
+
+<ol>
+<li><p> mps_get_type(): Must return 0x4701!
+<br>&nbsp;
+</p></li>
+<li><p> mps_get_functionlist(...): Obtains DLL_ID and MPS_functions
+list of the DLL.
+<br>&nbsp;
+</p></li>
+<li><p> mps_magicinfo: Provides information about MagiC PC's own data
+and functions which the DLL may use on demand.
+<br>&nbsp;
+</p></li>
+</ol>
+
+<p>All functions declared in 2) can be called via special opcodes
+on the Motorola side. See part IV for more about the call.
+</p>
+<p><u>II. Functions of the DLL to be exported ('Basic
+functions')</u>
+</p>
+<p>An MPS_DLL must export exactly 3 C functions under fixed ordinal
+numbers (these are also called basic functions): (see mfp_base.def,
+mfp_base.cpp, mfp_base.h)
+</p>
+<ul>
+<li><p> @101: int mps_get_type()
+<br>&nbsp;
+<br>Purpose: Serves for reassurance that it was really MPS_DLL that
+was caught. !! Return value: 0x4701 !!
+<br>&nbsp;
+</p></li>
+<li><p> @102: int mps_get_functionlist(DWORD *mps_dll_id,MPS_fuptr
+**p_funktionsliste);
+<br>&nbsp;
+<br>Purpose: MagiC PC wants to know DLL_ID and MPS_functionlist.
+<br>&nbsp;
+<br>Return values:
+<br>*mps_ddl_id: DLL_ID (4 bytes, to be selected DLL-specifically!)
+<br>*p_functionslist: Pointer to list of the MPS_functions.
+<br>Return: 1: All OK
+<br>&nbsp;
+</p></li>
+<li><p> @103: void mps_magicinfo(MPS_magicinfo *is);
+<br>&nbsp;
+<br>Purpose: Provides information about MagiC PC's own info /
+function pointers which the DLL may use:
+<br>&nbsp;
+<a id="MPS_magicinfo"></a>
+</p><pre>  typedef struct {
+   DWORD sizeof_str;               // <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Size">Size</a> of MPS_magicinfo
+   DWORD magic_version;            // e.g. 0x010001
+   DWORD magic_date;               // e.g. 19960815  (ascending)
+   BYTE  is_demo;                  // Is it a demo version?
+   BYTE  uu1, uu2, uu3;            // Still unused, 0
+
+   // Convert address Motorola -&gt; Intel
+   BYTE *(*intel_adr)(DWORD motadr);
+   // Convert pointer Motorola -&gt; Intel
+   BYTE *(*intel_ptr)(DWORD motptr);
+
+   WORD (*swap_word)(WORD w);      // Swap one WORD
+   DWORD (*swap_long)(DWORD dw);   // Swap one LONGword
+  } MPS_magicinfo;
+</pre>
+<br>The address conversions return NULL if motadr or motptr is
+invalid.
+<br>&nbsp;
+<p></p></li>
+</ul>
+
+<p><u>III. The freely definable MPS_functions of a DLL:</u>
+</p>
+<p>MPS_functions basically have the form:
+</p>
+<p>void function_blabla( MPS_motregs *motregs )
+</p>
+<p><i>motregs</i> here points to a list of the Motorola registers
+d0-a7. The contents of the registers is already in the correct Intel
+byte order. The Motorola registers may also have new values written to
+them.
+</p>
+<p>With mps_get_functionlist the DLL passes the list of addresses
+of all such MPS_functions. The function numbers correspond to the
+position of the function within the list. If a number is to remain
+free, then its address is passed as 0xffffffff (= -1). See also
+<a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/mps-demo-cpp/">mps_demo.cpp</a>.
+</p>
+<p><u>IV. Motorola-side call</u>
+</p>
+<p>MPS_functions are called by a Motorola-side 8-byte opcode:
+</p>
+<pre>    dc.w    $4fbf       * 2 bytes: Do not alter!
+    dc.l    DLL_ID      * 4 bytes: DLL-specific DLL_ID
+    dc.w    Fkt_no.     * 2 bytes: Function number
+</pre>
+<p>DLL_ID is the DLL_ID (4 bytes!) passed via mps_get_functionlist.
+Function number is the position of the function in the function list
+passed by mps_get_functionlist (count starts at 0).
+</p>
+<p><u>V. Miscellaneous</u>
+</p>
+
+<ol>
+<li><p> Each DLL should use an individual DLL_ID to prevent conflicts
+between multiple DLLs (see <a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/mps-demo-h/">mps_demo.h</a>). DLL_IDs with bit 31 set are
+reserved for us (Application Systems) or for allocated IDs. Therefore
+please do not choose a DLL_ID with set bit 31! If we are to allocate a
+reserved DLL_ID to you, please get in touch with Herr Hoffmann of
+Application Systems Heidelberg.
+<br>&nbsp;
+<br>The following DLL_IDs have been allocated:
+<br>&nbsp;
+<br><br>
+</p><div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>DLL_ID</td>
+  <td>Program name</td>
+  <td>Author</td>
+</tr>
+<tr>
+  <td>0x003f5c66</td>
+  <td>MPCTime</td>
+  <td>Robert Weiß</td>
+</tr>
+<tr>
+  <td>0x2053434B</td>
+  <td>MPCSTiK</td>
+  <td>Dan Ackerman</td>
+</tr>
+<tr>
+  <td>0x21342812</td>
+  <td>Draconis Windows Sockets</td>
+  <td class="historical-align-center"></td>
+</tr>
+<tr>
+  <td>0x44594a01</td>
+  <td>In2Cat</td>
+  <td>Dimitri Junker</td>
+</tr>
+<tr>
+  <td>0x44594a02</td>
+  <td>Win_Lnk</td>
+  <td>Dimitri Junker</td>
+</tr>
+<tr>
+  <td>0x4e415446</td>
+  <td>mpsyield</td>
+  <td class="historical-align-center"></td>
+</tr>
+<tr>
+  <td>0x50475752</td>
+  <td>MPC_POWR</td>
+  <td>Emanuel Welter</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p></p></li>
+<li><p> Pay attention to the displacement of the address space!! If you
+want to use a Motorola address on the DLL side, you should call
+intel_adr(..) or intel_ptr(..) respectively for conversion (see
+MPS_magicinfo in <a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/mps-base-h/">mps_base.h</a>). Addresses from the DLL address space can
+<i>not</i> be used Motorola-side!
+<br>&nbsp;
+</p></li>
+<li><p> Also pay attention to the different byte order between Motorola
+and Intel processors. WORDs and LONGwords from the Motorola address
+space have to be swapped so that they lie correctly in the DLL. If
+anything is written back then it has to be swapped once more. For this
+you can call the functions swap_word(..) or swap_long(..) (see
+MPS_magicinfo in <a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/mps-base-h/">mps_base.h</a>). BUT: Elements of MPS_motregs (d0-a7) are
+already in the Intel order and do not have to be swapped.
+<br>&nbsp;
+</p></li>
+</ol>
+<!-- END_TOS.HYP -->
+</template>

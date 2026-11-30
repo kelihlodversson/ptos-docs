@@ -4,8 +4,7 @@ import { aesVectorCalls } from './aes-vector-calls';
 import { nativeCalls, nativePath } from './native-calls';
 import { cuisCallPath, cuisGroups, cuisPath } from './cuis-calls';
 import { ssystemDescription } from './ssystem-modes';
-import { pages } from './historical';
-import { manualLink } from './manual-routes';
+import { manualPages } from './manual-articles';
 import { chapterLocation, elfEntryPath, location, nativeSection } from './manual-structure';
 
 export { targets } from './targets';
@@ -31,16 +30,14 @@ export function sourceLink([key, path, label]: Source) {
 
 export const referencePath = (name: string) => `/reference/${name.toLowerCase()}/`;
 
-const legacyFunctions = pages('en').filter(page => page.function).map(page => ({
-  name: page.title, group: page.group, description: page.description, subsystem: page.subsystem,
-  href: manualLink(page.href), ...location(page.slug),
+const manualFunctions = manualPages.filter(page => page.function).map(page => ({
+  name: page.title, description: page.description ?? '', subsystem: page.subsystem,
+  href: page.href, ...location(page.href),
 }));
-const migratedFunctions = new Set([...referencePages.map(page => page.name), 'Ssystem', ...nativeCalls.map(call => call.name)]);
-const functionByName = new Map(legacyFunctions.map(entry => [entry.name, entry]));
 const nativeLocation = (name: string) => chapterLocation('gemdos', nativeSection(name));
 
 export const catalog = [
-  ...legacyFunctions.flatMap(entry => entry.href && !migratedFunctions.has(entry.name) ? [{ ...entry, href: entry.href }] : []),
+  ...manualFunctions,
   ...nativeCalls.filter(call => !call.embeddedInSsystem).map(call => ({
     name: call.name, description: call.title, subsystem: 'GEMDOS', ...nativeLocation(call.name), href: nativePath(call.name),
   })),
@@ -49,7 +46,7 @@ export const catalog = [
   })),
   ...referencePages.map(record => ({
     name: record.name, description: record.operation, subsystem: record.subsystem,
-    ...location(record.name.toLowerCase().replaceAll('_', '-')), href: referencePath(record.name),
+    ...chapterLocation(record.subsystem.toLowerCase(), record.section), href: referencePath(record.name),
   })),
   { name: 'Ssystem', description: ssystemDescription, subsystem: 'GEMDOS',
     ...nativeLocation('Ssystem'), href: referencePath('Ssystem') },
@@ -67,5 +64,5 @@ export const catalog = [
 export const referenceLocation = (name: string) => catalog.find(entry => entry.name === name && entry.href.startsWith('/reference/'));
 
 export function functionLink(name: string) {
-  return functionByName.get(name)?.href;
+  return catalog.find(entry => entry.name === name)?.href;
 }

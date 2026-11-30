@@ -605,7 +605,8 @@ test('the homepage introduces the pTOS manual and directs readers to its attribu
   await main.getByRole('link', { name: 'Sources and licensing', exact: true }).click();
   await expect(page).toHaveURL('/sources/');
   await expect(main.getByRole('link', { name: 'Upstream foreword and licensing notice' })).toHaveAttribute('href', /freemint\/tos\.hyp\/blob\/.*\/anhang\/hilfe\.u$/);
-  await expect(main.getByRole('link', { name: 'Download the pinned tos.hyp source archive' })).toHaveAttribute('href', /freemint\/tos\.hyp\/archive\//);
+  await expect(main.getByRole('link', { name: revisions.tos.revision, exact: true })).toHaveAttribute('href',
+    `https://github.com/${revisions.tos.repo}/commit/${revisions.tos.revision}`);
 });
 
 test('the main sections contain only the assigned chapters', async ({ page }) => {

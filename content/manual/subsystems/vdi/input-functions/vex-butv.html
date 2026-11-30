@@ -1,0 +1,95 @@
+<!--
+{
+  "title": "vex_butv",
+  "path": "gem/vdi/input/vex_butv.ui",
+  "id": "vex_butv",
+  "subsystem": "VDI",
+  "description": "Adapt the interrupt vector for a mouse button press.",
+  "prototype": "void vex_butv ( int16_t handle, int16_t (*pusrcode)(), int16_t\n(**psavcode)() );",
+  "operation": "Adapt the interrupt vector\nfor a mouse button press.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vex_butv.ui -->
+»Exchange button change vector« - Adapt the interrupt vector
+for a mouse button press.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vex_butv.ui -->
+125
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vex_butv.ui -->
+The call vex_butv permits the installation of a custom routine
+that is called by the VDI each time a mouse button is pressed. The
+following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">pusrcode</td>
+<td> Address of the new routine
+</td></tr>
+
+<tr><td class="historical-nowrap">psavcode</td>
+<td> Address of the old routine
+
+</td></tr>
+</tbody></table></div>
+
+<br>On entry to <i>pusrcode</i>, the mouse status is contained in
+register d0 (in the same format as the button return value in
+<a href="/subsystems/vdi/input-functions/vq-mouse/">vq_mouse</a>). The subroutine must save and restore modified registers and
+call the old status routine.
+<br>&nbsp;
+<br><b>Note:</b> The input functions of the VDI work only on the
+<i>physical</i> workstation, which is normally used by the AES.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vex_butv.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vex_butv.ui -->
+Supported by all screen drivers.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vex_butv.ui -->
+<a href="/subsystems/vdi/input-functions/">Input functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/input/vex_butv.ui -->
+<a href="/subsystems/vdi/input-functions/bindings-for-vex-butv/">Binding</a> &nbsp; <a href="/subsystems/vdi/input-functions/vex-timv/">vex_timv</a> &nbsp; <a href="/subsystems/vdi/input-functions/vex-motv/">vex_motv</a> &nbsp; <a href="/subsystems/vdi/input-functions/vex-curv/">vex_curv</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

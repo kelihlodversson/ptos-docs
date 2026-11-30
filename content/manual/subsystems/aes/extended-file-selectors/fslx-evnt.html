@@ -1,0 +1,159 @@
+<!--
+{
+  "title": "fslx_evnt",
+  "path": "gem/aes/fslx_/fslx_evnt.ui",
+  "id": "fslx_evnt",
+  "subsystem": "AES",
+  "description": "Takes over the handling of the file-selector.",
+  "prototype": "int16_t fslx_evnt ( void *fsd, EVNT *events, int8_t *path,\nint8_t *fname, int16_t *button, int16_t *nfiles, int16_t *sort_mode,\nint8_t **pattern );",
+  "operation": "Takes over the handling of the\nfile-selector.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/extended-file-selectors/fslx-evnt/bindings-for-fslx-evnt/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_evnt.ui -->
+»File selectionX event« - Takes over the handling of the
+file-selector.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_evnt.ui -->
+193
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_evnt.ui -->
+The call fslx_evnt takes over the handling of the file-selector
+displayed on the screen. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">fsd</td>
+<td> Descriptor that was passed at a successful opening of a
+file-selector window
+</td></tr>
+
+<tr><td class="historical-nowrap">events</td>
+<td> <a href="/subsystems/aes/aes-structures/evnt/">EVNT</a>-structure; the events are serviced by the dialog if they
+are intended for the associated window
+</td></tr>
+
+<tr><td class="historical-nowrap">path</td>
+<td> Pointer to the selected path
+</td></tr>
+
+<tr><td class="historical-nowrap">fname</td>
+<td> Pointer to the selected filename
+</td></tr>
+
+<tr><td class="historical-nowrap">button</td>
+<td> Index of the selected button
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>'Cancel' button</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>'OK' button</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">nfiles</td>
+<td> Number of selected files
+</td></tr>
+
+<tr><td class="historical-nowrap">sort_mode</td>
+<td> Selected sort-mode
+</td></tr>
+
+<tr><td class="historical-nowrap">pattern</td>
+<td> Seleted file pattern, such as '*.TXT'
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> Events, i.e. mouse clicks, messages and keypresses
+are passed on to the file-selector window and serviced by it if
+appropriate. When an event has been serviced then the corresponding
+bit in the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-pure-c-event-structure/#EVENT">EVENT</a> structure will be cleared.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_evnt.ui -->
+The function returns the value 0 if the dialog is to be
+terminated, else the value 1.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_evnt.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_evnt.ui -->
+<a href="/subsystems/aes/extended-file-selectors/">Extended file-selectors</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_evnt.ui -->
+<a href="/subsystems/aes/extended-file-selectors/fslx-evnt/bindings-for-fslx-evnt/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_evnt.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/extended-file-selectors/fslx-evnt/">fslx_evnt</a> ( void *fsd, <a href="/subsystems/aes/aes-structures/evnt/">EVNT</a> *events, int8_t *path,
+                    int8_t *fname, int16_t *button,
+                    int16_t *nfiles,
+                    int16_t *sort_mode, int8_t **pattern )
+{
+   addr_in[0] = fsd;
+   addr_in[1] = events;
+   addr_in[2] = path;
+   addr_in[3] = fname;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (193);
+
+   *button    = int_out[1];
+   *nfiles    = int_out[2];
+   *sort_mode = int_out[3];
+   *pattern   = addr_out[0];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

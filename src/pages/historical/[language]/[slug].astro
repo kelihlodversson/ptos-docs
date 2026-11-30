@@ -1,11 +1,14 @@
 ---
 import HistoricalRedirect from '../../../components/HistoricalRedirect.astro';
-import { manualRedirects } from '../../../data/manual-routes';
+import { manualPage } from '../../../data/manual-articles';
+import redirects from '../../../data/legacy-redirects.json';
 
 export function getStaticPaths() {
-  return manualRedirects.map(({ language, slug, name, destination }) => ({
-    params: { language, slug }, props: { name, destination },
-  }));
+  return Object.entries(redirects).flatMap(([language, aliases]) =>
+    Object.entries(aliases).map(([slug, destination]) => ({
+      params: { language, slug },
+      props: { name: manualPage(destination)?.title ?? 'pTOS', destination },
+    })));
 }
 
 interface Props { name: string; destination: string }

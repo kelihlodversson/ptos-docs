@@ -1,0 +1,92 @@
+<!--
+{
+  "title": "ct60_read_core_temperature",
+  "path": "xbios/ct60/rcortemp.ui",
+  "id": "ct60_read_core_temperature",
+  "subsystem": "XBIOS",
+  "description": "Read the 68060 temperature.",
+  "prototype": "int32_t ct60_read_core_temperature( int16_t type_deg );",
+  "operation": "Read the 68060 temperature.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/ct60-xbios-extension/ct60-read-core-temperature/bindings-for-ct60-read-core-temperature/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 50698,
+      "args": [
+        {
+          "width": "W",
+          "operand": "type_deg"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rcortemp.ui -->
+»ct60_read_core_temperature« - Read the 68060 temperature.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rcortemp.ui -->
+50698 (0xc60a)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rcortemp.ui -->
+This XBIOS function reads the 68060 temperature.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">type_deg:</td>
+<td> CT60_CELCIUS&nbsp;&nbsp;&nbsp;&nbsp;0
+<br>CT60_FARENHEIT&nbsp;&nbsp;1
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rcortemp.ui -->
+The value or <a href="/subsystems/bios/bios-error-messages/#ERROR">ERROR</a> (-1) if there is a read error.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rcortemp.ui -->
+TOS 4.04 patched for CT60 hardware acceleration board.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rcortemp.ui -->
+<a href="/subsystems/xbios/ct60-xbios-extension/">CT60 XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rcortemp.ui -->
+<a href="/subsystems/xbios/ct60-xbios-extension/ct60-read-core-temperature/bindings-for-ct60-read-core-temperature/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/ct60/rcortemp.ui -->
+<br>&nbsp;
+<pre>move.w    type_deg,-(sp)  ; Offset 2
+move.w    #$c60a,-(sp)    ; Offset 0
+trap      #14             ; call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #4,sp           ; correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,51 @@
+<!--
+{
+  "title": "Semaphores in MagiC",
+  "index": true,
+  "id": "Semaphores_20in_20MagiC",
+  "sectionOrder": 15
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/magic_en.u -->
+<p>Under <a href="/os-variants/magic/">MagiC</a>, semaphores are released when the program (more
+exactly the application) terminates. In contrast to MiNT this applies
+also to the semaphores allocated with <a href="/subsystems/gemdos/process-functions/psemaphore/">Psemaphore</a>.
+</p>
+<p>MagiC supports with Psemaphore only modes 2 and 3 at present, and
+recognizes the following system semaphores:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/powerdos/#Semaphore">Semaphore</a></td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+<a id="Semaphore_2C_20_DMA"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_DMA</td>
+<td> <b>ACSI and FDC</b>
+<br>On receipt of these semaphores one must not forget to set the
+system variable <a href="/subsystems/bios/the-system-variables/#flock">flock</a>, and also to release this again after the
+semaphore is released
+<a id="Semaphore_2C_20_NCR"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_NCR</td>
+<td> <b>SCSI of the Atari-TT</b>
+<a id="Semaphore_2C_20_SCR"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">_SCR</td>
+<td> <b>AES screen</b> (used by <a href="/subsystems/aes/window-library/wind-update/">wind_update</a>)
+
+</td></tr>
+</tbody></table></div>
+
+<p>See also: <a href="/subsystems/gemdos/">About the GEMDOS</a> &nbsp; <a href="/subsystems/gemdos/process-functions/">Process functions</a> &nbsp; <a href="/subsystems/gemdos/signals/">Signals</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

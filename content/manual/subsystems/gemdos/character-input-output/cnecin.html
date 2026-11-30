@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "Cnecin",
+  "path": "gemdos/chrinout/cnecin.ui",
+  "id": "Cnecin",
+  "subsystem": "GEMDOS",
+  "description": "Read character from the standard input device without displaying it on-screen.",
+  "prototype": "int32_t Cnecin ( void );",
+  "operation": "Read character from the standard\ninput device without displaying it on-screen.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/character-input-output/cnecin/bindings-for-cnecin/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 8,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+»Character no echo input« - Read character from the standard
+input device without displaying it on-screen.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+8
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+The GEMDOS routine Cnecin reads a character from GEMDOS handle
+0 - normally the standard input device con: (the keyboard as a rule),
+without outputting it to the standard output device (normally the
+screen).
+<br>&nbsp;
+<br><b>Note:</b> Flow control can be achieved with the key
+combinations Control-S (stop output) or Control-Q (continue output).
+With GEMDOS versions prior to 0.30, if the function's handle is
+redirected an end-of-file condition will cause the system to hang.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+The function returns a LONG with the ASCII-code of the
+character in the lower WORD (bits 0 .. 7). If the read character
+originates from the keyboard, then the lower 8 bits of the higher WORD
+(bits 16 .. 23) will contain the scancode of the keyboard, with
+Shift-key status in the upper 8 bits provided bit 3 of the system
+variable <i><a href="/subsystems/bios/the-system-variables/#conterm">conterm</a></i> is set. Note that if a non-ASCII key is
+pressed, the ASCII-code returned will be 0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+<a href="/subsystems/gemdos/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+<a href="/subsystems/gemdos/character-input-output/cnecin/bindings-for-cnecin/">Binding</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/cconin/">Cconin</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/crawcin/">Crawcin</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/crawio/">Crawio</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cnecin.ui -->
+<br>&nbsp;
+<pre>move.w    #8,-(sp)     ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

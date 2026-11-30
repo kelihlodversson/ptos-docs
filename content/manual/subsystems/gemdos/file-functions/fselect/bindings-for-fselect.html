@@ -1,0 +1,38 @@
+<!--
+{
+  "title": "Bindings for Fselect",
+  "path": "gemdos/file/fselect.ui",
+  "id": "Bindings_20for_20Fselect",
+  "subsystem": "GEMDOS",
+  "description": "Bindings for Fselect",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fselect.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/subsystems/gemdos/file-functions/fselect/">Fselect</a> ( uint16_t timeout, int32_t *rfds, int32_t
+*wfds, ((int32_t) 0) );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>move.l    dummy,-(sp)    ; Offset 12
+pea       wfds           ; Offset  8
+pea       rfds           ; Offset  4
+move.w    timeout,-(sp)  ; Offset  2
+move.w    #285,-(sp)     ; Offset  0
+trap      #1             ; <a href="/subsystems/gemdos/">GEMDOS</a>
+lea       $10(sp),sp     ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

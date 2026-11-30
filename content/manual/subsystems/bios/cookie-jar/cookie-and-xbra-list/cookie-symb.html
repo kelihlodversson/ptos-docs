@@ -1,0 +1,34 @@
+<!--
+{
+  "title": "Cookie, SYMB",
+  "path": "bios/cookie/description/SYMB.ui",
+  "id": "Cookie_2C_20SYMB",
+  "subsystem": "BIOS",
+  "description": "Cookie, SYMB",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/SYMB.ui -->
+<p><b>Resident Symbol Driver</b> (1.23)
+</p>
+<p>Redirects the GEMDOS-routines <a href="/reference/pexec/">Pexec</a>, <a href="/reference/pterm/">Pterm</a>, <a href="/reference/pterm0/">Pterm0</a> and <a href="/subsystems/gemdos/memory-management/mfree/">Mfree</a> to
+its own routines. At each <a href="/reference/pexec/">Pexec</a> call a check is made if the program to
+be launched contains a symbol table. If so, then first the symbol
+table and then the program will be loaded, where the symbols will be
+adapted with the corresponding values from the TEXT-, DATA- and
+BSS-segments. Calls of <a href="/reference/pterm/">Pterm</a>, <a href="/reference/pterm0/">Pterm0</a> or <a href="/subsystems/gemdos/memory-management/mfree/">Mfree</a> (Chameleon) ensure that
+the table is removed from memory again. The cookie points to a chained
+list of symbol tables, with whose aid symbolic debugging of
+memory-resident programs is possible (for instance in connection with
+TempleMon as of V2.02).
+</p>
+<p>Modifies vectors: TRAP #1.
+</p>
+<p>Status: Freeware.
+</p>
+<!-- END_TOS.HYP -->
+</template>

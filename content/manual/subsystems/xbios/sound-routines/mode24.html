@@ -1,0 +1,80 @@
+<!--
+{
+  "title": "mode24",
+  "path": "xbios/startrac/mode24.ui",
+  "id": "mode24",
+  "subsystem": "XBIOS",
+  "description": "Matrix data size (16/24-bit)",
+  "prototype": "int32_t xbios ( 500, 28, int16_t mode24 );",
+  "operation": "Matrix data size (16/24-bit)",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/mode24/bindings-for-mode24/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/mode24.ui -->
+»mode24« - Matrix data size (16/24-bit)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/mode24.ui -->
+500, 28
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/mode24.ui -->
+<i>mode24</i>: Matrix data type
+<br>0 - Normal - 16-bit data transfer
+<br>1 - Extended - 24-bit data transfer
+<br>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/mode24.ui -->
+0 - No error
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/mode24.ui -->
+This function is only available when the driver of the StarTrack
+sound card has been launched.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/mode24.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/mode24.ui -->
+<a href="/subsystems/xbios/sound-routines/mode24/bindings-for-mode24/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/startrac/mode24.ui -->
+<br>&nbsp;
+<pre>move.w    <a href="/subsystems/xbios/sound-routines/mode24/">mode24</a>,-(sp) ; Offset 4
+move.w    #28,-(sp)    ; Offset 2
+move.w    #500,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #8,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

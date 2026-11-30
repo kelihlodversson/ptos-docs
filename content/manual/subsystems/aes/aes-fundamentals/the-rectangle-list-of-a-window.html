@@ -1,0 +1,38 @@
+<!--
+{
+  "title": "The rectangle-list of a window",
+  "path": "gem/aes/aes_en.u",
+  "id": "The_20rectangle-list_20of_20a_20window",
+  "subsystem": "AES",
+  "description": "The rectangle-list of a window",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/aes_en.u -->
+<a id="Window_2C_20rectangle-list_20of_20a"></a>
+<p>To overcome the problem of windows that overlap each other, the
+AES holds for each window a so-called <i>rectangle-list</i>; when
+a window is partially obscured, <a href="/subsystems/aes/">GEM</a> divides the visible portion of
+that window into the least possible number of non-overlapping
+rectangles, the details of which are then stored in the
+rectangle-list. Thus the elements of this list form a record of the
+currently completely visible working area of the corresponding window.
+</p>
+<p>To redraw a window (or its contents) one first inquires with the
+function <a href="/subsystems/aes/window-library/wind-get/">wind_get</a>(<a href="/subsystems/aes/window-library/wind-get/#WF_FIRSTXYWH_2C_20wind_get">WF_FIRSTXYWH</a>) for the first rectangle of the above
+mentioned list. Then one checks whether this rectangle overlaps with
+the screen area to be redrawn; then and only then one can redraw this
+area with the use of <a href="/subsystems/vdi/control-functions/vs-clip/">vs_clip</a>.
+</p>
+<p>This method will be continued with all remaining elements of the
+rectangle-list, until the height <i>and</i> the width of a rectangle
+have the value zero.
+</p>
+<p>See also: <a href="/subsystems/vdi/vdi-fundamentals/clipping/">Clipping</a> &nbsp; <a href="/subsystems/aes/event-library/messages/#WM_REDRAW">WM_REDRAW</a> &nbsp; <a href="/subsystems/aes/window-library/wind-get/">wind_get</a> &nbsp; <a href="/subsystems/aes/window-library/wind-update/">wind_update</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

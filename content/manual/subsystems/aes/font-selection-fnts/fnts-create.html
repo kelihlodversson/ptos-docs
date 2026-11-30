@@ -1,0 +1,177 @@
+<!--
+{
+  "title": "fnts_create",
+  "path": "gem/aes/fnts_/fnts_create.ui",
+  "id": "fnts_create",
+  "subsystem": "AES",
+  "description": "Initializes the font selector.",
+  "prototype": "FNT_DIALOG *fnts_create ( int16_t vdi_handle, int16_t no_fonts,\nint16_t font_flags, int16_t dialog_flags, int8_t *sample, int8_t\n*opt_button );",
+  "operation": "Initializes the font selector.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/font-selection-fnts/fnts-create/bindings-for-fnts-create/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_create.ui -->
+»Font selector create« - Initializes the font selector.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_create.ui -->
+180
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_create.ui -->
+The call fnts_create initializes the font selector. The
+following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>_handle</td>
+<td> Handle of the workstation to be used
+</td></tr>
+
+<tr><td class="historical-nowrap">no_fonts</td>
+<td> Number of available fonts, or 0 if <a href="/subsystems/vdi/control-functions/vst-load-fonts/">vst_load_fonts</a> is to be
+called
+</td></tr>
+
+<tr><td class="historical-nowrap">font_flags</td>
+<td> Type of fonts to be displayed:
+<a id="FNTS_BTMP"></a>
+<a id="FNTS_OUTL"></a>
+<a id="FNTS_MONO"></a>
+<a id="FNTS_PROP"></a>
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Bit 0</td>
+  <td>=</td>
+  <td>Display bitmap fonts ( FNTS_BTMP = 1)</td>
+</tr>
+<tr>
+  <td>Bit 1</td>
+  <td>=</td>
+  <td>Display vector fonts ( FNTS_OUTL = 2)</td>
+</tr>
+<tr>
+  <td>Bit 2</td>
+  <td>=</td>
+  <td>Display mono-spaced fonts ( FNTS_MONO = 4)</td>
+</tr>
+<tr>
+  <td>Bit 3</td>
+  <td>=</td>
+  <td>Display proportional fonts ( FNTS_PROP = 8)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<a id="FNTS_3D"></a>
+<a id="FNTS_DISPLAY"></a>
+</td></tr>
+
+<tr><td class="historical-nowrap">dialog_flags</td>
+<td> Appearance of the dialog:
+<br>FNTS_3D (1) = Display selector in 3D-look
+<br>FNTS_DISPLAY (2) = Display available display styles (<a href="/os-variants/xaaes/">XaAES</a>)
+</td></tr>
+
+<tr><td class="historical-nowrap">sample</td>
+<td> Pointer to string for the sample text
+</td></tr>
+
+<tr><td class="historical-nowrap">opt_button</td>
+<td> Pointer to string for optional button, or 0L
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Hint:</b> If <i>no_fonts</i> is 0, <a href="/subsystems/vdi/control-functions/vst-load-fonts/">vst_load_fonts</a> is called
+with <i><a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>_handle.</i> Otherwise an assumption is made that
+<i>no_fonts</i> is the number of all fonts available via
+<i><a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>_handle</i>, i.e. the number of all system fonts (work_out[10]
+for <a href="/subsystems/vdi/control-functions/v-opnvwk/">v_opnvwk</a>/<a href="/subsystems/vdi/inquire-functions/vq-extnd/">vq_extnd</a>) plus the number of fonts loaded in later
+(return value of <a href="/subsystems/vdi/control-functions/vst-load-fonts/">vst_load_fonts</a>).
+<br>&nbsp;
+<br>Depending on system configuration, this function may well take 1
+second (possibly even more), so it should be called at program start
+and not just immediately before displaying the font selector.
+<br>&nbsp;
+<br><b>Note:</b> The font selector alters the attributes of the
+workstation described by <i><a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>_handle.</i> If one wants to use the
+workstation passed with fnts_create also for other purposes, the
+attributes have to be set first each time, as they may have been
+altered meantime by the font selector.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_create.ui -->
+This function returns a pointer to management structure.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_create.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_create.ui -->
+<a href="/subsystems/aes/font-selection-fnts/">Font selection</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_create.ui -->
+<a href="/subsystems/aes/font-selection-fnts/fnts-create/bindings-for-fnts-create/">Binding</a> &nbsp; <a href="/subsystems/aes/font-selection-fnts/fnts-open/">fnts_open</a> &nbsp; <a href="/subsystems/aes/font-selection-fnts/fnts-close/">fnts_close</a> &nbsp; <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/">xFSL interface</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_create.ui -->
+<br>&nbsp;
+<pre><a href="/subsystems/aes/aes-structures/fnt-dialog/">FNT_DIALOG</a> *<a href="/subsystems/aes/font-selection-fnts/fnts-create/">fnts_create</a> ( int16_t <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>_handle,
+                          int16_t no_fonts,
+                          int16_t font_flags,
+                          int16_t dialog_flags,
+                          int8_t *sample,
+                          int8_t *opt_button )
+{
+   addr_in[0] = sample;
+   addr_in[1] = opt_button;
+
+   int_in[0] = <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>_handle;
+   int_in[1] = no_fonts;
+   int_in[2] = font_flags;
+   int_in[3] = dialog_flags;
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (180);
+
+   return ( addr_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

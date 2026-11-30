@@ -1,0 +1,39 @@
+<!--
+{
+  "title": "SCREEN",
+  "path": "xbios/structures/SCREEN.ui",
+  "id": "SCREEN",
+  "subsystem": "XBIOS",
+  "description": "SCREEN",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/structures/SCREEN.ui -->
+<pre>typedef struct
+{
+   int8_t   xbra_id[4];       /* XBRA ID: 'CDOT'                      */
+   int8_t   version[4];       /* At present: '1.10'                   */
+   int8_t  *sm194_addr;       /* Pointer to large screen memory       */
+   int8_t  *sm124_addr;       /* Pointer to SM124 screen memory       */
+   <a href="/subsystems/line-a/linea/">LINEA</a>   *line_A;           /* Pointer to <a href="/subsystems/gemdos/gemdos-structures/line/">LINE</a>_A block              */
+   int16_t  scrn_width;       /* Screen width                         */
+   int16_t  scrn_height;      /* Screen height                        */
+   int16_t  scrn_byte_width;  /* Screen width in bytes                */
+   int16_t  scrn_planes;      /* Screen colour planes                 */
+   int16_t  PhysMode;         /* Mode mumber                          */
+   int16_t  VirtMode;         /* x/16 &amp; y/16 each coded in 1 byte     */
+   <a href="/subsystems/xbios/xbios-structures/pmode/">PMODE</a>   *ModStruct;        /* Pointer to current graphic mode      */
+   int16_t  grau;   /* Flag for the <a href="/subsystems/vdi/">VDI</a> driver (Display: Grey/colour) */
+   int16_t  BiosText;         /* Flag for the <a href="/subsystems/vdi/">VDI</a> driver              */
+   int16_t  CurText;          /* Flag for the <a href="/subsystems/vdi/">VDI</a> driver              */
+   int16_t  BlitMode;         /* Flag for the <a href="/subsystems/vdi/">VDI</a> driver              */
+} SCREEN;
+</pre>
+<p>See also: <a href="/subsystems/xbios/crazy-dots-xbios-extension/">Crazy-Dots XBIOS extension</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

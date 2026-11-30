@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "objc_wchange",
+  "path": "gem/aes/objc_/objc_wchange.ui",
+  "id": "objc_wchange",
+  "subsystem": "AES",
+  "description": "Alter the display of an object in a window within specified limits.",
+  "prototype": "void objc_wchange ( OBJECT *ob_ctree, int16_t ob_cobject,\nint16_t ob_cnewstate, GRECT *clip, int16_t whandle );",
+  "operation": "Alter the display of an object in a\nwindow within specified limits.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/object-library/objc-wchange/bindings-for-objc-wchange/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+»Object window change« - Alter the display of an object in a
+window within specified limits.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+61
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+The call objc_wchange alters the display state of an object in
+a window and, if necessary, redraws it. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>ob_ctree</i></td>
+  <td>Address of the object tree</td>
+</tr>
+<tr>
+  <td><i>ob_cobject</i></td>
+  <td>Index of the relevant object</td>
+</tr>
+<tr>
+  <td><i>ob_cnewstate</i></td>
+  <td>New status of the object</td>
+</tr>
+<tr>
+  <td><i>clip</i></td>
+  <td>Bounding clipping rectangle</td>
+</tr>
+<tr>
+  <td><i>whandle</i></td>
+  <td>Window identifier</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Note:</b> A call of this function is equivalent to calling
+<a href="/subsystems/aes/object-library/objc-change/">objc_change</a> (without a redraw) followed by <a href="/subsystems/aes/object-library/objc-wdraw/">objc_wdraw</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+An error has arisen only if the value 0 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+The function is available in <a href="/os-variants/magic/">MagiC</a> as of Version 5.10.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+<a href="/subsystems/aes/object-library/">Object library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+<a href="/subsystems/aes/object-library/objc-wchange/bindings-for-objc-wchange/">Binding</a> &nbsp; <a href="/subsystems/aes/object-library/objc-change/">objc_change</a> &nbsp; <a href="/subsystems/aes/aes-structures/object/">OBJECT</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/objc_/objc_wchange.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/aes/object-library/objc-wchange/">objc_wchange</a> (<a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *ob_ctree, int16_t ob_cobject,
+                   int16_t ob_cnewstate, <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *clip,
+                   int16_t whandle)
+{
+   int_in[0]  = ob_cobject;
+   int_in[1]  = ob_cnewstate;
+   int_in[2]  = whandle;
+
+   addr_in[0] = ob_ctree;
+   addr_in[1] = clip;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(61);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

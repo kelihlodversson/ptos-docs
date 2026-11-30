@@ -1,0 +1,190 @@
+<!--
+{
+  "title": "Mxalloc",
+  "path": "gemdos/memory/mxalloc.ui",
+  "id": "Mxalloc",
+  "subsystem": "GEMDOS",
+  "description": "Reserve memory according to specified preferences.",
+  "prototype": "void *Mxalloc ( int32_t amount, int16_t mode );",
+  "operation": "Reserve memory\naccording to specified preferences.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/memory-management/mxalloc/bindings-for-mxalloc/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 68,
+      "args": [
+        {
+          "width": "L",
+          "operand": "amount"
+        },
+        {
+          "width": "W",
+          "operand": "mode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mxalloc.ui -->
+»Allocate memory (with preference)« - Reserve memory
+according to specified preferences.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mxalloc.ui -->
+68
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mxalloc.ui -->
+The GEMDOS routine Mxalloc reserves a block of memory of the
+size <i>amount</i>. One can use the bits of the WORD parameter
+<i>mode</i> to specify the desired type of memory. The following
+apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bits</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0-2</td>
+<td> <b>Treatment of the TT-RAM</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Allocate ST-RAM only
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Allocate Alternative-RAM only
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Allocate either, ST-RAM preferred
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> Allocate either, Alternative-RAM preferred
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> Reserved
+</td></tr>
+
+<tr><td class="historical-nowrap">4-7</td>
+<td> <b>Protection mode</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> Default (from your PRGFLAGS)
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> Private
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Global
+</td></tr>
+
+<tr><td class="historical-nowrap">3 =</td>
+<td> Supervisor-mode-only access
+</td></tr>
+
+<tr><td class="historical-nowrap">4 =</td>
+<td> World-readable access
+
+</td></tr>
+</tbody></table></div>
+
+<br>Other values are undefined and reserved.
+</td></tr>
+
+<tr><td class="historical-nowrap">14</td>
+<td> <b>No-<a href="/subsystems/gemdos/c-task-royal/#Free">Free</a> modus</b>
+<br>When set, this bit means "if the owner of this block
+terminates, don't free this block. Instead, let MiNT inherit it, so
+it'll never be freed." This is a special mode meant for the OS
+only, and may not remain available to user processes.
+
+</td></tr>
+</tbody></table></div>
+
+<br>All further bits are reserved for future purposes. With the
+value -1L for <i>amount</i> one can inquire the size of the largest
+contiguous block of memory (dependent on <i>mode</i>).
+<br>&nbsp;
+<br>Under <a href="/os-variants/magic/">MagiC</a> all memory allocations are logged. If the
+restriction set with LIMITMEM is exceeded, A NULL-pointer will be
+returned. In the case <i>amount</i> = -1, the minimum of free memory
+and not yet exhausted LIMITMEM restriction will be returned.
+Exceptions are calls of the screen manager (SCRENMGR) which controls
+the menus. This ensures that even LIMITMEM-restricted programs do not
+have problems with menu redraws.
+<br>&nbsp;
+<br><b>Note:</b> A problem exists in ascertaining when the extended
+modes (bits 3 and following) may be used. This is because some older
+versions of GEMDOS do not get along with these modes and are partly
+responsible for crashing the application or the whole system. For this
+reason many programmers test explicitly for the presence of
+MiNT/MultiTOS or versions of MagiC &gt;= 2.0. Alternatively one can
+also use the function <a href="/subsystems/gemdos/memory-management/mxalloc/mxmask/">Mxmask</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mxalloc.ui -->
+The function returns the start address of the reserved block as
+an untyped pointer. Mxalloc returns a 0 when insufficient memory is
+available.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mxalloc.ui -->
+This function exists only from GEMDOS Version 0.19 on.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mxalloc.ui -->
+<a href="/subsystems/gemdos/memory-management/">Memory management</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mxalloc.ui -->
+<a href="/subsystems/gemdos/memory-management/mxalloc/bindings-for-mxalloc/">Binding</a> &nbsp; <a href="/subsystems/gemdos/memory-management/mfree/">Mfree</a> &nbsp; <a href="/subsystems/gemdos/memory-management/malloc/">Malloc</a> &nbsp; <a href="/subsystems/gemdos/memory-management/maddalt/">Maddalt</a> &nbsp; <a href="/subsystems/gemdos/the-program-format/the-program-flags/">Program flags</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/memory/mxalloc.ui -->
+<br>&nbsp;
+<pre>move.w    mode,-(sp)    ; Offset 6
+move.l    amount,-(sp)  ; Offset 2
+move.w    #68,-(sp)     ; Offset 0
+trap      #1            ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #8,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,46 @@
+<!--
+{
+  "title": "AESVARS, Pointer to AESVARS",
+  "index": true,
+  "id": "AESVARS_2C_20Pointer_20to_20AESVARS",
+  "sectionOrder": 20
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/magic_en.u -->
+<a id="DOMagixAESVars"></a>
+<pre>/* The following code obtains the pointer to the <a href="/conventions/programming-guidelines/type-definitions/aesvars/">AESVARS</a> structure of
+   <a href="/os-variants/magic/">MagiC</a> in a reliable manner.
+
+   The routine is particularly important as the relevant components
+   in the MagX cookie do not yet have a valid value at boot-up. */
+
+
+<a href="/conventions/programming-guidelines/type-definitions/aesvars/">AESVARS</a>* DOMagixAESVars (VOID)
+{
+    LOCAL WORD have_it = 0;
+    LOCAL <a href="/conventions/programming-guidelines/type-definitions/aesvars/">AESVARS</a> *ap = 0;
+
+    if (!have_it)
+    {
+        <a href="/conventions/programming-guidelines/type-definitions/osheader/">OSHEADER</a> *O;
+
+        have_it = 1;
+
+        O = (<a href="/conventions/programming-guidelines/type-definitions/osheader/">OSHEADER</a> *) <a href="/subsystems/xbios/special-commands/supexec/">Supexec</a> (get_osheader);
+        ap = (<a href="/conventions/programming-guidelines/type-definitions/aesvars/">AESVARS</a> *) O-&gt;os_magic;
+
+        if (!get_cookie ('MagX', NULL) ||
+            ap-&gt;magic != 0x87654321L || ap-&gt;magic2 != 'MAGX')
+              ap = 0;
+    }
+
+    return (ap);
+
+} /* DOMagixAESVars */
+</pre>
+<p>See also: <a href="/os-variants/magic/test-for-magic/">Test for MagiC</a> &nbsp; <a href="/subsystems/bios/cookie-jar/sample-code/">get_cookie</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

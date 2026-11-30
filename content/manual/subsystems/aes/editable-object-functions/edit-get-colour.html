@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "edit_get_colour",
+  "path": "gem/aes/edit_/edit_get_colour.ui",
+  "id": "edit_get_colour",
+  "subsystem": "AES",
+  "description": "Examine settings: Colours",
+  "prototype": "int16_t edit_get_colour ( OBJECT *tree, int16_t obj, int16_t\n*tcolour, int16_t *bcolour );",
+  "operation": "Examine settings: Colours",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/editable-object-functions/edit-get-colour/bindings-for-edit-get-colour/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_colour.ui -->
+»Edit Object Get Colour« - Examine settings: Colours
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_colour.ui -->
+216 (sub-opcode 2)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_colour.ui -->
+The call edit_get_colour obtains the colour of an object. The
+following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>tree</i></td>
+  <td>RSC-tree of object</td>
+</tr>
+<tr>
+  <td><i>obj</i></td>
+  <td>Object index</td>
+</tr>
+<tr>
+  <td><i>tcolour</i></td>
+  <td>Text colour</td>
+</tr>
+<tr>
+  <td><i>bcolour</i></td>
+  <td>Background colour</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_colour.ui -->
+The function returns the value 1 on successful execution, else
+the value 0 in case of error.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_colour.ui -->
+As of <a href="/os-variants/magic/">MagiC</a> 5.20 by means of a shared library.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_colour.ui -->
+<a href="/subsystems/aes/editable-object-functions/">Editable object functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_colour.ui -->
+<a href="/subsystems/aes/editable-object-functions/edit-get-colour/bindings-for-edit-get-colour/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/edit_/edit_get_colour.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/editable-object-functions/edit-get-colour/">edit_get_colour</a> ( <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *tree, int16_t obj,
+                          int16_t *tcolour, int16_t  *bcolour )
+{
+   int_in[0]  = obj;
+   int_in[1]  = 2;      /* Sub-opcode for function */
+
+   addr_in[0] = tree;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>( 216 );
+
+   *tcolour = int_out[1];
+   *bcolour = int_out[2];
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

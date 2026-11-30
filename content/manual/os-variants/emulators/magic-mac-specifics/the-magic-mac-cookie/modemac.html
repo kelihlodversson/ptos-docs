@@ -1,0 +1,35 @@
+<!--
+{
+  "title": "modeMac",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "modeMac",
+  "subsystem": "tos.hyp",
+  "description": "modeMac",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>This can be called at any time, also in interrupt routines, as
+long as the program is in the Atari-mode and in supervisor-mode at the
+time. After the call the whole Mac address space can be accessed.
+</p>
+<p>The memory that starts in Atari-mode at address zero, starts in
+the Mac-mode at the position to which <i>atariZeroPage</i> points. If
+a switch was made from a normal Atari application to the Mac-mode with
+modeMac, then only those MacOS routines may be called that may also be
+called in an interrupt (see 'Inside Macintosh'); if necessary one also
+has to place in register a5 the value from macA5. Other routines
+should be called only with <a href="/os-variants/emulators/magic-mac-specifics/the-magic-mac-cookie/callmaccontext/">callMacContext</a>, particularly those that use
+the QuitDraw routines - if appropriate this has to be tried out. If a
+call of callMacContext is required, this can be recognized often by the fact
+that bus errors occur otherwise, or no texts appear in dialog boxes
+etc.
+</p>
+<p>See also: <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-mgmc/">The MagiC Mac cookie</a> &nbsp; <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/">Cookie and XBRA list</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

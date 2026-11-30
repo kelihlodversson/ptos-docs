@@ -1,0 +1,82 @@
+<!--
+{
+  "title": "vmid_play",
+  "path": "gem/vdi/escape/sound/vmid_play.ui",
+  "id": "vmid_play",
+  "subsystem": "VDI",
+  "description": "Replay a MIDI file",
+  "prototype": "void vmid_play( int16_t handle );",
+  "operation": "Replay a MIDI file",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/vdi/escape-functions/sound-functions/vmid-play/bindings-for-vmid-play/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vmid_play.ui -->
+»Play Midifile« - Replay a MIDI file
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vmid_play.ui -->
+5 (Escape 4002)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vmid_play.ui -->
+The call vmid_play starts the playback of a MIDI file loaded
+previously with <a href="/subsystems/vdi/escape-functions/sound-functions/vmid-load/">vmid_load</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vmid_play.ui -->
+This function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vmid_play.ui -->
+<a href="/subsystems/vdi/vdi-fundamentals/speedogdos/">SpeedoGDOS</a> with a sound driver that supports MIDI files.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vmid_play.ui -->
+<a href="/subsystems/vdi/escape-functions/sound-functions/">Sound functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vmid_play.ui -->
+<a href="/subsystems/vdi/escape-functions/sound-functions/vmid-play/bindings-for-vmid-play/">Binding</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vmid-load/">vmid_load</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vmid-unload/">vmid_unload</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vmid_play.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/vdi/escape-functions/sound-functions/vmid-play/">vmid_play</a> (int16_t handle)
+{
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 5;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5] = 4002;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>();
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

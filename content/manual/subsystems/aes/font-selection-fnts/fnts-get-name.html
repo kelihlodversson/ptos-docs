@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "fnts_get_name",
+  "path": "gem/aes/fnts_/fnts_get_name.ui",
+  "id": "fnts_get_name",
+  "subsystem": "AES",
+  "description": "Obtain name of a font.",
+  "prototype": "int16_t fnts_get_name ( FNT_DIALOG *fnt_dialog, int32_t id,\nint8_t *full_name, int8_t *family_name, int8_t *style_name );",
+  "operation": "Obtain name of a font.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/font-selection-fnts/fnts-get-name/bindings-for-fnts-get-name/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_name.ui -->
+»Font selector get font name« - Obtain name of a font.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_name.ui -->
+184 (sub-opcode 2)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_name.ui -->
+The call fnts_get_name obtains the name, family name and style
+name of a font. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>fnt_dialog</i></td>
+  <td>Pointer to management structure</td>
+</tr>
+<tr>
+  <td><i>id</i></td>
+  <td>Font ID</td>
+</tr>
+<tr>
+  <td><i>full_name</i></td>
+  <td>Pointer to the full name, or NULL</td>
+</tr>
+<tr>
+  <td><i>family_name</i></td>
+  <td>Pointer to the family name, or NULL</td>
+</tr>
+<tr>
+  <td><i>style_name</i></td>
+  <td>Pointer to the style name, or NULL</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_name.ui -->
+The function returns the value 1 on error-free execution; a
+value of 0, on the other hand, signals an error has occurred.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_name.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_name.ui -->
+<a href="/subsystems/aes/font-selection-fnts/">Font selection</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_name.ui -->
+<a href="/subsystems/aes/font-selection-fnts/fnts-get-name/bindings-for-fnts-get-name/">Binding</a> &nbsp; <a href="/subsystems/aes/font-selection-fnts/fnts-get-info/">fnts_get_info</a> &nbsp; <a href="/subsystems/aes/font-selection-fnts/fnts-get-style/">fnts_get_style</a> &nbsp; <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/">xFSL interface</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fnts_/fnts_get_name.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/font-selection-fnts/fnts-get-name/">fnts_get_name</a> ( <a href="/subsystems/aes/aes-structures/fnt-dialog/">FNT_DIALOG</a> *fnt_dialog, int32_t id,
+                        int8_t *full_name,
+                        int8_t *family_name,
+                        int8_t *style_name )
+{
+   addr_in[0] = fnt_dialog;
+   addr_in[1] = full_name;
+   addr_in[2] = family_name;
+   addr_in[3] = style_name;
+
+   int_in[0]    = 2;
+   int_in[1..2] = id;
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (184);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

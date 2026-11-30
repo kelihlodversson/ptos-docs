@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "dstate",
+  "path": "bios/bsim/dstate.ui",
+  "id": "dstate",
+  "subsystem": "BIOS",
+  "description": "Get RAM-disk details",
+  "prototype": "See 'Bindings for dstate'",
+  "operation": "Get RAM-disk details",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/bios/bsim-bios-extension/dstate/bindings-for-dstate/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+»Drive status« - Get RAM-disk details
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+306 (0x0132)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+The BIOS routine dstate copies details of the RAM-disk into
+the buffer pointed to by <i>pointer</i>. The structure is as follows:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Offset</td>
+<td> Description
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0 (long)</td>
+<td> Memory start address of the disk
+</td></tr>
+
+<tr><td class="historical-nowrap">4 (long)</td>
+<td> Disk size
+</td></tr>
+
+<tr><td class="historical-nowrap">8 (short)</td>
+<td> Sides
+</td></tr>
+
+<tr><td class="historical-nowrap">10 (short)</td>
+<td> Tracks
+</td></tr>
+
+<tr><td class="historical-nowrap">12 (short)</td>
+<td> Sectors
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+The function returns 0 in DO on success, or -1 if there is no
+disk in memory.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+Drive-B-Simulator.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+<a href="/subsystems/bios/bsim-bios-extension/dstate/bindings-for-dstate/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+<br>&nbsp;
+<pre>pea       pointer(pc)   ; Offset 2
+move.w    #$132,-(sp)   ; Offset 0
+trap      #13           ; Call <a href="/subsystems/bios/">BIOS</a>
+addq.l    #6,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/dstate.ui -->
+Fehler%=Bios(306,L:pointer%)
+<!-- END_TOS.HYP -->
+</template>

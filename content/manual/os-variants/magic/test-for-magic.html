@@ -1,0 +1,44 @@
+<!--
+{
+  "title": "Test for MagiC",
+  "index": true,
+  "id": "Test_20for_20MagiC",
+  "sectionOrder": 7
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/magic_en.u -->
+<pre>/*  The following code tess whether <a href="/os-variants/magic/">MagiC</a> is <a href="/subsystems/xbios/sound-routines/installed/">installed</a>, and returns
+    one of the following values:
+
+    -1 = No <a href="/os-variants/magic/">MagiC</a> present
+    -2 = <a href="/os-variants/magic/">MagiC</a> <a href="/subsystems/xbios/sound-routines/installed/">installed</a>, but <a href="/os-variants/magic/">MagiC</a>-<a href="/subsystems/aes/">AES</a> inactive, i.e. <a href="/os-variants/magic/">MagiC</a> is only
+         being used as a fast filesystem
+    &gt;0 = <a href="/os-variants/magic/">MagiC</a> present and <a href="/os-variants/magic/">MagiC</a>-<a href="/subsystems/aes/">AES</a> active. The return value contains
+         the BCD-coded version number  */
+
+GLOBAL WORD InqMagX (VOID)
+{
+    <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-magx/#MAGX_COOKIE">MAGX_COOKIE</a> *cv;
+
+    if (get_cookie ("MagX", (LONG) &amp;cv))
+    {
+        if (cv-&gt;aesvars)
+            return (cv-&gt;aesvars-&gt;version);
+        else
+           return (-2);
+    }
+    else
+       return (-1);
+} /* InqMagX */
+</pre>
+<p><b>Note:</b> Programs launched from the AUTO folder can
+<i>not</i> obtain MagiC's version number with the aid of this
+routine, since the AES is not yet initialized at boot-time. In this
+case one should fall back on the function DoMagixAESVars.
+</p>
+<p>See also: <a href="/subsystems/bios/cookie-jar/">Cookie jar</a> &nbsp; <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/">Cookie and XBRA list</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,25 @@
+<!--
+{
+  "title": "fd_refcnt",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "fd_refcnt",
+  "subsystem": "tos.hyp",
+  "description": "fd_refcnt",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<p>The reference counter. This entry is used <i>only by the
+kernel</i>, has to be decremented by 1 at each <b><a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-device-driver-mx-dev/dev-close/">dev_close</a></b> call
+and initialized (to 1) by <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-fopen/">xfs_fopen</a>.
+</p>
+<p>A reference counter of -1 signals that the <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/">FD</a> may never be
+released. This is necessary for, say, the device files U:\DEV\CON,
+U:\DEV\AUX etc. that are always available.
+</p>
+<!-- END_TOS.HYP -->
+</template>

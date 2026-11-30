@@ -1,0 +1,97 @@
+<!--
+{
+  "title": "lbox_free_list",
+  "path": "gem/aes/lbox_/lbox_free_list.ui",
+  "id": "lbox_free_list",
+  "subsystem": "AES",
+  "description": "Release items list.",
+  "prototype": "void lbox_free_list ( LBOX_ITEM *items );",
+  "operation": "Release items list.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/list-boxes/lbox-free-list/bindings-for-lbox-free-list/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_free_list.ui -->
+»List box free item list« - Release items list.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_free_list.ui -->
+175 (sub-opcode 3)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_free_list.ui -->
+The call lbox_free_list releases the memory used for the items
+of the list box. The following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>items</i></td>
+  <td>Pointer to linked list with <a href="/subsystems/aes/aes-structures/lbox-item/">LBOX_ITEM</a></td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br><b>Hint:</b> This functions works exactly the same as
+<a href="/subsystems/aes/list-boxes/lbox-free-items/">lbox_free_items</a>. In contrast to that however lbox_free_list is called
+with the pointer on the first <a href="/subsystems/aes/aes-structures/lbox-item/">LBOX_ITEM</a> of the list.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_free_list.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_free_list.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_free_list.ui -->
+<a href="/subsystems/aes/list-boxes/">List boxes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_free_list.ui -->
+<a href="/subsystems/aes/list-boxes/lbox-free-list/bindings-for-lbox-free-list/">Binding</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-free-items/">lbox_free_items</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-delete/">lbox_delete</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_free_list.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/aes/list-boxes/lbox-free-list/">lbox_free_list</a> ( <a href="/subsystems/aes/aes-structures/lbox-item/">LBOX_ITEM</a> *items )
+{
+   addr_in[0] = items;
+   int_in[0]  = 3;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (175);
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

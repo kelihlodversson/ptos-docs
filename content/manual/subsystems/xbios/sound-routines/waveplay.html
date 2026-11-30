@@ -1,0 +1,129 @@
+<!--
+{
+  "title": "WavePlay",
+  "path": "xbios/sound/waveplay.ui",
+  "id": "WavePlay",
+  "subsystem": "XBIOS",
+  "description": "Replay a sample",
+  "prototype": "int32_t WavePlay( int16_t flags, int32_t rate, int32_t sptr,\nint32_t slen );",
+  "operation": "Replay a sample",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/waveplay/bindings-for-waveplay/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 165,
+      "args": [
+        {
+          "width": "W",
+          "operand": "flags"
+        },
+        {
+          "width": "L",
+          "operand": "rate"
+        },
+        {
+          "width": "L",
+          "operand": "sptr"
+        },
+        {
+          "width": "L",
+          "operand": "slen"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+»WavePlay« - Replay a sample
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+165
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+The XBIOS routine WavePlay starts the playback of a sample
+using the DMA sound system on the STe, TT030, Falcon030 or Milan.
+<br>&nbsp;
+<br><i>flags</i> is a bit-vector for the description of the sample
+or of the function to be executed:
+<br>&nbsp;
+<br>Bit 0 set: Sample is mono
+<br>Bit 1 set: Sample is 16-bit
+<br>&nbsp;
+<br>If bit 5 in '_SND' cookie is set:
+<br>&nbsp;
+<br>Bit 4 set: Sample, if 16-bit, is in Intel format
+<br>Bit 5 set: Sample is unsigned
+<br>Bit 6 set: Sample format is as recorded by MilanBlaster
+<br>&nbsp;
+<br>Bit 8 set: See description in Atari Compendium Vol. I, XBIOS
+pp. 4.110-4.112. It is not supported by the MilanBlaster XBios
+<br>&nbsp;
+<br><i>rate</i> is the sample frequency in Hz
+<br>&nbsp;
+<br><i>sptr</i> is the start address of the sample (with the
+MilanBlaster can also lie in TT-RAM)
+<br>&nbsp;
+<br><i>slen</i> is the length of the sample in bytes
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+If successful the function returns the value 0, the playback
+was then started and can be be halted at any time with <a href="/subsystems/xbios/sound-routines/buffoper/">buffoper</a>(0).
+The end of the sample has been reached when <a href="/subsystems/xbios/sound-routines/buffoper/">buffoper</a>(-1) bit 0 is
+cleared. In case of error, -1 is returned, while if no sound was
+played (either because the user had not previously assigned a sound or
+SAM was disabled) a 1 is returned.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+The function is available when bit 5 in the '<a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-snd/">_SND</a>' cookie is
+set or the 'SAM\0' cookie is present.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+<a href="/subsystems/xbios/sound-routines/waveplay/bindings-for-waveplay/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/waveplay.ui -->
+<br>&nbsp;
+<pre>move.l    slen,-(sp)   ; Offset 12
+pea       sptr         ; Offset 8
+move.l    rate,-(sp)   ; Offset 4
+move.w    flags,-(sp)  ; Offset 2
+move.w    #165,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       16(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

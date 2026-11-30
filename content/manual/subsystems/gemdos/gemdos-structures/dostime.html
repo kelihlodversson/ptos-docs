@@ -1,0 +1,73 @@
+<!--
+{
+  "title": "DOSTIME",
+  "path": "gemdos/structures/DOSTIME.ui",
+  "id": "DOSTIME",
+  "subsystem": "GEMDOS",
+  "description": "DOSTIME",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/structures/DOSTIME.ui -->
+<pre>typedef struct
+{
+   uint16_t     time;  /* Time like <a href="/subsystems/gemdos/date-and-time/tgettime/">Tgettime</a> */
+   uint16_t     date;  /* Date like <a href="/subsystems/gemdos/date-and-time/tgetdate/">Tgetdate</a> */
+} DOSTIME;
+</pre>
+<p>The structure of both integer values is arranged as follows:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit</td>
+<td> Time
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0-4</td>
+<td> Seconds in units of two (0-29)
+</td></tr>
+
+<tr><td class="historical-nowrap">5-10</td>
+<td> Minutes (0-59)
+</td></tr>
+
+<tr><td class="historical-nowrap">11-15</td>
+<td> Hours (0-23)
+
+</td></tr>
+</tbody></table></div>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit</td>
+<td> Date
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0-4</td>
+<td> Day of month (1-31)
+</td></tr>
+
+<tr><td class="historical-nowrap">5-8</td>
+<td> Month (1-12)
+</td></tr>
+
+<tr><td class="historical-nowrap">9-15</td>
+<td> Year (0-119, 0=1980)
+
+</td></tr>
+</tbody></table></div>
+
+<p>See also: <a href="/subsystems/gemdos/file-functions/fdatime/">Fdatime</a> &nbsp; <a href="/subsystems/gemdos/">GEMDOS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

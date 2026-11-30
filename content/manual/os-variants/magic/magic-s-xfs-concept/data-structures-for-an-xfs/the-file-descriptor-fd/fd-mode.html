@@ -1,0 +1,29 @@
+<!--
+{
+  "title": "fd_mode",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "fd_mode",
+  "subsystem": "tos.hyp",
+  "description": "fd_mode",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<p>fd_mode contains the mode, as described for <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-fopen/">xfs_fopen</a>. If two
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-file-descriptor-fd/">FD</a>s point to the same file, then the modes have to be compatible.
+Thanks to the simple MagiC-internal mode notation, a plain rotation
+and ANDing of the bits is sufficient, e.g.:
+</p>
+<pre>  move.w   fd_mode(a0),d1
+  btst     #BOM_NOCHECK,d1  ; No check by the XFS?
+  bne.b    _opf_nxt         ; Yes, <a href="/os-variants/magic/magic-s-dfs-concept/data-structures-for-a-dfs/the-device-driver-mx-ddev/ddev-open/">ddev_open</a> checks
+  ror.b    #4,d1
+  and.b    d0,d1
+  bne      opd_eaccdn       ; Conflict: return(<a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a>)
+</pre>
+<!-- END_TOS.HYP -->
+</template>

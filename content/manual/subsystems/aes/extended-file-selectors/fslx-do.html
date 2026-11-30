@@ -1,0 +1,239 @@
+<!--
+{
+  "title": "fslx_do",
+  "path": "gem/aes/fslx_/fslx_do.ui",
+  "id": "fslx_do",
+  "subsystem": "AES",
+  "description": "Faster call-up of the file-selector.",
+  "prototype": "void *fslx_do ( int8_t *title, int8_t *path, int16_t pathlen,\nint8_t *fname, int16_t fnamelen, int8_t *patterns, XFSL_FILTER\n*filter, int8_t *paths, int16_t *sort_mode, int16_t flags, int16_t\n*button, int16_t *nfiles, int8_t **pattern );",
+  "operation": "Faster call-up of the file-selector.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/extended-file-selectors/fslx-do/bindings-for-fslx-do/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_do.ui -->
+»File selectionX do« - Faster call-up of the file-selector.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_do.ui -->
+194
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_do.ui -->
+The call fslx_do displays a file-selector box on the screen,
+and takes over its handling. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">title</td>
+<td> Title of the file-selector, or NULL
+</td></tr>
+
+<tr><td class="historical-nowrap">path</td>
+<td> Complete path, which starts with the drive letter, and ends
+with '\'
+</td></tr>
+
+<tr><td class="historical-nowrap">pathlen</td>
+<td> Length of the path-receiving buffer
+</td></tr>
+
+<tr><td class="historical-nowrap">fname</td>
+<td> Buffer for the filename
+</td></tr>
+
+<tr><td class="historical-nowrap">fnamelen</td>
+<td> Length of the filename-receiving buffer
+</td></tr>
+
+<tr><td class="historical-nowrap">patterns</td>
+<td> Filename masks such as '*.TXT', '*.PRG' or '*.IMG'; these
+alternative selectable masks are separated by EOS and terminated by
+EOS, EOS
+</td></tr>
+
+<tr><td class="historical-nowrap">filter</td>
+<td> <b>Filter function</b> which is called before the mask
+comparison (or NULL); if this returns the value 0 the file is invalid,
+while a value of 1 will display the filename
+</td></tr>
+
+<tr><td class="historical-nowrap">paths</td>
+<td> Path history; the alternative selectable paths are separated by
+EOS and terminated by EOS, EOS
+</td></tr>
+
+<tr><td class="historical-nowrap">sort_mode</td>
+<td> <b>Sort-mode for the display:</b>
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>By name</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>By date</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>=</td>
+  <td>By size</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>=</td>
+  <td>By type</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>=</td>
+  <td>Unsorted (physical order)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">flags</td>
+<td> <b>Various settings:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">1 =</td>
+<td> <a href="/subsystems/aes/extended-file-selectors/fslx-open/#DOSMODE">DOSMODE</a> - This is the compatibility mode, also used by
+fsel_(ex)input, and returns filenames basically in the 8+3 format; for
+this all subdirectories are called with <a href="/subsystems/gemdos/directory-functions/dopendir/">Dopendir</a> (name, 1)
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> Do <i>not</i> follow symbolic links; so in that case the date,
+time as well as the <a href="/subsystems/gemdos/gemdos-structures/xattr/">XATTR</a> structure that will pass <i>filter</i> will
+belong to the link itself
+</td></tr>
+
+<tr><td class="historical-nowrap">8 =</td>
+<td> Multiple selection - In this case several files can be selected
+and passed at a time
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">button</td>
+<td> Index of the selected button:
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>'Cancel' button</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>'OK' button</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">nfiles</td>
+<td> Number of selected files
+</td></tr>
+
+<tr><td class="historical-nowrap">pattern</td>
+<td> Selected file mask, such as '*.TXT'
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> The function is a combination of <a href="/subsystems/aes/extended-file-selectors/fslx-open/">fslx_open</a> and
+<a href="/subsystems/aes/extended-file-selectors/fslx-evnt/">fslx_evnt</a>, but uses a non-windowed dialog box.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_do.ui -->
+The function returns a pointer to a descriptor, which is to be
+specified for the other routines.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_do.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_do.ui -->
+<a href="/subsystems/aes/extended-file-selectors/">Extended file-selectors</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_do.ui -->
+<a href="/subsystems/aes/extended-file-selectors/fslx-do/bindings-for-fslx-do/">Binding</a> &nbsp; <a href="/subsystems/aes/extended-file-selectors/fslx-open/">fslx_open</a> &nbsp; <a href="/subsystems/aes/extended-file-selectors/fslx-evnt/">fslx_evnt</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/fslx_/fslx_do.ui -->
+<br>&nbsp;
+<pre>void *<a href="/subsystems/aes/extended-file-selectors/fslx-do/">fslx_do</a> ( int8_t *title, int8_t *path, int16_t pathlen,
+                int8_t *fname, int16_t fnamelen,
+                int8_t *patterns, <a href="/subsystems/aes/aes-structures/xfsl-filter/">XFSL_FILTER</a> *filter,
+                int8_t *paths, int16_t *sort_mode,
+                int16_t flags, int16_t *button,
+                int16_t *nfiles, int8_t **pattern )
+{
+   addr_in[0] = title;
+   addr_in[1] = path;
+   addr_in[2] = fname;
+   addr_in[3] = patterns;
+   addr_in[4] = filter;
+   addr_in[5] = paths;
+
+   int_in[0] = pathlen;
+   int_in[1] = fnamelen;
+   int_in[2] = *sort_mode;
+   int_in[3] = flags;
+
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (194);
+
+   *button    = int_out[1];
+   *nfiles    = int_out[2];
+   *sort_mode = int_out[3];
+   *pattern   = addr_out[1];
+
+   return ( (void *) addr_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,65 @@
+<!--
+{
+  "title": "RSHDR",
+  "path": "gem/aes/structures/rshdr.ui",
+  "id": "RSHDR",
+  "subsystem": "AES",
+  "description": "RSHDR",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/rshdr.ui -->
+<a id="Resource_20header"></a>
+<a id="Header_20of_20a_20Resource_20file"></a>
+<pre>typedef struct
+{
+   uint16_t rsh_vrsn;      /* Null                              */
+   uint16_t rsh_object;    /* Position of the object field      */
+   uint16_t rsh_tedinfo;   /* Position of the <a href="/subsystems/aes/aes-structures/tedinfo/">TEDINFO</a> structs   */
+   uint16_t rsh_iconblk;   /* Position of the <a href="/subsystems/aes/aes-structures/iconblk/">ICONBLK</a> structs   */
+   uint16_t rsh_bitblk;    /* Position of the <a href="/subsystems/aes/aes-structures/the-bit-block-structure/#BITBLK">BITBLK</a> structs    */
+   uint16_t rsh_frstr;     /* Position of the free strings      */
+   uint16_t rsh_string;    /* Unused                            */
+   uint16_t rsh_imdata;    /* Position of image data            */
+   uint16_t rsh_frimg;     /* Position of the free images       */
+   uint16_t rsh_trindex;   /* Position of the object tree table */
+   uint16_t rsh_nobs;      /* Total number of objects           */
+   uint16_t rsh_ntree;     /* Total number of trees             */
+   uint16_t rsh_nted;      /* Total number of <a href="/subsystems/aes/aes-structures/tedinfo/">TEDINFO</a> structs   */
+   uint16_t rsh_nib;       /* Total number of <a href="/subsystems/aes/aes-structures/iconblk/">ICONBLK</a> structs   */
+   uint16_t rsh_nbb;       /* Total number of <a href="/subsystems/aes/aes-structures/the-bit-block-structure/#BITBLK">BITBLK</a> structs    */
+   uint16_t rsh_nstring;   /* Total number of strings           */
+   uint16_t rsh_nimages;   /* Total number of images            */
+   uint16_t rsh_rssize;    /* Total bytes in resource           */
+} RSHDR;
+</pre>
+<p><b>Note:</b> All position specifications are to be understood
+as relative to the start of the file.
+</p>
+<p>A word about the 'free strings': These include not just the
+character strings containing the data for alert boxes etc., but also
+all other strings that a program uses for its work. An example of this
+would be the filename or a file to be read in, or an entry that is
+altered with <a href="/subsystems/aes/menu-library/menu-text/">menu_text</a> in a menu.
+</p>
+<a id="Resource_20files_2C_20size_20of"></a>
+<p>This header is followed by the actual resource data. One should
+note here that a resource file can have a total size of <i>64 kbyte
+maximum</i>, due to the use of 16-bit values as pointers. Files of
+this format can be saved by all RCS (<b>R</b>esource
+<b>C</b>onstruction <b>S</b>et) programs.
+</p>
+<p>Users of the programs Interface and RSM (Resource Master) can
+also work with resource files &gt; 64 kbyte. The operating system
+<a href="/os-variants/magic/">MagiC</a> as of version 3 also supports resource files larger than 64
+kbyte; loading of the resource is performed with <a href="/subsystems/aes/resource-library/rsrc-load/">rsrc_load</a> as usual,
+the rest is handled quite transparently by the system.
+</p>
+<p>See also: <a href="/subsystems/aes/resource-library/rsrc-rcfix/">rsrc_rcfix</a> &nbsp; <a href="/subsystems/aes/aes-structures/rsxhdr/">RSXHDR</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

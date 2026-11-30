@@ -1,0 +1,124 @@
+<!--
+{
+  "title": "gpio",
+  "path": "xbios/sound/gpio.ui",
+  "id": "gpio",
+  "subsystem": "XBIOS",
+  "description": "Communication via the external DSP port",
+  "prototype": "int32_t gpio( int16_t mode, int16_t data );",
+  "operation": "Communication via the external DSP port",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/sound-routines/gpio/bindings-for-gpio/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 138,
+      "args": [
+        {
+          "width": "W",
+          "operand": "mode"
+        },
+        {
+          "width": "W",
+          "operand": "data"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/gpio.ui -->
+»gpio« - Communication via the external DSP port
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/gpio.ui -->
+138
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/gpio.ui -->
+The XBIOS routine gpio serves for communication via the
+general purpose pins of the external DSP connector.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">mode</td>
+<td> Meaning
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Setting the input/output direction. The lower three bits of
+<i>data</i> represent the general purpose pins. A set bit represents
+an output pin and a cleared bit an input pin.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> Read the three general purpose pins. Their state will be
+returned in the lower three bits of the returned value. <i>data</i>
+is ignored.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> Write the lower three bits of <i>data</i> to the corresponding
+general purpose pins. Afterwards the parameter <i>data</i> holds the
+new state of the general purpose pins.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/gpio.ui -->
+If successful, the function returns the value 0. If the
+parameter <i>data</i> had the value 1, one obtains the state of the
+general purpose pins.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/gpio.ui -->
+The function is only available on computers of the Falcon
+series, or with extended XBIOS routines (<a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-snd/">_SND</a>).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/gpio.ui -->
+<a href="/subsystems/xbios/sound-routines/">Sound routines</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/gpio.ui -->
+<a href="/subsystems/xbios/sound-routines/gpio/bindings-for-gpio/">Binding</a> &nbsp; <a href="/subsystems/xbios/sound-routines/buffoper/">buffoper</a> &nbsp; <a href="/subsystems/xbios/sound-routines/buffptr/">buffptr</a> &nbsp; <a href="/subsystems/xbios/sound-routines/devconnect/">devconnect</a> &nbsp; <a href="/subsystems/xbios/sound-routines/dsptristate/">dsptristate</a> &nbsp;
+<a href="/subsystems/xbios/sound-routines/locksnd/">locksnd</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setbuffer/">setbuffer</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setinterrupt/">setinterrupt</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setmontracks/">setmontracks</a> &nbsp; <a href="/subsystems/xbios/sound-routines/setmode/">setmode</a> &nbsp;
+<a href="/subsystems/xbios/sound-routines/settracks/">settracks</a> &nbsp; <a href="/subsystems/xbios/sound-routines/sndstatus/">sndstatus</a> &nbsp; <a href="/subsystems/xbios/sound-routines/soundcmd/">soundcmd</a> &nbsp; <a href="/subsystems/xbios/sound-routines/unlocksnd/">unlocksnd</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/sound/gpio.ui -->
+<br>&nbsp;
+<pre>move.w    data,-(sp)   ; Offset 4
+move.w    mode,-(sp)   ; Offset 2
+move.w    #138,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

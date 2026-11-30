@@ -1,0 +1,61 @@
+<!--
+{
+  "title": "Example: Chatwin and STJ-Oberon-2",
+  "path": "protokol/ltlproto.u",
+  "id": "Example:_20Chatwin_20and_20STJ-Oberon-2",
+  "subsystem": "tos.hyp",
+  "description": "Example: Chatwin and STJ-Oberon-2",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/ltlproto.u -->
+<p>As an example one should show here briefly how Chatwin (shell)
+and STJ-Oberon-2 (loader) implement the <a href="/conventions/protocols/ltl-protocol/">LTL protocol</a>:
+</p>
+<ul>
+<li><p> The Oberon loader installs the <a href="/conventions/protocols/ltl-protocol/the-obnl-cookie/">OBNL</a> cookie and then launches
+Chatwin.
+<br>&nbsp;
+</p></li>
+<li><p> Chatwin recognizes by the presence of the cookie that LTL is
+desired and declares itself to the loader with the <a href="/conventions/protocols/ltl-protocol/ltl-messages-from-the-shell-to-the-loader/cl-init/">CL_INIT</a> call.
+During this Chatwin passes a pointer to a function via which the loader
+in turn can trigger actions in Chatwin.
+<br>&nbsp;
+</p></li>
+<li><p> Whenever Chatwin is directed now to launch a file with the
+extension '*.OBJ', it passes this file and any parameters that may be
+required via the message <a href="/conventions/protocols/ltl-protocol/ltl-messages-from-the-shell-to-the-loader/cl-command/">CL_COMMAND</a> to the loader.
+<br>&nbsp;
+<br>The loader now has to launch the program. If it is dealing with
+a TOS program, then it can direct the outputs of this program via
+the <a href="/conventions/protocols/ltl-protocol/ltl-messages-from-the-loader-to-the-shell/lc-wrchar/">LC_WRCHAR</a> and <a href="/conventions/protocols/ltl-protocol/ltl-messages-from-the-loader-to-the-shell/lc-wrstr/">LC_WRSTR</a> messages to Chatwin's console window. If it
+is dealing with a GEM program, then the loader can direct Chatwin
+under Single-<a href="/os-variants/tos-list/">TOS</a> to close all its windows (<a href="/conventions/protocols/ltl-protocol/ltl-messages-from-the-loader-to-the-shell/lc-closewin/">LC_CLOSEWIN</a> message) before
+the program is launched.
+<br>&nbsp;
+<br><b>Note:</b> Chatwin recognizes by the extension whether a
+load-time linking is to be performed for a given file. In older
+versions the extension '*.OBJ' is fixed, as of Chatwin 3.04 the
+extension can be specified in the environmental variable $LTLEXT. Due
+to this Chatwin is prepared also for other languages that do not use
+'*.OBJ' as extensions for the object files.
+<br>&nbsp;
+</p></li>
+<li><p> If there has been no user input for some time and also there
+are no other tasks pending, Chatwin cedes CPU time to the loader by
+sending a <a href="/conventions/protocols/ltl-protocol/ltl-messages-from-the-shell-to-the-loader/cl-time/">CL_TIME</a> message. Due to this the loader can perform certain
+tasks in the background.
+<br>&nbsp;
+</p></li>
+<li><p> A special protocol exists for program termination: When Chatwin
+is terminated, the loader terminates as well.
+<br>&nbsp;
+</p></li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>

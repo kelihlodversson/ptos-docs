@@ -1,0 +1,37 @@
+<!--
+{
+  "title": "Bindings for Dreaddir",
+  "path": "gemdos/dir/dreaddir.ui",
+  "id": "Bindings_20for_20Dreaddir",
+  "subsystem": "GEMDOS",
+  "description": "Bindings for Dreaddir",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/dir/dreaddir.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int32_t <a href="/subsystems/gemdos/directory-functions/dreaddir/">Dreaddir</a> ( int16_t len, int32_t dirhandle, int8_t *buf
+);
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Assembler:</td>
+<td>
+<br>&nbsp;
+<pre>pea       buf          ; Offset 8
+move.l    dirhandle    ; Offset 4
+move.w    len          ; Offset 2
+move.w    #297,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+lea       $C(sp),sp    ; Correct stack
+</pre>
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

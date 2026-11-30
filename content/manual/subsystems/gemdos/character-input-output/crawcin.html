@@ -1,0 +1,91 @@
+<!--
+{
+  "title": "Crawcin",
+  "path": "gemdos/chrinout/crawcin.ui",
+  "id": "Crawcin",
+  "subsystem": "GEMDOS",
+  "description": "Read a character unbuffered from standard input device.",
+  "prototype": "int32_t Crawcin ( void );",
+  "operation": "Read a character unbuffered from\nstandard input device.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/character-input-output/crawcin/bindings-for-crawcin/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 7,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawcin.ui -->
+»Character raw input« - Read a character unbuffered from
+standard input device.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawcin.ui -->
+7
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawcin.ui -->
+The GEMDOS routine Crawcin reads a character from GEMDOS handle
+1 - normally the standard input con: (the keyboard) - without echoing
+it immediately to the screen or processing any of the 'special' keys.
+<br>&nbsp;
+<br><b>Note:</b> The function works correctly with input/output
+redirection only as of GEMDOS Version 0.15.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawcin.ui -->
+The function returns a LONG with the ASCII-code of the
+character in the lower WORD (bits 0 .. 7). If the read character
+originates from the keyboard, then the lower 8 bits of the higher WORD
+(bits 16 .. 23) will contain the scancode of the keyboard, with
+Shift-key status in the upper 8 bits provided bit 3 of the system
+variable <i><a href="/subsystems/bios/the-system-variables/#conterm">conterm</a></i> is set. Note that if a non-ASCII key is
+pressed, the ASCII-code returned will be 0.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawcin.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawcin.ui -->
+<a href="/subsystems/gemdos/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawcin.ui -->
+<a href="/subsystems/gemdos/character-input-output/crawcin/bindings-for-crawcin/">Binding</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/cconin/">Cconin</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/cconout/">Cconout</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/crawio/">Crawio</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/crawcin.ui -->
+<br>&nbsp;
+<pre>move.w    #7,-(sp)     ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

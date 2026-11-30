@@ -1,0 +1,576 @@
+<!--
+{
+  "title": "mec1 interface",
+  "path": "magic/MagiC_PC/magicpc_en.ui",
+  "id": "mec1_20interface",
+  "subsystem": "tos.hyp",
+  "description": "mec1 interface",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_PC/magicpc_en.ui -->
+<ol>
+<li><p> Concept
+<br>&nbsp;
+<br>The mec1 interface makes it possible to call functions
+predefined by the emulator in Motorola code. In principle it is
+similar to the <a href="/os-variants/emulators/magic-pc-interface/mec0-mps-interface/">mec0 (MPS) interface</a>, though the functions are not
+freely definable in a DLL but already predefined by the emulator.
+<br>&nbsp;
+</p></li>
+<li><p> Call: The functions are called uniformly by the opcode $43bf,
+followed by a function number, thus with 4 bytes total length.
+Example:
+<br>&nbsp;
+<br>dc.w $43bf,$0031
+<br>&nbsp;
+<br>calls the mec1 function with the number 0x31. ($43bf is the
+opcode for chk &lt;ea&gt;,d1, with &lt;ea&gt; = 111111 binary, so
+invalid). Parameter passing is, as with mec0, via the Motorola
+registers.
+<br>&nbsp;
+</p></li>
+<li><p> The functions
+<br>&nbsp;
+</p><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">$0001</td>
+<td> long emu_version:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>None</td>
+</tr>
+<tr>
+  <td>Return:</td>
+  <td>d0: Version number</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1: Version date</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d2: Bit0: Is it a demo-version?</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0002</td>
+<td> long emu_enquire: Obtains diverse information
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>long d0: What do you want to know?</td>
+</tr>
+<tr>
+  <td>Return:</td>
+  <td>long d0: Value</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>bisher definiert:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>was:</td>
+  <td>1: Version number</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>2: Version date</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>3: Is it a demo?</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0003</td>
+<td> void emu_getexepath: Obtains the full path (including drive,
+without MAGIC_PC.EXE)
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>a0: char *bufadr (Buffer)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d0: short nb_max (Max. bytecount for buffer)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0004</td>
+<td> int emu_install_newvdi:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>a0: Byte *bufadr (New contents of <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a>_PC.DLL)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d0: long nbytes  (Length)</td>
+</tr>
+<tr>
+  <td>Return:</td>
+  <td>d0: &gt;0:  <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a>_PC.DLN sucessfully created.</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>At next runup it will be automatically</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>renamed to <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a>_PC.DLL, as discussed.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0008</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>d0: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d2: unknown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0009</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>a0: unknown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0010</td>
+<td> void dw_addline: &nbsp;! As of 03.97
+<br>&nbsp;
+<br>Output text in new line in the debug window
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>a0: Pointer to the text.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0011</td>
+<td> void dw_addtext: &nbsp;! As of 03.97
+<br>&nbsp;
+<br>Output text in debug window
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>a0: Pointer to the text</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0012</td>
+<td> void dw_formtxt: &nbsp;! As of 03.97
+<br>&nbsp;
+<br>Output text sprintf-like in debug window
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>a0: Pointer to the format-string</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d0, d1, ...  Additional parameters suitable</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>for the format-string. The format-string</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>corresponds roughly to sprintf(format,...);</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>string pointers are not allowed, however.</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0020</td>
+<td> enq_bigscreen
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>a0: unknown</td>
+</tr>
+<tr>
+  <td>Return:</td>
+  <td>d0&lt;&gt;0: All OK, 0=Error</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d2: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d3: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d4: unknown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0021</td>
+<td> new_bigscreen
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>d1: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d2: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d3: unknown</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d4: unknown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0022</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>d0: unknown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0028</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>d0: unknown</td>
+</tr>
+<tr>
+  <td>Return:</td>
+  <td>d0: unknown</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0031</td>
+<td> int printer_open &nbsp;! As of 03.97
+<br>&nbsp;
+<br>printer_open Opens the standard printer and starts a new
+document
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>a0: char *DocName (NULL-pointer allowed)</td>
+</tr>
+<tr>
+  <td>Return:</td>
+  <td>d0&gt;0: All OK</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d0&lt;=0 Error</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0032</td>
+<td> int printer_close &nbsp;! As of 03.97
+<br>&nbsp;
+<br>printer_close Terminates the previously opened document and
+closes the printer
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>None</td>
+</tr>
+<tr>
+  <td>Return:</td>
+  <td>d0&gt;0: All OK</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d0&lt;=0 Error</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0033</td>
+<td> int printer_write &nbsp;! As of 03.97
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>a0: Byte *pData;  // Pointer to the data buffer</td>
+</tr>
+<tr>
+  <td></td>
+  <td>d0: long nBytes;  // No. of bytes in buffer</td>
+</tr>
+<tr>
+  <td>Return:</td>
+  <td>d0: Number of bytes transferred</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0040</td>
+<td> DWORD getTickCount &nbsp;! As of 03.97
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Return:</td>
+  <td>d0: TickCount (msec since start of the computer)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0041</td>
+<td> DWORD getDrivePath &nbsp;! ab 02.99
+<br>&nbsp;
+<br>The function obtains the Windows path for a <a href="/os-variants/magic/">MagiC</a> drive
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>d0: Drive No. (0 for A:, 1 for B:, ...)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>a0: Text buffer for the path</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1: <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Size">Size</a> of the text buffer</td>
+</tr>
+<tr>
+  <td>Return:</td>
+  <td>d0: 0: Not found,</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp; 1: Container drive,</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp; 2: xfs drive (Windows drive)</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp; 4: Floppy drive</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">$0042</td>
+<td> DWORD setClipboardDir &nbsp;! ab 02.99
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>a0: char *pPath // NULL: Set to default</td>
+</tr>
+<tr>
+  <td>Return:</td>
+  <td>d0: 1</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Beispiel:
+<br>&nbsp;
+<pre>        movea.l stringadr,a0  *
+        dc.w    $43bf,$0042   * mec1, call function $42
+        tst.l   d0            * -1: Function not implemented
+        jl  nichtimplementiert
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap">$0043</td>
+<td> long getMouseWheel
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>d0.l: 1: Reset position after readout</td>
+</tr>
+<tr>
+  <td></td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0: Don't reset position after readout</td>
+</tr>
+<tr>
+  <td>Return:</td>
+  <td>d0.l: Current position of the mouse-wheel</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Beispiel:
+<br>&nbsp;
+<pre>        moveq   #1,d0       * Reset position after readout
+        dc.w    $43bf,$0043 * mec1, call function $43
+        tst.l   d0          * Position altered since last reset
+        je  no_action
+        &lt;d0.l verarbeiten&gt;
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap">$0045</td>
+<td> long setCompiler &nbsp;! As of 17.06.99
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameters:</td>
+  <td>d0.l: Selection; realised at present:</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d0 = 1: Switch compiler on/off:</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>————————-</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1 = 0: Compiler off,</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1 = 1: Compiler on</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>d1 = -1: Query mode (from my experience</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this does not work, but it ought</td>
+</tr>
+<tr>
+  <td>&nbsp;</td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to work in the 6.20 version)</td>
+</tr>
+<tr>
+  <td>Return:</td>
+  <td>Old mode (0 or 1)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<p></p></li>
+</ol>
+<!-- END_TOS.HYP -->
+</template>

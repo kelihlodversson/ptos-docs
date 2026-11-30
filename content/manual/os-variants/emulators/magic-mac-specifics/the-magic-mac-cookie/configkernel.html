@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "configKernel",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "configKernel",
+  "subsystem": "tos.hyp",
+  "description": "configKernel",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>This offers access to some settings that are otherwise
+accessible only interactively from the Macintosh side. For this one
+passes as a rule a function number in the <i>function</i> parameter
+and a pointer to a variable in the <i>data</i> parameter, which has
+to contain the value to be set before the call, or -1 in case no new
+value is to be set.
+</p>
+<p>After the call the variable contains the current value. The
+settings will be adopted in the 'Preferences' if nothing else is
+specified. The functions:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Value</td>
+<td> Description
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> <i>data</i> points to a byte that determines whether the 200Hz
+timer is to be simulated by the MacOS timer. <b>The following
+apply:</b>
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>No</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>Yes (default)</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">2</td>
+<td> Determines whether Mac background processes are to be called.
+<b>The following apply:</b>
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>No</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>Yes</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">3</td>
+<td> Determines whether the IDLE state for <i>Powerbooks</i> is
+permitted. <b>The followinng apply:</b>
+<br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>0</td>
+  <td>=</td>
+  <td>No</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>=</td>
+  <td>Yes</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">4</td>
+<td> Similar to (1), for the flag 'UnlockMemOnMacSide' (see also
+under <a href="/os-variants/emulators/magic-mac-specifics/the-magic-mac-cookie/atarimodepossible/">atariModePossible</a>): If this is non-zero, the memory occupied by
+MagiC Mac for the TPA is released for offloading, as long as virtual
+memory is active. Otherwise it cannot be offloaded. This is not saved
+in the 'Preferences' at present.
+
+</td></tr>
+</tbody></table></div>
+
+<p>See also: <a href="/subsystems/gemdos/program-launch-and-tpa/">Program launch and TPA</a> &nbsp; <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-mgmc/">The MagiC Mac cookie</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

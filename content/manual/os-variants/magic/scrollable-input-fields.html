@@ -1,0 +1,195 @@
+<!--
+{
+  "title": "Scrollable input fields",
+  "index": true,
+  "id": "Scrollable_20input_20fields",
+  "sectionOrder": 22
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/magic_en.u -->
+<pre>/*******************************************************************
+*
+* This sample program demonstrates the use of scrollable
+* input fields in <a href="/os-variants/magic/">MagiC</a> 3.
+*
+*******************************************************************/
+
+#include &lt;<a href="/subsystems/aes/aes-fundamentals/aes-bindings/#aes">aes</a>.h&gt;
+#include &lt;tos.h&gt;
+#include &lt;string.h&gt;
+#include &lt;magx.h&gt;
+#include "magxlib.h"
+#include "edscroll.h"
+
+#define TLEN  30
+
+int  do_dialog    (<a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *dialog);
+
+void main()
+{
+  <a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *adr_dialog;
+  ULONG crdate;
+  int is_scroll;
+
+  <a href="/subsystems/aes/aes-structures/xted/">XTED</a> xted;
+  char tmplt[TLEN+1],txt[TLEN+1];
+
+
+  /* Check whether the system can scrolledit */
+  /* ------------------------------------------ */
+
+  is_scroll = ((0 &lt; get_<a href="/os-variants/magic/">MagiC</a>_ver(&amp;crdate)) &amp;&amp;
+    (crdate &gt;= 0x19950829L));
+
+     /* Register application with the <a href="/subsystems/aes/">AES</a> */
+     /* ----------------------------- */
+
+     if   (<a href="/reference/appl_init/">appl_init</a>() &lt; 0)
+          <a href="/reference/pterm/">Pterm</a>(1);
+
+     /* Resourcedatei laden */
+     /* ------------------- */
+     if   (!<a href="/subsystems/aes/resource-library/rsrc-load/">rsrc_load</a>("edscroll.rsc"))
+     {
+          <a href="/subsystems/aes/form-library/form-alert/">form_alert</a>(1, "[3][ \"EDSCROLL.RSC\"|not found!][Cancel]");
+          goto err;
+     }
+
+     <a href="/subsystems/aes/resource-library/rsrc-gaddr/">rsrc_gaddr</a>(0, EDIT, &amp;adr_dialog);
+
+  /* Initialize scroll <a href="/subsystems/aes/aes-structures/tedinfo/">TEDINFO</a>  */
+  /* ----------------------------- */
+
+  init_scrlted(adr_dialog+EDITTXT, is_scroll, &amp;xted,
+        txt, tmplt, TLEN);
+
+  strcpy(txt, "Beispiel");
+
+  /* Dialog */
+  /* ------ */
+
+     <a href="/subsystems/aes/window-library/wind-update/">wind_update</a>(<a href="/subsystems/aes/window-library/wind-update/#BEG_MCTRL">BEG_MCTRL</a>);
+     <a href="/subsystems/aes/graphics-library/graf-mouse/">graf_mouse</a>(<a href="/subsystems/aes/graphics-library/graf-mouse/#ARROW">ARROW</a>, 0L);
+     do_dialog(adr_dialog);
+     <a href="/subsystems/aes/window-library/wind-update/">wind_update</a>(<a href="/subsystems/aes/window-library/wind-update/#END_MCTRL">END_MCTRL</a>);
+     <a href="/subsystems/aes/resource-library/rsrc-free/">rsrc_free</a>();
+
+  err:
+     <a href="/subsystems/aes/application-library/appl-exit/">appl_exit</a>();
+     <a href="/reference/pterm0/">Pterm0</a>();
+}
+
+
+/****************************************************************
+*
+* do_dialog
+*
+****************************************************************/
+
+int do_dialog(<a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *dialog)
+{
+     int cx, cy, cw, ch;
+     int exitbutton;
+
+     <a href="/subsystems/aes/form-library/form-center/">form_center</a>(dialog, &amp;cx, &amp;cy, &amp;cw, &amp;ch);
+     <a href="/subsystems/aes/form-library/form-dial/">form_dial</a>(<a href="/subsystems/aes/form-library/form-dial/#FMD_START">FMD_START</a>, 0,0,0,0, cx, cy, cw, ch);
+     <a href="/subsystems/aes/object-library/objc-draw/">objc_draw</a>(dialog, ROOT, MAX_DEPTH, cx, cy, cw, ch);
+     exitbutton = 0x7f &amp; <a href="/subsystems/aes/form-library/form-do/">form_do</a>(dialog, 0);
+     <a href="/subsystems/aes/form-library/form-dial/">form_dial</a>(<a href="/subsystems/aes/form-library/form-dial/#FMD_FINISH">FMD_FINISH</a>, 0,0,0,0,cx, cy, cw, ch);
+     return(exitbutton);
+}
+
+
+/*******************************************************************
+*
+* Ascertain <a href="/os-variants/magic/">MagiC</a> version
+* =======================
+*
+* If &lt;crdate&gt; != NULL, the creation date will be returned
+* in the form yyyymmdd. With '&lt;' and '&gt;' one can then
+* ascertain directly whether a given function is available
+* in the <a href="/os-variants/magic/">MagiC</a> version in question.
+*
+* Return value:  0     No <a href="/os-variants/magic/">MagiC</a> <a href="/subsystems/xbios/sound-routines/installed/">installed</a>
+*               -1     Still in AUTO folder
+*           0x0a0b     Version a.b
+*
+*******************************************************************/
+
+WORD get_<a href="/os-variants/magic/">MagiC</a>_ver(ULONG *crdate)
+{
+  ULONG *cookie;
+  <a href="/conventions/programming-guidelines/type-definitions/aesvars/">AESVARS</a> *av;
+
+  cookie = get_cookie('MagX');
+  if  (!cookie)
+    return(0);
+  else
+  {
+    av = ((<a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-magx/#MAGX_COOKIE">MAGX_COOKIE</a> *) (*cookie))-&gt;aesvars;
+    if  (!av)
+      return(-1);
+    else if (crdate)
+    {
+      *crdate = av-&gt;date &lt;&lt; 16L;                /* yyyy0000 */
+      *crdate |= av-&gt;date &gt;&gt; 24L;               /* yyyy00dd */
+      *crdate |= (av-&gt;date &gt;&gt; 8L) &amp; 0xff00L;    /* yyyymmdd */
+      return(av-&gt;version);
+    }
+  }
+}
+
+
+/****************************************************************
+*
+* Makes an F(BOX)TEXT object scrollable if <a href="/os-variants/magic/">MagiC</a> is running.
+*
+* If &lt;is_scroll&gt; is FALSE, only the text field will be converted
+* to a user character string.
+*
+* In the RCS, the text field should be left empty, but the template
+* and the validation character string have to be input, as the RCS
+* will strike otherwise.
+* For scrolling fields a new template has to be created, as the
+* one registered in the .RSC file cannot be used since it is too
+* short. The template created here consists only of '_' characters,
+* since this covers 99.9% of all applications for scrolling objects.
+* The length of the validation string is immaterial. i.e. has to be
+* at least 1, as the <a href="/subsystems/aes/">AES</a> automatically duplicates the validation
+* string until the length of the text field has been filled.
+*
+* The maximum length for the input character string is in every case
+* (<a href="/subsystems/aes/aes-structures/tedinfo/">TEDINFO</a>.te_txtlen - 1).
+*
+****************************************************************/
+
+void init_scrlted(<a href="/subsystems/aes/aes-structures/object/">OBJECT</a> *o, WORD is_scroll, <a href="/subsystems/aes/aes-structures/xted/">XTED</a> *xted,
+        char *txt, char *tmplt, WORD len)
+{
+  <a href="/subsystems/aes/aes-structures/tedinfo/">TEDINFO</a> *t;
+
+  t = o-&gt;ob_spec.tedinfo;
+  t-&gt;te_just = TE_LEFT;   /* Important! */
+  t-&gt;te_ptext = txt;
+  if  (is_scroll)
+  {
+    memset(tmplt, '_', len);  /* New template */
+    tmplt[len] = '\0';
+    xted-&gt;xte_ptmplt = tmplt;
+    xted-&gt;xte_pvalid = t-&gt;te_pvalid;
+    xted-&gt;xte_vislen = t-&gt;te_tmplen - 1;
+    xted-&gt;xte_scroll = 0;
+
+    t-&gt;te_tmplen = len+1;
+    t-&gt;te_ptmplt = NULL;
+    t-&gt;te_pvalid = (void *) xted;
+  }
+  t-&gt;te_txtlen = t-&gt;te_tmplen;
+}
+</pre>
+<p>See also: <a href="/subsystems/aes/">About the AES</a> &nbsp; <a href="/os-variants/magic/input-fields-in-magic/">Input fields in MagiC</a> &nbsp; <a href="/subsystems/aes/">GEM</a> &nbsp; <a href="/subsystems/aes/aes-structures/tedinfo/">TEDINFO</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

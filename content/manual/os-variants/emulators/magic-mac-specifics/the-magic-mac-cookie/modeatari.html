@@ -1,0 +1,48 @@
+<!--
+{
+  "title": "modeAtari",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "modeAtari",
+  "subsystem": "tos.hyp",
+  "description": "modeAtari",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>Before this function can be called the following conditions have
+to be fulfilled:
+</p>
+<ul>
+<li><p> The Mac-mode must be active
+<br>&nbsp;
+</p></li>
+<li><p> The CPU must be in the supervisor-mode. Under virtual memory,
+Mac programs and also the Mac interrupt routines run in user-mode. If
+one wants to switch occasionally to the Atari-mode from there, one has
+to change to the supervisor-mode beforehand. See
+'EnterSupervisorMode'.
+<br>&nbsp;
+</p></li>
+<li><p> The current stack must lie in Atari address space, else the CPU
+freezes immediately due to a double bus error if the program is
+running on a 68k computer - because then other areas, including the
+stack area, are no longer addressable. Please see also <a href="/os-variants/emulators/magic-mac-specifics/the-magic-mac-cookie/minstacksize/">minStackSize</a>
+for this.
+<br>&nbsp;
+</p></li>
+<li><p> <a href="/os-variants/emulators/magic-mac-specifics/the-magic-mac-cookie/atarimodepossible/">atariModePossible</a> must indicate that MMU switching is
+permitted. Otherwise, with MacsBug <a href="/subsystems/xbios/sound-routines/installed/">installed</a>, the following message
+appears: 'Fatal Error: Atari-mode currently not available (MMU tables
+invalid)'.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>See also: <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-mgmc/">The MagiC Mac cookie</a> &nbsp; <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/">Cookie and XBRA list</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

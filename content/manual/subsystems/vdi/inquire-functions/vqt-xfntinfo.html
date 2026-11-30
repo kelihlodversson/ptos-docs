@@ -1,0 +1,146 @@
+<!--
+{
+  "title": "vqt_xfntinfo",
+  "path": "gem/vdi/inquire/vqt_xfntinfo.ui",
+  "id": "vqt_xfntinfo",
+  "subsystem": "VDI",
+  "description": "Obtain extended information about a font.",
+  "prototype": "int16_t vqt_xfntinfo ( int16_t handle, int16_t flags, int16_t\nid, int16_t index, XFNT_INFO *info );",
+  "operation": "Obtain extended\ninformation about a font.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+»Inquire extended font information« - Obtain extended
+information about a font.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+229 (Opcode 0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+The call vqt_xfntinfo obtains information about a font as
+specified in <i>flags.</i> The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">flags</td>
+<td> <b>Desired information as bit-vector:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Bit-0 =</td>
+<td> Return the full font name (font_name)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-1 =</td>
+<td> Return the name of the family (family_name)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-2 =</td>
+<td> Return the style name (style_name)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-3 =</td>
+<td> Return the file name (file_name1)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-4 =</td>
+<td> Return the 2nd optional file name (file_name2)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-5 =</td>
+<td> Return the 3rd optional file name (file_name3)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-8 =</td>
+<td> Return the available point sizes (without enlargement) (pt_cnt,
+pt_sizes)
+</td></tr>
+
+<tr><td class="historical-nowrap">Bit-9 =</td>
+<td> Return the available point sizes (with enlargement) (pt_cnt,
+pt_sizes)
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">id</td>
+<td> Font ID, or 0 for the currently set font
+</td></tr>
+
+<tr><td class="historical-nowrap">index</td>
+<td> Index of the font, or 0 if the ID is already in use
+</td></tr>
+
+<tr><td class="historical-nowrap">info</td>
+<td> Address of the information structure
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> If <i>index</i> is a non-zero value, vqt_xfntinfo
+searches for the correspoding font and returns the requested
+information. If <i>index</i> is zero, vqt_xfntinfo searches for the
+font specified by <i>id.</i> If <i>index</i> and <i>id</i> are
+zero, this function returns information about the current font.
+<br>&nbsp;
+<br>Bit 8 and 9 of <i>flags</i> differ in their function only with
+bitmap fonts. If bit 8 is set, the returned point sizes are those that
+are present without enlargement. If bit 9 is set, then the returned
+point sizes are those that are enlarged.
+<br>&nbsp;
+<br>Before you call this function, you have to set the length of the
+structure in the element <i>size.</i>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+The function returns the requested information in a <a href="/subsystems/vdi/vdi-structures/xfnt-info/">XFNT_INFO</a>
+structure.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+As of <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> 3.02
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+<a href="/subsystems/vdi/inquire-functions/">Inquire functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_xfntinfo.ui -->
+<a href="/subsystems/vdi/inquire-functions/bindings-for-vqt-xfntinfo/">Binding</a> &nbsp; <a href="/subsystems/vdi/inquire-functions/vqt-name/">vqt_name</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

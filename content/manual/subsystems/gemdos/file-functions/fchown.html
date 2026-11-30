@@ -1,0 +1,119 @@
+<!--
+{
+  "title": "Fchown",
+  "path": "gemdos/file/fchown.ui",
+  "id": "Fchown",
+  "subsystem": "GEMDOS",
+  "description": "Alter owner/group ID.",
+  "prototype": "int32_t Fchown ( int8_t *name, int16_t uid, int16_t gid );",
+  "operation": "Alter owner/group ID.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/fchown/bindings-for-fchown/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 305,
+      "args": [
+        {
+          "width": "L",
+          "operand": "name"
+        },
+        {
+          "width": "W",
+          "operand": "uid"
+        },
+        {
+          "width": "W",
+          "operand": "gid"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+»Fchown« - Alter owner/group ID.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+305
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+The function alters the user/group ID of the file <i>name</i>,
+which control the access rights of the file.
+<br>&nbsp;
+<br>This call can only be issued by a process that has an effective
+user identifier (EUID) which is 0, or which corresponds to the UID of
+the file; in the latter case the new UID must correspond to the old
+one, and in addition the calling process must be a member of the group
+with the group number GID.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a> :</td>
+<td> No error has arisen
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EINVFN">EINVFN</a> :</td>
+<td> The file-system does not support the concept of user/group IDs
+(example TOS-FS)
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a> :</td>
+<td> The EUID of the calling process differs from the UID of the
+file-owner and is also non-zero
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+Available when a 'MiNT' cookie with a version of at least 0.90
+exists.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+<a href="/subsystems/gemdos/file-functions/fchown/bindings-for-fchown/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fchown16/">Fchown16</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fchmod/">Fchmod</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/">XFS-concept in MagiC</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fchown.ui -->
+<br>&nbsp;
+<pre>move.w    gid,-(sp)    ; Offset 8
+move.w    uid,-(sp)    ; Offset 6
+pea       name         ; Offset 2
+move.w    #305,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+lea       $A(sp),sp    ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,42 @@
+<!--
+{
+  "title": "ES_COMPILE",
+  "path": "protokol/seproto/seproto_en.ui",
+  "id": "ES_COMPILE",
+  "subsystem": "tos.hyp",
+  "description": "ES_COMPILE",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/seproto/seproto_en.ui -->
+<p>The editor tells the shell that it should translate a file. A
+pointer to the filename can be passed in the message.
+</p>
+<br>
+<p><u>Make-up of the message:</u>
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Word 3+4:</td>
+<td> Pointer to the name of the file to be compiled, or NULL.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<br>
+<p><u>Reply:</u>
+</p>
+<p>This message must be confirmed with <a href="/conventions/protocols/se-protocol/messages-from-the-shell-to-the-editor/se-ack/">SE_ACK</a>.
+</p>
+<br>
+<p><b>Note:</b> Provision for setting the name of the file to be
+compiled to NULL is available only in protocol versions from 1.03 on.
+The editor should therefore check beforehand that the shell supports
+at least protocol Version 1.03.
+</p>
+<!-- END_TOS.HYP -->
+</template>

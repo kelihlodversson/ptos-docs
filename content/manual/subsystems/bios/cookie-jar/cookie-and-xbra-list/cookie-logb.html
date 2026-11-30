@@ -1,0 +1,42 @@
+<!--
+{
+  "title": "Cookie, LOGB",
+  "path": "bios/cookie/description/LOGB.ui",
+  "id": "Cookie_2C_20LOGB",
+  "subsystem": "BIOS",
+  "description": "Cookie, LOGB",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/cookie/description/LOGB.ui -->
+<p><b>Logbuch</b> (Logbook)
+</p>
+<p>Launches programs by means of a program history in a popup.
+</p>
+<p>Hangs in the GEM-trap and waits for <a href="/subsystems/aes/shell-library/shel-write/">shel_write</a> calls.
+</p>
+<p>Status: Freeware.
+</p>
+<pre>typedef struct
+{
+   int16_t numln;
+   int16_t reserved1;
+   int16_t reserved2;
+   int16_t reserved3;
+   int16_t reserved4;
+   int16_t reserved5;
+   int16_t reserved6;
+   int8_t  **lnptr;
+} HISTREC;
+</pre>
+<p><i>lnptr</i> points to a field of maximum <i>numln</i>
+NULL-terminated strings that contain the program names with full path.
+If there are fewer than <i>numln</i> entries, the list ends with an
+empty string.
+</p>
+<!-- END_TOS.HYP -->
+</template>

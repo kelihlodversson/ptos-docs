@@ -1,0 +1,79 @@
+<!--
+{
+  "title": "ID4-Client",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "ID4-Client",
+  "subsystem": "tos.hyp",
+  "description": "ID4-Client",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<a id="User_20selection"></a>
+<p>ID4-Clients embed objects in its documents (which is why these
+Clients are also called 'Container applications'). A Client uses the
+function <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-getobjects/">OLGA_GETOBJECTS</a> to ascertain all the ID4-objects in <a href="/conventions/protocols/olga-protocol/file-formats/olga-inf/">OLGA.INF</a>
+which could, for example, display the following dialog:
+</p>
+<p><a href="https://github.com/freemint/tos.hyp/blob/20a9cfb4b78cd2c01579664289ddf5cd21721c08/bilder/gif/olga_2.gif">Original illustration (olga 2)</a></p>
+<p>For each object that is to be embedded, an ID4-Client must put
+the following structure in global memory (see also <a href="/conventions/protocols/olga-protocol/file-formats/olga-h/">OLGA.H</a> and
+<a href="/conventions/protocols/olga-protocol/file-formats/olga-inc/">OLGA.INC</a>):
+</p>
+<a id="OLGAObjectInfo"></a>
+<pre>typedef struct ObjectInfo
+{
+ char  *Filename;
+ <a href="/subsystems/aes/aes-structures/aespb/">AESPB</a> *<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/#ClientGEMPB">ClientGEMPB</a>;
+ long   <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/#ClientData">ClientData</a>,
+ <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embedded/#ServerData">ServerData</a>;
+ int    CBLock,
+        CBCount;
+ void   cdecl (*<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/">CBDraw</a>)    (ObjectInfo *objectinfo,
+                           int <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#outScreen">outScreen</a>,
+                           int <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#outHandle">outHandle</a>,
+                           int <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#outDevID">outDevID</a>,
+                           <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Size">Size</a>,
+                           <a href="/conventions/programming-guidelines/type-definitions/grect/">GRECT</a> *<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/#Clip">Clip</a>);
+ void   cdecl (*<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbunembed/">CBUnembed</a>) (ObjectInfo *objectinfo);
+} OLGAObjectInfo;
+
+</pre>
+<p>Afterwards the required ID4-Servers can be started in parallel
+using <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-activate/">OLGA_ACTIVATE</a> and all objects will be included individually with
+<a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/">OLGA_EMBED</a>.
+</p>
+<a id="CBLock"></a>
+<p>To draw an object, a Client proceeds as follows: First of all
+OLGAObjectInfo.CBLock of the corresponding object is increased by one.
+Immediately afterwards the Client tests whether CBLock contains a
+value higher than NULL. If this is not the case the Client must not
+call the Callback routines! Otherwise the Client tests whether <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbdraw/">CBDraw</a>
+is not NULL - if yes it calls the Callback routine. Finally CBLock is
+again decremented (reduced by one).
+</p>
+<p>On receipt of <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-inplaceupdate/">OLGA_INPLACEUPDATE</a>, Clients should re-draw the
+object contained (or passed) in this message.
+</p>
+<p>On deletion of an object (or closing of a document i.e.
+termination of the Client) <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/cbunembed/">CBUnembed</a> must be called for every object,
+so long as the Callback is not NULL. The safeguards with CBLock
+described above apply. The Server then knows that for this object no
+more ID4-linking exists (or is one less).
+</p>
+<p>Conversely a Server sends the Client <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-unembed/">OLGA_UNEMBED</a> if it can no
+longer provide (or there is drawn) an embedded object. The Client can
+then mark the object 'invalid' (for example it could display a white
+rectangle crossed out in red). A Client should react similarly on
+receipt of an <a href="/conventions/protocols/olga-protocol/olga-serverterminated/">OLGA_SERVERTERMINATED</a> message.
+</p>
+<p>This function was added to OLGA in Rev 1.2 (1996-11-20).
+</p>
+<p>See also: <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-getobjects/">OLGA_GETOBJECTS</a> &nbsp; <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-activate/">OLGA_ACTIVATE</a> &nbsp; <a href="/conventions/protocols/olga-protocol/inplacedrawing-for-olga-id-4/olga-embed/">OLGA_EMBED</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

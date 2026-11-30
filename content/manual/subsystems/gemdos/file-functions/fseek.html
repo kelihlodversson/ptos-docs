@@ -1,0 +1,146 @@
+<!--
+{
+  "title": "Fseek",
+  "path": "gemdos/file/fseek.ui",
+  "id": "Fseek",
+  "subsystem": "GEMDOS",
+  "description": "Move file position pointer.",
+  "prototype": "int32_t Fseek ( int32_t offset, int16_t handle, int16_t\nseekmode );",
+  "operation": "Move file position pointer.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/file-functions/fseek/bindings-for-fseek/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 66,
+      "args": [
+        {
+          "width": "L",
+          "operand": "offset"
+        },
+        {
+          "width": "W",
+          "operand": "handle"
+        },
+        {
+          "width": "W",
+          "operand": "seekmode"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek.ui -->
+»file seek« - Move file position pointer.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek.ui -->
+66
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek.ui -->
+The GEMDOS routine Fseek permits the file pointer to be moved
+to a new position within a file. The following apply:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">offset</td>
+<td> Number of bytes that are to be skipped
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> GEMDOS file handle
+</td></tr>
+
+<tr><td class="historical-nowrap">seekmode</td>
+<td> Type of repositioning:
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> From start of file
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> From current position
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> From end of file
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> Applied to pipes the function returns the value
+<a href="/subsystems/gemdos/gemdos-error-messages/#EACCDN">EACCDN</a>; this way applications can differentiate between devices and
+pipes.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek.ui -->
+The function returns a positive value of the new absolute
+location of the file pointer from the start of the file, or a negative
+error-message.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek.ui -->
+<a href="/subsystems/gemdos/file-functions/">File functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek.ui -->
+<a href="/subsystems/gemdos/file-functions/fseek/bindings-for-fseek/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fread/">Fread</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fwrite/">Fwrite</a> &nbsp; <a href="/subsystems/gemdos/pipes-test-for/">Test for pipes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek.ui -->
+<br>&nbsp;
+<pre>move.w    seekmode,-(sp)  ; Offset 8
+move.w    handle,-(sp)    ; Offset 6
+move.l    offset,-(sp)    ; Offset 2
+move.w    #66,-(sp)       ; Offset 0
+trap      #1              ; <a href="/subsystems/gemdos/">GEMDOS</a>
+lea       $A(sp),sp       ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fseek.ui -->
+Fehler%=Gemdos(&H42,L:offset%,W:handle%,W:seekmode%)
+<!-- END_TOS.HYP -->
+</template>

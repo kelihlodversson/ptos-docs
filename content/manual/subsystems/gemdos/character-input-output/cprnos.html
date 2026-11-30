@@ -1,0 +1,104 @@
+<!--
+{
+  "title": "Cprnos",
+  "path": "gemdos/chrinout/cprnos.ui",
+  "id": "Cprnos",
+  "subsystem": "GEMDOS",
+  "description": "Check the status of the printer port.",
+  "prototype": "int16_t Cprnos ( void );",
+  "operation": "Check the status of the\nprinter port.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/character-input-output/cprnos/bindings-for-cprnos/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 17,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnos.ui -->
+»Character printer output status« - Check the status of the
+printer port.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnos.ui -->
+17
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnos.ui -->
+The GEMDOS routine Cprnos checks whether handle 3 - normally
+the parallel port prn: - is ready to accept characters.
+<br>&nbsp;
+<br><b>Note:</b> It is strongly recommended to use this function
+before starting a printout, since it takes around 30 seconds to
+recognize a printer timeout if the printer is not ready (perhaps not
+switched on?).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnos.ui -->
+The function can return the following results:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Value</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">-1</td>
+<td> Printer is ready
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Printer is not ready
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnos.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnos.ui -->
+<a href="/subsystems/gemdos/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnos.ui -->
+<a href="/subsystems/gemdos/character-input-output/cprnos/bindings-for-cprnos/">Binding</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/cconos/">Cconos</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cprnos.ui -->
+<br>&nbsp;
+<pre>move.w    #17,-(sp)    ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

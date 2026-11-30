@@ -1,0 +1,124 @@
+<!--
+{
+  "title": "Single-tasking GEM versions",
+  "path": "protokol/xacc/xacc_en.ui",
+  "id": "Single-tasking_20GEM_20versions",
+  "subsystem": "tos.hyp",
+  "description": "Single-tasking GEM versions",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xacc/xacc_en.ui -->
+<p>The communication between the main application and the
+accessories is initiated in the following way:
+</p>
+
+<ol>
+<li><p> When a main application is started (or terminated), all desk
+accessories receive an <a href="/subsystems/aes/event-library/messages/#AC_CLOSE">AC_CLOSE</a> message from the AES <a href="/subsystems/aes/aes-fundamentals/the-screen-manager/">screen manager</a>. In
+response they must send an identification to the main application
+according to the following format:
+<br>&nbsp;
+</p><pre>     msg[0]:  <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_ID">ACC_ID</a> (0x400)
+     msg[1]:  Sender's apID
+     msg[2]:  Length of the message - 16, giving 0
+     msg[3]:  Program version number and message groups
+     msg[4]  and
+     msg[5]:  Pointer to sender's name
+     msg[6]:  Menu number (menu_id) as returned by <a href="/subsystems/aes/menu-library/menu-register/">menu_register</a>
+     msg[7]:  Reserved (see <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_ACC">ACC_ACC</a>)
+</pre>
+<br>The low byte of msg[3] contains a bitmap indicating which
+message groups are understood by the sender. Bit zero is set for
+message group 1, bit one for message group 2, and so on. This is
+independent of the message types which the sender might itself send to
+others. The sender of a message must ensure that it is understood by
+the receiver. The high byte is used to indicate a program version
+number using an arbitrary encoding scheme.
+<br>&nbsp;
+<br>The pointer to the sender's name is stored in a
+machine-dependent format. The name itself is a character string
+following C conventions, i.e. a string of characters terminated by a
+zero byte. To avoid name conflicts, long names are preferred to short
+abbreviations. The name must be available at the given address at any
+time, it may not be removed after initialization. As the version
+number is stored in msg[3], it should not occur again in the name.
+(Note: See the section '<a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/extended-names/">Extended names</a>' for more details on names.)
+<br>&nbsp;
+<br><a href="/subsystems/aes/aes-fundamentals/accessories/">Accessories</a> using more than one menu entry must issue one <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_ID">ACC_ID</a>
+message for each entry used. <a href="/subsystems/aes/aes-fundamentals/accessories/">Accessories</a> without a menu entry must use
+a number of -1.
+<br>&nbsp;
+<br>Since msg[1] and msg[2] have the same meaning for all message
+types, they are no longer mentioned from now on.
+<br>&nbsp;
+<p></p></li>
+<li><p> In response to an <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_ID">ACC_ID</a> message the main application sends an
+identification back to the accessory. The format is identical, except
+that there is no menu number and thus msg[6] can be used for any other
+purpose if neccessary. The same applies to msg[7].
+<br>&nbsp;
+</p></li>
+<li><p> In addition to the <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_ID">ACC_ID</a> message, the main application informs
+all previously registered accessories about the new one by sending
+them the message
+<br>&nbsp;
+</p><pre>     msg[0]:  <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_ACC">ACC_ACC</a> (0x403)
+     msg[3]:  Program version number and message groups
+     msg[4]  and
+     msg[5]:  Pointer to accessory's name
+     msg[6]:  Accessory's menu number (menu_id)
+     msg[7]:  Accessory's apID
+</pre>
+<p></p></li>
+<li><p> A desk accessory receiving the <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_ACC">ACC_ACC</a> message from the main
+application sends an <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_ID">ACC_ID</a> message to the thereby registered
+accessory, identical to the one previously sent to the main
+application.
+<br>&nbsp;
+</p></li>
+<li><p> When an accessory is activated by receiving an <a href="/subsystems/aes/event-library/messages/#AC_OPEN">AC_OPEN</a> message,
+it sends the following message to the main application:
+<br>msg[0]: <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_OPEN">ACC_OPEN</a>
+<br>Just before the accessory returns control to another program, it
+sends the message
+<br>msg[0]: <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_CLOSE">ACC_CLOSE</a>
+<br>When receiving <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_OPEN">ACC_OPEN</a>, the main application restores all system
+variables it has changed to their original values (if possible and
+neccessary). After receiving <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_CLOSE">ACC_CLOSE</a>, it may set them again to any
+desired value.
+<br>&nbsp;
+<br><a href="/subsystems/aes/aes-fundamentals/accessories/">Accessories</a> should change system variables only after sending
+ACC_OPEN and restore them before ACC_CLOSE.
+<br>&nbsp;
+<br>There have been some problems with the implementation of
+<a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_OPEN">ACC_OPEN</a> and <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_CLOSE">ACC_CLOSE</a> that should be mentioned. The system was
+designed with windowless accessories in mind, i.e. accessories that
+only display a dialog box. For these accessories, the above procedure
+is well-defined. <a href="/subsystems/aes/aes-fundamentals/accessories/">Accessories</a> that use windows however have no way to
+find out if they have been activated or deactivated, because they do
+not receive a message to indicate this (starting from AES 4.0, this
+problem is solved). Therefore such accessories must be careful with
+<a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_OPEN">ACC_OPEN</a> and <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_CLOSE">ACC_CLOSE</a>. The most important thing is to guarantee that
+ACC_OPEN and ACC_CLOSE always occur in pairs, and that in between no other
+program gains control. How exactly this is implemented depends on the
+specific application. Sometimes the best implementation is not to use
+ACC_OPEN and ACC_CLOSE at all.
+<br>&nbsp;
+</p></li>
+</ol>
+
+<p>After initialization is completed, all participating programs
+know the identity of all other ones, either by receiving an <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_ID">ACC_ID</a>
+message or by receiving an <a href="/conventions/protocols/xacc/classic-xacc/xacc-messages/basic-xacc-messages/#ACC_ACC">ACC_ACC</a> message. The main application is
+always informed about accessory activities. If in addition it proves
+neccessary to inform one accessory about the activation of another
+one, this can be accomplished by sending special messages (starting
+from 0x800).
+</p>
+<!-- END_TOS.HYP -->
+</template>

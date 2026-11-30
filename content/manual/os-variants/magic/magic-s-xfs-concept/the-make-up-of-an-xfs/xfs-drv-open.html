@@ -1,0 +1,89 @@
+<!--
+{
+  "title": "xfs_drv_open",
+  "path": "magic/XFS/xfs_en.ui",
+  "id": "xfs_drv_open",
+  "subsystem": "tos.hyp",
+  "description": "Test/initialize the DMD (Mediach).",
+  "prototype": "",
+  "operation": "Test/initialize the DMD (Mediach).",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/XFS/xfs_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »xfs_drv_open« - Test/initialize the DMD (<a href="/subsystems/bios/mediach/">Mediach</a>).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Parameters:</td>
+<td>
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">a0 =</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/">DMD</a> *
+</td></tr>
+
+<tr><td class="historical-nowrap">-&gt; d0 =</td>
+<td> long errcode
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> MagiC supports exactly 26 simultaneously active filesystems
+that are assigned letters 'A'..'Z'. xfs_drv_open has two tasks:
+<br>&nbsp;
+
+<ol>
+<li><p> At the first access to a drive (say D:), the kernel creates a
+DMD (drive medium descriptor) and 'offers' this to the XFSs. The entry
+<a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-dfs/">d_dfs</a> is still a NULL-pointer, <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-drive/">d_drive</a> is initialized (between 0 and
+25, corresponding to 'A'..'Z').
+<br>&nbsp;
+<br>The <a href="/os-variants/magic/magic-s-dfs-concept/">DFS</a> drivers now attempt to recognize 'their' filesystem
+on the drive. If this succeeds, then d_xfs and <a href="/os-variants/magic/magic-s-xfs-concept/data-structures-for-an-xfs/the-drive-medium-descriptor-dmd/d-root/">d_root</a> have to be
+initialized, in which case the return value is then <a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a>. Else <a href="/subsystems/gemdos/gemdos-error-messages/#EDRIVE">EDRIVE</a>
+is reported, and the DOS_XFS tries the next DFS.
+<br>&nbsp;
+<br><b>Warning:</b> The root may not be released during the
+lifetime of a mounted filesystem. The reference counter of the root
+should be preloaded with 1 to prevent it being released with
+<a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-freedd/">xfs_freeDD</a>. In the MagiC versions before 4.01 this was not necessary
+because the reference counter (in a 'dirty' way) was not incremented
+before the <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/xfs-path2dd/">xfs_path2DD</a> call, nor decremented afterwards.
+<br>&nbsp;
+</p></li>
+<li><p> On subsequent access d_xfs is already initialized, and the
+<a href="/os-variants/magic/magic-s-dfs-concept/">DFS</a> has the opportunity to test for a medium change. If everything
+is in order, E_OK has to be returned. Else the disk medium change
+routine of the kernel has to be called and E_CHNG returned. For this
+one obtains the pointer to the medium change routine of the kernel
+with <a href="/subsystems/gemdos/directory-functions/dcntl/">Dcntl</a>.
+<br>&nbsp;
+</p></li>
+</ol>
+
+<br>The internal DOS_XFS passes on the call to the DFS function of
+the same name, i.e. all DFS drivers are tried in turn.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/the-make-up-of-an-xfs/">Make-up of an XFS</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/os-variants/magic/magic-s-xfs-concept/">MagiC's XFS-concept</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Bindings for v_read_default_settings",
+  "path": "gem/vdi/inquire/v_read_default_settings.ui",
+  "id": "Bindings_20for_20v_read_default_settings",
+  "subsystem": "VDI",
+  "description": "Bindings for v_read_default_settings",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 46
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/v_read_default_settings.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> int16_t <a href="/subsystems/vdi/inquire-functions/v-read-default-settings/">v_read_default_settings</a>( int16_t handle, <a href="/subsystems/aes/aes-structures/prn-settings/">PRN_SETTINGS</a>
+*settings );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/vdi/inquire-functions/v-read-default-settings/">v_read_default_settings</a>( int16_t handle,
+                                 <a href="/subsystems/aes/aes-structures/prn-settings/">PRN_SETTINGS</a> *settings )
+{
+  int16_t save_conf;
+
+  *(<a href="/subsystems/aes/aes-structures/prn-settings/">PRN_SETTINGS</a> **) &amp;<a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0] = settings;
+
+  <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 182;
+  <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 0;
+  <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = 2;
+  <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5] = 0;                 /* Subfunction 0 */
+  <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+  <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[2] = 0;
+  <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[4] = 0;
+
+  save_conf = <a href="/subsystems/vdi/inquire-functions/disable-nvdi-errors/">disable_nvdi_errors</a>();
+  <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a> ();
+  <a href="/subsystems/vdi/inquire-functions/enable-nvdi-errors/">enable_nvdi_errors</a>( save_conf );
+
+  if ( <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[4] &gt;= 1 )
+    return( <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a>[0] );
+
+  return( 0 );
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/aes/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>182   # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>0     # Entry in <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>0     # Entry in <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>2     # Entry in <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>1     # Entry in <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+10</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5]</td>
+  <td>0     # Sub-opcode</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0..1]</td>
+  <td>settings</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

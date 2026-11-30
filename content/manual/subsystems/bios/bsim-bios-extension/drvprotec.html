@@ -1,0 +1,77 @@
+<!--
+{
+  "title": "drvprotec",
+  "path": "bios/bsim/drvprotec.ui",
+  "id": "drvprotec",
+  "subsystem": "BIOS",
+  "description": "Write lock settings",
+  "prototype": "See 'Bindings for drvprotec'",
+  "operation": "Write lock settings",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/bios/bsim-bios-extension/drvprotec/bindings-for-drvprotec/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+»Drive protection« - Write lock settings
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+305 (0x0131)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+The BIOS routine drvprotec gets or sets the write-protected
+drive status. The <i>prtdrv</i> argument is a bit-vector for the
+protected drives (bit 0=A, bit 1=B...), or -1 to inquire the current
+status.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+The function returns a bit-vector for the protected drives.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+Drive-B-Simulator.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+<a href="/subsystems/bios/bsim-bios-extension/drvprotec/bindings-for-drvprotec/">Binding</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+<br>&nbsp;
+<pre>move.l    #prtdrv,-(sp) ; Offset 2
+move.w    #$131,-(sp)   ; Offset 0
+trap      #13           ; Call <a href="/subsystems/bios/">BIOS</a>
+addq.l    #6,sp         ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="gfa">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 bios/bsim/drvprotec.ui -->
+Fehler%=Bios(305,L:prtdrv%)
+<!-- END_TOS.HYP -->
+</template>

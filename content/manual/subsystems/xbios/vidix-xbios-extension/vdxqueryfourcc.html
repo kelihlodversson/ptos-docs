@@ -1,0 +1,87 @@
+<!--
+{
+  "title": "vdxQueryFourcc",
+  "path": "xbios/vidix/vdxqueryfourcc.ui",
+  "id": "vdxQueryFourcc",
+  "subsystem": "XBIOS",
+  "description": "Request fourcc.",
+  "prototype": "int32_t vdxQueryFourcc ( vidix_fourcc_t *to ) ;",
+  "operation": "Request fourcc.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/vidix-xbios-extension/vdxqueryfourcc/bindings-for-vdxqueryfourcc/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 405,
+      "args": [
+        {
+          "width": "L",
+          "operand": "to"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxqueryfourcc.ui -->
+»vdxQueryFourcc« - Request fourcc.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxqueryfourcc.ui -->
+405 (0x0195)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxqueryfourcc.ui -->
+Select requested fourcc, width and height. Driver should answer
+- can it configure video memory for a given fourcc or not.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxqueryfourcc.ui -->
+Driver should return 0 else <a href="/subsystems/gemdos/gemdos-error-messages/#ENOSYS">ENOSYS</a>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxqueryfourcc.ui -->
+CT60/CTPCI hardware acceleration board and FireBee.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxqueryfourcc.ui -->
+<a href="/subsystems/xbios/vidix-xbios-extension/">VIDIX XBIOS extension</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxqueryfourcc.ui -->
+<a href="/subsystems/xbios/vidix-xbios-extension/vdxqueryfourcc/bindings-for-vdxqueryfourcc/">Binding</a> &nbsp; <a href="/subsystems/xbios/vidix-xbios-extension/vdxconfigplayback/">vdxConfigPlayback</a> &nbsp; <a href="/subsystems/xbios/vidix-xbios-extension/vdxplaybackcopyframe/">vdxPlaybackCopyFrame</a> &nbsp;
+<a href="/subsystems/xbios/vidix-xbios-extension/vdxplaybackframeselect/">vdxPlaybackFrameSelect</a> &nbsp; <a href="/subsystems/xbios/vidix-xbios-extension/vdxquerydmastatus/">vdxQueryDMAStatus</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/vidix/vdxqueryfourcc.ui -->
+<br>&nbsp;
+<pre>pea       to           ; Offset 2
+move.w    #405,-(sp)   ; Offset 0
+trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

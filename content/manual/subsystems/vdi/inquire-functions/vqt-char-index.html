@@ -1,0 +1,143 @@
+<!--
+{
+  "title": "vqt_char_index",
+  "path": "gem/vdi/inquire/vqt_char_index.ui",
+  "id": "vqt_char_index",
+  "subsystem": "VDI",
+  "description": "Convert an index with reference to given mappings.",
+  "prototype": "uint16_t vqt_char_index ( int16_t handle, uint16_t scr_index,\nint16_t src_mode, int16_t dst_mode );",
+  "operation": "Convert an index with reference\nto given mappings.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_char_index.ui -->
+»Inquire character index« - Convert an index with reference
+to given mappings.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_char_index.ui -->
+190 (Opcode 0)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_char_index.ui -->
+The call vqt_char_index converts a passed character index from
+and to the desired mapping encoding.
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">handle</td>
+<td> Workstation identifier
+</td></tr>
+
+<tr><td class="historical-nowrap">src_index</td>
+<td> Index to be converted
+</td></tr>
+
+<tr><td class="historical-nowrap">src_mode</td>
+<td> <b>Type of source mapping:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> <i>scr_index</i> is a direct index
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> <i>scr_index</i> is an ASCII index
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> <i>scr_index</i> is a Unicode index
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">dst_mode</td>
+<td> <b>Type of destination mapping:</b>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">0 =</td>
+<td> is a direct index
+</td></tr>
+
+<tr><td class="historical-nowrap">1 =</td>
+<td> is an ASCII index
+</td></tr>
+
+<tr><td class="historical-nowrap">2 =</td>
+<td> is a Unicode index
+
+</td></tr>
+</tbody></table></div>
+
+
+</td></tr>
+</tbody></table></div>
+
+<br><b>Note:</b> If you want to convert an index from ASCII to
+ASCII, only the range from 32 to 255 is used. The control codes are not
+translated, e.g. a call like vqt_char_index( handle, 10, 1, 0 )
+returns 0xffff.
+<br>&nbsp;
+<br>For example, to determine if the font contains a character with
+Unicode 0x201e ("quotedblbase", DOUBLE LOW-9 QUOTATION
+MARK), you should use the following function:
+<br>&nbsp;
+<pre>int16_t is_char_available (int16_t handle, uint16_t unicode)
+{
+   uint16_t dindex;
+
+   /* Translate unicode into a direct index */
+   dindex = vqt_char_index (handle, unicode, 2, 0);
+
+   if (dindex == 0xffff)
+      return (FALSE);        /* Character is available */
+   else
+      return (TRUE);         /* Not available */
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_char_index.ui -->
+This function returns the converted index, or the value 0xffff
+if conversion was not possible.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_char_index.ui -->
+since <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> Version 4.00
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_char_index.ui -->
+<a href="/subsystems/vdi/inquire-functions/">Inquire functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/vqt_char_index.ui -->
+<a href="/subsystems/vdi/inquire-functions/bindings-for-vqt-char-index/">Binding</a> &nbsp; <a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-charmap/">vst_charmap</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

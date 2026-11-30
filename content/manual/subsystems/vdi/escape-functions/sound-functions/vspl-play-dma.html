@@ -1,0 +1,86 @@
+<!--
+{
+  "title": "vspl_play_dma",
+  "path": "gem/vdi/escape/sound/vspl_play_dma.ui",
+  "id": "vspl_play_dma",
+  "subsystem": "VDI",
+  "description": "Plays a sample through the DMA sound system",
+  "prototype": "void vspl_play_dma( int16_t handle, int16_t id );",
+  "operation": "Plays a sample through the DMA sound\nsystem",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/vdi/escape-functions/sound-functions/vspl-play-dma/bindings-for-vspl-play-dma/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play_dma.ui -->
+»Start DMA playback« - Plays a sample through the DMA sound
+system
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play_dma.ui -->
+5 (Escape 3003)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play_dma.ui -->
+The call vspl_play_dma starts the DMA playback of the sample
+identified by <i>id</i>.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play_dma.ui -->
+This function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play_dma.ui -->
+<a href="/subsystems/vdi/vdi-fundamentals/speedogdos/">SpeedoGDOS</a> with sound driver.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play_dma.ui -->
+<a href="/subsystems/vdi/escape-functions/sound-functions/">Sound functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play_dma.ui -->
+<a href="/subsystems/vdi/escape-functions/sound-functions/vspl-play-dma/bindings-for-vspl-play-dma/">Binding</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vqspl-position-dma/">vqspl_position_dma</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vqspl-status-dma/">vqspl_status_dma</a> &nbsp;
+<a href="/subsystems/vdi/escape-functions/sound-functions/vspl-load-sample/">vspl_load_sample</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vspl-pause-dma/">vspl_pause_dma</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vspl-stop-dma/">vspl_stop_dma</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vspl-unload-sample/">vspl_unload_sample</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vspl_play_dma.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/vdi/escape-functions/sound-functions/vspl-play-dma/">vspl_play_dma</a> (int16_t handle, int16_t id)
+{
+   <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0] = id;
+
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 5;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = 1;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5] = 3003;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>();
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

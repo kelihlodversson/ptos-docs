@@ -1,0 +1,98 @@
+<!--
+{
+  "title": "wind_apfind",
+  "path": "gem/aes/wind_/wind_apfind.ui",
+  "id": "wind_apfind",
+  "subsystem": "AES",
+  "description": "Find the owner's application ID of a window at the given coordinates.",
+  "prototype": "int16_t wind_apfind ( int16_t wi_fmx, int16_t wi_fmy );",
+  "operation": "Find the owner's application ID of a\nwindow at the given coordinates.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/window-library/wind-apfind/bindings-for-wind-apfind/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_apfind.ui -->
+»Find window owner« - Find the owner's application ID of a
+window at the given coordinates.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_apfind.ui -->
+119 (0x0077)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_apfind.ui -->
+The call wind_apfind obtains the application ID of the owner of
+a window that is found at a given position. The following apply:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>wi_fmx</i></td>
+  <td>X-coordinate</td>
+</tr>
+<tr>
+  <td><i>wi_fmy</i></td>
+  <td>Y-coordinate</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_apfind.ui -->
+The function returns the corresponding application ID. Here the
+value 0 represents the desktop, while -1 means that no window is
+present at the specified position.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_apfind.ui -->
+Available as of MultiGEM II.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_apfind.ui -->
+<a href="/subsystems/aes/window-library/">Window library</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_apfind.ui -->
+<a href="/subsystems/aes/window-library/wind-apfind/bindings-for-wind-apfind/">Binding</a> &nbsp; <a href="/subsystems/aes/window-library/wind-find/">wind_find</a> &nbsp; <a href="/subsystems/aes/window-library/wind-get/">wind_get</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/wind_/wind_apfind.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/window-library/wind-apfind/">wind_apfind</a> (int16_t wi_fmx, int16_t wi_fmy)
+{
+   int_in[0]  = wi_fmx;
+   int_in[1]  = wi_fmy;
+
+   return ( <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a>(119) );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

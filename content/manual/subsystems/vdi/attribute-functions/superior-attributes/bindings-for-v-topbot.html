@@ -1,0 +1,133 @@
+<!--
+{
+  "title": "Bindings for v_topbot",
+  "path": "gem/vdi/attribut/text/v_topbot.ui",
+  "id": "Bindings_20for_20v_topbot",
+  "subsystem": "VDI",
+  "description": "Bindings for v_topbot",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 47
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/attribut/text/v_topbot.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">C:</td>
+<td> void <a href="/subsystems/vdi/attribute-functions/superior-attributes/v-topbot/">v_topbot</a> ( int16_t handle, int16_t height, int16_t
+*char_width, int16_t *char_height, int16_t *cell_width, int16_t
+*cell_height );
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Binding:</td>
+<td>
+<br>&nbsp;
+<pre>void <a href="/subsystems/vdi/attribute-functions/superior-attributes/v-topbot/">v_topbot</a> (int16_t handle, int16_t height,
+               int16_t *char_width, int16_t *char_height,
+               int16_t *cell_width, int16_t *cell_height)
+{
+   <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[0] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[1] = height;
+
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 5;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 1;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5] = 18501;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a> ();
+
+   *char_width  = <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>[0];
+   *char_height = <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>[1];
+   *cell_width  = <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>[2];
+   *cell_height = <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>[3];
+}
+</pre>
+</td></tr>
+
+<tr><td class="historical-nowrap"><a href="/subsystems/aes/">GEM</a>-Arrays:</td>
+<td>
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Address</td>
+  <td>Element</td>
+  <td>Contents</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0]</td>
+  <td>5     # Function Opcode</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1]</td>
+  <td>1     # entry in <a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[2]</td>
+  <td>4     # entry in <a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+6</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3]</td>
+  <td>0     # entry in <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+8</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[4]</td>
+  <td>0     # entry in <a href="/subsystems/vdi/vdi-bindings/#intout">intout</a></td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+10</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5]</td>
+  <td>18501</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>+12</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6]</td>
+  <td>handle</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[0]</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>[1]</td>
+  <td>height</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a></td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>[0]</td>
+  <td>char_width</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>+2</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>[1]</td>
+  <td>char_height</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>+4</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>[2]</td>
+  <td>cell_width</td>
+</tr>
+<tr>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>+6</td>
+  <td><a href="/subsystems/vdi/vdi-bindings/#ptsout">ptsout</a>[3]</td>
+  <td>cell_height</td>
+</tr>
+</tbody></table></div>
+</div>
+
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,92 @@
+<!--
+{
+  "title": "XHReserve",
+  "path": "anhang/anhang/xhdi/xhdi_en.ui",
+  "id": "XHReserve",
+  "subsystem": "tos.hyp",
+  "description": "Reserve a device, or release it again.",
+  "prototype": "LONG XHReserve ( UWORD major, UWORD minor, UWORD do_reserve,\nUWORD key );",
+  "operation": "Reserve a device, or release it again.",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+»XHReserve« - Reserve a device, or release it again.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+2
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+XHReserve reserves or releases a device. <a href="/subsystems/xhdi/xhdi-functions/xhlock/">XHLock</a>, <a href="/subsystems/xhdi/xhdi-functions/xhstop/">XHStop</a> and
+<a href="/subsystems/xhdi/xhdi-functions/xheject/">XHEject</a> only work for reserved devices if the correct <i>key</i>
+parameter is passed.
+<br>&nbsp;
+<br><b>Example:</b> Take a virtual memory manager which has locked
+a removable hard disk with the swap partition. You don't want the user
+to be able to unlock this device with a CPX module!
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Parameter</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">do_reserve</td>
+<td>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">(1)</td>
+<td> Reserve
+</td></tr>
+
+<tr><td class="historical-nowrap">(0)</td>
+<td> Release
+
+</td></tr>
+</tbody></table></div>
+
+</td></tr>
+
+<tr><td class="historical-nowrap">key</td>
+<td> Only used for release
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+On success, a 16-bit key different from 0 is returned. This key
+must be specified for all further accesses to the device, as well as
+for releasing it again.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/subsystems/xhdi/xhdi-functions/">XHDI functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 anhang/anhang/xhdi/xhdi_en.ui -->
+<a href="/subsystems/xhdi/arbitration/">Arbitration</a> &nbsp; <a href="/subsystems/bios/the-system-variables/#UDO__drvbits">_drvbits</a> &nbsp; <a href="/subsystems/xhdi/recommended-partition-types/">Partition types</a> &nbsp; <a href="/subsystems/bios/the-system-variables/">System variables</a> &nbsp; <a href="/subsystems/xhdi/xhdi-cookie/">XHDI cookie</a> &nbsp; <a href="/subsystems/xhdi/#XHDI">XHDI</a>
+terminology
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,57 @@
+<!--
+{
+  "title": "controlSwitch",
+  "path": "magic/MagiC_Mac/magicmac_en.ui",
+  "id": "controlSwitch",
+  "subsystem": "tos.hyp",
+  "description": "controlSwitch",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/MagiC_Mac/magicmac_en.ui -->
+<p>Here Atari routines can hook themselves in with the XBRA
+procedure. They are then called in Atari-mode (supervisor-mode) when
+one of the specified events occurs. This is required, for instance,
+when an Atari program wants to make use of certain Macintosh routines.
+For example, a program using the sound routines of the Mac can be told
+in this way when MagiC Mac has been terminated to close the sound
+channels and to release the occupied memory.
+</p>
+<p>The following values are passed in d0.W and on the stack (and
+must also remain there):
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Value</td>
+<td> Description
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> <b>Hide</b>
+<br>Mouse and keyboard control for MagiC are suspended, because a Mac
+dialog is opened, for instance; in that case there should be no output
+to the screen either (e.g. for interrupt routines) as otherwise these
+could overwrite the Macintosh dialog
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> <b>Show</b>
+<br>The opposite of Hide
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Note:</b> The routine has to be called in Atari
+supervisor-mode, the USP is undefined.
+</p>
+<p>See also: <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-mgmc/">The MagiC Mac cookie</a> &nbsp; <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/">Cookie and XBRA list</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

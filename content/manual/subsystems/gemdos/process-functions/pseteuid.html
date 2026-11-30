@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "Pseteuid",
+  "path": "gemdos/prozess/pseteuid.ui",
+  "id": "Pseteuid",
+  "subsystem": "GEMDOS",
+  "description": "Sets the effective user ID for the calling process.",
+  "prototype": "int32_t Pseteuid ( int16_t euid );",
+  "operation": "Sets the effective user ID for the calling\nprocess.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/process-functions/pseteuid/bindings-for-pseteuid/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 323,
+      "args": [
+        {
+          "width": "W",
+          "operand": "euid"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pseteuid.ui -->
+»Pseteuid« - Sets the effective user ID for the calling
+process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pseteuid.ui -->
+323 (0x0143)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pseteuid.ui -->
+<i>euid</i> specifies the new effective user ID for the
+calling process.
+<br>&nbsp;
+<br>Prior to MiNT version 1.12 this call contained a bug affecting
+its functionality. Setting effective user ID needs root privileges.
+<br>&nbsp;
+<br>This call is often used by daemon processes to downgrade their
+privileges to user level.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pseteuid.ui -->
+Returns new <i>euid</i> on success or a negative GEMDOS error
+code otherwise.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pseteuid.ui -->
+As of MiNT 1.11.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pseteuid.ui -->
+<a href="/subsystems/gemdos/process-functions/">Process functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pseteuid.ui -->
+<a href="/subsystems/gemdos/process-functions/pseteuid/bindings-for-pseteuid/">Binding</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psetegid/">Psetegid</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psetuid/">Psetuid</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psetreuid/">Psetreuid</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pseteuid.ui -->
+<br>&nbsp;
+<pre>move.w    euid,-(sp)   ; Offset 2
+move.w    #323,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #4,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

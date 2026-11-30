@@ -1,0 +1,34 @@
+<!--
+{
+  "title": "Installation of a DFS",
+  "path": "magic/DFS/dfs_en.ui",
+  "id": "Installation_20of_20a_20DFS",
+  "subsystem": "tos.hyp",
+  "description": "Installation of a DFS",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/DFS/dfs_en.ui -->
+<p>A <a href="/os-variants/magic/magic-s-dfs-concept/">DFS</a> is simply a program that installs the driver and then
+terminates itself as resident. The installation takes place with:
+<br>dosfunctions = <b><a href="/subsystems/gemdos/directory-functions/dcntl/">Dcntl</a>(<a href="/subsystems/gemdos/directory-functions/dcntl/#DFS_INSTDFS">DFS_INSTDFS</a>, "U:\\",
+&amp;myxfs)</b>;
+<br>the path "U:\\" is important, because the Dcntl call is
+performed not by the MagiC kernel, but by the DOS-XFS. The return
+value will be a pointer to important <a href="/os-variants/magic/magic-s-xfs-concept/">XFS</a> functions, or an
+error-code.
+</p>
+<p>The DOS_XFS functions can also be inquired for independent of
+the installation of a DFS by using:
+<br>dosfunctions = <b><a href="/subsystems/gemdos/directory-functions/dcntl/">Dcntl</a>(<a href="/subsystems/gemdos/directory-functions/dcntl/#DFS_GETINFO">DFS_GETINFO</a>, "U:\\", NULL)</b>;
+<br>with kernel = <b><a href="/subsystems/gemdos/directory-functions/dcntl/">Dcntl</a> (<a href="/subsystems/gemdos/directory-functions/dcntl/#KER_GETINFO">KER_GETINFO</a>, NULL, NULL)</b> one obtains
+the kernel functions.
+</p>
+<p>The deinstallation of a DFS is <i>not</i> provided for.
+</p>
+<!-- END_TOS.HYP -->
+</template>

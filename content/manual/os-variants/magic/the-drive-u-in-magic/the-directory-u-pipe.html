@@ -1,0 +1,65 @@
+<!--
+{
+  "title": "The directory U:\\PIPE",
+  "path": "magic/magic_en.u",
+  "id": "The_20directory_20U:_5CPIPE",
+  "subsystem": "tos.hyp",
+  "description": "The directory U:\\PIPE",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 magic/magic_en.u -->
+<a id="Pipes"></a>
+<p>In this directory pipes are stored; these are temporary files
+that are used particularly for data exchange between processes.
+</p>
+<p>One differentiates between <i>unidirectional</i> and
+<i>bidirectional</i> pipes: the former allow data to flow only in one
+direction, the latter can transmit in both directions, though not
+simultaneously. Bidirectional pipes are used in the Drag&amp;Drop
+protocol, for instance. Pipes return when reading via Fread basically
+EOF (<b>E</b>nd <b>O</b>f <b>F</b>ile) if they are empty or if no
+write process is present. Similarly, during writing with <a href="/subsystems/gemdos/file-functions/fwrite/">Fwrite</a> the
+value EOF is returned if no read process is present.
+</p>
+<p>The access for this is purely asynchronous, i.e. aplications
+wait for the read or write, and awake another application again if
+necessary. Pipes are deleted automatically when the last program using
+them has closed the file that represents them.
+</p>
+<p><b>Note:</b> MagiC supports a maximum of 32 pipes
+simultaneously. An <a href="/subsystems/gemdos/file-functions/fseek/">Fseek</a> on pipes leads basically to the return value
+of 0L, i.e. the file pointer cannot be influenced. In directories,
+pipes appear with a length of 2 or 4k and the date of their creation.
+If an ID &gt; 31 is returned on opening of a pipe, the system function
+<a href="/subsystems/gemdos/file-functions/fselect/">Fselect</a> cannot be used.
+</p>
+<p><b>In addition, as of MagiC 3 the following is to be
+heeded:</b>
+</p>
+<ul>
+<li><p> Pipes with mode 4 (pseudo-TTYs) are not supported. MagiC knows
+only uni- and bidirectional pipes and for mode 4 creates a
+bidirectional pipe. The main reason for pipes at present is the
+Drag&amp;Drop protocol.
+<br>&nbsp;
+</p></li>
+<li><p> Pipes return for <a href="/subsystems/gemdos/file-functions/finstat/">Finstat</a>/<a href="/subsystems/gemdos/file-functions/foutstat/">Foutstat</a> the number of bytes present
+or still free in the block
+<br>&nbsp;
+</p></li>
+<li><p> If a pipe is closed, then all waiting programs are awakened, to
+prevent any possible <i>deadlocks</i>
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>See also:
+<br><a href="/subsystems/gemdos/file-functions/fcreate/">Fcreate</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fread/">Fread</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fwrite/">Fwrite</a> &nbsp; <a href="/reference/fclose/">Fclose</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fpipe/">Fpipe</a> &nbsp; <a href="/subsystems/gemdos/pipes-test-for/">Test for pipes</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,85 @@
+<!--
+{
+  "title": "vsspl_monitor_off",
+  "path": "gem/vdi/escape/sound/vsspl_monitor_off.ui",
+  "id": "vsspl_monitor_off",
+  "subsystem": "VDI",
+  "description": "Disables monitoring",
+  "prototype": "void vsspl_monitor_off( int16_t handle );",
+  "operation": "Disables monitoring",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/vdi/escape-functions/sound-functions/vsspl-monitor-off/bindings-for-vsspl-monitor-off/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vsspl_monitor_off.ui -->
+»Monitor off« - Disables monitoring
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vsspl_monitor_off.ui -->
+5 (Escape 3031)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vsspl_monitor_off.ui -->
+The call vsspl_monitor_off disables the monitoring of the sound
+system.
+<br>&nbsp;
+<br><b>Note:</b> What the monitoring actually does is currently
+unknown.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vsspl_monitor_off.ui -->
+This function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vsspl_monitor_off.ui -->
+<a href="/subsystems/vdi/vdi-fundamentals/speedogdos/">SpeedoGDOS</a> with sound driver.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vsspl_monitor_off.ui -->
+<a href="/subsystems/vdi/escape-functions/sound-functions/">Sound functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vsspl_monitor_off.ui -->
+<a href="/subsystems/vdi/escape-functions/sound-functions/vsspl-monitor-off/bindings-for-vsspl-monitor-off/">Binding</a> &nbsp; <a href="/subsystems/vdi/escape-functions/sound-functions/vsspl-monitor-on/">vsspl_monitor_on</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/sound/vsspl_monitor_off.ui -->
+<br>&nbsp;
+<pre>void <a href="/subsystems/vdi/escape-functions/sound-functions/vsspl-monitor-off/">vsspl_monitor_off</a> (int16_t handle)
+{
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 5;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = 0;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5] = 3031;
+   <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = handle;
+
+   <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>();
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

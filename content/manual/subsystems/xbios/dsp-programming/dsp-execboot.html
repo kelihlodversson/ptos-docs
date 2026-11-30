@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "Dsp_ExecBoot",
+  "path": "xbios/dsp56001/execboot.ui",
+  "id": "Dsp_ExecBoot",
+  "subsystem": "XBIOS",
+  "description": "Load bootstrap program into the DSP.",
+  "prototype": "void Dsp_ExecBoot( int8_t *codeptr, int32_t codesize, int16_t\nability );",
+  "operation": "Load bootstrap program into the DSP.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/xbios/dsp-programming/dsp-execboot/bindings-for-dsp-execboot/",
+    "raw": {
+      "routine": "XBIOS",
+      "opcode": 110,
+      "args": [
+        {
+          "width": "L",
+          "operand": "codeptr"
+        },
+        {
+          "width": "L",
+          "operand": "codesize"
+        },
+        {
+          "width": "W",
+          "operand": "ability"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+»Dsp_ExecBoot« - Load bootstrap program into the DSP.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+110
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+The function Dsp_ExecBoot loads a bootstrap program into 512
+words of the internal DSP memory. Before loading, the DSP is
+completely reset. The DSP program must be present in a binary format.
+The parameter <i>codeptr</i> points to the start of the program data.
+The length of the program is specified by the parameter
+<i>codesize</i> (in DSP-words). <i>ability</i> identifies the
+program.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+The function does not return a result.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+The function is available only on computers with the DSP-56001
+signal processor.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+<a href="/subsystems/xbios/dsp-programming/">DSP programming</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+<a href="/subsystems/xbios/dsp-programming/dsp-execboot/bindings-for-dsp-execboot/">Binding</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-lock/">Dsp_Lock</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-unlock/">Dsp_Unlock</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-available/">Dsp_Available</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-reserve/">Dsp_Reserve</a> &nbsp;
+<a href="/subsystems/xbios/dsp-programming/dsp-loadprog/">Dsp_LoadProg</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-execprog/">Dsp_ExecProg</a> &nbsp; <a href="/subsystems/xbios/dsp-programming/dsp-lodtobinary/">Dsp_LodToBinary</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 xbios/dsp56001/execboot.ui -->
+<br>&nbsp;
+<pre>move.w    ability,-(sp)  ; Offset 10
+move.l    codesize,-(sp) ; Offset  6
+pea       codeptr        ; Offset  2
+move.w    #110,-(sp)     ; Offset  0
+trap      #14            ; Call <a href="/subsystems/xbios/">XBIOS</a>
+lea       $C(sp),sp      ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

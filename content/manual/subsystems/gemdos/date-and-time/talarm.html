@@ -1,0 +1,101 @@
+<!--
+{
+  "title": "Talarm",
+  "path": "gemdos/datetime/talarm.ui",
+  "id": "Talarm",
+  "subsystem": "GEMDOS",
+  "description": "Reads/sets a process alarm for the current process.",
+  "prototype": "int32_t Talarm ( int32_t time );",
+  "operation": "Reads/sets a process alarm for the current\nprocess.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/date-and-time/talarm/bindings-for-talarm/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 288,
+      "args": [
+        {
+          "width": "L",
+          "operand": "time"
+        }
+      ]
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/talarm.ui -->
+»Talarm« - Reads/sets a process alarm for the current
+process.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/talarm.ui -->
+288 (0x0120)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/talarm.ui -->
+The function Talarm sends a <a href="/subsystems/gemdos/signals/#SIGALRM">SIGALRM</a> signal to the calling
+process after <i>time</i> seconds.
+<br>&nbsp;
+<br>If no signal-handler was installed for this signal with <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a>,
+then the process will be terminated immediately (i.e. on receiving the
+signal).
+<br>&nbsp;
+<br>By setting the value of <i>time</i> = 0, an earlier set alarm
+can be cancelled. If <i>time</i> is negative, then the function has
+no effect and only the return value is delivered.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/talarm.ui -->
+The function returns the time (in seconds) remaining before the
+SIGALRM signal is triggered (if an alarm has been activated), or
+otherwise the value 0 if no alarm was scheduled before this call.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/talarm.ui -->
+As of the first in MultiTOS integrated MiNT version 1.04.
+<br>&nbsp;
+<br>The call was introduced in the MiNT version 0.8pl8, but prior to
+the version 1.12 the code contained a bug that affected its
+functionality.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/talarm.ui -->
+<a href="/subsystems/gemdos/date-and-time/">Date and Time</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/talarm.ui -->
+<a href="/subsystems/gemdos/date-and-time/talarm/bindings-for-talarm/">Binding</a> &nbsp; <a href="/subsystems/gemdos/date-and-time/tmalarm/">Tmalarm</a> &nbsp; <a href="/subsystems/gemdos/process-functions/pause/">Pause</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a> &nbsp; Signale
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/datetime/talarm.ui -->
+<br>&nbsp;
+<pre>move.l    time,-(sp)   ; Offset 2
+move.w    #288,-(sp)   ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #6,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

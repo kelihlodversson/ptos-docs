@@ -1,0 +1,66 @@
+<!--
+{
+  "title": "v_xbit_image",
+  "path": "gem/vdi/escape/graphic/v_xbit_image.ui",
+  "id": "v_xbit_image",
+  "subsystem": "VDI",
+  "description": "v_xbit_image",
+  "prototype": "void v_xbit_image(int16_t handle, const char *filename, int16_t\naspect, int16_t x_scale, int16_t y_scale, int16_t h_align, int16_t\nv_align, int16_t rotation, int16_t foreground, int16_t background,\nint16_t xy[])",
+  "operation": "",
+  "function": true
+}
+-->
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/v_xbit_image.ui -->
+5 (Escape 101)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/v_xbit_image.ui -->
+The call v_xbit_image draws an image from a disk file onto the
+current device - with rotation and colouring.
+<br>&nbsp;
+<br>Passed #<a href="/subsystems/vdi/vdi-bindings/#ptsin">ptsin</a>=2, #<a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>=8 + length of filename.
+<br>&nbsp;
+<br>INTIN holds:
+<br>&nbsp;
+<ul>
+<li> 0 to ignore aspect ratio, 1 to preserve it
+</li>
+<li> X axis scaling: 0 = fractional, 1 = integer
+</li>
+<li> Y axis scaling: 0 = fractional, 1 = integer
+</li>
+<li> Horizontal alignment: 0=left 1=centre 2=right
+</li>
+<li> Vertical alignment: 0=top 1=centre 2=bottom
+</li>
+<li> <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/#Rotation">Rotation</a> angle, 0 - 3600 in 1/10th degrees
+</li>
+<li> Foreground colour if drawing a monochrome image on a colour
+device
+</li>
+<li> Background colour
+</li>
+<li> Filename, one character per word
+</li>
+</ul>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/v_xbit_image.ui -->
+GEM/3 and later
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/escape/graphic/v_xbit_image.ui -->
+<a href="/subsystems/vdi/escape-functions/special-graphic-functions/">Special graphic functions</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,28 @@
+<!--
+{
+  "title": "enable_nvdi_errors",
+  "path": "gem/vdi/inquire/disable_nvdi.ui",
+  "id": "enable_nvdi_errors",
+  "subsystem": "VDI",
+  "description": "enable_nvdi_errors",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 50
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/inquire/disable_nvdi.ui -->
+<pre>void enable_nvdi_errors ( int16_t save_conf )
+{
+  <a href="/subsystems/bios/cookie-jar/cookie-and-xbra-list/cookie-nvdi/#NVDI_STRUC">NVDI_STRUC</a> *p;
+
+  if ( get_cookie( '<a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a>', p ) )
+    p-&gt;nvdi_config = save_conf;
+
+  return;
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

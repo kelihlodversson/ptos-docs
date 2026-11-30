@@ -1,0 +1,50 @@
+<!--
+{
+  "title": "APFLG",
+  "path": "gem/aes/structures/APPFLG.ui",
+  "id": "APFLG",
+  "subsystem": "AES",
+  "description": "APFLG",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/structures/APPFLG.ui -->
+<p>Application bit flags
+</p>
+<pre>typedef <a href="/conventions/protocols/xfsl-interface/xfsl-tips-and-notes/xfsl-technical-programming-notes/data-types/#union">union</a>
+{
+   struct
+   {
+     unsigned multitask    :1;  /* 1: Multitasking                       */
+     unsigned special_types:1;  /* 1: Use extended object types          */
+     unsigned round_buttons:1;  /* 1: Use rounded <a href="/subsystems/aes/aes-fundamentals/the-object-structure/aes-object-flags/#EXIT">EXIT</a> buttons           */
+     unsigned kbd_equivs   :1;  /* 1: Use auto keyboard equivs           */
+     unsigned undo_equivs  :1;  /* 1: Undraw when <a href="/subsystems/aes/form-library/form-do/">form_do</a> exits          */
+     unsigned off_left     :1;  /* 1: Allow windows off left edge        */
+     unsigned exit_redraw  :1;  /* 1: Redraw everything at quit          */
+     unsigned AES40_msgs   :1;  /* 1: New messages for <a href="/subsystems/aes/">AES</a> 4.0 OK        */
+     unsigned limit_handles:1;  /* 1: Limit window handles to 1-7        */
+     unsigned limit_memory :1;  /* 1: Limit <a href="/subsystems/gemdos/memory-management/malloc/">Malloc</a>'s                     */
+     unsigned keep_deskmenu:1;  /* 1: Keep desktop/menu bar              */
+     unsigned clear_memory :1;  /* 1: Clear <a href="/subsystems/gemdos/memory-management/malloc/">Malloc</a>'d memory              */
+     unsigned maximize_wind:1;  /* 1: Omit unnecessary gadgets           */
+     unsigned optim_redraws:1;  /* 1: Optimize window redraws (rel 004)  */
+     unsigned unused       :2;  /* Reserved for future use               */
+     unsigned mem_limit    :16; /* Kb to limit memory allocation         */
+   } s;
+   unit32_t l;                  /* longword to access all bits           */
+} APFLG;
+</pre>
+<p>The <i>multitask</i> and <i>limit_handles</i> flags must not
+be changed for a process which is already in memory.
+</p>
+<p><i>optim_redraws</i> is present since release 004.
+</p>
+<p>See also: <a href="/subsystems/aes/application-library/x-appl-flags/">x_appl_flags</a> &nbsp; <a href="/subsystems/aes/aes-structures/appflags/">APPFLAGS</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

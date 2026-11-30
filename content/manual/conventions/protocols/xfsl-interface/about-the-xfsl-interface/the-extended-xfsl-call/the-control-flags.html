@@ -1,0 +1,158 @@
+<!--
+{
+  "title": "The control-flags",
+  "path": "protokol/xfsl.u",
+  "id": "The_20control-flags",
+  "subsystem": "tos.hyp",
+  "description": "The control-flags",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 3
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>With the control-flags one can influence the benaviour of the
+font- selector.
+</p>
+<blockquote>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Name</td>
+  <td>Value</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>CC_WINDOW</td>
+  <td>0x0001</td>
+  <td>Font-selector as a window</td>
+</tr>
+<tr>
+  <td>CC_APPMODAL</td>
+  <td>0x0002</td>
+  <td>Font-selector is application-modal</td>
+</tr>
+<tr>
+  <td>CC_FIX31</td>
+  <td>0x0004</td>
+  <td>All size specifications in 1/65536 point</td>
+</tr>
+<tr>
+  <td>CC_FAKESTYLE</td>
+  <td>0x0008</td>
+  <td>Simulate styles (only bitmap fonts)</td>
+</tr>
+<tr>
+  <td>CC_<a href="/subsystems/aes/window-library/wind-create/#CLOSER">CLOSER</a></td>
+  <td>0x0010</td>
+  <td>Window with Closer, no OK button</td>
+</tr>
+<tr>
+  <td>CC_NOSIZE</td>
+  <td>0x0100</td>
+  <td>Do not alter size</td>
+</tr>
+<tr>
+  <td>CC_NOCOLOR</td>
+  <td>0x0200</td>
+  <td>Do not alter colour</td>
+</tr>
+<tr>
+  <td>CC_NOATTR</td>
+  <td>0x0400</td>
+  <td>Do not alter attributes</td>
+</tr>
+<tr>
+  <td>CC_NOWIDTH</td>
+  <td>0x0800</td>
+  <td>Do not alter width</td>
+</tr>
+<tr>
+  <td>CC_NOKERN</td>
+  <td>0x1000</td>
+  <td>Do not alter kerning</td>
+</tr>
+<tr>
+  <td>CC_NOSKEW</td>
+  <td>0x2000</td>
+  <td>Do not alter skewing</td>
+</tr>
+<tr>
+  <td>CC_NOALIGN</td>
+  <td>0x4000</td>
+  <td>Do not alter alignment</td>
+</tr>
+<tr>
+  <td>CC_NOROTATION</td>
+  <td>0x8000</td>
+  <td>Do not alter text rotation</td>
+</tr>
+<tr>
+  <td>CC_DFLTSIZE</td>
+  <td>0x10000</td>
+  <td>'Default' font size</td>
+</tr>
+<tr>
+  <td>CC_INVSTYLE</td>
+  <td>0x20000</td>
+  <td>'Inverse' attribute</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</blockquote>
+<p>The function of the individual flags should be clear already
+from the names and short descriptions. Here still a few notes:
+</p>
+<ul>
+<li><p> <code>CC_APPMODAL</code>
+<br>'application-modal' means that the program is put in a mode in
+which only the font-selector can be processed. Essentially this means
+that the font-selector intercepts all <a href="/subsystems/aes/event-library/messages/#WM_TOPPED">WM_TOPPED</a> messages for other
+windows of the calling program and does <i>not</i> pass them on, but
+makes itself the topped window instead. This is meant to tell the user
+that he should first deal with the font-selector before he can
+initiate another action in the program.
+<br>&nbsp;
+<br>The caller in this mode should of course forego topping its own
+windows with <a href="/subsystems/aes/window-library/wind-set/">wind_set</a>(<a href="/subsystems/aes/window-library/overview-of-the-wind-get-set-subfunctions/#WF_TOP">WF_TOP</a>).
+<br>&nbsp;
+</p></li>
+<li><p> <code>CC_FAKESTYLE</code>
+<br>This is a specialty that only Calvino offers at present: For those
+bitmap fonts for which no light, italic or bold variants are present,
+the missing cuts are each simulated with the VDI function
+<a href="/subsystems/vdi/attribute-functions/superior-attributes/vst-effects/">vst_effects</a>.
+<br>&nbsp;
+</p></li>
+<li><p> <code>CC_<a href="/subsystems/aes/window-library/wind-create/#CLOSER">CLOSER</a></code>
+<br>If this flag and CC_WINDOW are set, then the font-selector is
+provided with a Closer, while the 'OK' and the 'Cancel' buttons are
+hidden. This is intenderd for cases where the font-selector is to be
+used as a pure Drag&amp;Drop selector.
+<br>&nbsp;
+</p></li>
+<li><p> <code>CC_NO...</code>
+<br>With these flags one can determine which settings are not to be
+altered. For instance, a program may want to prevent the size of a
+font being changed, while a change of the font itself is to be
+allowed. In that case the caller only has to set the CC_NOSIZE flag.
+<br>&nbsp;
+<br>But please note that despite a set CC_NO... flag you always have
+to pass a valid value. The meaning of these flags therefore is that
+the preset values may not be changed, and not that these values are
+not of interest.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p><b>Please note:</b> Not all font-selectors support all of the
+control-flags! If a font-selector does not support a flag, then it will
+simply ignore it. On a successful(!) <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/xfsl-init/">xfsl_init</a> call, the font-selector
+will clear those flags in the <i>control</i> element of the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a>
+structure that it does not understand.
+</p>
+<!-- END_TOS.HYP -->
+</template>

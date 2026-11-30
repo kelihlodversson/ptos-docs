@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "OLGA_SERVERTERMINATED",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA_SERVERTERMINATED",
+  "subsystem": "tos.hyp",
+  "description": "Server terminated.",
+  "prototype": "",
+  "operation": "Server terminated.",
+  "function": false,
+  "relatedOrder": 15
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Name:</td>
+<td> »OLGA_SERVERTERMINATED« - Server terminated.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Number:</td>
+<td> 0x123e
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Description:</td>
+<td> If a <a href="/conventions/protocols/olga-protocol/olga-server/">Server</a> terminates, all clients this Server called via
+<a href="/conventions/protocols/olga-protocol/olga-start/">OLGA_START</a> are sent the following message:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td>Word 0</td>
+  <td>Message number (0x123e)</td>
+</tr>
+<tr>
+  <td>Word 1</td>
+  <td>AES ID of Manager program (manID)</td>
+</tr>
+<tr>
+  <td>Word 2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Word 3</td>
+  <td>AES ID of terminated Server</td>
+</tr>
+<tr>
+  <td>Word 4+5</td>
+  <td>Extension, or (0,<a href="/conventions/protocols/xacc/">XAcc</a> type), or NULL</td>
+</tr>
+<tr>
+  <td>Word 6</td>
+  <td>Reserved</td>
+</tr>
+<tr>
+  <td>Word 7</td>
+  <td>0</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<br>Depending on which mode the Server was running in parallel,
+WORDs 4+5 will contain different values. If started with <a href="/conventions/protocols/olga-protocol/olga-start/ols-extension/">OLS_EXTENSION</a>
+they will contain the extension, if started with <a href="/conventions/protocols/olga-protocol/olga-start/ols-type/">OLS_TYPE</a> WORD 4=0 and
+WORD 5 contains the <a href="/conventions/protocols/xacc/">XAcc</a> program type. If started with <a href="/conventions/protocols/olga-protocol/olga-start/ols-name/">OLS_NAME</a> both
+fields are nulled.
+<br>&nbsp;
+<br><b>Note:</b> This function was added as of Rel. 1.2
+(1996-11-20).
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">Group:</td>
+<td> <a href="/conventions/protocols/olga-protocol/olga-client/">OLGA-Client</a>
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">See also:</td>
+<td> <a href="/conventions/protocols/olga-protocol/olga-closedoc/">OLGA_CLOSEDOC</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-getinfo/">OLGA_GETINFO</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-link/">OLGA_LINK</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-linkbroken/">OLGA_LINKBROKEN</a> &nbsp;
+<a href="/conventions/protocols/olga-protocol/olga-linkrenamed/">OLGA_LINKRENAMED</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-opendoc/">OLGA_OPENDOC</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-renamelink/">OLGA_RENAMELINK</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-start/">OLGA_START</a> &nbsp;
+<a href="/conventions/protocols/olga-protocol/olga-updated/">OLGA_UPDATED</a>
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>

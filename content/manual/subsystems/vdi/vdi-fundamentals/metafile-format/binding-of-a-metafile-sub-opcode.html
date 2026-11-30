@@ -1,0 +1,45 @@
+<!--
+{
+  "title": "Binding of a metafile sub-opcode",
+  "path": "gem/vdi/metafile.u",
+  "id": "Binding_20of_20a_20metafile_20sub-opcode",
+  "subsystem": "VDI",
+  "description": "Binding of a metafile sub-opcode",
+  "prototype": "",
+  "operation": "",
+  "function": false,
+  "relatedOrder": 1
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/metafile.u -->
+<pre>/* The following code fragment permits the storing in a metafile the
+   name and the version number of the application that has created a
+   metafile... */
+
+GLOBAL void <a href="/subsystems/vdi/vdi-fundamentals/metafile-format/metafile-sub-opcodes/#vm_ver_app">vm_ver_app</a>( int16_t <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>_handle, int16_t version,
+       uint8_t *app_name)
+{
+    int16_t i;
+
+    <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[0] = 5;
+    <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[1] = 0;
+    <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[3] = 2 + strlen (app_name);
+    <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[5] = 99;                      /* <a href="/subsystems/vdi/escape-functions/metafile-functions/v-write-meta/">v_write_meta</a> */
+    <a href="/subsystems/vdi/vdi-bindings/#contrl">contrl</a>[6] = <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>_handle;
+
+    <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[0] = <a href="/subsystems/vdi/vdi-fundamentals/metafile-format/metafile-sub-opcodes/#VM_VER_APP">VM_VER_APP</a>;
+    <a href="/subsystems/vdi/vdi-bindings/#intin">intin</a>[1] = version;
+
+    i = 2;
+    while ((<a href="/subsystems/vdi/vdi-bindings/#intin">intin</a> [i++] = (int16_t) (uint8_t)*app_name++) != 0)
+                ;
+
+    <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a> ();
+} /* <a href="/subsystems/vdi/vdi-fundamentals/metafile-format/metafile-sub-opcodes/#vm_ver_app">vm_ver_app</a> */
+</pre>
+<p>See also: <a href="/subsystems/vdi/vdi-bindings/">VDI bindings</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/metafile-format/">Metafile format</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

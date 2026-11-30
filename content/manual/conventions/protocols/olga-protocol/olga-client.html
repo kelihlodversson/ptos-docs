@@ -1,0 +1,81 @@
+<!--
+{
+  "title": "OLGA-Client",
+  "path": "protokol/olga/olga_en.ui",
+  "id": "OLGA-Client",
+  "subsystem": "tos.hyp",
+  "description": "OLGA-Client",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/olga/olga_en.ui -->
+<p>An OLGA-Client is an application capable of editing objects used
+in other applications. Note that applications can be both Client and
+Server simultaneously; this doesn't cause problems and is highly
+desireable in most cases.
+</p>
+<p>The following messages can be sent to or received from an
+OLGA-Client:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">• <a href="/conventions/protocols/olga-protocol/olga-closedoc/">OLGA_CLOSEDOC</a></td>
+<td> Indicates closing of a document
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/conventions/protocols/olga-protocol/olga-getinfo/">OLGA_GETINFO</a></td>
+<td> Obtains index number for an Info file
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/conventions/protocols/olga-protocol/olga-link/">OLGA_LINK</a></td>
+<td> Indicates inclusion of a file in a document
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/conventions/protocols/olga-protocol/olga-linkbroken/">OLGA_LINKBROKEN</a></td>
+<td> Reference to an object is no longer available
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/conventions/protocols/olga-protocol/olga-linkrenamed/">OLGA_LINKRENAMED</a></td>
+<td> Reference to an object has been updated
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/conventions/protocols/olga-protocol/olga-opendoc/">OLGA_OPENDOC</a></td>
+<td> <a href="/subsystems/xbios/hatari-dhs-xbios-extension/registers/">Registers</a> document with Manager
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/conventions/protocols/olga-protocol/olga-renamelink/">OLGA_RENAMELINK</a></td>
+<td> Updates reference to an object
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/conventions/protocols/olga-protocol/olga-start/">OLGA_START</a></td>
+<td> Launches Server for a Client in parallel
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/conventions/protocols/olga-protocol/olga-updated/">OLGA_UPDATED</a></td>
+<td> Server has altered a file
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/conventions/protocols/olga-protocol/olga-unlink/">OLGA_UNLINK</a></td>
+<td> Terminates monitoring of a file
+</td></tr>
+
+<tr><td class="historical-nowrap">• <a href="/conventions/protocols/olga-protocol/olga-serverterminated/">OLGA_SERVERTERMINATED</a></td>
+<td> Server has terminated
+
+</td></tr>
+</tbody></table></div>
+
+<p><b>Warning:</b> One has to point out here that in view of
+future operating system versions, memory regions used for
+communication between various programs or assigned via pointers have
+to be global (<a href="/subsystems/gemdos/memory-management/mxalloc/">Mxalloc</a> function with Global flag set). Otherwise,
+memory protection violation would occur if used on computers with
+PMMUs (e.g. Atari-TT030 or Falcon030).
+</p>
+<p>See also: <a href="/conventions/protocols/olga-protocol/client-minimum-requirement/">Minimum requirements</a> &nbsp; <a href="/conventions/protocols/olga-protocol/">OLGA protocol</a> &nbsp; <a href="/conventions/protocols/olga-protocol/olga-server/">OLGA-Server</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

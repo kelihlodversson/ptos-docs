@@ -1,0 +1,46 @@
+<!--
+{
+  "title": "Off-screen bitmaps",
+  "path": "gem/vdi/vdi_en.u",
+  "id": "Off-screen_20bitmaps",
+  "subsystem": "VDI",
+  "description": "Off-screen bitmaps",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/vdi/vdi_en.u -->
+<p>It can be very useful for many applications if drawing functions
+can be applied not directly to the screen, but to an invisible screen.
+Such a "hidden" screen is called an off-screen bitmap.
+</p>
+<p>For creation of off-screen bitmaps one uses the function
+<a href="/subsystems/vdi/control-functions/v-opnbm/">v_opnbm</a>. This can have either the size of a bitmap specified that it
+is to allocate, or it can be passed a bitmap. The bitmap is managed in
+the same format as that of the screen, which makes fast copying
+between the two possible. The function <a href="/subsystems/vdi/control-functions/v-clsbm/">v_clsbm</a> closes a bitmap created
+with <a href="/subsystems/vdi/control-functions/v-opnbm/">v_opnbm</a>, and frees its memory if necessary.
+</p>
+<p>Raster operations between screen and off-screen bitmap should be
+made basically in a device-specific format. If the destination of a
+raster operation is specified as an off-screen bitmap with its <a href="/subsystems/vdi/vdi-structures/mfdb/">MFDB</a>
+and if the handle belonging to this bitmap is used, then during
+blitting the bitmap will be clipped according to the coordinates set
+via <a href="/subsystems/vdi/control-functions/vs-clip/">vs_clip</a> on this workstation. So for copying a raster from the
+screen to an off-screen bitmap one should use the <a href="/subsystems/vdi/vdi-bindings/#vdi">vdi</a>_handle of this
+bitmap.
+</p>
+<p>If, on the other hand, the bitmap is the source and the screen
+the destination, then one should use the handle of the screen
+workstation, as in that case the raster will be clipped according to
+the screen coordinates. If one uses the handle of a bitmap returned by
+<a href="/subsystems/vdi/control-functions/v-opnbm/">v_opnbm</a>, and <i>fd_addr</i> of a <a href="/subsystems/vdi/vdi-structures/mfdb/">MFDB</a> contains 0, then the data of
+the bitmap will be used instead.
+</p>
+<p>See also: <a href="/subsystems/vdi/vdi-fundamentals/nvdi/">NVDI</a> &nbsp; <a href="/subsystems/vdi/vdi-fundamentals/about-the-gdos/">GDOS</a> &nbsp; <a href="/conventions/programming-guidelines/style-guidelines/">Style guidelines</a>
+</p>
+<!-- END_TOS.HYP -->
+</template>

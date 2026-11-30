@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "Cconos",
+  "path": "gemdos/chrinout/cconos.ui",
+  "id": "Cconos",
+  "subsystem": "GEMDOS",
+  "description": "Check status of standard output device.",
+  "prototype": "int16_t Cconos ( void );",
+  "operation": "Check status of standard\noutput device.",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/gemdos/character-input-output/cconos/bindings-for-cconos/",
+    "raw": {
+      "routine": "GEMDOS",
+      "opcode": 16,
+      "args": []
+    }
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconos.ui -->
+»Character console output status« - Check status of standard
+output device.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconos.ui -->
+16
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconos.ui -->
+The GEMDOS routine Cconos checks whether a character may be
+output to GEMDOS handle 1 - normally the standard output device con:.
+<br>&nbsp;
+<br><b>Note:</b> The function works correctly with redirection of
+input/output only as of GEMDOS Version 0.15.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconos.ui -->
+The function returns the status of the standard output device,
+as follows:
+<br>&nbsp;
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap">Value</td>
+<td> Meaning
+</td></tr>
+
+<tr><td class="historical-nowrap">&nbsp;</td>
+<td> &nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap">0</td>
+<td> Character can not be output
+</td></tr>
+
+<tr><td class="historical-nowrap">1</td>
+<td> At least one character can be output
+
+</td></tr>
+</tbody></table></div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconos.ui -->
+All GEMDOS versions.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconos.ui -->
+<a href="/subsystems/gemdos/character-input-output/">Character input/output</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconos.ui -->
+<a href="/subsystems/gemdos/character-input-output/cconos/bindings-for-cconos/">Binding</a> &nbsp; <a href="/subsystems/gemdos/character-input-output/cconout/">Cconout</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/chrinout/cconos.ui -->
+<br>&nbsp;
+<pre>move.w    #16,-(sp)    ; Offset 0
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
+addq.l    #2,sp        ; Correct stack
+</pre>
+<!-- END_TOS.HYP -->
+</template>

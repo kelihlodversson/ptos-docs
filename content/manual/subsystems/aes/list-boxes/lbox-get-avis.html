@@ -1,0 +1,104 @@
+<!--
+{
+  "title": "lbox_get_avis",
+  "path": "gem/aes/lbox_/lbox_get_avis.ui",
+  "id": "lbox_get_avis",
+  "subsystem": "AES",
+  "description": "Obtain number of visible items (slider A).",
+  "prototype": "int16_t lbox_get_avis ( LIST_BOX *box );",
+  "operation": "Obtain\nnumber of visible items (slider A).",
+  "function": true,
+  "bindings": {
+    "href": "/subsystems/aes/list-boxes/lbox-get-avis/bindings-for-lbox-get-avis/"
+  }
+}
+-->
+
+<template data-part="fact" data-label="Name:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_avis.ui -->
+»List box get number of visible items, Slider A« - Obtain
+number of visible items (slider A).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Opcode:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_avis.ui -->
+174 (sub-opcode 2)
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Description:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_avis.ui -->
+The call lbox_get_avis obtains the number of visible items of a
+list box for slider A. The following applies:
+<br>&nbsp;
+<br><br>
+<div><div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr>
+  <td>Parameter</td>
+  <td>Meaning</td>
+</tr>
+<tr>
+  <td><i>box</i></td>
+  <td>Pointer to the list box structure</td>
+</tr>
+</tbody></table></div>
+</div>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Return value:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_avis.ui -->
+The function returns the number of visible items for slider A.
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Availability:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_avis.ui -->
+The presence of this call should be checked for using <a href="/subsystems/aes/application-library/appl-getinfo/#UDO__25apgi_7">appl_getinfo</a>
+(Opcode 7).
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="Group:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_avis.ui -->
+<a href="/subsystems/aes/list-boxes/">List boxes</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="fact" data-label="See also:">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_avis.ui -->
+<a href="/subsystems/aes/list-boxes/lbox-get-avis/bindings-for-lbox-get-avis/">Binding</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-get-tree/">lbox_get_tree</a> &nbsp; <a href="/subsystems/aes/list-boxes/lbox-get-afirst/#lbox_get_first">lbox_get_first</a>
+<br>&nbsp;
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_avis.ui -->
+<a id="lbox_get_visible"></a>
+<!-- END_TOS.HYP -->
+</template>
+
+<template data-part="assembly">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/lbox_/lbox_get_avis.ui -->
+<br>&nbsp;
+<pre>int16_t <a href="/subsystems/aes/list-boxes/lbox-get-avis/">lbox_get_avis</a> ( <a href="/subsystems/aes/aes-structures/list-box/">LIST_BOX</a> *box )
+
+(!I)or(!i)
+
+int16_t <a href="/subsystems/aes/list-boxes/lbox-get-avis/#lbox_get_visible">lbox_get_visible</a> ( ... )
+{
+   addr_in[0] = box;
+   int_in[0]  = 2;
+   <a href="/subsystems/aes/aes-fundamentals/aes-bindings/sample-binding-for-aes-functions/#crys_if">crys_if</a> (174);
+
+   return ( int_out[0] );
+}
+</pre>
+<!-- END_TOS.HYP -->
+</template>

@@ -1,0 +1,82 @@
+<!--
+{
+  "title": "xfsl_init",
+  "path": "protokol/xfsl.u",
+  "id": "xfsl_init",
+  "subsystem": "tos.hyp",
+  "description": "xfsl_init",
+  "prototype": "",
+  "operation": "",
+  "function": false
+}
+-->
+
+<template data-part="body">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 protokol/xfsl.u -->
+<p>This call not only brings up the font-selector on the screen, it
+also determines which fonts are to be displayed, whether a user-popup
+is being used and several other things.
+</p>
+<blockquote>
+<pre>int xsfl_init (int       vdihandle,
+               <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a> *xpar
+              );
+</pre>
+</blockquote>
+<p>The two parameters mean:
+</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
+<tbody><tr><td class="historical-nowrap"><code>vdihandle</code></td>
+<td> As for the simplified call, here you pass the handle of a
+virtual VDI workstation already opened by your program, or simply a
+NULL.
+<br>&nbsp;
+<br>If you pass a valid workstation handle, then the font- selector
+will adopt the font current on this workstation and display it -
+provided <i>fontflags</i> (in the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a> structure) actually makes
+it available for selection. If this is not the case, then the
+font-selector will choose a font from those available and display it.
+<br>&nbsp;
+<br>If you pass a NULL as workstation handle, then the font from the
+<a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-pfontinfo-structure/#PFONTINFO">PFONTINFO</a> structure (to which a pointer in the <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a> structure
+points) will be adopted and displayed.
+<br>&nbsp;
+<br>If you pass a VDI workstation handle, then the font selected
+on this workstation will also be set.
+<br>&nbsp;
+</td></tr>
+
+<tr><td class="historical-nowrap"><code>xpar</code></td>
+<td> This is a pointer (i.e. the address) of an <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-xfsl-par-structure/#xFSL_PAR">xFSL_PAR</a> structure
+that contains all further specifications for the font-selector.
+<br>&nbsp;
+<br>Due to the large number of options, this structure has been
+given its <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/the-xfsl-par-structure/">own page</a>.
+<br>&nbsp;
+
+</td></tr>
+</tbody></table></div>
+
+<p>The following applies again for the return codes of the
+function: A negative return value indicates an error. Positive values
+here have a slightly different meaning: A 0 means that the
+font-selector was opened (successfully) as a modal dialog. Any other
+positive values correspond to the window handle of the opened
+font-selector. This way you can register the font-selector window with
+an AV-server, for instance.
+</p>
+<p>On success (return value larger or equal to 0) you should store
+the handle in a variable, as it will still be needed for the following
+calls (<a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/xfsl-event/">xfsl_event</a> and <a href="/conventions/protocols/xfsl-interface/about-the-xfsl-interface/the-extended-xfsl-call/xfsl-exit/">xfsl_exit</a>).
+</p>
+<p><b>Note:</b> If the font-selector is to be displayed as a
+window, but xfsl_init returns the error xFS_NO_WINDOW (no more windows
+available), then one should attempt to display the font-selector at
+least as a dialog (clear control-flag CC_WINDOW and call xfsl_init
+again).
+</p>
+<p><b>Remember:</b> The user wants a font-selector, not an
+error-message!
+</p>
+<!-- END_TOS.HYP -->
+</template>

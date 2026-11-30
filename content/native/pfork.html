@@ -77,7 +77,8 @@
       "routine": "GEMDOS",
       "opcode": 283,
       "args": []
-    }
+    },
+    "heading": "Historical MiNT reference"
   }
 }
 -->
@@ -102,10 +103,10 @@ Pfork returns.
 <br>If the parent is in supervisor-mode when this call is made, the
 child is launched in user-mode anyway.
 <br>&nbsp;
-<br>New processes launched with this call should not use <a href="/historical/en/mshrink/">Mshrink</a>,
-but are required to do any GEM initialisation such as <a href="/historical/en/appl-init/">appl_init</a> and
+<br>New processes launched with this call should not use <a href="/subsystems/gemdos/memory-management/mshrink/">Mshrink</a>,
+but are required to do any GEM initialisation such as <a href="/reference/appl_init/">appl_init</a> and
 v_openvwk again (if they need to use GEM). Both parent and child
-use <a href="/historical/en/pterm/">Pterm</a> or <a href="/historical/en/pterm0/">Pterm0</a> to terminate themselves.
+use <a href="/reference/pterm/">Pterm</a> or <a href="/reference/pterm0/">Pterm0</a> to terminate themselves.
 <br>&nbsp;
 <!-- END_TOS.HYP -->
 </template>
@@ -115,7 +116,7 @@ use <a href="/historical/en/pterm/">Pterm</a> or <a href="/historical/en/pterm0/
 The function can return the following results:
 <br>&nbsp;
 <div class="table-scroll" tabindex="0" role="region" aria-label="Historical table"><table class="historical-table prm-rule-table">
-<tbody><tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#E_OK">E_OK</a>&nbsp; :</td>
+<tbody><tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#E_OK">E_OK</a>&nbsp; :</td>
 <td> In child process
 </td></tr>
 
@@ -123,7 +124,7 @@ The function can return the following results:
 <td> New process ID in parent process
 </td></tr>
 
-<tr><td class="historical-nowrap"><a href="/historical/en/gemdos-error-messages/#ENSMEM">ENSMEM</a>:</td>
+<tr><td class="historical-nowrap"><a href="/subsystems/gemdos/gemdos-error-messages/#ENSMEM">ENSMEM</a>:</td>
 <td> Not enough memory available to create the new process
 
 </td></tr>
@@ -135,7 +136,7 @@ The function can return the following results:
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/prozess/pfork.ui -->
 <br>&nbsp;
 <pre>move.w    #283,-(sp)   ; Offset 0
-trap      #1           ; <a href="/historical/en/gemdos/">GEMDOS</a>
+trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
 addq.l    #2,sp        ; Correct stack
 </pre>
 <!-- END_TOS.HYP -->

@@ -1,0 +1,245 @@
+<!--
+{
+  "title": "Signals",
+  "index": true,
+  "id": "Signals",
+  "sectionOrder": 5
+}
+-->
+
+<template data-part="introduction">
+<p>pTOS provides native process and thread control through the
+  <a href="/subsystems/gemdos/process-functions/">GEMDOS process functions</a>. The MiNT signal handling interfaces
+  described below are currently unimplemented in pTOS.</p>
+</template>
+
+<template data-part="section">
+<!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/signale.u -->
+<div class="historical-entry" data-astro-cid-a6qcl6ta> <div data-astro-cid-a6qcl6ta><p>The "signal" concept, originating from the U*NIX
+world, is also available in the operating systems MultiTOS (actually
+the underlying MiNT) and <a href="/os-variants/magic/">MagiC</a> (as of Version 4.50). Signals can be
+thought of as natural number messages that represent a given exception
+condition. They are comparable to an interrupt or a CPU exception, but
+with the difference that they deal with a pure <i>software</i>
+implementation.
+</p>
+<p><b>Each process possesses:</b>
+</p>
+<ul>
+<li><p> A bit-vector of the pending signal. This describes those
+signals that are still waiting to be processed, perhaps because they
+are currently blocked by the signal mask, or because the process is in
+a state where it cannot process signals.
+<br>&nbsp;
+</p></li>
+<li><p> A signal mask. This 32-bit value defines those signals that are
+currently blocked as a bit-vector; if, say, bit 30 is set in this
+vector, then the signal SIGUSR2 is blocked. The signal mask is not
+just impacted explicitly (i.e. by system calls) but also
+<i>implicitly</i> by other processes. During the processing of a
+signal, for instance, it is blocked, yet others may occur. After the
+signal has been processed it is released again and any signals waiting
+can then be processed. One should note that some signals (e.g.
+SIGKILL, SIGSTOP, SIGCONT) can <i>not</i> be masked.
+<br>&nbsp;
+</p></li>
+<li><p> A table in the form <a href="/subsystems/gemdos/gemdos-structures/struct-sigaction/">struct sigaction</a>.
+<br>&nbsp;
+</p></li>
+</ul>
+
+<p>At a <a href="/reference/pexec/">Pexec</a> the signal mask and the pending value (see above) of
+the child process will be zeroed. The element <i>sa_handler</i> of
+the <a href="/subsystems/gemdos/gemdos-structures/struct-sigaction/#sigaction">sigaction</a> structure is inherited, during which a non-0 or 1 value
+is always set to 0. The elements <i>sa_mask</i> and <i>sa_flags</i>
+of the structure are zeroed.
+</p>
+<p>Most signals can be caught by a program (perhaps to call up a
+given routine on receipt), ignored, or also blocked. Blocked signals
+will be ignored until the blockade is lifted again. <b>Re
+terminology:</b> One says that a signal is <i>sent</i> to a process
+when the exception that is represented by the signal occurs, or the
+signal is sent by another process via <a href="/subsystems/gemdos/process-functions/pkill/">Pkill</a>. On the other hand a
+signal is <i>caught</i> by a process when the corresponding process
+awakes and starts the actions matching the signal. One should note
+that the signal handling takes up time: Between sending a signal and
+the execution of the matching action a considerable period of time may
+pass.
+</p>
+<a id="Signals_2C_20List_20of"></a>
+<p>In total there are 32 signal numbers (0 to 31) available, not
+all of which however have been assigned a fixed meaning. The following
+list describes (as far as known) all possible signals in the form:
+Signal number, Name of the signal, Meaning of the signal for the
+receiving process. <b>Unless explicitly noted otherwise, the default
+action on the receipt of a signal is the killing (termination) of the
+receiving process</b>.
+</p>
+</div> <div class="table-scroll" tabindex="0" role="region" aria-label="GEMDOS signal table" data-astro-cid-a6qcl6ta> <table class="prm-rule-table signal-table" data-astro-cid-a6qcl6ta> <caption data-astro-cid-a6qcl6ta>GEMDOS signal numbers and names</caption> <colgroup data-astro-cid-a6qcl6ta><col class="signal-number" data-astro-cid-a6qcl6ta><col class="signal-name" data-astro-cid-a6qcl6ta><col data-astro-cid-a6qcl6ta></colgroup> <thead data-astro-cid-a6qcl6ta><tr data-astro-cid-a6qcl6ta><th scope="col" data-astro-cid-a6qcl6ta>Number</th><th scope="col" data-astro-cid-a6qcl6ta>Name</th><th scope="col" data-astro-cid-a6qcl6ta>Meaning</th></tr></thead> <tbody data-astro-cid-a6qcl6ta><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>0</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGNULL" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGNULL</code> </th> <td data-astro-cid-a6qcl6ta> Null: This signal has no default action, because strictly
+speaking it is not really a signal at all. Together with <a href="/subsystems/gemdos/process-functions/pkill/">Pkill</a> it can
+be used, however, to test for the existence of a child process. The
+signal can <i>not</i> be masked or caught.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>1</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGHUP" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGHUP</code> </th> <td data-astro-cid-a6qcl6ta> Hang up: Is normally sent when the terminal with which a
+process is connected is no longer valid. After receiving this signal
+the process should make no further output to the terminal. In <a href="/os-variants/magic/">MagiC</a>
+the VT52 will send the signal when a terminal window has been closed.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>2</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGINT" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGINT</code> </th> <td data-astro-cid-a6qcl6ta> Interrupt: Is usually sent when the user presses the key
+combination ^C to interrupt a process. This signal is used by later
+versions of MagiC in place of previous ways of handling ^C.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>3</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGQUIT" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGQUIT</code> </th> <td data-astro-cid-a6qcl6ta> Quit: Generally this is sent when the user presses the key
+combination ^\. This signal should be 'harder' than SIGINT, and at
+present is not sent by MagiC or VT52.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>4</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGILL" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGILL</code> </th> <td data-astro-cid-a6qcl6ta> Illegal instruction: Corresponds to the exception vector of the
+same name of the 68k processor. The signal should <i>not</i> be
+caught. In MiNT the signal can be caught, i.e. the vector will be
+diverted for almost every process. In MagiC however this does not
+work at present, so that here 8 bombs will always appear.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>5</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGTRAP" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGTRAP</code> </th> <td data-astro-cid-a6qcl6ta> Trap: Corresponds to the 'Trace' exception vector of the 68k
+processor, and is sent after each instruction is executed with the
+system in single-step 'trace' mode. This signal should be caught only
+by <b>debuggers</b>. In MiNT the signal can be caught, i.e. the
+vector will be diverted for almost every process. In MagiC however
+this does not work at present, so that here 9 bombs will always
+appear.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>6</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGABRT" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGABRT</code> </th> <td data-astro-cid-a6qcl6ta> Abort: Is normally used by the library function abort in ANSI
+C, and should <i>not</i> be caught. This signal is not sent by the
+operating system itself.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>7</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGPRIV" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGPRIV</code> </th> <td data-astro-cid-a6qcl6ta> Privilege violation: Corresponds to the exception vector of the
+same name of the 68k processor, when a process tries to execute an
+instruction in user-mode that may be executed only in supervisor-mode.
+The signal should <i>not</i> be caught. In MiNT, however, this is
+possible, so that the exception vector will be diverted for almost
+every process. But in MagiC this does not work at present, so that
+here 8 bombs will always appear.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>8</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGFPE" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGFPE</code> </th> <td data-astro-cid-a6qcl6ta> Floating point exception: The default action consists of
+ignoring the signal. It corresponds to the 68k exception vector
+'Division by zero' or a floating point exception. The signal may be
+ignored or caught. In MiNT the signal may be caught, so the vector
+will be diverted for almost every process. In MagiC however this does
+not work at present.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>9</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGKILL" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGKILL</code> </th> <td data-astro-cid-a6qcl6ta> Kill: Forcibly terminates the receiving process. The signal
+cannot be masked or caught; therefore this signal should only be sent
+if SIGTERM failed. The signal is not presently sent by <a href="/os-variants/magic/">MagiC</a> itself.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>10</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGBUS" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGBUS</code> </th> <td data-astro-cid-a6qcl6ta> Bus error: Corresponds to the exception vector of the same name
+of the 68k processor. The signal should <i>not</i> be ignored or
+caught. In MiNT the signal may be caught, i.e. the exception vector
+will be diverted for almost every process. In MagiC however this does
+not work at present, so that 2 bombs will always appear. In MiNT,
+SIGBUS, SIGSEGV and SIGPRIV are reset to the default routine of the
+system on first receipt of the signals, so that a <i>double</i>
+bus/address/privilege error always kills the process.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>11</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGSEGV" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGSEGV</code> </th> <td data-astro-cid-a6qcl6ta> Segmentation violation: Corresponds to an 'address error'
+exception vector of the 68k processor. The signal should <i>not</i>
+be caught or ignored. In MiNT the signal may be caught, i.e. the
+exception vector will be diverted for almost every process. In MagiC
+however this does not work at present, so 3 bombs always appear.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>12</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGSYS" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGSYS</code> </th> <td data-astro-cid-a6qcl6ta> Bad system call: Sent when an argument to a system call is bad
+or out of range and the call does not have means to report the error.
+Is not sent by MagiC at present.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>13</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGPIPE" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGPIPE</code> </th> <td data-astro-cid-a6qcl6ta> Pipe error: Is sent when an attempt is made to write to a pipe
+that no longer exists or has no readers, and can be masked in
+<a href="/conventions/protocols/drag-drop-protocol/">Drag&amp;Drop protocol</a>, for instance. This signal is not sent by
+MagiC at present.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>14</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGALRM" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGALRM</code> </th> <td data-astro-cid-a6qcl6ta> Alarm: Is used by MiNT for <a href="/subsystems/gemdos/date-and-time/talarm/">Talarm</a>, and serves for handling
+timeouts, for instance. In MagiC this signal is not sent at present.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>15</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGTERM" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGTERM</code> </th> <td data-astro-cid-a6qcl6ta> Terminate: Standard request for the process to clean up and
+exit; sent by MiNT, for instance, when deleting a program file in the
+U:\PROC directory. At present ignored by MagiC.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>16</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGURG" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGURG</code> </th> <td data-astro-cid-a6qcl6ta> This signal is currently not defined.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>17</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGSTOP" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGSTOP</code> </th> <td data-astro-cid-a6qcl6ta> Stop: The default action serves to suspend the receiving
+process. The signal can <i>not</i> be blocked, caught or ignored. In
+MagiC it causes all threads of a process to be paused. When paused,
+no mouse or keyboard clicks are lost in MagiC; on a restart of the
+process with SIGCONT all the corresponding messages will be evaluated.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>18</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGTSTP" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGTSTP</code> </th> <td data-astro-cid-a6qcl6ta> Terminal stop: The default action is suspension of the
+receiving process until a SIGCONT is caught. The signal corresponds to
+SIGSTOP, and is usually initiated by the user pressing the key
+combination ^Z. It can <i>not</i> be masked or caught. The signal is
+not sent by MagiC and VT52 at present.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>19</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGCONT" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGCONT</code> </th> <td data-astro-cid-a6qcl6ta> Continue: The default action is to resume the process that was
+previously suspended with SIGSTOP or <a href="/subsystems/gemdos/process-functions/pause/">Pause</a>. Though the signal cannot
+be masked or ignored, one can install a handling routine for this
+signal. In MagiC all threads will be awakened that were paused with a
+<a href="/subsystems/gemdos/process-functions/pause/">Pause</a> call or a SIGSTOP signal.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>20</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGCHLD" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGCHLD</code> </th> <td data-astro-cid-a6qcl6ta> Child terminated: The default action is to ignore the signal.
+It is sent to the parent process both on termination as well as
+pausing of a child process. In MiNT one can arrange that this signal
+is sent only on termination, and in addition one can determine which
+child process was affected. As MagiC until now only knows the waiting
+<a href="/reference/pexec/">Pexec</a> (i.e. the parent waits until the child terminates), this signal
+does not exist there. Processes that are created with <a href="/subsystems/aes/shell-library/shel-write/">shel_write</a> are
+<i>not</i> real child processes, but fully independent ones; in such
+cases one therefore has to wait for the arrival of a <a href="/subsystems/aes/event-library/messages/#CH_EXIT">CH_EXIT</a> message.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>21</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGTTIN" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGTTIN</code> </th> <td data-astro-cid-a6qcl6ta> Terminal input error: The default action consists of pausing
+the receiving process. As a rule, a process is attempting to read from
+a terminal in a process group that does not belong to it. This signal
+is not sent by MagiC or VT52 at present.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>22</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGTTOU" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGTTOU</code> </th> <td data-astro-cid-a6qcl6ta> Terminal output error: The default action consists of pausing
+the receiving process. As a rule, a process is attempting to output to
+a terminal in a process group that does not belong to it. This signal
+is not sent by MagiC or VT52 at present.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>23</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGIO" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGIO</code> </th> <td data-astro-cid-a6qcl6ta> I/O possible: Sent to show that input/output is possible on a
+file descriptor.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>24</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGXCPU" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGXCPU</code> </th> <td data-astro-cid-a6qcl6ta> Exhaustion of CPU limit: The calculation time contingent set by
+<a href="/subsystems/gemdos/process-functions/psetlimit/">Psetlimit</a> or by the extended <a href="/subsystems/aes/shell-library/shel-write/">shel_write</a> modes has elapsed. As the
+limitation of CPU time is not yet implemented in MagiC, this signal
+is not sent at present under this OS.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>25</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGXFSZ" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGXFSZ</code> </th> <td data-astro-cid-a6qcl6ta> File size limit exceeded: Sent to a process if it tries to
+modify a file in a way that makes it exceed the maximum file size
+limit of the process.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>26</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGVTALRM" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGVTALRM</code> </th> <td data-astro-cid-a6qcl6ta> Time limit expired: Sent to a process that has exceeded its
+maximum time limit.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>27</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGPROF" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGPROF</code> </th> <td data-astro-cid-a6qcl6ta> Profiling time expired: Sent to a process to tell it that its
+profiling time has expired.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>28</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGWINCH" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGWINCH</code> </th> <td data-astro-cid-a6qcl6ta> Window changed: The default action is to ignore the signal.
+Normally it is sent if the size of the terminal (i.e. number of lines
+or columns) has altered. A program that is running in a terminal
+window can then reconfigure itself to match the new size of the
+window. For obtaining the current window size one can use in MiNT
+<a href="/subsystems/gemdos/file-functions/fcntl/">Fcntl</a> Opcodes, which however are not yet implemented in MagiC. Hence
+the signal is currently not sent by MagiC or VT52.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>29</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGUSR1" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGUSR1</code> </th> <td data-astro-cid-a6qcl6ta> User-defined:
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>30</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGUSR2" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGUSR2</code> </th> <td data-astro-cid-a6qcl6ta> User-defined: These two signals may be sent by user programs.
+As a process is killed by default on receipt of this signal, it should
+only be sent if the receiver is known.
+
+</td> </tr><tr data-astro-cid-a6qcl6ta> <td data-astro-cid-a6qcl6ta><code data-astro-cid-a6qcl6ta>31</code></td> <th scope="row" data-astro-cid-a6qcl6ta> <span id="SIGPWR" data-astro-cid-a6qcl6ta></span> <code data-astro-cid-a6qcl6ta>SIGPWR</code> </th> <td data-astro-cid-a6qcl6ta> The system is restart due to a power failure.
+
+</td> </tr></tbody> </table> </div> <div data-astro-cid-a6qcl6ta>
+
+<p>See also:
+<br><a href="/subsystems/gemdos/signals/signal-handler-in-magic/">Signal-handler in MagiC</a> &nbsp; <a href="/subsystems/gemdos/process-functions/">Process functions</a> &nbsp; <a href="/subsystems/gemdos/signals/sample-code-for-signals/">Sample code</a> &nbsp; <a href="/subsystems/gemdos/process-functions/psigaction/">Psigaction</a>
+&nbsp; <a href="/subsystems/gemdos/process-functions/psignal/">Psignal</a> &nbsp; <a href="/subsystems/gemdos/process-functions/pkill/">Pkill</a> &nbsp; <a href="/subsystems/gemdos/pipes-test-for/">Test for pipes</a>
+</p></div> </div>
+<!-- END_TOS.HYP -->
+</template>
