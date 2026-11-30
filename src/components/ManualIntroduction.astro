@@ -1,5 +1,5 @@
 ---
-import { elfEntryPath, systemVariablesPath } from '../data/manual-structure';
+import { elfEntryPath, externalFilesystemsPath, systemVariablesPath } from '../data/manual-structure';
 import { cuisPath } from '../data/cuis-calls';
 import { pollPath } from '../data/polling';
 
@@ -96,14 +96,8 @@ const { subject } = Astro.props;
     have independent positions. Readiness waits keep track of the original descriptor binding, so closing and reusing its
     number does not redirect a pending wait. <a href={pollPath}>Fpoll_time64</a></p>
   <p>Use <code>F_GETFL</code> to read a native descriptor’s open access mode. <a href="/historical/en/fcntl/#ptos-file-notes">Fcntl</a></p>
-</>}
-{subject === 'support-for-alternative-file-systems' && <>
-  <p>pTOS provides GEMDOS file and directory services on its built-in FAT filesystem. Eligible ARM and 68k builds can
-    enable <code>CONF_WITH_PLUGGABLE_FS</code>, allowing an integrated provider such as virtio-9p to expose a GEMDOS drive.
-    A provider can supply a readiness callback for its open files. Polling a provider file without that callback
-    reports <code>POLLERR</code>. <a href={pollPath}>Fpoll_time64</a></p>
-  <p>The FreeMiNT <code>XFS</code> driver interface and calls such as <code>Dopendir</code> and <code>Dreaddir</code> are outside
-    the current pTOS implementation. The interfaces below describe the options introduced by MiNT and other TOS variants.</p>
+  <p>Built-in XFS drivers can expose additional GEMDOS drives and declare file controls for their own files.
+    <a href={externalFilesystemsPath}>Support for alternative file systems</a></p>
 </>}
 {subject === 'gemdos-error-messages' && <p>pTOS GEMDOS reports errors as negative return values. Use each function’s
   return-value documentation for its pTOS behavior. The table includes codes defined by other TOS variants.</p>}

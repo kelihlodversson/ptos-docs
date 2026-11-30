@@ -29,6 +29,7 @@ const description = page.description || page.title;
 const { chapter, breadcrumbs } = importedNavigation(page);
 const availability = page.function ? page.facts.findIndex(({ label }) => /^(Availability|Verfügbar):?$/.test(label)) : -1;
 const destination = (historicalMerges as Record<string, string>)[page.slug];
+const fcntlGetflNote = '<p><strong>pTOS</strong> · Returns the open access mode. <a href="#ptos-file-notes">pTOS return values and XFS commands</a></p>';
 ---
 {destination ? <HistoricalRedirect name={page.title} {destination} /> :
 <Layout title={page.title} {description} running={chapter?.name ?? page.subsystem} {breadcrumbs}>
@@ -42,7 +43,8 @@ const destination = (historicalMerges as Record<string, string>)[page.slug];
     {page.native && <p class="revision-note"><a href={page.native}>{english ? 'pTOS and ParaTOS implementation notes' : 'Hinweise zur pTOS- und ParaTOS-Implementierung'}</a></p>}
     {(page.facts.length > 0 || page.function) && <dl class="prm-facts">
       {page.facts.map(({ label, value }, index) => <Fact label={label.replace(/:$/, '')}>
-        <div set:html={formatHistoricalTables(value, page.language)} />
+        <div set:html={formatHistoricalTables(english && page.slug === 'fcntl' && label === 'Description:'
+          ? value.replace('<a id="F_SETFL"></a>', fcntlGetflNote + '<a id="F_SETFL"></a>') : value, page.language)} />
         {index === availability && <HistoricalPtosAvailability {page} history={value} />}
       </Fact>)}
       {page.function && availability < 0 && <Fact label={english ? 'Availability' : 'Verfügbar'}>

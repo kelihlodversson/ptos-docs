@@ -8,8 +8,9 @@ import BiosSystemVariables from '../../../components/BiosSystemVariables.astro';
 import GemdosProgramFormat from '../../../components/GemdosProgramFormat.astro';
 import GemdosProgramLaunch from '../../../components/GemdosProgramLaunch.astro';
 import GemdosSignals from '../../../components/GemdosSignals.astro';
+import GemdosExternalFilesystems from '../../../components/GemdosExternalFilesystems.astro';
 import { catalog } from '../../../data/catalog';
-import { chapters, cookieJarPath, extensionDirectories, historicalSectionBody, manualBreadcrumbs, systemVariablesPath } from '../../../data/manual-structure';
+import { chapters, cookieJarPath, extensionDirectories, externalFilesystemsPath, historicalSectionBody, manualBreadcrumbs, systemVariablesPath } from '../../../data/manual-structure';
 
 export function getStaticPaths() {
   return chapters.flatMap(chapter => chapter.sections.filter(section => !section.standalone).map(section => ({
@@ -28,6 +29,7 @@ const programTopic = programFormat || programLaunch;
 const prgSectionId = programFormat ? 'prg-format' : 'prg-startup';
 const prgSectionTitle = programFormat ? 'Classic GEMDOS PRG format' : 'Classic GEMDOS PRG startup';
 const cookieJar = section.href === cookieJarPath;
+const externalFilesystems = section.href === externalFilesystemsPath;
 const signals = chapter.slug === 'gemdos' && section.slug === 'signals';
 const extensions = extensionDirectories[chapter.slug];
 const extensionDirectory = extensions?.topic.slug === section.slug ? extensions : undefined;
@@ -65,9 +67,11 @@ const HistoricalBody = section.href === systemVariablesPath ? BiosSystemVariable
   {programTopic && <h2 id={prgSectionId} class="prm-section-heading ruled">{prgSectionTitle}</h2>}
   {cookieJar && <BiosCookieJar />}
   {cookieJar && <h2 class="prm-section-heading ruled">Classic TOS cookie jar</h2>}
+  {externalFilesystems && <GemdosExternalFilesystems />}
+  {externalFilesystems && <h2 class="prm-section-heading ruled">MiNT and MagiC compatibility</h2>}
   {section.historicalSlug && (entries.length === 0 || section.slug === 'xcontrol') &&
     (HistoricalBody
       ? <HistoricalBody {historicalBody} />
-      : <div class:list={['historical-body', { 'historical-entry': programTopic || cookieJar }]} set:html={formatHistoricalTables(historicalBody)} />)}
+      : <div class:list={['historical-body', { 'historical-entry': programTopic || cookieJar || externalFilesystems }]} set:html={formatHistoricalTables(historicalBody)} />)}
   {entries.length > 0 && <CatalogList records={entries} showSubsystem={false} />}
 </Layout>

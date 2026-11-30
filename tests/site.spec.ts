@@ -763,6 +763,30 @@ test('compatibility sections introduce pTOS before other system behavior', async
   await expect(main.locator('.historical-availability')).toContainText('MagiC as of Version 5.04');
 });
 
+test('the alternative filesystems chapter documents native XFS and links its file controls', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/subsystems/gemdos/support-for-alternative-file-systems/');
+  const main = page.getByRole('main');
+  await expect(main.locator('p').first()).toContainText('CONF_WITH_XFS=y');
+  await expect(main.getByRole('table', { name: 'pTOS filesystem drivers' }).getByRole('row', { name: /^virtio-9p/ })).toContainText('Q: by default');
+  const x86 = main.getByRole('table', { name: 'Native XFS driver data models' }).getByRole('row', { name: /^x86-64/ });
+  await expect(x86.getByRole('cell')).toHaveText(['32 bits', '64 bits', '64 bits', 'Little endian', 'SysV AMD64']);
+  await expect(main.getByRole('link', { name: 'XFS source contract, scope and verification' })).toHaveAttribute('href',
+    `https://github.com/${revisions.ptos.repo}/blob/${revisions.ptos.revision}/doc/xfs-source-compatibility.txt`);
+  await expect(main.getByRole('heading', { name: 'MiNT and MagiC compatibility' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(results.violations).toEqual([]);
+  await main.getByRole('link', { name: 'Fcntl file controls' }).click();
+  await expect(page).toHaveURL('/historical/en/fcntl/#ptos-xfs-controls');
+  await expect(main.getByRole('table', { name: 'XFS file control argument kinds' }).getByRole('rowheader')).toHaveText([
+    'XFS_IOCTL_NONE', 'XFS_IOCTL_SCALAR', 'XFS_IOCTL_IN', 'XFS_IOCTL_OUT', 'XFS_IOCTL_INOUT',
+  ]);
+  await expect(main.getByRole('link', { name: 'pTOS return values and XFS commands' })).toHaveAttribute('href', '#ptos-file-notes');
+  await main.getByRole('link', { name: 'Fpoll_time64', exact: true }).click();
+  await expect(page.getByText('Virtio-9p declines polling and reports POLLERR', { exact: false })).toBeVisible();
+});
+
 test('GEMDOS groups system calls, programming notes, legacy extensions and indexes in order', async ({ page }) => {
   await page.goto('/subsystems/gemdos/');
   const main = page.getByRole('main');
@@ -1048,6 +1072,7 @@ test('legacy polling and Fcntl describe native pTOS support alongside historical
   await selectTarget(page).selectOption('x32');
   const fcntl = page.getByRole('tabpanel', { name: 'x32' });
   await expect(fcntl).toContainText('Supports F_GETFL (3)');
+  await expect(fcntl).toContainText('additional commands depend on the open file’s driver');
   await expect(fcntl.locator('.prm-bit-fields code')).toHaveText(['0x1', '0x104']);
 });
 

@@ -149,8 +149,8 @@ export function historicalBinding(page: HistoricalPage, cpu: CPU): Result {
         'Prüft nur den aktuellen Adressraum. Ist der Flags-Zeiger nicht null, wird dort ein 32-Bit-Nullwert abgelegt.'),
     };
     const limitations: Record<string, string> = {
-      fcntl: t('Supports F_GETFL (3) to report open access mode. Other commands return EINVFN.',
-        'Unterstützt F_GETFL (3) zur Abfrage des Zugriffsmodus. Andere Befehle liefern EINVFN.'),
+      fcntl: t('Supports F_GETFL (3). With CONF_WITH_XFS, additional commands depend on the open file’s driver.',
+        'Unterstützt F_GETFL (3). Mit CONF_WITH_XFS hängen weitere Befehle vom Treiber der geöffneten Datei ab.'),
       super: t('Switching to supervisor mode requires a single address space. Otherwise Super(1) reports user mode and attempts to switch return EACCDN.',
         'Der Wechsel in den Supervisormodus ist nur ohne getrennte Adressräume verfügbar. Andernfalls meldet Super(1) den Benutzermodus und ein Wechsel liefert EACCDN.'),
       maddalt: singleSpace,
