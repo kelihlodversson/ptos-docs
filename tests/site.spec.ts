@@ -1180,3 +1180,28 @@ test('pollable CUIS endpoints replace the reserved wait selectors', async ({ pag
   await selectTarget(page).selectOption('x32');
   await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x103', '0x61']);
 });
+
+test('pTOS path rules link the directory calls and XFS provider contract', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/subsystems/gemdos/directory-functions/');
+  const main = page.getByRole('main');
+  await main.getByRole('link', { name: 'Paths and drive aliases', exact: true }).click();
+  const starts = main.getByRole('table', { name: 'GEMDOS path starting directories' });
+  await expect(starts.getByRole('row', { name: /^D:FILE.TXT/ })).toContainText('Current directory saved for D:');
+  await expect(starts.getByRole('row', { name: /^D:\/FILE.TXT/ })).toContainText('Root of D:');
+  await expect(main.getByText('The resolver follows up to 16 links', { exact: false })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+
+  await main.getByRole('link', { name: 'Dgetcwd', exact: true }).click();
+  await expect(main.getByRole('region', { name: 'pTOS behavior' })).toContainText('including the NUL');
+  await expect(main.getByRole('heading', { name: 'libcmini getcwd()', exact: true })).toBeVisible();
+  await expect(main.getByRole('link', { name: 'libcmini getcwd and legacy fallback' })).toHaveAttribute('href',
+    'https://github.com/'+revisions.libcmini.repo+'/blob/'+revisions.libcmini.revision+'/sources/getcwd.c');
+  await selectTarget(page).selectOption('x32');
+  await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x1', '0x13B']);
+
+  await main.getByRole('link', { name: 'Paths and drive aliases', exact: true }).click();
+  await main.getByRole('link', { name: 'XFS drive aliases and mount crossings', exact: true }).click();
+  await expect(main.getByRole('heading', { name: 'Drive aliases and mount crossings', exact: true })).toBeVisible();
+  await expect(main).toContainText('open_cookie');
+});

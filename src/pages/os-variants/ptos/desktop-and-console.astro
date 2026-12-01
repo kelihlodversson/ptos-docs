@@ -10,6 +10,7 @@ import { elfEntryPath } from '../../../data/manual-structure';
   ['ptos', 'util/shells.c', 'Executable names and drive search'],
   ['ptos', 'aes/gemshlib.c', 'Disk desktop startup with kernel AES'],
   ['ptos', 'configs/pc-x86_64-desktop_defconfig', 'PC desktop build configuration'],
+  ['ptos', 'bios/machine/pc-x86_64/startup.c', 'UEFI kernel image mapping and reservation'],
   ['ptos', 'lib/ldso/build.mk', 'ELF runtime installation tree'],
   ['ptos', 'lib/aes/build.mk', 'libaes installation path'],
   ['ptos', 'desk/deskmain.c', 'External EmuDesk accessory selection'],
@@ -39,6 +40,11 @@ import { elfEntryPath } from '../../../data/manual-structure';
     pTOS can fall back to external or embedded EmuCON, according to the CLI configuration. With a legacy kernel AES,
     the AES starts the disk desktop. If it has no embedded console, the legacy GUI search continues from the desktop names
     to <code>EMUCON.TOS</code>, <code>EMUCON2.TOS</code>, <code>COMMAND.TOS</code>, <code>SHELL.PRG</code> and <code>SHELL.TOS</code>.</p>
+
+  <h2 id="uefi-image" class="prm-section-heading ruled">x86-64 UEFI kernel image</h2>
+  <p>The loader uses the firmware-reported <code>ImageSize</code> to map the kernel and to reserve its loaded image
+    in the physical memory allocator. Startup uses 2 MiB pages. The image plus its offset in the first page
+    must fit within the 1 GiB startup mapping window.</p>
 
   <h2 class="prm-section-heading ruled">x32 shared runtime</h2>
   <p>For the <code>pc-x86_64-desktop</code> configuration, install the staged <code>GEMSYS</code> tree from

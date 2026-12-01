@@ -20,6 +20,22 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-paths",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "bdos/fsmain.c",
+        "Drive selection and returned drive map"
+      ],
+      [
+        "ptos",
+        "include/bdosdefs.h",
+        "Kernel-private active drive accessor"
+      ]
+    ]
   }
 }
 -->
@@ -109,6 +125,12 @@ All GEMDOS versions.
 <a href="/subsystems/gemdos/directory-functions/dsetdrv/bindings-for-dsetdrv/">Binding</a> &nbsp; <a href="/subsystems/gemdos/directory-functions/dgetdrv/">Dgetdrv</a> &nbsp; <a href="/subsystems/bios/the-system-variables/#UDO__drvbits">_drvbits</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>Selects the PROCESS’s active alias using a zero-based value from 0 to 25, even if a drive is absent from the returned
+  drive map. Values outside that range leave the selection unchanged. Selection does not change the directory saved
+  for the alias. See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>
 
 <template data-part="assembly">

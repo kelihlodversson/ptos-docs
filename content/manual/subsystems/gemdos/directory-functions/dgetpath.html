@@ -24,6 +24,32 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-paths",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "bdos/fsdir.c",
+        "GEMDOS directory dispatch"
+      ],
+      [
+        "ptos",
+        "fs/fatfs.c",
+        "Direct FAT working-directory handling"
+      ],
+      [
+        "ptos",
+        "fs/xfs_namespace.c",
+        "XFS path resolution and working-directory ownership"
+      ],
+      [
+        "ptos",
+        "include/config.h",
+        "GEMDOS working-directory buffer limit"
+      ]
+    ]
   }
 }
 -->
@@ -123,6 +149,15 @@ All GEMDOS versions.
 <a href="/subsystems/gemdos/directory-functions/dgetpath/bindings-for-dgetpath/">Binding</a> &nbsp; <a href="/subsystems/gemdos/directory-functions/dsetpath/">Dsetpath</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>Pass 0 for the active alias or 1 through 26 for <code>A:</code> through <code>Z:</code>. The returned path has
+  a leading backslash outside the root and is an empty string at the root. It has no drive prefix and uses
+  backslashes even if the input to <code>Dsetpath</code> used forward slashes.</p>
+<p>On pTOS allocate <code>LEN_ZPATH</code> bytes (114) for the returned string and NUL. The trap accepts no length.
+  Use <a href="/subsystems/gemdos/directory-functions/dgetcwd/"><code>Dgetcwd</code></a> for a length-checked query where available.
+  XFS checks the retained directory against the current media before copying it out. See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>
 
 <template data-part="assembly">

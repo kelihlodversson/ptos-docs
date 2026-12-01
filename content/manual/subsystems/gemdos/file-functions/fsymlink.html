@@ -24,6 +24,22 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-paths",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "fs/xfs_namespace.c",
+        "XFS path resolution and working-directory ownership"
+      ],
+      [
+        "ptos",
+        "fs/xfs.c",
+        "Filesystem provider dispatch"
+      ]
+    ]
   }
 }
 -->
@@ -96,6 +112,10 @@ exists and in <a href="/os-variants/magic/">MagiC</a> as of Version 3.0.
 <a href="/subsystems/gemdos/file-functions/fsymlink/bindings-for-fsymlink/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/flink/">Flink</a> &nbsp; <a href="/subsystems/gemdos/file-functions/freadlink/">Freadlink</a> &nbsp; <a href="/subsystems/gemdos/file-functions/frename/">Frename</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/">XFS-concept</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>The public MiNT trap returns <code>EINVFN</code> on pTOS. XFS can follow existing links on a provider such as virtio-9p. See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>
 
 <template data-part="assembly">

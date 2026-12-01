@@ -24,6 +24,22 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-paths",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "fs/xfs_namespace.c",
+        "XFS path resolution and working-directory ownership"
+      ],
+      [
+        "ptos",
+        "fs/xfs.c",
+        "Filesystem provider dispatch"
+      ]
+    ]
   }
 }
 -->
@@ -264,6 +280,10 @@ All GEMDOS versions.
 <a href="/subsystems/gemdos/file-functions/fopen/bindings-for-fopen/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fcreate/">Fcreate</a> &nbsp; <a href="/subsystems/bios/the-input-output-channels-of-the-bios/">The BIOS input/output channels</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fcntl/#F_SETLK">F_SETLK</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>With XFS, pTOS follows a final symbolic link and opens the resolved file using its provider and device. Drive-relative paths start at the specified alias’s current directory. See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>
 
 <template data-part="assembly">

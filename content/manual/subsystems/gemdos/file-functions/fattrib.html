@@ -28,6 +28,22 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-paths",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "fs/xfs_namespace.c",
+        "XFS path resolution and working-directory ownership"
+      ],
+      [
+        "ptos",
+        "fs/xfs.c",
+        "Filesystem provider dispatch"
+      ]
+    ]
   }
 }
 -->
@@ -197,6 +213,10 @@ All GEMDOS versions.
 <a href="/subsystems/gemdos/file-functions/fattrib/bindings-for-fattrib/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fxattr/">Fxattr</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>With XFS, pTOS follows a final symbolic link and reads or sets DOS attributes through the resolved file’s provider. <code>.</code> and <code>..</code> at the alias root address the directory itself. See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>
 
 <template data-part="assembly">
