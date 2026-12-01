@@ -24,6 +24,22 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-paths",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "fs/xfs_namespace.c",
+        "XFS path resolution and working-directory ownership"
+      ],
+      [
+        "ptos",
+        "fs/xfs.c",
+        "Filesystem provider dispatch"
+      ]
+    ]
   }
 }
 -->
@@ -158,6 +174,10 @@ versions below 0.15 wrongly allow more than one volume label per disk.
 <a href="/subsystems/gemdos/file-functions/fcreate/bindings-for-fcreate/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fopen/">Fopen</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/">XFS-concept in MagiC</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>With XFS, pTOS follows a final symbolic link. If the resolved file is missing, the provider of the resolved containing directory handles creation. See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>
 
 <template data-part="assembly">

@@ -7,7 +7,23 @@
   "description": "Process Descriptor (PD) resp. BASEPAGE",
   "prototype": "",
   "operation": "",
-  "function": false
+  "function": false,
+  "notes": {
+    "id": "ptos-process-state",
+    "title": "pTOS process state",
+    "sources": [
+      [
+        "ptos",
+        "include/bdosdefs.h",
+        "Basepage and authoritative accessors"
+      ],
+      [
+        "ptos",
+        "bdos/kproc.c",
+        "Kernel-private PROCESS records"
+      ]
+    ]
+  }
 }
 -->
 
@@ -44,4 +60,12 @@ not apply in <a href="/os-variants/magic/">MagiC</a> as of Version 3 - see <a hr
 <p>See also: <a href="/subsystems/gemdos/">GEMDOS</a> &nbsp; <a href="/conventions/programming-guidelines/type-definitions/osheader/">OSHEADER</a> &nbsp; <a href="/reference/pexec/">Pexec</a> &nbsp; <a href="/subsystems/gemdos/program-launch-and-tpa/">Program launch and TPA</a>
 </p>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>On pTOS builds with <code>CONF_WITH_KPROC</code>, the PROCESS record owns the active drive alias, per-alias
+  current directories and standard-handle map. GEMDOS reads them through <code>PD_CURDRV()</code>,
+  <code>PD_CURDIR()</code> and <code>PD_UFT()</code>. Use GEMDOS to query and change this state.
+  Editing <code>p_curdrv</code>, <code>p_curdir</code> or <code>p_uft</code> in the basepage does not update the kernel record.
+  See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>

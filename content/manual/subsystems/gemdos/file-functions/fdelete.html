@@ -20,6 +20,22 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-paths",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "fs/xfs_namespace.c",
+        "XFS path resolution and working-directory ownership"
+      ],
+      [
+        "ptos",
+        "fs/xfs.c",
+        "Filesystem provider dispatch"
+      ]
+    ]
   }
 }
 -->
@@ -92,6 +108,10 @@ All GEMDOS versions.
 <a href="/subsystems/gemdos/file-functions/fdelete/bindings-for-fdelete/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fcreate/">Fcreate</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>With XFS, pTOS follows links in the parent path and removes the final directory entry itself. Deleting a symbolic link leaves its target intact. See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>
 
 <template data-part="assembly">

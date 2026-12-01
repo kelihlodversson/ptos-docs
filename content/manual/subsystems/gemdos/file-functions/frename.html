@@ -10,6 +10,22 @@
   "function": true,
   "bindings": {
     "href": "/subsystems/gemdos/file-functions/frename/bindings-for-frename/"
+  },
+  "notes": {
+    "id": "ptos-paths",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "fs/xfs_namespace.c",
+        "XFS path resolution and working-directory ownership"
+      ],
+      [
+        "ptos",
+        "fs/xfs.c",
+        "Filesystem provider dispatch"
+      ]
+    ]
   }
 }
 -->
@@ -109,6 +125,10 @@ All GEMDOS versions.
 <a href="/subsystems/gemdos/file-functions/frename/bindings-for-frename/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fdelete/">Fdelete</a> &nbsp; <a href="/os-variants/magic/magic-s-xfs-concept/">XFS-concept in MagiC</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>With XFS, pTOS follows links in the parent paths. The old and new parent must resolve to the same mounted provider and device, even when named by different aliases. Otherwise the call returns <code>ENSAME</code>. A final symbolic link is renamed as a directory entry. See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>
 
 <template data-part="assembly">

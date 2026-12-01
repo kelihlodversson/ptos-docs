@@ -28,6 +28,37 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-paths",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "bdos/mintproc.c",
+        "Sized Dgetcwd and media-change retry"
+      ],
+      [
+        "ptos",
+        "fs/xfs_namespace.c",
+        "XFS path resolution and working-directory ownership"
+      ],
+      [
+        "ptos",
+        "tests/process_calls/process_calls.c",
+        "Current-directory and exact buffer-size checks"
+      ],
+      [
+        "libcmini",
+        "sources/getcwd.c",
+        "libcmini getcwd and legacy fallback"
+      ],
+      [
+        "libcmini",
+        "tests/getcwd/test.py",
+        "libcmini formatting, fallback and allocation tests"
+      ]
+    ]
   }
 }
 -->
@@ -86,6 +117,25 @@ exists, and <a href="/os-variants/magic/">MagiC</a> as of Version 3.0.
 <a href="/subsystems/gemdos/directory-functions/dgetcwd/bindings-for-dgetcwd/">Binding</a> &nbsp; <a href="/subsystems/gemdos/directory-functions/dgetpath/">Dgetpath</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>pTOS implements this call on builds with <code>CONF_WITH_KPROC</code>, which XFS selects even on builds without an MMU.
+  Pass 0 for the active alias or 1 through 26 for <code>A:</code> through <code>Z:</code>. The output is the same NUL-terminated
+  string as <a href="/subsystems/gemdos/directory-functions/dgetpath/"><code>Dgetpath</code></a>. It begins with a backslash outside the root, has no
+  drive prefix, and is empty at the root.</p>
+<p><code>size</code> is a signed WORD count in bytes including the NUL. Zero, a negative count, or an undersized buffer
+  returns <code>ERANGE</code>. A successful call returns <code>E_OK</code>. An invalid output address detected by checked
+  user memory access returns <code>EIMBA</code>. On a removable-media change the call can retire the previous state
+  and retry the lookup. See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
+<h3 id="libcmini-getcwd" class="prm-section-heading">libcmini getcwd()</h3>
+<p><code>getcwd()</code> reads <code>Dgetdrv()</code> once and asks <code>Dgetcwd()</code> for that specific alias, so
+  the prefix and path describe the same drive. It writes the path after the two-byte drive prefix.
+  For example, the root of <code>C:</code> is returned as <code>C:</code>, and a non-root directory as <code>C:\WORK</code>.</p>
+<p>If the sized trap returns <code>EINVFN</code> (−32), the wrapper falls back to <code>Dgetpath()</code> using a
+  separate 128-byte legacy buffer. A range error from the sized trap stays a range error.
+  <code>getcwd(NULL, 0)</code> allocates its result and can retry the sized query with a larger buffer.
+  The caller owns an allocated result and releases it with <code>free()</code>.</p>
 </template>
 
 <template data-part="assembly">

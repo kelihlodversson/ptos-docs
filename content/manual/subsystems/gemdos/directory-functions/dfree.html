@@ -24,6 +24,22 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-drive-alias",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "fs/xfs_namespace.c",
+        "Resolve the drive alias for Dfree"
+      ],
+      [
+        "ptos",
+        "fs/xfs.c",
+        "Query free space on the provider device"
+      ]
+    ]
   }
 }
 -->
@@ -121,6 +137,12 @@ All GEMDOS versions.
 <a href="/subsystems/gemdos/directory-functions/dfree/bindings-for-dfree/">Binding</a> &nbsp; <a href="/subsystems/gemdos/file-functions/fdelete/">Fdelete</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>Pass 0 for the active alias or 1 through 26 for <code>A:</code> through <code>Z:</code>. On XFS builds
+  <code>Dfree</code> queries the provider and device bound to that alias.
+  See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>
 
 <template data-part="assembly">

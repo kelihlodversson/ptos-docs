@@ -147,7 +147,7 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
           arm: 'Requires ARMv7 in A32 state.', x32: 'Requires a managed x32 user thread.' }[cpu]
       : undefined;
     const notes: Record<string, string> = {
-      dgetcwd: t('Returns ERANGE if the current directory path does not fit in the buffer.',
+      dgetcwd: t('The size includes the terminating NUL. Returns ERANGE if the current directory path does not fit in the buffer.',
         'Liefert ERANGE, wenn der Pfad des aktuellen Verzeichnisses nicht in den Puffer passt.'),
       mvalidate: t('Checks the current address space only. If the flags pointer is non-null, writes a 32-bit zero to it.',
         'Prüft nur den aktuellen Adressraum. Ist der Flags-Zeiger nicht null, wird dort ein 32-Bit-Nullwert abgelegt.'),

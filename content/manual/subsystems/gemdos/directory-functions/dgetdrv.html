@@ -15,6 +15,22 @@
       "opcode": 25,
       "args": []
     }
+  },
+  "notes": {
+    "id": "ptos-paths",
+    "title": "pTOS behavior",
+    "sources": [
+      [
+        "ptos",
+        "bdos/fsmain.c",
+        "Active drive query"
+      ],
+      [
+        "ptos",
+        "include/bdosdefs.h",
+        "Kernel-private active drive accessor"
+      ]
+    ]
   }
 }
 -->
@@ -96,6 +112,11 @@ All GEMDOS versions.
 <a href="/subsystems/gemdos/directory-functions/dgetdrv/bindings-for-dgetdrv/">Binding</a> &nbsp; <a href="/subsystems/gemdos/directory-functions/dsetdrv/">Dsetdrv</a> &nbsp; <a href="/subsystems/bios/the-system-variables/#UDO__drvbits">_drvbits</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<p>Returns the active alias as a zero-based number. On builds with a kernel-private PROCESS record, the result comes
+  from that record. Writing <code>p_curdrv</code> in the basepage does not select an alias. See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>
 
 <template data-part="assembly">

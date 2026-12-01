@@ -65,6 +65,9 @@ with the accessory role.</p> <p>For static ELF, <code>p_tbase</code> holds the r
 <code>p_bbase</code> and <code>p_blen</code>. Use the <code>PT_LOAD</code> records for individual segment boundaries.</p> <p>The classic TPA shrink example below applies to a 68k PRG. If its startup code reserves the stack in BSS,
 <code>p_blen</code> already includes those bytes.
     See also <a href="/subsystems/gemdos/the-program-format/#elf-executables">The program format</a>.</p> </section>
+<p>Relative executable paths use the current directory of their selected drive alias. A trusted launch directory can
+  choose the child’s initial alias. Image replacement preserves the existing PROCESS’s active alias and current directories.
+  See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>
 
 <template data-part="body">

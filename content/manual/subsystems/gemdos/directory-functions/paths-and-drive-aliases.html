@@ -1,0 +1,82 @@
+<!--
+{
+  "title": "Paths and drive aliases",
+  "description": "GEMDOS path syntax, working directories, mount crossings, and symbolic links in pTOS.",
+  "sectionSources": [
+    ["ptos", "include/vfs_path.h", "Shared path parser and storage limits"],
+    ["ptos", "fs/xfs_namespace.c", "Alias, working-directory and symbolic-link resolution"],
+    ["ptos", "fs/fatfs.c", "Direct FAT working-directory handling"],
+    ["ptos", "include/bdosdefs.h", "Kernel-private drive and directory accessors"],
+    ["ptos", "tests/process_directory_xfs.c", "Alias, mount, link and media-removal regression"],
+    ["ptos", "tests/process_calls/process_calls.c", "GEMDOS and libcmini path regression"]
+  ]
+}
+-->
+
+<template data-part="body">
+<p>GEMDOS resolves a path against a drive letter, called an alias in pTOS. Each PROCESS has an active
+  alias and a separate current working directory for each alias. On XFS builds, two aliases can point
+  to the same filesystem provider and device while keeping independent working directories.</p>
+
+<h2 id="path-syntax" class="prm-section-heading ruled">Path syntax</h2>
+<p>pTOS accepts backslashes and forward slashes as separators, including mixed or repeated separators.
+  A drive prefix accepts either case. With <code>C:</code> active, the following paths start at these directories.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="GEMDOS path starting directories">
+  <table class="prm-rule-table">
+    <caption>GEMDOS path starting directories</caption>
+    <thead><tr><th scope="col">Path</th><th scope="col">Starting directory</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>FILE.TXT</code></th><td>Current directory saved for <code>C:</code>.</td></tr>
+      <tr><th scope="row"><code>/FILE.TXT</code> or <code>\FILE.TXT</code></th><td>Root of <code>C:</code>.</td></tr>
+      <tr><th scope="row"><code>D:FILE.TXT</code></th><td>Current directory saved for <code>D:</code>.</td></tr>
+      <tr><th scope="row"><code>D:/FILE.TXT</code></th><td>Root of <code>D:</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>A directory component <code>.</code> leaves the directory unchanged. <code>..</code> moves up one level
+  and stays at the alias root if already there. Direct FAT builds use the same path syntax.
+  The shared parser allows up to 1023 bytes before the terminating NUL. XFS also limits each component
+  to 255 bytes. Individual calls and providers can impose tighter limits, including on the working directory
+  that GEMDOS needs to return.</p>
+
+<h2 id="working-directories" class="prm-section-heading ruled">Selecting an alias and working directory</h2>
+<p><a href="/subsystems/gemdos/directory-functions/dsetdrv/"><code>Dsetdrv</code></a> selects an alias using
+  zero-based numbering. <a href="/subsystems/gemdos/directory-functions/dgetdrv/"><code>Dgetdrv</code></a>
+  reads that number. <a href="/subsystems/gemdos/directory-functions/dsetpath/"><code>Dsetpath</code></a>
+  changes the directory for the named alias or, without a prefix, the active alias. For example,
+  <code>Dsetpath("D:/WORK")</code> changes <code>D:</code>’s directory while leaving the active alias alone.
+  libcmini’s <code>chdir()</code> first selects the drive when its argument has an explicit drive prefix.</p>
+<p><a href="/subsystems/gemdos/directory-functions/dgetpath/"><code>Dgetpath</code></a> and
+  <a href="/subsystems/gemdos/directory-functions/dgetcwd/"><code>Dgetcwd</code></a> use a different
+  numbering convention. Pass 0 for the active alias or 1 through 26 for <code>A:</code> through <code>Z:</code>.
+  Both return a NUL-terminated string with backslashes, no drive prefix and a leading backslash outside the root.
+  At the root, they return an empty string. <code>Dgetcwd</code> checks the supplied capacity including the NUL.
+  <code>Dgetpath</code> has no capacity argument. On current pTOS, its buffer must allow <code>LEN_ZPATH</code>
+  (114 bytes).</p>
+<p>With <code>CONF_WITH_KPROC</code>, pTOS keeps this state in the kernel PROCESS record. XFS selects that option.
+  Use the GEMDOS calls even when the public basepage exposes <code>p_curdrv</code> and <code>p_curdir</code>.
+  Ordinary launches and fork inherit the active alias and current directories where applicable.
+  <a href="/reference/pclone/"><code>Pclone</code></a> uses <code>CLONE_COPY_CWD</code> for a new PROCESS.
+  Image replacement preserves that PROCESS’s directory state. A trusted launch directory can also
+  select the initial alias for a child.</p>
+
+<h2 id="symbolic-links" class="prm-section-heading ruled">Mounts and symbolic links</h2>
+<p>On XFS builds, directory traversal can cross into another registered filesystem provider or device.
+  <code>..</code> can return from that mount to its containing directory without leaving the selected alias root.
+  See <a href="/subsystems/gemdos/support-for-alternative-file-systems/#xfs-drive-aliases">XFS drive aliases and mount crossings</a>
+  for the provider interface and what happens to working directories and open files when a drive is rebound.</p>
+<p>If the provider implements <code>FILESYS.readlink</code>, pTOS follows intermediate links, including
+  in paths passed to <code>Dsetpath</code>. <a href="/subsystems/gemdos/file-functions/fopen/"><code>Fopen</code></a>,
+  <a href="/subsystems/gemdos/file-functions/fcreate/"><code>Fcreate</code></a> and
+  <a href="/subsystems/gemdos/file-functions/fattrib/"><code>Fattrib</code></a> also follow a final link.
+  <a href="/subsystems/gemdos/file-functions/fdelete/"><code>Fdelete</code></a> and
+  <a href="/subsystems/gemdos/file-functions/frename/"><code>Frename</code></a> operate on the final entry itself.</p>
+<p>A relative link target starts at the containing directory. A rooted link target starts at the alias root
+  and may explicitly name that same alias. A target that names a different alias, or that uses a drive-relative
+  prefix such as <code>C:FILE.TXT</code>, returns <a href="/subsystems/gemdos/gemdos-error-messages/#ENSAME"><code>ENSAME</code></a>.
+  The resolver follows up to 16 links, then returns <a href="/subsystems/gemdos/gemdos-error-messages/#ELOOP"><code>ELOOP</code></a>
+  (−80). Expanded paths share the 1023-byte limit. An oversized path or component returns <code>ERANGE</code>.</p>
+<p>virtio-9p implements the driver callback for existing host symlinks. pTOS still returns <code>EINVFN</code> for
+  the public MiNT <a href="/subsystems/gemdos/file-functions/freadlink/"><code>Freadlink</code></a> and
+  <a href="/subsystems/gemdos/file-functions/fsymlink/"><code>Fsymlink</code></a> calls.</p>
+</template>
