@@ -21,7 +21,8 @@
     "In a new PROCESS, CLONE_COPY_STANDARD_HANDLES (bit 2) copies standard bindings, CLONE_COPY_CWD (bit 3) copies current directories and the active drive alias, and CLONE_COPY_ALL_HANDLES (bit 4) copies every descriptor binding when CONF_WITH_PROCESS_FILES is enabled. The latter includes standard handles. Independent descriptor tables share underlying open files and file positions. Resource-copy flags are invalid with CLONE_SAME_PROCESS. A new shared-VM process starts with no selected DTA or search state.",
     "The entry function takes the opaque argument. A normal return terminates its THREAD with status zero. Set tls to null. Output words must be writable, native-aligned and disjoint from one another and from the entry, return-bridge and startup-stack areas.",
     "Each field occupies four bytes, including pointer values on x32. Structure alignment is two on 68k and four on ARM/x32. Entry address and startup stack have additional architecture constraints. The configured stack alignment/minimum is 2/16 bytes on 68k, 8/16 on ARM and 16/256 on x32. Entry address alignment is 2, 4 and 1 bytes respectively.",
-    "On signal-enabled builds, an entry-point THREAD starts with the creator’s signal mask and no active handler return frame."
+    "On signal-enabled builds, an entry-point THREAD starts with the creator’s signal mask and no active handler return frame.",
+    "On m68k, CLONE_PRIVATE_PID (bit 6) starts an explicit-entry PROCESS from a private snapshot. CLONE_MOVE_BLOCKS (bit 7) with that mode transfers the associated Mbindalloc blocks only after successful publication. OrthoTOS uses these flags for Pexec modes 6 and 106. CLONE_VM shared children get separate userspace runtime records through Pinfo."
   ],
   "result": "Returns a positive TID. Optional child_tid and child_pid stores publish initial identities only. Invalid flags, size, alignment or TLS return EINVAL. Bad ranges return EIMBA. Allocation and backing failures can return ENSMEM or EREADF. An exhausted identity or task limit can return EAGAIN. Unsupported policies return EINVFN without publication.",
   "config": "Requires a managed user process with CONF_WITH_MULTITHREADING. This option defaults on for eligible x32, ARMv7 and 68k builds with user address spaces. The caller also needs usable architecture startup. The function signature describes the GEMDOS wrapper ABI.",
@@ -87,7 +88,9 @@
     "Pthjoin",
     "Ptermgrp",
     "Pexec",
-    "Pfork"
+    "Pfork",
+    "Mbindalloc",
+    "Pinfo"
   ],
   "layout": {
     "caption": "ptos_clone_args with optional child_pid",

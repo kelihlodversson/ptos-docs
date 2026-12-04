@@ -7,13 +7,11 @@ import { pollConfig } from './polling';
 
 type Result = Binding & { source: string; extraSource?: string; sdkSource?: string; limitation?: string };
 type Gemdos = { args: string; config?: string; source?: string };
-type AesOperation = { opcode: number; config?: string };
 const gemdos: Record<number, Gemdos> = inventory.gemdos;
 const bios: Record<number, string> = inventory.bios;
 const xbios: Record<number, string> = inventory.xbios;
 const xbiosConfig: Partial<Record<number, string>> = inventory.xbiosConfig;
 const xhdi: Record<number, string> = inventory.xhdi;
-const aesNative: Record<string, AesOperation> = inventory.aesNative;
 const aesLibrary: Record<string, string> = inventory.aesLibrary;
 const legacyVdi: Record<number, string[]> = inventory.legacyVdi;
 const hex = (number: number) => `0x${number.toString(16).toUpperCase()}`;
@@ -120,20 +118,25 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
 
   if (page.subsystem === 'GEMDOS') {
     const entry = gemdos[opcode];
-    if (name === 'fpoll' || name === 'fselect') {
-      const limitation = requires(pollConfig);
-      if (cpu === '68k') return trap('bdos/bdosmain.c', [], limitation);
-      const adapter = t('C adapter in libcmini over Fpoll_time64.', 'C-Adapter in libcmini über Fpoll_time64.');
+    if (['fpoll', 'fselect', 'fgetdta', 'fsetdta', 'fsfirst', 'fsnext'].includes(name)) {
+      const poll = ['fpoll', 'fselect'].includes(name);
+      const adapter = poll ? 'pt/libc implements this call over Fpoll_time64.'
+        : 'pt/libc keeps the DTA and search state in userspace and uses native directory handles for enumeration.';
+      const sdkSources: Record<string, string> = {
+        fpoll: 'sources/cmpt_poll.c', fselect: 'sources/cmpt_poll.c',
+        fgetdta: 'sources/cmpt_dta.c', fsetdta: 'sources/cmpt_dta.c',
+        fsfirst: 'sources/cmpt_search.c', fsnext: 'sources/cmpt_search.c',
+      };
       return {
-        status: 'implemented', scope: `${scope} · libcmini`, source: 'bdos/bdosmain.c', sdkSource: 'sources/fpoll_time64.c',
-        limitation: `${limitation} ${adapter}`,
-        detail: `${adapter} ${limitation} ` + t('The legacy opcode returns EINVFN on this target.',
-          'Der historische Opcode liefert auf diesem Ziel EINVFN.'),
+        status: 'implemented', scope: `${scope} · pt/libc userspace binding`,
+        source: 'bdos/bdosmain.c', sdkSource: sdkSources[name],
+        limitation: poll ? requires(pollConfig) : 'Userspace binding. The native kernel does not dispatch the historical opcode.',
+        detail: adapter + (cpu === '68k' ? ' Installed OrthoTOS also handles the classic PRG trap.'
+          : ' The native kernel does not dispatch the historical opcode.'),
       };
     }
-    if (opcode === 0x4b && cpu !== '68k') return unavailable('bdos/bdosmain.c', t(
-      'Raw Pexec returns EINVFN before reading its arguments. Use Pexecve for native launch.',
-      'Der direkte Pexec-Aufruf liefert EINVFN, bevor er die Argumente liest. Native Programme verwenden Pexecve.'));
+    if (opcode === 0x4b) return unavailable('bdos/bdosmain.c',
+      'Use Pexecve for native launch. On m68k, OrthoTOS handles the historical trap for classic PRGs.');
     if (!entry || name === 'srealloc' && cpu !== '68k') return unavailable('bdos/bdosmain.c');
     if (name === 'maddalt' && cpu === 'x32') return unavailable('bdos/uaccess.c', t(
       'The kernel can add alternate RAM, but the ring-3 call returns EACCDN.',
@@ -251,37 +254,17 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
             'Nur ein Teil der historischen Modi ist implementiert. Siehe Kompatibilitätsmatrix.') : ''),
       };
     }
-    const entry = aesNative[symbol];
-    const source = 'aes/gemsuper.c';
-    const yieldCall = name === '_appl_yield';
-    if (!yieldCall && (!entry || entry.opcode !== opcode)) return unavailable(source);
-    const trapEntry = cpu === '68k' ? 'TRAP #2' : 'SVC #2';
-    const [selector, param] = cpu === '68k' ? ['D0', 'D1'] : ['R0', 'R1'];
-    return {
-      status: 'implemented', scope: scope + ' · CONF_WITH_AES', source,
-      extraSource: `aes/arch/${cpu === '68k' ? 'm68k' : 'arm'}/gemdosif.S`,
-      limitation: [singleSpace, requires('CONF_WITH_AES'), entry?.config && requires(entry.config)].filter(Boolean).join(' '),
-      detail: yieldCall
-        ? t(`Enter with ${trapEntry}. Selector 0xC9 runs the AES dispatcher without a parameter block.`,
-          `Aufruf mit ${trapEntry}. Selektor 0xC9 startet den AES-Dispatcher ohne Parameterblock.`)
-        : t(`Enter with ${trapEntry}. Use a native AES parameter block. Kernel AES requires a single address space.`,
-          `Aufruf mit ${trapEntry} und nativem AES-Parameterblock. Kernel-AES benötigt einen gemeinsamen Adressraum.`)
-          + (entry?.config ? ' ' + requires(entry.config) : ''),
-      registers: yieldCall ? [[selector, '0xC9']]
-        : [[selector, '0xC8'], [param, t('Pointer to AESPB', 'Zeiger auf AESPB')], ['AESPB.control[0]', String(opcode)]],
-    };
+    return unavailable('doc/native-targets.txt',
+      'Native AES on pTOS uses x32 libaes. The kernel AES trap was retired.');
   }
 
   if (page.subsystem === 'VDI') {
     const source = cpu === 'x32' ? 'vdi/x32/vdi_client.c' : 'vdi/vdi_main.c';
+    if (cpu !== 'x32') return unavailable('doc/native-targets.txt',
+      'Native graphical applications currently use the x32 desktop stack. The legacy VDI trap requires the retired single-address-space configurations.');
     const vdiSubcode = name === 'vqt_real_extent' ? 4200 : subcode;
-    if (cpu !== 'x32' && ['v_get_outline', 'v_getoutline', 'v_savecache', 'v_loadcache'].includes(name)) {
-      return unavailable('vdi/vdi_speedo.c', opcode === 243
-        ? t('The handler returns zero points.', 'Der Handler liefert null Punkte.')
-        : t('The handler returns −1. There is no on-disk cache.', 'Der Handler liefert −1. Es gibt keine Cache-Datei.'));
-    }
     if (!vdiOperation(name, opcode, vdiSubcode) ||
-      cpu === 'x32' && (!inventory.x32Vdi.includes(opcode) || vdiSubcode !== (opcode === 11 ? 1 : 0))) {
+      (!inventory.x32Vdi.includes(opcode) || vdiSubcode !== (opcode === 11 ? 1 : 0))) {
       return unavailable(source);
     }
     const control: Register[] = [['control[0]', String(opcode)], ['control[5]', String(vdiSubcode)]];
@@ -289,29 +272,13 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
       ? t('Installing a callback requires CONF_WITH_USER_CALLBACKS.', 'Callbacks erfordern CONF_WITH_USER_CALLBACKS.') : '';
     const mode = opcode === 102 ? t('Only vq_extnd(1) is implemented (intin[0] = 1).',
       'Nur vq_extnd(1) ist implementiert (intin[0] = 1).') : '';
-    if (cpu === 'x32') return {
+    return {
       status: 'implemented', scope: scope + ' · CONF_WITH_X32_VDI', source, extraSource: 'doc/vdi-x32.txt',
       limitation: [requires('CONF_WITH_X32_VDI'), callback, mode].filter(Boolean).join(' '),
       detail: [t('Call the x32 SDK wrapper or vdi(VDIPB *) from libptos-vdi.a. The client translates the parameter block to typed class 0x100 requests. The legacy GEM trap is unavailable to ring-3 callers.',
         'SDK-Bindung oder vdi(VDIPB *) aus libptos-vdi.a aufrufen. Der Client übersetzt den Parameterblock in typisierte Aufrufe der Klasse 0x100. Der alte GEM-Trap ist in Ring 3 nicht verfügbar.'),
         callback, mode].filter(Boolean).join(' '),
       registers: control,
-    };
-    const font = (name === 'vqt_ext_name' || opcode === 190 || opcode >= 229) &&
-      t('Requires active built-in GDOS and CONF_WITH_VDI_SCALABLE_FONTS.',
-        'Erfordert aktives integriertes GDOS und CONF_WITH_VDI_SCALABLE_FONTS.');
-    const wheel = opcode === 134 && requires('CONF_WITH_EXTENDED_MOUSE');
-    const trapEntry = cpu === '68k' ? 'TRAP #2' : 'SVC #2';
-    const [selector, param] = cpu === '68k' ? ['D0', 'D1'] : ['R0', 'R1'];
-    return {
-      status: 'implemented', scope,
-      source: font && name === 'vqt_ext_name' ? 'vdi/vdi_text.c' : source,
-      extraSource: `bdos/arch/${cpu === '68k' ? 'm68k' : 'arm'}/uspaceasm.S`,
-      limitation: [singleSpace, font, wheel].filter(Boolean).join(' '),
-      detail: [t(`Enter with ${trapEntry} on single-address-space builds. Pass a native VDI parameter block and read results from its output arrays.`,
-        `Aufruf mit ${trapEntry} ohne getrennte Adressräume. Die Ergebnisse stehen in den Ausgabefeldern des nativen VDI-Parameterblocks.`),
-        font, wheel].filter(Boolean).join(' '),
-      registers: [[selector, '0x73'], [param, t('Pointer to VDIPB', 'Zeiger auf VDIPB')], ...control],
     };
   }
 

@@ -31,7 +31,7 @@ jobs:
           node --input-type=module <<'JS' >> "$GITHUB_OUTPUT"
           import { readFileSync } from 'node:fs';
           const sources = JSON.parse(readFileSync('src/data/sources.json', 'utf8'));
-          for (const key of ['ptos', 'paratos', 'libcmini']) {
+          for (const key of ['ptos', 'paratos', 'libcmini', 'ptLibcIntegration']) {
             const { repo, revision } = sources[key];
             if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !/^[a-f0-9]{40}$/.test(revision)) throw new Error(key);
             console.log(`${key}_repo=${repo}\n${key}_revision=${revision}`);
@@ -51,13 +51,19 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          repository: ${{ steps.sources.outputs.ptLibcIntegration_repo }}
+          ref: ${{ steps.sources.outputs.ptLibcIntegration_revision }}
+          path: .upstream/pt-libc-integration
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
           repository: ${{ steps.sources.outputs.paratos_repo }}
           ref: ${{ steps.sources.outputs.paratos_revision }}
           path: .upstream/ParaTos
           persist-credentials: false
       - run: npm ci
       - run: node scripts/import-native-bindings.mjs .upstream/pTOS --check
-      - run: node scripts/validate-upstream.mjs .upstream/pTOS .upstream/libcmini .upstream/ParaTos
+      - run: node scripts/validate-upstream.mjs .upstream/pTOS .upstream/libcmini .upstream/ParaTos .upstream/pt-libc-integration
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - name: Upload GitHub Pages artifact
@@ -93,7 +99,8 @@ jobs:
             /reference/fclose/ /reference/pexec/ /reference/pexecve/ /reference/appl_init/ /reference/ssystem/ \
             /reference/fpoll-time64/ /subsystems/gemdos/file-functions/fpoll/ /subsystems/gemdos/file-functions/fselect/ /subsystems/gemdos/file-functions/fcntl/ \
             /subsystems/gemdos/directory-functions/paths-and-drive-aliases/ /subsystems/gemdos/directory-functions/dgetcwd/ \
-            /subsystems/gemdos/support-for-alternative-file-systems/ \
+            /subsystems/gemdos/support-for-alternative-file-systems/ /subsystems/gemdos/directory-functions/directory-handles/ \
+            /os-variants/ptos/pt-libc/ /os-variants/ptos/prg-interpreters/ /reference/pinfo/ /reference/psetunimpl/ /reference/mbindalloc/ \
             /reference/shel-writeve/ /reference/shel-readve/ /reference/pexecve-guest-ssystem/ \
             /subsystems/gemdos/file-functions/fpipe/ /subsystems/gemdos/signals/ /subsystems/gemdos/process-functions/psigaction/ \
             /subsystems/cuis/ /subsystems/cuis/sessions/ /reference/cuis-session-query/ \

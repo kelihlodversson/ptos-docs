@@ -24,7 +24,24 @@
         }
       ]
     }
-  }
+  },
+  "sectionSources": [
+    [
+      "ptos",
+      "include/directory.h",
+      "GEMDOS selectors and XATTR layout"
+    ],
+    [
+      "ptos",
+      "bdos/directory.c",
+      "Native directory dispatcher"
+    ],
+    [
+      "ptos",
+      "doc/directory-api.md",
+      "Directory and volume contract"
+    ]
+  ]
 }
 -->
 
@@ -91,4 +108,11 @@ trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
 lea       $A(sp),sp    ; Correct stack
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<section aria-labelledby="ptos-directory-call"><h2 id="ptos-directory-call" class="prm-section-heading ruled">pTOS behavior</h2>
+<p>Write the mounted volume’s label. A provider without write-label support returns <code>EACCDN</code>. A read-only FAT volume returns <code>EWRPRO</code>. Label operations leave open directory positions and the DTA unchanged.</p>
+<p>Available on native 68k, ARM and x32, with either XFS or direct FAT. See <a href="/subsystems/gemdos/directory-functions/directory-handles/">Directory handles and name encodings</a>.</p>
+</section>
 </template>

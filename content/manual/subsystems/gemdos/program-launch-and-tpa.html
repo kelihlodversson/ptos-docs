@@ -40,37 +40,30 @@
 -->
 
 <template data-part="introduction">
-<p>Use <a href="/reference/pexecve/">Pexecve</a> for native vector-based launch. On m68k,
-  <a href="/reference/pexec/">Pexec</a> also launches ELF and classic GEMDOS PRG programs when their loaders are enabled.
-  Classic PRG startup places a basepage in the program’s Transient Program Area (TPA).
-  On ARM and x32, pTOS can launch compatible 68k PRG binaries through ParaTOS.</p>
+<p>Use <a href="/reference/pexecve/">Pexecve</a> for native vector-based launch on pTOS. ELF is loaded by the kernel on all targets.
+  On m68k, OrthoTOS launches legacy PRGs on the native CPU. On ARM and x32, ParaTOS emulates them.</p>
 </template>
 
 <template data-part="section">
-<section aria-labelledby="elf-startup"> <h2 id="elf-startup" class="prm-section-heading ruled">ELF startup and memory in pTOS</h2> <p>Use <a href="/reference/pexecve/">Pexecve(0)</a> to load and run a native ELF executable with explicit vectors.
-    Link libcmini’s <code>elfcrt0.o</code> for static ELF vector entry. On classic 68k with a shared address space,
-<code>CONF_WITH_M68K_SHARED_EXEC</code> enables <code>Pexecve(0)</code> for the configured PRG or ELF loader.
-    On 68k, <a href="/reference/pexec/">Pexec(0)</a> also loads ELF when enabled, and <code>Pexec(3)</code> rejects staged ELF with <code>EPLFMT</code>.</p> <div class="table-scroll" tabindex="0" role="region" aria-label="ELF image placement and startup">  <table class="prm-rule-table"> <caption>ELF image placement and startup</caption> <thead><tr><th scope="col">Launch path</th><th scope="col">Memory placement</th><th scope="col">Initial entry</th></tr></thead> <tbody> <tr><th scope="row">Static ELF, single address space</th> <td class="table-prose">Load segments into the TPA following the basepage, with padding where alignment requires it.
-            Standard ELF entry reserves a 256 KiB stack area in the child’s TPA, which holds the initial vectors.</td> <td class="table-prose"><code>Pexecve(0)</code> on shared ARM and classic 68k uses the standard ELF stack.
-            Classic 68k <code>Pexec(0)</code> uses it for <a href="/os-variants/ptos/elf-entry/#entry-note">marked ELF</a> with
-<code>CONF_WITH_M68K_SHARED_EXEC</code>. Unmarked images keep basepage entry.</td></tr> <tr><th scope="row">Static ELF, private address space</th> <td class="table-prose">Load segments directly into the process’s private pages. The TPA holds the basepage. The image,
-            startup storage and user stack occupy their own ranges.</td> <td>Vector launch enters the executable at <code>AT_ENTRY</code> with the stack pointer at <code>argc</code>.
-            Private 68k <code>Pexec</code> modes 0, 100 and 200 derive the same ELF entry vectors from the classic tail and environment.</td></tr> <tr><th scope="row">ELF with <code>PT_INTERP</code></th> <td class="table-prose">Map the executable, interpreter and initial stack into the child’s private address space.
-            The interpreter resolves shared-library dependencies before it transfers control to the executable.</td> <td class="table-prose">The interpreter starts with its stack pointer at <code>argc</code>, followed by <code>argv</code>,
-<code>envp</code> and the auxiliary vector. See <a href="/os-variants/ptos/elf-entry/">ELF32 process entry</a>.</td></tr> </tbody> </table>  </div> <p>At standard ELF entry, use <code>AT_PTOS_BASEPAGE</code> to find the basepage. Classic programs and accessories use
-    the <a href="/os-variants/ptos/elf-entry/#basepage-entry">basepage entry convention</a>.
-    Shared-address-space kernel AES can give marked ELF accessories the same <a href="/os-variants/ptos/elf-entry/#startup-role">standard stack</a>
-with the accessory role.</p> <p>For static ELF, <code>p_tbase</code> holds the relocated entry address and <code>p_dlen</code> is zero.
-    The ELF loader reports the file-backed image through <code>p_tlen</code> and the trailing region through
-<code>p_bbase</code> and <code>p_blen</code>. Use the <code>PT_LOAD</code> records for individual segment boundaries.</p> <p>The classic TPA shrink example below applies to a 68k PRG. If its startup code reserves the stack in BSS,
-<code>p_blen</code> already includes those bytes.
-    See also <a href="/subsystems/gemdos/the-program-format/#elf-executables">The program format</a>.</p> </section>
-<p>Relative executable paths use the current directory of their selected drive alias. A trusted launch directory can
-  choose the child’s initial alias. Image replacement preserves the existing PROCESS’s active alias and current directories.
+<section aria-labelledby="elf-startup">
+<h2 id="elf-startup" class="prm-section-heading ruled">ELF startup and memory in pTOS</h2>
+<p>A native process has private user pages. For static ELF, the kernel maps its load segments, prepares the basepage and stack, and enters at <code>AT_ENTRY</code>.
+  For a <code>PT_INTERP</code> launch, it also maps the runtime linker and enters it first. The linker resolves shared-library dependencies before entering the application.</p>
+<p>The initial stack contains <code>argc</code>, <code>argv</code>, <code>envp</code> and the auxiliary vector. Use <code>AT_PTOS_BASEPAGE</code> to find the basepage.
+  The image and stack have their own ranges. Use ELF <code>PT_LOAD</code> records for individual segment boundaries.
+  Link pt/libc’s <code>elfcrt0.o</code> for native static and shared C programs.
+  See <a href="/os-variants/ptos/elf-entry/">ELF32 process entry</a> for registers and auxiliary values.</p>
+<p>Relative executable paths use the selected drive alias’s current directory.
+  Image replacement preserves the existing PROCESS’s active alias and current directories.
   See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
+</section>
 </template>
 
 <template data-part="body">
+<p>A <a href="/os-variants/ptos/ptos-ini/">PTOS.INI</a> rule hands classic <code>60 1A</code> PRGs to the configured native ELF interpreter.
+  The interpreter prepares a legacy basepage, TEXT, DATA, BSS and stack. See <a href="/os-variants/ptos/prg-interpreters/">OrthoTOS and ParaTOS</a>
+  for the host-specific entry and <a href="/reference/pexec/">Pexec</a> for staged modes. The historical TPA shrink example below applies to PRGs.</p>
+
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/gemdos.u -->
 <a id="TPA_20and_20Program_20launch"></a>
 <a id="Transient_20Program_20Area"></a>

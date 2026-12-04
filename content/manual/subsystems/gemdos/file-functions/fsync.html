@@ -120,3 +120,11 @@ addq.l    #4,sp        ; Correct stack
 </pre>
 <!-- END_TOS.HYP -->
 </template>
+
+<template data-part="notes">
+<section aria-labelledby="ptos-writeback"><h2 id="ptos-writeback" class="prm-section-heading ruled">pTOS writeback</h2>
+<p>With <code>CONF_WITH_GEMDOS_SYNC</code>, <code>Sync()</code> and <code>Fsync(WORD fd)</code> both request global filesystem writeback. As in FreeMiNT, the descriptor is ignored, including negative values. File positions and ownership are unchanged. XFS builds enable both calls.</p>
+<p>The call attempts all participating providers, returning the first writeback error. A failed write can be retried on the same medium. A zero result means the block driver accepted the writes. Power-loss durability also depends on the device’s write cache.</p>
+<p>See <a href="/subsystems/gemdos/support-for-alternative-file-systems/#xfs-writeback">FAT and block writeback</a>.</p>
+</section>
+</template>

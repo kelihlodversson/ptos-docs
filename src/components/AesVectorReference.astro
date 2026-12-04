@@ -30,11 +30,11 @@ const companion = read ? 'shel_writeve' : 'shel_readve';
       <Fact label="Description">{call.description.map(text => <p>{text}</p>)}</Fact>
       <Fact label="Return Value">{call.result}</Fact>
       <Fact label="Availability">pTOS x32 with <code>CONF_WITH_LIBAES</code> and matching GEMlib and libcmini.
-        The classic kernel AES provides <a href={`/subsystems/aes/shell-library/${legacy.replaceAll('_', '-')}/`}>{legacy}</a>.</Fact>
+        The historical AES interface provides <a href={`/subsystems/aes/shell-library/${legacy.replaceAll('_', '-')}/`}>{legacy}</a>.</Fact>
     </dl>
     <TargetPanels>
-      <CallingConvention slot="68k" binding={{ status: 'unsupported', scope: '68k kernel AES', detail: 'The 68k kernel AES has no vector shell entry.' }} />
-      <CallingConvention slot="arm" binding={{ status: 'unsupported', scope: 'ARM kernel AES', detail: 'The ARM kernel AES has no vector shell entry.' }} />
+      <CallingConvention slot="68k" binding={{ status: 'unsupported', scope: 'pTOS 68k', detail: 'Native pTOS provides vector shell entry through x32 libaes.' }} />
+      <CallingConvention slot="arm" binding={{ status: 'unsupported', scope: 'pTOS ARM', detail: 'Native pTOS provides vector shell entry through x32 libaes.' }} />
       <CallingConvention slot="x32" binding={{ status: 'experimental', scope: 'pTOS userspace libaes',
         detail: `Use the x32 C calling convention. GEMlib delegates to mt_${call.name} in libaes.so, passing its AESGLOBAL as the final argument. Call that entry directly to supply your own registered AESGLOBAL.` }} />
       <GfaBinding slot="gfa" />

@@ -24,7 +24,24 @@
         }
       ]
     }
-  }
+  },
+  "sectionSources": [
+    [
+      "ptos",
+      "include/directory.h",
+      "GEMDOS selectors and XATTR layout"
+    ],
+    [
+      "ptos",
+      "bdos/directory.c",
+      "Native directory dispatcher"
+    ],
+    [
+      "ptos",
+      "doc/directory-api.md",
+      "Directory and volume contract"
+    ]
+  ]
 }
 -->
 
@@ -138,4 +155,11 @@ trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
 addq.l    #8,sp        ; Correct stack
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<section aria-labelledby="ptos-directory-call"><h2 id="ptos-directory-call" class="prm-section-heading ruled">pTOS behavior</h2>
+<p>Open directory handles independently of the DTA. Pass mode 0 for a UTF-8 name preceded by a four-byte caller-endian index, or mode 1 (<code>TOS_SEARCH</code>) for the NUL-terminated 8.3 alias alone. Any other mode returns <code>ERANGE</code>. A successful open returns a positive opaque handle owned by the calling PROCESS. Use <code>Dclosedir</code> to release it.</p>
+<p>Available on native 68k, ARM and x32, with either XFS or direct FAT. See <a href="/subsystems/gemdos/directory-functions/directory-handles/">Directory handles and name encodings</a>.</p>
+</section>
 </template>

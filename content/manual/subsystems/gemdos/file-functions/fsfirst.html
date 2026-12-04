@@ -204,3 +204,10 @@ addq.l    #8,sp        ; Correct stack
 Fehler%=Gemdos(&H4E,L:filename%,W:attr%)
 <!-- END_TOS.HYP -->
 </template>
+
+<template data-part="notes">
+<section aria-labelledby="ptos-userspace-search"><h2 id="ptos-userspace-search" class="prm-section-heading ruled">pTOS userspace binding</h2>
+<p>Build native C code with pt/libc. It implements the DTA and 8.3 search binding in userspace and uses native directory handles for enumeration. For new code, use <a href="/subsystems/gemdos/directory-functions/directory-handles/">directory handles</a> directly to avoid shared DTA state.</p>
+<p>For a legacy 68k binary, OrthoTOS handles the original trap on native m68k and ParaTOS handles it on ARM/x32. Both preserve the guest’s DTA layout. The native kernel no longer implements the raw opcode.</p>
+</section>
+</template>

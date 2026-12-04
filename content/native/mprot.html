@@ -23,7 +23,8 @@
   ],
   "description": [
     "Changes the permissions of an entire validated range of caller-owned mappings. Eligible PT_INTERP ELF image segment pages can also be protected in shared-ELF builds.",
-    "An unbacked reservation stays unbacked. Hardware execute-disable is absent on 68040, so readable or writable pages there can still be executable."
+    "An unbacked reservation stays unbacked. Hardware execute-disable is absent on 68040, so readable or writable pages there can still be executable.",
+    "On m68k, PROT_M68K_TEXTDATA (0x100) used alone permits one private mmap page to contain writable data and code. Pass exactly 4096 bytes and a page-aligned address. Complete ELF image pages and unmapped holes are ineligible."
   ],
   "result": "Zero on success. Unknown protection bits return EINVAL, WRITE | EXEC returns EACCDN, and holes or ranges outside the caller’s mappings return EIMBA.",
   "config": "Requires CONF_WITH_MMAP and isolated, demand-paged user address spaces. Verified configurations include x32, ARM MMU and 68040 MMU. Flat-address-space builds return EINVFN.",
@@ -62,7 +63,8 @@
   ],
   "related": [
     "Mmap",
-    "Munmap"
+    "Munmap",
+    "Mbindalloc"
   ]
 }
 -->

@@ -1,0 +1,69 @@
+<!--
+{
+  "name": "Mbindalloc",
+  "title": "Bind private mappings to a logical GEMDOS allocation",
+  "opcode": 406,
+  "prototype": "long Mbindalloc(unsigned long base, long bytes, unsigned long related);",
+  "args": [
+    [
+      "base",
+      4,
+      "Logical base address, which can fall inside the first page"
+    ],
+    [
+      "bytes",
+      4,
+      "Positive logical size, 0 to query size, or −1 to query an idle allocation"
+    ],
+    [
+      "related",
+      4,
+      "Zero or the logical base of a previously bound block immediately above this block"
+    ]
+  ],
+  "description": [
+    "A positive length binds contiguous, complete private mmap runs into a logical allocation. The block can then be released with Mfree or trimmed with Mshrink. Base and size describe the logical byte range within those runs.",
+    "A query with a nonzero related address checks the recorded relationship. The idle query also checks that no lease pins the range. OrthoTOS uses this relationship to pair a PRG’s TPA and environment for staged execution."
+  ],
+  "modes": [
+    [
+      "0 · MBLOCK_SIZE",
+      "Return the logical size of the bound range."
+    ],
+    [
+      "−1 · MBLOCK_IDLE_SIZE",
+      "Return its logical size when the range is idle."
+    ]
+  ],
+  "result": "E_OK for a successful bind, the logical byte count for a successful query, or a negative GEMDOS error.",
+  "config": "Native m68k MMU kernel with CONF_WITH_MMAP.",
+  "paraTos": "OrthoTOS uses this native m68k call for staged PRGs. It is not a guest compatibility call.",
+  "targets": {
+    "arm": "Mbindalloc is a native m68k extension.",
+    "x32": "Mbindalloc is a native m68k extension."
+  },
+  "sources": [
+    [
+      "ptos",
+      "include/mman.h",
+      "Mbindalloc selector and argument contract"
+    ],
+    [
+      "ptos",
+      "bdos/bdosmain.c",
+      "m68k GEMDOS dispatch"
+    ],
+    [
+      "paratos",
+      "host/orthotos/pexec.c",
+      "Staged TPA and environment ownership"
+    ]
+  ],
+  "related": [
+    "Mmap",
+    "Munmap",
+    "Pclone",
+    "Pexec"
+  ]
+}
+-->

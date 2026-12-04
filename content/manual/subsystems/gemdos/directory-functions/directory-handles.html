@@ -1,0 +1,45 @@
+<!--
+{
+  "title": "Directory handles and name encodings",
+  "description": "Enumerate UTF-8 names or legacy 8.3 aliases without a DTA.",
+  "sectionSources": [
+    ["ptos", "doc/directory-api.md", "Directory, name encoding and XATTR contract"],
+    ["ptos", "bdos/directory.c", "Common directory syscall implementation"],
+    ["ptos", "doc/process-search-snapshot.md", "Ownership and runtime records"],
+    ["libcmini", "tests/dirent/search.c", "pt/libc directory and compatibility tests"]
+  ]
+}
+-->
+
+<template data-part="body">
+<p>Open a separate <a href="/subsystems/gemdos/directory-functions/dopendir/">Dopendir</a> handle for each enumeration.
+  Read with <a href="/subsystems/gemdos/directory-functions/dreaddir/">Dreaddir</a> or use
+  <a href="/subsystems/gemdos/directory-functions/dxreaddir/">Dxreaddir</a> for attributes.
+  <a href="/subsystems/gemdos/directory-functions/drewinddir/">Drewinddir</a> restarts the cursor and
+  <a href="/subsystems/gemdos/directory-functions/dclosedir/">Dclosedir</a> consumes it. These calls are available on native 68k, ARM and x32.</p>
+
+<h2 id="directory-record" class="prm-section-heading ruled">Directory record</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Directory record by name mode">
+  <table class="prm-rule-table">
+    <caption>Directory record by name mode</caption>
+    <thead><tr><th scope="col">Mode</th><th scope="col">Index</th><th scope="col">Filename</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">0 · Normal</th><td>32 bits at offset 0, caller byte order</td><td>UTF-8 at offset 4, followed by NUL</td></tr>
+      <tr><th scope="row">1 · <code>TOS_SEARCH</code></th><td>Omitted</td><td>Legacy 8.3 alias at offset 0, followed by NUL</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The index belongs to the filesystem. Use it with that filesystem’s identity. Size the buffer for the selected mode and count all bytes, including NUL. If a buffer is too small, retry the same read with a larger buffer. A successful <code>Dxreaddir</code> reports metadata status separately from entry status.</p>
+
+<h2 id="name-encodings" class="prm-section-heading ruled">Pathname encoding</h2>
+<p>pTOS reads a pathname as strict UTF-8 if the entire argument is valid. Otherwise it decodes the entire argument with the Atari ST character mapping.
+  A lookup failure keeps the original interpretation. If a call takes two paths, pTOS determines their encodings independently.
+  XFS FAT preserves the stored VFAT spelling. <a href="/subsystems/gemdos/directory-functions/dpathconf/"><code>Dpathconf</code></a> reports limits for the mounted provider.</p>
+<p><a href="/subsystems/gemdos/directory-functions/dgetcwd/">Dgetcwd</a> returns the canonical UTF-8 working directory.
+  <a href="/subsystems/gemdos/directory-functions/dgetpath/">Dgetpath</a> returns the verified short spelling where the provider can supply one.
+  See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a> for drive selection and limits.</p>
+
+<h2 id="directory-ownership" class="prm-section-heading ruled">Cursor ownership</h2>
+<p>Threads in a PROCESS share its open directory handles. A private fork receives the same handle numbers with independently cloned positions, when the provider can clone the iterators. If it cannot, fork fails before the child is published. A fresh executable starts with no directory cursors. Media removal invalidates reads and rewinds while retaining the owner’s right to close.</p>
+<p>pt/libc’s <code>opendir</code>, <code>readdir</code>, <code>rewinddir</code> and <code>closedir</code> use these calls. Its static m68k library falls back to native legacy TOS searches only when <code>Dopendir</code> returns <code>EINVFN</code>. See <a href="/os-variants/ptos/pt-libc/">pt/libc</a> for the shared runtime and compatibility library.</p>
+</template>

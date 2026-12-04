@@ -29,8 +29,8 @@
       ],
       [
         "libcmini",
-        "sources/fpoll_time64.c",
-        "libcmini compatibility adapters"
+        "sources/cmpt_poll.c",
+        "pt/libc compatibility adapters"
       ],
       [
         "libcmini",
@@ -186,8 +186,7 @@ As of the first in MultiTOS integrated MiNT version 1.04 and
 
 <pre class="prm-code"><code>int Fselect(unsigned short timeout, void *read_mask, void *write_mask, void *except_mask);</code></pre>
 
-<p>These C declarations describe the ARM and x32 libcmini adapters. They call the native <code>0x194</code> trap.
-      On 68k, libcmini uses the original <code>TRAP #1</code> opcode shown on this page. Both paths require
+<p>The pTOS binding in pt/libc calls native <code>Fpoll_time64</code> (opcode <code>0x194</code>) on all three architectures. OrthoTOS handles the original m68k trap for guest PRGs. The native readiness interface requires
 <code>CONF_WITH_FPOLL_TIME64</code> and a supported managed caller.</p>
 
 <p>ParaTOS supports this legacy call through its POSIX backend. The pTOS-hosted guest dispatcher leaves it unimplemented.</p>

@@ -44,42 +44,14 @@
   ],
   "targets": {
     "68k": {
-      "status": "implemented",
-      "scope": "Single-address-space pTOS with CONF_WITH_AES",
-      "detail": "The GEM binding supplies an AES parameter block. The control array begins with 10, and int_out[0] receives the application ID. Builds with CONF_WITH_USER_ASPACE or CONF_WITH_PROCESS_ASPACES exclude kernel AES. Native libaes ports to those configurations are architecture follow-ups. Enter TRAP #2 with D0 = 0xC8 and D1 pointing to AESPB.",
-      "registers": [
-        [
-          "D0",
-          "GEM AES selector 0xC8"
-        ],
-        [
-          "D1",
-          "32-bit AESPB pointer"
-        ],
-        [
-          "int_out[0]",
-          "Application ID or failure"
-        ]
-      ]
+      "status": "unsupported",
+      "scope": "Native pTOS 68k",
+      "detail": "pTOS retired the classic kernel AES trap. Native AES on pTOS currently runs through x32 libaes. See pTOS #898 for the remaining desktop ports."
     },
     "arm": {
-      "status": "implemented",
-      "scope": "Single-address-space pTOS with CONF_WITH_AES",
-      "detail": "The GEM binding supplies an AES parameter block. The control array begins with 10, and int_out[0] receives the application ID. Builds with CONF_WITH_USER_ASPACE or CONF_WITH_PROCESS_ASPACES exclude kernel AES. Native libaes ports to those configurations are architecture follow-ups. The traditional ARM binding uses SVC #2.",
-      "registers": [
-        [
-          "R0",
-          "AES selector 0xC8"
-        ],
-        [
-          "R1",
-          "AESPB pointer"
-        ],
-        [
-          "int_out[0]",
-          "Application ID or failure"
-        ]
-      ]
+      "status": "unsupported",
+      "scope": "Native pTOS arm",
+      "detail": "pTOS retired the classic kernel AES trap. Native AES on pTOS currently runs through x32 libaes. See pTOS #898 for the remaining desktop ports."
     },
     "x32": {
       "status": "experimental",
@@ -132,6 +104,11 @@
       "ptos",
       "tests/x32_desktop/cuis_client.c",
       "Native desktop client regression"
+    ],
+    [
+      "ptos",
+      "doc/native-targets.txt",
+      "Native desktop and shell availability"
     ]
   ],
   "paraTos": "ParaTOS appl_init coverage is unverified in this edition.",
@@ -221,7 +198,7 @@ int16_t appl_init (void)
 </template>
 
 <template data-part="availability-note">
-<p>ARM and 68k builds with per-process address spaces lack kernel AES at this revision. Native libaes ports for those configurations are <strong>planned</strong> follow-ups.</p>
+<p>pTOS retired the classic kernel AES. Its ARM and 68k builds use the console. Native libaes ports for those configurations are <strong>planned</strong> follow-ups.</p>
 </template>
 
 <template data-part="x32-note">

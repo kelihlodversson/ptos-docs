@@ -7,6 +7,8 @@
 
 <template data-part="introduction">
 <p>pTOS is an EmuTOS-derived operating system with native builds for 68k, ARM and x32.
-  Its boot files depend on the target and build configuration. These sections cover executable handlers,
-  external EmuDesk and EmuCON, fonts, and the startup ABI for native ELF programs.</p>
+  Every supported native kernel uses an MMU and private process address spaces. The shell and desktop are external ELF programs.
+  On m68k, supported machines include MMU-equipped Falcon, TT, Amiga and QEMU virt systems. ARM targets include Raspberry Pi 1 and the original Zero through Pi 4 and QEMU virt. x32 applications run on the x86-64 UEFI kernel.</p>
+<p>Raspberry Pi 1 and the original Zero switch threads cooperatively. ARM timer preemption and saved-return <a href="/reference/pfork/">Pfork</a> require ARMv7 or later.
+  See <a href="/os-variants/ptos/prg-interpreters/">OrthoTOS and ParaTOS</a> for classic PRG execution.</p>
 </template>
