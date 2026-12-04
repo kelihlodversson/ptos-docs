@@ -1,0 +1,60 @@
+<!--
+{
+  "name": "Psetunimpl",
+  "title": "Register a userspace handler for unimplemented traps",
+  "opcode": 405,
+  "prototype": "typedef void (*ptos_trap_handler)(void);\nptos_trap_handler Psetunimpl(unsigned long trap_class, ptos_trap_handler handler);",
+  "args": [
+    [
+      "trap_class",
+      4,
+      "Trap number: GEMDOS 1, BIOS 13 or XBIOS 14"
+    ],
+    [
+      "handler",
+      4,
+      "Even executable address, or NULL to unregister"
+    ]
+  ],
+  "description": [
+    "Include <psetunimpl.h> from pTOS. The three registrations belong to the calling PROCESS and are shared by its threads. Fork and vfork copy them. A new image starts with empty slots, and successful exec clears the old registrations.",
+    "The kernel dispatches only an absent opcode or an unimplemented vector slot to the handler. An implemented operation that returns EINVFN completes normally. The handler also cannot intercept supervisor calls or override privileged-call checks.",
+    "The handler runs in user mode on the calling thread, with the original registers and FPU state. At entry, SP points to the four-byte address after the TRAP instruction. The original opcode WORD is at 4(SP) and its packed arguments begin at 6(SP). Return the result in D0 and use RTS. The original caller then removes its arguments. The handler may issue syscalls, including nested traps.",
+    "OrthoTOS uses the GEMDOS registration to dispatch classic Pexec and legacy directory and polling traps in the PRG’s address space."
+  ],
+  "result": "Previous entry address, zero for an empty slot, or a negative GEMDOS error. Interpret the result as a signed long before using it as a pointer. EINVAL means an unsupported trap class and EIMBA means an invalid handler address.",
+  "config": "Native m68k with an MMU and private process address spaces.",
+  "paraTos": "OrthoTOS uses the native m68k call. The ARM/x32 and POSIX ParaTOS backends decode guest calls themselves.",
+  "targets": {
+    "arm": "ARM does not implement process-local m68k trap registration.",
+    "x32": "x32 does not implement process-local m68k trap registration."
+  },
+  "sources": [
+    [
+      "ptos",
+      "include/psetunimpl.h",
+      "Public m68k inline binding"
+    ],
+    [
+      "ptos",
+      "doc/psetunimpl.txt",
+      "Handler entry and lifecycle"
+    ],
+    [
+      "ptos",
+      "bdos/arch/m68k/uspace.c",
+      "Registration and trap return dispatch"
+    ],
+    [
+      "paratos",
+      "host/orthotos/gemdos.c",
+      "OrthoTOS GEMDOS fallback"
+    ]
+  ],
+  "related": [
+    "Pinfo",
+    "Pexec",
+    "Pexecve"
+  ]
+}
+-->

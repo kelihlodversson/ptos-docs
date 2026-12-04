@@ -66,7 +66,8 @@ scoped to the documented target and OS.
 
 Add page-specific material to the appropriate file in `content/`.
 The evidence baseline is the exact commit pinned in `src/data/sources.json`
-from pTOS `master`, alongside the pinned ParaTOS `main` commit. Cite the
+from pTOS `master`, alongside the pinned ParaTOS `main` and pt/libc `master` commits.
+Use the pTOS submodule pin for interfaces specific to the integrated pt/libc revision. Cite the
 implementation, public header, configuration and corresponding test where
 available. Scope compatibility notes to the native kernel, host backend or
 guest interface the source verifies.
@@ -74,10 +75,12 @@ guest interface the source verifies.
 ```sh
 git clone https://github.com/kelihlodversson/pTOS.git .upstream/pTOS
 git -C .upstream/pTOS fetch origin master
-git clone https://github.com/kelihlodversson/libcmini.git .upstream/libcmini
+git clone https://github.com/kelihlodversson/pt-libc.git .upstream/pt-libc
+pt_libc_integration=$(node -p "require('./src/data/sources.json').ptLibcIntegration.revision")
+git -C .upstream/pt-libc fetch origin "$pt_libc_integration"
 git clone https://github.com/SapionAps/ParaTos.git .upstream/ParaTos
 git -C .upstream/ParaTos fetch origin main
-node scripts/validate-upstream.mjs .upstream/pTOS .upstream/libcmini .upstream/ParaTos
+node scripts/validate-upstream.mjs .upstream/pTOS .upstream/pt-libc .upstream/ParaTos
 node scripts/import-native-bindings.mjs .upstream/pTOS
 node scripts/import-native-bindings.mjs .upstream/pTOS --check
 ```

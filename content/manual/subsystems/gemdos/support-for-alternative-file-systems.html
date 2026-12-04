@@ -59,6 +59,21 @@
       "ptos",
       "tests/xfs_seek/xfs_seek.c",
       "Native virtio-9p symlink checks"
+    ],
+    [
+      "ptos",
+      "doc/directory-api.md",
+      "Directory and FAT provider contract"
+    ],
+    [
+      "ptos",
+      "include/ptos_xfs_bio.h",
+      "FreeMiNT-compatible BIO table"
+    ],
+    [
+      "ptos",
+      "tests/xfs_bio.c",
+      "BIO writeback and retry regression"
     ]
   ]
 }
@@ -71,12 +86,12 @@
 
 <h2 id="xfs-builds" class="prm-section-heading ruled">Build configuration and available drivers</h2>
 
-<p><code>CONF_WITH_XFS</code> can be enabled for 68k, ARM and x86-64, on builds with or without an MMU.
+<p><code>CONF_WITH_XFS</code> can be enabled for 68k, ARM and x86-64, on native MMU builds.
   It selects <code>CONF_WITH_KPROC</code> so GEMDOS keeps the active alias and current directories in the PROCESS record.
   In custom configurations, replace <code>CONF_WITH_PLUGGABLE_FS</code> with <code>CONF_WITH_XFS</code>.
-  Small ROMs can omit XFS and use the direct FAT path. <code>CONF_WITH_XFS_TEST</code> adds test fixtures for kernel development.</p>
+  A build with XFS disabled uses the direct 8.3 FAT path. <code>CONF_WITH_XFS_TEST</code> adds test fixtures for kernel development.</p>
 
-<div class="table-scroll" tabindex="0" role="region" aria-label="pTOS filesystem drivers">  <table class="prm-rule-table"> <caption>pTOS filesystem drivers</caption> <thead><tr><th scope="col">Driver</th><th scope="col">Availability</th><th scope="col">GEMDOS behavior</th></tr></thead> <tbody> <tr><th scope="row">FAT</th><td>Built-in on all targets.</td><td>Handles unclaimed block drives. With XFS, the FAT driver uses the common namespace and keeps its native file ownership, media-change and mapping behavior.</td></tr> <tr><th scope="row">virtio-9p</th><td>QEMU <code>virt-arm</code> and <code>virt-m68k</code> with XFS and <code>CONF_WITH_VIRTIO_9P</code>.</td><td>Exposes one host directory as a GEMDOS drive, <code>Q:</code> by default. Lookup is case-insensitive with DOS 8.3 names. Directory scans use <code>Fsfirst</code> and <code>Fsnext</code>. The driver provides <code>FILESYS.readlink</code> for existing host symlinks.</td></tr> </tbody> </table>  </div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="pTOS filesystem drivers">  <table class="prm-rule-table"> <caption>pTOS filesystem drivers</caption> <thead><tr><th scope="col">Driver</th><th scope="col">Availability</th><th scope="col">GEMDOS behavior</th></tr></thead> <tbody> <tr><th scope="row">FAT</th><td>Built-in on all targets.</td><td>XFS builds use the ported FreeMiNT FAT12/16/32 driver and the kernel’s buffered block I/O (BIO) service. It supports read/write VFAT long names. Direct builds use the bundled short-name FAT driver.</td></tr> <tr><th scope="row">virtio-9p</th><td>QEMU <code>virt-arm</code> and <code>virt-m68k</code> with XFS and <code>CONF_WITH_VIRTIO_9P</code>.</td><td>Exposes one host directory as a GEMDOS drive, <code>Q:</code> by default. Long-name lookups use exact UTF-8 spelling. Directory mode 0 returns UTF-8 names, and mode 1 returns a verified 8.3 alias where available. The driver provides <code>FILESYS.readlink</code> for existing host symlinks.</td></tr> </tbody> </table>  </div>
 
 <h3 id="virtio-9p" class="prm-section-heading">Access a host directory in QEMU</h3>
 
@@ -102,23 +117,31 @@
   GEMDOS file offsets and sizes retain their 32-bit interface.</p>
 
 <ol> <li>For a FreeMiNT-style initializer, call <code>ptos_xfs_init_driver(entry)</code>. Its <code>kerinfo</code> prefix supplies
-<code>kmalloc</code>, <code>kfree</code> and <code>default_perm</code>. Other service pointers in that prefix are null.</li> <li>Call <code>ptos_xfs_mount_drive(drive, mount, driver, extensions)</code> at boot with a persistent, zero-initialized
+<code>kmalloc</code>, <code>kfree</code>, <code>default_perm</code> and optional <code>bio</code>. Other service pointers in that prefix are null.</li> <li>Call <code>ptos_xfs_mount_drive(drive, mount, driver, extensions)</code> at boot with a persistent, zero-initialized
 <code>struct ptos_xfs_mount</code> and a <code>FILESYS</code> table. Registration checks the root cookie and rejects a duplicate drive claim.</li> <li>Pass null for no extensions. Otherwise use <code>struct ptos_xfs_extensions</code> from <code>fs/xfs.h</code>, set
 <code>version</code> to <code>PTOS_XFS_EXT_VERSION</code> and <code>size</code> to the structure size, and keep the tables and driver state live for the lifetime of every alias, cookie and open file they serve.</li> </ol>
 
 <p>Provide <code>root</code> for a device root, and <code>lookup</code> for one component at a time.
   The resolver calls <code>getxattr</code> on each returned node to determine its type. Directory searches use
-  <code>opendir</code>, <code>readdir</code> and <code>closedir</code> with the <code>TOS_SEARCH</code> flag.
+  <code>opendir</code>, <code>readdir</code> and <code>closedir</code> with normal or <code>TOS_SEARCH</code> mode. Supply <code>rewinddir</code> and the size-gated <code>clone_dir</code> extension where supported.
   An ordinary file uses <code>getdev</code> to obtain its <code>DEVDRV</code>.</p>
-<p>A built-in driver can use <code>open_native</code> to return a native GEMDOS handle for a local parent and name.
-  For an existing file reached through another mount, it can supply the size-gated <code>open_cookie</code> callback
-  to open the resolved cookie directly. If it has <code>getdev</code>, the ordinary <code>FILEPTR</code> path is also available.
-  Leave the former <code>lookup_directory</code> slot, now named <code>reserved_lookup</code>, unused.
-  The resolver owns whole-path traversal.</p>
+<p>Open the resolved file through <code>getdev</code> and <code>DEVDRV.open</code>. Leave the former
+  <code>open_native</code>, <code>open_cookie</code>, and whole-path lookup slots unused. For filesystem-neutral ELF and mapping reads, supply the size-gated
+  <code>backing_size</code>, <code>read_at</code>, and optional <code>backing_key</code> callbacks. The <code>component_names</code> extension returns a UTF-8 component and its verified short alias.</p>
 
 <p>Kernel allocations use the heap where available. The non-heap implementation uses the BDOS kernel pool with a
   128-byte payload per allocation. Callbacks return GEMDOS status codes directly and must return through their caller.
-  FreeMiNT sleep/wake, timeout, locking, TTY and buffer-cache services are outside this interface.</p>
+  FreeMiNT sleep/wake, timeout, locking and TTY services are outside this interface.</p>
+
+<h2 id="xfs-writeback" class="prm-section-heading ruled">FAT and block writeback</h2>
+<p>The ported FAT driver uses the native BIO table in <code>include/ptos_xfs_bio.h</code>. Cache units belong to a physical partition and a media incarnation.
+  Dirty units stay available for retry on the same medium. Media replacement invalidates the old cache before new I/O can use that partition.
+  FAT lookup accepts the stored short alias and the long VFAT spelling. Long-name lookup uses Unicode simple case folding without normalizing the stored spelling.</p>
+<p><a href="/subsystems/gemdos/system-functions/sync/">Sync</a> and <a href="/subsystems/gemdos/file-functions/fsync/">Fsync</a>
+  flush open-file metadata, provider writeback and dirty BIO units. The first writeback error is returned while other providers are still attempted.
+  The same writeback path runs at orderly shutdown.</p>
+<p>Filesystem drivers can retain regular-file descriptions for ELF loading and file-backed <a href="/reference/mmap/">Mmap</a>.
+  Positioned I/O preserves the public file cursor. Reference and media lifetime keep the description tied to the opened object.</p>
 
 <h2 id="xfs-drive-aliases" class="prm-section-heading ruled">Drive aliases and mount crossings</h2>
 

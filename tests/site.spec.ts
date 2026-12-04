@@ -157,7 +157,7 @@ test('mobile x32 diagram shows both selector words and their bit boundaries', as
   expect(await diagram.evaluate(el => el.scrollWidth === el.clientWidth)).toBe(true);
 });
 
-for (const path of ['/', '/reference/fclose/', '/reference/pexec/', '/reference/pexecve/', '/reference/fpoll-time64/', '/reference/appl_init/', '/reference/ssystem/', cuisOverview, '/reference/cuis-endpoint-barrier/', '/os-variants/ptos/elf-entry/', '/os-variants/ptos/desktop-and-console/', '/subsystems/gemdos/', '/subsystems/gemdos/legacy-extensions/', '/conventions/protocols/argv-procedure/', '/search/', '/gfa-basic/']) {
+for (const path of ['/', '/reference/fclose/', '/reference/pexec/', '/reference/pexecve/', '/reference/fpoll-time64/', '/reference/appl_init/', '/reference/ssystem/', cuisOverview, '/reference/cuis-endpoint-barrier/', '/os-variants/ptos/elf-entry/', '/os-variants/ptos/desktop-and-console/', '/os-variants/ptos/pt-libc/', '/os-variants/ptos/prg-interpreters/', '/subsystems/gemdos/directory-functions/directory-handles/', '/reference/pinfo/', '/subsystems/gemdos/', '/subsystems/gemdos/legacy-extensions/', '/conventions/protocols/argv-procedure/', '/search/', '/gfa-basic/']) {
   test(`WCAG A/AA smoke audit at ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
@@ -251,8 +251,8 @@ test('GEMDOS format and launch topics document ELF and render the TPA layout as 
   const launch = '/subsystems/gemdos/program-launch-and-tpa/';
   const main = page.getByRole('main');
   await page.goto(format);
-  await expect(main.locator('p').first()).toContainText('On m68k, pTOS supports ELF executables and legacy GEMDOS PRG programs');
-  await expect(main.locator('p').first()).toContainText('ARM and x32, pTOS can run compatible 68k PRG binaries through ParaTOS');
+  await expect(main.locator('p').first()).toContainText('pTOS loads native ELF executables on m68k, ARM and x32');
+  await expect(main.locator('p').first()).toContainText('OrthoTOS on m68k or ParaTOS on ARM and x32');
   const formats = main.getByRole('navigation', { name: 'Program formats' });
   await formats.getByRole('link', { name: 'ELF executables' }).click();
   await expect(page).toHaveURL(`${format}#elf-executables`);
@@ -271,7 +271,7 @@ test('GEMDOS format and launch topics document ELF and render the TPA layout as 
   await page.getByRole('link', { name: 'Program launch and TPA', exact: true }).click();
   await expect(page).toHaveURL(`${launch}#elf-startup`);
   await expect(main.locator('p').first()).toContainText('Use Pexecve for native vector-based launch');
-  await expect(main.locator('p').first()).toContainText('ARM and x32, pTOS can launch compatible 68k PRG binaries through ParaTOS');
+  await expect(main.locator('p').first()).toContainText('On ARM and x32, ParaTOS emulates them');
   const startup = main.getByRole('navigation', { name: 'Program startup' });
   await startup.getByRole('link', { name: 'Classic GEMDOS PRG startup' }).click();
   await expect(page).toHaveURL(`${launch}#prg-startup`);
@@ -279,10 +279,8 @@ test('GEMDOS format and launch topics document ELF and render the TPA layout as 
   await startup.getByRole('link', { name: 'ELF startup and memory' }).click();
   await expect(page).toHaveURL(`${launch}#elf-startup`);
   await expect(main.getByRole('heading', { name: 'ELF startup and memory in pTOS' })).toBeInViewport();
-  await expect(page.getByRole('row', { name: /Static ELF, single address space/ })).toContainText('256 KiB');
-  await expect(page.getByRole('row', { name: /Static ELF, single address space/ })).toContainText('CONF_WITH_M68K_SHARED_EXEC');
-  await expect(page.getByRole('row', { name: /Static ELF, private address space/ })).toContainText('private pages');
-  await expect(page.getByRole('row', { name: /ELF with PT_INTERP/ })).toContainText('auxiliary vector');
+  await expect(main).toContainText('A native process has private user pages');
+  await expect(main).toContainText('resolves shared-library dependencies');
   const tpa = page.getByRole('table', { name: 'Classic PRG TPA after Mshrink' });
   expect(await tpa.getByRole('rowheader').allTextContents()).toEqual([
     'Stack', 'Uninitialized data (BSS)', 'Initialized data (DATA)', 'Program code (TEXT)', 'Basepage',
@@ -352,8 +350,8 @@ test('Ssystem keeps the MiNT modes and pTOS differences in one table', async ({ 
   await expect(ptos('S_PROCEXEC').getByRole('link', { name: 'Configuration source' })).toHaveAttribute('href',
     `https://github.com/${revisions.ptos.repo}/blob/${revisions.ptos.revision}/bdos/Kconfig`);
   await expect(ptos('S_DESKINFO')).toContainText('16-byte struct desk_info');
-  await expect(ptos('S_DESKSET')).toContainText('item 2 sets the AES background');
-  await expect(ptos('S_DESKSET')).toContainText('User processes on address-space builds receive EACCDN');
+  await expect(ptos('S_DESKSET')).toContainText('Returns EINVFN for all item values');
+  await expect(ptos('S_DESKSET')).toContainText('still advertises the selector through S_INQUIRE');
   await expect(mode('S_MEMINFO').getByRole('link', { name: 'S_MEMINFO', exact: true })).toHaveAttribute('href', '/reference/s-meminfo/');
   await expect(page.getByRole('heading', { name: 'Historical MiNT notes' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'pTOS Mode Selectors' })).toHaveCount(0);
@@ -747,7 +745,7 @@ test('AES extension libraries have their own directory and breadcrumb', async ({
 test('compatibility sections introduce pTOS before other system behavior', async ({ page }) => {
   const main = page.getByRole('main');
   await page.goto('/subsystems/aes/aes-fundamentals/');
-  await expect(main.locator('p').first()).toContainText('pTOS provides the classic kernel AES');
+  await expect(main.locator('p').first()).toContainText('pTOS provides AES through userspace');
   await expect(main).toContainText('MagiC, MiNT or MultiTOS');
   await page.goto('/subsystems/gemdos/support-for-alternative-file-systems/');
   await expect(main.locator('p').first()).toContainText('built-in FAT filesystem');
@@ -889,11 +887,11 @@ test('pTOS setup links document the boot files and moved ELF convention', async 
   await page.goto('/os-variants/ptos/');
   const main = page.getByRole('main');
   await expect(main.locator('.manual-index a')).toHaveText([
-    'PTOS.INI', 'External desktop and console', 'Font installation', 'ELF32 process entry',
+    'pt/libc', 'OrthoTOS and ParaTOS', 'PTOS.INI', 'External desktop and console', 'Font installation', 'ELF32 process entry',
   ]);
   await main.getByRole('link', { name: 'PTOS.INI', exact: true }).click();
   await expect(main.getByText('C:\\PTOS.INI', { exact: true })).toBeVisible();
-  await expect(main.locator('pre')).toContainText('interpreter = \\BIN\\PARATOS.TOS');
+  await expect(main.locator('pre')).toContainText('interpreter = \\BIN\\para.tos');
   await expect(main.getByRole('link', { name: 'AT_PTOS_LAUNCH_VECTORS' })).toHaveAttribute('href', '/os-variants/ptos/elf-entry/#launch-vectors');
   await main.getByRole('link', { name: 'PTOS.INF under Font installation' }).click();
   await expect(page).toHaveURL('/os-variants/ptos/fonts/#system-font');
@@ -919,7 +917,7 @@ test('historical target notes distinguish traps, library bindings, and unavailab
     ['/subsystems/bios/rwabs/', 'x32', 'struct x32_bios_lrwabs_args'],
     ['/subsystems/xbios/special-commands/supexec/', 'arm', 'This call is not implemented for native ARM programs'],
     ['/subsystems/aes/graphics-library/graf-mouse/', 'x32', 'mt_graf_mouse()'],
-    ['/subsystems/aes/graphics-library/graf-mouse/', 'arm', 'SVC #2'],
+    ['/subsystems/aes/graphics-library/graf-mouse/', 'arm', 'The kernel AES trap was retired.'],
     ['/subsystems/aes/application-library/appl-tplay/', 'x32', 'has no x32 libaes export'],
     ['/subsystems/vdi/control-functions/v-opnvwk/', 'x32', 'libptos-vdi.a'],
     ['/subsystems/vdi/control-functions/v-opnwk/', 'x32', 'This call is not implemented for native x32 programs'],
@@ -984,10 +982,11 @@ test('the pTOS master notes distinguish native staged execution, fork and PROCES
   const select = selectTarget(page);
   await select.selectOption('arm');
   await expect(page.getByRole('tabpanel', { name: 'ARM' })).toContainText('The raw trap returns EINVFN');
-  await expect(page.getByRole('row', { name: /^4 0L, basepage/ })).toContainText('The caller can start it again after exit');
-  await expect(page.getByRole('row', { name: /200 .*same PROCESS/ })).toContainText('CONF_WITH_EXEC_REPLACE');
+  const orthoModes = page.getByRole('table', { name: 'OrthoTOS Pexec modes' });
+  await expect(orthoModes.getByRole('row', { name: /^4, 104/ })).toContainText('The caller retains the TPA and environment');
+  await expect(orthoModes.getByRole('row', { name: /^6, 106/ })).toContainText('Successful publication consumes both source blocks');
   await select.selectOption('68k');
-  await expect(page.getByText(/including PRG-only builds/)).toBeVisible();
+  await expect(page.getByRole('tabpanel', { name: '68k' })).toContainText('OrthoTOS registers the PROCESS-local GEMDOS fallback');
   await page.goto('/reference/pclone/');
   await expect(page.getByRole('link', { name: 'master snapshot' })).toHaveAttribute('href', ptosSourceTree);
   await expect(page.getByRole('link', { name: 'ParaTOS main snapshot' })).toBeVisible();
@@ -1016,9 +1015,8 @@ test('Pexecve documents the native ABI while ParaTOS keeps the guest Pexec trap'
   await select.selectOption('x32');
   await expect(page.locator('.prm-bit-fields code')).toHaveText(['0x1', '0x193']);
   await expect(prototype).toBeVisible();
-  const config = page.getByText('CONF_WITH_M68K_SHARED_EXEC', { exact: false });
-  await expect(config).toContainText('PRG-only Atari and Amiga ROMs');
-  await expect(config).toContainText('return EINVFN for modes 100 and 200');
+  await expect(page.getByText('Native pTOS on m68k, ARM and x32 with the ELF loader', { exact: false })).toContainText('Mode 100 requires managed scheduling');
+  await expect(page.getByText('causes OrthoTOS to exit with status 1', { exact: false })).toContainText('mode 200 has already replaced the caller');
   await page.goto('/reference/pexecve-guest-ssystem/#calling-convention', { waitUntil: 'commit' });
   await expect(page).toHaveURL('/reference/pexecve/#paratos');
   await expect(page.locator('#paratos')).toContainText('translates guest modes 0, 100 and 200 to native Pexecve');
@@ -1051,9 +1049,7 @@ test('AES vector shell calls and static ELF startup are linked through the manua
   await expect(role).toContainText('an absent tag selects program startup');
   await expect(page.getByText('0x50544F53', { exact: true })).toBeVisible();
   await expect(page.getByText('is a compatibility name for the same object', { exact: false })).toContainText('dynacccrt.o');
-  const classic = page.getByRole('table', { name: 'Classic program and accessory basepage entry' });
-  await expect(classic.getByRole('row', { name: /^68k/ })).toContainText('Basepage at 4(SP), A0 = 0');
-  await expect(classic.getByRole('row', { name: /^68k/ })).toContainText('Kernel AES passes the basepage in A0');
+  await expect(page.getByText('OrthoTOS starts the guest', { exact: false })).toContainText('4(SP)');
   await expect(page.getByRole('row', { name: /AT_PTOS_GUEST_LAUNCH/ })).toHaveCount(0);
   await page.goto('/reference/cuis-launch-attach/');
   await expect(page.getByText('select observation without a console lease', { exact: false })).toBeVisible();
@@ -1072,7 +1068,7 @@ test('Fpoll_time64 belongs to File functions and keeps the C and trap interfaces
   const record = page.getByRole('table', { name: 'POLLFD record' });
   await expect(record.getByRole('row', { name: /revents/ })).toContainText('+6');
   await expect(page.getByRole('table', { name: 'Poll event flags' }).getByRole('row', { name: /^POLLNVAL/ })).toContainText('0x020');
-  await expect(page.getByText('The 256 KiB Amiga ROM returns EINVFN', { exact: false })).toBeVisible();
+  await expect(page.getByText('Amiga MMU builds with polling use the 512 KiB ROM format', { exact: false })).toBeVisible();
   await selectTarget(page).selectOption('arm');
   await expect(page.getByRole('row', { name: /R3 timeout_hi/ })).toBeVisible();
   await selectTarget(page).selectOption('x32');
@@ -1096,8 +1092,8 @@ test('legacy polling and Fcntl describe native pTOS support alongside historical
     await expect(notes.getByRole('link', { name: 'Fpoll_time64' }).first()).toHaveAttribute('href', '/reference/fpoll-time64/');
     await selectTarget(page).selectOption('x32');
     const binding = page.getByRole('tabpanel', { name: 'x32' });
-    await expect(binding).toContainText('C adapter in libcmini over Fpoll_time64');
-    await expect(binding).toContainText('The legacy opcode returns EINVFN');
+    await expect(binding).toContainText('pt/libc implements this call over Fpoll_time64');
+    await expect(binding).toContainText('The native kernel does not dispatch the historical opcode');
     await expect(binding.locator('.prm-bit-fields')).toHaveCount(0);
     await selectTarget(page).selectOption('68k');
     await expect(page.getByRole('tabpanel', { name: '68k' })).toBeVisible();
@@ -1194,8 +1190,8 @@ test('pTOS path rules link the directory calls and XFS provider contract', async
 
   await main.getByRole('link', { name: 'Dgetcwd', exact: true }).click();
   await expect(main.getByRole('region', { name: 'pTOS behavior' })).toContainText('including the NUL');
-  await expect(main.getByRole('heading', { name: 'libcmini getcwd()', exact: true })).toBeVisible();
-  await expect(main.getByRole('link', { name: 'libcmini getcwd and legacy fallback' })).toHaveAttribute('href',
+  await expect(main.getByRole('heading', { name: 'pt/libc getcwd()', exact: true })).toBeVisible();
+  await expect(main.getByRole('link', { name: 'pt/libc getcwd and legacy fallback' })).toHaveAttribute('href',
     'https://github.com/'+revisions.libcmini.repo+'/blob/'+revisions.libcmini.revision+'/sources/getcwd.c');
   await selectTarget(page).selectOption('x32');
   await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x1', '0x13B']);
@@ -1204,4 +1200,35 @@ test('pTOS path rules link the directory calls and XFS provider contract', async
   await main.getByRole('link', { name: 'XFS drive aliases and mount crossings', exact: true }).click();
   await expect(main.getByRole('heading', { name: 'Drive aliases and mount crossings', exact: true })).toBeVisible();
   await expect(main).toContainText('open_cookie');
+});
+
+test('directory compatibility shows the native selectors and userspace boundary', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/subsystems/gemdos/directory-functions/directory-handles/');
+  const main = page.getByRole('main');
+  const records = main.getByRole('table', { name: 'Directory record by name mode' });
+  await expect(records.getByRole('row', { name: /^0/ })).toContainText('UTF-8 at offset 4');
+  await expect(records.getByRole('row', { name: /^1/ })).toContainText('8.3 alias at offset 0');
+  await main.getByRole('link', { name: 'Dxreaddir', exact: true }).click();
+  await expect(main.getByRole('region', { name: 'pTOS behavior' })).toContainText('52 bytes with index at offset 2');
+  await selectTarget(page).selectOption('x32');
+  await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x1', '0x142']);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.goto('/subsystems/gemdos/file-functions/fsfirst/');
+  await expect(main.getByRole('region', { name: 'pTOS userspace binding' })).toContainText('OrthoTOS handles the original trap');
+  await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields')).toHaveCount(0);
+});
+
+test('native runtime binding and legacy m68k fallback retain distinct calling conventions', async ({ page }) => {
+  await page.goto('/reference/pinfo/');
+  const prototype = page.locator('.prm-prototype');
+  await expect(prototype).toContainText('long Pinfo(');
+  await expect(page.getByRole('table', { name: 'pinfo_runtime' }).getByRole('row', { name: /override_address/ })).toContainText('+8');
+  await selectTarget(page).selectOption('x32');
+  await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x1', '0x197']);
+  await expect(prototype).toBeVisible();
+  await page.getByRole('link', { name: 'Psetunimpl', exact: true }).click();
+  await expect(page.getByRole('tabpanel', { name: 'x32' })).toContainText('Unsupported');
+  await selectTarget(page).selectOption('68k');
+  await expect(page.getByRole('tabpanel', { name: '68k' })).toContainText('TRAP #1');
 });

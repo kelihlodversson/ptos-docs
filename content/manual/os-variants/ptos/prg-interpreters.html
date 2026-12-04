@@ -1,0 +1,50 @@
+<!--
+{
+  "title": "OrthoTOS and ParaTOS",
+  "description": "Run legacy 68k programs from an ELF-only pTOS kernel.",
+  "sectionOrder": 50,
+  "sectionSources": [
+    ["ptos", "doc/binfmt.txt", "Native ELF and format redirection"],
+    ["ptos", "doc/pexec-legacy-modes.txt", "m68k staged Pexec"],
+    ["paratos", "README.md", "OrthoTOS installation and boot tests"],
+    ["paratos", "host/ptos/README.txt", "ARM and x32 pTOS-hosted ParaTOS"],
+    ["paratos", "host/posix/README.md", "Linux and macOS ParaTOS"],
+    ["paratos", "tests/orthotos/boot.sh", "Native PRG integration fixture"]
+  ]
+}
+-->
+
+<template data-part="body">
+<p>pTOS loads native ELF executables. To run a classic PRG, register the
+  <code>60 1A</code> file signature in <a href="/os-variants/ptos/ptos-ini/">PTOS.INI</a>. A native ELF interpreter then loads the PRG.
+  The interpreter and runtime libraries must match the host architecture.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="PRG interpreters by host">
+  <table class="prm-rule-table">
+    <caption>PRG interpreters by host</caption>
+    <thead><tr><th scope="col">Host</th><th scope="col">Interpreter</th><th scope="col">Execution</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">m68k pTOS</th><td><code>/BIN/ortho.tos</code></td><td>OrthoTOS runs the PRG directly on the CPU in its own userspace process.</td></tr>
+      <tr><th scope="row">ARM or x32 pTOS</th><td><code>/BIN/para.tos</code></td><td>ParaTOS emulates the 68k CPU. Its native backend translates guest syscalls and uses pTOS processes.</td></tr>
+      <tr><th scope="row">Linux or macOS</th><td><code>para.tos</code></td><td>The POSIX backend emulates the 68k CPU and translates supported calls to the host operating system.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="orthotos-entry" class="prm-section-heading ruled">OrthoTOS program entry</h2>
+<p>An ordinary PRG starts with its basepage at <code>0x6f00</code>, TEXT at <code>0x7000</code>, <code>A0 = 0</code>,
+  and the basepage address at <code>4(SP)</code>. OrthoTOS relocates its private mapping before entering the PRG.
+  Complete TEXT pages are write-protected. A page shared by TEXT and DATA or BSS remains writable through
+  <a href="/reference/mprot/">Mprot(PROT_M68K_TEXTDATA)</a>. Stack storage is separately writable.</p>
+<p>Use the shared runtime pair that matches OrthoTOS. Stack builds use <code>LIBC.SO</code> and <code>LIBCMPT.SO</code>.
+  Fastcall builds use <code>LIBCF.SO</code> and <code>LIBCMPTF.SO</code>. Install these and <code>LD.SO</code> in
+  <code>GEMSYS/LIB/M68K</code>. Both variants accept the same WORD-aligned PRG trap ABI.</p>
+<p>OrthoTOS registers its <a href="/reference/psetunimpl/">Psetunimpl</a> fallback before guest entry.
+  It supplies legacy <a href="/reference/pexec/">Pexec</a>, DTA search and polling. It can start a staged child with shared mappings or a private snapshot.
+  Classic accessory entry is tracked separately. <a href="https://github.com/kelihlodversson/pTOS/issues/1104">pTOS #1104</a></p>
+
+<h2 id="paratos-compatibility" class="prm-section-heading ruled">ParaTOS compatibility</h2>
+<p>ParaTOS keeps big-endian guest basepages and DTA and XATTR records. Native filesystem calls use the host ABI.
+  On pTOS, the interpreter translates pathname launches to <a href="/reference/pexecve/">Pexecve</a> and provides
+  supported <a href="/subsystems/gemdos/signals/#paratos-signals">MiNT signal calls</a> at guest boundaries.
+  Native pTOS-hosted ParaTOS targets command-line binaries. An optional x32 VDI adapter implements a subset of graphics calls.</p>
+</template>

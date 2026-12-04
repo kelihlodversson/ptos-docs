@@ -30,14 +30,14 @@
     "Both vectors contain native-endian 32-bit user pointers, including on x32. The kernel copies the path, vectors and strings before publishing a launch. The path is limited to 1,024 bytes including NUL. The combined vector limit is 1,024 non-NULL entries and 65,536 bytes, counting four bytes per slot, both NULL slots and all string terminators. Loader and stack limits also apply.",
     "Native ELF programs receive argc, argv, envp and auxv on the initial stack. A binfmt redirect prepends the interpreter name, its options and the program path to the original operands after argv[0]. The requested path remains the executable identity.",
     "Pexecve selects ordinary program startup. To request the accessory role from GEM on x32, use shel_write or shel_writeve with SWM_LAUNCHACC.",
-    "A 68k PRG receives a basepage. An empty argv[0] and operands without spaces, quote characters or empty strings can use a classic counted tail of at most 126 bytes. Other representable vectors use tail marker 127 and an extended ARGV block. An empty argv vector, an empty envp entry, a variable starting with ARGV= or a compatibility block exceeding 32,766 bytes returns ERANGE for PRG startup. A zero-entry environment vector is valid.",
-    "The libcmini Pexecve wrapper on m68k falls back to the same Pexec mode using extended ARGV when the trap returns EINVFN. libcmini also exposes POSIX execve(), which uses mode 200 and returns −1 with errno on failure.",
+    "On m68k, a PRG selection starts OrthoTOS as ELF and it builds the legacy tail and environment in userspace. A zero-entry environment is valid. An empty environment string, an ARGV= entry or a compatibility block larger than 32,766 bytes causes OrthoTOS to exit with status 1 before entering the PRG. Mode 0 returns that status, mode 100 returns a PID whose wait reports it, and mode 200 has already replaced the caller when that error occurs.",
+    "The static m68k pt/libc wrapper can fall back to Pexec with extended ARGV when the vector call returns EINVFN. POSIX execve() uses mode 200 and returns −1 with errno on failure.",
     "A managed child inherits the caller’s signal mask and ignored dispositions on signal-enabled kernels."
   ],
   "modes": [
     [
       "0",
-      "Load and run synchronously. Where the scheduler admits a managed child, wait for that exact child. ARM and x32 also have a synchronous path without scheduling. Classic 68k with a shared address space enters synchronously using its enabled ELF or PRG loader. On 68k with private address spaces, mode 0 requires managed child admission."
+      "Load and run synchronously. A managed caller waits for the exact child and receives its exit status."
     ],
     [
       "100",
@@ -48,8 +48,8 @@
       "Replace the caller’s program image with CONF_WITH_EXEC_REPLACE. Success keeps the PROCESS, PID, THREAD, open files, the active drive alias, current directories, parent and children. The new program enters through its own startup ABI."
     ]
   ],
-  "result": "Mode 0 returns the child’s termination status on success. Mode 100 returns a positive PID. Mode 200 transfers control to the new image on success and returns an error to the original image on failure. EINVFN means an unsupported mode or build, EACCDN means admission was refused, EIMBA covers null or unreadable user pointers, EFILNF covers an empty path, ERANGE covers limits, and ENSMEM covers allocation failure. Loader and copy errors can also propagate.",
-  "config": "ARM and x32 provide the native entry with user address spaces. With a shared address space, ARM enables mode 0 through CONF_WITH_ARM_SHARED_EXEC, which requires the ELF loader. On classic 68k, CONF_WITH_M68K_SHARED_EXEC defaults on when either the PRG or ELF loader is enabled, including PRG-only Atari and Amiga ROMs. Custom ROMs can disable it. Both shared-address-space paths return EINVFN for modes 100 and 200. The private-address-space 68k path requires multithreading and the target format loader.",
+  "result": "Mode 0 returns the child’s termination status on success. Mode 100 returns a positive PID. Mode 200 transfers control to the new image on success and returns an error to the original image on pre-commit failure. EINVFN means an unsupported mode or build, EACCDN means admission was refused, EIMBA covers null or unreadable user pointers, EFILNF covers an empty path, ERANGE covers limits, and ENSMEM covers allocation failure. Loader and copy errors can also propagate.",
+  "config": "Native pTOS on m68k, ARM and x32 with the ELF loader. Mode 100 requires managed scheduling. Mode 200 requires CONF_WITH_EXEC_REPLACE. For PRGs install OrthoTOS or ParaTOS and configure PTOS.INI.",
   "paraTos": "Guest programs use classic Pexec. On a pTOS host, ParaTOS translates guest modes 0, 100 and 200 to native Pexecve. For a 68k PRG, ParaTOS launches a fresh copy of its native executable. Its command-line options carry the guest path, all 128 bytes of the original command tail and any explicit guest environment, followed by -- and the guest arguments. The new emulator restores the guest basepage from these inputs. Native executables and scripts use the normal kernel loader with the decoded vectors.",
   "sources": [
     [
@@ -93,16 +93,6 @@
       "Argument capture regressions"
     ],
     [
-      "ptos",
-      "tests/ldso_runtime/pexecve_prg.c",
-      "Vector-to-PRG fixture"
-    ],
-    [
-      "ptos",
-      "tests/binfmt/fixtures/driver.c",
-      "Shared 68k trap and PRG regression"
-    ],
-    [
       "paratos",
       "host/ptos/process.c",
       "Guest pathname dispatch and PRG relaunch"
@@ -126,6 +116,11 @@
       "ptos",
       "doc/mint-signals.txt",
       "Signal inheritance and wait semantics"
+    ],
+    [
+      "paratos",
+      "host/orthotos/main.c",
+      "Vector-to-PRG launch and failure boundary"
     ]
   ],
   "related": [

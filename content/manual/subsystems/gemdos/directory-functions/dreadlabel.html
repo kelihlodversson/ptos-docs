@@ -28,7 +28,24 @@
         }
       ]
     }
-  }
+  },
+  "sectionSources": [
+    [
+      "ptos",
+      "include/directory.h",
+      "GEMDOS selectors and XATTR layout"
+    ],
+    [
+      "ptos",
+      "bdos/directory.c",
+      "Native directory dispatcher"
+    ],
+    [
+      "ptos",
+      "doc/directory-api.md",
+      "Directory and volume contract"
+    ]
+  ]
 }
 -->
 
@@ -105,4 +122,11 @@ trap      #1            ; <a href="/subsystems/gemdos/">GEMDOS</a>
 lea       $C(sp),sp     ; Correct stack
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<section aria-labelledby="ptos-directory-call"><h2 id="ptos-directory-call" class="prm-section-heading ruled">pTOS behavior</h2>
+<p>Pass a path on the volume to query and a buffer size in bytes including NUL. Unsupported volume labels, including on virtio-9p, return <code>EFILNF</code> and leave the buffer unchanged. Use <code>Dpathconf(DP_VOLNAMEMAX)</code> to query the label limit.</p>
+<p>Available on native 68k, ARM and x32, with either XFS or direct FAT. See <a href="/subsystems/gemdos/directory-functions/directory-handles/">Directory handles and name encodings</a>.</p>
+</section>
 </template>

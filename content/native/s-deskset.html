@@ -5,10 +5,10 @@
   "title": "Set a legacy desktop option",
   "embeddedInSsystem": true,
   "description": [
-    "Item 1 sets the critical error alert, item 2 sets the AES background, and item 3 changes CPU cache settings where available. These options operate through the kernel AES path."
+    "This selector formerly changed desktop settings through the kernel AES path. The current kernel still advertises the selector through S_INQUIRE but does not apply the requested setting."
   ],
-  "result": "Zero for a supported item. An unknown or unavailable setting returns EINVFN. User processes on address-space builds receive EACCDN.",
-  "config": "Requires CONF_WITH_SSYSTEM and kernel AES. Background or cache options also require their corresponding build features.",
+  "result": "Returns EINVFN for all item values.",
+  "config": "The compatibility stub is present with CONF_WITH_SSYSTEM.",
   "opcode": 340,
   "prototype": "long Ssystem(short mode, long item, long value);",
   "args": [

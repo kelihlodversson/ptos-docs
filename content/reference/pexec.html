@@ -69,8 +69,8 @@
   "targets": {
     "68k": {
       "status": "implemented",
-      "scope": "Native pTOS GEMDOS, with staged PRG modes on applicable builds",
-      "detail": "TRAP #1 uses the caller’s stack. D0 holds the result. Layout is shown for the four-argument binding. Interpret the long slots by mode.",
+      "scope": "Classic m68k trap handled by OrthoTOS on pTOS",
+      "detail": "The classic binding issues TRAP #1 with the packed stack shown below. OrthoTOS registers the PROCESS-local GEMDOS fallback and returns the result in D0. A native ELF process with no handler receives EINVFN. Use Pexecve for native launch.",
       "stack": {
         "caption": "Caller stack at GEMDOS trap entry",
         "byteOrder": "Big endian",
@@ -113,12 +113,12 @@
     "arm": {
       "status": "unsupported",
       "scope": "Raw GEMDOS opcode 0x4B on all ARM builds",
-      "detail": "The raw trap returns EINVFN before reading its arguments. libcmini translates pathname modes 0, 100 and 200 to Pexecve. The Pexecve build gates apply."
+      "detail": "The raw trap returns EINVFN before reading its arguments. Use native Pexecve, or the pt/libc source wrapper for pathname modes 0, 100 and 200. ParaTOS emulates Pexec for 68k guests."
     },
     "x32": {
       "status": "unsupported",
       "scope": "Raw GEMDOS opcode 0x4B on x32",
-      "detail": "The raw syscall returns EINVFN before reading its arguments. libcmini translates pathname modes 0, 100 and 200 to Pexecve. The Pexecve build gates apply."
+      "detail": "The raw syscall returns EINVFN before reading its arguments. Use native Pexecve, or the pt/libc source wrapper for pathname modes 0, 100 and 200. ParaTOS emulates Pexec for 68k guests."
     }
   },
   "sources": [
@@ -129,7 +129,7 @@
     ],
     [
       "ptos",
-      "bdos/arch/m68k/rwa.S",
+      "bdos/arch/m68k/uspace.c",
       "68k trap entry"
     ],
     [
@@ -169,11 +169,6 @@
     ],
     [
       "ptos",
-      "doc/freemint-compatibility.txt",
-      "Managed mode 0 and fork interaction"
-    ],
-    [
-      "ptos",
       "bdos/Kconfig",
       "Native scheduling and mode 200 build gates"
     ],
@@ -181,16 +176,6 @@
       "ptos",
       "doc/exec-replacement.txt",
       "Replacement contracts and supported loaders"
-    ],
-    [
-      "ptos",
-      "tests/pclone/exec200_native.c",
-      "Mode 200 native acceptance probe"
-    ],
-    [
-      "ptos",
-      "tests/binfmt/fixtures/driver.c",
-      "Repeated starts of a retained PRG on shared 68k"
     ],
     [
       "ptos",
@@ -226,6 +211,16 @@
       "paratos",
       "host/ptos/README.txt",
       "ParaTOS guest launch, vectors and staged processes"
+    ],
+    [
+      "paratos",
+      "host/orthotos/pexec.c",
+      "OrthoTOS pathname and staged Pexec dispatch"
+    ],
+    [
+      "ptos",
+      "doc/psetunimpl.txt",
+      "Userspace trap fallback"
     ]
   ],
   "paraTos": "Both backends retain the guest Pexec trap. The POSIX backend uses fork/exec for modes 0 and 100. Staged starts 4, 6, 104 and 106 share guest RAM across a host fork. The POSIX mode 200 uses host execve, reaps finished host children before replacement and refuses a staged caller or an unsettled staged child. On a pTOS host, ParaTOS translates modes 0, 100 and 200 to native Pexecve. PRG targets run in a new ParaTOS image, which receives the original guest command tail and any explicit environment through launch options. The emulator handles guest PRG staging and basepage modes locally. Mode 200 is refused from a cloned guest or overlay and while cloned guests are outstanding.",
@@ -292,30 +287,32 @@ Address%=Gemdos(&H4B,W:mode%,L:name%,L:cmdline%,L:env)
 </template>
 
 <template data-part="availability-note">
-<p>On ARM and x32, use <a href="/reference/pexecve/">Pexecve</a> for native program launch.
-            With the matching libcmini, existing <code>Pexec(mode, path, tail, env)</code> source can still use modes 0, 100 and 200.
-            The C wrapper converts counted tails or marker-127 ARGV blocks to vectors. A null environment inherits the caller’s <code>environ</code>.
-            Staged modes return <code>EINVFN</code> through that wrapper.</p>
+<p>On pTOS, use <a href="/reference/pexecve/">Pexecve</a> for native launch. On m68k, OrthoTOS handles the historical trap for classic PRGs via
+<a href="/reference/psetunimpl/">Psetunimpl</a>. On ARM and x32, ParaTOS supplies the guest trap. Native pt/libc on ARM and x32 translates pathname modes 0, 100 and 200 to vector calls, using <code>environ</code> for a NULL environment. The wrapper returns <code>EINVFN</code> for staged modes.</p>
 </template>
 
 <template data-part="68k-note">
-<p>Non-MMU 68k keeps its classic staged modes, with 104 and 106 refused. On eligible MMU builds, modes 4 and 104 use the shared-VM PRG path.
-          On MMU builds, mode 200 is available with classic PRG or ELF loading, including PRG-only builds. The replacement format determines the startup ABI.</p>
-<p>On signal-enabled kernels, replacement preserves the THREAD mask and ignored dispositions and resets caught dispositions.
-  Ordinary inherited file descriptions remain open. On CUIS builds, committed replacement retires the previous image’s
-  <a href="/reference/cuis-endpoint-fd/">private endpoint descriptors</a>.
-  See <a href="/subsystems/gemdos/signals/#ptos-signals">pTOS signals</a> for inheritance and delivery.</p>
-<p>With XFS, the executable is opened through its resolved filesystem provider.
-  An absent drive or parent directory still reports the historical <code>EFILNF</code> from the executable loader.
-  See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
+<p>OrthoTOS supports the mode table below. The raw trap in a native ELF process without a registered handler returns <code>EINVFN</code>.</p>
 </template>
 
 <template data-part="section">
-<section aria-labelledby="mode-fields"> <h2 id="mode-fields" class="prm-section-heading ruled">Parameter Fields · native 68k pTOS modes</h2> <p>The 68k trap takes the four-argument <code>Pexec(mode, prog, tail, env)</code> form with the slots described below.</p> <div class="table-scroll" tabindex="0" role="region" aria-label="Native 68k pTOS Pexec modes">  <table class="prm-rule-table"> <thead><tr><th scope="col">Mode</th><th scope="col">Arguments after mode</th><th scope="col">Meaning</th></tr></thead> <tbody><tr><th scope="row">0</th><td><code>path, cmdline, env</code></td><td>Load and run a PRG or ELF when its loader is enabled. With CONF_WITH_M68K_SHARED_EXEC, a marked ELF uses standard stack entry. Unmarked ELF in that configuration retains legacy basepage entry. A managed caller waits for its exact child and receives the full 16-bit status.</td></tr><tr><th scope="row">3</th><td><code>path, cmdline, env</code></td><td>Stage a PRG and return a basepage on 68k. On 68k a target that would stage an ELF image returns EPLFMT.</td></tr><tr><th scope="row">4</th><td><code>0L, basepage, 0L</code></td><td>Run a retained PRG in place on ROM/non-MMU 68k. The caller can start it again after exit. On supported 68k MMU builds, launch a new PROCESS sharing the caller’s address space and wait.</td></tr><tr><th scope="row">5</th><td><code>0L, cmdline, env</code></td><td>Create and return a classic 68k basepage when the platform supports it.</td></tr><tr><th scope="row">6</th><td><code>0L, basepage, 0L</code></td><td>Run a staged 68k image and transfer ownership.</td></tr><tr><th scope="row">7</th><td><code>prgflags, cmdline, env</code></td><td>Create a classic 68k basepage with program flags when the platform supports it.</td></tr><tr><th scope="row">100</th><td><code>path, cmdline, env</code></td><td>Load and schedule a child with CONF_WITH_MULTITHREADING. Returns the child PID.</td></tr><tr><th scope="row">104</th><td><code>0L, basepage, 0L</code></td><td>Start a staged PRG in a new PROCESS sharing the caller’s ASPACE. Requires CONF_WITH_SHARED_VM_PEXEC and returns its PID.</td></tr><tr><th scope="row">106</th><td><code>0L, basepage, 0L</code></td><td>Start a staged 68k PRG asynchronously, transferring the image. Requires the scheduler and legacy path.</td></tr><tr><th scope="row">200</th><td><code>path, cmdline, env</code></td><td>Replace the executable in the same PROCESS with CONF_WITH_EXEC_REPLACE. Success preserves PID and does not return. A failed load leaves the caller intact.</td></tr></tbody> </table>  </div> <p>Staged starts enter at <code>p_tbase</code> with classic basepage startup, even from a 68k ELF caller.
-        The caller must own the basepage. On classic 68k with a shared address space, mode 4 keeps the image available
-        for another start after it exits. Mode 6 transfers ownership. On MMU builds, the shared-VM path returns
-<code>EIMBA</code> for a second start of the same basepage and <code>EINVAL</code> for an odd entry address.</p> <p>On classic 68k with a shared address space, <a href="/reference/pexecve/">Pexecve(0)</a> accepts explicit vectors.
-        A <code>Pexec(0)</code> launch can select the same ELF entry convention through the
-<a href="/os-variants/ptos/elf-entry/#entry-note">standard startup note</a>.</p> <p>Mode 200 keeps the existing PROCESS, PID, TID, open files, current directories, parent and children.
-<code>CONF_WITH_EXEC_REPLACE</code> defaults on with <code>CONF_WITH_MULTITHREADING</code> and the PRG or ELF loader.</p> </section>
+<section aria-labelledby="mode-fields">
+<h2 id="mode-fields" class="prm-section-heading ruled">OrthoTOS Pexec modes on m68k</h2>
+<p>Pathname and staging modes accept a NULL command tail or the full 128-byte GEMDOS tail buffer. The buffer may contain data beyond the declared tail length.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="OrthoTOS Pexec modes">
+<table class="prm-rule-table">
+  <caption>OrthoTOS Pexec modes</caption>
+  <thead><tr><th scope="col">Mode</th><th scope="col">Operation</th><th scope="col">Ownership or result</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">0, 100, 200</th><td>Launch by pathname through <code>Pexecve</code>.</td><td>Wait for the exit status, return a child PID, or replace the caller.</td></tr>
+    <tr><th scope="row">3</th><td>Load and relocate a PRG.</td><td>Return its basepage. The caller owns the TPA and environment.</td></tr>
+    <tr><th scope="row">5, 7</th><td>Allocate a TPA and environment. Mode 7 records the requested flags.</td><td>Return the basepage so a loader can supply TEXT and entry.</td></tr>
+    <tr><th scope="row">4, 104</th><td>Start a child with shared mappings.</td><td>The caller retains the TPA and environment. Mode 4 waits, mode 104 returns a PID.</td></tr>
+    <tr><th scope="row">6, 106</th><td>Start a child with a private snapshot.</td><td>Successful publication consumes both source blocks. Mode 6 waits, mode 106 returns a PID.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A shared child pins both blocks while active. A failed private start leaves both blocks with the caller. For staged entry and mappings, see
+  <a href="/os-variants/ptos/prg-interpreters/#orthotos-entry">OrthoTOS program entry</a> and <a href="/reference/mbindalloc/">Mbindalloc</a>.</p>
+</section>
 </template>

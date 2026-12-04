@@ -1,0 +1,100 @@
+<!--
+{
+  "name": "Pinfo",
+  "title": "Read or set the current process runtime binding",
+  "opcode": 407,
+  "prototype": "long Pinfo(short op, struct pinfo_runtime *buf, unsigned long size);",
+  "args": [
+    [
+      "op",
+      2,
+      "Operation selector"
+    ],
+    [
+      "buf",
+      4,
+      "Pointer to a writable runtime request"
+    ],
+    [
+      "size",
+      4,
+      "Request size in bytes, exactly 12"
+    ]
+  ],
+  "description": [
+    "Include <mint/mintbind.h> and <mint/pinfo.h> from the pt/libc revision integrated with pTOS. This interface is intended for runtimes and interpreters that need a PROCESS-local record, including processes sharing a virtual address space.",
+    "A zero override address tells the runtime to use its image’s default record. A private fork preserves the binding. A new CLONE_VM PROCESS starts with a separate record initialized from the registered prefix. CLONE_COPY_ALL_HANDLES starts with an empty record. Threads in the same PROCESS share a binding. Successful image replacement resets it.",
+    "The registered prefix must be writable and its size must be from 1 through 512 bytes. Keep it valid while it is registered. The kernel leaves the binding intact if an operation fails."
+  ],
+  "modes": [
+    [
+      "0 · PINFO_RUNTIME_GET",
+      "Ignore input, clear image_base and inherit_bytes and write the current override address."
+    ],
+    [
+      "1 · PINFO_RUNTIME_REGISTER",
+      "Register the image default on first use and return the active override address. Preserve an existing binding."
+    ],
+    [
+      "2 · PINFO_RUNTIME_BIND",
+      "Replace the image default and return a zero override address."
+    ]
+  ],
+  "result": "E_OK on success. EINVFN for an unknown operation, EINVAL for the wrong size or missing registration fields, and a GEMDOS memory error for inaccessible addresses.",
+  "config": "Native 68k, ARM and x32 with CONF_WITH_USER_ASPACE and CONF_WITH_KPROC.",
+  "paraTos": "OrthoTOS uses this interface when entering a guest. ParaTOS does not expose it as a 68k guest syscall.",
+  "layout": {
+    "caption": "pinfo_runtime",
+    "bytes": 12,
+    "alignment": 4,
+    "align68k": 2,
+    "fields": [
+      {
+        "name": "image_base",
+        "offset": 0,
+        "bytes": 4,
+        "detail": "Input address of the image default for REGISTER or BIND"
+      },
+      {
+        "name": "inherit_bytes",
+        "offset": 4,
+        "bytes": 4,
+        "detail": "Input size of the inheritable prefix for REGISTER or BIND"
+      },
+      {
+        "name": "override_address",
+        "offset": 8,
+        "bytes": 4,
+        "detail": "Output address, or zero to use the image default"
+      }
+    ]
+  },
+  "sources": [
+    [
+      "ptLibcIntegration",
+      "include/mint/pinfo.h",
+      "Runtime record and operation selectors"
+    ],
+    [
+      "ptLibcIntegration",
+      "include/mint/mintbind.h",
+      "Public Pinfo binding"
+    ],
+    [
+      "ptos",
+      "bdos/kproc.c",
+      "Validation, publication and clone inheritance"
+    ],
+    [
+      "paratos",
+      "tests/orthotos/boot.sh",
+      "Native OrthoTOS integration tests"
+    ]
+  ],
+  "related": [
+    "Pclone",
+    "Pexecve",
+    "Psetunimpl"
+  ]
+}
+-->

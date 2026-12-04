@@ -1,5 +1,5 @@
 {
-  "revision": "cd8c192c24ccc306fede1bb9ed1a48edbc8be716",
+  "revision": "351af8e520bee29a56f239304bd729f9d239ffc5",
   "gemdos": {
     "0": {
       "args": ""
@@ -63,9 +63,6 @@
     "25": {
       "args": ""
     },
-    "26": {
-      "args": "P"
-    },
     "32": {
       "args": "L"
     },
@@ -80,9 +77,6 @@
     },
     "45": {
       "args": "W"
-    },
-    "47": {
-      "args": ""
     },
     "48": {
       "args": ""
@@ -153,12 +147,6 @@
     "76": {
       "args": "W"
     },
-    "78": {
-      "args": "PW"
-    },
-    "79": {
-      "args": ""
-    },
     "86": {
       "args": "WPP"
     },
@@ -169,6 +157,10 @@
       "args": "P",
       "config": "CONF_WITH_FPIPE",
       "source": "bdos/bdosmain.c"
+    },
+    "259": {
+      "args": "W",
+      "config": "CONF_WITH_GEMDOS_SYNC"
     },
     "260": {
       "args": "WLW",
@@ -219,11 +211,6 @@
       "config": "CONF_WITH_SIGNALS",
       "source": "bdos/mintproc.c"
     },
-    "285": {
-      "args": "WPPP",
-      "config": "CONF_WITH_FPOLL_TIME64",
-      "source": "bdos/bdosmain.c"
-    },
     "286": {
       "args": "P",
       "config": "CONF_WITH_KPROC",
@@ -246,6 +233,26 @@
       "args": "",
       "config": "CONF_WITH_SIGNALS",
       "source": "bdos/mintproc.c"
+    },
+    "292": {
+      "args": "PW",
+      "source": "bdos/directory.c"
+    },
+    "296": {
+      "args": "PW",
+      "source": "bdos/directory.c"
+    },
+    "297": {
+      "args": "WLP",
+      "source": "bdos/directory.c"
+    },
+    "298": {
+      "args": "L",
+      "source": "bdos/directory.c"
+    },
+    "299": {
+      "args": "L",
+      "source": "bdos/directory.c"
     },
     "310": {
       "args": "L",
@@ -276,6 +283,10 @@
       "args": "WPLP",
       "config": "CONF_WITH_USER_ASPACE"
     },
+    "322": {
+      "args": "WLPPP",
+      "source": "bdos/directory.c"
+    },
     "325": {
       "args": "",
       "config": "CONF_WITH_KPROC",
@@ -286,9 +297,21 @@
       "config": "CONF_WITH_KPROC",
       "source": "bdos/mintproc.c"
     },
+    "336": {
+      "args": "",
+      "config": "CONF_WITH_GEMDOS_SYNC"
+    },
     "337": {
       "args": "L",
       "config": "CONF_WITH_GEMDOS_SHUTDOWN"
+    },
+    "338": {
+      "args": "PPW",
+      "source": "bdos/directory.c"
+    },
+    "339": {
+      "args": "PP",
+      "source": "bdos/directory.c"
     },
     "344": {
       "args": "WW",
@@ -299,11 +322,6 @@
       "args": "WWW",
       "config": "CONF_WITH_KPROC",
       "source": "bdos/mintproc.c"
-    },
-    "346": {
-      "args": "PLL",
-      "config": "CONF_WITH_FPOLL_TIME64",
-      "source": "bdos/bdosmain.c"
     },
     "381": {
       "args": "PLW",
@@ -609,242 +627,6 @@
     18,
     19
   ],
-  "aesNative": {
-    "appl_init": {
-      "opcode": 10
-    },
-    "appl_read": {
-      "opcode": 11
-    },
-    "appl_write": {
-      "opcode": 12
-    },
-    "appl_find": {
-      "opcode": 13
-    },
-    "appl_tplay": {
-      "opcode": 14
-    },
-    "appl_trecord": {
-      "opcode": 15
-    },
-    "appl_yield": {
-      "opcode": 17,
-      "config": "CONF_WITH_PCGEM"
-    },
-    "appl_exit": {
-      "opcode": 19
-    },
-    "evnt_keybd": {
-      "opcode": 20
-    },
-    "evnt_button": {
-      "opcode": 21
-    },
-    "evnt_mouse": {
-      "opcode": 22
-    },
-    "evnt_mesag": {
-      "opcode": 23
-    },
-    "evnt_timer": {
-      "opcode": 24
-    },
-    "evnt_multi": {
-      "opcode": 25
-    },
-    "evnt_dclick": {
-      "opcode": 26
-    },
-    "menu_bar": {
-      "opcode": 30
-    },
-    "menu_icheck": {
-      "opcode": 31
-    },
-    "menu_ienable": {
-      "opcode": 32
-    },
-    "menu_tnormal": {
-      "opcode": 33
-    },
-    "menu_text": {
-      "opcode": 34
-    },
-    "menu_register": {
-      "opcode": 35
-    },
-    "menu_popup": {
-      "opcode": 36,
-      "config": "CONF_WITH_MENU_EXTENSION"
-    },
-    "menu_attach": {
-      "opcode": 37,
-      "config": "CONF_WITH_MENU_EXTENSION"
-    },
-    "objc_add": {
-      "opcode": 40
-    },
-    "objc_delete": {
-      "opcode": 41
-    },
-    "objc_draw": {
-      "opcode": 42
-    },
-    "objc_find": {
-      "opcode": 43
-    },
-    "objc_offset": {
-      "opcode": 44
-    },
-    "objc_order": {
-      "opcode": 45
-    },
-    "objc_edit": {
-      "opcode": 46
-    },
-    "objc_change": {
-      "opcode": 47
-    },
-    "form_do": {
-      "opcode": 50
-    },
-    "form_dial": {
-      "opcode": 51
-    },
-    "form_alert": {
-      "opcode": 52
-    },
-    "form_error": {
-      "opcode": 53
-    },
-    "form_center": {
-      "opcode": 54
-    },
-    "form_keybd": {
-      "opcode": 55
-    },
-    "form_button": {
-      "opcode": 56
-    },
-    "graf_rubbox": {
-      "opcode": 70
-    },
-    "graf_dragbox": {
-      "opcode": 71
-    },
-    "graf_mbox": {
-      "opcode": 72
-    },
-    "graf_growbox": {
-      "opcode": 73
-    },
-    "graf_shrinkbox": {
-      "opcode": 74
-    },
-    "graf_watchbox": {
-      "opcode": 75
-    },
-    "graf_slidebox": {
-      "opcode": 76
-    },
-    "graf_handle": {
-      "opcode": 77
-    },
-    "graf_mouse": {
-      "opcode": 78
-    },
-    "graf_mkstate": {
-      "opcode": 79
-    },
-    "scrp_read": {
-      "opcode": 80
-    },
-    "scrp_write": {
-      "opcode": 81
-    },
-    "scrp_clear": {
-      "opcode": 82,
-      "config": "CONF_WITH_PCGEM"
-    },
-    "fsel_input": {
-      "opcode": 90
-    },
-    "fsel_exinput": {
-      "opcode": 91
-    },
-    "wind_create": {
-      "opcode": 100
-    },
-    "wind_open": {
-      "opcode": 101
-    },
-    "wind_close": {
-      "opcode": 102
-    },
-    "wind_delete": {
-      "opcode": 103
-    },
-    "wind_get": {
-      "opcode": 104
-    },
-    "wind_set": {
-      "opcode": 105
-    },
-    "wind_find": {
-      "opcode": 106
-    },
-    "wind_update": {
-      "opcode": 107
-    },
-    "wind_calc": {
-      "opcode": 108
-    },
-    "wind_new": {
-      "opcode": 109
-    },
-    "rsrc_load": {
-      "opcode": 110
-    },
-    "rsrc_free": {
-      "opcode": 111
-    },
-    "rsrc_gaddr": {
-      "opcode": 112
-    },
-    "rsrc_saddr": {
-      "opcode": 113
-    },
-    "rsrc_obfix": {
-      "opcode": 114
-    },
-    "shel_read": {
-      "opcode": 120
-    },
-    "shel_write": {
-      "opcode": 121
-    },
-    "shel_get": {
-      "opcode": 122
-    },
-    "shel_put": {
-      "opcode": 123
-    },
-    "shel_find": {
-      "opcode": 124
-    },
-    "shel_envrn": {
-      "opcode": 125
-    },
-    "shel_rdef": {
-      "opcode": 126,
-      "config": "CONF_WITH_PCGEM"
-    },
-    "shel_wdef": {
-      "opcode": 127,
-      "config": "CONF_WITH_PCGEM"
-    }
-  },
   "aesLibrary": {
     "appl_init": "available",
     "appl_exit": "available",

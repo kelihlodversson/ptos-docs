@@ -51,12 +51,12 @@
       [
         "libcmini",
         "sources/getcwd.c",
-        "libcmini getcwd and legacy fallback"
+        "pt/libc getcwd and legacy fallback"
       ],
       [
         "libcmini",
         "tests/getcwd/test.py",
-        "libcmini formatting, fallback and allocation tests"
+        "pt/libc formatting, fallback and allocation tests"
       ]
     ]
   }
@@ -120,15 +120,13 @@ exists, and <a href="/os-variants/magic/">MagiC</a> as of Version 3.0.
 </template>
 
 <template data-part="notes">
-<p>pTOS implements this call on builds with <code>CONF_WITH_KPROC</code>, which XFS selects even on builds without an MMU.
-  Pass 0 for the active alias or 1 through 26 for <code>A:</code> through <code>Z:</code>. The output is the same NUL-terminated
-  string as <a href="/subsystems/gemdos/directory-functions/dgetpath/"><code>Dgetpath</code></a>. It begins with a backslash outside the root, has no
-  drive prefix, and is empty at the root.</p>
+<p>pTOS implements this call on builds with <code>CONF_WITH_KPROC</code>, which XFS selects.
+  Pass 0 for the active alias or 1 through 26 for <code>A:</code> through <code>Z:</code>. It writes the canonical UTF-8 path. Use <a href="/subsystems/gemdos/directory-functions/dgetpath/"><code>Dgetpath</code></a> for the verified short spelling where the provider supports it. Both calls omit the drive prefix, begin with a backslash outside the root, and return an empty string at the root.</p>
 <p><code>size</code> is a signed WORD count in bytes including the NUL. Zero, a negative count, or an undersized buffer
   returns <code>ERANGE</code>. A successful call returns <code>E_OK</code>. An invalid output address detected by checked
   user memory access returns <code>EIMBA</code>. On a removable-media change the call can retire the previous state
   and retry the lookup. See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
-<h3 id="libcmini-getcwd" class="prm-section-heading">libcmini getcwd()</h3>
+<h3 id="libcmini-getcwd" class="prm-section-heading">pt/libc getcwd()</h3>
 <p><code>getcwd()</code> reads <code>Dgetdrv()</code> once and asks <code>Dgetcwd()</code> for that specific alias, so
   the prefix and path describe the same drive. It writes the path after the two-byte drive prefix.
   For example, the root of <code>C:</code> is returned as <code>C:</code>, and a non-root directory as <code>C:\WORK</code>.</p>

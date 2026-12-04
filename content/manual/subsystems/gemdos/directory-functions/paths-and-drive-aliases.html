@@ -8,7 +8,7 @@
     ["ptos", "fs/fatfs.c", "Direct FAT working-directory handling"],
     ["ptos", "include/bdosdefs.h", "Kernel-private drive and directory accessors"],
     ["ptos", "tests/process_directory_xfs.c", "Alias, mount, link and media-removal regression"],
-    ["ptos", "tests/process_calls/process_calls.c", "GEMDOS and libcmini path regression"]
+    ["ptos", "tests/process_calls/process_calls.c", "GEMDOS and pt/libc path regression"]
   ]
 }
 -->
@@ -35,9 +35,11 @@
 </div>
 <p>A directory component <code>.</code> leaves the directory unchanged. <code>..</code> moves up one level
   and stays at the alias root if already there. Direct FAT builds use the same path syntax.
-  The shared parser allows up to 1023 bytes before the terminating NUL. XFS also limits each component
-  to 255 bytes. Individual calls and providers can impose tighter limits, including on the working directory
-  that GEMDOS needs to return.</p>
+  The shared parser allows up to 1023 bytes before the terminating NUL. Individual calls and providers can impose tighter limits.</p>
+
+<p>On VFAT, pTOS accepts up to 765 UTF-8 bytes per component, subject to the 255 UTF-16 code-unit limit.
+  Providers may impose a lower bound. Path arguments use UTF-8 first and fall back to Atari ST encoding if the whole argument is invalid UTF-8.
+  <a href="/subsystems/gemdos/directory-functions/directory-handles/#name-encodings">Pathname encoding</a></p>
 
 <h2 id="working-directories" class="prm-section-heading ruled">Selecting an alias and working directory</h2>
 <p><a href="/subsystems/gemdos/directory-functions/dsetdrv/"><code>Dsetdrv</code></a> selects an alias using
@@ -45,7 +47,7 @@
   reads that number. <a href="/subsystems/gemdos/directory-functions/dsetpath/"><code>Dsetpath</code></a>
   changes the directory for the named alias or, without a prefix, the active alias. For example,
   <code>Dsetpath("D:/WORK")</code> changes <code>D:</code>’s directory while leaving the active alias alone.
-  libcmini’s <code>chdir()</code> first selects the drive when its argument has an explicit drive prefix.</p>
+  pt/libc’s <code>chdir()</code> first selects the drive when its argument has an explicit drive prefix.</p>
 <p><a href="/subsystems/gemdos/directory-functions/dgetpath/"><code>Dgetpath</code></a> and
   <a href="/subsystems/gemdos/directory-functions/dgetcwd/"><code>Dgetcwd</code></a> use a different
   numbering convention. Pass 0 for the active alias or 1 through 26 for <code>A:</code> through <code>Z:</code>.

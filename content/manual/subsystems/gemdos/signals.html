@@ -62,6 +62,12 @@
   in the wait status. A deliverable signal can interrupt a pipe transfer, native descriptor poll or public child wait (<code>Pwait</code>, <code>Pwait3</code> or <code>Pwaitpid</code>).
   An operation ready at the same time wins. If interrupted before any transfer or completion, the operation returns
   <code>EINTR</code> (−128). Internal exact-child Pexec waits retain their existing policy.</p>
+<h3 id="paratos-signals" class="prm-section-heading">Signals in ParaTOS</h3>
+<p>The POSIX and pTOS backends implement guest <code>Pkill</code>, <code>Psignal</code>, <code>Psigaction</code>, mask and pending calls,
+  <code>Pause</code>, <code>Psigpause</code> and <code>Psigreturn</code> with MiNT signal numbers. The emulated handler runs at a guest trap return
+  or CPU slice boundary. The guest record is packed and big-endian. The PID namespace and delivery policy belong to the emulator.
+  Linux and macOS use host notification plumbing for staged-child completion and interruption of blocking I/O.
+  See <a href="/os-variants/ptos/prg-interpreters/#paratos-compatibility">ParaTOS compatibility</a>.</p>
 <h3 id="signal-action-layout" class="prm-section-heading">Signal action record</h3>
 <p><code>Psigaction</code> exchanges packed, native-byte-order 10-byte <code>MINT_SIGACTION</code> records.
   Handler addresses are 32-bit user addresses on all targets. Use <code>0</code> for <code>SIG_DFL</code> or

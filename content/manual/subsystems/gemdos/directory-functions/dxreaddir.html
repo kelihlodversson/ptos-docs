@@ -10,7 +10,24 @@
   "function": true,
   "bindings": {
     "href": "/subsystems/gemdos/directory-functions/dxreaddir/bindings-for-dxreaddir/"
-  }
+  },
+  "sectionSources": [
+    [
+      "ptos",
+      "include/directory.h",
+      "GEMDOS selectors and XATTR layout"
+    ],
+    [
+      "ptos",
+      "bdos/directory.c",
+      "Native directory dispatcher"
+    ],
+    [
+      "ptos",
+      "doc/directory-api.md",
+      "Directory and volume contract"
+    ]
+  ]
 }
 -->
 
@@ -128,4 +145,12 @@ trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
 lea       $14(sp),sp   ; Correct stack
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<section aria-labelledby="ptos-directory-call"><h2 id="ptos-directory-call" class="prm-section-heading ruled">pTOS behavior</h2>
+<p>The name and index use the <code>Dreaddir</code> format. After reading the entry successfully, the call returns zero and writes the separate attribute status to <code>*xr</code>. Use the <code>XATTR</code> output only when <code>*xr</code> is zero. Attributes describe a symlink itself. A read error or EOF leaves both attribute outputs untouched. Supply separate, non-overlapping output areas.</p>
+<p>The native and emulated m68k <code>XATTR</code> is 52 bytes with index at offset 2 and size at 16. The native ARM/x32 record is 56 bytes with index at offset 4 and size at 20. Both use 32-bit LONGs and caller byte order.</p>
+<p>Available on native 68k, ARM and x32, with either XFS or direct FAT. See <a href="/subsystems/gemdos/directory-functions/directory-handles/">Directory handles and name encodings</a>.</p>
+</section>
 </template>

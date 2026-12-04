@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "pt/libc",
+  "description": "C startup, linking and GEMDOS compatibility for native applications.",
+  "sectionOrder": 40,
+  "sectionSources": [
+    ["libcmini", "README.md", "pt/libc build and runtime guide"],
+    ["libcmini", "tools/libc-so.mk", "Shared C libraries and SONAMEs"],
+    ["libcmini", "include/mint/cmpt.h", "Compatibility API"],
+    ["ptLibcIntegration", "include/mint/pinfo.h", "Runtime registration in the integrated pTOS revision"],
+    ["ptos", "doc/process-search-snapshot.md", "Per-PROCESS compatibility state"]
+  ]
+}
+-->
+
+<template data-part="body">
+<p>pt/libc is the C library derived from FreeMiNT’s libcmini. Link new static programs with <code>-lc</code>
+  (<code>libc.a</code>). Replace <code>-lcmini</code> in existing build recipes. Match the library and startup object to the SDK compiler flags used to build the program.</p>
+
+<h2 id="shared-libraries" class="prm-section-heading ruled">Shared libraries</h2>
+<p>On pTOS with <code>CONF_WITH_ELF_SHARED</code>, use <code>elfcrt0.o</code> with <code>libc.so</code>, which depends on <code>libcmpt.so</code>.
+  Set <code>PT_INTERP</code> to <code>/GEMSYS/LIB/<var>arch</var>/LD.SO</code> and install the matching libraries beside it on the boot drive.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="pt/libc shared ELF libraries">
+  <table class="prm-rule-table">
+    <caption>Shared ELF libraries by ABI</caption>
+    <thead><tr><th scope="col">ABI</th><th scope="col">Boot directory</th><th scope="col">Link options for C and compatibility calls</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">m68k stack</th><td><code>GEMSYS/LIB/M68K</code></td><td><code>-lcmpt -lc</code></td></tr>
+      <tr><th scope="row">m68k fastcall</th><td><code>GEMSYS/LIB/M68K</code></td><td><code>-lcmptf -lcf</code></td></tr>
+      <tr><th scope="row">ARM hard-float</th><td><code>GEMSYS/LIB/ARM</code></td><td><code>-lcmpt -lc</code></td></tr>
+      <tr><th scope="row">x32</th><td><code>GEMSYS/LIB/X32</code></td><td><code>-lcmpt -lc</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The m68k shared libraries use 32-bit <code>int</code> and software floating-point return conventions.
+  Compile their clients with <code>-msoft-float</code>. The stack and fastcall variants have distinct SONAMEs and can coexist.
+  A fastcall application uses <code>libcf.so</code>, <code>libcmptf.so</code>, and the fastcall <code>elfcrt0.o</code>.
+  The application ABI is independent of the kernel build’s C calling convention.</p>
+<p>The existing x32 <code>libptos.so</code> and <code>dyncrt.o</code> desktop runtime are also used by pTOS-built programs. See
+  <a href="/os-variants/ptos/elf-entry/">ELF32 process entry</a> for static and dynamic startup.</p>
+
+<h2 id="gemdos-compatibility" class="prm-section-heading ruled">GEMDOS compatibility in userspace</h2>
+<p>Include <code>&lt;mint/cmpt.h&gt;</code> for explicit compatibility calls. OrthoTOS decodes the native m68k PRG’s stack and calls these functions.
+  ParaTOS owns emulated pointers and converts guest records between native and big-endian layouts. Loading the library does not register a trap handler.</p>
+<ul>
+  <li><code>cmpt_fgetdta</code> and <code>cmpt_fsetdta</code> read or set the DTA in an explicit guest basepage.</li>
+  <li><code>cmpt_fsfirst</code> and <code>cmpt_fsnext</code> use a zero-initialized caller-owned <code>mint_dos_search</code>.
+    <code>cmpt_dta_first</code> and <code>cmpt_dta_next</code> can track eight active DTA searches in a <code>cmpt_search_set</code>.
+    Close abandoned cursors with <code>cmpt_search_close</code>.</li>
+  <li><code>cmpt_fpoll</code> and <code>cmpt_fselect</code> use <a href="/reference/fpoll-time64/">Fpoll_time64</a>.
+    A negative poll timeout or zero select timeout waits indefinitely. The select masks have 32 bits and can alias.</li>
+</ul>
+<p>Ordinary native C bindings maintain their own compatibility state. With the integrated library snapshot, <a href="/reference/pinfo/">Pinfo</a>
+  provides per-PROCESS runtime registration. Threads in the same PROCESS share this state.
+  See <a href="/subsystems/gemdos/directory-functions/directory-handles/">directory handles</a> for native enumeration.</p>
+<p><code>spawnve</code> in <code>&lt;process.h&gt;</code> maps <code>P_WAIT</code>, <code>P_NOWAIT</code>, and <code>P_OVERLAY</code> to
+  <a href="/reference/pexecve/">Pexecve</a> modes 0, 100, and 200. POSIX <code>execve</code> uses mode 200 and reports errors through <code>errno</code>.
+  The static m68k library can try the historical <a href="/reference/pexec/">Pexec</a> with extended <code>ARGV</code> when the vector call returns <code>EINVFN</code>.</p>
+</template>

@@ -8,7 +8,6 @@ import { elfEntryPath } from '../../../data/manual-structure';
   ['ptos', 'cli/Kconfig', 'External EmuCON requirements and startup'],
   ['ptos', 'include/shells.h', 'Shell search contract'],
   ['ptos', 'util/shells.c', 'Executable names and drive search'],
-  ['ptos', 'aes/gemshlib.c', 'Disk desktop startup with kernel AES'],
   ['ptos', 'configs/pc-x86_64-desktop_defconfig', 'PC desktop build configuration'],
   ['ptos', 'bios/machine/pc-x86_64/startup.c', 'UEFI kernel image mapping and reservation'],
   ['ptos', 'lib/ldso/build.mk', 'ELF runtime installation tree'],
@@ -21,25 +20,22 @@ import { elfEntryPath } from '../../../data/manual-structure';
     <table class="prm-rule-table prm-key-table">
       <thead><tr><th scope="col">Boot-drive path</th><th scope="col">Purpose</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><code>\EMUDESK.PRG</code></th><td>Desktop executable for builds with <code>CONF_EXTERNAL_DESK</code>.</td></tr>
+        <tr><th scope="row"><code>\EMUDESK.PRG</code></th><td>x32 desktop executable for builds with <code>CONF_EXTERNAL_DESK</code>.</td></tr>
         <tr><th scope="row"><code>\EMUDESK.INF</code></th><td>EmuDesk settings.</td></tr>
-        <tr><th scope="row"><code>\EMUCON.TOS</code></th><td>Console executable for builds with <code>CONF_EXTERNAL_CLI</code>.</td></tr>
+        <tr><th scope="row"><code>\EMUCON.TOS</code></th><td>Native console executable for builds with <code>CONF_EXTERNAL_CLI</code>.</td></tr>
       </tbody>
     </table>
   </TableScroll>
-  <p>Copy the desktop and console built for the same target as the kernel. ARM and x32 executables use ELF even though the
-    filenames end in <code>.PRG</code> and <code>.TOS</code>. The 68k build uses the format enabled by the selected toolchain
-    and loader. ROM configurations can include EmuDesk or EmuCON in the image.</p>
+  <p>Copy the native ELF executable built for the same target as the kernel. The historical <code>.PRG</code> and <code>.TOS</code> suffixes
+    are part of the boot filenames. ARM and m68k boot to a console. The x32 desktop build runs external EmuDesk and libaes over CUIS.</p>
 
   <h2 class="prm-section-heading ruled">Shell lookup</h2>
   <p>For a disk desktop, pTOS looks for <code>EMUDESK.PRG</code> and then <code>DESKTOP.PRG</code>.
     The external console lookup tries <code>EMUCON.TOS</code>, <code>EMUCON2.TOS</code>, <code>COMMAND.TOS</code>
     and <code>SHELL.TOS</code> in order. The boot-drive root is searched first. When the welcome screen
     selects another boot drive, the shell search can then use the default boot drive’s root.</p>
-  <p>On the x32 libaes desktop build, the BIOS starts the resident EmuDesk directly. If it returns or cannot be started,
-    pTOS can fall back to external or embedded EmuCON, according to the CLI configuration. With a legacy kernel AES,
-    the AES starts the disk desktop. If it has no embedded console, the legacy GUI search continues from the desktop names
-    to <code>EMUCON.TOS</code>, <code>EMUCON2.TOS</code>, <code>COMMAND.TOS</code>, <code>SHELL.PRG</code> and <code>SHELL.TOS</code>.</p>
+  <p>On the x32 libaes desktop build, the BIOS starts EmuDesk directly. If it returns or cannot be started,
+    pTOS tries the external console. With no suitable shell it reports the drives and filenames tried.</p>
 
   <h2 id="uefi-image" class="prm-section-heading ruled">x86-64 UEFI kernel image</h2>
   <p>The loader uses the firmware-reported <code>ImageSize</code> to map the kernel and to reserve its loaded image
@@ -56,7 +52,7 @@ import { elfEntryPath } from '../../../data/manual-structure';
     <a href="/subsystems/aes/shell-library/shel-write/#ptos-launch"><code>SWM_LAUNCHACC</code></a> to request accessory startup.
     See <a href={`${elfEntryPath}#startup-role`}>ELF program and accessory startup</a> for linking instructions.</p>
   <h2 class="prm-section-heading ruled">EmuCON program arguments</h2>
-  <p>ARM and x32 EmuCON start external commands with <a href="/reference/pexecve/">Pexecve(0)</a>. The resolved path
+  <p>Native EmuCON start external commands with <a href="/reference/pexecve/">Pexecve(0)</a>. The resolved path
     selects the executable. The typed command stays in <code>argv[0]</code>, including when EmuCON resolves it through
     <code>PATH</code> or adds an extension. Children inherit the current directory, explicit environment and stdout redirection.</p>
   <p>The native editor scrolls horizontally and accepts up to 199 input bytes and 30 arguments, including the command name.

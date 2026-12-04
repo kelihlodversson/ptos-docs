@@ -24,7 +24,24 @@
         }
       ]
     }
-  }
+  },
+  "sectionSources": [
+    [
+      "ptos",
+      "include/directory.h",
+      "GEMDOS selectors and XATTR layout"
+    ],
+    [
+      "ptos",
+      "bdos/directory.c",
+      "Native directory dispatcher"
+    ],
+    [
+      "ptos",
+      "doc/directory-api.md",
+      "Directory and volume contract"
+    ]
+  ]
 }
 -->
 
@@ -362,4 +379,11 @@ trap      #1           ; <a href="/subsystems/gemdos/">GEMDOS</a>
 addq.l    #8,sp        ; Correct stack
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="notes">
+<section aria-labelledby="ptos-directory-call"><h2 id="ptos-directory-call" class="prm-section-heading ruled">pTOS behavior</h2>
+<p>Use <code>DP_INQUIRE</code> (−1) to obtain the highest supported selector. pTOS queries the filesystem that contains the path. For a final symbolic link it queries the link’s own filesystem. A selector the provider does not implement returns <code>EINVFN</code>. Name and path limits count bytes excluding the NUL.</p>
+<p>Available on native 68k, ARM and x32, with either XFS or direct FAT. See <a href="/subsystems/gemdos/directory-functions/directory-handles/">Directory handles and name encodings</a>.</p>
+</section>
 </template>

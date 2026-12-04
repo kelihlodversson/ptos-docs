@@ -15,11 +15,10 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
     <p class="abi-intro">This layout applies to native static ELF vector launches and to <code>PT_INTERP</code> launches
       with <code>CONF_WITH_ELF_SHARED</code>. The stack begins at <code>argc</code> with no synthetic return address.
       Static vector startup enters at <code>AT_ENTRY</code> with <code>AT_BASE = 0</code>.
-      Classic PRG and ACC images use <a href="#basepage-entry">basepage entry</a>. Shared-address-space 68k <code>Pexec</code>
-      also uses it for unmarked legacy ELF images.</p>
+      Classic PRGs use <a href="#basepage-entry">basepage entry</a> through their userspace interpreter.</p>
     <TargetPanels heading="Process Entry Format">
-      <ElfEntry slot="68k" scope="68k ELF builds with private or shared address spaces" sp="SP" finalizer="D1" byteOrder="Big endian" />
-      <ElfEntry slot="arm" scope="ARM ELF build, including shared-memory static vector entry" sp="SP" finalizer="R0" byteOrder="Little endian" />
+      <ElfEntry slot="68k" scope="Native 68k ELF" sp="SP" finalizer="D1" byteOrder="Big endian" />
+      <ElfEntry slot="arm" scope="Native ARM ELF" sp="SP" finalizer="R0" byteOrder="Little endian" />
       <ElfEntry slot="x32" scope="x32 ELF build" sp="RSP" finalizer="RDX" byteOrder="Little endian" />
       <GfaBinding slot="gfa" />
     </TargetPanels>
@@ -42,38 +41,23 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
         <code>_app</code> to <code>1</code> for a program or <code>0</code> for an accessory before application preinitializers.
         System libraries can read the role through the private <code>__ptos_entry_type()</code> runtime interface.
         The role affects startup and AES classification and grants no additional permissions.</p>
-      <p>Link the startup object first so its preinitializer runs before the application’s. Use libcmini’s
-        <code>elfcrt0.o</code> for static vector startup. On x32 with <code>libptos.so</code>, use <code>dyncrt.o</code>
+      <p>Link the startup object first so its preinitializer runs before the application’s. Use pt/libc’s
+        <code>elfcrt0.o</code> for static and shared pt/libc vector startup. On x32 with <code>libptos.so</code>, use <code>dyncrt.o</code>
         for both dynamic roles. <code>dynacccrt.o</code> is a compatibility name for the same object.</p>
       <p>On x32, <a href="/reference/shel-writeve/">shel_writeve</a> or
         <a href="/subsystems/aes/shell-library/shel-write/#ptos-launch">shel_write</a> can choose the role. <code>SWM_LAUNCH</code> infers it
         from the suffix. <code>SWM_LAUNCHACC</code> can start the same ELF file named <code>.PRG</code> as an accessory.
         <a href="/reference/pexecve/">Pexecve</a> always selects program startup.</p>
       <h3 id="entry-note" class="prm-section-heading">Standard ELF entry note</h3>
-      <p>libcmini’s <code>elfcrt0.o</code> supplies the <code>.note.ptos.entry</code> section. The loader reads it from
-        a <code>PT_NOTE</code> program header. The note has the name <code>pTOS</code>
+      <p>pt/libc’s <code>elfcrt0.o</code> supplies the <code>.note.ptos.entry</code> section. It is stored in a <code>PT_NOTE</code> program header. The note has the name <code>pTOS</code>
         including its NUL (<code>namesz = 5</code>), type <code>0x50544F53</code>, and a four-byte descriptor of
         <code>1</code>. The header and descriptor use target byte order, with the name and descriptor padded to
-        four-byte boundaries. This note identifies the entry convention. The launcher selects the role separately.</p>
-      <p>Kernel AES on classic 68k and ARM builds with shared-address-space vector execution and the ELF loader can start a marked accessory
-        with its pathname as <code>argv[0]</code> and an empty environment. On classic 68k, marked programs launched by
-        <code>Pexec(0)</code> also use standard entry when <code>CONF_WITH_M68K_SHARED_EXEC</code> is enabled.
-        Unmarked staged images and classic PRGs keep their established basepage entry.</p>
+        four-byte boundaries. This note records the SDK entry convention. The kernel supplies the startup role separately.</p>
       <h3 id="basepage-entry" class="prm-section-heading">Classic basepage entry</h3>
-      <p>Use libcmini’s <code>crt0.o</code> for classic 68k PRG and ACC images. The entry convention tells the CRT
-        which startup routine to use.</p>
-      <TableScroll label="Classic program and accessory basepage entry">
-        <table class="prm-rule-table">
-          <caption>Classic program and accessory basepage entry</caption>
-          <thead><tr><th scope="col">Target</th><th scope="col">Program</th><th scope="col">Desk accessory</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">68k</th><td>Basepage at <code>4(SP)</code>, <code>A0 = 0</code>.</td>
-              <td>Kernel AES passes the basepage in <code>A0</code>.</td></tr>
-            <tr><th scope="row">ARM</th><td>Basepage in <code>R0</code>, <code>R1 = 0</code>.</td>
-              <td>Kernel AES passes the basepage in <code>R0</code> and sets <code>R1 = 1</code>.</td></tr>
-          </tbody>
-        </table>
-      </TableScroll>
+      <p>Use pt/libc’s <code>crt0.o</code> for 68k PRGs. OrthoTOS starts the guest with the basepage address at <code>4(SP)</code>
+        and <code>A0 = 0</code>. ParaTOS constructs the corresponding guest stack in emulated memory.
+        Native x32 legacy basepage startup reads the basepage from <code>RDI</code> and the startup role from <code>RSI</code>.
+        See <a href="/os-variants/ptos/prg-interpreters/">OrthoTOS and ParaTOS</a>.</p>
     </section>
     <p>See <a href="/reference/pexecve/">Pexecve</a> and <a href="/reference/pexec/">Pexec</a>.</p>
     <SourceList sources={[
@@ -83,7 +67,7 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
       ['ptos', 'lib/ldso/launch.h', 'Launch records and auxiliary tags'],
       ['ptos', 'lib/ldso/startup.h', 'Entry role auxiliary tag'],
       ['ptos', 'lib/ldso/arch/x32/dyncrt.S', 'Dynamic CRT role preinitializer'],
-      ['ptos', 'bdos/elfld.c', 'Entry note recognition and shared startup'],
+      ['ptos', 'bdos/elfld.c', 'Native ELF loading and startup'],
       ['ptos', 'tests/interp_probe/check.c', 'Interpreter entry probe'],
       ['ptos', 'tests/ldso_runtime/static_program.c', 'Static vector-entry probe'],
       ['libcmini', 'sources/elfcrt.c', 'ELF CRT vector consumer'],

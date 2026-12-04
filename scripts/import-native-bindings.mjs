@@ -20,16 +20,27 @@ for (const [, , count, shape, opcode] of dispatch.matchAll(/F\((\w+)\)[^\n]*W_N\
 }
 assert.deepEqual(gemdos[0x3d], { args: 'PW', config: undefined });
 assert.equal(gemdos[0x4b].args, 'WLLL');
-assert.match(dispatch, /#if ARCH_ARM \|\| \(CONF_WITH_NATIVE_ABI && CONF_WITH_USER_ASPACE\)\s+\{ NI,[^\n]+0x4B: historical Pexec/);
+assert.match(dispatch, /#if CONF_WITH_USER_ASPACE \|\| ARCH_ARM\s+\{ NI,[^\n]+0x4B: historical Pexec/);
 const { GEMDOS_PEXECVE } = defineNumbers(source('include/pexecve.h'));
 assert.match(dispatch, /if \(fn == GEMDOS_PEXECVE\)/);
 gemdos[GEMDOS_PEXECVE] = { args: 'WPPP', source: 'bdos/bdosmain.c' };
-const pollNumbers = defineNumbers(source('include/fpoll_abi.h'));
-for (const [symbol, args] of [
-  ['GEMDOS_FPOLL_TIME64', 'PLLL'], ['GEMDOS_FPOLL', 'PLL'], ['GEMDOS_FSELECT', 'WPPP'],
-]) {
-  assert.ok(symbol in pollNumbers && dispatch.includes(`if (fn == ${symbol})`), symbol);
-  gemdos[pollNumbers[symbol]] = { args, config: 'CONF_WITH_FPOLL_TIME64', source: 'bdos/bdosmain.c' };
+const { GEMDOS_FPOLL_TIME64 } = defineNumbers(source('include/fpoll_abi.h'));
+assert.match(dispatch, /if \(fn == GEMDOS_FPOLL_TIME64\)/);
+assert.doesNotMatch(dispatch, /if \(fn == GEMDOS_F(?:POLL|SELECT)\)/);
+gemdos[GEMDOS_FPOLL_TIME64] = { args: 'PLLL', config: 'CONF_WITH_FPOLL_TIME64', source: 'bdos/bdosmain.c' };
+for (const [symbol, args] of Object.entries({
+  DPATHCONF: 'PW', DOPENDIR: 'PW', DREADDIR: 'WLP', DREWINDDIR: 'L',
+  DCLOSEDIR: 'L', DXREADDIR: 'WLPPP', DREADLABEL: 'PPW', DWRITELABEL: 'PP',
+})) {
+  const selector = 'GEMDOS_' + symbol;
+  const opcode = defineNumbers(source('include/directory.h'))[selector];
+  assert.ok(opcode && source('bdos/directory.c').includes('case ' + selector + ':'), selector);
+  gemdos[opcode] = { args, source: 'bdos/directory.c' };
+}
+for (const [symbol, args] of [['GEMDOS_SYNC', ''], ['GEMDOS_FSYNC', 'W']]) {
+  const opcode = defineNumbers(source('include/shutdown.h'))[symbol];
+  assert.ok(opcode && dispatch.includes('fn == ' + symbol), symbol);
+  gemdos[opcode] = { args, config: 'CONF_WITH_GEMDOS_SYNC' };
 }
 
 const { GEMDOS_FPIPE } = defineNumbers(source('include/fpipe.h'));
@@ -117,16 +128,8 @@ assert.ok(x32Xbios.includes(0x08) && x32Xbios.includes(0x25) && !x32Xbios.includ
 // Flopfmt, which is described on a line of its own after the floppy I/O group.
 assert.ok(x32Xbios.includes(0x0a) && x32Xbios.every(opcode => Boolean(xbios[opcode])));
 
-const aesConstants = defineNumbers(source('aes/crysbind.h'));
-const aesNative = {};
-let config;
-for (const line of source('aes/gemsuper.c').split('\n')) {
-  const gate = /^#if (CONF_\w+)$/.exec(line)?.[1];
-  if (gate) config = gate;
-  if (/^#endif\b/.test(line)) config = undefined;
-  const name = /^    case ([A-Z_]+):/.exec(line)?.[1];
-  if (name && Object.hasOwn(aesConstants, name)) aesNative[name.toLowerCase()] = { opcode: aesConstants[name], config };
-}
+assert.doesNotMatch(source('aes/Kconfig'), /^config CONF_WITH_AES$/m);
+
 const aesLibrary = {};
 const exports = new Set([...source('lib/aes/exports.map').matchAll(/\bmt_(\w+);/g)].map(match => match[1]));
 for (const line of source('doc/libaes-compatibility.md').split('\n')) {
@@ -138,8 +141,6 @@ for (const line of source('doc/libaes-compatibility.md').split('\n')) {
   }
 }
 assert.deepEqual(Object.keys(aesLibrary).sort(), [...exports].sort());
-assert.equal(aesNative.appl_init.opcode, 10);
-assert.match(source('aes/arch/arm/gemdosif.S'), /cmp r0, #0xC8/);
 
 const legacyVdi = {};
 const vdi = source('vdi/vdi_main.c');
@@ -157,10 +158,10 @@ assert.match(source('bios/arch/arm/vectorsasm.S'), /C_SYM\(gemtrap\):\s*cmp\s+r0
 
 const inventory = {
   revision: ptos.revision, gemdos, bios, xbios, xbiosConfig, higherHalfXbios, x32Xbios,
-  lineACount, xhdi, xhdiDriverOnly, aesNative, aesLibrary, legacyVdi, x32Vdi,
+  lineACount, xhdi, xhdiDriverOnly, aesLibrary, legacyVdi, x32Vdi,
 };
 const output = JSON.stringify(inventory, null, 2) + '\n';
 const path = new URL('../src/data/native-inventory.json', import.meta.url);
 if (options.includes('--check')) assert.equal(readFileSync(path, 'utf8'), output, 'Regenerate the native inventory');
 else writeFileSync(path, output);
-console.log(`Verified native dispatch for ${Object.keys(gemdos).length} GEMDOS selectors, ${Object.keys(bios).length} BIOS vectors, ${Object.keys(xbios).length} XBIOS vectors, ${Object.keys(aesNative).length} kernel AES operations, ${exports.size} libaes exports and ${x32Vdi.length} x32 VDI client opcodes`);
+console.log(`Verified native dispatch for ${Object.keys(gemdos).length} GEMDOS selectors, ${Object.keys(bios).length} BIOS vectors, ${Object.keys(xbios).length} XBIOS vectors, ${exports.size} libaes exports and ${x32Vdi.length} x32 VDI client opcodes`);

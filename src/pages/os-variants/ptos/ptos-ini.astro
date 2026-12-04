@@ -9,7 +9,7 @@ const example = [
   'offset = 0',
   'magic = 601A',
   'mask = FFFF',
-  'interpreter = \\BIN\\PARATOS.TOS',
+  'interpreter = \\BIN\\para.tos',
 ].join('\n');
 ---
 <PtosGuide title="PTOS.INI" description="Register executable format handlers on the boot drive." sources={[
@@ -32,8 +32,9 @@ const example = [
     Section names and keys are ASCII case-insensitive. Values are literal, unquoted text. Paths may contain spaces and can use
     either slash. The parser accepts up to eight handler definitions and 512 bytes per line, excluding the line ending.</p>
   <pre class="prm-code"><code>{example}</code></pre>
-  <p>This rule selects a native ParaTOS executable for a file with a 68k PRG header when a native loader has not claimed the file.
-    Install the target’s ParaTOS executable at the path in the example, or substitute the absolute path to your interpreter.</p>
+  <p>This rule selects ParaTOS for a file with a classic PRG header on ARM or x32. On m68k, set
+    <code>interpreter = /BIN/ortho.tos</code> instead and install its shared libraries.
+    See <a href="/os-variants/ptos/prg-interpreters/">OrthoTOS and ParaTOS</a>.</p>
 
   <TableScroll label="PTOS.INI executable handler keys">
     <table class="prm-rule-table prm-key-table">
@@ -54,7 +55,7 @@ const example = [
   <h2 class="prm-section-heading ruled">Handler selection</h2>
   <p>Native executable recognition takes precedence, followed by a <code>#!</code> line and then enabled INI rules in file order.
     A rule matches when every masked byte at the given offset equals the corresponding masked byte in <code>magic</code>.
-    Malformed native executables and errors from a selected interpreter propagate to the caller.
+    Malformed native executables and errors while loading the interpreter ELF propagate to the caller. After startup, errors in the interpreter itself are reported through its exit status.
     The selected interpreter receives the original program path followed by its arguments.
     For a script, the optional argument on the <code>#!</code> line precedes the script path.</p>
   <p>Native <a href="/reference/pexecve/">Pexecve</a> preserves argument boundaries through each redirect.

@@ -45,8 +45,8 @@
     "Initialize fd and events. The kernel copies the input once, ignores the initial revents and writes the resulting records on success. Keep the array contents stable for the duration of the call. Negative descriptors are ignored and receive revents = 0. Missing or invalidated nonnegative descriptors receive POLLNVAL even when events is zero.",
     "Readiness follows the original descriptor binding. Closing, rebinding or revoking it invalidates the entry. The wait does not follow a reused numeric descriptor. Regular FAT files report read and write readiness according to their open access mode. BIOS character devices use their status vectors. XFS drivers can supply a readiness callback. Without one, supported read and write operations report synchronous readiness. Virtio-9p declines polling and reports POLLERR. Anonymous pipes and CUIS endpoints have readiness providers on builds that include them.",
     "Positive timeouts use one monotonic deadline on the kernel’s 200 Hz clock, with rounding that avoids an early timeout. A request with zero descriptors can wait for the deadline without reading or writing an array.",
-    "With PTOS_POLL_BINDINGS set, each entry occupies 16 bytes. The first 8 bytes are the ordinary POLLFD and the native-order unsigned 64-bit binding token follows at byte 8. Zero accepts the current binding. A nonzero token must match the live PROCESS descriptor at admission or the entry reports POLLNVAL. The existing generation check also applies while waiting. Legacy Fpoll and Fselect keep their existing layouts.",
-    "A timed readiness provider can request a resample before the caller’s deadline. With signals enabled, a deliverable signal can wake a blocking poll. Ready entries take priority over EINTR."
+    "A timed readiness provider can request a resample before the caller’s deadline. With signals enabled, a deliverable signal can wake a blocking poll. Ready entries take priority over EINTR.",
+    "Native pt/libc implements legacy Fpoll and Fselect in userspace through this call. OrthoTOS supplies the original 68k traps for PRGs."
   ],
   "eventFlags": [
     [
@@ -106,7 +106,7 @@
     ]
   ],
   "result": "Returns the number of entries whose revents is nonzero, zero if none are ready or the wait expires, or a negative GEMDOS error. EINVAL covers counts above 1024 and timeouts below −1. A signal interruption with no ready entry returns EINTR (−128). An invalid buffer can return EIMBA. Unavailable builds and unsupported caller contexts return EINVFN. Errors before copyout leave the array untouched.",
-  "config": "Requires CONF_WITH_FPOLL_TIME64, derived from native PROCESS file tables and checked user copy. The caller must be a managed THREAD outside user callback continuations. Available on eligible x32, ARMv7 and 68k builds. The 256 KiB Amiga ROM returns EINVFN. Eligible 512 KiB Amiga ROM builds support polling with scheduling on 68030, 68040 and 68060.",
+  "config": "Requires CONF_WITH_FPOLL_TIME64, derived from native PROCESS file tables and checked user copy. The caller must be a managed THREAD outside user callback continuations. Available on eligible x32, ARMv7 and 68k builds. Amiga MMU builds with polling use the 512 KiB ROM format, including eligible 68030, 68040 and 68060 builds.",
   "paraTos": "Neither the POSIX nor the pTOS-hosted 68k guest dispatcher exposes this opcode.",
   "sources": [
     [
@@ -116,7 +116,7 @@
     ],
     [
       "libcmini",
-      "sources/fpoll_time64.c",
+      "sources/cmpt_poll.c",
       "SDK trap binding and legacy adapters"
     ],
     [

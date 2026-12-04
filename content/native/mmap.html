@@ -28,18 +28,19 @@
     [
       "fd",
       4,
-      "Readable native FAT file descriptor. Ignored for anonymous mappings."
+      "Readable regular-file descriptor from a provider with file-backed mapping support. Ignored for anonymous mappings."
     ],
     [
       "offset",
       4,
-      "Page-aligned file offset, or zero for anonymous mappings."
+      "Byte offset within a file, or zero for anonymous mappings."
     ]
   ],
   "description": [
     "The reservation counts against native process data and total-memory limits immediately. Physical backing is allocated on demand.",
-    "Native FAT-backed read mappings can share clean pages. Writes to a permitted private mapping copy pages and leave the file unchanged. Closing the original file handle leaves the retained mapping usable.",
-    "Use MAP_FIXED_NOREPLACE for exact placement with collision detection. MAP_SHARED and replacing MAP_FIXED are unsupported. Full-width trap arguments are checked before narrowing."
+    "File-backed private views can share clean pages with matching retained identity and byte offset. Each mapped page must begin before EOF and within the signed 32-bit file range. The final partial page is zero-filled. Closing the original file handle leaves the retained mapping usable.",
+    "Use MAP_FIXED_NOREPLACE for exact placement with collision detection. MAP_SHARED and replacing MAP_FIXED are unsupported. Full-width trap arguments are checked before narrowing.",
+    "On m68k, an explicit MAP_FIXED_NOREPLACE mapping can use the user window at 0x6000 through 0xffff. The area below 0x6000 remains supervisor-only. An ordinary hint retains automatic placement."
   ],
   "result": "Returns a positive base address. Invalid flags return EOPNOTSUPP. An exact-placement collision returns EACCDN. Invalid lengths or alignment can return EINVAL, and unavailable memory or metadata can return ENSMEM.",
   "config": "Requires CONF_WITH_MMAP and isolated, demand-paged user address spaces. Verified configurations include x32, ARM MMU and 68040 MMU. Flat-address-space builds return EINVFN.",
@@ -78,7 +79,8 @@
   ],
   "related": [
     "Munmap",
-    "Mprot"
+    "Mprot",
+    "Mbindalloc"
   ]
 }
 -->
