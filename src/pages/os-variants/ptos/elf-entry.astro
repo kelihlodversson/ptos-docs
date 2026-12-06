@@ -42,8 +42,7 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
         System libraries can read the role through the private <code>__ptos_entry_type()</code> runtime interface.
         The role affects startup and AES classification and grants no additional permissions.</p>
       <p>Link the startup object first so its preinitializer runs before the application’s. Use pt/libc’s
-        <code>elfcrt0.o</code> for static and shared pt/libc vector startup. On x32 with <code>libptos.so</code>, use <code>dyncrt.o</code>
-        for both dynamic roles. <code>dynacccrt.o</code> is a compatibility name for the same object.</p>
+        <code>elfcrt0.o</code> for static and shared pt/libc vector startup. The same object handles program and accessory entry.</p>
       <p>On x32, <a href="/reference/shel-writeve/">shel_writeve</a> or
         <a href="/subsystems/aes/shell-library/shel-write/#ptos-launch">shel_write</a> can choose the role. <code>SWM_LAUNCH</code> infers it
         from the suffix. <code>SWM_LAUNCHACC</code> can start the same ELF file named <code>.PRG</code> as an accessory.
@@ -59,6 +58,14 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
         Native x32 legacy basepage startup reads the basepage from <code>RDI</code> and the startup role from <code>RSI</code>.
         See <a href="/os-variants/ptos/prg-interpreters/">OrthoTOS and ParaTOS</a>.</p>
     </section>
+    <h2 id="runtime-loading" class="prm-section-heading ruled">Loading a shared library at runtime</h2>
+    <p>Include <code>&lt;dlfcn.h&gt;</code> and link against the target’s <code>ld.so</code>. The interpreter already mapped for
+      <code>PT_INTERP</code> satisfies the dependency. Call <code>dlopen(name, RTLD_NOW | RTLD_LOCAL)</code> to bind a library and its dependencies.
+      A bare name selects the boot-drive architecture library directory. An absolute path can select a subdirectory there.
+      Late-loaded libraries use explicit initialization and teardown. New ELF lifecycle hooks are refused.</p>
+    <p><code>dlsym</code> searches the retained root library and then its dependencies. Keep the handle open while using the result.
+      <code>dlopen(NULL, RTLD_NOW)</code> opens the startup scope. <code>dlclose</code> releases a reference. On m68k, the loader API
+      uses the stack ABI for both stack and fastcall clients, while a returned symbol uses the library’s ABI.</p>
     <p>See <a href="/reference/pexecve/">Pexecve</a> and <a href="/reference/pexec/">Pexec</a>.</p>
     <SourceList sources={[
       ['ptos', 'doc/elf-shared.txt', 'Interpreter entry ABI by architecture'],
@@ -66,7 +73,6 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
       ['ptos', 'lib/ldso/startup.c', 'Stack packing and alignment'],
       ['ptos', 'lib/ldso/launch.h', 'Launch records and auxiliary tags'],
       ['ptos', 'lib/ldso/startup.h', 'Entry role auxiliary tag'],
-      ['ptos', 'lib/ldso/arch/x32/dyncrt.S', 'Dynamic CRT role preinitializer'],
       ['ptos', 'bdos/elfld.c', 'Native ELF loading and startup'],
       ['ptos', 'tests/interp_probe/check.c', 'Interpreter entry probe'],
       ['ptos', 'tests/ldso_runtime/static_program.c', 'Static vector-entry probe'],

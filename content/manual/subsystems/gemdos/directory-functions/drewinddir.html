@@ -30,7 +30,7 @@
     [
       "ptos",
       "bdos/directory.c",
-      "Native directory dispatcher"
+      "Shared directory record implementation"
     ],
     [
       "ptos",
@@ -121,7 +121,7 @@ addq.l    #6,sp         ; Correct stack
 
 <template data-part="notes">
 <section aria-labelledby="ptos-directory-call"><h2 id="ptos-directory-call" class="prm-section-heading ruled">pTOS behavior</h2>
-<p>Rewind keeps the selected name mode and discards any pending entry. EOF leaves the handle open and rewindable. Invalid, foreign or media-invalidated handles return <code>EIHNDL</code>.</p>
-<p>Available on native 68k, ARM and x32, with either XFS or direct FAT. See <a href="/subsystems/gemdos/directory-functions/directory-handles/">Directory handles and name encodings</a>.</p>
+<p>Rewind keeps the selected name mode and discards any pending entry. EOF leaves the handle open and rewindable. Rewind uses <code>Fseek(0, fd, 0)</code>. Invalid or foreign handles return <code>EIHNDL</code>.</p>
+<p>pt/libc supplies this historical source binding over native <a href="/reference/dreadents/">Dreadents</a>. OrthoTOS handles the original m68k trap for guest PRGs. A native raw trap returns <code>EINVFN</code>.</p>
 </section>
 </template>

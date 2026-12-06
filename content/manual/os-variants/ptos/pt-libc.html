@@ -36,17 +36,19 @@
   Compile their clients with <code>-msoft-float</code>. The stack and fastcall variants have distinct SONAMEs and can coexist.
   A fastcall application uses <code>libcf.so</code>, <code>libcmptf.so</code>, and the fastcall <code>elfcrt0.o</code>.
   The application ABI is independent of the kernel build’s C calling convention.</p>
-<p>The existing x32 <code>libptos.so</code> and <code>dyncrt.o</code> desktop runtime are also used by pTOS-built programs. See
+<p>The x32 desktop now uses the shared pt/libc runtime and <code>elfcrt0.o</code>. See
   <a href="/os-variants/ptos/elf-entry/">ELF32 process entry</a> for static and dynamic startup.</p>
 
 <h2 id="gemdos-compatibility" class="prm-section-heading ruled">GEMDOS compatibility in userspace</h2>
 <p>Include <code>&lt;mint/cmpt.h&gt;</code> for explicit compatibility calls. OrthoTOS decodes the native m68k PRG’s stack and calls these functions.
   ParaTOS owns emulated pointers and converts guest records between native and big-endian layouts. Loading the library does not register a trap handler.</p>
 <ul>
+  <li><code>cmpt_dopendir</code>, <code>cmpt_dreaddir</code>, <code>cmpt_dxreaddir</code>, <code>cmpt_drewinddir</code> and <code>cmpt_dclosedir</code>
+    provide MiNT cursors over <a href="/reference/dreadents/">Dreadents</a>. <code>opendir</code> opens a native directory fd and batches records.</li>
   <li><code>cmpt_fgetdta</code> and <code>cmpt_fsetdta</code> read or set the DTA in an explicit guest basepage.</li>
   <li><code>cmpt_fsfirst</code> and <code>cmpt_fsnext</code> use a zero-initialized caller-owned <code>mint_dos_search</code>.
     <code>cmpt_dta_first</code> and <code>cmpt_dta_next</code> can track eight active DTA searches in a <code>cmpt_search_set</code>.
-    Close abandoned cursors with <code>cmpt_search_close</code>.</li>
+    A copy of a DTA shares the opaque search reference in its reserved bytes. Either DTA can advance the cursor and only the active DTA receives the result. Close abandoned cursors with <code>cmpt_search_close</code>.</li>
   <li><code>cmpt_fpoll</code> and <code>cmpt_fselect</code> use <a href="/reference/fpoll-time64/">Fpoll_time64</a>.
     A negative poll timeout or zero select timeout waits indefinitely. The select masks have 32 bits and can alias.</li>
 </ul>

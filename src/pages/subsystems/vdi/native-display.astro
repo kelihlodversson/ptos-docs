@@ -1,0 +1,76 @@
+---
+import Layout from '../../../components/Layout.astro';
+import MemoryLayout from '../../../components/MemoryLayout.astro';
+import RaxSelector from '../../../components/RaxSelector.astro';
+import RegisterMap from '../../../components/RegisterMap.astro';
+import SourceList from '../../../components/SourceList.astro';
+import TableScroll from '../../../components/TableScroll.astro';
+import TargetPanels from '../../../components/TargetPanels.astro';
+import { manualBreadcrumbs } from '../../../data/manual-structure';
+const layoutNames = ['format', 'width', 'height', 'stride', 'bytes', 'generation', 'content_revision'];
+const definitions = ['Pixel format', 'Width in pixels', 'Height in pixels', 'Row stride in bytes',
+  'Total backing bytes', 'Allocation generation', 'Wrapping content revision'];
+---
+<Layout title="Native display and VDI drivers" description="CDIS surfaces, register conventions and process-local VDI drivers."
+  running="VDI" breadcrumbs={manualBreadcrumbs('vdi')}>
+  <header class="directory-head"><h1>Native display and VDI drivers</h1></header>
+  <p>Core Display Interface Services (CDIS) provides file descriptors for shared packed-pixel surfaces on
+    supported pTOS 68k, ARM and x32 builds with <code>CONF_WITH_CDIS_SURFACES</code>.
+    Native <code>libvdi.so</code> uses these surfaces for drawing in userspace.
+    On the x32 desktop, <a href="/reference/cuis-window-surface/">CUIS_WINDOW_SURFACE</a> binds them to windows or the registered background.</p>
+
+  <h2 class="prm-section-heading ruled">Surface operations</h2>
+  <pre class="prm-prototype"><code>int32_t cdis_call(uint32_t op, const void *address, uint32_t size, uint32_t fd);</code></pre>
+  <p>Use <code>&lt;cdisbind.h&gt;</code> from pTOS. The selected operation determines whether the userspace buffer is input or output.</p>
+  <TableScroll label="CDIS surface operations">
+    <table class="prm-rule-table">
+      <caption>CDIS surface operations</caption>
+      <thead><tr><th scope="col">Operation</th><th scope="col">Buffer and byte size</th><th scope="col">Success</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0 · DISPLAY_INFO</th><td>Output <code>CDIS_DISPLAY</code>, 8 bytes. Pass fd 0.</td><td>Zero. Writes two 32-bit dimensions. Headless or unsupported scanout returns EUNDEV.</td></tr>
+        <tr><th scope="row">1 · SURFACE_CREATE</th><td>Input <code>CDIS_LAYOUT</code>, 16 bytes. Pass fd 0.</td><td>A close-on-exec descriptor for a zeroed surface.</td></tr>
+        <tr><th scope="row">2 · SURFACE_INFO</th><td>Output <code>CDIS_SURFACE</code>, 28 bytes. Pass the surface fd.</td><td>Zero. Copies the layout, byte length, allocation generation and content revision.</td></tr>
+      </tbody>
+    </table>
+  </TableScroll>
+  <p><code>CDIS_XRGB8888_LE</code> (1) stores B, G, R and an ignored byte in increasing address order on every target.
+    Rows are top to bottom and stride is a multiple of four. Layout and allocation size are immutable.
+    Use <a href="/reference/mmap/">Mmap</a> with <code>MAP_SHARED</code> and read or read/write access.
+    Duplicates, inherited descriptors and live mappings retain the backing. Compare content revisions for inequality
+    within the same generation. The counter wraps at 32 bits.</p>
+  <TargetPanels>
+    <div slot="68k">
+      <p>Use <code>TRAP #2</code>. Records are big-endian, while the pixel byte order remains B, G, R, X.</p>
+      <RegisterMap rows={[['D0', '0x43444953 on entry, result on return'], ['D1', 'Operation'], ['D2', 'Buffer address'], ['D3', 'Byte size'], ['D4', 'Surface fd']]} />
+    </div>
+    <div slot="arm">
+      <p>Use <code>SVC #22</code>. Records are little-endian.</p>
+      <RegisterMap rows={[['R0', 'Operation on entry, result on return'], ['R1', 'Buffer address'], ['R2', 'Byte size'], ['R3', 'Surface fd']]} />
+    </div>
+    <div slot="x32">
+      <p>Use <code>SYSCALL</code> with class <code>0x104</code> and the operation in the low 32 bits of RAX.
+        The diagram shows <code>CDIS_SURFACE_CREATE</code>.</p>
+      <RaxSelector selector={{ trapClass: 0x104, functionNumber: 1 }} />
+      <RegisterMap rows={[['RAX', 'Selector on entry, result on return'], ['RDI', '32-bit buffer address'], ['RSI', 'Byte size'], ['RDX', 'Surface fd']]} />
+    </div>
+    <p slot="gfa">A native CDIS binding for GFA BASIC is undocumented.</p>
+  </TargetPanels>
+  <MemoryLayout caption="CDIS_SURFACE" bytes={28} alignment={4} byteOrder="Native byte order"
+    fields={layoutNames.map((name, index) => ({ name, offset: index * 4, bytes: 4, detail: definitions[index] }))} />
+
+  <h2 id="vdi-drivers" class="prm-section-heading ruled">Native VDI workstations</h2>
+  <p>Use the GEM parameter arrays and <code>vdi()</code> with <code>libvdi.so</code>. Match a fastcall m68k application with
+    <code>libvdif.so</code>. Each open owns its workstation state. A failed open returns handle zero, and an unsupported operation returns empty output arrays.
+    The built-in screen is device 1. Its operation subset includes solid polylines, solid fills, bitmap text, pen selection, clipping and writing modes.</p>
+  <p>Register a resident driver with <code>vdi_install_driver()</code> or put an assignment such as <code>22 plot.so</code> in
+    <code>GEMSYS/LIB/&lt;arch&gt;/VDI/ASSIGN.SYS</code> on the boot drive. Fastcall m68k uses <code>VDIF</code>.
+    The driver is a native ELF shared object with a SysV symbol hash and the <code>ptos_vdi_driver</code> manifest in
+    <code>&lt;libvdi_driver.h&gt;</code>. LD.SO resolves dependencies before initialization. The driver and callbacks remain resident until all workstations close and removal completes.</p>
+  <SourceList sources={[
+    ['ptos', 'include/cdis.h', 'CDIS selectors and records'],
+    ['ptos', 'include/cdisbind.h', 'Transport on all three native ABIs'],
+    ['ptos', 'doc/cdis.txt', 'Surface, compositor and workstation contracts'],
+    ['ptos', 'include/libvdi_driver.h', 'Native workstation driver manifest'],
+    ['ptos', 'tests/cdis/cdis.c', 'Shared surface and VDI ABI probes'],
+  ]} />
+</Layout>

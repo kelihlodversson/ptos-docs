@@ -62,8 +62,13 @@ import { manualBreadcrumbs } from '../../../../data/manual-structure';
   <p><code>window_events</code> selects an exact window and uses a separate mask.
     <code>CUIS_EVENT_KEY</code> (1), <code>CUIS_EVENT_POINTER</code> (2), <code>CUIS_EVENT_REDRAW</code> (4)
     and <code>CUIS_EVENT_CONTROL</code> (16) report through <code>CUIS_READY_CONTROL</code>.
-    An explicit child observer array must contain distinct live rights of the registering PROCESS.
+    Use zero for the reserved legacy observer count and array. Child readiness refers to endpoint process receipts.
     Observation leaves the completion available to <a href="/reference/pwaitpid/"><code>Pwaitpid</code></a>.</p>
+
+  <h2 id="stream" class="prm-section-heading ruled">Message stream</h2>
+  <p>Use <code>Fcntl(fd, &amp;request, CUIS_FD_STREAM)</code> for one exact read, a non-consuming snapshot, or queue state.
+    A snapshot can return the head token to require on the next consume. A failed transfer preserves the queue.
+    The returned record includes the sender and receipt or batch provenance. Use <code>CUIS_READY_STREAM</code> as the wait interest.</p>
 
   <h2 id="record-layouts" class="prm-section-heading ruled">Record layouts</h2>
   {cuisPollLayouts.map(layout => <MemoryLayout {...layout} byteOrder="Little endian" />)}

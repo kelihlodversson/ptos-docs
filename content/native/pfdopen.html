@@ -1,0 +1,117 @@
+<!--
+{
+  "name": "Pfdopen",
+  "title": "Allocate a pollable process observation descriptor",
+  "opcode": 410,
+  "prototype": "long Pfdopen(void);",
+  "args": [],
+  "description": [
+    "Pfdopen returns a vacant file descriptor with FD_CLOEXEC and FD_CLOFORK set. A vacant descriptor cannot be duplicated or inherited and is unready. Pass it as process_fd to PexecveStart to bind the new process before it runs.",
+    "Fcntl(fd, &record, PFD_INFO) with command 0x5050 copies a non-consuming PROCESS_COMPLETION snapshot. A vacant fd yields a zero record. Fread with exactly 32 bytes returns EAGAIN before final completion, then returns the same immutable terminal record on each read. Fpoll_time64 reports level-triggered read readiness.",
+    "Closing drops the observation reference. Pwaitpid independently reaps an eligible child even if its descriptor has already been read. Once bound, ordinary descriptor duplication and flag rules apply."
+  ],
+  "result": "A nonnegative fd or a negative GEMDOS error. EINVFN on builds without native Fpoll_time64.",
+  "config": "Native pTOS on 68k, ARM and x32 with CONF_WITH_FPOLL_TIME64.",
+  "paraTos": "This is a native process interface. Guest 68k programs use the guest wait APIs.",
+  "modes": [
+    [
+      "State",
+      "0 unstarted, 1 running, 2 completed, 3 abandoned."
+    ],
+    [
+      "Kind",
+      "0 no completion, 1 normal exit, 2 explicit signal."
+    ]
+  ],
+  "layout": {
+    "caption": "PROCESS_COMPLETION",
+    "bytes": 32,
+    "alignment": 4,
+    "align68k": 4,
+    "fields": [
+      {
+        "name": "number_low",
+        "offset": 0,
+        "bytes": 4,
+        "detail": "Low word of opaque process identity"
+      },
+      {
+        "name": "number_high",
+        "offset": 4,
+        "bytes": 4,
+        "detail": "High word of opaque process identity"
+      },
+      {
+        "name": "pid",
+        "offset": 8,
+        "bytes": 4,
+        "detail": "Signed process ID"
+      },
+      {
+        "name": "state",
+        "offset": 12,
+        "bytes": 4,
+        "detail": "Process state"
+      },
+      {
+        "name": "kind",
+        "offset": 16,
+        "bytes": 4,
+        "detail": "Completion kind"
+      },
+      {
+        "name": "status",
+        "offset": 20,
+        "bytes": 2,
+        "detail": "Full unsigned exit word"
+      },
+      {
+        "name": "signal",
+        "offset": 22,
+        "bytes": 2,
+        "detail": "Explicit signal number"
+      },
+      {
+        "name": "order_low",
+        "offset": 24,
+        "bytes": 4,
+        "detail": "Low word of terminal order"
+      },
+      {
+        "name": "order_high",
+        "offset": 28,
+        "bytes": 4,
+        "detail": "High word of terminal order"
+      }
+    ]
+  },
+  "sources": [
+    [
+      "ptos",
+      "include/ptos_process.h",
+      "Public C binding"
+    ],
+    [
+      "ptos",
+      "include/process_fd_abi.h",
+      "Opcode and Fcntl selector"
+    ],
+    [
+      "ptos",
+      "include/process_completion.h",
+      "Completion record layout"
+    ],
+    [
+      "ptos",
+      "doc/pexecve-migration.txt",
+      "Observation and launch lifetime"
+    ]
+  ],
+  "related": [
+    "Pexecve",
+    "Pwaitpid",
+    "Fpoll_time64",
+    "Fcntl"
+  ]
+}
+-->

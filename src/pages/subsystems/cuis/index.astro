@@ -24,7 +24,7 @@ const { area } = chapter!;
     address space. <a href="/subsystems/vdi/">VDI</a> provides drawing operations.</p>
   <p>libaes waits for GUI input on a <a href={cuisPollPath}>pollable CUIS endpoint</a> using
     <a href="/reference/fpoll-time64/"><code>Fpoll_time64</code></a>. The endpoint and its GEMDOS descriptor
-    have separate identities.</p>
+    have separate identities. Typed <a href="/reference/pexecve/">Pexecve</a> launch and <a href="/reference/pfdopen/">Pfdopen</a> supply process lifetime and observation. Libaes stores volatile settings in <a href="/subsystems/gemdos/directory-functions/volume-mounts-and-ramfs/#ramfs">RAM files</a>.</p>
   <p>CUIS currently runs only on x32 builds with <code>CONF_WITH_CUIS</code>. The proposed 68k and ARM conventions
     are described below.</p>
   <section aria-labelledby="cuis-groups">
@@ -42,7 +42,7 @@ const { area } = chapter!;
       Fixed-width outputs are little-endian.</p>
     <p>Endpoint handles, GUI client IDs, PROCESS numbers and MiNT PIDs name different objects.
       See <a href="/reference/cuis-peer-query/"><code>CUIS_PEER_QUERY</code></a> for client and PROCESS identity
-      and <a href="/reference/s-procexec/"><code>S_PROCEXEC</code></a> for process observation.</p>
+      and <a href="/reference/pfdopen/"><code>Pfdopen</code></a> for process observation.</p>
   </CuisTargetPanels>
   <SourceList sources={[
     ['ptos', 'doc/libaes-compatibility.md', 'GEM API coverage and userspace binding ownership'],

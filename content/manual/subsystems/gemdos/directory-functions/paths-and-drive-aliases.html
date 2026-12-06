@@ -5,7 +5,6 @@
   "sectionSources": [
     ["ptos", "include/vfs_path.h", "Shared path parser and storage limits"],
     ["ptos", "fs/xfs_namespace.c", "Alias, working-directory and symbolic-link resolution"],
-    ["ptos", "fs/fatfs.c", "Direct FAT working-directory handling"],
     ["ptos", "include/bdosdefs.h", "Kernel-private drive and directory accessors"],
     ["ptos", "tests/process_directory_xfs.c", "Alias, mount, link and media-removal regression"],
     ["ptos", "tests/process_calls/process_calls.c", "GEMDOS and pt/libc path regression"]
@@ -34,7 +33,7 @@
   </table>
 </div>
 <p>A directory component <code>.</code> leaves the directory unchanged. <code>..</code> moves up one level
-  and stays at the alias root if already there. Direct FAT builds use the same path syntax.
+  and stays at the alias root if already there.
   The shared parser allows up to 1023 bytes before the terminating NUL. Individual calls and providers can impose tighter limits.</p>
 
 <p>On VFAT, pTOS accepts up to 765 UTF-8 bytes per component, subject to the 255 UTF-16 code-unit limit.
@@ -53,8 +52,8 @@
   numbering convention. Pass 0 for the active alias or 1 through 26 for <code>A:</code> through <code>Z:</code>.
   Both return a NUL-terminated string with backslashes, no drive prefix and a leading backslash outside the root.
   At the root, they return an empty string. <code>Dgetcwd</code> checks the supplied capacity including the NUL.
-  <code>Dgetpath</code> has no capacity argument. On current pTOS, its buffer must allow <code>LEN_ZPATH</code>
-  (114 bytes).</p>
+  <code>Dgetpath</code> has no capacity argument. On current pTOS, its buffer must allow <code>GEMDOS_DGETPATH_CAPACITY</code>
+  (128 bytes).</p>
 <p>With <code>CONF_WITH_KPROC</code>, pTOS keeps this state in the kernel PROCESS record. XFS selects that option.
   Use the GEMDOS calls even when the public basepage exposes <code>p_curdrv</code> and <code>p_curdir</code>.
   Ordinary launches and fork inherit the active alias and current directories where applicable.
@@ -78,6 +77,8 @@
   prefix such as <code>C:FILE.TXT</code>, returns <a href="/subsystems/gemdos/gemdos-error-messages/#ENSAME"><code>ENSAME</code></a>.
   The resolver follows up to 16 links, then returns <a href="/subsystems/gemdos/gemdos-error-messages/#ELOOP"><code>ELOOP</code></a>
   (−80). Expanded paths share the 1023-byte limit. An oversized path or component returns <code>ERANGE</code>.</p>
+<p>Under <a href="/subsystems/gemdos/directory-functions/volume-mounts-and-ramfs/">the V: volume directory</a>,
+  a rooted target starts at the mounted volume’s root. It can name <code>V:</code> or that mount’s own drive letter.</p>
 <p>virtio-9p implements the driver callback for existing host symlinks. pTOS still returns <code>EINVFN</code> for
   the public MiNT <a href="/subsystems/gemdos/file-functions/freadlink/"><code>Freadlink</code></a> and
   <a href="/subsystems/gemdos/file-functions/fsymlink/"><code>Fsymlink</code></a> calls.</p>

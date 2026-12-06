@@ -80,18 +80,18 @@
 -->
 
 <template data-part="section">
-<p>pTOS provides GEMDOS file and directory services on its built-in FAT filesystem. With <code>CONF_WITH_XFS=y</code>,
+<p>pTOS provides GEMDOS file and directory services on its built-in FAT filesystem. With XFS enabled on all supported kernels,
   GEMDOS can also dispatch to filesystem drivers linked into the kernel using FreeMiNT’s <code>FILESYS</code> and
 <code>DEVDRV</code> source interfaces. Applications use the same GEMDOS calls and drive letters on these mounts.</p>
 
 <h2 id="xfs-builds" class="prm-section-heading ruled">Build configuration and available drivers</h2>
 
-<p><code>CONF_WITH_XFS</code> can be enabled for 68k, ARM and x86-64, on native MMU builds.
+<p>XFS is required on the supported 68k, ARM and x86-64 builds.
   It selects <code>CONF_WITH_KPROC</code> so GEMDOS keeps the active alias and current directories in the PROCESS record.
   In custom configurations, replace <code>CONF_WITH_PLUGGABLE_FS</code> with <code>CONF_WITH_XFS</code>.
-  A build with XFS disabled uses the direct 8.3 FAT path. <code>CONF_WITH_XFS_TEST</code> adds test fixtures for kernel development.</p>
+  <code>CONF_WITH_XFS_TEST</code> adds test fixtures for kernel development.</p>
 
-<div class="table-scroll" tabindex="0" role="region" aria-label="pTOS filesystem drivers">  <table class="prm-rule-table"> <caption>pTOS filesystem drivers</caption> <thead><tr><th scope="col">Driver</th><th scope="col">Availability</th><th scope="col">GEMDOS behavior</th></tr></thead> <tbody> <tr><th scope="row">FAT</th><td>Built-in on all targets.</td><td>XFS builds use the ported FreeMiNT FAT12/16/32 driver and the kernel’s buffered block I/O (BIO) service. It supports read/write VFAT long names. Direct builds use the bundled short-name FAT driver.</td></tr> <tr><th scope="row">virtio-9p</th><td>QEMU <code>virt-arm</code> and <code>virt-m68k</code> with XFS and <code>CONF_WITH_VIRTIO_9P</code>.</td><td>Exposes one host directory as a GEMDOS drive, <code>Q:</code> by default. Long-name lookups use exact UTF-8 spelling. Directory mode 0 returns UTF-8 names, and mode 1 returns a verified 8.3 alias where available. The driver provides <code>FILESYS.readlink</code> for existing host symlinks.</td></tr> </tbody> </table>  </div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="pTOS filesystem drivers">  <table class="prm-rule-table"> <caption>pTOS filesystem drivers</caption> <thead><tr><th scope="col">Driver</th><th scope="col">Availability</th><th scope="col">GEMDOS behavior</th></tr></thead> <tbody> <tr><th scope="row">FAT</th><td>Built-in on all targets.</td><td>XFS builds use the ported FreeMiNT FAT12/16/32 driver and the kernel’s buffered block I/O (BIO) service. It supports read/write VFAT long names. </td></tr> <tr><th scope="row">virtio-9p</th><td>QEMU <code>virt-arm</code> and <code>virt-m68k</code> with XFS and <code>CONF_WITH_VIRTIO_9P</code>.</td><td>Exposes one host directory as a GEMDOS drive, <code>Q:</code> by default. Long-name lookups use exact UTF-8 spelling. Directory records return UTF-8 names and can include a verified 8.3 alias. The driver provides <code>FILESYS.readlink</code> for existing host symlinks.</td></tr> </tbody> </table>  </div>
 
 <h3 id="virtio-9p" class="prm-section-heading">Access a host directory in QEMU</h3>
 
@@ -132,6 +132,11 @@
 <p>Kernel allocations use the heap where available. The non-heap implementation uses the BDOS kernel pool with a
   128-byte payload per allocation. Callbacks return GEMDOS status codes directly and must return through their caller.
   FreeMiNT sleep/wake, timeout, locking and TTY services are outside this interface.</p>
+
+<h2 id="xfs-mounts" class="prm-section-heading ruled">Volume mounts and RAM files</h2>
+<p>Native pTOS provides <code>V:\</code> as a directory of mounted volumes. Labels and drive aliases identify the same provider. Additional supported FAT partitions can appear there without a drive letter.
+  <code>V:\ram</code> provides volatile files and directories, including shared memory mappings on supported kernels.
+  See <a href="/subsystems/gemdos/directory-functions/volume-mounts-and-ramfs/">Volume mounts and RAM files</a>.</p>
 
 <h2 id="xfs-writeback" class="prm-section-heading ruled">FAT and block writeback</h2>
 <p>The ported FAT driver uses the native BIO table in <code>include/ptos_xfs_bio.h</code>. Cache units belong to a physical partition and a media incarnation.

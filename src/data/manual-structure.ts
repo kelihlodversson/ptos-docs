@@ -170,6 +170,7 @@ function breadcrumbLinks(nodes: (Area | ManualTopic | undefined)[]) {
 }
 
 export function nativeSection(name: string) {
+  if (name === 'Dreadents') return 'directory-functions';
   if (name === 'Fpoll_time64') return 'file-functions';
   if (['Mmap', 'Mprot', 'Munmap', 'Mbindalloc', 'S_MEMINFO', 'S_MMUPROBE'].includes(name)) return 'memory-management';
   if (['Ssystem', 'Syield'].includes(name)) return 'system-functions';

@@ -10,7 +10,6 @@ import CallingConvention from '../../components/CallingConvention.astro';
 import GfaBinding from '../../components/GfaBinding.astro';
 import MemoryLayout from '../../components/MemoryLayout.astro';
 import SourceList from '../../components/SourceList.astro';
-import { sourceLink } from '../../data/catalog';
 import { cookieJarPath, cookieKeysPath, manualBreadcrumbs, systemVariablesPath } from '../../data/manual-structure';
 import { ssystemReference } from '../../data/reference-content';
 import { readSsystemHistory } from '../../data/ssystem-history';
@@ -19,7 +18,6 @@ import abi from '../../data/abi.json';
 
 const { metadata: { params, targets, paraTos, sources, id, gfaTrap }, parts } = ssystemReference;
 const hex = (mode: number) => '0x' + (mode & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
-const processConfig = sourceLink(['ptos', 'bdos/Kconfig', 'Configuration source']);
 const history = readSsystemHistory(parts.description);
 const nativeModes = ssystemModeGroups.flatMap(group => group.modes);
 const nativeByName = new Map(nativeModes.map(mode => [mode.name, mode]));
@@ -67,6 +65,8 @@ const modeSections = [
       <h2 id="historical-mint" class="prm-section-heading ruled">Ssystem modes</h2>
       <p>Query a pTOS mode with <code>Ssystem(-1, selector, 0L)</code>. A successful probe establishes that the kernel
         advertises the mode. Arguments, privileges and build features can further restrict the call.</p>
+      <p id="S_PROCEXEC">The former <code>S_PROCEXEC</code> extension (−9) is retired. Use
+        <a href="/reference/pexecve/">typed Pexecve launch</a> and <a href="/reference/pfdopen/">Pfdopen</a>.</p>
       <h3 class="prm-section-heading">Historical MiNT introduction</h3>
       <div set:html={formatHistoricalTables(history.intro)} />
       <div id="native-modes" class="table-scroll" tabindex="0" role="region" aria-label="Ssystem mode table">
@@ -87,7 +87,7 @@ const modeSections = [
                 {ptos ? <>
                   <code>arg1 = {ptos.args[0]}</code><br /><code>arg2 = {ptos.args[1]}</code><br />
                   {ptos.result}{ptos.condition && <> {ptos.condition}</>}
-                  {name === 'S_PROCEXEC' && <> <a href={processConfig.href}>{processConfig.label}</a>.</>}
+
                   {ptos.description?.map(detail => <p class="mode-detail">{detail}</p>)}
                   {name === 'S_GETCOOKIE' && <p class="mode-detail">
                     <a href={cookieJarPath + '#ssystem-access'}>Cookie jar access guide</a> ·

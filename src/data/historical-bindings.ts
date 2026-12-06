@@ -118,10 +118,12 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
 
   if (page.subsystem === 'GEMDOS') {
     const entry = gemdos[opcode];
-    if (['fpoll', 'fselect', 'fgetdta', 'fsetdta', 'fsfirst', 'fsnext'].includes(name)) {
+    const directory = ['dopendir', 'dreaddir', 'dxreaddir', 'drewinddir', 'dclosedir'].includes(name);
+    if (directory || ['fpoll', 'fselect', 'fgetdta', 'fsetdta', 'fsfirst', 'fsnext'].includes(name)) {
       const poll = ['fpoll', 'fselect'].includes(name);
       const adapter = poll ? 'pt/libc implements this call over Fpoll_time64.'
-        : 'pt/libc keeps the DTA and search state in userspace and uses native directory handles for enumeration.';
+        : directory ? 'pt/libc implements the MiNT interface over Dreadents and directory descriptors.'
+        : 'pt/libc keeps the DTA and search state in userspace and uses Dreadents for enumeration.';
       const sdkSources: Record<string, string> = {
         fpoll: 'sources/cmpt_poll.c', fselect: 'sources/cmpt_poll.c',
         fgetdta: 'sources/cmpt_dta.c', fsetdta: 'sources/cmpt_dta.c',
@@ -129,7 +131,7 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
       };
       return {
         status: 'implemented', scope: `${scope} · pt/libc userspace binding`,
-        source: 'bdos/bdosmain.c', sdkSource: sdkSources[name],
+        source: 'bdos/bdosmain.c', sdkSource: directory ? 'sources/cmpt_directory.c' : sdkSources[name],
         limitation: poll ? requires(pollConfig) : 'Userspace binding. The native kernel does not dispatch the historical opcode.',
         detail: adapter + (cpu === '68k' ? ' Installed OrthoTOS also handles the classic PRG trap.'
           : ' The native kernel does not dispatch the historical opcode.'),
@@ -156,8 +158,9 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
         'Prüft nur den aktuellen Adressraum. Ist der Flags-Zeiger nicht null, wird dort ein 32-Bit-Nullwert abgelegt.'),
     };
     const limitations: Record<string, string> = {
+      dcntl: 'Native pTOS implements FS_INFO (0xF100) for providers that supply identification.',
       fpipe: 'Requires XFS and native descriptor polling. Other builds return EINVFN.',
-      fcntl: t('Supports F_GETFL (3). With CONF_WITH_XFS, additional commands depend on the open file’s driver.',
+      fcntl: t('Supports F_GETFL (3), F_GETFD and F_SETFD. Additional commands depend on the open file’s driver.',
         'Unterstützt F_GETFL (3). Mit CONF_WITH_XFS hängen weitere Befehle vom Treiber der geöffneten Datei ab.'),
       super: t('Switching to supervisor mode requires a single address space. Otherwise Super(1) reports user mode and attempts to switch return EACCDN.',
         'Der Wechsel in den Supervisormodus ist nur ohne getrennte Adressräume verfügbar. Andernfalls meldet Super(1) den Benutzermodus und ein Wechsel liefert EACCDN.'),
@@ -260,8 +263,17 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
 
   if (page.subsystem === 'VDI') {
     const source = cpu === 'x32' ? 'vdi/x32/vdi_client.c' : 'vdi/vdi_main.c';
-    if (cpu !== 'x32') return unavailable('doc/native-targets.txt',
-      'Native graphical applications currently use the x32 desktop stack. The legacy VDI trap requires the retired single-address-space configurations.');
+    const nativeVdi = (subcode === 0 && [1, 2, 6, 8, 17, 22, 25, 32, 100, 101, 102, 114, 129].includes(opcode))
+      || (opcode === 11 && subcode === 1);
+    if (cpu !== 'x32' || nativeVdi && !inventory.x32Vdi.includes(opcode)) {
+      if (!nativeVdi) return unavailable('doc/cdis.txt',
+        'The built-in native libvdi driver has no verified implementation of this operation.');
+      return {
+        status: 'experimental', scope: scope + ' · native libvdi', source: 'lib/vdi/screen.c',
+        limitation: 'Requires the matching shared library and a supported display or workstation.',
+        detail: 'Use GEMlib with the native libvdi.so entry. Fastcall m68k uses libvdif.so. Pass an ordinary VDI parameter block.',
+      };
+    }
     const vdiSubcode = name === 'vqt_real_extent' ? 4200 : subcode;
     if (!vdiOperation(name, opcode, vdiSubcode) ||
       (!inventory.x32Vdi.includes(opcode) || vdiSubcode !== (opcode === 11 ? 1 : 0))) {
@@ -283,15 +295,13 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
   }
 
   if (page.path.startsWith('linea/')) {
-    const source = 'bios/arch/m68k/linea.S';
+    const source = 'doc/cdis.txt';
     const selector = /\$A00([\dA-F])\b/i.exec(text);
-    if (cpu !== '68k' || !selector || parseInt(selector[1], 16) >= inventory.lineACount) return unavailable(source);
+    if (cpu !== '68k' || !selector || parseInt(selector[1], 16) > 5) return unavailable(source);
     return {
-      status: 'implemented', scope, source,
-      detail: t('Use the documented Line-A instruction.', 'Den dokumentierten Line-A-Befehl verwenden.'),
-      limitation: [requires('CONF_WITH_LINEA'), t(
-        'With separate address spaces, Line-A requires supervisor mode. ColdFire uses 0xA92x encodings.',
-        'Mit getrennten Adressräumen benötigt Line-A den Supervisormodus. ColdFire verwendet 0xA92x-Codes.')].join(' '),
+      status: 'experimental', scope: 'm68k · OrthoTOS', source,
+      detail: 'OrthoTOS registers a userspace handler for this instruction when the matching libvdi is installed.',
+      limitation: 'Drawing requires a delegated CDIS surface.',
     };
   }
   if (page.path.includes('/xhdi/')) {
