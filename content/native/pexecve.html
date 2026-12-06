@@ -8,7 +8,7 @@
     [
       "mode",
       2,
-      "Signed mode word. Pass 0, 100 or 200."
+      "Signed mode word. The standard vector wrapper takes 0, 100 or 200. Typed helpers use 101, 300 and 301."
     ],
     [
       "path",
@@ -29,10 +29,11 @@
   "description": [
     "Both vectors contain native-endian 32-bit user pointers, including on x32. The kernel copies the path, vectors and strings before publishing a launch. The path is limited to 1,024 bytes including NUL. The combined vector limit is 1,024 non-NULL entries and 65,536 bytes, counting four bytes per slot, both NULL slots and all string terminators. Loader and stack limits also apply.",
     "Native ELF programs receive argc, argv, envp and auxv on the initial stack. A binfmt redirect prepends the interpreter name, its options and the program path to the original operands after argv[0]. The requested path remains the executable identity.",
-    "Pexecve selects ordinary program startup. To request the accessory role from GEM on x32, use shel_write or shel_writeve with SWM_LAUNCHACC.",
+    "Standard vector launch selects ordinary program startup. The typed PexecveStart helper can select ELF accessory entry with PEXECVE_ACCESSORY.",
     "On m68k, a PRG selection starts OrthoTOS as ELF and it builds the legacy tail and environment in userspace. A zero-entry environment is valid. An empty environment string, an ARGV= entry or a compatibility block larger than 32,766 bytes causes OrthoTOS to exit with status 1 before entering the PRG. Mode 0 returns that status, mode 100 returns a PID whose wait reports it, and mode 200 has already replaced the caller when that error occurs.",
     "The static m68k pt/libc wrapper can fall back to Pexec with extended ARGV when the vector call returns EINVFN. POSIX execve() uses mode 200 and returns −1 with errno on failure.",
-    "A managed child inherits the caller’s signal mask and ignored dispositions on signal-enabled kernels."
+    "A managed child inherits the caller’s signal mask and ignored dispositions on signal-enabled kernels.",
+    "Include <ptos_process.h> for PexecveStart, PexecveDefer and PexecveCancelDeferred. Modes 101 and 300 take the aligned 32-byte PEXECVE_LAUNCH address, byte size and zero in the three LONG slots. Mode 301 takes three zero slots. The optional directory changes the child’s default drive and CWD. An optional classic tail is a 128-byte buffer with a count at most 126. All record fields use native byte order and reserved must be zero."
   ],
   "modes": [
     [
@@ -46,10 +47,22 @@
     [
       "200",
       "Replace the caller’s program image with CONF_WITH_EXEC_REPLACE. Success keeps the PROCESS, PID, THREAD, open files, the active drive alias, current directories, parent and children. The new program enters through its own startup ABI."
+    ],
+    [
+      "101 · PexecveStart",
+      "Start a child and return its PID. Pass a vacant Pfdopen descriptor or −1. A failure leaves the descriptor vacant."
+    ],
+    [
+      "300 · PexecveDefer",
+      "Prepare an unpublished successor for replacement on termination. Set process_fd to −1. A failed prepare preserves the previous successor."
+    ],
+    [
+      "301 · PexecveCancelDeferred",
+      "Cancel the calling PROCESS’s unpublished successor. Returns zero on success, including when there was none."
     ]
   ],
   "result": "Mode 0 returns the child’s termination status on success. Mode 100 returns a positive PID. Mode 200 transfers control to the new image on success and returns an error to the original image on pre-commit failure. EINVFN means an unsupported mode or build, EACCDN means admission was refused, EIMBA covers null or unreadable user pointers, EFILNF covers an empty path, ERANGE covers limits, and ENSMEM covers allocation failure. Loader and copy errors can also propagate.",
-  "config": "Native pTOS on m68k, ARM and x32 with the ELF loader. Mode 100 requires managed scheduling. Mode 200 requires CONF_WITH_EXEC_REPLACE. For PRGs install OrthoTOS or ParaTOS and configure PTOS.INI.",
+  "config": "Native pTOS on m68k, ARM and x32 with the ELF loader. Mode 100 requires managed scheduling. Mode 200 requires CONF_WITH_EXEC_REPLACE. For PRGs install OrthoTOS or ParaTOS and configure PTOS.INI. Modes 101, 300 and 301 require CONF_WITH_FPOLL_TIME64.",
   "paraTos": "Guest programs use classic Pexec. On a pTOS host, ParaTOS translates guest modes 0, 100 and 200 to native Pexecve. For a 68k PRG, ParaTOS launches a fresh copy of its native executable. Its command-line options carry the guest path, all 128 bytes of the original command tail and any explicit guest environment, followed by -- and the guest arguments. The new emulator restores the guest basepage from these inputs. Native executables and scripts use the normal kernel loader with the decoded vectors.",
   "sources": [
     [
@@ -121,13 +134,75 @@
       "paratos",
       "host/orthotos/main.c",
       "Vector-to-PRG launch and failure boundary"
+    ],
+    [
+      "ptos",
+      "include/ptos_process.h",
+      "Typed launch helper declarations"
     ]
   ],
   "related": [
     "Pexec",
     "Pwaitpid",
     "shel_writeve",
-    "ELF32 process entry"
-  ]
+    "ELF32 process entry",
+    "Pfdopen"
+  ],
+  "layout": {
+    "caption": "PEXECVE_LAUNCH",
+    "bytes": 32,
+    "alignment": 4,
+    "align68k": 4,
+    "fields": [
+      {
+        "name": "path",
+        "offset": 0,
+        "bytes": 4,
+        "detail": "Address of executable pathname"
+      },
+      {
+        "name": "argv",
+        "offset": 4,
+        "bytes": 4,
+        "detail": "Address of argument vector"
+      },
+      {
+        "name": "envp",
+        "offset": 8,
+        "bytes": 4,
+        "detail": "Address of environment vector"
+      },
+      {
+        "name": "directory",
+        "offset": 12,
+        "bytes": 4,
+        "detail": "Optional child-only working directory"
+      },
+      {
+        "name": "classic_tail",
+        "offset": 16,
+        "bytes": 4,
+        "detail": "Optional 128-byte classic tail pointer"
+      },
+      {
+        "name": "flags",
+        "offset": 20,
+        "bytes": 4,
+        "detail": "PEXECVE_ACCESSORY (1) or zero"
+      },
+      {
+        "name": "process_fd",
+        "offset": 24,
+        "bytes": 4,
+        "detail": "Vacant Pfdopen fd or signed −1"
+      },
+      {
+        "name": "reserved",
+        "offset": 28,
+        "bytes": 4,
+        "detail": "Must be zero"
+      }
+    ]
+  }
 }
 -->

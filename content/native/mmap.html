@@ -23,7 +23,7 @@
     [
       "flags",
       4,
-      "MAP_PRIVATE (0x02) is required. Add MAP_ANONYMOUS (0x20) for zero fill or MAP_FIXED_NOREPLACE (0x100000) for exact placement."
+      "MAP_PRIVATE (0x02) or MAP_SHARED (0x01). Add MAP_ANONYMOUS (0x20) for private zero fill and MAP_FIXED_NOREPLACE (0x100000) for exact placement."
     ],
     [
       "fd",
@@ -39,8 +39,10 @@
   "description": [
     "The reservation counts against native process data and total-memory limits immediately. Physical backing is allocated on demand.",
     "File-backed private views can share clean pages with matching retained identity and byte offset. Each mapped page must begin before EOF and within the signed 32-bit file range. The final partial page is zero-filled. Closing the original file handle leaves the retained mapping usable.",
-    "Use MAP_FIXED_NOREPLACE for exact placement with collision detection. MAP_SHARED and replacing MAP_FIXED are unsupported. Full-width trap arguments are checked before narrowing.",
-    "On m68k, an explicit MAP_FIXED_NOREPLACE mapping can use the user window at 0x6000 through 0xffff. The area below 0x6000 remains supervisor-only. An ordinary hint retains automatic placement."
+    "Use MAP_FIXED_NOREPLACE for exact placement with collision detection. Replacing MAP_FIXED is unsupported. Full-width trap arguments are checked before narrowing.",
+    "On m68k, an explicit MAP_FIXED_NOREPLACE mapping can use the user window at 0x6000 through 0xffff. The area below 0x6000 remains supervisor-only. An ordinary hint retains automatic placement.",
+    "MAP_SHARED with a RAMFS file or CDIS surface maps the provider’s live data pages with page-aligned offsets. A writable RAMFS mapping needs a read/write descriptor. Shared file mappings support NONE, R and RW. Shared anonymous mappings and unsupported providers return EOPNOTSUPP. The mapping remains usable after closing its fd.",
+    "MAP_SCOPED (0x200000) puts a mapping in the creating PROCESS’s separate scope. Descendants that explicitly inherit it can retain it. Other processes sharing the same address space do not retain the mapping solely by sharing that space. The last owner of a scope reclaims those allocations."
   ],
   "result": "Returns a positive base address. Invalid flags return EOPNOTSUPP. An exact-placement collision returns EACCDN. Invalid lengths or alignment can return EINVAL, and unavailable memory or metadata can return ENSMEM.",
   "config": "Requires CONF_WITH_MMAP and isolated, demand-paged user address spaces. Verified configurations include x32, ARM MMU and 68040 MMU. Flat-address-space builds return EINVFN.",
@@ -75,6 +77,16 @@
       "paratos",
       "gemdos/gemdos_dispatch.c",
       "POSIX guest GEMDOS dispatcher"
+    ],
+    [
+      "ptos",
+      "doc/ramfs.txt",
+      "RAMFS mappings and lifetime"
+    ],
+    [
+      "ptos",
+      "doc/cdis.txt",
+      "Shareable CDIS surfaces"
     ]
   ],
   "related": [

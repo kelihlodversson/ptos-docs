@@ -20,7 +20,7 @@
     [
       "ptos",
       "bdos/directory.c",
-      "Native directory dispatcher"
+      "Shared directory record implementation"
     ],
     [
       "ptos",
@@ -148,6 +148,6 @@ lea       $C(sp),sp    ; Correct stack
 <template data-part="notes">
 <section aria-labelledby="ptos-directory-call"><h2 id="ptos-directory-call" class="prm-section-heading ruled">pTOS behavior</h2>
 <p>The buffer size counts the terminating NUL and, in mode 0, the four-byte file index. Mode 0 returns the stored long spelling in UTF-8. Mode 1 returns the actual legacy 8.3 name, starting at offset zero. An undersized buffer returns <code>ERANGE</code> and leaves the entry available for retry. End of directory returns <code>ENMFIL</code>.</p>
-<p>Available on native 68k, ARM and x32, with either XFS or direct FAT. See <a href="/subsystems/gemdos/directory-functions/directory-handles/">Directory handles and name encodings</a>.</p>
+<p>pt/libc supplies this historical source binding over native <a href="/reference/dreadents/">Dreadents</a>. OrthoTOS handles the original m68k trap for guest PRGs. A native raw trap returns <code>EINVFN</code>.</p>
 </section>
 </template>

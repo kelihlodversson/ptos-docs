@@ -157,7 +157,7 @@ test('mobile x32 diagram shows both selector words and their bit boundaries', as
   expect(await diagram.evaluate(el => el.scrollWidth === el.clientWidth)).toBe(true);
 });
 
-for (const path of ['/', '/reference/fclose/', '/reference/pexec/', '/reference/pexecve/', '/reference/fpoll-time64/', '/reference/appl_init/', '/reference/ssystem/', cuisOverview, '/reference/cuis-endpoint-barrier/', '/os-variants/ptos/elf-entry/', '/os-variants/ptos/desktop-and-console/', '/os-variants/ptos/pt-libc/', '/os-variants/ptos/prg-interpreters/', '/subsystems/gemdos/directory-functions/directory-handles/', '/reference/pinfo/', '/subsystems/gemdos/', '/subsystems/gemdos/legacy-extensions/', '/conventions/protocols/argv-procedure/', '/search/', '/gfa-basic/']) {
+for (const path of ['/', '/reference/fclose/', '/reference/pexec/', '/reference/pexecve/', '/reference/fpoll-time64/', '/reference/appl_init/', '/reference/ssystem/', cuisOverview, '/reference/cuis-endpoint-barrier/', '/os-variants/ptos/elf-entry/', '/os-variants/ptos/desktop-and-console/', '/os-variants/ptos/pt-libc/', '/os-variants/ptos/prg-interpreters/', '/subsystems/gemdos/directory-functions/directory-handles/', '/reference/pinfo/', '/subsystems/vdi/native-display/', '/subsystems/gemdos/', '/subsystems/gemdos/legacy-extensions/', '/conventions/protocols/argv-procedure/', '/search/', '/gfa-basic/']) {
   test(`WCAG A/AA smoke audit at ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
@@ -206,7 +206,7 @@ test('historical availability reports pTOS exceptions and build requirements acr
     ['/subsystems/bios/getbpb/', '68k, ARM', 'Implemented', 'Requires a single address space'],
     ['/subsystems/aes/graphics-library/graf-mouse/', 'x32', 'Experimental', 'CONF_WITH_LIBAES'],
     ['/subsystems/vdi/control-functions/v-opnvwk/', 'x32', 'Implemented', 'CONF_WITH_X32_VDI'],
-    ['/subsystems/line-a/seedfill/', '68k', 'Implemented', 'CONF_WITH_LINEA'],
+    ['/subsystems/line-a/seedfill/', '68k, ARM, x32', 'Not implemented', ''],
     ['/subsystems/xhdi/xhdi-functions/xhreserve/', '68k', 'Not implemented', 'A chained XHDI driver'],
   ] as const;
   for (const [path, targets, status, limitation] of expected) {
@@ -336,8 +336,8 @@ test('Ssystem keeps the MiNT modes and pTOS differences in one table', async ({ 
     await expect(nested.locator(':scope > tbody > tr').first()).not.toHaveText(/^\s*$/);
   }
   await expect(table.locator(':scope > tbody').first().locator(':scope > tr[id]')).toHaveCount(41);
-  await expect(table.locator(':scope > tbody').last().locator(':scope > tr[id]')).toHaveCount(8);
-  await expect(table.locator('span[id^="native-S_"]')).toHaveCount(26);
+  await expect(table.locator(':scope > tbody').last().locator(':scope > tr[id]')).toHaveCount(7);
+  await expect(table.locator('span[id^="native-S_"]')).toHaveCount(25);
   await expect(mode('S_INQUIRE')).toContainText('-1 (0xFFFF)');
   await expect(mode('S_OSNAME').locator(':scope > td').first()).toContainText("0x4d694e54 ('MiNT')");
   await expect(ptos('S_OSNAME')).toContainText('0x70544F53');
@@ -345,10 +345,7 @@ test('Ssystem keeps the MiNT modes and pTOS differences in one table', async ({ 
   await expect(ptos('S_CLOCKUTC')).toHaveText('Planned. Returns EINVFN.');
   await expect(ptos('S_GETCOOKIE')).toContainText('one-based slot');
   await expect(ptos('S_SETLVAL')).toContainText('EACCDN');
-  await expect(ptos('S_PROCEXEC')).toContainText('CONF_WITH_PROCESS_EXEC_TEST');
-  await expect(ptos('S_PROCEXEC')).toContainText('CONF_WITH_MULTITHREADING');
-  await expect(ptos('S_PROCEXEC').getByRole('link', { name: 'Configuration source' })).toHaveAttribute('href',
-    `https://github.com/${revisions.ptos.repo}/blob/${revisions.ptos.revision}/bdos/Kconfig`);
+  await expect(page.locator('#S_PROCEXEC')).toContainText('extension (−9) is retired');
   await expect(ptos('S_DESKINFO')).toContainText('16-byte struct desk_info');
   await expect(ptos('S_DESKSET')).toContainText('Returns EINVFN for all item values');
   await expect(ptos('S_DESKSET')).toContainText('still advertises the selector through S_INQUIRE');
@@ -501,8 +498,8 @@ test('all CUIS call groups list distinct references with architecture-specific d
     callLinks.push(...await page.getByRole('main').locator('.manual-index a').evaluateAll(links => links.map(link => link.getAttribute('href')!)));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   }
-  expect(callLinks).toHaveLength(59);
-  expect(new Set(callLinks).size).toBe(59);
+  expect(callLinks).toHaveLength(43);
+  expect(new Set(callLinks).size).toBe(43);
   for (const href of callLinks) {
     const symbol = href.split('/')[2].replaceAll('-', '_');
     const response = await page.request.get(href);
@@ -511,34 +508,27 @@ test('all CUIS call groups list distinct references with architecture-specific d
     const declaration = html.match(/<pre class="prm-prototype"[^>]*><code[^>]*>([\s\S]*?)<\/code>/)?.[1];
     expect(declaration, href).toMatch(new RegExp(`^LONG ${symbol}\\(`));
   }
-  await page.goto('/reference/cuis-launch-attach/');
+  await page.goto('/reference/cuis-stream-receipt/');
   const prototype = page.locator('.prm-prototype');
-  const launchAttach = `LONG cuis_launch_attach(
-    LONG session,
-    ULONG authorization,
-    const void *path_or_request,
-    UQUAD tail_or_size,
-    const char *environment,
-    const char *directory
-);`;
   for (const target of ['68k', 'arm', 'x32', 'gfa']) {
     await selectTarget(page).selectOption(target);
     await expect(prototype).toBeVisible();
-    await expect(prototype).toHaveText(launchAttach);
-    await expect(page).toHaveURL('/reference/cuis-launch-attach/');
+    await expect(prototype).toContainText('LONG cuis_stream_receipt(');
+    await expect(page).toHaveURL('/reference/cuis-stream-receipt/');
   }
   await selectTarget(page).selectOption('x32');
   const x32 = page.getByRole('tabpanel', { name: 'x32' });
   await expect(x32.getByRole('table', { name: 'Register assignments' }).getByRole('rowheader')).toHaveText(['RAX', 'RDI', 'RSI', 'RDX', 'R10', 'R8', 'R9']);
-  await expect(x32.locator('.prm-bit-fields code')).toHaveText(['0x103', '0x5D']);
-  await expect(page.getByText('CUIS_LAUNCH_VECTORS (4)', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'PROCESS_EXEC_REQUEST layout' })).toHaveAttribute('href', '/reference/s-procexec/');
+  await expect(x32.locator('.prm-bit-fields code')).toHaveText(['0x103', '0x5E']);
+  await expect(page.getByRole('link', { name: 'Process completion descriptor' })).toHaveAttribute('href', '/reference/pfdopen/');
+  await page.goto('/reference/cuis-launch-attach/');
+  await expect(page).toHaveURL('/reference/pexecve/');
 });
 
 test('CUIS prototypes retain typed pointers and register order where the ABI requires padding', async ({ page }) => {
-  await page.goto('/reference/cuis-stream-pending/');
+  await page.goto('/reference/cuis-session-query/');
   const prototype = page.locator('.prm-prototype');
-  await expect(prototype).toHaveText('LONG cuis_stream_pending(LONG session);');
+  await expect(prototype).toHaveText('LONG cuis_session_query(LONG session);');
   await selectTarget(page).selectOption('x32');
   const x32 = page.getByRole('tabpanel', { name: 'x32' });
   await expect(x32).toContainText('Set unused argument registers to zero.');
@@ -547,7 +537,7 @@ test('CUIS prototypes retain typed pointers and register order where the ABI req
   await page.goto('/reference/cuis-entry-publish/');
   await expect(prototype).toHaveText(`LONG cuis_entry_publish(
     LONG session,
-    ULONG slot,
+    ULONG limit,
     ULONG reserved,
     const void *address,
     ULONG bytes
@@ -761,7 +751,7 @@ test('the alternative filesystems chapter documents native XFS and links its fil
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/subsystems/gemdos/support-for-alternative-file-systems/');
   const main = page.getByRole('main');
-  await expect(main.locator('p').first()).toContainText('CONF_WITH_XFS=y');
+  await expect(main.locator('p').first()).toContainText('XFS enabled on all supported kernels');
   await expect(main.getByRole('table', { name: 'pTOS filesystem drivers' }).getByRole('row', { name: /^virtio-9p/ })).toContainText('Q: by default');
   const x86 = main.getByRole('table', { name: 'Native XFS driver data models' }).getByRole('row', { name: /^x86-64/ });
   await expect(x86.getByRole('cell')).toHaveText(['32 bits', '64 bits', '64 bits', 'Little endian', 'SysV AMD64']);
@@ -920,7 +910,7 @@ test('historical target notes distinguish traps, library bindings, and unavailab
     ['/subsystems/aes/graphics-library/graf-mouse/', 'arm', 'The kernel AES trap was retired.'],
     ['/subsystems/aes/application-library/appl-tplay/', 'x32', 'has no x32 libaes export'],
     ['/subsystems/vdi/control-functions/v-opnvwk/', 'x32', 'libptos-vdi.a'],
-    ['/subsystems/vdi/control-functions/v-opnwk/', 'x32', 'This call is not implemented for native x32 programs'],
+    ['/subsystems/vdi/control-functions/v-opnwk/', 'x32', 'native libvdi.so entry'],
   ]) {
     await page.goto(path);
     await select.selectOption(target);
@@ -993,11 +983,11 @@ test('the pTOS master notes distinguish native staged execution, fork and PROCES
   await expect(page.getByRole('row', { name: /child_pid/ })).toContainText('+28');
   await expect(page.getByText(/pTOS 1\.4/)).toHaveCount(0);
   await page.goto('/reference/s-procexec/');
+  await expect(page).toHaveURL('/reference/pexecve/');
   await select.selectOption('x32');
-  await expect(page.getByRole('row', { name: /completion.*SNAPSHOT/ })).toContainText('+32');
-  await expect(page.getByRole('row', { name: /classic_tail/ })).toContainText('+64');
-  const requestFlags = page.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'flags', exact: true }) });
-  await expect(requestFlags).toContainText('Bit 1 requests ELF accessory startup');
+  const launch = page.getByRole('table', { name: 'PEXECVE_LAUNCH' });
+  await expect(launch.getByRole('row', { name: /process_fd/ })).toContainText('+24');
+  await expect(launch.getByRole('row', { name: /classic_tail/ })).toContainText('+16');
   await expect(page.locator('.prm-prototype')).toBeVisible();
 });
 
@@ -1048,11 +1038,11 @@ test('AES vector shell calls and static ELF startup are linked through the manua
   await expect(role).toContainText('0x5006');
   await expect(role).toContainText('an absent tag selects program startup');
   await expect(page.getByText('0x50544F53', { exact: true })).toBeVisible();
-  await expect(page.getByText('is a compatibility name for the same object', { exact: false })).toContainText('dynacccrt.o');
+  await expect(page.getByText('same object handles program and accessory entry', { exact: false })).toContainText('elfcrt0.o');
   await expect(page.getByText('OrthoTOS starts the guest', { exact: false })).toContainText('4(SP)');
   await expect(page.getByRole('row', { name: /AT_PTOS_GUEST_LAUNCH/ })).toHaveCount(0);
-  await page.goto('/reference/cuis-launch-attach/');
-  await expect(page.getByText('select observation without a console lease', { exact: false })).toBeVisible();
+  await page.goto('/reference/pfdopen/');
+  await expect(page.getByRole('table', { name: 'PROCESS_COMPLETION' }).getByRole('row', { name: /signal/ })).toContainText('+22');
 });
 
 test('Fpoll_time64 belongs to File functions and keeps the C and trap interfaces distinct', async ({ page }) => {
@@ -1103,7 +1093,7 @@ test('legacy polling and Fcntl describe native pTOS support alongside historical
   await selectTarget(page).selectOption('x32');
   const fcntl = page.getByRole('tabpanel', { name: 'x32' });
   await expect(fcntl).toContainText('Supports F_GETFL (3)');
-  await expect(fcntl).toContainText('additional commands depend on the open file’s driver');
+  await expect(fcntl).toContainText('Additional commands depend on the open file’s driver');
   await expect(fcntl.locator('.prm-bit-fields code')).toHaveText(['0x1', '0x104']);
 });
 
@@ -1206,13 +1196,14 @@ test('directory compatibility shows the native selectors and userspace boundary'
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/subsystems/gemdos/directory-functions/directory-handles/');
   const main = page.getByRole('main');
-  const records = main.getByRole('table', { name: 'Directory record by name mode' });
-  await expect(records.getByRole('row', { name: /^0/ })).toContainText('UTF-8 at offset 4');
-  await expect(records.getByRole('row', { name: /^1/ })).toContainText('8.3 alias at offset 0');
+  await main.getByRole('link', { name: 'Dreadents', exact: true }).first().click();
+  const records = main.getByRole('table', { name: 'ptos_dirent' });
+  await expect(records.getByRole('row', { name: /stat_offset/ })).toContainText('+20');
+  await selectTarget(page).selectOption('x32');
+  await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x1', '0x198']);
   await main.getByRole('link', { name: 'Dxreaddir', exact: true }).click();
   await expect(main.getByRole('region', { name: 'pTOS behavior' })).toContainText('52 bytes with index at offset 2');
-  await selectTarget(page).selectOption('x32');
-  await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x1', '0x142']);
+  await expect(page.getByRole('tabpanel', { name: 'x32' })).toContainText('over Dreadents');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.goto('/subsystems/gemdos/file-functions/fsfirst/');
   await expect(main.getByRole('region', { name: 'pTOS userspace binding' })).toContainText('OrthoTOS handles the original trap');
@@ -1231,4 +1222,16 @@ test('native runtime binding and legacy m68k fallback retain distinct calling co
   await expect(page.getByRole('tabpanel', { name: 'x32' })).toContainText('Unsupported');
   await selectTarget(page).selectOption('68k');
   await expect(page.getByRole('tabpanel', { name: '68k' })).toContainText('TRAP #1');
+});
+
+test('CDIS documents each native transport and the surface layout', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/subsystems/vdi/native-display/');
+  await expect(page.getByRole('tabpanel', { name: '68k' })).toContainText('0x43444953');
+  await selectTarget(page).selectOption('arm');
+  await expect(page.getByRole('tabpanel', { name: 'ARM' })).toContainText('SVC #22');
+  await selectTarget(page).selectOption('x32');
+  await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x104', '0x1']);
+  await expect(page.getByRole('table', { name: 'CDIS_SURFACE', exact: true }).getByRole('row', { name: /content_revision/ })).toContainText('+24');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });

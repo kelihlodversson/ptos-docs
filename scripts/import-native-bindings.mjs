@@ -29,8 +29,7 @@ assert.match(dispatch, /if \(fn == GEMDOS_FPOLL_TIME64\)/);
 assert.doesNotMatch(dispatch, /if \(fn == GEMDOS_F(?:POLL|SELECT)\)/);
 gemdos[GEMDOS_FPOLL_TIME64] = { args: 'PLLL', config: 'CONF_WITH_FPOLL_TIME64', source: 'bdos/bdosmain.c' };
 for (const [symbol, args] of Object.entries({
-  DPATHCONF: 'PW', DOPENDIR: 'PW', DREADDIR: 'WLP', DREWINDDIR: 'L',
-  DCLOSEDIR: 'L', DXREADDIR: 'WLPPP', DREADLABEL: 'PPW', DWRITELABEL: 'PP',
+  DPATHCONF: 'PW', DCNTL: 'WPL', DREADLABEL: 'PPW', DWRITELABEL: 'PP',
 })) {
   const selector = 'GEMDOS_' + symbol;
   const opcode = defineNumbers(source('include/directory.h'))[selector];
@@ -103,10 +102,7 @@ const allowList = atariXbios.split('static BOOL atari_xbios_allowed(WORD fn)')[1
 const higherHalfXbios = [...allowList.matchAll(/case (0x[\da-f]+):/gi)].map(([, number]) => Number(number));
 assert.ok(higherHalfXbios.includes(0x05) && !higherHalfXbios.includes(0x26));
 
-const linea = source('bios/arch/m68k/linea.S');
-assert.match(linea, /#if CONF_WITH_USER_ASPACE[^\n]*\n[\s\S]+?jra\s+C_SYM\(linea_fault_vec\)/);
-const lineACount = [...linea.split('linea_vecs:')[1].split('linea_ents:')[0].matchAll(/^\s*\.dc\.l\s+/gm)].length;
-assert.equal(lineACount, 16);
+assert.match(source('include/psetunimpl.h'), /PTOS_LINE_A_FIRST\s+0xa0/);
 
 const xhdiDispatch = source('bios/xhdi.c');
 const xhdiCases = xhdiDispatch.split('switch (opcode)')[1];
@@ -158,7 +154,7 @@ assert.match(source('bios/arch/arm/vectorsasm.S'), /C_SYM\(gemtrap\):\s*cmp\s+r0
 
 const inventory = {
   revision: ptos.revision, gemdos, bios, xbios, xbiosConfig, higherHalfXbios, x32Xbios,
-  lineACount, xhdi, xhdiDriverOnly, aesLibrary, legacyVdi, x32Vdi,
+  xhdi, xhdiDriverOnly, aesLibrary, legacyVdi, x32Vdi,
 };
 const output = JSON.stringify(inventory, null, 2) + '\n';
 const path = new URL('../src/data/native-inventory.json', import.meta.url);

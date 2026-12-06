@@ -34,7 +34,7 @@
     [
       "ptos",
       "bdos/directory.c",
-      "Native directory dispatcher"
+      "Shared directory record implementation"
     ],
     [
       "ptos",
@@ -160,6 +160,6 @@ addq.l    #8,sp        ; Correct stack
 <template data-part="notes">
 <section aria-labelledby="ptos-directory-call"><h2 id="ptos-directory-call" class="prm-section-heading ruled">pTOS behavior</h2>
 <p>Open directory handles independently of the DTA. Pass mode 0 for a UTF-8 name preceded by a four-byte caller-endian index, or mode 1 (<code>TOS_SEARCH</code>) for the NUL-terminated 8.3 alias alone. Any other mode returns <code>ERANGE</code>. A successful open returns a positive opaque handle owned by the calling PROCESS. Use <code>Dclosedir</code> to release it.</p>
-<p>Available on native 68k, ARM and x32, with either XFS or direct FAT. See <a href="/subsystems/gemdos/directory-functions/directory-handles/">Directory handles and name encodings</a>.</p>
+<p>pt/libc supplies this historical source binding over native <a href="/reference/dreadents/">Dreadents</a>. OrthoTOS handles the original m68k trap for guest PRGs. A native raw trap returns <code>EINVFN</code>.</p>
 </section>
 </template>

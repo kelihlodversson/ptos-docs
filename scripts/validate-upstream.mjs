@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const json = path => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 const abi = json('src/data/abi.json');
-const { ptos, libcmini, paratos, ptLibcIntegration } = json('src/data/sources.json');
+const { ptos, libcmini, paratos, ptLibcIntegration, paraTosIntegration } = json('src/data/sources.json');
 const [kernel, sdk, guest, integratedSdk = sdk] = process.argv.slice(2);
 if (!kernel || !sdk || !guest) throw new Error('Usage: node scripts/validate-upstream.mjs PTOS_CHECKOUT PT_LIBC_CHECKOUT PARATOS_CHECKOUT [INTEGRATED_PT_LIBC_CHECKOUT]');
 const show = (repo, { revision }, path) => execFileSync('git', ['-C', repo, 'show', `${revision}:${path}`], { encoding: 'utf8' });
@@ -58,8 +58,6 @@ assert.match(startupHeader, /DL_SHARED_STACK_SIZE\s+\(256UL \* 1024\)/);
 assert.match(startup, /if \(vectors->entry_type != PTOS_ENTRY_PROGRAM\) \{\s+aux\[auxwords\+\+\] = DL_AT_PTOS_ENTRY_TYPE; aux\[auxwords\+\+\] = vectors->entry_type;/);
 assert.match(elfCrt, /_app = entry_type != PTOS_ENTRY_ACCESSORY;/);
 assert.match(fromSdk('sources/arch/elf-entry-note.h'), /\.balign 4\s+\.long 5, 4, 0x50544f53\s+\.asciz "pTOS"\s+\.balign 4\s+\.long 1/);
-assert.match(fromKernel('lib/ldso/arch/x32/dyncrt.S'), /call __ptos_is_application@PLT\s+movw %ax, _app\(%rip\)/);
-assert.match(fromKernel('lib/ldso/build.mk'), /^obj\/ldso\/dynacccrt\.o: obj\/ldso\/dyncrt\.o$/m);
 const probe = fromKernel('tests/interp_probe/check.c');
 assert.match(probe, /v \+= argc \+ 1/);
 assert.match(probe, /v \+= 3/);
@@ -109,9 +107,9 @@ assert.equal(define(fromKernel('bdos/fs.h'), 'GEMDOS_F_GETFL'), 3);
 assert.match(dispatch, /#if CONF_WITH_USER_ASPACE\s+if \(fn == GEMDOS_FCNTL\)/);
 const fileClose = fromKernel('bdos/fsclose.c');
 assert.match(fileClose, /if \(command == GEMDOS_F_GETFL\) \{\s+#if CONF_WITH_FPIPE[\s\S]*?return xfs_handle_status_flags\(&handle\);[\s\S]*?return file_open_mode\(&handle\);/);
-assert.match(fileClose, /#if CONF_WITH_XFS\s+if \(!handle.bios && handle.slot->f_xfs\)\s+return DISK_CALL\(xfs_handle_user_ioctl\(&handle, command, arg\)\);/);
+assert.match(fileClose, /if \(!handle.bios && handle.slot->f_xfs\)\s+return DISK_CALL\(xfs_handle_user_ioctl\(&handle, command, arg\)\);/);
 const xfsConfig = fromKernel('fs/Kconfig');
-assert.match(xfsConfig, /config CONF_WITH_XFS\s+bool [^\n]+\s+select CONF_WITH_KPROC\s+default n/);
+assert.match(xfsConfig, /config CONF_WITH_XFS\s+def_bool y\s+select CONF_WITH_KPROC/);
 assert.match(fromKernel('bios/Kconfig'), /config CONF_WITH_VIRTIO_9P\s+bool [^\n]+\s+depends on CONF_WITH_VIRTIO && CONF_WITH_XFS/);
 assert.match(fromKernel('bios/Kconfig'), /config CONF_VIRTIO_9P_DRIVE[\s\S]*?default 16\s+range 0 25/);
 assert.equal(define(fromKernel('fs/xfs.h'), 'PTOS_XFS_EXT_VERSION'), 1);
@@ -125,12 +123,12 @@ assert.match(xfsNamespace, /xfs_ioctl_spec\(file, command, &spec\)[\s\S]*?kproc_
 const vfsPath = fromKernel('include/vfs_path.h');
 assert.equal(define(vfsPath, 'VFS_PATH_MAX'), 1024);
 assert.match(vfsPath, /^#define VFS_NAME_MAX \(255 \* 3 \+ 1\)/m);
-assert.equal(define(fromKernel('include/config.h'), 'LEN_ZPATH'), 114);
+assert.equal(define(fromKernel('include/directory.h'), 'GEMDOS_DGETPATH_CAPACITY'), 128);
 assert.equal(define(xfsNamespace, 'XFS_LINK_LIMIT'), 16);
 assert.match(fromKernel('include/gemerror.h'), /^#define ELOOP\s+-80L/m);
 assert.match(xfsNamespace, /LONG xfs_do_chdir\(const char \*path\)\s*\{\s*return xfs_chdir_at\(run, path, FALSE\);/);
 assert.match(xfsNamespace, /if \(dot \|\| \(parent && !depth\)\)\s+continue;/);
-assert.match(xfsNamespace, /if \(vfs_path_drive\(result->drive, &path\) != result->drive \|\|\s*!vfs_separator\(\*path\)\)\s+return ENSAME;/);
+assert.match(xfsNamespace, /if \(!vfs_separator\(\*path\) \|\| \(link_drive != result->drive &&\s*\(!result->volume.id \|\| link_drive != result->volume.id - 1\)\)\) return ENSAME;/);
 assert.match(xfs, /from->mount != to->mount \|\| old_dir->dev != new_dir->dev\)\s+return ENSAME/);
 assert.match(fromKernel('fs/xfs.h'), /\(\*reserved_open_cookie\)[^\n]+[\s\S]*?\(\*read_at\)\(const FILEPTR \*, ULONG offset, void \*, LONG length\);/);
 assert.match(fromKernel('fs/virtio_9p_xfs.c'), /\.readlink = v9p_xfs_readlink/);
@@ -146,19 +144,17 @@ assert.deepEqual(get('Pexecve').args.map(([, bytes]) => bytes), [2, 4, 4, 4]);
 assert.match(fromSdk('sources/pexecve.c'), /trap_1_wwlll\(PEXECVE_NATIVE, mode, \(long\)path, \(long\)argv, \(long\)envp\)/);
 assert.match(fromSdk('sources/pexec_compat.c'), /return Pexecve\(mode, prog, classic, environ \? environ : empty_env\)/);
 assert.match(fromKernel('include/pexecve.h'), /PEXECVE_PATH_MAX\s+1024UL[\s\S]*PEXECVE_ARG_MAX\s+65536UL[\s\S]*PEXECVE_MAX_ENTRIES\s+1024UL/);
-const processExec = fromKernel('include/process_exec.h');
-for (const { name, offset } of get('S_PROCEXEC').layout.fields) {
-  assert.match(processExec, new RegExp(`offsetof\\(PROCESS_EXEC_REQUEST,${name}\\)==${offset}\\b`), name);
+const launchHeader = fromKernel('include/pexecve.h');
+for (const [mode, selector] of [['START_ATTRS', 101], ['DEFER_ATTRS', 300], ['CANCEL_DEFERRED', 301]]) {
+  assert.equal(define(launchHeader, 'PEXECVE_' + mode), selector);
 }
-assert.equal(define(processExec, 'PROCESS_EXEC_VECTOR_ARGS'), 1);
-assert.equal(define(processExec, 'PROCESS_EXEC_ACCESSORY'), 2);
-assert.equal(define(cuis, 'CUIS_LAUNCH_VECTORS'), 4);
-assert.match(fromKernel('aes/cuis_session.c'), /vectors && \(tail != sizeof\(request\) \|\| environment \|\| directory\)/);
-assert.match(fromKernel('aes/cuis_session.c'), /console && \(request.flags & PROCESS_EXEC_ACCESSORY\)/);
-assert.match(fromKernel('bdos/process_exec_request.c'), /request->policy \|\| \(request->operation != PROCESS_EXEC_PREPARE &&\s+request->operation != PROCESS_EXEC_START\)/);
+assert.equal(define(fromKernel('include/process_fd_abi.h'), 'GEMDOS_PFDOPEN'), get('Pfdopen').opcode);
+assert.equal(define(fromSdk('include/mint/dreadents.h'), 'GEMDOS_DREADENTS'), get('Dreadents').opcode);
+assert.match(dispatch, /if \(fn == GEMDOS_DREADENTS\)/);
+assert.match(dispatch, /if \(fn == GEMDOS_PFDOPEN\)/);
 assert.equal(define(fromKernel('include/gem_shelw.h'), 'SWM_LAUNCHACC'), 3);
 assert.match(fromKernel('lib/aes/shell.c'), /mode == SWM_LAUNCHACC \? SHELL_ACCESSORY/);
-assert.match(fromKernel('lib/aes/application.c'), /__ptos_entry_type\(\) == PTOS_ENTRY_ACCESSORY \?\s+APP_ACCESSORY : APP_APPLICATION/);
+assert.match(fromKernel('lib/aes/application.c'), /\*accessory = __ptos_entry_type\(\) == PTOS_ENTRY_ACCESSORY;\s+metadata.tag = \*accessory \? APP_ACCESSORY : APP_APPLICATION/);
 const launchRecords = fromKernel('lib/ldso/launch.h');
 assert.equal(define(launchRecords, 'DL_AT_PTOS_LAUNCH_VECTORS'), 0x5004);
 const { aesVectorCalls } = await import('../src/data/aes-vector-calls.ts');
@@ -195,7 +191,8 @@ const cuisSession = fromKernel('aes/cuis_session.c');
 for (const handler of ['cuis_service', 'cuis_window_service', 'cuis_peer_service', 'cuis_entry_service']) {
   const body = new RegExp(`^LONG ${handler}\\([\\s\\S]*?^\\}`, 'm').exec(cuisSession)?.[0];
   assert.ok(body, handler);
-  for (const [, name] of body.matchAll(/(?:case |function\s*(?:==|!=)\s*)(CUIS_\w+)/g)) dispatchedCuisCalls.add(name);
+  const production = body.replace(/#ifdef CUIS_HOST_FIXTURE[\s\S]*?#endif/g, '');
+  for (const [, name] of production.matchAll(/(?:case |function\s*(?:==|!=)\s*)(CUIS_\w+)/g)) dispatchedCuisCalls.add(name);
 }
 assert.deepEqual(cuisCalls.map(call => call.name).sort(), [...dispatchedCuisCalls].sort());
 assert.equal(new Set(cuisCalls.map(call => call.opcode)).size, cuisCalls.length);
@@ -250,9 +247,7 @@ assert.match(errors, /^#define EPIPE\s+-81L/m);
 assert.match(fromKernel('bdos/arch/m68k/uspace.c'), /BOOL ksignal_backend_ready\(void\)\s*\{[^}]*return mcpu == 40;/);
 console.log('Verified CUIS polling, bound descriptor and signal layouts against the pinned C headers');
 assert.equal(define(cuis, 'CUIS_STREAM_READ_ORIGIN'), 2);
-assert.match(fromKernel('lib/aes/lifecycle.c'), /cuis_call6\(CUIS_STREAM_READ,[^;]+CUIS_STREAM_READ_ORIGIN,[^;]+&own_receipt/);
-assert.match(fromKernel('bdos/ssystem.c'), /#if CONF_WITH_PROCESS_EXEC\s+case S_PROCEXEC/);
-assert.match(fromKernel('bdos/ssystem.c'), /#if CONF_WITH_PROCESS_EXEC_DISPATCH\s+case S_PROCEXEC/);
+assert.match(fromKernel('lib/aes/lifecycle.c'), /CUIS_FD_STREAM/);
 assert.match(fromKernel('include/bdosdefs.h'), /PE_EXEC_REPLACE\s+200/);
 const bdosConfig = fromKernel('bdos/Kconfig');
 function configBody(name) {
@@ -268,7 +263,6 @@ const fork = configBody('CONF_WITH_FORK');
 assert.match(fork, /depends on CONF_WITH_EXEC_REPLACE[\s\S]+!CONF_M68K_ROM_WINDOW && !CONF_WITH_MFASTCALL[\s\S]+default y/);
 assert.doesNotMatch(fork, /CONF_WITH_DEMAND_PAGING/);
 assert.match(configBody('CONF_WITH_MMAP'), /depends on CONF_WITH_USER_ASPACE && CONF_WITH_DEMAND_PAGING/);
-assert.match(configBody('CONF_WITH_PROCESS_EXEC'), /depends on CONF_WITH_USER_ASPACE && CONF_WITH_MULTITHREADING && CONF_WITH_SSYSTEM/);
 assert.match(configBody('CONF_WITH_FPOLL_TIME64'), /def_bool CONF_WITH_PROCESS_FILES && CONF_WITH_USER_COPY\s+depends on !TARGET_AMIGA_ROM \|\| CONF_AMIGA_ROM_512K/);
 assert.match(fromKernel('bdos/proc.c'), /#if CONF_WITH_EXEC_REPLACE\s+if \(flag == PE_EXEC_REPLACE\) return proc_exec_replace/);
 assert.match(fromKernel('lib/aes/application.c'), /global->ap_id = \(short\)identity.client_id/);
@@ -293,7 +287,7 @@ assert.match(fromKernel('bios/bios.c'), /init_default_environment\(\);[\s\S]*bin
 const shells = fromKernel('util/shells.c');
 assert.match(shells, /shell_names_desk\[\]\s*=\s*\{\s*"EMUDESK.PRG", "DESKTOP.PRG", NULL/);
 assert.match(shells, /shell_names_cli\[\]\s*=\s*\{\s*"EMUCON.TOS", "EMUCON2.TOS", "COMMAND.TOS", "SHELL.TOS", NULL/);
-assert.match(fromKernel('lib/ldso/build.mk'), /LDSO_RUNTIME_FILES = \$\(LDSO_RUNTIME_DIR\)\/LIB\/X32\/LD.SO \$\(LDSO_RUNTIME_DIR\)\/LIB\/X32\/LIBPTOS.SO/);
+assert.match(fromKernel('lib/ldso/build.mk'), /^LDSO_RUNTIME_FILES = .*\/X32\/LD.SO$/m);
 assert.match(fromKernel('lib/aes/build.mk'), /\/LIB\/X32\/LIBAES.SO:/);
 assert.ok(fromKernel('vdi/Kconfig').includes(String.raw`"\\GEMSYS\\FONTS"`));
 assert.ok(fromKernel('vdi/vdi_gdos.c').includes(String.raw`"\\GEMSYS\\PTOS.INF"`));
@@ -319,7 +313,30 @@ assert.equal(define(fromKernel('include/mman.h'), 'PROT_M68K_TEXTDATA'), 0x100);
 assert.match(dispatch, /if \(fn == GEMDOS_SYNC \|\| fn == GEMDOS_FSYNC\)\s+return fs_sync\(\)/);
 assert.match(fromKernel('bdos/binfmt.c'), /BINFMT/);
 assert.match(fromKernel('configs/m68k/PTOS.INI'), /interpreter\s*=\s*\/BIN\/ortho.tos/i);
-assert.match(show(guest, paratos, 'host/ptos/native_search.c'), /mint_dos_first/);
+assert.match(show(guest, paratos, 'host/ptos/native_search.c'), /cmpt_fsfirst_private/);
 assert.match(show(guest, paratos, 'host/orthotos/pexec.c'), /Psetunimpl\(/);
 assert.match(show(guest, paratos, 'gemdos/gemdos_dispatch.c'), /PosixSignalDeliverAfterPause\(pause_mask\)/);
 console.log('Verified integrated pt/libc runtime binding, native m68k compatibility calls, writeback and ParaTOS guest dispatch');
+
+const cdis = fromKernel('include/cdis.h');
+assert.equal(define(cdis, 'CDIS_M68K_SELECTOR'), 0x43444953);
+assert.equal(define(cdis, 'CDIS_ARM_SVC'), 22);
+assert.equal(define(cdis, 'CDIS_X32_CLASS'), 0x104);
+assert.match(fromKernel('include/cdisbind.h'), /trap #2[\s\S]*?svc %c4[\s\S]*?syscall/);
+assert.match(fromKernel('doc/volumefs.txt'), /CONF_WITH_VOLUMEFS/);
+assert.equal(define(fromKernel('include/ram_xfs.h'), 'GEMDOS_FRAMFS_GETCACHE'), 0x46a0);
+assert.equal(define(fromKernel('include/ram_xfs.h'), 'GEMDOS_FRAMFS_SETCACHE'), 0x46a1);
+const recordChecks = [get('Dreadents'), get('Pfdopen'), get('Pexecve')];
+const names = ['struct ptos_dirent', 'PROCESS_COMPLETION', 'PEXECVE_LAUNCH'];
+const recordHeaders = [
+  fromKernel('include/portab.h'),
+  fromKernel('include/process_completion.h').replace(/^#include "portab.h"$/m, ''),
+  fromSdk('include/mint/dreadents.h').replace(/^#include "fopen.h"$/m, ''),
+  launchHeader,
+];
+const recordLayouts = recordChecks.map(({ layout }, index) =>
+  structCheck(names[index], layout.bytes, layout.alignment, layout.fields));
+execFileSync('cc', ['-std=c11', '-x', 'c', '-fsyntax-only', '-'], {
+  input: [...recordHeaders, ...recordLayouts].join('\n'),
+});
+console.log('Verified native directory, process descriptor, typed launch and display ABIs');

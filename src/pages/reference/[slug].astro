@@ -8,7 +8,7 @@ import { referencePages } from '../../data/reference-content';
 import type { ReferencePage } from '../../data/reference-content';
 import { nativeCalls, nativePath } from '../../data/native-calls';
 import type { NativeCall } from '../../data/native-calls';
-import { cuisCallPath, cuisGroups } from '../../data/cuis-calls';
+import { cuisCallPath, cuisGroups, relocatedCuisCalls } from '../../data/cuis-calls';
 import type { CuisCall, CuisGroup } from '../../data/cuis-calls';
 import { aesVectorCalls } from '../../data/aes-vector-calls';
 import type { AesVectorCall } from '../../data/aes-vector-calls';
@@ -16,6 +16,10 @@ import { ssystemModePath } from '../../data/ssystem-modes';
 
 export function getStaticPaths() {
   return [
+    ...Object.entries(relocatedCuisCalls).map(([slug, destination]) => ({
+      params: { slug }, props: { redirect: { name: slug.toUpperCase().replaceAll('-', '_'), destination } },
+    })),
+    { params: { slug: 's-procexec' }, props: { redirect: { name: 'S_PROCEXEC', destination: '/reference/pexecve/' } } },
     ...referencePages.map(record => ({
       params: { slug: record.name.toLowerCase() }, props: { record },
     })),
@@ -31,12 +35,13 @@ export function getStaticPaths() {
   ];
 }
 
-type Props = { record: ReferencePage; native?: never; cuis?: never; aes?: never }
-  | { native: NativeCall; record?: never; cuis?: never; aes?: never }
-  | { cuis: { call: CuisCall; group: Pick<CuisGroup, 'slug' | 'title'> }; native?: never; record?: never; aes?: never }
-  | { aes: AesVectorCall; record?: never; native?: never; cuis?: never };
-const { record, native, cuis, aes } = Astro.props;
+type Props = { record: ReferencePage; native?: never; cuis?: never; aes?: never; redirect?: never }
+  | { native: NativeCall; record?: never; cuis?: never; aes?: never; redirect?: never }
+  | { cuis: { call: CuisCall; group: Pick<CuisGroup, 'slug' | 'title'> }; native?: never; record?: never; aes?: never; redirect?: never }
+  | { aes: AesVectorCall; record?: never; native?: never; cuis?: never; redirect?: never }
+  | { redirect: { name: string; destination: string }; record?: never; native?: never; cuis?: never; aes?: never };
+const { record, native, cuis, aes, redirect } = Astro.props;
 ---
-{aes ? <AesVectorReference call={aes} /> : cuis ? <CuisReference {...cuis} /> : native?.embeddedInSsystem
+{redirect ? <HistoricalRedirect {...redirect} /> : aes ? <AesVectorReference call={aes} /> : cuis ? <CuisReference {...cuis} /> : native?.embeddedInSsystem
   ? <HistoricalRedirect name={native.name} destination={ssystemModePath(native.name)} />
   : native ? <NativeReference call={native} /> : <ReferenceLeaf name={record.name} {record} />}

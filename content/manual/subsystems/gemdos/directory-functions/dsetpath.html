@@ -32,11 +32,6 @@
       ],
       [
         "ptos",
-        "fs/fatfs.c",
-        "Direct FAT working-directory handling"
-      ],
-      [
-        "ptos",
         "fs/xfs_namespace.c",
         "XFS path resolution and working-directory ownership"
       ],
@@ -133,7 +128,7 @@ All GEMDOS versions.
 <template data-part="notes">
 <p><code>Dsetpath("D:/WORK")</code> updates the working directory for <code>D:</code> without selecting it.
   Without a drive prefix it updates the active alias. Mixed separators, repeated separators and dot components
-  are valid on both XFS and direct FAT builds. Use
+  are valid on pTOS. Use
   <a href="/subsystems/gemdos/directory-functions/dsetdrv/"><code>Dsetdrv</code></a> to select a different alias.</p>
 <p>The call returns <code>ERANGE</code> if the resolved directory cannot be represented in the GEMDOS working-directory
   buffer. pTOS installs the new directory after resolution and successful acquisition of its directory reference.

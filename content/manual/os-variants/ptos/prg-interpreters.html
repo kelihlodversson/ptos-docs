@@ -9,7 +9,7 @@
     ["paratos", "README.md", "OrthoTOS installation and boot tests"],
     ["paratos", "host/ptos/README.txt", "ARM and x32 pTOS-hosted ParaTOS"],
     ["paratos", "host/posix/README.md", "Linux and macOS ParaTOS"],
-    ["paratos", "tests/orthotos/boot.sh", "Native PRG integration fixture"]
+    ["paraTosIntegration", "tests/orthotos/boot.sh", "Native PRG and Line-A integration fixture"]
   ]
 }
 -->
@@ -41,6 +41,12 @@
 <p>OrthoTOS registers its <a href="/reference/psetunimpl/">Psetunimpl</a> fallback before guest entry.
   It supplies legacy <a href="/reference/pexec/">Pexec</a>, DTA search and polling. It can start a staged child with shared mappings or a private snapshot.
   Classic accessory entry is tracked separately. <a href="https://github.com/kelihlodversson/pTOS/issues/1104">pTOS #1104</a></p>
+
+<p>With native libvdi installed, OrthoTOS forwards a guest VDI <code>TRAP #2</code> to the library.
+  Supported Line-A instructions can draw to an inherited CDIS surface supplied as <code>PTOS_VDI_SURFACE=&lt;fd&gt;</code>.
+  A000 provides local variables, font headers and routines. A001 and A002 access pixels, and A003 through A005 supply clipped lines and fills.
+  Drawing requires a bound surface. Full desktop and accessory integration is still in development.
+  See <a href="/subsystems/vdi/native-display/">Native display and VDI drivers</a>.</p>
 
 <h2 id="paratos-compatibility" class="prm-section-heading ruled">ParaTOS compatibility</h2>
 <p>ParaTOS keeps big-endian guest basepages and DTA and XATTR records. Native filesystem calls use the host ABI.

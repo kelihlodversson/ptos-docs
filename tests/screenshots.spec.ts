@@ -9,7 +9,7 @@ for (const { slug, route, target } of [
   { slug: 'pexec', route: '/reference/pexec/', target: '68k' },
   { slug: 'pexecve', route: '/reference/pexecve/', target: 'x32' },
   { slug: 'cuis', route: '/subsystems/cuis/', target: 'x32' },
-  { slug: 'cuis-call', route: '/reference/cuis-launch-attach/', target: 'x32' },
+  { slug: 'cuis-call', route: '/reference/cuis-stream-receipt/', target: 'x32' },
   { slug: 'fopen', route: '/subsystems/gemdos/file-functions/fopen/', target: '68k' },
   { slug: 'pclone', route: '/reference/pclone/', target: 'x32' },
 ]) {

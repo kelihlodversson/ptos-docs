@@ -1,0 +1,118 @@
+<!--
+{
+  "name": "Dreadents",
+  "title": "Read a batch of directory entries",
+  "opcode": 408,
+  "prototype": "long Dreadents(short fd, void *buf, uint32_t size, uint32_t flags);",
+  "args": [
+    [
+      "fd",
+      2,
+      "Directory descriptor from Fopen with FO_DIRECTORY"
+    ],
+    [
+      "buf",
+      4,
+      "User buffer for complete records. May be unaligned."
+    ],
+    [
+      "size",
+      4,
+      "Capacity in bytes. Must be nonzero."
+    ],
+    [
+      "flags",
+      4,
+      "DENT_SHORTNAME (1), DENT_STAT (2), and optional single-record controls."
+    ]
+  ],
+  "description": [
+    "Open with Fopen(path, FO_DIRECTORY) or open(path, O_RDONLY | O_DIRECTORY). Duplicates share the descriptor’s cursor within a PROCESS. A child inheriting a directory gets its own cursor at the same next entry, including a pending entry or EOF.",
+    "Each record has the 24-byte native-endian header below, then a NUL-terminated UTF-8 name. DENT_SHORTNAME requests a second NUL-terminated UTF-8 8.3 alias when available. The record length is a multiple of eight. Copy unaligned numeric fields a byte at a time or with memcpy.",
+    "DENT_STAT requests an 80-byte ptos_dirstat record at the next eight-byte boundary. It reports the entry itself, including a final symlink. An attribute error is recorded in status without discarding the name. A successful record can report byte length, allocated 512-byte blocks, preferred I/O block size, local DOS timestamps and, with DENT_UTC, Unix timestamps. An ID is meaningful within the provider and mount lifetime, and DENT_INO marks it valid.",
+    "Use Fseek(0, fd, 0) to rewind and Fclose to release the descriptor. DENT_SINGLE reads one record. Combined with it, DENT_NAME_LIMIT(n) bounds the provider-format name, including NUL and the four-byte index in long-name mode. DENT_PRIMARY_SHORT identifies a name produced by FO_SHORTNAME."
+  ],
+  "result": "The number of complete record bytes copied, zero at EOF, or a negative GEMDOS error. ERANGE for zero size or an undersized first record leaves the first entry pending. After partial progress the call returns the complete prefix, and a pending provider error is delivered on the next call. EIHNDL means an invalid fd, EPTHNF a nondirectory fd, EINVAL invalid flags, and EIMBA invalid user memory.",
+  "config": "Native 68k, ARM and x32 pTOS with XFS and user address spaces.",
+  "paraTos": "The native pTOS backend uses Dreadents to implement historical guest directory and search calls. OrthoTOS forwards the old m68k traps to libcmpt.",
+  "layout": {
+    "caption": "ptos_dirent",
+    "bytes": 24,
+    "alignment": 8,
+    "align68k": 2,
+    "fields": [
+      {
+        "name": "reclen",
+        "offset": 0,
+        "bytes": 4,
+        "detail": "Total padded record length"
+      },
+      {
+        "name": "flags",
+        "offset": 4,
+        "bytes": 2,
+        "detail": "Output validity flags"
+      },
+      {
+        "name": "type",
+        "offset": 6,
+        "bytes": 2,
+        "detail": "DENT_T_* file type"
+      },
+      {
+        "name": "ino",
+        "offset": 8,
+        "bytes": 8,
+        "detail": "Provider object ID when DENT_INO is set"
+      },
+      {
+        "name": "namelen",
+        "offset": 16,
+        "bytes": 2,
+        "detail": "UTF-8 primary name bytes excluding NUL"
+      },
+      {
+        "name": "shortlen",
+        "offset": 18,
+        "bytes": 2,
+        "detail": "UTF-8 short name bytes excluding NUL, or zero"
+      },
+      {
+        "name": "stat_offset",
+        "offset": 20,
+        "bytes": 4,
+        "detail": "Metadata byte offset, or zero"
+      }
+    ]
+  },
+  "sources": [
+    [
+      "libcmini",
+      "include/mint/dreadents.h",
+      "Public record and flag definitions"
+    ],
+    [
+      "libcmini",
+      "include/mint/mintbind.h",
+      "Public binding"
+    ],
+    [
+      "ptos",
+      "doc/dreadents.md",
+      "Directory descriptor behavior and parser example"
+    ],
+    [
+      "ptos",
+      "bdos/directory.c",
+      "Native record encoding"
+    ]
+  ],
+  "related": [
+    "Fopen",
+    "Fclose",
+    "Fseek",
+    "Dopendir",
+    "Dxreaddir"
+  ]
+}
+-->

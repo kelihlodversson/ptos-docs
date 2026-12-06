@@ -1,0 +1,37 @@
+<!--
+{
+  "title": "Volume mounts and RAM files",
+  "description": "Use volume labels and aliases under V: and volatile files under V:\\ram.",
+  "sectionSources": [
+    ["ptos", "doc/volumefs.txt", "Mounted volume naming and drive assignment"],
+    ["ptos", "doc/ramfs.txt", "Volatile GEMDOS files, mappings and cache policy"],
+    ["ptos", "include/ram_xfs.h", "RAMFS file control selectors"],
+    ["ptos", "doc/dreadents.md", "Directory record and descriptor semantics"]
+  ]
+}
+-->
+
+<template data-part="body">
+<p><code>CONF_WITH_VOLUMEFS</code> reserves <code>V:</code> before disk partition letters are assigned.
+  With the option enabled, a volume can be reached through its normal drive letter or through a mount under <code>V:\</code>.
+  Supported FAT partitions beyond <code>Z:</code> can appear as mounts without a drive letter.</p>
+<p>Mount names use readable labels when available, with case-insensitive lookup. A labelled <code>C:</code> can appear as <code>V:\Work</code>
+  and <code>V:\C</code>. Duplicate labels receive letter or numeric suffixes. Letterless partitions have aliases such as <code>PART001</code>.
+  Open the root with <a href="/reference/dreadents/">Dreadents</a> to enumerate the mount names. Labels and attached volumes are captured per open.
+  A mount’s parent is <code>V:\</code>. Rooted links inside a mount use that volume’s root.</p>
+<p><a href="/subsystems/gemdos/directory-functions/dfree/">Dfree</a> on <code>V:</code> reports the volume selected by that drive’s working directory.
+  At the root it reports zero capacity. Changing mount bindings, labels or media resets cached working directories while existing open descriptions keep their identity.</p>
+<h2 id="ramfs" class="prm-section-heading ruled">Volatile files under V:\ram</h2>
+<p><code>CONF_WITH_RAMFS</code> makes <code>V:\ram</code> available for ordinary directory and file calls. Names preserve case and compare without it.
+  Files survive until unlink or reboot. Unlink removes the name while open descriptions remain usable. A rename to an occupied name is refused.
+  Sparse holes read as zero and do not allocate physical pages until needed.</p>
+<p><code>Dcntl(FS_INFO, path, &amp;information)</code> identifies RAMFS as type <code>0x00040000</code>.
+  <code>Fcntl(fd, &amp;length, FTRUNCATE)</code> uses a signed 32-bit length and preserves the offset.
+  <a href="/reference/mmap/">Mmap</a> supports private byte offsets and shared page-aligned offsets for RAMFS files.
+  Writable shared mappings require read/write access.</p>
+<h2 id="ramfs-cache" class="prm-section-heading ruled">Opt-in cache files</h2>
+<p>Pass a signed 32-bit flag pointer to <code>Fcntl</code>. <code>GEMDOS_FRAMFS_GETCACHE</code> (0x46A0) reads the flag.
+  <code>GEMDOS_FRAMFS_SETCACHE</code> (0x46A1) writes it and requires a write-capable descriptor.
+  Use <code>GEMDOS_RAMFS_CACHE</code> (1) to mark a file or zero to clear the flag. On memory pressure a marked file may be unlinked
+  when only its name remains. Open handles and retained mappings keep the file in use.</p>
+</template>

@@ -30,7 +30,7 @@
     [
       "ptos",
       "bdos/directory.c",
-      "Native directory dispatcher"
+      "Shared directory record implementation"
     ],
     [
       "ptos",
@@ -107,7 +107,7 @@ addq.l    #6,sp            ; Correct stack
 
 <template data-part="notes">
 <section aria-labelledby="ptos-directory-call"><h2 id="ptos-directory-call" class="prm-section-heading ruled">pTOS behavior</h2>
-<p>Close consumes the PROCESS’s handle even if a live provider reports an error while closing it. The owner can close a media-invalidated handle once. An already closed or foreign handle returns <code>EIHNDL</code>.</p>
-<p>Available on native 68k, ARM and x32, with either XFS or direct FAT. See <a href="/subsystems/gemdos/directory-functions/directory-handles/">Directory handles and name encodings</a>.</p>
+<p>The handle is a native directory fd zero-extended to LONG. Closing releases the descriptor, and a later open can reuse its number. Coordinate close with other users of that descriptor.</p>
+<p>pt/libc supplies this historical source binding over native <a href="/reference/dreadents/">Dreadents</a>. OrthoTOS handles the original m68k trap for guest PRGs. A native raw trap returns <code>EINVFN</code>.</p>
 </section>
 </template>

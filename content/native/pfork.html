@@ -6,6 +6,7 @@
   "prototype": "long Pfork(void);",
   "args": [],
   "description": [
+    "The calling THREAD may be a sibling in its PROCESS, and the current address space may also be shared with another PROCESS. Only the caller’s execution context enters the child. Other threads stay in the parent, while their stack bytes remain part of the private snapshot. GEMDOS does not run atfork handlers. A runtime must recover any copied locks and thread-local state before using them in the child.",
     "Creates a distinct PROCESS and PID with a private copy-on-write address space and user stack. It inherits open file bindings with shared file positions, current directories, DTA and search state, environment and limits.",
     "A shared-root or multithreaded caller receives EACCDN. The native caller needs a managed scheduler anchor and an admitted user-return context.",
     "The parent can run immediately after successful publication. Both continuations resume after the original trap.",

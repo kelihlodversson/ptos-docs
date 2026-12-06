@@ -3,7 +3,7 @@
   "title": "Directory handles and name encodings",
   "description": "Enumerate UTF-8 names or legacy 8.3 aliases without a DTA.",
   "sectionSources": [
-    ["ptos", "doc/directory-api.md", "Directory, name encoding and XATTR contract"],
+    ["ptos", "doc/dreadents.md", "Directory descriptors and compatibility modes"],
     ["ptos", "bdos/directory.c", "Common directory syscall implementation"],
     ["ptos", "doc/process-search-snapshot.md", "Ownership and runtime records"],
     ["libcmini", "tests/dirent/search.c", "pt/libc directory and compatibility tests"]
@@ -12,34 +12,50 @@
 -->
 
 <template data-part="body">
-<p>Open a separate <a href="/subsystems/gemdos/directory-functions/dopendir/">Dopendir</a> handle for each enumeration.
-  Read with <a href="/subsystems/gemdos/directory-functions/dreaddir/">Dreaddir</a> or use
-  <a href="/subsystems/gemdos/directory-functions/dxreaddir/">Dxreaddir</a> for attributes.
-  <a href="/subsystems/gemdos/directory-functions/drewinddir/">Drewinddir</a> restarts the cursor and
-  <a href="/subsystems/gemdos/directory-functions/dclosedir/">Dclosedir</a> consumes it. These calls are available on native 68k, ARM and x32.</p>
+<p>Open with <a href="/subsystems/gemdos/file-functions/fopen/"><code>Fopen(path, FO_DIRECTORY)</code></a> or
+  <code>open(path, O_RDONLY | O_DIRECTORY)</code>. Call <a href="/reference/dreadents/">Dreadents</a> for a batch of complete UTF-8 records.
+  The call returns zero at EOF. Rewind with <code>Fseek(0, fd, 0)</code> and release the descriptor with <code>Fclose</code>.</p>
 
 <h2 id="directory-record" class="prm-section-heading ruled">Directory record</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Directory record by name mode">
+<p>A 24-byte native-endian header gives the length, flags, type, provider ID and optional metadata offset. The header is followed by a NUL-terminated UTF-8 name.
+  Request <code>DENT_SHORTNAME</code> for a verified short alias and <code>DENT_STAT</code> for the metadata record. See
+  <a href="/reference/dreadents/">Dreadents</a> for field offsets, sizes and retry behavior.</p>
+
+<h3 id="directory-stat" class="prm-section-heading">Optional <code>ptos_dirstat</code> record</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Directory metadata record">
   <table class="prm-rule-table">
-    <caption>Directory record by name mode</caption>
-    <thead><tr><th scope="col">Mode</th><th scope="col">Index</th><th scope="col">Filename</th></tr></thead>
+    <caption>Directory metadata record</caption>
+    <thead><tr><th scope="col">Offset</th><th scope="col">Type</th><th scope="col">Fields</th></tr></thead>
     <tbody>
-      <tr><th scope="row">0 · Normal</th><td>32 bits at offset 0, caller byte order</td><td>UTF-8 at offset 4, followed by NUL</td></tr>
-      <tr><th scope="row">1 · <code>TOS_SEARCH</code></th><td>Omitted</td><td>Legacy 8.3 alias at offset 0, followed by NUL</td></tr>
+      <tr><th scope="row">0, 8</th><td>64-bit unsigned</td><td>File size in bytes and allocated space in 512-byte blocks</td></tr>
+      <tr><th scope="row">16, 20, 24, 28</th><td>32-bit unsigned</td><td>Preferred I/O block size, modification, access and change times. Time values pack local DOS date above local DOS time.</td></tr>
+      <tr><th scope="row">32–46</th><td>Eight 16-bit words</td><td>Mode, DOS attributes, device, special device, link count, UID, GID and reserved</td></tr>
+      <tr><th scope="row">48, 52</th><td>Signed LONG, unsigned LONG</td><td>Attribute status and provider index</td></tr>
+      <tr><th scope="row">56, 64, 72</th><td>64-bit signed</td><td>Modification, access and change time in Unix seconds when <code>DENT_UTC</code> is set</td></tr>
     </tbody>
   </table>
 </div>
-<p>The index belongs to the filesystem. Use it with that filesystem’s identity. Size the buffer for the selected mode and count all bytes, including NUL. If a buffer is too small, retry the same read with a larger buffer. A successful <code>Dxreaddir</code> reports metadata status separately from entry status.</p>
+
+<h2 id="directory-ownership" class="prm-section-heading ruled">Descriptor ownership</h2>
+<p>Duplicated descriptors in one PROCESS share a cursor. Inherited aliases in a child share a separate cursor at the same next entry.
+  <code>FD_CLOFORK</code> omits a binding from fork or clone. <code>FD_CLOEXEC</code> applies at exec and when using
+  <code>CLONE_COPY_ALL_HANDLES | CLONE_CLOSE_ON_EXEC</code> for a staged launch. See <a href="/reference/pclone/">Pclone</a>.</p>
+<p>The pt/libc <code>opendir</code> wrapper sets close-on-exec and buffers native records. The static m68k library can try the old MiNT traps and then DTA searches on older systems.</p>
 
 <h2 id="name-encodings" class="prm-section-heading ruled">Pathname encoding</h2>
 <p>pTOS reads a pathname as strict UTF-8 if the entire argument is valid. Otherwise it decodes the entire argument with the Atari ST character mapping.
-  A lookup failure keeps the original interpretation. If a call takes two paths, pTOS determines their encodings independently.
-  XFS FAT preserves the stored VFAT spelling. <a href="/subsystems/gemdos/directory-functions/dpathconf/"><code>Dpathconf</code></a> reports limits for the mounted provider.</p>
+   A lookup failure keeps the original interpretation. If a call takes two paths, pTOS determines their encodings independently.
+   XFS FAT preserves the stored VFAT spelling. <a href="/subsystems/gemdos/directory-functions/dpathconf/">Dpathconf</a> reports limits for the mounted provider.</p>
 <p><a href="/subsystems/gemdos/directory-functions/dgetcwd/">Dgetcwd</a> returns the canonical UTF-8 working directory.
-  <a href="/subsystems/gemdos/directory-functions/dgetpath/">Dgetpath</a> returns the verified short spelling where the provider can supply one.
-  See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a> for drive selection and limits.</p>
+   <a href="/subsystems/gemdos/directory-functions/dgetpath/">Dgetpath</a> returns a verified short spelling where available.</p>
 
-<h2 id="directory-ownership" class="prm-section-heading ruled">Cursor ownership</h2>
-<p>Threads in a PROCESS share its open directory handles. A private fork receives the same handle numbers with independently cloned positions, when the provider can clone the iterators. If it cannot, fork fails before the child is published. A fresh executable starts with no directory cursors. Media removal invalidates reads and rewinds while retaining the owner’s right to close.</p>
-<p>pt/libc’s <code>opendir</code>, <code>readdir</code>, <code>rewinddir</code> and <code>closedir</code> use these calls. Its static m68k library falls back to native legacy TOS searches only when <code>Dopendir</code> returns <code>EINVFN</code>. See <a href="/os-variants/ptos/pt-libc/">pt/libc</a> for the shared runtime and compatibility library.</p>
+<h2 id="mint-directory-bindings" class="prm-section-heading ruled">MiNT compatibility bindings</h2>
+<p>The pt/libc implementations of <a href="/subsystems/gemdos/directory-functions/dopendir/">Dopendir</a>,
+  <a href="/subsystems/gemdos/directory-functions/dreaddir/">Dreaddir</a>,
+  <a href="/subsystems/gemdos/directory-functions/dxreaddir/">Dxreaddir</a>,
+  <a href="/subsystems/gemdos/directory-functions/drewinddir/">Drewinddir</a> and
+  <a href="/subsystems/gemdos/directory-functions/dclosedir/">Dclosedir</a> translate to the native descriptor API.
+  OrthoTOS provides the historical trap entry. These selectors return <code>EINVFN</code> when called directly from native ELF.</p>
+<p>MiNT mode 0 returns a four-byte native-endian index followed by the UTF-8 name. Mode 1 supplies an 8.3 name in Atari encoding without an index.
+  The handle is a zero-extended GEMDOS fd.</p>
 </template>
