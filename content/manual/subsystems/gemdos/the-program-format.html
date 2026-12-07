@@ -54,7 +54,11 @@ or <code>RELA</code> sections.</td></tr> </tbody> </table>  </div> <p><code>CONF
     hard-float EABI5 binaries on MMU ARM, and supported MMU m68k builds. The standard interpreter path
     is <code>/GEMSYS/LIB/<var>arch</var>/LD.SO</code>, where <var>arch</var> is <code>X32</code>, <code>ARM</code>,
     or <code>M68K</code>. A missing interpreter prevents the program from starting.</p> <p>See <a href="/subsystems/gemdos/program-launch-and-tpa/#elf-startup">Program launch and TPA</a> for
-    placement in memory and <a href="/os-variants/ptos/elf-entry/">ELF32 process entry</a> for the static vector and interpreted startup ABI.</p> </section>
+    placement in memory and <a href="/os-variants/ptos/elf-entry/">ELF32 process entry</a> for the static vector and interpreted startup ABI.</p> <p>Build dynamically linked graphics applications with the normal ELF interpreter (<code>PT_INTERP</code>)
+  and <code>libvdi.so</code> for the target. x32 AES applications also link <code>libaes.so</code>.
+  The former private <code>PT_PTOS_IMPORTS</code> segment (<code>0x60000002</code>) fails with <code>EPLFMT</code>.
+  Freestanding files can still use the compact <code>.ptos.reloc</code> format.</p>
+</section>
 </template>
 
 <template data-part="body">

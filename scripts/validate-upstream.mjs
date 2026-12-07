@@ -25,7 +25,22 @@ for (const [name, value] of Object.entries(abi.x32.classes)) {
   assert.equal(define(x32Classes, 'X86_64_TRAP_' + name), value);
 }
 assert.match(fromKernel('tests/cuis/program.c'), /raw\(CUIS_SESSION_QUERY, handle\) == E_OK/);
-assert.match(fromKernel('aes/Kconfig'), /config CONF_WITH_CUIS\s+bool\s+depends on ARCH_X86_64 && CONF_WITH_USER_ASPACE/);
+const cuisBinding = fromKernel('include/cuisbind.h');
+assert.match(fromKernel('aes/Kconfig'), /depends on ARCH_X86_64 \|\| \(\(ARCH_ARM \|\| ARCH_M68K_CLASSIC\) && CONF_WITH_CDIS_SURFACES\)/);
+assert.equal(define(cuis, 'CUIS_M68K_SELECTOR'), abi.cuis.m68kSelector);
+assert.equal(define(cuis, 'CUIS_ARM_SVC'), abi.cuis.armSvc);
+assert.equal(abi.cuis.argumentBytes, 8);
+assert.equal(abi.cuis.argumentCount, 6);
+assert.match(cuisBinding, /const UQUAD arguments\[6\] = \{a,b,c,d,e,f\}/);
+assert.match(cuisBinding, /"d0"\) = CUIS_M68K_SELECTOR[\s\S]*?"d1"\) = function[\s\S]*?"d2"\) = arguments[\s\S]*?"trap #2"/);
+assert.match(cuisBinding, /"r0"\) = function[\s\S]*?"r1"\) = arguments[\s\S]*?"svc %c2"[^\n]*CUIS_ARM_SVC/);
+assert.match(fromKernel('bdos/arch/m68k/uspace.c'), /CUIS_M68K_SELECTOR[\s\S]*?cuis_user_service\(f->d\[1\], f->d\[2\]\)/);
+assert.match(fromKernel('bios/arch/arm/vectorsasm.S'), /arm_cuis_svc\), C_SYM\(cuis_user_service\)/);
+for (const machine of ['virt-arm', 'raspi']) {
+  assert.match(fromKernel(`bios/machine/${machine}/startup.S`), /cmp ip, #CUIS_ARM_SVC[\s\S]*?arm_cuis_svc/);
+}
+assert.match(x32Trap, /cuis_dispatch\(fn,frame->rdi,frame->rsi,frame->rdx,frame->r10,frame->r8,frame->r9\)/);
+assert.doesNotMatch(x32Trap, /VDI_SERVICE_CLASS/);
 
 const dispatch = fromKernel('bdos/bdosmain.c');
 assert.match(dispatch, /F\(xclose\).*W_N\(1,W\).*0x3E/);
@@ -183,10 +198,13 @@ for (const { name, number } of documentedModes) {
   assert.equal(Number(selector), number & 0xffff, name);
 }
 console.log(`Verified all ${documentedModes.length} documented Ssystem selectors against the dispatcher and header`);
-const { cuisArguments, cuisGroups, cuisImplementation, retiredCuisSelectors } = await import('../src/data/cuis-calls.ts');
+const { cuisGroups, cuisImplementation, retiredCuisSelectors } = await import('../src/data/cuis-calls.ts');
 const cuisCalls = cuisGroups.flatMap(group => group.calls);
-const cuisTrap = x32Trap.split('case CUIS_SERVICE_CLASS:')[1].split('case VDI_SERVICE_CLASS:')[0];
-const dispatchedCuisCalls = new Set([...cuisTrap.matchAll(/fn == (CUIS_\w+)/g)].map(match => match[1]));
+const sharedCuis = fromKernel('aes/cuis_dispatch.c');
+assert.match(sharedCuis, /UQUAD arguments\[6\];\s+if \(!kproc_copy_from_user\(arguments,address,sizeof\(arguments\)\)\) return EIMBA/);
+assert.match(sharedCuis, /cuis_dispatch\(function,arguments\[0\],arguments\[1\],arguments\[2\],\s+arguments\[3\],arguments\[4\],arguments\[5\]\)/);
+const cuisDispatchBody = sharedCuis.split('LONG cuis_dispatch(')[1].split('fpoll_notify();')[0];
+const dispatchedCuisCalls = new Set([...cuisDispatchBody.matchAll(/fn == (CUIS_\w+)/g)].map(match => match[1]));
 const cuisSession = fromKernel('aes/cuis_session.c');
 for (const handler of ['cuis_service', 'cuis_window_service', 'cuis_peer_service', 'cuis_entry_service']) {
   const body = new RegExp(`^LONG ${handler}\\([\\s\\S]*?^\\}`, 'm').exec(cuisSession)?.[0];
@@ -196,19 +214,19 @@ for (const handler of ['cuis_service', 'cuis_window_service', 'cuis_peer_service
 }
 assert.deepEqual(cuisCalls.map(call => call.name).sort(), [...dispatchedCuisCalls].sort());
 assert.equal(new Set(cuisCalls.map(call => call.opcode)).size, cuisCalls.length);
-const cuisDispatch = new Map(Array.from(cuisTrap.matchAll(/(\w+)\((fn,\s*)?(frame->\w+(?:,\s*frame->\w+)*)\)/g),
-  ([, handler, shared, args]) => [handler, { shared, registers: Array.from(args.matchAll(/frame->(\w+)/g), match => match[1].toUpperCase()) }]));
+const cuisDispatch = new Map(Array.from(cuisDispatchBody.matchAll(/(\w+)\((fn,\s*)?([a-f](?:,\s*[a-f])*)\)/g),
+  ([, handler, shared, args]) => [handler, { shared, slots: args.split(/,\s*/) }]));
 const implementationSources = new Map([...new Set(cuisCalls.map(cuisImplementation))].map(path => [path, fromKernel(path)]));
 for (const call of cuisCalls) {
   assert.equal(define(cuis, call.name), call.opcode, call.name);
   const dispatch = cuisDispatch.get(call.handler);
   assert.ok(dispatch, call.handler);
-  assert.deepEqual(dispatch.registers, cuisArguments.slice(0, dispatch.registers.length), call.name);
-  if (dispatch.shared) assert.ok(call.parameters.length <= dispatch.registers.length, call.name);
-  else assert.equal(call.parameters.length, dispatch.registers.length, call.name);
+  assert.deepEqual(dispatch.slots, 'abcdef'.slice(0, dispatch.slots.length).split(''), call.name);
+  if (dispatch.shared) assert.ok(call.parameters.length <= dispatch.slots.length, call.name);
+  else assert.equal(call.parameters.length, dispatch.slots.length, call.name);
   assert.match(implementationSources.get(cuisImplementation(call)), new RegExp(`^LONG ${call.handler}\\(`, 'm'));
 }
-console.log(`Verified all ${cuisCalls.length} documented CUIS selectors and register slots against the dispatcher and header`);
+console.log(`Verified all ${cuisCalls.length} documented CUIS selectors and argument slots against the shared dispatcher`);
 const { cuisPollCommands, cuisPollLayouts, cuisReadyEvents } = await import('../src/data/cuis-poll.ts');
 const cuisPollHeader = fromKernel('include/cuis_poll.h');
 const signalHeader = fromKernel('include/mintsignal.h');
@@ -239,7 +257,7 @@ const headers = [fromKernel('include/portab.h'), cuis, cuisPollHeader, pollHeade
   .map(header => header.replace(/^#include "(?:cuis|portab)\.h"\n/gm, ''));
 execFileSync('cc', ['-std=c11', '-x', 'c', '-fsyntax-only', '-'], { input: [...headers, ...layoutChecks].join('\n') });
 assert.equal(define(pollHeader, 'PTOS_POLL_BINDINGS'), 0x80000000);
-assert.match(fromKernel('lib/aes/session.c'), /PTOS_POLL_BINDINGS \| 1U[\s\S]*?CUIS_FD_COMMIT/);
+assert.match(fromKernel('include/cuis_wait.h'), /PTOS_POLL_BINDINGS \| 1U[\s\S]*?CUIS_FD_COMMIT/);
 assert.match(fromKernel('fs/pipe_xfs.c'), /#define PIPE_CAPACITY 4096U\s+#define PIPE_ATOMIC\s+1024U/);
 const errors = fromKernel('include/gemerror.h');
 assert.match(errors, /^#define EINTR\s+-128L/m);
@@ -289,9 +307,9 @@ assert.match(shells, /shell_names_desk\[\]\s*=\s*\{\s*"EMUDESK.PRG", "DESKTOP.PR
 assert.match(shells, /shell_names_cli\[\]\s*=\s*\{\s*"EMUCON.TOS", "EMUCON2.TOS", "COMMAND.TOS", "SHELL.TOS", NULL/);
 assert.match(fromKernel('lib/ldso/build.mk'), /^LDSO_RUNTIME_FILES = .*\/X32\/LD.SO$/m);
 assert.match(fromKernel('lib/aes/build.mk'), /\/LIB\/X32\/LIBAES.SO:/);
-assert.ok(fromKernel('vdi/Kconfig').includes(String.raw`"\\GEMSYS\\FONTS"`));
-assert.ok(fromKernel('vdi/vdi_gdos.c').includes(String.raw`"\\GEMSYS\\PTOS.INF"`));
-assert.match(fromKernel('vdi/vdi_gdos.c'), /^#define SYSTEM_FONT_KEY\s+"SYSTEMFONT"/m);
+assert.ok(fromKernel('lib/vdi/gdos.c').includes(String.raw`"\\GEMSYS\\FONTS"`));
+assert.ok(fromKernel('lib/vdi/gdos.c').includes(String.raw`"\\GEMSYS\\PTOS.INF"`));
+assert.match(fromKernel('lib/vdi/gdos.c'), /^#define SYSTEM_FONT_KEY\s+"SYSTEMFONT"/m);
 console.log('Verified pTOS boot configuration, external shell names, runtime files and font paths');
 
 const pinfo = fromIntegratedSdk('include/mint/pinfo.h');
@@ -322,6 +340,22 @@ const cdis = fromKernel('include/cdis.h');
 assert.equal(define(cdis, 'CDIS_M68K_SELECTOR'), 0x43444953);
 assert.equal(define(cdis, 'CDIS_ARM_SVC'), 22);
 assert.equal(define(cdis, 'CDIS_X32_CLASS'), 0x104);
+assert.equal(define(cdis, 'CDIS_XRGB8888_LE'), 1);
+assert.equal(define(cdis, 'CDIS_MASKED_RGB8888_LE'), 2);
+assert.equal(define(cdis, 'CDIS_INVERT_MASK_LE'), 3);
+assert.equal(define(cuis, 'CUIS_REGION_MENU_BAR'), 0x80000001);
+assert.equal(define(cuis, 'CUIS_WINDOW_OVERLAY'), 2);
+for (const [operation, selector] of Object.entries({ FORM: 0, HIDE: 1, SHOW: 2, SHOW_RESET: 3 })) {
+  assert.equal(define(cuis, 'CUIS_POINTER_' + operation), selector);
+}
+const callbackHeader = fromKernel('include/user_callback.h');
+assert.equal(define(callbackHeader, 'USER_CALLBACK_CLASS'), 0x102);
+assert.equal(define(callbackHeader, 'USER_CALLBACK_ARM_SVC'), 24);
+assert.equal(define(callbackHeader, 'USER_CALLBACK_M68K_SELECTOR'), 0x5543414c);
+assert.equal(define(callbackHeader, 'USER_CALLBACK_TIMER_EXCHANGE'), 3);
+assert.equal(define(callbackHeader, 'USER_CALLBACK_POINTER_EXCHANGE'), 4);
+assert.match(show(guest, paratos, 'host/ptos/vdi_native.c'), /"PTOS_VDI_SURFACE"/);
+assert.match(show(guest, paratos, 'vdi/README.md'), /LIBVDI.SO and LIBFT2.SO/);
 assert.match(fromKernel('include/cdisbind.h'), /trap #2[\s\S]*?svc %c4[\s\S]*?syscall/);
 assert.match(fromKernel('doc/volumefs.txt'), /CONF_WITH_VOLUMEFS/);
 assert.equal(define(fromKernel('include/ram_xfs.h'), 'GEMDOS_FRAMFS_GETCACHE'), 0x46a0);

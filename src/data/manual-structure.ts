@@ -93,7 +93,7 @@ export const chapterOverviewGroups: Record<string, { name: string; slugs: string
       'application-library', 'event-library', 'window-library', 'menu-library', 'object-library',
       'form-library', 'graphics-library', 'file-selector-library', 'resource-library', 'scrap-library', 'shell-library',
     ] },
-    { name: 'Programming notes', slugs: ['aes-fundamentals'] },
+    { name: 'Programming notes', slugs: ['aes-fundamentals', 'native-redraw'] },
     { name: 'Extensions', slugs: [extensionDirectories.aes.topic.slug] },
     { name: 'Reference indexes', slugs: ['aes-function-list', 'aes-structures'] },
   ],
@@ -102,7 +102,7 @@ export const chapterOverviewGroups: Record<string, { name: string; slugs: string
       'control-functions', 'attribute-functions', 'output-functions', 'raster-functions',
       'colour-table-functions', 'input-functions', 'inquire-functions', 'escape-functions',
     ] },
-    { name: 'Programming notes', slugs: ['vdi-fundamentals', 'vdi-bindings'] },
+    { name: 'Programming notes', slugs: ['native-display', 'native-callbacks', 'vdi-fundamentals', 'vdi-bindings'] },
     { name: 'Extensions', slugs: ['tc-vdi-functions'] },
     { name: 'Reference indexes', slugs: ['vdi-functions-list', 'vdi-structures'] },
   ],
@@ -114,7 +114,14 @@ const nativeChapters: Record<string, Pick<ManualTopic, 'name' | 'standalone'>> =
 };
 
 const sectionAdditions: Record<string, ManualTopic[]> = {
-  aes: [extensionDirectories.aes.topic],
+  aes: [
+    { slug: 'native-redraw', name: 'Native AES redraw scopes', href: '/subsystems/aes/graphics-library/native-redraw/', standalone: true },
+    extensionDirectories.aes.topic,
+  ],
+  vdi: [
+    { slug: 'native-display', name: 'Native display and VDI drivers', href: '/subsystems/vdi/native-display/', standalone: true },
+    { slug: 'native-callbacks', name: 'Native VDI callbacks', href: '/subsystems/vdi/input-functions/native-callbacks/', standalone: true },
+  ],
   cuis: cuisGroups.map(({ slug, title }) => ({ slug, name: title, href: cuisGroupPath(slug), standalone: true })),
   gemdos: [extensionDirectories.gemdos.topic],
   xbios: [extensionDirectories.xbios.topic],

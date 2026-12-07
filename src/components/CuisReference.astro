@@ -23,7 +23,7 @@ const hex = (value: number) => `0x${value.toString(16).toUpperCase()}`;
 const sources: Source[] = [
   ['ptos', cuisImplementation(call), `Kernel handler ${call.handler}`],
   ['ptos', 'include/cuis.h', 'CUIS selectors and constants'],
-  ['ptos', cuisTransport, 'Userspace x32 transport'],
+  ['ptos', cuisTransport, 'Native userspace bindings'],
 ];
 if (call.name === 'CUIS_STREAM_RECEIPT') sources.push(['ptos', 'include/cuis_process_receipt.h', 'Receipt fields, offsets and alignment']);
 if (call.name === 'CUIS_STREAM_READ') sources.push(['ptos', 'lib/aes/lifecycle.c', 'CH_EXIT delivery and receipt origin']);
@@ -44,8 +44,7 @@ if (call.name === 'CUIS_ENDPOINT_FD') sources.push(['ptos', 'include/cuis_poll.h
       {call.detail && <Fact label="Description">{call.detail}</Fact>}
       {call.modes && <Fact label="Modes"><ParameterList entries={call.modes} /></Fact>}
       <Fact label="Return Value">{call.result}</Fact>
-      <Fact label="Availability">pTOS x32 user address spaces with <code>CONF_WITH_CUIS</code>.
-        The port to ARM and 68k is planned.</Fact>
+      <Fact label="Availability">pTOS x32, ARM and classic 68k builds with <code>CONF_WITH_CUIS</code>.</Fact>
     </dl>
     <CuisTargetPanels opcode={call.opcode} {registers} />
     <section aria-labelledby="related-heading">

@@ -2,7 +2,7 @@
 import CuisTargetPanels from '../../../components/CuisTargetPanels.astro';
 import Layout from '../../../components/Layout.astro';
 import SourceList from '../../../components/SourceList.astro';
-import { cuisGroups, cuisGroupPath, cuisPollPath, cuisTransport } from '../../../data/cuis-calls';
+import { cuisArguments, cuisGroups, cuisGroupPath, cuisPollPath, cuisTransport } from '../../../data/cuis-calls';
 import { chapterLocation } from '../../../data/manual-structure';
 import abi from '../../../data/abi.json';
 
@@ -25,8 +25,8 @@ const { area } = chapter!;
   <p>libaes waits for GUI input on a <a href={cuisPollPath}>pollable CUIS endpoint</a> using
     <a href="/reference/fpoll-time64/"><code>Fpoll_time64</code></a>. The endpoint and its GEMDOS descriptor
     have separate identities. Typed <a href="/reference/pexecve/">Pexecve</a> launch and <a href="/reference/pfdopen/">Pfdopen</a> supply process lifetime and observation. Libaes stores volatile settings in <a href="/subsystems/gemdos/directory-functions/volume-mounts-and-ramfs/#ramfs">RAM files</a>.</p>
-  <p>CUIS currently runs only on x32 builds with <code>CONF_WITH_CUIS</code>. The proposed 68k and ARM conventions
-    are described below.</p>
+  <p>CUIS runs on supported x32, ARM and classic 68k builds with <code>CONF_WITH_CUIS</code>.
+    On ARM and 68k it also serves native VDI input and composition. The full native libaes desktop currently ships on x32.</p>
   <section aria-labelledby="cuis-groups">
     <h2 id="cuis-groups" class="prm-section-heading ruled">Call groups</h2>
     <ul class="manual-index">
@@ -34,9 +34,8 @@ const { area } = chapter!;
         <span>{group.description}</span></li>)}
     </ul>
   </section>
-  <CuisTargetPanels opcode={abi.cuis.sessionQuery} registers={[
-    ['RDI, RSI, RDX, R10, R8, R9', 'Argument slots in order. Each call documents the slots it uses.'],
-  ]}>
+  <CuisTargetPanels opcode={abi.cuis.sessionQuery}
+    registers={cuisArguments.map((name, index) => [name, index === 0 ? 'Endpoint handle' : 'Unused (zero)'])}>
     <p>The selector diagram uses <a href="/reference/cuis-session-query/"><code>CUIS_SESSION_QUERY</code></a>
       as an example. The class occupies the upper 32 bits of RAX, and the operation occupies the lower 32 bits.
       Fixed-width outputs are little-endian.</p>
@@ -47,8 +46,8 @@ const { area } = chapter!;
   <SourceList sources={[
     ['ptos', 'doc/libaes-compatibility.md', 'GEM API coverage and userspace binding ownership'],
     ['ptos', 'include/cuis.h', 'CUIS service class and operation selectors'],
-    ['ptos', cuisTransport, 'libaes x32 syscall transport'],
-    ['ptos', 'bios/arch/x86_64/trap.c', 'Native dispatch and privilege checks'],
+    ['ptos', cuisTransport, 'Native CUIS bindings'],
+    ['ptos', 'aes/cuis_dispatch.c', 'Shared dispatcher and CUIS argument copy'],
     ['ptos', 'aes/Kconfig', 'CUIS configuration and architecture constraints'],
     ['ptos', 'doc/cuis.txt', 'CUIS and libaes implementation contracts'],
     ['ptos', 'tests/cuis/program.c', 'Native syscall and invalid-handle probes'],

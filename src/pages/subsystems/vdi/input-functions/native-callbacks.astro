@@ -1,0 +1,54 @@
+---
+import Layout from '../../../../components/Layout.astro';
+import SourceList from '../../../../components/SourceList.astro';
+import TableScroll from '../../../../components/TableScroll.astro';
+import { manualBreadcrumbs } from '../../../../data/manual-structure';
+---
+<Layout title="Native VDI callbacks" description="Typed timer and pointer callbacks for native pTOS applications."
+  running="VDI" breadcrumbs={manualBreadcrumbs('vdi', 'input-functions')}>
+  <header class="directory-head"><h1>Native VDI callbacks</h1></header>
+  <p>Native libvdi exchanges timer and pointer handlers through the typed userspace callback service.
+    It is available on x32, ARM and classic 68k builds with <code>CONF_WITH_USER_CALLBACKS</code>.
+    Pointer delivery also needs a routed event producer. Handler addresses must be executable in the
+    registering process. A null replacement removes the current user registration.</p>
+
+  <TableScroll label="Native VDI vector profiles">
+    <table class="prm-rule-table">
+      <caption>Vector profiles</caption>
+      <thead><tr><th scope="col">VDI call</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="/subsystems/vdi/input-functions/vex-timv/">vex_timv</a></th><td>Timer interval in milliseconds</td><td>None</td></tr>
+        <tr><th scope="row"><a href="/subsystems/vdi/input-functions/vex-butv/">vex_butv</a></th><td>Button state WORD</td><td>None</td></tr>
+        <tr><th scope="row"><a href="/subsystems/vdi/input-functions/vex-motv/">vex_motv</a></th><td>X and Y WORDs</td><td>Packed ULONG with X in the high word and Y in the low word</td></tr>
+        <tr><th scope="row"><a href="/subsystems/vdi/input-functions/vex-curv/">vex_curv</a></th><td>Accepted X and Y WORDs</td><td>None</td></tr>
+        <tr><th scope="row"><a href="/subsystems/vdi/input-functions/vex-wheelv/">vex_wheelv</a></th><td>Wheel number and displacement WORDs</td><td>None</td></tr>
+      </tbody>
+    </table>
+  </TableScroll>
+
+  <h2 class="prm-section-heading ruled">Calling convention</h2>
+  <p>On x32, handler arguments arrive in EDI and ESI, with the motion result in EAX.
+    ARM uses R0 and R1, with the motion result in R0. On 68k, timer handlers read a
+    packed WORD at <code>4(SP)</code>. Pointer arguments use D0 and D1, with the motion result in D0.</p>
+  <p>Use VDI for vector exchanges. The underlying operations are 3 for timer exchange and 4 for pointer
+    exchange in <code>&lt;user_callback.h&gt;</code>. x32 uses syscall class <code>0x102</code>, ARM uses
+    <code>SVC #24</code>, and 68k uses <code>TRAP #2</code> with <code>0x5543414C</code> in D0.
+    <code>Psigaltstack()</code> in the same header can register a dedicated stack for callback delivery.</p>
+
+  <h2 class="prm-section-heading ruled">Delivery and lifetime</h2>
+  <p>Timer and routed pointer work can coalesce. A motion result is bounded to the active pointer region
+    and can be superseded by newer input. Return normally through the kernel-provided thunk.
+    The previous handler is a callable address for the same profile. It may be a protected thunk
+    when the previous handler belongs to another process or the kernel.</p>
+  <p>Use the callback-safe syscall subset defined by pTOS. For instance,
+    <a href="/reference/pinfo/"><code>Pinfo(PINFO_CURRENT_TID, NULL, 0)</code></a> can identify the
+    managed thread. On native m68k, <a href="/os-variants/ptos/prg-interpreters/#orthotos-entry">OrthoTOS</a>
+    can deliver classic callbacks on a process-owned stack. ParaTOS emulated VDI does not exchange guest vectors.</p>
+  <SourceList sources={[
+    ['ptos', 'include/user_callback.h', 'Native callback ABI and stack binding'],
+    ['ptos', 'bdos/user_callback.c', 'Typed registration, delivery and lifetime'],
+    ['ptos', 'bdos/arch/m68k/user_callback_arch.h', 'Classic timer stack and pointer register arguments'],
+    ['ptos', 'doc/user-callback-x32.txt', 'x32 return frame, chaining and allowed operations'],
+    ['ptos', 'tests/cdis/native_scene.c', 'Native timer and routed pointer delivery probes'],
+  ]} />
+</Layout>

@@ -7,10 +7,10 @@ import { retiredCuisSelectors } from '../../../../data/cuis-calls';
 import { cuisPollCommands, cuisPollLayouts, cuisReadyEvents } from '../../../../data/cuis-poll';
 import { manualBreadcrumbs } from '../../../../data/manual-structure';
 ---
-<Layout title="Pollable CUIS endpoints" description="The x32 CUIS endpoint descriptor, wait protocol and binary record layouts."
+<Layout title="Pollable CUIS endpoints" description="The native CUIS endpoint descriptor, wait protocol and binary record layouts."
   running="CUIS" breadcrumbs={manualBreadcrumbs('cuis', 'input')}>
   <header class="directory-head"><h1>Pollable CUIS endpoints</h1></header>
-  <p>On x32 with <code>CONF_WITH_CUIS</code> and XFS, libaes waits on a PROCESS-local GEMDOS descriptor.
+  <p>On x32, ARM and classic 68k builds with <code>CONF_WITH_CUIS</code>, native clients wait on a PROCESS-local GEMDOS descriptor.
     The descriptor and the CUIS endpoint are separate handles. Applications use the
     <a href="/subsystems/aes/event-library/">AES event calls</a>. The descriptor protocol serves native CUIS clients.</p>
 
@@ -50,6 +50,9 @@ import { manualBreadcrumbs } from '../../../../data/manual-structure';
   <p>libaes uses <code>CUIS_FD_CLOCK</code> and the original timer start when it rearms after internal servicing.
     A zero-interval wait can give cooperative peers a turn before polling with a zero timeout.</p>
 
+  <p>The <code>cuis_wait()</code> helper in <code>&lt;cuis_wait.h&gt;</code> performs registration, polling and commit
+    through a caller-supplied GEMDOS binding. Native VDI and libaes share this helper.</p>
+
   <h2 class="prm-section-heading ruled">Readiness masks</h2>
   <TableScroll label="CUIS request and result event masks">
     <table class="prm-rule-table control-table">
@@ -71,7 +74,9 @@ import { manualBreadcrumbs } from '../../../../data/manual-structure';
     The returned record includes the sender and receipt or batch provenance. Use <code>CUIS_READY_STREAM</code> as the wait interest.</p>
 
   <h2 id="record-layouts" class="prm-section-heading ruled">Record layouts</h2>
-  {cuisPollLayouts.map(layout => <MemoryLayout {...layout} byteOrder="Little endian" />)}
+  <p>The tables give fixed wire offsets and sizes. The alignment shown is for ARM and x32 C objects.
+    On 68k use the native types from <code>&lt;cuis_poll.h&gt;</code> with the target compiler’s alignment.</p>
+  {cuisPollLayouts.map(layout => <MemoryLayout {...layout} byteOrder="Native byte order · big endian on 68k, little endian on ARM and x32" />)}
 
   <h2 id="retired-selectors" class="prm-section-heading ruled">Reserved selectors</h2>
   <p>These former scalar calls return <code>EINVFN</code> at their reserved selector numbers.</p>
@@ -80,6 +85,7 @@ import { manualBreadcrumbs } from '../../../../data/manual-structure';
   <SourceList sources={[
     ['ptos', 'include/cuis_poll.h', 'Descriptor controls and fixed-width layouts'],
     ['ptos', 'aes/cuis_session.c', 'Endpoint admission, resampling, copyout and retirement'],
+    ['ptos', 'include/cuis_wait.h', 'Shared register, poll and commit helper'],
     ['ptos', 'lib/aes/session.c', 'libaes adapter and original timer handling'],
     ['ptos', 'tests/cuis/observer_wait.c', 'PROCESS observer and descriptor polling tests'],
     ['ptos', 'tests/cuis/input.c', 'Native input wait tests'],

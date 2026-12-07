@@ -10,27 +10,33 @@ interface Props {
   registers: [name: string, detail: string][];
 }
 const { opcode, registers } = Astro.props;
-const proposal = 'https://github.com/kelihlodversson/pTOS/issues/898#cuis-architecture-interfaces';
+const hex = (value: number) => `0x${value.toString(16).toUpperCase()}`;
+const args = Array.from({ length: abi.cuis.argumentCount }, (_, index): [string, string] => [
+  `+${index * abi.cuis.argumentBytes}`, registers[index]?.[1] ?? 'Unused (zero)',
+]);
+const vector = 'Pass six consecutive 64-bit slots in native byte order, including zero for unused slots. Sign-extend signed 32-bit values and zero-extend unsigned 32-bit values and pointers. A failed argument-block copy returns EIMBA. Builds without CUIS return EINVFN.';
 ---
 <TargetPanels>
   <div slot="68k">
-    <CallingConvention binding={{ status: 'planned', scope: '68k',
-      detail: 'CUIS is currently implemented only on x32. The proposal uses TRAP #2 with a dedicated CUIS selector in D0.' }} />
-    <RegisterMap caption="Proposed register assignments" rows={[
-      ['D0', 'CUIS service selector. The numeric value is still open.'], ['D1', 'CUIS operation opcode.'],
-    ]} />
-    <p>The remaining argument registers, return convention and register preservation will be specified during the port.
-      The proposal uses the same trap contract for native m68k libaes.so and the ParaTOS libaes.img.
-      <a href={proposal}>68k and ARM ABI proposal in pTOS #898</a></p>
+    <CallingConvention binding={{ status: 'experimental', scope: '68k · CONF_WITH_CUIS',
+      detail: `Enter with TRAP #2. The argument block is big-endian. ${vector}`,
+      registers: [
+        ['D0', `${hex(abi.cuis.m68kSelector)} (CUIS) on entry. Signed 32-bit result on return.`],
+        ['D1', `${hex(opcode)} · CUIS operation opcode.`],
+        ['D2', '32-bit address of the 48-byte argument block.'],
+      ],
+    }} />
+    <RegisterMap caption="Argument block byte offsets from D2" firstColumn="Byte offset" rows={args} />
   </div>
   <div slot="arm">
-    <CallingConvention binding={{ status: 'planned', scope: 'ARM',
-      detail: 'CUIS is currently implemented only on x32. The proposal reserves SVC #21 as the dedicated A32 entry.' }} />
-    <RegisterMap caption="Proposed register assignments" rows={[
-      ['R0', 'CUIS operation opcode. The SVC immediate selects the service.'],
-    ]} />
-    <p>The remaining argument registers, return convention and register preservation will be specified during the port.
-      <a href={proposal}>68k and ARM ABI proposal in pTOS #898</a></p>
+    <CallingConvention binding={{ status: 'experimental', scope: 'ARM · CONF_WITH_CUIS',
+      detail: `Enter with SVC #${abi.cuis.armSvc}. The argument block is little-endian. ${vector}`,
+      registers: [
+        ['R0', `${hex(opcode)} · CUIS operation opcode on entry. Signed 32-bit result on return.`],
+        ['R1', '32-bit address of the 48-byte argument block.'],
+      ],
+    }} />
+    <RegisterMap caption="Argument block byte offsets from R1" firstColumn="Byte offset" rows={args} />
   </div>
   <CallingConvention slot="x32" binding={{
     status: 'experimental', scope: 'x32 · CONF_WITH_CUIS',

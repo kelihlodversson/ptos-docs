@@ -30,7 +30,7 @@ for (const { slug, route, target } of [
       if (slug === 'cuis-call' && size === 'desktop') {
         await page.pdf({ path: `${directory}/cuis-call-print.pdf`, format: 'A4', preferCSSPageSize: true });
         await page.locator('#calling-convention').evaluate(el => el.scrollIntoView({ block: 'start' }));
-        for (const [state, value] of [['planned-arm', 'arm'], ['undocumented-gfa', 'gfa']]) {
+        for (const [state, value] of [['arm', 'arm'], ['undocumented-gfa', 'gfa']]) {
           await page.getByRole('combobox', { name: 'Target / Language' }).selectOption(value);
           await page.screenshot({ path: `${directory}/cuis-${state}.png`, animations: 'disabled' });
         }

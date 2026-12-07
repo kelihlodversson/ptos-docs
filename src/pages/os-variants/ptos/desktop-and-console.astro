@@ -47,6 +47,9 @@ import { elfEntryPath } from '../../../data/manual-structure';
     <code>obj/ldso/runtime/GEMSYS</code> on the EFI boot volume alongside the desktop and console.
     Keep <code>LD.SO</code>, <code>LIBC.SO</code>, <code>LIBCMPT.SO</code> and <code>LIBAES.SO</code> under <code>\GEMSYS\LIB\X32</code>.
     A dynamically linked EmuCON still needs its runtime files when pTOS falls back to it.</p>
+  <p>The x32 desktop uses <code>LIBAES.SO</code>, <code>LIBVDI.SO</code> and <code>LIBFT2.SO</code> from
+    <code>GEMSYS/LIB/X32</code>, with the matching interpreter and libc from that runtime tree. The BIOS console
+    uses its own CDIS backing and locale bitmap fonts.</p>
   <p>External EmuDesk starts up to six <code>.ACC</code> files from the root of its initial drive once per desktop session.
     These are native x32 ELF executables linked with the shared runtime and libaes. EmuDesk uses
     <a href="/subsystems/aes/shell-library/shel-write/#ptos-launch"><code>SWM_LAUNCHACC</code></a> to request accessory startup.

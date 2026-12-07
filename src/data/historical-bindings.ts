@@ -13,7 +13,7 @@ const xbios: Record<number, string> = inventory.xbios;
 const xbiosConfig: Partial<Record<number, string>> = inventory.xbiosConfig;
 const xhdi: Record<number, string> = inventory.xhdi;
 const aesLibrary: Record<string, string> = inventory.aesLibrary;
-const legacyVdi: Record<number, string[]> = inventory.legacyVdi;
+const nativeVdi = new Set(inventory.nativeVdi);
 const hex = (number: number) => `0x${number.toString(16).toUpperCase()}`;
 
 const argumentRegisters = {
@@ -33,28 +33,17 @@ const aesAliases: Record<string, string> = {
   'graf_mbox/graf_movebox': 'graf_mbox',
   'graf_rubberbox/graf_rubbox': 'graf_rubbox',
 };
-const vdiGdp = [
-  '', 'v_bar', 'v_arc', 'v_pieslice', 'v_circle', 'v_ellipse',
-  'v_ellarc', 'v_ellpie', 'v_rbox', 'v_rfbox', 'v_justified',
-];
-const vdiEscapes = [
-  '', 'vq_chcells', 'v_exit_cur', 'v_enter_cur', 'v_curup', 'v_curdown',
-  'v_curright', 'v_curleft', 'v_curhome', 'v_eeos', 'v_eeol',
-  'vs_curaddress', 'v_curtext', 'v_rvon', 'v_rvoff', 'vq_curaddress',
-  'vq_tabstatus', 'v_hardcopy', 'v_dspcur', 'v_rmcur',
-];
-const inputVdi: Record<string, string> = {
-  vrq_choice: 'v_choice', vsm_choice: 'v_choice', vrq_locator: 'v_locator',
-  vsm_locator: 'v_locator', vrq_string: 'v_string', vsm_string: 'v_string',
+const vdiSubcodes: Partial<Record<number, readonly number[]>> = {
+  100: [0, 1], 101: [0, 1], 130: [0, 1], 230: [0, 100], 240: [0, 4200], 243: [0, 1],
 };
+// These historical interfaces reuse a selector with a different parameter block.
+const otherVdiInterfaces = new Set(['v_opnprn', 'vsf_xperimeter', 'vst_ex_load_fonts', 'v_pat_rotate']);
 
 function vdiOperation(name: string, opcode: number, subcode: number) {
-  if (opcode === 5) return vdiEscapes[subcode] === name;
-  if (opcode === 11) return vdiGdp[subcode] === name;
-  if (name === 'vqt_ext_name') return opcode === 130 && subcode === 1;
-  if (name === 'vqt_real_extent') return opcode === 240 && subcode === 4200;
-  if (name === 'v_get_outline') return opcode === 243 && subcode === 1;
-  return subcode === 0 && legacyVdi[opcode]?.includes(inputVdi[name] ?? name);
+  if (!nativeVdi.has(opcode) || otherVdiInterfaces.has(name)) return false;
+  if (opcode === 5) return subcode >= 1 && subcode <= 19;
+  if (opcode === 11) return subcode >= 1 && subcode <= 10;
+  return (vdiSubcodes[opcode] ?? [0]).includes(subcode);
 }
 
 export function historicalBinding(page: ManualPage, cpu: CPU): Result {
@@ -262,46 +251,38 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
   }
 
   if (page.subsystem === 'VDI') {
-    const source = cpu === 'x32' ? 'vdi/x32/vdi_client.c' : 'vdi/vdi_main.c';
-    const nativeVdi = (subcode === 0 && [1, 2, 6, 8, 17, 22, 25, 32, 100, 101, 102, 114, 129].includes(opcode))
-      || (opcode === 11 && subcode === 1);
-    if (cpu !== 'x32' || nativeVdi && !inventory.x32Vdi.includes(opcode)) {
-      if (!nativeVdi) return unavailable('doc/cdis.txt',
-        'The built-in native libvdi driver has no verified implementation of this operation.');
-      return {
-        status: 'experimental', scope: scope + ' · native libvdi', source: 'lib/vdi/screen.c',
-        limitation: 'Requires the matching shared library and a supported display or workstation.',
-        detail: 'Use GEMlib with the native libvdi.so entry. Fastcall m68k uses libvdif.so. Pass an ordinary VDI parameter block.',
-      };
-    }
-    const vdiSubcode = name === 'vqt_real_extent' ? 4200 : subcode;
-    if (!vdiOperation(name, opcode, vdiSubcode) ||
-      (!inventory.x32Vdi.includes(opcode) || vdiSubcode !== (opcode === 11 ? 1 : 0))) {
-      return unavailable(source);
-    }
-    const control: Register[] = [['control[0]', String(opcode)], ['control[5]', String(vdiSubcode)]];
-    const callback = [118, 125, 126, 127, 134].includes(opcode)
-      ? t('Installing a callback requires CONF_WITH_USER_CALLBACKS.', 'Callbacks erfordern CONF_WITH_USER_CALLBACKS.') : '';
-    const mode = opcode === 102 ? t('Only vq_extnd(1) is implemented (intin[0] = 1).',
-      'Nur vq_extnd(1) ist implementiert (intin[0] = 1).') : '';
+    const source = 'doc/vdi-cutover.md';
+    if (!vdiOperation(name, opcode, subcode)) return unavailable(source,
+      'The built-in native libvdi driver does not implement this operation. An external workstation driver can supply its own operations.');
+    const constraints = [
+      [118, 125, 126, 127, 134].includes(opcode) && 'Vector exchange requires CONF_WITH_USER_CALLBACKS. Wheel delivery also requires a wheel event producer.',
+      ([28, 111, 122, 123, 124].includes(opcode) || (opcode === 5 && subcode >= 18)) && 'Pointer operations require CONF_WITH_CUIS.',
+      opcode === 5 && subcode === 17 && 'Printing requires XBIOS screen-dump support.',
+      opcode === 239 && 'Reports advance only. No glyph bitmap pointer is returned.',
+      opcode === 243 && 'Reports zero outline points.',
+      [249, 250].includes(opcode) && 'Always reports failure. The font cache is memory-only.',
+    ].filter(Boolean);
     return {
-      status: 'implemented', scope: scope + ' · CONF_WITH_X32_VDI', source, extraSource: 'doc/vdi-x32.txt',
-      limitation: [requires('CONF_WITH_X32_VDI'), callback, mode].filter(Boolean).join(' '),
-      detail: [t('Call the x32 SDK wrapper or vdi(VDIPB *) from libptos-vdi.a. The client translates the parameter block to typed class 0x100 requests. The legacy GEM trap is unavailable to ring-3 callers.',
-        'SDK-Bindung oder vdi(VDIPB *) aus libptos-vdi.a aufrufen. Der Client übersetzt den Parameterblock in typisierte Aufrufe der Klasse 0x100. Der alte GEM-Trap ist in Ring 3 nicht verfügbar.'),
-        callback, mode].filter(Boolean).join(' '),
-      registers: control,
+      status: 'implemented', scope: scope + ' · native libvdi', source, extraSource: 'include/libvdi_driver.h',
+      limitation: ['Requires the matching shared library and a supported workstation.', ...constraints].join(' '),
+      detail: [
+        'Use GEMlib with the native libvdi.so entry. Fastcall m68k uses libvdif.so. Pass the GEM parameter block to vdi(), or use vdi_call() for a GEMDOS status.',
+        ...constraints,
+      ].join(' '),
+      registers: [['control[0]', String(opcode)], ['control[5]', String(subcode)]],
     };
   }
 
   if (page.path.startsWith('linea/')) {
     const source = 'doc/cdis.txt';
     const selector = /\$A00([\dA-F])\b/i.exec(text);
-    if (cpu !== '68k' || !selector || parseInt(selector[1], 16) > 5) return unavailable(source);
+    if (cpu !== '68k' || !selector || ![0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 14, 15].includes(parseInt(selector[1], 16))) return unavailable(source);
     return {
       status: 'experimental', scope: 'm68k · OrthoTOS', source,
       detail: 'OrthoTOS registers a userspace handler for this instruction when the matching libvdi is installed.',
-      limitation: 'Drawing requires a delegated CDIS surface.',
+      limitation: [9, 10, 11].includes(parseInt(selector[1], 16))
+        ? 'Cursor control requires CUIS.'
+        : 'Drawing requires a delegated CDIS surface.',
     };
   }
   if (page.path.includes('/xhdi/')) {

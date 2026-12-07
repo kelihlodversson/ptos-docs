@@ -8,6 +8,7 @@
     ["ptos", "doc/pexec-legacy-modes.txt", "m68k staged Pexec"],
     ["paratos", "README.md", "OrthoTOS installation and boot tests"],
     ["paratos", "host/ptos/README.txt", "ARM and x32 pTOS-hosted ParaTOS"],
+    ["paratos", "vdi/README.md", "ParaTOS VDI marshalling, runtime and surface delegation"],
     ["paratos", "host/posix/README.md", "Linux and macOS ParaTOS"],
     ["paraTosIntegration", "tests/orthotos/boot.sh", "Native PRG and Line-A integration fixture"]
   ]
@@ -45,12 +46,25 @@
 <p>With native libvdi installed, OrthoTOS forwards a guest VDI <code>TRAP #2</code> to the library.
   Supported Line-A instructions can draw to an inherited CDIS surface supplied as <code>PTOS_VDI_SURFACE=&lt;fd&gt;</code>.
   A000 provides local variables, font headers and routines. A001 and A002 access pixels, and A003 through A005 supply clipped lines and fills.
-  Drawing requires a bound surface. Full desktop and accessory integration is still in development.
+  Drawing requires a bound surface. On builds with typed callbacks, OrthoTOS can deliver classic VDI timer
+  callbacks on a process-owned callback stack. Replacing the image retires its old callback registrations.
+  Full desktop and accessory integration is still in development.
   See <a href="/subsystems/vdi/native-display/">Native display and VDI drivers</a>.</p>
 
 <h2 id="paratos-compatibility" class="prm-section-heading ruled">ParaTOS compatibility</h2>
 <p>ParaTOS keeps big-endian guest basepages and DTA and XATTR records. Native filesystem calls use the host ABI.
   On pTOS, the interpreter translates pathname launches to <a href="/reference/pexecve/">Pexecve</a> and provides
   supported <a href="/subsystems/gemdos/signals/#paratos-signals">MiNT signal calls</a> at guest boundaries.
-  Native pTOS-hosted ParaTOS targets command-line binaries. An optional x32 VDI adapter implements a subset of graphics calls.</p>
+  Native pTOS-hosted ParaTOS supports an optional shared libvdi adapter on ARM and x32.</p>
+
+<h3 id="paratos-vdi">ParaTOS VDI</h3>
+<p>Build with <code>PTOS_VDI_LIBRARY</code>, <code>PTOS_SHARED_LIBC</code> and <code>PTOS_KERNEL_DIR</code> for the target.
+  Install <code>LD.SO</code>, <code>LIBC.SO</code>, <code>LIBCMPT.SO</code>, <code>LIBVDI.SO</code> and <code>LIBFT2.SO</code>
+  in <code>GEMSYS/LIB/ARM</code> or <code>GEMSYS/LIB/X32</code>. The launcher creates a
+  <a href="/subsystems/vdi/native-display/">CDIS surface</a>, delegates its descriptor across exec,
+  and passes its number as <code>PTOS_VDI_SURFACE</code>. The launcher controls placement in the scene.
+  Without the library or a delegated surface, VDI workstation creation returns <code>ENOSYS</code>.</p>
+<p>The adapter converts 68k big-endian GEM arrays and MFDB pixel data, including padded raster rows, and
+  supplies virtual workstation, drawing, clipping, inquiry and raster operations. Guest VDI callbacks and
+  font chains are unsupported. The POSIX build has no graphics adapter. ParaTOS AES remains in development.</p>
 </template>

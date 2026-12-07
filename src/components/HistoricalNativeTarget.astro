@@ -5,7 +5,7 @@ import { sourceLink } from '../data/catalog';
 import type { ManualPage } from '../data/manual-articles';
 import { historicalBinding } from '../data/historical-bindings';
 
-interface Props { page: ManualPage; cpu: 'arm' | 'x32' }
+interface Props { page: ManualPage; cpu: '68k' | 'arm' | 'x32' }
 const { page, cpu } = Astro.props;
 const english = page.language === 'en';
 const binding = historicalBinding(page, cpu);
@@ -18,7 +18,14 @@ const sources = [...new Set([binding.source, binding.extraSource].filter(path =>
       : { implemented: 'Implementiert', experimental: 'Experimentell', unsupported: 'Nicht verfügbar', planned: 'Geplant', unverified: 'Ungeprüft' }[binding.status]}</strong>
     {' · '}{binding.scope}<br />{binding.detail}
   </p>
-  {binding.registers && <RegisterMap rows={binding.registers} />}
+  {binding.registers && <RegisterMap rows={binding.registers}
+    firstColumn={page.subsystem === 'VDI' ? 'Control word' : 'Register'} />}
+  {page.subsystem === 'VDI' && (
+    <p><a href="/subsystems/vdi/native-display/">Native display and VDI drivers</a>
+      {binding.limitation?.includes('CONF_WITH_USER_CALLBACKS') && <> ·
+        <a href="/subsystems/vdi/input-functions/native-callbacks/">Native VDI callbacks</a></>}
+    </p>
+  )}
   {binding.x32Selector && <RaxSelector selector={binding.x32Selector} language={page.language} />}
   <p class="revision-note">{english ? 'pTOS source' : 'pTOS-Quellcode'} · {sources.map((path, index) => <>
     {index > 0 && ' · '}<a href={sourceLink(['ptos', path, path]).href}><code>{path}</code></a>

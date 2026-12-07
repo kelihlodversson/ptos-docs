@@ -67,15 +67,15 @@ test('unsupported, planned and unverified scopes remain distinct from absent lan
   await page.goto(cuisOverview);
   const select = selectTarget(page);
   const m68k = page.getByRole('tabpanel', { name: '68k' });
-  await expect(m68k).toContainText('Planned');
+  await expect(m68k).toContainText('CONF_WITH_CUIS');
   await expect(m68k).toContainText('TRAP #2');
-  await expect(m68k.getByRole('rowheader')).toHaveText(['D0', 'D1']);
+  await expect(m68k.getByRole('rowheader')).toHaveText(['D0', 'D1', 'D2', '+0', '+8', '+16', '+24', '+32', '+40']);
+  await expect(m68k).toContainText('0x43554953');
   await select.selectOption('arm');
   const arm = page.getByRole('tabpanel', { name: 'ARM' });
-  await expect(arm).toContainText('CUIS is currently implemented only on x32');
-  await expect(arm).toContainText('SVC #21');
-  await expect(arm.getByRole('rowheader')).toHaveText('R0');
-  await expect(arm.getByRole('link', { name: /pTOS #898/ })).toHaveAttribute('href', /\/pTOS\/issues\/898/);
+  await expect(arm).toContainText('48-byte argument block');
+  await expect(arm).toContainText('SVC #23');
+  await expect(arm.getByRole('rowheader')).toHaveText(['R0', 'R1', '+0', '+8', '+16', '+24', '+32', '+40']);
   await select.selectOption('x32');
   const selector = page.locator('.prm-bit-fields');
   await expect(selector.locator('code')).toHaveText(['0x103', '0x1']);
@@ -157,7 +157,7 @@ test('mobile x32 diagram shows both selector words and their bit boundaries', as
   expect(await diagram.evaluate(el => el.scrollWidth === el.clientWidth)).toBe(true);
 });
 
-for (const path of ['/', '/reference/fclose/', '/reference/pexec/', '/reference/pexecve/', '/reference/fpoll-time64/', '/reference/appl_init/', '/reference/ssystem/', cuisOverview, '/reference/cuis-endpoint-barrier/', '/os-variants/ptos/elf-entry/', '/os-variants/ptos/desktop-and-console/', '/os-variants/ptos/pt-libc/', '/os-variants/ptos/prg-interpreters/', '/subsystems/gemdos/directory-functions/directory-handles/', '/reference/pinfo/', '/subsystems/vdi/native-display/', '/subsystems/gemdos/', '/subsystems/gemdos/legacy-extensions/', '/conventions/protocols/argv-procedure/', '/search/', '/gfa-basic/']) {
+for (const path of ['/', '/reference/fclose/', '/reference/pexec/', '/reference/pexecve/', '/reference/fpoll-time64/', '/reference/appl_init/', '/reference/ssystem/', cuisOverview, '/reference/cuis-endpoint-barrier/', '/os-variants/ptos/elf-entry/', '/os-variants/ptos/desktop-and-console/', '/os-variants/ptos/pt-libc/', '/os-variants/ptos/prg-interpreters/', '/subsystems/gemdos/directory-functions/directory-handles/', '/reference/pinfo/', '/subsystems/vdi/native-display/', '/subsystems/vdi/input-functions/native-callbacks/', '/subsystems/aes/graphics-library/native-redraw/', '/subsystems/gemdos/', '/subsystems/gemdos/legacy-extensions/', '/conventions/protocols/argv-procedure/', '/search/', '/gfa-basic/']) {
   test(`WCAG A/AA smoke audit at ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
@@ -205,8 +205,8 @@ test('historical availability reports pTOS exceptions and build requirements acr
     ['/subsystems/gemdos/file-functions/fpipe/', '68k, ARM, x32', 'Implemented', 'CONF_WITH_FPIPE'],
     ['/subsystems/bios/getbpb/', '68k, ARM', 'Implemented', 'Requires a single address space'],
     ['/subsystems/aes/graphics-library/graf-mouse/', 'x32', 'Experimental', 'CONF_WITH_LIBAES'],
-    ['/subsystems/vdi/control-functions/v-opnvwk/', 'x32', 'Implemented', 'CONF_WITH_X32_VDI'],
-    ['/subsystems/line-a/seedfill/', '68k, ARM, x32', 'Not implemented', ''],
+    ['/subsystems/vdi/control-functions/v-opnvwk/', '68k, ARM, x32', 'Implemented', 'matching shared library'],
+    ['/subsystems/line-a/seedfill/', '68k', 'Experimental', 'CDIS surface'],
     ['/subsystems/xhdi/xhdi-functions/xhreserve/', '68k', 'Not implemented', 'A chained XHDI driver'],
   ] as const;
   for (const [path, targets, status, limitation] of expected) {
@@ -498,8 +498,8 @@ test('all CUIS call groups list distinct references with architecture-specific d
     callLinks.push(...await page.getByRole('main').locator('.manual-index a').evaluateAll(links => links.map(link => link.getAttribute('href')!)));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   }
-  expect(callLinks).toHaveLength(43);
-  expect(new Set(callLinks).size).toBe(43);
+  expect(callLinks).toHaveLength(44);
+  expect(new Set(callLinks).size).toBe(44);
   for (const href of callLinks) {
     const symbol = href.split('/')[2].replaceAll('-', '_');
     const response = await page.request.get(href);
@@ -521,6 +521,13 @@ test('all CUIS call groups list distinct references with architecture-specific d
   await expect(x32.getByRole('table', { name: 'Register assignments' }).getByRole('rowheader')).toHaveText(['RAX', 'RDI', 'RSI', 'RDX', 'R10', 'R8', 'R9']);
   await expect(x32.locator('.prm-bit-fields code')).toHaveText(['0x103', '0x5E']);
   await expect(page.getByRole('link', { name: 'Process completion descriptor' })).toHaveAttribute('href', '/reference/pfdopen/');
+  await page.goto('/reference/cuis-window-surface/');
+  await selectTarget(page).selectOption('68k');
+  const offsets = page.getByRole('table', { name: 'Argument block byte offsets from D2' });
+  await expect(offsets.getByRole('row', { name: '+24 y', exact: true })).toBeVisible();
+  await page.goto('/reference/cuis-pointer-update/');
+  await expect(page.locator('.prm-prototype')).toContainText('const MFORM *form');
+  await expect(page.getByText('CUIS_POINTER_SHOW_RESET (3)', { exact: true })).toBeVisible();
   await page.goto('/reference/cuis-launch-attach/');
   await expect(page).toHaveURL('/reference/pexecve/');
 });
@@ -690,10 +697,10 @@ test('AES and VDI fold their About material into grouped chapter overviews', asy
   await page.setViewportSize({ width: 390, height: 844 });
   const main = page.getByRole('main');
   for (const [slug, introduction, firstGroup, notes, extension, indexes] of [
-    ['aes', 'AES 4.0 expanded the library interfaces', 'Application library', ['AES fundamentals'],
+    ['aes', 'AES 4.0 expanded the library interfaces', 'Application library', ['AES fundamentals', 'Native AES redraw scopes'],
       'AES extensions', ['AES function list', 'AES structures']],
     ['vdi', 'additional fonts and output devices could require a disk-loaded GDOS', 'Control functions',
-      ['VDI fundamentals', 'VDI bindings'], 'TC-VDI functions', ['VDI functions list', 'VDI structures']],
+      ['Native display and VDI drivers', 'Native VDI callbacks', 'VDI fundamentals', 'VDI bindings'], 'TC-VDI functions', ['VDI functions list', 'VDI structures']],
   ] as const) {
     const overview = `/subsystems/${slug}/`;
     await page.goto(overview);
@@ -885,7 +892,7 @@ test('pTOS setup links document the boot files and moved ELF convention', async 
   await expect(main.getByRole('link', { name: 'AT_PTOS_LAUNCH_VECTORS' })).toHaveAttribute('href', '/os-variants/ptos/elf-entry/#launch-vectors');
   await main.getByRole('link', { name: 'PTOS.INF under Font installation' }).click();
   await expect(page).toHaveURL('/os-variants/ptos/fonts/#system-font');
-  await expect(main.getByText('\\GEMSYS\\FONTS', { exact: true })).toBeVisible();
+  await expect(main.getByText('\\GEMSYS\\FONTS', { exact: true }).first()).toBeVisible();
   await expect(main.getByText('\\GEMSYS\\PTOS.INF', { exact: true })).toBeVisible();
   await page.goto('/os-variants/ptos/desktop-and-console/');
   await expect(main.getByRole('rowheader', { name: '\\EMUDESK.PRG' })).toBeVisible();
@@ -909,7 +916,10 @@ test('historical target notes distinguish traps, library bindings, and unavailab
     ['/subsystems/aes/graphics-library/graf-mouse/', 'x32', 'mt_graf_mouse()'],
     ['/subsystems/aes/graphics-library/graf-mouse/', 'arm', 'The kernel AES trap was retired.'],
     ['/subsystems/aes/application-library/appl-tplay/', 'x32', 'has no x32 libaes export'],
-    ['/subsystems/vdi/control-functions/v-opnvwk/', 'x32', 'libptos-vdi.a'],
+    ['/subsystems/vdi/control-functions/v-opnvwk/', 'x32', 'native libvdi.so entry'],
+    ['/subsystems/vdi/control-functions/v-opnbm/', 'arm', 'native libvdi.so entry'],
+    ['/subsystems/vdi/control-functions/vst-ex-load-fonts/', 'arm', 'built-in native libvdi driver does not implement'],
+    ['/subsystems/vdi/input-functions/vex-timv/', '68k', 'CONF_WITH_USER_CALLBACKS'],
     ['/subsystems/vdi/control-functions/v-opnwk/', 'x32', 'native libvdi.so entry'],
   ]) {
     await page.goto(path);
