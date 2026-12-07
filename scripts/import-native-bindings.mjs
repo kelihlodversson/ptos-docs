@@ -132,32 +132,44 @@ for (const line of source('doc/libaes-compatibility.md').split('\n')) {
   const [names, status] = line.split(' | ');
   if (!['available', 'partial'].includes(status)) continue;
   for (const [, name] of names.matchAll(/`(\w+)`/g)) {
-    assert.ok(exports.has(name), name);
-    aesLibrary[name] = status;
+    const symbol = name.replace(/^mt_/, '');
+    assert.ok(exports.has(symbol), name);
+    aesLibrary[symbol] = status;
   }
 }
 assert.deepEqual(Object.keys(aesLibrary).sort(), [...exports].sort());
 
-const legacyVdi = {};
-const vdi = source('vdi/vdi_main.c');
-for (const [, handler, opcode, aliases = ''] of vdi.matchAll(/\{\s*\d+,\s*\d+,\s*vdi_(\w+)\s*\},?;?\s*\/\*\s*(\d+)\s*\*\/(?:\s*\/\* also ([\w_]+) \*\/)?/g)) {
-  if (handler !== 'v_nop') legacyVdi[Number(opcode)] = [handler, ...aliases ? [aliases] : []];
-}
-assert.equal(legacyVdi[100][0], 'v_opnvwk');
-assert.match(source('vdi/vdi_defs.h'), /^#define HAVE_BEZIER 0/m);
-const vdiClient = source('vdi/x32/vdi_client.c');
-const userSwitch = vdiClient.split('switch (control.code) {')[1].split('default:')[0];
-const x32Vdi = [...new Set([...userSwitch.matchAll(/case (\d+):/g)].map(([, op]) => Number(op)))].sort((a, b) => a - b);
-assert.ok(x32Vdi.includes(100) && !x32Vdi.includes(1) && x32Vdi.every(opcode => legacyVdi[opcode]));
-assert.match(source('vdi/vdi_user_draw.c'), /case 102:[^\n]*vq_extnd\(1\)[\s\S]*r->intin\[0\] != 1/);
-assert.match(source('bios/arch/arm/vectorsasm.S'), /C_SYM\(gemtrap\):\s*cmp\s+r0, #0x73/);
+const screen = source('lib/vdi/screen.c');
+const input = source('lib/vdi/input.c');
+const vdiDispatch = source('lib/vdi/dispatch.c');
+const cases = text => [...text.matchAll(/\bcase (\d+):/g)].map(([, opcode]) => Number(opcode));
+assert.match(vdiDispatch, /control\[0\] == 1 \|\| control\[0\] == 100/);
+assert.match(vdiDispatch, /control\[0\] == 2 \|\| control\[0\] == 101/);
+assert.match(screen, /c\[5\] >= 2 && c\[5\] <= 7/);
+assert.match(screen, /p && pb->control\[5\] == 1/);
+assert.match(input, /operation >= 4 && operation <= 10/);
+const screenDispatch = screen.split('int vdi_screen_call(void *state, VDIPB *pb)')[1];
+assert.ok(screenDispatch);
+const callbacks = /pb->control\[0\] >= (125) && pb->control\[0\] <= (127)/.exec(screenDispatch);
+assert.ok(callbacks);
+const screenOpcodes = [...screenDispatch.matchAll(/pb->control\[0\] == (\d+)/g)].map(([, opcode]) => Number(opcode));
+const fontDispatch = source('lib/vdi/font.c').split('static int font_attributes(')[1];
+assert.ok(fontDispatch);
+const nativeVdi = [...new Set([
+  1, 2, 100, 101, ...cases(screen.split('static int draw(')[1].split('static int query_pointer(')[0]),
+  ...screenOpcodes, 125, 126, 127,
+  ...cases(fontDispatch), ...cases(source('lib/vdi/font_info.c')),
+])].sort((a, b) => a - b);
+assert.ok(nativeVdi.includes(119) && nativeVdi.includes(134) && nativeVdi.includes(255));
+assert.match(source('lib/vdi/exports.map'), /vdi; vdi_dispatch; vdi_call;/);
+assert.doesNotMatch(source('bios/arch/x86_64/trap.c'), /VDI_SERVICE_CLASS/);
 
 const inventory = {
   revision: ptos.revision, gemdos, bios, xbios, xbiosConfig, higherHalfXbios, x32Xbios,
-  xhdi, xhdiDriverOnly, aesLibrary, legacyVdi, x32Vdi,
+  xhdi, xhdiDriverOnly, aesLibrary, nativeVdi,
 };
 const output = JSON.stringify(inventory, null, 2) + '\n';
 const path = new URL('../src/data/native-inventory.json', import.meta.url);
 if (options.includes('--check')) assert.equal(readFileSync(path, 'utf8'), output, 'Regenerate the native inventory');
 else writeFileSync(path, output);
-console.log(`Verified native dispatch for ${Object.keys(gemdos).length} GEMDOS selectors, ${Object.keys(bios).length} BIOS vectors, ${Object.keys(xbios).length} XBIOS vectors, ${exports.size} libaes exports and ${x32Vdi.length} x32 VDI client opcodes`);
+console.log(`Verified native dispatch for ${Object.keys(gemdos).length} GEMDOS selectors, ${Object.keys(bios).length} BIOS vectors, ${Object.keys(xbios).length} XBIOS vectors, ${exports.size} libaes exports and ${nativeVdi.length} native libvdi opcodes`);

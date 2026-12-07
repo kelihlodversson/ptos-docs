@@ -17,7 +17,7 @@ const definitions = ['Pixel format', 'Width in pixels', 'Height in pixels', 'Row
   <p>Core Display Interface Services (CDIS) provides file descriptors for shared packed-pixel surfaces on
     supported pTOS 68k, ARM and x32 builds with <code>CONF_WITH_CDIS_SURFACES</code>.
     Native <code>libvdi.so</code> uses these surfaces for drawing in userspace.
-    On the x32 desktop, <a href="/reference/cuis-window-surface/">CUIS_WINDOW_SURFACE</a> binds them to windows or the registered background.</p>
+    On CUIS builds, <a href="/reference/cuis-window-surface/">CUIS_WINDOW_SURFACE</a> binds them to windows, the menu bar or a registered background.</p>
 
   <h2 class="prm-section-heading ruled">Surface operations</h2>
   <pre class="prm-prototype"><code>int32_t cdis_call(uint32_t op, const void *address, uint32_t size, uint32_t fd);</code></pre>
@@ -34,6 +34,8 @@ const definitions = ['Pixel format', 'Width in pixels', 'Height in pixels', 'Row
     </table>
   </TableScroll>
   <p><code>CDIS_XRGB8888_LE</code> (1) stores B, G, R and an ignored byte in increasing address order on every target.
+    <code>CDIS_MASKED_RGB8888_LE</code> (2) uses the fourth byte for coverage, where zero is transparent.
+    <code>CDIS_INVERT_MASK_LE</code> (3) uses a nonzero fourth byte to invert the composed pixel underneath a temporary overlay.
     Rows are top to bottom and stride is a multiple of four. Layout and allocation size are immutable.
     Use <a href="/reference/mmap/">Mmap</a> with <code>MAP_SHARED</code> and read or read/write access.
     Duplicates, inherited descriptors and live mappings retain the backing. Compare content revisions for inequality
@@ -60,8 +62,20 @@ const definitions = ['Pixel format', 'Width in pixels', 'Height in pixels', 'Row
 
   <h2 id="vdi-drivers" class="prm-section-heading ruled">Native VDI workstations</h2>
   <p>Use the GEM parameter arrays and <code>vdi()</code> with <code>libvdi.so</code>. Match a fastcall m68k application with
-    <code>libvdif.so</code>. Each open owns its workstation state. A failed open returns handle zero, and an unsupported operation returns empty output arrays.
-    The built-in screen is device 1. Its operation subset includes solid polylines, solid fills, bitmap text, pen selection, clipping and writing modes.</p>
+    <code>libvdif.so</code>. Native programs use the ordinary ELF interpreter and load the matching FreeType library (<code>LIBFT2.SO</code>
+    or <code>LIBFT2F.SO</code>). A failed open returns handle zero. The checked <code>vdi_call(VDIPB *)</code> entry
+    returns a GEMDOS status as well as clearing the output counts on unsupported dispatches.</p>
+  <p>Device 1 is the built-in screen driver. It provides independent physical, virtual and packed bitmap
+    workstations, GEM drawing and MFDB raster operations, font and input functions, and readback
+    from the active authorized target. Pass MFDB pointers starting at control word 7 without assuming
+    natural pointer alignment. Use <code>vdi_gdos()</code> to query the built-in GDOS, which reports <code>_FSM</code> (<code>0x5F46534D</code>).
+    See <a href="/os-variants/ptos/fonts/">font installation</a> and
+    <a href="/subsystems/vdi/input-functions/native-callbacks/">native VDI callbacks</a> for target requirements.</p>
+  <p>For CDIS drawing, use <code>vdi_open_surface()</code> to retain a mapping on a workstation or
+    <code>vdi_draw_surface()</code> for a single call. A render context allows one workstation to follow nested
+    selections with their own origin and clip. On x32
+    <a href="/subsystems/aes/graphics-library/native-redraw/">native libaes redraw scopes</a> select these
+    targets automatically for AES windows. Class <code>0x100</code> is retired.</p>
   <p>Register a resident driver with <code>vdi_install_driver()</code> or put an assignment such as <code>22 plot.so</code> in
     <code>GEMSYS/LIB/&lt;arch&gt;/VDI/ASSIGN.SYS</code> on the boot drive. Fastcall m68k uses <code>VDIF</code>.
     The driver is a native ELF shared object with a SysV symbol hash and the <code>ptos_vdi_driver</code> manifest in
@@ -70,6 +84,8 @@ const definitions = ['Pixel format', 'Width in pixels', 'Height in pixels', 'Row
     ['ptos', 'include/cdis.h', 'CDIS selectors and records'],
     ['ptos', 'include/cdisbind.h', 'Transport on all three native ABIs'],
     ['ptos', 'doc/cdis.txt', 'Surface, compositor and workstation contracts'],
+    ['ptos', 'doc/vdi-cutover.md', 'Current userspace VDI coverage'],
+    ['ptos', 'include/libvdi_surface.h', 'Mapped targets and redraw contexts'],
     ['ptos', 'include/libvdi_driver.h', 'Native workstation driver manifest'],
     ['ptos', 'tests/cdis/cdis.c', 'Shared surface and VDI ABI probes'],
   ]} />

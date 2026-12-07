@@ -1,0 +1,47 @@
+---
+import Layout from '../../../../components/Layout.astro';
+import SourceList from '../../../../components/SourceList.astro';
+import { manualBreadcrumbs } from '../../../../data/manual-structure';
+---
+<Layout title="Native AES redraw scopes" description="Surface-backed redraw, window readback and XOR overlays in pTOS libaes."
+  running="AES" breadcrumbs={manualBreadcrumbs('aes', 'graphics-library')}>
+  <header class="directory-head"><h1>Native AES redraw scopes</h1></header>
+  <p>pTOS x32 libaes on the CDIS desktop uses retained window backings rendered through libvdi.
+    These userspace extensions in <code>&lt;libaes.h&gt;</code> use the application’s <code>AESGLOBAL</code>.
+    They are available with native <code>CONF_WITH_LIBAES</code> and display surfaces.</p>
+
+  <h2 id="surface-workstation" class="prm-section-heading ruled">Surface workstation</h2>
+  <pre class="prm-prototype"><code>short mt_graf_surface_handle(AESGLOBAL *global);</code></pre>
+  <p>Get the surface-backed physical workstation for the application’s active AES context before opening windows.
+    Zero indicates failure. Ordinary <a href="/subsystems/aes/graphics-library/graf-handle/"><code>graf_handle()</code></a>
+    selects it on the CDIS desktop. Open virtual workstations from this handle and draw within the
+    <code>wind_update(BEG_UPDATE)</code> and <code>wind_update(END_UPDATE)</code> pair.
+    <code>WF_FIRSTXYWH</code> and <code>WF_NEXTXYWH</code> select the backing and clip for each visible rectangle.</p>
+
+  <h2 id="window-work-area" class="prm-section-heading ruled">Window work area</h2>
+  <pre class="prm-prototype"><code>{`short mt_wind_draw_begin(short id, AES_WINDOW_SCOPE *scope, AESGLOBAL *global);
+short mt_wind_draw_end(AES_WINDOW_SCOPE *scope, AESGLOBAL *global);`}</code></pre>
+  <p>Use a zero-initialized <code>AES_WINDOW_SCOPE</code> to draw and read back pixels in your own open window’s
+    work area, including occluded pixels in its backing. Begin and end on the same thread, in nesting order.
+    A successful begin holds a display update and end restores the previous target. Closing or changing
+    window geometry revokes the old selection. The functions return 1 on success and 0 on failure.</p>
+
+  <h2 id="xor-overlay" class="prm-section-heading ruled">Temporary XOR overlay</h2>
+  <pre class="prm-prototype"><code>{`short mt_graf_xor_begin(const GRECT *bounds, AES_XOR_SCOPE *scope,
+                        AESGLOBAL *global);
+short mt_graf_xor_end(AES_XOR_SCOPE *scope, AESGLOBAL *global);`}</code></pre>
+  <p>Begin with a screen rectangle of positive width and height and an <code>AES_XOR_SCOPE</code>.
+    VDI XOR draws into a bounded inversion mask above the retained scene. Keep the scope through the
+    draw, wait and erase sequence. End it on the same thread before selecting another destination.
+    The functions return 1 on success and 0 on failure.</p>
+
+  <p>For direct surface and workstation APIs, see <a href="/subsystems/vdi/native-display/">Native display and VDI drivers</a>.</p>
+  <SourceList sources={[
+    ['ptos', 'include/libaes.h', 'Native prototypes and scope types'],
+    ['ptos', 'doc/libaes-compatibility.md', 'Native GEM coverage'],
+    ['ptos', 'lib/aes/graphics.c', 'Workstation and context setup'],
+    ['ptos', 'lib/aes/gemwindows.c', 'Window work-area scopes'],
+    ['ptos', 'lib/aes/draw.c', 'Inversion overlay scopes'],
+    ['ptos', 'tests/cdis/aes_redraw.c', 'Nested redraw and window backing regression'],
+  ]} />
+</Layout>

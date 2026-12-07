@@ -1,13 +1,13 @@
 ---
 import TableScroll from './TableScroll.astro';
 import type { Register } from '../data/reference-content';
-interface Props { rows: Register[]; caption?: string }
-const { rows, caption = 'Register assignments' } = Astro.props;
+interface Props { rows: Register[]; caption?: string; firstColumn?: string }
+const { rows, caption = 'Register assignments', firstColumn = 'Register' } = Astro.props;
 ---
-<TableScroll label="Register assignments">
+<TableScroll label={caption}>
   <table class="prm-rule-table prm-key-table">
     <caption>{caption}</caption>
-    <thead><tr><th scope="col">Register</th><th scope="col">Assignment</th></tr></thead>
+    <thead><tr><th scope="col">{firstColumn}</th><th scope="col">Assignment</th></tr></thead>
     <tbody>{rows.map(([reg, assignment]) => <tr><th scope="row"><code>{reg}</code></th><td>{assignment}</td></tr>)}</tbody>
   </table>
 </TableScroll>

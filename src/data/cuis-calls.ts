@@ -32,7 +32,7 @@ export const retiredCuisSelectors = {
 } as const;
 export const cuisCallPath = (name: CuisCall['name']) => `/reference/${name.toLowerCase().replaceAll('_', '-')}/`;
 export const cuisArguments = ['RDI', 'RSI', 'RDX', 'R10', 'R8', 'R9'];
-export const cuisTransport = 'lib/aes/arch/x32/transport.c';
+export const cuisTransport = 'include/cuisbind.h';
 
 export function cuisPrototype(call: CuisCall) {
   const parameters = call.parameters.map(([name, type]) => `${type}${type.endsWith('*') ? '' : ' '}${name}`);
@@ -147,7 +147,7 @@ export const cuisGroups: CuisGroup[] = [
           ['height', 'LONG', 'Positive height.'],
           ['frame', 'CUIS_WINDOW_FRAME *', 'Optional four-byte-aligned frame record.'],
         ],
-        detail: 'A 20-byte frame supplies two outsets, four content insets, two corner dimensions, flags and a zero identifier. All fields are WORDs. CUIS_WINDOW_ACTIVATE requests managed activation. The kernel writes the public identifier at byte offset 18 before publishing the allocation.',
+        detail: 'A 20-byte frame supplies two outsets, four content insets, two corner dimensions, flags and a zero identifier. All fields are WORDs. CUIS_WINDOW_ACTIVATE requests managed activation. CUIS_WINDOW_OVERLAY creates a temporary layer above normal windows and excludes it from focus and input routing. The kernel writes the public identifier at byte offset 18 before publishing the allocation.',
         result: 'A nonnegative window handle or a negative GEMDOS error.',
       },
       {
@@ -288,6 +288,20 @@ export const cuisGroups: CuisGroup[] = [
         result: 'E_OK on success or a negative GEMDOS error.',
       },
       {
+        name: 'CUIS_POINTER_UPDATE', opcode: 99, handler: 'cuis_pointer_update', title: 'Update the routed pointer form or visibility',
+        parameters: [defaultSession, ['operation', 'ULONG', 'One of the four pointer operations.'],
+          ['form', 'const MFORM *', 'Readable cursor descriptor for CUIS_POINTER_FORM. Pass NULL for all other operations.']],
+        detail: 'The active pointer follows input routing. The hide count is per endpoint and can nest up to 32767.',
+        modes: [
+          ['CUIS_POINTER_FORM (0)', 'Copy the cursor form into the endpoint and preserve its hide depth.'],
+          ['CUIS_POINTER_HIDE (1)', 'Increase the hide depth.'],
+          ['CUIS_POINTER_SHOW (2)', 'Decrease a positive hide depth by one.'],
+          ['CUIS_POINTER_SHOW_RESET (3)', 'Reset the hide depth to zero.'],
+        ],
+        result: 'E_OK, ERANGE for hide-depth overflow, or another negative GEMDOS error.',
+        related: ['CUIS_POINTER_STYLE'],
+      },
+      {
         name: 'CUIS_KEYMAP_LOOKUP', opcode: 71, handler: 'keyboard_map_lookup', title: 'Read a byte from an active keyboard map',
         parameters: [['scancode', 'ULONG', 'Scan code from 0 to 127.'], ['table', 'ULONG', '0 for normal, 1 for shifted, 2 for caps lock.']],
         detail: 'Returns the lookup byte directly. This allows separate-address-space callers to look up a key without obtaining a kernel pointer.',
@@ -378,12 +392,14 @@ export const cuisGroups: CuisGroup[] = [
         name: 'CUIS_WINDOW_SURFACE',
         opcode: 98,
         handler: 'cuis_window_service',
-        title: 'Bind a CDIS surface to a window or background',
+        title: 'Bind a CDIS surface to a window, background or menu bar',
         parameters: [
-          ['window', 'ULONG', 'Owned native window handle or CUIS_REGION_BACKGROUND.'],
-          ['fd', 'ULONG', 'CDIS surface fd or CUIS_SURFACE_DETACH (0xFFFFFFFF).'],
+          ['window', 'ULONG', 'Owned native window handle, CUIS_REGION_BACKGROUND (0x80000000), or CUIS_REGION_MENU_BAR (0x80000001).'],
+          ['fd', 'ULONG', 'CDIS surface fd. CUIS_SURFACE_DETACH (0xFFFFFFFF) detaches a window or background surface.'],
+          ['x', 'ULONG', 'Horizontal backing offset within the window, in pixels.'],
+          ['y', 'ULONG', 'Vertical backing offset within the window, in pixels.'],
         ],
-        detail: 'Requires CONF_WITH_CDIS_SURFACES. Binding retains the file description, and replacement acquires the new surface before releasing the old one.',
+        detail: 'Requires CONF_WITH_CDIS_SURFACES. The offsets must be zero for overlay windows, the menu bar, the background and detach. Menu-bar binding requires an active menu paint transaction on the calling thread. Binding retains the file description, and replacement acquires the new surface before releasing the old one.',
         result: 'E_OK or a negative GEMDOS error.',
       },
     ],
