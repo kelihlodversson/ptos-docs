@@ -228,26 +228,22 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
 
   if (page.subsystem === 'AES') {
     const symbol = name === '_appl_yield' ? 'appl_yield' : aesAliases[name] ?? name;
-    if (cpu === 'x32') {
-      const publicSymbol = symbol === 'graf_rubbox' ? 'graf_rubberbox' : symbol;
-      const entry = aesLibrary[publicSymbol];
-      const source = 'doc/libaes-compatibility.md';
-      if (!entry) return unavailable(source, t(
-        'This function has no x32 libaes export. The legacy GEM trap is unavailable to ring-3 callers.',
-        'Diese Funktion wird von x32-libaes nicht exportiert. Der historische GEM-Trap steht Ring-3-Programmen nicht zur Verfügung.'));
-      return {
-        status: 'experimental', scope: scope + ' · CONF_WITH_LIBAES', source,
-        extraSource: 'include/libaes.h',
-        limitation: [requires('CONF_WITH_LIBAES'), entry === 'partial' && t('Only some historical modes are implemented.',
-          'Nur ein Teil der historischen Modi ist implementiert.')].filter(Boolean).join(' '),
-        detail: t(`Use GEMlib ${publicSymbol}() or call libaes mt_${publicSymbol}() with caller-owned AESGLOBAL. Link GEMlib before libaes.`,
-          `GEMlib ${publicSymbol}() oder libaes mt_${publicSymbol}() mit eigenem AESGLOBAL aufrufen. GEMlib vor libaes linken.`)
-          + (entry === 'partial' ? ' ' + t('Only a subset of the historical modes is implemented. See the compatibility matrix.',
-            'Nur ein Teil der historischen Modi ist implementiert. Siehe Kompatibilitätsmatrix.') : ''),
-      };
-    }
-    return unavailable('doc/native-targets.txt',
-      'Native AES on pTOS uses x32 libaes. The kernel AES trap was retired.');
+    const publicSymbol = symbol === 'graf_rubbox' ? 'graf_rubberbox' : symbol;
+    const entry = aesLibrary[publicSymbol];
+    const source = 'doc/libaes-compatibility.md';
+    if (!entry) return unavailable(source, t(
+      'This function has no native libaes export.',
+      'Diese Funktion wird von libaes nicht exportiert.'));
+    return {
+      status: 'experimental', scope: scope + ' · CONF_WITH_LIBAES', source,
+      extraSource: 'include/libaes.h',
+      limitation: [requires('CONF_WITH_LIBAES'), entry === 'partial' && t('Only some historical modes are implemented.',
+        'Nur ein Teil der historischen Modi ist implementiert.')].filter(Boolean).join(' '),
+      detail: t(`Use GEMlib ${publicSymbol}() or call libaes mt_${publicSymbol}() with caller-owned AESGLOBAL. Link GEMlib before libaes.`,
+        `GEMlib ${publicSymbol}() oder libaes mt_${publicSymbol}() mit eigenem AESGLOBAL aufrufen. GEMlib vor libaes linken.`)
+        + (entry === 'partial' ? ' ' + t('Only a subset of the historical modes is implemented. See the compatibility matrix.',
+          'Nur ein Teil der historischen Modi ist implementiert. Siehe Kompatibilitätsmatrix.') : ''),
+    };
   }
 
   if (page.subsystem === 'VDI') {

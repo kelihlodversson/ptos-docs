@@ -24,6 +24,17 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "ptos-allocation",
+    "title": "pTOS private heaps",
+    "sources": [
+      [
+        "ptos",
+        "doc/mint-calls.txt",
+        "Private heap allocation flags"
+      ]
+    ]
   }
 }
 -->
@@ -187,4 +198,12 @@ trap      #1            ; <a href="/subsystems/gemdos/">GEMDOS</a>
 addq.l    #8,sp         ; Correct stack
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="note">
+<p>In a process with a private address space, pTOS accepts the RAM preference and <code>0x2000</code>
+  for zero-filled memory. The default, private (<code>0x10</code>) and legacy global (<code>0x20</code>)
+  selectors all allocate memory private to the process. Bit 3 is ignored. Other protection selectors and
+  keep-on-exit (<code>0x4000</code>) return <code>EINVFN</code>. The shared-address-space path uses only
+  the RAM preference.</p>
 </template>

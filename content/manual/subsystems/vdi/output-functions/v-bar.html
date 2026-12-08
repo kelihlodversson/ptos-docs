@@ -7,7 +7,23 @@
   "description": "Draw a filled rectangle.",
   "prototype": "void v_bar ( int16_t handle, int16_t *pxyarray );",
   "operation": "Draw a filled rectangle.",
-  "function": true
+  "function": true,
+  "notes": {
+    "id": "ptos-bar",
+    "title": "Bar fill on pTOS",
+    "sources": [
+      [
+        "ptos",
+        "doc/vdi-cutover.md",
+        "Native VDI driver"
+      ],
+      [
+        "ptos",
+        "tests/libvdi/workstation.c",
+        "Inclusive and XOR bar regression"
+      ]
+    ]
+  }
 }
 -->
 
@@ -98,4 +114,9 @@ may vary. To check for a particular GDP refer to the table returned by
 <a href="/subsystems/vdi/attribute-functions/superior-attributes/vsf-color/">vsf_color</a> &nbsp; <a href="/subsystems/vdi/attribute-functions/superior-attributes/vsf-udpat/">vsf_udpat</a> &nbsp; <a href="/subsystems/vdi/attribute-functions/superior-attributes/vsf-perimeter/">vsf_perimeter</a>
 <br>&nbsp;
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="note">
+<p>Native libvdi fills through the bottom scanline of the specified rectangle. A hollow fill leaves
+  the interior untouched in non-replace writing modes. The perimeter setting also applies to XOR drawing.</p>
 </template>

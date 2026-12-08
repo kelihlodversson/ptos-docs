@@ -47,11 +47,11 @@ const availability = page.function ? page.facts.findIndex(({ label }) => /^Avail
     {page.body && <div class="historical-body" set:html={formatHistoricalTables(page.body, page.language)} />}
     {page.function && <TargetPanels>
       <div slot="68k">
-        {(page.subsystem === 'VDI' || page.path.startsWith('linea/')) && <HistoricalNativeTarget {page} cpu="68k" />}
-        {(page.bindings?.assembly || binding) && page.subsystem === 'VDI' &&
-          <h3 class="prm-section-heading">Classic VDI binding</h3>}
+        {(['AES', 'VDI'].includes(page.subsystem) || page.path.startsWith('linea/')) && <HistoricalNativeTarget {page} cpu="68k" />}
+        {(page.bindings?.assembly || binding) && ['AES', 'VDI'].includes(page.subsystem) &&
+          <h3 class="prm-section-heading">Classic {page.subsystem} binding</h3>}
         {page.bindings?.assembly ? <div set:html={formatHistoricalTables(page.bindings.assembly)} />
-          : !binding && page.subsystem !== 'VDI' && !page.path.startsWith('linea/') &&
+          : !binding && !['AES', 'VDI'].includes(page.subsystem) && !page.path.startsWith('linea/') &&
             <p>A 68k binding is undocumented for this entry.</p>}
         {binding && <a href={binding}>Binding details</a>}
       </div>

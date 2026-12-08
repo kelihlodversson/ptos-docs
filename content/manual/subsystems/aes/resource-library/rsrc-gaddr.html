@@ -10,6 +10,17 @@
   "function": true,
   "bindings": {
     "href": "/subsystems/aes/resource-library/rsrc-gaddr/bindings-for-rsrc-gaddr/"
+  },
+  "notes": {
+    "id": "ptos-classic-output",
+    "title": "Classic address output on pTOS",
+    "sources": [
+      [
+        "ptos",
+        "lib/aes/aespb.c",
+        "Classic AES parameter validation"
+      ]
+    ]
   }
 }
 -->
@@ -197,4 +208,10 @@ All AES versions.
 }
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="note">
+<p>The classic AESPB binding accepts <code>control[4] = 0</code> as well as <code>1</code>.
+  Supply writable storage for <code>addrout[0]</code> in both cases. The native C binding takes an explicit
+  output pointer.</p>
 </template>

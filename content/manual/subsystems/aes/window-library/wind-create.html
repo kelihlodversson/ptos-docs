@@ -10,6 +10,22 @@
   "function": true,
   "bindings": {
     "href": "/subsystems/aes/window-library/wind-create/bindings-for-wind-create/"
+  },
+  "notes": {
+    "id": "ptos-gadgets",
+    "title": "Window gadget bits on pTOS",
+    "sources": [
+      [
+        "ptos",
+        "lib/aes/gemwindows.c",
+        "Window kinds and frame geometry"
+      ],
+      [
+        "ptos",
+        "tests/cuis/window_api.c",
+        "Native window API regression"
+      ]
+    ]
   }
 }
 -->
@@ -220,4 +236,10 @@ All AES versions.
 }
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="note">
+<p>pTOS accepts unsupported gadget bits in the requested window kind.
+  <a href="/subsystems/aes/window-library/wind-get/">wind_get()</a> with <code>WF_KIND</code>
+  reports all requested bits. The frame geometry and drawing use the supported gadgets.</p>
 </template>

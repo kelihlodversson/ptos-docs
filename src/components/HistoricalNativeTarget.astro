@@ -20,6 +20,7 @@ const sources = [...new Set([binding.source, binding.extraSource].filter(path =>
   </p>
   {binding.registers && <RegisterMap rows={binding.registers}
     firstColumn={page.subsystem === 'VDI' ? 'Control word' : 'Register'} />}
+  {page.subsystem === 'AES' && <p><a href="/subsystems/aes/aes-fundamentals/#ptos-bindings">Native and classic AES bindings</a></p>}
   {page.subsystem === 'VDI' && (
     <p><a href="/subsystems/vdi/native-display/">Native display and VDI drivers</a>
       {binding.limitation?.includes('CONF_WITH_USER_CALLBACKS') && <> ·

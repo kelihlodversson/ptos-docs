@@ -43,7 +43,7 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
         The role affects startup and AES classification and grants no additional permissions.</p>
       <p>Link the startup object first so its preinitializer runs before the application’s. Use pt/libc’s
         <code>elfcrt0.o</code> for static and shared pt/libc vector startup. The same object handles program and accessory entry.</p>
-      <p>On x32, <a href="/reference/shel-writeve/">shel_writeve</a> or
+      <p>In native AES, <a href="/reference/shel-writeve/">shel_writeve</a> or
         <a href="/subsystems/aes/shell-library/shel-write/#ptos-launch">shel_write</a> can choose the role. <code>SWM_LAUNCH</code> infers it
         from the suffix. <code>SWM_LAUNCHACC</code> can start the same ELF file named <code>.PRG</code> as an accessory.
         <a href="/reference/pexecve/">Pexecve</a> always selects program startup.</p>
@@ -54,7 +54,8 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
         four-byte boundaries. This note records the SDK entry convention. The kernel supplies the startup role separately.</p>
       <h3 id="basepage-entry" class="prm-section-heading">Classic basepage entry</h3>
       <p>Use pt/libc’s <code>crt0.o</code> for 68k PRGs. OrthoTOS starts the guest with the basepage address at <code>4(SP)</code>
-        and <code>A0 = 0</code>. ParaTOS constructs the corresponding guest stack in emulated memory.
+        for both roles. <code>A0</code> is zero for a program and holds the basepage address for an accessory.
+        ParaTOS constructs the classic guest stack in emulated memory.
         Native x32 legacy basepage startup reads the basepage from <code>RDI</code> and the startup role from <code>RSI</code>.
         See <a href="/os-variants/ptos/prg-interpreters/">OrthoTOS and ParaTOS</a>.</p>
     </section>
@@ -65,7 +66,9 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
       Late-loaded libraries use explicit initialization and teardown. New ELF lifecycle hooks are refused.</p>
     <p><code>dlsym</code> searches the retained root library and then its dependencies. Keep the handle open while using the result.
       <code>dlopen(NULL, RTLD_NOW)</code> opens the startup scope. <code>dlclose</code> releases a reference. On m68k, the loader API
-      uses the stack ABI for both stack and fastcall clients, while a returned symbol uses the library’s ABI.</p>
+      uses the stack ABI for both stack and fastcall clients, while a returned symbol uses the library’s ABI.
+      On the 68030, <code>LD.SO</code> reads each shared-library code page before execution to avoid a Hatari
+      fault-replay problem with a cross-page <code>BSR</code>. The reads preserve clean file-backed sharing.</p>
     <p>See <a href="/reference/pexecve/">Pexecve</a> and <a href="/reference/pexec/">Pexec</a>.</p>
     <SourceList sources={[
       ['ptos', 'doc/elf-shared.txt', 'Interpreter entry ABI by architecture'],

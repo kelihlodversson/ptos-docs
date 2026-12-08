@@ -33,6 +33,10 @@
     {
       "label": "ELF program and accessory startup",
       "href": "/os-variants/ptos/elf-entry/#startup-role"
+    },
+    {
+      "label": "Native and classic AES bindings",
+      "href": "/subsystems/aes/aes-fundamentals/#ptos-bindings"
     }
   ],
   "translation": "verified",
@@ -44,26 +48,26 @@
   ],
   "targets": {
     "68k": {
-      "status": "unsupported",
-      "scope": "Native pTOS 68k",
-      "detail": "pTOS retired the classic kernel AES trap. Native AES on pTOS currently runs through x32 libaes. See pTOS #898 for the remaining desktop ports."
+      "status": "experimental",
+      "scope": "Native m68k GEMlib · CONF_WITH_LIBAES",
+      "detail": "GEMlib appl_init() invokes mt_appl_init(AESGLOBAL *) in userspace libaes. The library registers a CUIS client and classifies it from the saved startup role as APP_APPLICATION or APP_ACCESSORY. The returned GEM application ID is distinct from the PROCESS identity, MiNT PID and CUIS session handle. Classic PRGs and accessories in OrthoTOS use TRAP #2 selector 200 with an AESPB in D1."
     },
     "arm": {
-      "status": "unsupported",
-      "scope": "Native pTOS arm",
-      "detail": "pTOS retired the classic kernel AES trap. Native AES on pTOS currently runs through x32 libaes. See pTOS #898 for the remaining desktop ports."
+      "status": "experimental",
+      "scope": "Native ARM GEMlib · CONF_WITH_LIBAES",
+      "detail": "GEMlib appl_init() invokes mt_appl_init(AESGLOBAL *) in userspace libaes. The library registers a CUIS client and classifies it from the saved startup role as APP_APPLICATION or APP_ACCESSORY. The returned GEM application ID is distinct from the PROCESS identity, MiNT PID and CUIS session handle."
     },
     "x32": {
       "status": "experimental",
-      "scope": "Native x32 GEMlib and CONF_WITH_LIBAES",
-      "detail": "GEMlib appl_init() calls the userspace libaes mt_appl_init(AESGLOBAL *). libaes manages caller-owned initialization state and invokes kernel services through the CUIS syscall ABI. It classifies the client as APP_APPLICATION or APP_ACCESSORY from the runtime startup role. The returned application ID identifies the GUI client. It is distinct from the PROCESS identity, MiNT PID and CUIS session handle. Ring-3 generic GEM class 2 is unsupported."
+      "scope": "Native x32 GEMlib · CONF_WITH_LIBAES",
+      "detail": "GEMlib appl_init() invokes mt_appl_init(AESGLOBAL *) in userspace libaes. The library registers a CUIS client and classifies it from the saved startup role as APP_APPLICATION or APP_ACCESSORY. The returned GEM application ID is distinct from the PROCESS identity, MiNT PID and CUIS session handle."
     }
   },
   "sources": [
     [
       "ptos",
       "aes/Kconfig",
-      "CUIS and experimental x32 libaes configuration"
+      "Native libaes configuration"
     ],
     [
       "ptos",
@@ -109,9 +113,19 @@
       "ptos",
       "doc/native-targets.txt",
       "Native desktop and shell availability"
+    ],
+    [
+      "paraTosIntegration",
+      "host/orthotos/graphics.c",
+      "OrthoTOS classic AES dispatch"
+    ],
+    [
+      "paratos",
+      "host/ptos/README.txt",
+      "ParaTOS embedded classic AES runtime"
     ]
   ],
-  "paraTos": "ParaTOS appl_init coverage is unverified in this edition.",
+  "paraTos": "Classic clients can register with appl_init in OrthoTOS on m68k or in the embedded ParaTOS AES image on ARM and x32.",
   "section": "application-library"
 }
 -->
@@ -198,7 +212,7 @@ int16_t appl_init (void)
 </template>
 
 <template data-part="availability-note">
-<p>Native AES applications use libaes on x32. ARM and classic 68k builds can use <a href="/subsystems/cuis/">CUIS</a> for input and composition and boot to the console. Native libaes ports for those targets are <strong>planned</strong> follow-ups.</p>
+<p>pTOS implements this call on x32, ARM and classic m68k builds with <code>CONF_WITH_LIBAES</code>. See <a href="/subsystems/aes/aes-fundamentals/#ptos-bindings">native and classic AES bindings</a> for the requirements for ELF clients and PRG interpreters.</p>
 </template>
 
 <template data-part="x32-note">
