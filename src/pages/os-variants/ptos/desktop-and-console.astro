@@ -9,6 +9,9 @@ import { elfEntryPath } from '../../../data/manual-structure';
   ['ptos', 'include/shells.h', 'Shell search contract'],
   ['ptos', 'util/shells.c', 'Executable names and drive search'],
   ['ptos', 'configs/pc-x86_64-desktop_defconfig', 'PC desktop build configuration'],
+  ['ptos', 'configs/virt-arm-desktop_defconfig', 'ARM desktop build configuration'],
+  ['ptos', 'configs/virt-m68k-desktop_defconfig', 'm68k desktop build configuration'],
+  ['ptos', 'tools/test-native-desktop.py', 'ARM and m68k desktop boot and accessory regression'],
   ['ptos', 'bios/machine/pc-x86_64/startup.c', 'UEFI kernel image mapping and reservation'],
   ['ptos', 'lib/ldso/build.mk', 'ELF runtime installation tree'],
   ['ptos', 'lib/aes/build.mk', 'libaes installation path'],
@@ -20,21 +23,22 @@ import { elfEntryPath } from '../../../data/manual-structure';
     <table class="prm-rule-table prm-key-table">
       <thead><tr><th scope="col">Boot-drive path</th><th scope="col">Purpose</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><code>\EMUDESK.PRG</code></th><td>x32 desktop executable for builds with <code>CONF_EXTERNAL_DESK</code>.</td></tr>
+        <tr><th scope="row"><code>\EMUDESK.PRG</code></th><td>Native desktop executable for builds with <code>CONF_EXTERNAL_DESK</code>.</td></tr>
         <tr><th scope="row"><code>\EMUDESK.INF</code></th><td>EmuDesk settings.</td></tr>
         <tr><th scope="row"><code>\EMUCON.TOS</code></th><td>Native console executable for builds with <code>CONF_EXTERNAL_CLI</code>.</td></tr>
       </tbody>
     </table>
   </TableScroll>
   <p>Copy the native ELF executable built for the same target as the kernel. The historical <code>.PRG</code> and <code>.TOS</code> suffixes
-    are part of the boot filenames. ARM and m68k boot to a console. The x32 desktop build runs external EmuDesk and libaes over CUIS.</p>
+    are part of the boot filenames. The <code>pc-x86_64-desktop</code>, <code>virt-arm-desktop</code> and
+    <code>virt-m68k-desktop</code> profiles start EmuDesk with libaes over CUIS. Console profiles can run EmuCON or boot headless.</p>
 
   <h2 class="prm-section-heading ruled">Shell lookup</h2>
   <p>For a disk desktop, pTOS looks for <code>EMUDESK.PRG</code> and then <code>DESKTOP.PRG</code>.
     The external console lookup tries <code>EMUCON.TOS</code>, <code>EMUCON2.TOS</code>, <code>COMMAND.TOS</code>
     and <code>SHELL.TOS</code> in order. The boot-drive root is searched first. When the welcome screen
     selects another boot drive, the shell search can then use the default boot drive’s root.</p>
-  <p>On the x32 libaes desktop build, the BIOS starts EmuDesk directly. If it returns or cannot be started,
+  <p>On a libaes desktop build, the BIOS starts EmuDesk directly. If it returns or cannot be started,
     pTOS tries the external console. With no suitable shell it reports the drives and filenames tried.</p>
 
   <h2 id="uefi-image" class="prm-section-heading ruled">x86-64 UEFI kernel image</h2>
@@ -42,20 +46,20 @@ import { elfEntryPath } from '../../../data/manual-structure';
     in the physical memory allocator. Startup uses 2 MiB pages. The image plus its offset in the first page
     must fit within the 1 GiB startup mapping window.</p>
 
-  <h2 class="prm-section-heading ruled">x32 shared runtime</h2>
-  <p>For the <code>pc-x86_64-desktop</code> configuration, install the staged <code>GEMSYS</code> tree from
-    <code>obj/ldso/runtime/GEMSYS</code> on the EFI boot volume alongside the desktop and console.
-    Keep <code>LD.SO</code>, <code>LIBC.SO</code>, <code>LIBCMPT.SO</code> and <code>LIBAES.SO</code> under <code>\GEMSYS\LIB\X32</code>.
-    A dynamically linked EmuCON still needs its runtime files when pTOS falls back to it.</p>
-  <p>The x32 desktop uses <code>LIBAES.SO</code>, <code>LIBVDI.SO</code> and <code>LIBFT2.SO</code> from
-    <code>GEMSYS/LIB/X32</code>, with the matching interpreter and libc from that runtime tree. The BIOS console
-    uses its own CDIS backing and locale bitmap fonts.</p>
+  <h2 class="prm-section-heading ruled">Shared runtime</h2>
+  <p>Install the staged <code>GEMSYS</code> tree from <code>obj/ldso/runtime/GEMSYS</code> on the boot drive.
+    Use <code>GEMSYS/LIB/X32</code>, <code>GEMSYS/LIB/ARM</code> or <code>GEMSYS/LIB/M68K</code> for your architecture.
+    The desktop uses <code>LIBAES.SO</code>, <code>LIBVDI.SO</code> and <code>LIBFT2.SO</code> with
+    <code>LD.SO</code>, <code>LIBC.SO</code> and <code>LIBCMPT.SO</code>. The m68k fastcall runtime uses
+    <code>LIBAESF.SO</code>, <code>LIBVDIF.SO</code>, <code>LIBFT2F.SO</code>, <code>LIBCF.SO</code> and
+    <code>LIBCMPTF.SO</code> with the same <code>LD.SO</code>. Dynamically linked EmuCON also needs its
+    matching runtime on console-only builds and during desktop fallback.</p>
   <p>External EmuDesk starts up to six <code>.ACC</code> files from the root of its initial drive once per desktop session.
-    These are native x32 ELF executables linked with the shared runtime and libaes. EmuDesk uses
+    A native ELF accessory links with the shared runtime and libaes. EmuDesk uses
     <a href="/subsystems/aes/shell-library/shel-write/#ptos-launch"><code>SWM_LAUNCHACC</code></a> to request accessory startup.
     See <a href={`${elfEntryPath}#startup-role`}>ELF program and accessory startup</a> for linking instructions.</p>
   <h2 class="prm-section-heading ruled">EmuCON program arguments</h2>
-  <p>Native EmuCON start external commands with <a href="/reference/pexecve/">Pexecve(0)</a>. The resolved path
+  <p>Native EmuCON starts external commands with <a href="/reference/pexecve/">Pexecve(0)</a>. The resolved path
     selects the executable. The typed command stays in <code>argv[0]</code>, including when EmuCON resolves it through
     <code>PATH</code> or adds an extension. Children inherit the current directory, explicit environment and stdout redirection.</p>
   <p>The native editor scrolls horizontally and accepts up to 199 input bytes and 30 arguments, including the command name.

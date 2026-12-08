@@ -10,6 +10,22 @@
   "function": true,
   "bindings": {
     "href": "/subsystems/aes/resource-library/rsrc-rcfix/bindings-for-rsrc-rcfix/"
+  },
+  "notes": {
+    "id": "ptos-fixup",
+    "title": "pTOS resource fixup",
+    "sources": [
+      [
+        "ptos",
+        "lib/aes/resources.c",
+        "Resource fixup and ownership"
+      ],
+      [
+        "ptos",
+        "tests/cuis/resources.c",
+        "Resource layout and fixup regressions"
+      ]
+    ]
   }
 }
 -->
@@ -96,4 +112,12 @@ presence of this call should also be checked for using <a href="/subsystems/aes/
 }
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="note">
+<p>For a native classic resource image, libaes fixes the caller’s storage in place.
+  For a serialized version 4 image with packed colour icons, m68k fixes caller objects in place and retains
+  the decoded colour icons until <a href="/subsystems/aes/resource-library/rsrc-free/">rsrc_free()</a>.
+  ARM and x32 publish an AES-owned native image. Use <a href="/subsystems/aes/resource-library/rsrc-gaddr/">rsrc_gaddr()</a>
+  to retrieve addresses from the active resource.</p>
 </template>

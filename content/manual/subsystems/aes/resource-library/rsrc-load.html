@@ -10,6 +10,22 @@
   "function": true,
   "bindings": {
     "href": "/subsystems/aes/resource-library/rsrc-load/bindings-for-rsrc-load/"
+  },
+  "notes": {
+    "id": "ptos-resources",
+    "title": "pTOS resource files",
+    "sources": [
+      [
+        "ptos",
+        "aes/shared/rsload_portable.c",
+        "Classic and version 4 resource decoder"
+      ],
+      [
+        "ptos",
+        "tests/cuis/gem_resources.c",
+        "GEM resource API regression"
+      ]
+    ]
   }
 }
 -->
@@ -98,4 +114,10 @@ All AES versions.
 }
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="note">
+<p>pTOS libaes accepts classic GEM resources and version 4 files with packed colour icons.
+  The file is decoded to the target’s native object and pointer layout. The decoded resource must fit the
+  16-bit resource length. RSX and embedded palette extensions are unsupported.</p>
 </template>

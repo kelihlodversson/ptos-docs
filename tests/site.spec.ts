@@ -63,7 +63,7 @@ test('the calling convention tabs switch the same persisted target as the header
   await expect(page.locator('[data-target-caption]')).toHaveText('ARM');
 });
 
-test('unsupported, planned and unverified scopes remain distinct from absent language bindings', async ({ page }) => {
+test('CUIS conventions and native and classic AES bindings keep their target scopes', async ({ page }) => {
   await page.goto(cuisOverview);
   const select = selectTarget(page);
   const m68k = page.getByRole('tabpanel', { name: '68k' });
@@ -81,8 +81,12 @@ test('unsupported, planned and unverified scopes remain distinct from absent lan
   await expect(selector.locator('code')).toHaveText(['0x103', '0x1']);
   await page.getByRole('link', { name: 'appl_init', exact: true }).click();
   await expect(select).toHaveValue('x32');
-  await expect(page.getByText('Planned follow-ups', { exact: false })).toBeVisible();
-  await expect(page.getByText('ParaTOS appl_init coverage is unverified', { exact: false })).toBeVisible();
+  await expect(page.getByRole('tabpanel', { name: 'x32' })).toContainText('mt_appl_init(AESGLOBAL *)');
+  await select.selectOption('arm');
+  await expect(page.getByRole('tabpanel', { name: 'ARM' })).toContainText('mt_appl_init(AESGLOBAL *)');
+  await select.selectOption('68k');
+  await expect(page.getByRole('tabpanel', { name: '68k' })).toContainText('TRAP #2 selector 200');
+  await expect(page.getByText('Classic clients can register with appl_init', { exact: false })).toContainText('embedded ParaTOS AES image');
   await select.selectOption('gfa');
   await expect(page.locator('[data-target-panel="gfa"] code').filter({ hasText: /^APPL_INIT\(\)$/ })).toBeVisible();
   await expect(page.getByText('All AES versions.')).toBeVisible();
@@ -204,7 +208,7 @@ test('historical availability reports pTOS exceptions and build requirements acr
     ['/subsystems/gemdos/directory-functions/dgetcwd/', '68k, ARM, x32', 'Implemented', 'CONF_WITH_KPROC'],
     ['/subsystems/gemdos/file-functions/fpipe/', '68k, ARM, x32', 'Implemented', 'CONF_WITH_FPIPE'],
     ['/subsystems/bios/getbpb/', '68k, ARM', 'Implemented', 'Requires a single address space'],
-    ['/subsystems/aes/graphics-library/graf-mouse/', 'x32', 'Experimental', 'CONF_WITH_LIBAES'],
+    ['/subsystems/aes/graphics-library/graf-mouse/', '68k, ARM, x32', 'Experimental', 'CONF_WITH_LIBAES'],
     ['/subsystems/vdi/control-functions/v-opnvwk/', '68k, ARM, x32', 'Implemented', 'matching shared library'],
     ['/subsystems/line-a/seedfill/', '68k', 'Experimental', 'CDIS surface'],
     ['/subsystems/xhdi/xhdi-functions/xhreserve/', '68k', 'Not implemented', 'A chained XHDI driver'],
@@ -345,6 +349,7 @@ test('Ssystem keeps the MiNT modes and pTOS differences in one table', async ({ 
   await expect(ptos('S_CLOCKUTC')).toHaveText('Planned. Returns EINVFN.');
   await expect(ptos('S_GETCOOKIE')).toContainText('one-based slot');
   await expect(ptos('S_SETLVAL')).toContainText('EACCDN');
+  await expect(ptos('S_SETBVAL')).toContainText('conterm at 0x0484');
   await expect(page.locator('#S_PROCEXEC')).toContainText('extension (−9) is retired');
   await expect(ptos('S_DESKINFO')).toContainText('16-byte struct desk_info');
   await expect(ptos('S_DESKSET')).toContainText('Returns EINVFN for all item values');
@@ -742,8 +747,12 @@ test('AES extension libraries have their own directory and breadcrumb', async ({
 test('compatibility sections introduce pTOS before other system behavior', async ({ page }) => {
   const main = page.getByRole('main');
   await page.goto('/subsystems/aes/aes-fundamentals/');
-  await expect(main.locator('p').first()).toContainText('pTOS provides AES through userspace');
+  await expect(main.locator('p').first()).toContainText('pTOS provides AES through userspace libaes');
   await expect(main).toContainText('MagiC, MiNT or MultiTOS');
+  await main.getByRole('link', { name: 'ParaTOS AES image' }).click();
+  await expect(page).toHaveURL('/os-variants/ptos/prg-interpreters/#paratos-aes');
+  await expect(main).toContainText('PARATOS_GUEST_AES=ON');
+  await expect(main).toContainText('0x00e00000');
   await page.goto('/subsystems/gemdos/support-for-alternative-file-systems/');
   await expect(main.locator('p').first()).toContainText('built-in FAT filesystem');
   await expect(main).toContainText('MagiC as of Version 3.0');
@@ -897,7 +906,9 @@ test('pTOS setup links document the boot files and moved ELF convention', async 
   await page.goto('/os-variants/ptos/desktop-and-console/');
   await expect(main.getByRole('rowheader', { name: '\\EMUDESK.PRG' })).toBeVisible();
   await expect(main.getByRole('rowheader', { name: '\\EMUCON.TOS' })).toBeVisible();
-  await expect(main.getByText('\\GEMSYS\\LIB\\X32', { exact: true })).toBeVisible();
+  for (const target of ['X32', 'ARM', 'M68K']) {
+    await expect(main.getByText(`GEMSYS/LIB/${target}`, { exact: true })).toBeVisible();
+  }
   await main.getByRole('link', { name: 'ELF32 process entry' }).click();
   await expect(page).toHaveURL('/os-variants/ptos/elf-entry/');
   await selectTarget(page).selectOption('x32');
@@ -914,8 +925,9 @@ test('historical target notes distinguish traps, library bindings, and unavailab
     ['/subsystems/bios/rwabs/', 'x32', 'struct x32_bios_lrwabs_args'],
     ['/subsystems/xbios/special-commands/supexec/', 'arm', 'This call is not implemented for native ARM programs'],
     ['/subsystems/aes/graphics-library/graf-mouse/', 'x32', 'mt_graf_mouse()'],
-    ['/subsystems/aes/graphics-library/graf-mouse/', 'arm', 'The kernel AES trap was retired.'],
-    ['/subsystems/aes/application-library/appl-tplay/', 'x32', 'has no x32 libaes export'],
+    ['/subsystems/aes/graphics-library/graf-mouse/', 'arm', 'mt_graf_mouse()'],
+    ['/subsystems/aes/graphics-library/graf-mouse/', '68k', 'mt_graf_mouse()'],
+    ['/subsystems/aes/application-library/appl-tplay/', 'x32', 'has no native libaes export'],
     ['/subsystems/vdi/control-functions/v-opnvwk/', 'x32', 'native libvdi.so entry'],
     ['/subsystems/vdi/control-functions/v-opnbm/', 'arm', 'native libvdi.so entry'],
     ['/subsystems/vdi/control-functions/vst-ex-load-fonts/', 'arm', 'built-in native libvdi driver does not implement'],
@@ -1030,12 +1042,14 @@ test('Pexecve documents the native ABI while ParaTOS keeps the guest Pexec trap'
 test('AES vector shell calls and static ELF startup are linked through the manual', async ({ page }) => {
   await page.goto('/subsystems/aes/shell-library/');
   await page.getByRole('link', { name: 'shel_write', exact: true }).first().click();
-  const launchNotes = page.getByRole('region', { name: 'Launching from x32 libaes' });
+  const launchNotes = page.getByRole('region', { name: 'Launching from native libaes' });
   await expect(launchNotes).toContainText('SWM_LAUNCHACC (3) starts an ELF accessory with any filename');
   await expect(launchNotes).toContainText('CL_PARSE also accepts byte 127');
   await page.getByRole('link', { name: 'shel_writeve', exact: true }).first().click();
   await expect(page.locator('.prm-prototype')).toContainText('short shel_writeve(');
-  await expect(page.getByRole('tabpanel', { name: '68k' })).toContainText('Unsupported');
+  await expect(page.getByRole('tabpanel', { name: '68k' })).toContainText('libaesf.so');
+  await selectTarget(page).selectOption('arm');
+  await expect(page.getByRole('tabpanel', { name: 'ARM' })).toContainText('mt_shel_writeve');
   await selectTarget(page).selectOption('x32');
   await expect(page.getByRole('tabpanel', { name: 'x32' })).toContainText('mt_shel_writeve');
   await expect(page.getByText('Use CL_NORMAL with SWM_LAUNCH and SWM_LAUNCHACC', { exact: false })).toBeVisible();

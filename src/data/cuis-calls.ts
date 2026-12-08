@@ -70,10 +70,10 @@ export const cuisGroups: CuisGroup[] = [
         handler: 'cuis_endpoint_start',
         title: 'Open a CUIS endpoint',
         parameters: [
-          ['flags', 'ULONG', '0 reuses the default endpoint. CUIS_SESSION_NEW (1) creates an explicit endpoint.'],
+          ['flags', 'ULONG', '0 uses the default endpoint. CUIS_SESSION_NEW (1) creates an explicit endpoint. CUIS_SESSION_BE_WORDS (2) requests big-endian delivery of typed stream words.'],
           ['metadata', 'const CUIS_ENDPOINT_METADATA *', 'Optional initial record. Supply both CUIS_META_LABEL and CUIS_META_TAG or pass NULL.'],
         ],
-        detail: 'Pass a 44-byte record with fields, tag, label_length and up to 32 label bytes. A metadata-bearing start publishes the metadata and the poll descriptor before returning.',
+        detail: 'Pass a 44-byte record with fields, tag, label_length and up to 32 label bytes. A metadata-bearing start publishes the metadata and the poll descriptor before returning. Unknown flag bits in the full argument slot return EINVAL.',
         result: 'A nonnegative endpoint handle, or a negative GEMDOS error.',
       },
       {
@@ -406,13 +406,13 @@ export const cuisGroups: CuisGroup[] = [
   },
   {
     slug: 'messages', title: 'Messages and notifications',
-    description: 'Opaque FIFO transfers, window notices and publication receipts.',
+    description: 'Byte streams, typed GEM messages, window notices and publication receipts.',
     calls: [
       {
         name: 'CUIS_STREAM_WRITE', opcode: 30, handler: 'cuis_stream_service', title: 'Append bytes to an endpoint’s stream',
-        parameters: [peer, ['buffer', 'const void *', 'Pointer to the bytes to send.'], ['length', 'ULONG', 'Exact byte count from 0 to 32767.'],
+        parameters: [peer, ['buffer', 'const void *', 'Pointer to the bytes to send.'], ['length', 'ULONG', 'Byte count from 0 to 32767. OR with CUIS_STREAM_WORDS (0x80000000) for native-order 16-bit words and supply an even byte count.'],
           ['block', 'ULONG', '0 polls, 1 waits for space.'], ['sender', 'ULONG', '0 uses the default endpoint. Otherwise pass one plus an owned sender endpoint handle.']],
-        detail: 'CUIS appends the whole transfer in FIFO order and attaches the authenticated sender’s GUI client ID. The kernel accepts opaque bytes. Blocking mode on an explicit endpoint returns EINVFN.',
+        detail: 'CUIS appends the whole transfer in FIFO order and attaches the authenticated sender’s GUI client ID. CUIS converts typed words to big-endian at enqueue for an endpoint opened with CUIS_SESSION_BE_WORDS. Unmarked transfers preserve their bytes. Blocking mode on an explicit endpoint returns EINVFN.',
         result: 'The requested byte count, EAGAIN if a nonblocking write would wait, or another negative GEMDOS error.',
         related: ['CUIS_STREAM_READ', 'CUIS_ENDPOINT_FD'],
       },
@@ -447,7 +447,7 @@ export const cuisGroups: CuisGroup[] = [
           ['kind', 'ULONG', 'Redraw (1) or activate (2).'],
           ['sequence', 'UQUAD', 'Sequence returned by CUIS_NOTICE_PEEK.'],
           ['buffer', 'const void *', 'Opaque message bytes.'],
-          ['length', 'ULONG', 'Message length from 1 to 32 bytes.'],
+          ['length', 'ULONG', 'Message length from 1 to 32 bytes. OR with CUIS_STREAM_WORDS for an even-length payload of native-order WORDs.'],
         ],
         result: 'E_OK, E_CHNG if the sequence changed, EAGAIN for a full queue, or another negative GEMDOS error.',
       },
@@ -469,7 +469,7 @@ export const cuisGroups: CuisGroup[] = [
           ['RESERVE_FD (5)', 'Use a for OBSERVE (1), CONSOLE (2) or both. Pass zero for b, c and d.'],
           ['FINISH_LAUNCH (6)', 'Use a for the reservation fd. Pass zero for b, c and d.'],
           ['NEXT_COMPLETION (7)', 'Use a and b for the output and size 48. Pass zero for c and d.'],
-          ['PUBLISH_COMPLETION (8)', 'Use a and b for the snapshot and size 48. Pass the address and length of 1–32 bytes in c and d.'],
+          ['PUBLISH_COMPLETION (8)', 'Use a and b for the snapshot and size 48. Pass the address and length of 1–32 bytes in c and d. OR the length with CUIS_STREAM_WORDS for an even-length payload of native-order WORDs.'],
         ],
         result: 'A process descriptor for reservation, 1 or 0 for the next-completion query, E_OK for other successful operations, or a negative GEMDOS error.',
       },
@@ -516,7 +516,7 @@ export const cuisGroups: CuisGroup[] = [
     calls: [
       {
         name: 'CUIS_ENDPOINT_BARRIER', opcode: 95, handler: 'cuis_endpoint_barrier', title: 'Freeze or reopen endpoint registration',
-        parameters: [session, ['action', 'ULONG', 'CUIS_BARRIER_ACQUIRE (0) or CUIS_BARRIER_RELEASE (1).'],
+        parameters: [session, ['action', 'ULONG', 'CUIS_BARRIER_ACQUIRE (0), CUIS_BARRIER_RELEASE (1), or CUIS_BARRIER_ACQUIRE_WORDS (2) for typed coordinator payloads.'],
           ['token', 'ULONG', 'Zero for acquire. Pass the generation returned by acquire when releasing.']],
         detail: 'Acquire fixes the set of existing peer endpoints for batch delivery. Release requires the exact owner and generation. Retirement of the owner releases the barrier.',
         result: 'A positive generation on acquire, E_OK on release, EAGAIN when a barrier or GUI operation blocks acquisition, or another negative GEMDOS error.',
@@ -526,7 +526,7 @@ export const cuisGroups: CuisGroup[] = [
         parameters: [session, ['command', 'UQUAD', '64-bit CUIS_BATCH_COMMAND value. Bits 63–32 select the operation. Bits 31–0 carry the barrier generation or zero for QUERY.'],
           ['a', 'UQUAD', 'First mode-specific argument.'], ['b', 'UQUAD', 'Second mode-specific argument.'],
           ['c', 'UQUAD', 'Third mode-specific argument.'], ['d', 'UQUAD', 'Fourth mode-specific argument.']],
-        detail: 'Requests and replies carry at most 128 opaque bytes. CUIS tracks provenance for whole-range stream reads and wakes endpoints through CUIS_READY_BATCH.',
+        detail: 'Payloads carry up to 128 bytes. With CUIS_BARRIER_ACQUIRE_WORDS, staged requests and coordinator results contain native-order 16-bit words. CUIS converts them for big-endian endpoints at enqueue. Participant refusals remain opaque regardless of the acquire mode. CUIS tracks provenance for whole-range stream reads and wakes endpoints through CUIS_READY_BATCH.',
         modes: [
           ['CUIS_BATCH_STAGE (0)', '(peer, address, bytes, wait_for_retirement) stages a request for a peer captured by the barrier.'],
           ['CUIS_BATCH_SEAL (1)', '(result_bytes, reply_publish_bytes, 0, 0) validates staged requests and makes them available. A zero reply_publish_bytes uses the actual reply size.'],

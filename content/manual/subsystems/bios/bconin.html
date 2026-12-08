@@ -20,6 +20,17 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "paratos-posix",
+    "title": "ParaTOS on Linux and macOS",
+    "sources": [
+      [
+        "paratos",
+        "host/posix/README.md",
+        "POSIX terminal and signal behavior"
+      ]
+    ]
   }
 }
 -->
@@ -134,4 +145,13 @@ trap      #13          ; Call <a href="/subsystems/bios/">BIOS</a>
 addq.l    #4,sp        ; Correct stack
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="note">
+<p>The POSIX backend supports <code>Bconin(2)</code> on host standard input. Terminal reads wait for a single
+  byte without echo and restore the terminal settings afterward. Redirected input works too. End of file returns
+  <code>0x04</code> (Ctrl-D). The returned byte has zero scan-code and modifier bits. Other devices return
+  <code>TOS_ENOSYS</code>.</p>
+<p>The terminal reader preserves application signal handlers. During a protected read, default termination
+  for SIGHUP, SIGINT, SIGQUIT, SIGTERM and SIGABRT restores the terminal before re-delivery.</p>
 </template>

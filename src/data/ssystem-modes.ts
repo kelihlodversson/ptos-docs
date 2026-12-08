@@ -51,7 +51,9 @@ export const ssystemModeGroups: { title: string; modes: Mode[] }[] = [
     ...([['S_SETLVAL', 13, 32], ['S_SETWVAL', 14, 16], ['S_SETBVAL', 15, 8]] as const).map(([name, number, bits]) => ({
       name, number, args: ['TOS address', 'value'],
       result: `Writes the low ${bits} bits of value to a mapped system variable and returns E_OK.`,
-      condition: 'Returns EACCDN on CONF_WITH_USER_ASPACE builds.',
+      condition: name === 'S_SETBVAL'
+        ? 'With CONF_WITH_USER_ASPACE, user processes can only write conterm at 0x0484. Other byte addresses return EACCDN.'
+        : 'Returns EACCDN for user callers on CONF_WITH_USER_ASPACE builds.',
     } satisfies Mode)),
   ] },
   { title: 'pTOS extensions', modes: [

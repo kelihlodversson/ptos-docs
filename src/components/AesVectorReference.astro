@@ -9,6 +9,7 @@ import SourceList from './SourceList.astro';
 import TargetPanels from './TargetPanels.astro';
 import type { AesVectorCall } from '../data/aes-vector-calls';
 import { elfEntryPath, manualBreadcrumbs } from '../data/manual-structure';
+import type { Binding } from '../data/reference-content';
 import { nativePath } from '../data/native-calls';
 
 interface Props { call: AesVectorCall }
@@ -16,6 +17,15 @@ const { call } = Astro.props;
 const read = call.name === 'shel_readve';
 const legacy = read ? 'shel_read' : 'shel_write';
 const companion = read ? 'shel_writeve' : 'shel_readve';
+const targets = { '68k': 'm68k', arm: 'ARM', x32: 'x32' } as const;
+function binding(cpu: keyof typeof targets): Binding {
+  const library = cpu === '68k' ? 'libaes.so or libaesf.so, matching the client ABI' : 'libaes.so';
+  return {
+    status: 'experimental',
+    scope: `pTOS ${targets[cpu]} · CONF_WITH_LIBAES`,
+    detail: `Use the native C calling convention. GEMlib delegates to mt_${call.name} in ${library}, passing its AESGLOBAL as the final argument. Call that entry directly to supply your own registered AESGLOBAL.`,
+  };
+}
 ---
 <Layout title={call.name} description={call.title} running="AES — Shell library" breadcrumbs={manualBreadcrumbs('aes', 'shell-library')}>
   <article>
@@ -29,14 +39,13 @@ const companion = read ? 'shel_writeve' : 'shel_readve';
       <Fact label="Parameters"><ParameterList entries={call.parameters} /></Fact>
       <Fact label="Description">{call.description.map(text => <p>{text}</p>)}</Fact>
       <Fact label="Return Value">{call.result}</Fact>
-      <Fact label="Availability">pTOS x32 with <code>CONF_WITH_LIBAES</code> and matching GEMlib and libcmini.
+      <Fact label="Availability">pTOS x32, ARM and classic m68k with <code>CONF_WITH_LIBAES</code> and matching GEMlib and pt/libc.
         The historical AES interface provides <a href={`/subsystems/aes/shell-library/${legacy.replaceAll('_', '-')}/`}>{legacy}</a>.</Fact>
     </dl>
     <TargetPanels>
-      <CallingConvention slot="68k" binding={{ status: 'unsupported', scope: 'pTOS 68k', detail: 'Native pTOS provides vector shell entry through x32 libaes.' }} />
-      <CallingConvention slot="arm" binding={{ status: 'unsupported', scope: 'pTOS ARM', detail: 'Native pTOS provides vector shell entry through x32 libaes.' }} />
-      <CallingConvention slot="x32" binding={{ status: 'experimental', scope: 'pTOS userspace libaes',
-        detail: `Use the x32 C calling convention. GEMlib delegates to mt_${call.name} in libaes.so, passing its AESGLOBAL as the final argument. Call that entry directly to supply your own registered AESGLOBAL.` }} />
+      <CallingConvention slot="68k" binding={binding('68k')} />
+      <CallingConvention slot="arm" binding={binding('arm')} />
+      <CallingConvention slot="x32" binding={binding('x32')} />
       <GfaBinding slot="gfa" />
     </TargetPanels>
     <section aria-labelledby="related-heading">

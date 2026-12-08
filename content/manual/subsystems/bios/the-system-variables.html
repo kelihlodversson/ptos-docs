@@ -39,9 +39,10 @@ long read_boot_drive(void)
         return result;
     return Ssystem(S_GETWVAL, 0x0446L, 0L);
 }</code></pre> <p data-astro-cid-aunsaxus>Byte and word reads return zero-extended values. On builds with per-process address spaces,
-    reads of mapped kernel-pointer variables return zero and user calls to the write modes return <code data-astro-cid-aunsaxus>EACCDN</code>.
+    reads of mapped kernel-pointer variables return zero. User calls to the write modes return <code data-astro-cid-aunsaxus>EACCDN</code>
+    except for <a href="/reference/ssystem/#S_SETBVAL"><code>S_SETBVAL</code></a> on <code>conterm</code>.
     A supported write stores the low bits for its width and returns zero on success.
-    For example, <code data-astro-cid-aunsaxus>Ssystem(S_SETBVAL, 0x0484L, attributes)</code> passes a new value for <a href="#conterm" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>conterm</code></a>.
+    For example, <code data-astro-cid-aunsaxus>Ssystem(S_SETBVAL, 0x0484L, attributes)</code> updates the global console and keyboard flags in <a href="#conterm" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>conterm</code></a>.
     Use <a href="/reference/ssystem/#S_GETCOOKIE" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>S_GETCOOKIE</code></a> to read a cookie by tag and
 <a href="/reference/ssystem/#S_MEMINFO" data-astro-cid-aunsaxus><code data-astro-cid-aunsaxus>S_MEMINFO</code></a> for memory totals.</p> <h3 class="prm-section-heading" data-astro-cid-aunsaxus>MiNT and FreeMiNT</h3> <p data-astro-cid-aunsaxus>The historical reference describes <code data-astro-cid-aunsaxus>Ssystem</code> as fully functional from MiNT 1.15.0.
     On the verified FreeMiNT releases, <code data-astro-cid-aunsaxus>Ssystem(S_INQUIRE, 0L, 0L)</code> checks for the system call.
