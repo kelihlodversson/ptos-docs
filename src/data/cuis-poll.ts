@@ -23,7 +23,7 @@ export const cuisPollLayouts = [
     ['rect[2]', 48, 40, 'Two CUIS_POLL_RECT records, selected by CUIS_READY_RECT1 and CUIS_READY_RECT2.'],
     ['observer_count', 88, 4, 'Reserved. Set zero for endpoint process receipts.'],
     ['observers[16]', 92, 64, 'Reserved entries. Set zero.'],
-    ['flags', 156, 4, 'Use zero or CUIS_POLL_ABSOLUTE_TIMER (1) with CUIS_READY_TIMER.'],
+    ['flags', 156, 4, 'CUIS_POLL_ABSOLUTE_TIMER (1) requires CUIS_READY_TIMER. CUIS_POLL_REDRAW_DISPLAY (2) requires CUIS_READY_DISPLAY and also wakes when mouse ownership would make waiting unsafe.'],
     ['timer_start', 160, 4, 'Low 31 bits of the original 200 Hz tick for an absolute timer. Otherwise zero.'],
     ['initial_events', 164, 4, 'Zero on input. Returns the current level without consuming input.'],
     ['binding', 168, 8, 'Returns the exact GEMDOS descriptor binding token.'],

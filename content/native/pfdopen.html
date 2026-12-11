@@ -10,8 +10,8 @@
     "Fcntl(fd, &record, PFD_INFO) with command 0x5050 copies a non-consuming PROCESS_COMPLETION snapshot. A vacant fd yields a zero record. Fread with exactly 32 bytes returns EAGAIN before final completion, then returns the same immutable terminal record on each read. Fpoll_time64 reports level-triggered read readiness.",
     "Closing drops the observation reference. Pwaitpid independently reaps an eligible child even if its descriptor has already been read. Once bound, ordinary descriptor duplication and flag rules apply."
   ],
-  "result": "A nonnegative fd or a negative GEMDOS error. EINVFN on builds without native Fpoll_time64.",
-  "config": "Native pTOS on 68k, ARM and x32 with CONF_WITH_FPOLL_TIME64.",
+  "result": "A nonnegative fd or a negative GEMDOS error.",
+  "config": "Built into pTOS on 68k, ARM and x32. The result uses the native 32-bit descriptor range.",
   "paraTos": "This is a native process interface. Guest 68k programs use the guest wait APIs.",
   "modes": [
     [

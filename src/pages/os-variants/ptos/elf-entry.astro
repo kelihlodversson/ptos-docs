@@ -59,6 +59,13 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
         Native x32 legacy basepage startup reads the basepage from <code>RDI</code> and the startup role from <code>RSI</code>.
         See <a href="/os-variants/ptos/prg-interpreters/">OrthoTOS and ParaTOS</a>.</p>
     </section>
+    <h2 id="file-backed-images" class="prm-section-heading ruled">File-backed executable and interpreter</h2>
+    <p>With <code>CONF_WITH_ELF_SHARED</code>, dynamic ELF executables and their interpreters use
+      <a href="/subsystems/gemdos/the-program-format/#file-backed-images">private file-backed segments</a>.
+      On the 68030 the kernel prefaults their executable pages before startup, keeping the clean pages shared.
+      Executable and interpreter image ranges cannot be passed to <a href="/reference/munmap/">Munmap</a>.
+      <a href="/reference/mprot/">Mprot</a> can seal RELRO outside stack, basepage and segment gaps.
+      Writable and executable protections cannot be combined.</p>
     <h2 id="runtime-loading" class="prm-section-heading ruled">Loading a shared library at runtime</h2>
     <p>Include <code>&lt;dlfcn.h&gt;</code> and link against the target’s <code>ld.so</code>. The interpreter already mapped for
       <code>PT_INTERP</code> satisfies the dependency. Call <code>dlopen(name, RTLD_NOW | RTLD_LOCAL)</code> to bind a library and its dependencies.
@@ -77,6 +84,7 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
       ['ptos', 'lib/ldso/launch.h', 'Launch records and auxiliary tags'],
       ['ptos', 'lib/ldso/startup.h', 'Entry role auxiliary tag'],
       ['ptos', 'bdos/elfld.c', 'Native ELF loading and startup'],
+      ['ptos', 'bdos/elfinterp.c', 'Kernel file-backed dynamic ELF loading'],
       ['ptos', 'tests/interp_probe/check.c', 'Interpreter entry probe'],
       ['ptos', 'tests/ldso_runtime/static_program.c', 'Static vector-entry probe'],
       ['libcmini', 'sources/elfcrt.c', 'ELF CRT vector consumer'],

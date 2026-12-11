@@ -11,7 +11,7 @@
     "On signal-enabled builds, a deliverable signal can interrupt the wait with EINTR. A ready child completion takes precedence."
   ],
   "result": "A successful reap consumes one completion. Bits 31–16 are PID, bits 15–8 are the terminating signal, and bits 7–0 are the normal exit code. Failed usage copyout leaves the completion available. No matching unreaped child returns EFILNF.",
-  "config": "Requires a managed user process with CONF_WITH_MULTITHREADING. This option defaults on for eligible x32, ARMv7 and 68k builds with user address spaces.",
+  "config": "Requires managed native scheduling. The scheduler is built into supported pTOS kernels.",
   "paraTos": "The POSIX backend collects eligible staged and native children. Synchronous Pexec reserves its own child. Staged waits report zero resource usage. The pTOS-hosted guest dispatcher handles this call through its guest task wait path.",
   "sources": [
     [

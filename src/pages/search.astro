@@ -1,6 +1,7 @@
 ---
 import Layout from '../components/Layout.astro';
 import CatalogList from '../components/CatalogList.astro';
+import { nativeDescriptorPath } from '../data/native-descriptors';
 import { cuisPollPath } from '../data/cuis-calls';
 import { catalog } from '../data/catalog';
 import { manualArticles } from '../data/manual-routes';
@@ -20,6 +21,9 @@ const sections = manualArticles.flatMap(({ page, href }) => {
 const index = [...catalog, ...[...topics.values()].filter(topic => !catalogHrefs.has(topic.href)), ...sections, {
   name: 'Pollable CUIS endpoints', description: 'GEMDOS descriptor protocol and wait record layouts', subsystem: 'CUIS',
   group: 'Input and waits', href: cuisPollPath,
+}, {
+  name: 'Native GEMDOS descriptors', description: 'Signed 32-bit file descriptors and legacy trap selectors',
+  subsystem: 'GEMDOS', group: 'File functions', href: nativeDescriptorPath,
 }];
 ---
 <Layout title="Search" description="Search the pTOS Programmer’s Reference Manual by symbol, operation or section title.">

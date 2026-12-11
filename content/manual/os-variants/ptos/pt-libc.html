@@ -7,6 +7,8 @@
     ["libcmini", "README.md", "pt/libc build and runtime guide"],
     ["libcmini", "tools/libc-so.mk", "Shared C libraries and SONAMEs"],
     ["libcmini", "include/mint/cmpt.h", "Compatibility API"],
+    ["libcmini", "include/mint/native_fd.h", "Native descriptor type and trap selectors"],
+    ["libcmini", "include/sys/socket.h", "BSD local socket declarations"],
     ["ptLibcIntegration", "include/mint/pinfo.h", "Runtime registration in the integrated pTOS revision"],
     ["ptos", "doc/process-search-snapshot.md", "Per-PROCESS compatibility state"]
   ]
@@ -38,6 +40,13 @@
   The application ABI is independent of the kernel build’s C calling convention.</p>
 <p>The native desktop uses the shared pt/libc runtime and <code>elfcrt0.o</code>. See
   <a href="/os-variants/ptos/elf-entry/">ELF32 process entry</a> for static and dynamic startup.</p>
+
+<h2 id="native-descriptors" class="prm-section-heading ruled">Native descriptors and local sockets</h2>
+<p>The SDK’s usual GEMDOS function names use <a href="/subsystems/gemdos/file-functions/native-descriptors/">signed 32-bit native descriptors</a>.
+  Use <code>gemdos_fd_t</code> for raw descriptor arguments and arrays. Rebuild applications against a matching SDK
+  and kernel. Classic m68k guest builds that use raw TOS bindings can define <code>PTLIBC_LEGACY_GEMDOS_FDS</code>.</p>
+<p>The BSD socket wrappers support <a href="/subsystems/gemdos/network/">AF_UNIX streams and sequenced packets</a>.
+  <code>sendmsg</code> and <code>recvmsg</code> translate <code>SCM_RIGHTS</code> controls to the raw GEMDOS message ABI.</p>
 
 <h2 id="gemdos-compatibility" class="prm-section-heading ruled">GEMDOS compatibility in userspace</h2>
 <p>Include <code>&lt;mint/cmpt.h&gt;</code> for explicit compatibility calls. OrthoTOS decodes the native m68k PRG’s stack and calls these functions.

@@ -88,8 +88,12 @@
 
 <p>XFS is required on the supported 68k, ARM and x86-64 builds.
   It selects <code>CONF_WITH_KPROC</code> so GEMDOS keeps the active alias and current directories in the PROCESS record.
-  In custom configurations, replace <code>CONF_WITH_PLUGGABLE_FS</code> with <code>CONF_WITH_XFS</code>.
+  XFS is part of every supported pTOS kernel.
   <code>CONF_WITH_XFS_TEST</code> adds test fixtures for kernel development.</p>
+<p>The native XFS source interface widens <code>FILEPTR.links</code> to a signed 32-bit counter.
+  Rebuild provider binaries with the matching kernel headers. A managed XFS open has a dynamically allocated open-file description.
+  Duplicating, inheriting or receiving a file through a socket retains the same description.
+  See <a href="/subsystems/gemdos/file-functions/native-descriptors/">native descriptors</a>.</p>
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="pTOS filesystem drivers">  <table class="prm-rule-table"> <caption>pTOS filesystem drivers</caption> <thead><tr><th scope="col">Driver</th><th scope="col">Availability</th><th scope="col">GEMDOS behavior</th></tr></thead> <tbody> <tr><th scope="row">FAT</th><td>Built-in on all targets.</td><td>XFS builds use the ported FreeMiNT FAT12/16/32 driver and the kernel’s buffered block I/O (BIO) service. It supports read/write VFAT long names. </td></tr> <tr><th scope="row">virtio-9p</th><td>QEMU <code>virt-arm</code> and <code>virt-m68k</code> with XFS and <code>CONF_WITH_VIRTIO_9P</code>.</td><td>Exposes one host directory as a GEMDOS drive, <code>Q:</code> by default. Long-name lookups use exact UTF-8 spelling. Directory records return UTF-8 names and can include a verified 8.3 alias. The driver provides <code>FILESYS.readlink</code> for existing host symlinks.</td></tr> </tbody> </table>  </div>
 

@@ -80,6 +80,12 @@ const definitions = ['Pixel format', 'Width in pixels', 'Height in pixels', 'Row
     <code>GEMSYS/LIB/&lt;arch&gt;/VDI/ASSIGN.SYS</code> on the boot drive. Fastcall m68k uses <code>VDIF</code>.
     The driver is a native ELF shared object with a SysV symbol hash and the <code>ptos_vdi_driver</code> manifest in
     <code>&lt;libvdi_driver.h&gt;</code>. LD.SO resolves dependencies before initialization. The driver and callbacks remain resident until all workstations close and removal completes.</p>
+  <h2 class="prm-section-heading ruled">Presentation and scheduling</h2>
+  <p>CDIS composition and console copyout run in scheduler slices bounded by the 200 Hz tick.
+    Device interrupts can be serviced between rows. With virtio-gpu and a compositor work buffer,
+    CDIS submits completed damage after staged copyout, and cursor-only updates can proceed when a display transaction
+    suspends composition. The BIOS terminal uses its own console surface. Leaving a fullscreen console lease exposes
+    the retained GUI scene.</p>
   <SourceList sources={[
     ['ptos', 'include/cdis.h', 'CDIS selectors and records'],
     ['ptos', 'include/cdisbind.h', 'Transport on all three native ABIs'],

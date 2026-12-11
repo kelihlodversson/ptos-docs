@@ -265,14 +265,14 @@ This function is available as of FreeMiNT 1.15.12.
 <template data-part="notes">
 <p><code>Fpoll</code> uses the eight-byte <code>POLLFD</code> record and a signed 32-bit timeout in milliseconds.
         Zero polls immediately. Every negative value means an indefinite wait. The return value counts entries with a
-        nonzero <code>revents</code> field. Use <a href="/reference/fpoll-time64/">Fpoll_time64</a> for the record, event flags and a 64-bit timeout.</p>
+        nonzero <code>revents</code> field. Use <a href="/reference/fpoll-time64/">Fpoll_time64</a> for the record, event flags and a 64-bit timeout.
+        The raw legacy opcode reports <code>POLLNVAL</code> for descriptors above 32767.</p>
 
 <pre class="prm-code"><code>long Fpoll(void *fds, unsigned long nfds, long timeout_ms);</code></pre>
 
-<p>The pTOS binding in pt/libc calls native <code>Fpoll_time64</code> (opcode <code>0x194</code>) on all three architectures. OrthoTOS handles the original m68k trap for guest PRGs. The native readiness interface requires
-<code>CONF_WITH_FPOLL_TIME64</code> and a supported managed caller.</p>
+<p>The pTOS binding in pt/libc calls native <code>Fpoll_time64</code> (opcode <code>0x194</code>) on all three architectures. The kernel also services the original trap. Readiness waits require a supported managed caller.</p>
 
-<p>ParaTOS supports this legacy call through its POSIX backend. The pTOS-hosted guest dispatcher leaves it unimplemented.</p>
+<p>The pTOS-hosted ParaTOS bridge supports the classic call and converts its output back to guest byte order. The POSIX backend also supports it.</p>
 </template>
 
 <template data-part="assembly">

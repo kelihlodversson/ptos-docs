@@ -3,6 +3,8 @@ import { formatHistoricalTables } from '../data/format-historical-tables';
 import Layout from './Layout.astro';
 import Masthead from './Masthead.astro';
 import ManualSubtopics from './ManualSubtopics.astro';
+import NativeFdPrototype from './NativeFdPrototype.astro';
+import { nativeFdCall } from '../data/native-descriptors';
 import Fact from './Fact.astro';
 import TargetPanels from './TargetPanels.astro';
 import GfaBinding from './GfaBinding.astro';
@@ -18,6 +20,7 @@ const { page } = article;
 const description = page.description || page.title;
 const breadcrumbs = articleBreadcrumbs(article);
 const binding = page.bindings?.href;
+const wideDescriptor = page.subsystem === 'GEMDOS' && nativeFdCall(page.title);
 const subsystem = breadcrumbs[1]?.label ?? page.subsystem;
 const excerpts = [page.body, page.noteBody, page.bindings?.assembly, binding, ...page.facts.map(fact => fact.value)];
 const availability = page.function ? page.facts.findIndex(({ label }) => /^Availability:?$/.test(label)) : -1;
@@ -28,6 +31,7 @@ const availability = page.function ? page.facts.findIndex(({ label }) => /^Avail
       : <header class="directory-head"><h1 id={page.id}>{page.title}</h1></header>}
     {page.prototype && <section aria-labelledby="prm-prototype-heading">
       <h2 id="prm-prototype-heading" class="prm-section-heading">C Prototype</h2>
+      {wideDescriptor && <NativeFdPrototype name={page.title} />}
       <pre class="prm-prototype"><code>{page.prototype}</code></pre>
     </section>}
     {(page.facts.length > 0 || page.function) && <dl class="prm-facts">
@@ -47,11 +51,11 @@ const availability = page.function ? page.facts.findIndex(({ label }) => /^Avail
     {page.body && <div class="historical-body" set:html={formatHistoricalTables(page.body, page.language)} />}
     {page.function && <TargetPanels>
       <div slot="68k">
-        {(['AES', 'VDI'].includes(page.subsystem) || page.path.startsWith('linea/')) && <HistoricalNativeTarget {page} cpu="68k" />}
-        {(page.bindings?.assembly || binding) && ['AES', 'VDI'].includes(page.subsystem) &&
+        {(wideDescriptor || ['AES', 'VDI'].includes(page.subsystem) || page.path.startsWith('linea/')) && <HistoricalNativeTarget {page} cpu="68k" />}
+        {(page.bindings?.assembly || binding) && (wideDescriptor || ['AES', 'VDI'].includes(page.subsystem)) &&
           <h3 class="prm-section-heading">Classic {page.subsystem} binding</h3>}
         {page.bindings?.assembly ? <div set:html={formatHistoricalTables(page.bindings.assembly)} />
-          : !binding && !['AES', 'VDI'].includes(page.subsystem) && !page.path.startsWith('linea/') &&
+          : !binding && !wideDescriptor && !['AES', 'VDI'].includes(page.subsystem) && !page.path.startsWith('linea/') &&
             <p>A 68k binding is undocumented for this entry.</p>}
         {binding && <a href={binding}>Binding details</a>}
       </div>
