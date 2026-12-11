@@ -1,6 +1,7 @@
 <!--
 {
-  "title": "MiNTnet socket functions",
+  "title": "Local sockets and MiNTnet",
+  "indexTitle": "Local sockets and MiNTnet",
   "index": true,
   "id": "Network",
   "sectionOrder": 15
@@ -8,6 +9,70 @@
 -->
 
 <template data-part="introduction">
-<p>pTOS currently leaves the MiNTnet socket calls unimplemented. This section documents
-  the BSD socket and vectored I/O calls in the MiNTnet ABI.</p>
+<p>pTOS implements local <code>AF_UNIX</code> sockets with <code>SOCK_STREAM</code> and
+  <code>SOCK_SEQPACKET</code>. Internet families, abstract addresses and <code>SOCK_DGRAM</code>
+  are unsupported. Native pt/libc exposes the BSD wrappers in <code>&lt;sys/socket.h&gt;</code>
+  and <code>&lt;sys/un.h&gt;</code>. The GEMDOS pages below include the legacy FreeMiNT traps
+  <code>0x160–0x16E</code> and <a href="/subsystems/gemdos/file-functions/native-descriptors/">native descriptor traps</a>
+  <code>0x1B0–0x1BE</code>. Raw legacy m68k calls from <code>Faccept</code> through
+  <code>Fshutdown</code> take a WORD descriptor followed by LONG arguments. Each native argument is a LONG.</p>
+
+<h2 id="local-connections" class="prm-section-heading ruled">Connections and I/O</h2>
+<p>Use protocol zero. <code>socket</code>, <code>socketpair</code> and <code>accept</code> return
+  descriptors with close-on-exec set. Use <a href="/subsystems/gemdos/file-functions/fcntl/#ptos-file-notes">Fcntl</a>
+  to change inheritance or <code>O_NDELAY</code>. A blocking connect waits for accept. A nonblocking
+  connect queued by the listener returns <code>EINPROGRESS</code>. Poll for write readiness and
+  check <code>SO_ERROR</code>. A full listen queue returns <code>ETIMEDOUT</code>. The backlog is
+  capped at 16. <code>SO_PEERCRED</code> reports the PID of the process that connected, listened,
+  or created the socket pair, and pTOS’s root UID and GID.</p>
+<p>Binding creates an exclusive pathname marker on RAMFS or FAT. Closing the listener drops
+  pending connections and leaves its marker for the application to unlink. Existing connections
+  survive unlink. Replacing the path or copying its marker does not attach it to the old endpoint.</p>
+<p>Each endpoint queues up to 16 chunks and 16 KiB, with adjustable <code>SO_SNDBUF</code> and
+  <code>SO_RCVBUF</code> sizes clamped to 4–16 KiB. Stream reads and writes can be partial.
+  Sequenced packets preserve record boundaries, cap each record at 4 KiB and discard the unread
+  tail of a consuming short read. Write-half shutdown preserves queued data for the reader.
+  Broken writes return <code>EPIPE</code> and can post <code>SIGPIPE</code> on signal-enabled builds.
+  Use <code>MSG_NOSIGNAL</code> to suppress that signal.</p>
+
+<h2 id="descriptor-passing" class="prm-section-heading ruled">Passing file descriptors</h2>
+<p>With the BSD wrappers, pass <code>SCM_RIGHTS</code> control records to <code>sendmsg</code> and
+  inspect <code>msg_flags</code> after <code>recvmsg</code>. A transfer can carry up to 16 descriptors.
+  Receiving installs new descriptor numbers for the same open-file descriptions, so the file
+  offsets and status flags are shared. Only regular XFS files with supported backing can be
+  passed, including anonymous or unlinked RAMFS files. Sockets and unsupported descriptions
+  return <code>EOPNOTSUPP</code>.</p>
+<p>A short control buffer installs the fitting prefix and reports <code>MSG_CTRUNC</code>.
+  Allocation failure leaves the message queued. <code>MSG_PEEK</code> installs no descriptors.
+  Reading with <code>Fread</code> discards controls associated with the bytes consumed.
+  Stream controls accompany the first byte of a chunk. Sequenced-packet controls accompany the record.</p>
+
+<h2 id="message-layout" class="prm-section-heading ruled">Raw GEMDOS message layout</h2>
+<p>A socket address is a 16-bit family followed by up to 128 pathname bytes. All scalars and pointers in
+  the raw message and iovec are 32-bit and use the caller’s byte order. An iovec is a buffer pointer and a
+  signed LONG byte count. The BSD <code>struct msghdr</code> is translated by pt/libc into this raw header.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Raw GEMDOS socket message header">
+  <table class="prm-rule-table prm-key-table">
+    <caption>Raw GEMDOS socket message header</caption>
+    <thead><tr><th scope="col">Offset</th><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>+0</td><th scope="row"><code>msg_name</code></th><td>Address of the peer address buffer.</td></tr>
+      <tr><td>+4</td><th scope="row"><code>msg_namelen</code></th><td>Address buffer length in bytes.</td></tr>
+      <tr><td>+8</td><th scope="row"><code>msg_iov</code></th><td>Address of the array of 8-byte iovecs.</td></tr>
+      <tr><td>+12</td><th scope="row"><code>msg_iovlen</code></th><td>Number of iovecs, from 1 through 1024.</td></tr>
+      <tr><td>+16</td><th scope="row"><code>msg_accrights</code></th><td>Address of the raw descriptor array.</td></tr>
+      <tr><td>+20</td><th scope="row"><code>msg_accrightslen</code></th><td>Descriptor array length in bytes.</td></tr>
+      <tr><td>+24</td><th scope="row">Receive flags</th><td>Optional output LONG with <code>MINT_MSG_RESULT</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Set <code>MINT_MSG_RIGHTS</code> (<code>0x10000000</code>) to use the descriptor fields. By default
+  they are ignored as in FreeMiNT. Native raw arrays use <code>gemdos_fd_t</code> elements and the legacy
+  traps use WORDs. <code>MINT_MSG_RESULT</code> (<code>0x20000000</code>) adds the result LONG to
+  <a href="/subsystems/gemdos/network/frecvmsg/">Frecvmsg</a> for <code>MSG_EOR</code>, <code>MSG_TRUNC</code>
+  and <code>MSG_CTRUNC</code>. <code>MSG_CMSG_CLOEXEC</code> (<code>0x40000000</code>) makes
+  received descriptors close-on-exec as they are published.</p>
+<p>OrthoTOS uses the classic m68k kernel traps. The pTOS-hosted ParaTOS translates the guest’s
+  WORD descriptors, big-endian scalar fields, and guest pointers including nested iovecs.
+  Socket payload bytes pass through unchanged.</p>
 </template>

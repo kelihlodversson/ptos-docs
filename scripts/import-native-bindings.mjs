@@ -19,15 +19,15 @@ for (const [, , count, shape, opcode] of dispatch.matchAll(/F\((\w+)\)[^\n]*W_N\
   gemdos[Number(opcode)] = { args, config: { '0x14': 'CONF_WITH_ALT_RAM', '0x15': 'CONF_WITH_VIDEL' }[opcode] };
 }
 assert.deepEqual(gemdos[0x3d], { args: 'PW', config: undefined });
-assert.equal(gemdos[0x4b].args, 'WLLL');
-assert.match(dispatch, /#if CONF_WITH_USER_ASPACE \|\| ARCH_ARM\s+\{ NI,[^\n]+0x4B: historical Pexec/);
+assert.match(dispatch, /\{ NI,[^\n]+0x4B: historical Pexec/);
 const { GEMDOS_PEXECVE } = defineNumbers(source('include/pexecve.h'));
 assert.match(dispatch, /if \(fn == GEMDOS_PEXECVE\)/);
 gemdos[GEMDOS_PEXECVE] = { args: 'WPPP', source: 'bdos/bdosmain.c' };
 const { GEMDOS_FPOLL_TIME64 } = defineNumbers(source('include/fpoll_abi.h'));
 assert.match(dispatch, /if \(fn == GEMDOS_FPOLL_TIME64\)/);
-assert.doesNotMatch(dispatch, /if \(fn == GEMDOS_F(?:POLL|SELECT)\)/);
-gemdos[GEMDOS_FPOLL_TIME64] = { args: 'PLLL', config: 'CONF_WITH_FPOLL_TIME64', source: 'bdos/bdosmain.c' };
+assert.match(dispatch, /if \(fn == GEMDOS_FPOLL\)\s+return xfpoll_legacy/);
+assert.match(dispatch, /if \(fn == GEMDOS_FSELECT\)/);
+gemdos[GEMDOS_FPOLL_TIME64] = { args: 'PLLL', source: 'bdos/bdosmain.c' };
 for (const [symbol, args] of Object.entries({
   DPATHCONF: 'PW', DCNTL: 'WPL', DREADLABEL: 'PPW', DWRITELABEL: 'PP',
 })) {
@@ -39,12 +39,12 @@ for (const [symbol, args] of Object.entries({
 for (const [symbol, args] of [['GEMDOS_SYNC', ''], ['GEMDOS_FSYNC', 'W']]) {
   const opcode = defineNumbers(source('include/shutdown.h'))[symbol];
   assert.ok(opcode && dispatch.includes('fn == ' + symbol), symbol);
-  gemdos[opcode] = { args, config: 'CONF_WITH_GEMDOS_SYNC' };
+  gemdos[opcode] = { args };
 }
 
 const { GEMDOS_FPIPE } = defineNumbers(source('include/fpipe.h'));
-assert.match(dispatch, /#if CONF_WITH_FPIPE\s+if \(fn == GEMDOS_FPIPE\)\s+return xfpipe\(POLL_ARG\(1\)\);/);
-gemdos[GEMDOS_FPIPE] = { args: 'P', config: 'CONF_WITH_FPIPE', source: 'bdos/bdosmain.c' };
+assert.match(dispatch, /if \(fn == GEMDOS_FPIPE \|\| fn == GEMDOS_FPIPE32\)\s+return xfpipe/);
+gemdos[GEMDOS_FPIPE] = { args: 'P', source: 'bdos/bdosmain.c' };
 
 const mint = source('bdos/mintproc.c');
 const mintNumbers = defineNumbers(source('bdos/mintproc.h'));
@@ -55,7 +55,7 @@ const mintArgs = {
 for (const [name, args] of Object.entries(mintArgs)) {
   const symbol = 'GEMDOS_' + name;
   assert.ok(symbol in mintNumbers && mint.includes('case ' + symbol + ':'), symbol);
-  gemdos[mintNumbers[symbol]] = { args, config: 'CONF_WITH_KPROC', source: 'bdos/mintproc.c' };
+  gemdos[mintNumbers[symbol]] = { args, source: 'bdos/mintproc.c' };
 }
 const signalNumbers = defineNumbers(source('include/mintsignal.h'));
 for (const [name, args] of Object.entries({
@@ -69,9 +69,9 @@ for (const [name, args] of Object.entries({
 
 const extendedNumbers = defineNumbers([dispatch, source('bdos/fs.h'), source('bdos/ssystem.h'), source('include/shutdown.h')].join('\n'));
 for (const [name, args, config] of [
-  ['SUPER', 'L', undefined], ['PSETLIMIT', 'WL', 'CONF_WITH_USER_ASPACE'],
-  ['FCNTL', 'WLW', 'CONF_WITH_USER_ASPACE'],
-  ['MVALIDATE', 'WPLP', 'CONF_WITH_USER_ASPACE'], ['MACCESS', 'PLW', 'CONF_WITH_USER_ASPACE'],
+  ['SUPER', 'L', undefined], ['PSETLIMIT', 'WL'],
+  ['FCNTL', 'WLW'],
+  ['MVALIDATE', 'WPLP'], ['MACCESS', 'PLW'],
   ['SYSCONF', 'W', 'CONF_WITH_SSYSTEM'], ['SHUTDOWN', 'L', 'CONF_WITH_GEMDOS_SHUTDOWN'],
 ]) {
   const symbol = 'GEMDOS_' + name;

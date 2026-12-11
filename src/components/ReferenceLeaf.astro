@@ -2,6 +2,8 @@
 import { formatHistoricalTables } from '../data/format-historical-tables';
 import Layout from './Layout.astro';
 import Masthead from './Masthead.astro';
+import NativeFdPrototype from './NativeFdPrototype.astro';
+import { nativeFdBinding, nativeFdCall } from '../data/native-descriptors';
 import Fact from './Fact.astro';
 import Availability from './Availability.astro';
 import ParameterList from './ParameterList.astro';
@@ -16,6 +18,12 @@ import { manualBreadcrumbs } from '../data/manual-structure';
 interface Props { name: string; record: ReferencePage }
 const { name, record } = Astro.props;
 const { parts, title, operation, targets, paraTos } = record;
+const wideDescriptor = nativeFdCall(name);
+const support = wideDescriptor ? {
+  '68k': nativeFdBinding(wideDescriptor, '68k'),
+  arm: nativeFdBinding(wideDescriptor, 'arm'),
+  x32: nativeFdBinding(wideDescriptor, 'x32'),
+} : targets;
 const location = referenceLocation(name);
 const subsystem = location?.chapter?.name ?? 'GEMDOS';
 const group = location?.group ?? subsystem;
@@ -26,6 +34,7 @@ const group = location?.group ?? subsystem;
     <Masthead {name} {title} {subsystem} />
     <section aria-labelledby="prm-prototype-heading">
       <h2 id="prm-prototype-heading" class="prm-section-heading">C Prototype</h2>
+      {wideDescriptor && <NativeFdPrototype {name} />}
       <pre class="prm-prototype"><code>{record.syntax}</code></pre>
     </section>
 
@@ -39,7 +48,7 @@ const group = location?.group ?? subsystem;
         <Fragment set:html={parts['return-note']} />
       </Fact>
       <Fact label="Availability">
-        <Availability history={parts.availability} support={targets} {paraTos}>
+        <Availability history={parts.availability} {support} {paraTos}>
           <Fragment set:html={parts['availability-note']} />
         </Availability>
       </Fact>
@@ -48,13 +57,19 @@ const group = location?.group ?? subsystem;
     <Fragment set:html={parts.section} />
 
     <TargetPanels>
-      <CallingConvention slot="68k" binding={targets['68k']} example={parts.assembly}>
+      <div slot="68k">
+        {wideDescriptor && <>
+          <CallingConvention binding={support['68k']} />
+          <h3 class="prm-section-heading">Classic GEMDOS binding</h3>
+        </>}
+        <CallingConvention binding={targets['68k']} example={parts.assembly}>
         {parts.legacyBinding && <div set:html={formatHistoricalTables(parts.legacyBinding)} />}
         {parts.arrays && <div set:html={formatHistoricalTables(parts.arrays)} />}
         <Fragment set:html={parts['68k-note']} />
-      </CallingConvention>
-      <CallingConvention slot="arm" binding={targets.arm} />
-      <CallingConvention slot="x32" binding={targets.x32}>
+        </CallingConvention>
+      </div>
+      <CallingConvention slot="arm" binding={support.arm} />
+      <CallingConvention slot="x32" binding={support.x32}>
         <Fragment set:html={parts['x32-note']} />
       </CallingConvention>
       <GfaBinding slot="gfa" code={parts.gfa} symbol={name} {subsystem} raw={record.gfaTrap} />

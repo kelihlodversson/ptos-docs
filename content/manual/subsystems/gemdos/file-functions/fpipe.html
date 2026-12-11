@@ -137,9 +137,9 @@ exists and in <a href="/os-variants/magic/">MagiC</a> as of Version 3.0.
 </template>
 
 <template data-part="notes">
-<p>With <code>CONF_WITH_FPIPE</code>, pTOS writes two 16-bit GEMDOS descriptors in native byte order.
-  The read end is at offset 0 and the write end at offset 2. Success returns <code>E_OK</code>.
-  If creation fails, both output words and the caller’s descriptor table stay unchanged. In an unmanaged PROCESS the call returns <code>EINVFN</code>.
+<p>The native SDK binding writes two signed 32-bit descriptors in native byte order.
+  The read end is at offset 0 and the write end at offset 4. The classic trap uses two signed WORDs, with the write end at offset 2. Success returns <code>E_OK</code>.
+  If creation fails, both output elements and the caller’s descriptor table stay unchanged. In an unmanaged PROCESS the call returns <code>EINVFN</code>.
   <a href="/subsystems/gemdos/file-functions/fdup/"><code>Fdup</code></a> can duplicate either end, and <a href="/subsystems/gemdos/file-functions/fforce/"><code>Fforce</code></a> can redirect a standard handle to it.
   The normal PROCESS inheritance rules apply, including across image replacement. The last reference to an end closes it.</p>
 <p>The pipe buffers 4096 bytes. A blocking write of up to 1024 bytes stays contiguous relative to competing writes.

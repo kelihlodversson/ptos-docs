@@ -3,7 +3,7 @@ import abi from './abi.json';
 import type { ManualPage } from './manual-articles';
 import type { Binding, Register } from './reference-content';
 import type { CPU } from './targets';
-import { pollConfig } from './polling';
+import { nativeFdBinding, nativeFdCall } from './native-descriptors';
 
 type Result = Binding & { source: string; extraSource?: string; sdkSource?: string; limitation?: string };
 type Gemdos = { args: string; config?: string; source?: string };
@@ -106,6 +106,14 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
   }
 
   if (page.subsystem === 'GEMDOS') {
+    const wideDescriptor = nativeFdCall(page.title);
+    if (wideDescriptor) return {
+      ...nativeFdBinding(wideDescriptor, cpu),
+      source: 'include/native_fd_abi.h',
+      extraSource: wideDescriptor.section === 'network' ? 'fs/unix_socket.c' : 'bdos/bdosmain.c',
+      sdkSource: wideDescriptor.section === 'network' ? 'include/mint/socket.h' : 'include/mint/native_fd.h',
+      limitation: wideDescriptor.section === 'network' ? 'Local AF_UNIX stream and sequenced-packet sockets.' : undefined,
+    };
     const entry = gemdos[opcode];
     const directory = ['dopendir', 'dreaddir', 'dxreaddir', 'drewinddir', 'dclosedir'].includes(name);
     if (directory || ['fpoll', 'fselect', 'fgetdta', 'fsetdta', 'fsfirst', 'fsnext'].includes(name)) {
@@ -121,8 +129,9 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
       return {
         status: 'implemented', scope: `${scope} · pt/libc userspace binding`,
         source: 'bdos/bdosmain.c', sdkSource: directory ? 'sources/cmpt_directory.c' : sdkSources[name],
-        limitation: poll ? requires(pollConfig) : 'Userspace binding. The native kernel does not dispatch the historical opcode.',
-        detail: adapter + (cpu === '68k' ? ' Installed OrthoTOS also handles the classic PRG trap.'
+        limitation: poll ? 'Requires a managed caller.' : 'Userspace binding. The native kernel does not dispatch the historical opcode.',
+        detail: adapter + (poll ? ' The kernel also dispatches the classic opcode with its legacy descriptor limits.'
+          : cpu === '68k' ? ' Installed OrthoTOS also handles the classic PRG trap.'
           : ' The native kernel does not dispatch the historical opcode.'),
       };
     }
@@ -148,9 +157,6 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
     };
     const limitations: Record<string, string> = {
       dcntl: 'Native pTOS implements FS_INFO (0xF100) for providers that supply identification.',
-      fpipe: 'Requires XFS and native descriptor polling. Other builds return EINVFN.',
-      fcntl: t('Supports F_GETFL (3), F_GETFD and F_SETFD. Additional commands depend on the open file’s driver.',
-        'Unterstützt F_GETFL (3). Mit CONF_WITH_XFS hängen weitere Befehle vom Treiber der geöffneten Datei ab.'),
       super: t('Switching to supervisor mode requires a single address space. Otherwise Super(1) reports user mode and attempts to switch return EACCDN.',
         'Der Wechsel in den Supervisormodus ist nur ohne getrennte Adressräume verfügbar. Andernfalls meldet Super(1) den Benutzermodus und ein Wechsel liefert EACCDN.'),
       maddalt: singleSpace,

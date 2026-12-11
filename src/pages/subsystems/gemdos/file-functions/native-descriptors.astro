@@ -1,0 +1,61 @@
+---
+import Layout from '../../../../components/Layout.astro';
+import SourceList from '../../../../components/SourceList.astro';
+import TableScroll from '../../../../components/TableScroll.astro';
+import { fdHex, localSocketsPath, nativeFdCalls } from '../../../../data/native-descriptors';
+import { manualBreadcrumbs } from '../../../../data/manual-structure';
+---
+<Layout title="Native GEMDOS descriptors" description="32-bit native pTOS file descriptors and classic TOS compatibility."
+  running="GEMDOS — File functions" breadcrumbs={manualBreadcrumbs('gemdos', 'file-functions')}>
+  <header class="directory-head"><h1>Native GEMDOS descriptors</h1></header>
+  <p>Native pTOS uses signed 32-bit file descriptors on 68k, ARM and x32. Use the usual GEMDOS function
+    names in pt/libc, and use <code>gemdos_fd_t</code> from <code>&lt;mint/native_fd.h&gt;</code> for raw descriptor
+    arrays. Rebuild native applications and libraries with the matching SDK and kernel. The POSIX wrappers
+    carry 32-bit descriptors even in the m68k short-int and fastcall multilibs.</p>
+
+  <h2 class="prm-section-heading ruled">Descriptor allocation and lifetime</h2>
+  <p>Descriptors belong to a PROCESS and are shared by its threads. Open chooses the lowest free
+    descriptor at or above 6. Native calls can allocate up to <code>INT32_MAX</code>. Classic calls
+    use the same table with a limit of 32767. Existing numeric identities survive fork and exec
+    subject to the descriptor’s inheritance flags. Closing an alias releases that descriptor’s close right.
+    Duplicates and inherited aliases share the underlying open-file description, including its position and status flags. An inherited directory starts with an independent enumeration cursor
+    at the parent’s position.</p>
+  <p>Native <code>Fpipe</code> and <code>Fsocketpair</code> publish two <code>gemdos_fd_t</code> values.
+    Classic traps publish two WORDs. Allocation failure leaves the output and descriptor namespace
+    intact. <a href={localSocketsPath + '#descriptor-passing'}>Socket descriptor passing</a> uses the same width rule.
+    Native opens of <code>CON:</code>, <code>AUX:</code> and <code>PRN:</code> allocate numbered descriptors.
+    The classic entries keep their BIOS device result encoding.</p>
+
+  <h2 class="prm-section-heading ruled">Raw trap selectors</h2>
+  <p>On m68k, push a WORD opcode followed in memory by the packed arguments and use <code>TRAP #1</code>.
+    Signed native descriptor arguments are LONGs. Results are signed LONGs. ARM enters with
+    <code>SVC #1</code> and x32 with GEMDOS class 1. Both use one register per argument.
+    The function pages show each target’s argument layout.</p>
+  <TableScroll label="Legacy and native GEMDOS selectors">
+    <table class="prm-rule-table prm-key-table">
+      <caption>Legacy and native GEMDOS selectors</caption>
+      <thead><tr><th scope="col">Function</th><th scope="col">Classic</th><th scope="col">Native</th></tr></thead>
+      <tbody>{nativeFdCalls.map(call => <tr>
+        <th scope="row"><a href={call.name === 'Fclose' ? '/reference/fclose/' :
+          `/subsystems/gemdos/${call.section}/${call.name.toLowerCase()}/`}>{call.name}</a></th>
+        <td><code>{fdHex(call.legacy)}</code></td><td><code>{fdHex(call.native)}</code></td>
+      </tr>)}</tbody>
+    </table>
+  </TableScroll>
+  <p>pTOS-specific calls keep their existing opcodes, including
+    <a href="/reference/dreadents/">Dreadents</a> and <a href="/reference/fpoll-time64/">Fpoll_time64</a>.
+    Legacy raw <a href="/subsystems/gemdos/file-functions/fpoll/">Fpoll</a> reports <code>POLLNVAL</code>
+    for descriptors above 32767. <a href="/subsystems/gemdos/file-functions/fselect/">Fselect</a> uses
+    masks for descriptors 0–31. Use <code>Fpoll_time64</code> for the full native range.</p>
+  <p>Build raw classic guest bindings with <code>PTLIBC_LEGACY_GEMDOS_FDS</code> before including the SDK headers.
+    OrthoTOS uses the classic kernel traps directly. The pTOS-hosted ParaTOS bridge translates classic layouts and
+    uses the bounded legacy entries when publishing guest handles.</p>
+
+  <SourceList sources={[
+    ['ptos', 'doc/native-fd-abi.txt', 'Descriptor lifetime and the native and classic ABIs'],
+    ['ptos', 'include/native_fd_abi.h', 'Native trap selectors and m68k argument widths'],
+    ['ptos', 'bdos/bdosmain.c', 'GEMDOS selector dispatch'],
+    ['libcmini', 'include/mint/native_fd.h', 'SDK descriptor type and selectors'],
+    ['paratos', 'host/ptos/README.txt', 'Classic guest descriptor bindings'],
+  ]} />
+</Layout>

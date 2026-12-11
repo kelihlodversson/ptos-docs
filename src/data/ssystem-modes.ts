@@ -26,7 +26,7 @@ export const ssystemModeGroups: { title: string; modes: Mode[] }[] = [
     { name: 'S_OSBUILDDATE', number: 4, args: ['0', '0'],
       result: 'Returns the build date in binary. Bits 31–24 hold the day, 23–16 the month and 15–0 the year.' },
     { name: 'S_OSFEATURES', number: 7, args: ['0', '0'],
-      result: 'Returns a bit mask. Bit 0 is set with CONF_WITH_USER_ASPACE. The swapping and storage encryption bits are clear.' },
+      result: 'Returns a bit mask. Bit 0 is set for process address-space protection. The swapping and storage encryption bits are clear.' },
     { name: 'S_KNAME', number: 900, args: ['buffer', 'bytes'],
       result: 'Copies the NUL-terminated string pTOS. Returns E_OK or ERANGE for a buffer shorter than five bytes.' },
     { name: 'S_CNAME', number: 910, args: ['buffer', 'bytes'],
@@ -37,13 +37,13 @@ export const ssystemModeGroups: { title: string; modes: Mode[] }[] = [
   { title: 'Cookies and system variables', modes: [
     { name: 'S_GETCOOKIE', number: 8, args: ['tag, slot, or 0', 'out or 0'],
       result: 'A key above 0xFFFF looks up a cookie value. A key from 1 through 0xFFFF reads the tag at a one-based slot. Zero queries jar capacity. With out = 0 the value is returned directly. A non-null out receives a 32-bit value and the call returns E_OK. Missing tags or out-of-range slots return ERR (−1).',
-      condition: 'On CONF_WITH_USER_ASPACE builds, a lookup by tag treats cookies containing kernel pointers as missing.' },
+      condition: 'A lookup by tag treats cookies containing kernel pointers as missing.' },
     { name: 'S_SETCOOKIE', number: 9, args: ['tag', 'value'],
       result: 'Sets or inserts a 32-bit cookie value. Returns E_OK or ENSMEM if the jar has no room for a new entry.' },
     { name: 'S_DELCOOKIE', number: 26, args: ['tag', '0'],
       result: 'Removes a cookie. Returns E_OK or ERR (−1) if the tag is absent.' },
     { name: 'S_GETLVAL', number: 10, args: ['TOS address', '0'],
-      result: 'Reads a mapped 32-bit system variable. Returns zero for a kernel pointer on CONF_WITH_USER_ASPACE builds.' },
+      result: 'Reads a mapped 32-bit system variable. Returns zero for a kernel pointer.' },
     { name: 'S_GETWVAL', number: 11, args: ['TOS address', '0'],
       result: 'Returns a mapped 16-bit system variable, zero-extended.' },
     { name: 'S_GETBVAL', number: 12, args: ['TOS address', '0'],
@@ -52,8 +52,8 @@ export const ssystemModeGroups: { title: string; modes: Mode[] }[] = [
       name, number, args: ['TOS address', 'value'],
       result: `Writes the low ${bits} bits of value to a mapped system variable and returns E_OK.`,
       condition: name === 'S_SETBVAL'
-        ? 'With CONF_WITH_USER_ASPACE, user processes can only write conterm at 0x0484. Other byte addresses return EACCDN.'
-        : 'Returns EACCDN for user callers on CONF_WITH_USER_ASPACE builds.',
+        ? 'User processes can only write conterm at 0x0484. Other byte addresses return EACCDN.'
+        : 'Returns EACCDN for user callers.',
     } satisfies Mode)),
   ] },
   { title: 'pTOS extensions', modes: [

@@ -21,7 +21,7 @@
     "A failed output copy leaves the completion available to a subsequent join. Joining a THREAD leaves PROCESS child status and GUI notifications independent."
   ],
   "result": "Zero on success. The optional output zero-extends the raw 16-bit THREAD status, including 0xFFFF for a fault. ESRCH covers unknown or foreign TIDs, EDEADLK covers self or cyclic joins, EACCDN covers a competing claim, and EIMBA covers invalid output.",
-  "config": "Requires a managed user process with CONF_WITH_MULTITHREADING. This option defaults on for eligible x32, ARMv7 and 68k builds with user address spaces. Unmanaged or disabled calls return EINVFN.",
+  "config": "Requires managed native scheduling. The scheduler is built into supported pTOS kernels. Unmanaged or disabled calls return EINVFN.",
   "paraTos": "Neither the POSIX nor the pTOS-hosted 68k guest dispatcher exposes this opcode.",
   "sources": [
     [

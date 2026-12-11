@@ -26,6 +26,21 @@ short mt_wind_draw_end(AES_WINDOW_SCOPE *scope, AESGLOBAL *global);`}</code></pr
     A successful begin holds a display update and end restores the previous target. Closing or changing
     window geometry revokes the old selection. The functions return 1 on success and 0 on failure.</p>
 
+  <h2 id="classic-redraw" class="prm-section-heading ruled">Classic redraw messages</h2>
+  <p>libaes selects the retained target and clip for a classic <code>WM_REDRAW</code> as it delivers the message.
+    If another client holds the display during a mouse gesture, libaes can defer the message until redraw is safe.
+    Draw the rectangle in the message or iterate the window’s visible rectangles. The temporary selection belongs
+    to the receiving thread. For a new native application, use the explicit scopes above.</p>
+
+  <h2 id="opaque-moves" class="prm-section-heading ruled">Opaque window moves</h2>
+  <p>With <code>CONF_WITH_AES_OPAQUE_MOVES</code>, AES previews title-bar dragging at 70% opacity using
+    retained CDIS content. The option defaults on for eligible ARM and x32 builds and off on m68k.
+    When the desktop or a visible window lacks complete backing, AES uses the XOR outline.
+    On release AES sends <code>WM_MOVED</code>. Apply the rectangle with <code>wind_set(WF_CURRXYWH)</code>.
+    The preview stays at the drop position at full opacity until the application responds, a new pointer
+    press cancels it, or one second elapses.</p>
+  <p>The <a href="/reference/cuis-window-move-preview/">CUIS preview service</a> is the kernel-side operation.</p>
+
   <h2 id="xor-overlay" class="prm-section-heading ruled">Temporary XOR overlay</h2>
   <pre class="prm-prototype"><code>{`short mt_graf_xor_begin(const GRECT *bounds, AES_XOR_SCOPE *scope,
                         AESGLOBAL *global);

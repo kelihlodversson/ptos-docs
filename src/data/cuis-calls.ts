@@ -157,6 +157,14 @@ export const cuisGroups: CuisGroup[] = [
         result: 'E_OK on success or a negative GEMDOS error.',
       },
       {
+        name: 'CUIS_WINDOW_MOVE_PREVIEW', opcode: 100, handler: 'cuis_window_service',
+        title: 'Preview an opaque window move',
+        parameters: [window, x, y, ['state', 'ULONG', 'CUIS_MOVE_CANCEL (0), CUIS_MOVE_DRAG (1), or CUIS_MOVE_RELEASE (2).']],
+        detail: 'Requires CONF_WITH_AES_OPAQUE_MOVES. Drag requires display ownership, pointer capture for the move gesture, and complete retained backing for the scene. The preview uses 70% opacity while dragging. Release holds the proposed position at full opacity until the application commits it, the next pointer press, or a one-second timeout. The call leaves logical window geometry to CUIS_WINDOW_CONFIGURE.',
+        result: 'E_OK on success, EACCDN for missing ownership or unavailable backing, EAGAIN for a foreign display owner, EINVAL for invalid geometry or state, or EINVFN when disabled.',
+        related: ['CUIS_WINDOW_CONFIGURE', 'CUIS_WINDOW_SURFACE'],
+      },
+      {
         name: 'CUIS_WINDOW_DESTROY', opcode: 5, handler: 'cuis_window_service', title: 'Release a native window',
         parameters: [window],
         detail: 'Removes the window from display and input routing, discards its clipping snapshots and releases the handle.',
@@ -265,7 +273,7 @@ export const cuisGroups: CuisGroup[] = [
         parameters: [defaultSession, ['acquire', 'ULONG', '0 releases, 1 acquires or nests, and CUIS_MOUSE_FRESH (2) starts an isolated grab.'],
           ['block', 'ULONG', '0 polls, 1 waits for availability. Use 0 for release.']],
         detail: 'A fresh grab is refused if the caller already holds the mouse. CUIS routes pointer input to the grab owner until its last release.',
-        result: 'E_OK, EAGAIN if a nonblocking acquire would wait, or another negative GEMDOS error.',
+        result: 'E_OK, EAGAIN if a nonblocking acquire would wait, EACCDN if the mouse owner must defer behind a foreign display owner, or another negative GEMDOS error.',
       },
       {
         name: 'CUIS_KEYBOARD_LOCK', opcode: 48, handler: 'cuis_keyboard_lock', title: 'Acquire or release a modal keyboard grab',
@@ -315,9 +323,9 @@ export const cuisGroups: CuisGroup[] = [
     calls: [
       {
         name: 'CUIS_DISPLAY_LOCK', opcode: 35, handler: 'cuis_display_lock', title: 'Acquire or release display update ownership',
-        parameters: [defaultSession, ['acquire', 'ULONG', '1 acquires or nests. 0 releases one level.'], ['block', 'ULONG', '0 polls, 1 waits. Use 0 for release.']],
+        parameters: [defaultSession, ['acquire', 'ULONG', '1 acquires or nests. 0 releases one level.'], ['block', 'ULONG', '0 polls, 1 waits, 2 (CUIS_DISPLAY_TRY_REDRAW) probes with lock-order conflict reporting. Use 0 for release.']],
         detail: 'The final release clears clipping snapshots and ends any staged surface paint for the owner. A mouse owner cannot block behind a foreign display owner.',
-        result: 'E_OK, EAGAIN if a nonblocking acquire would wait, or another negative GEMDOS error.',
+        result: 'E_OK, EAGAIN if a nonblocking acquire would wait, EACCDN if the mouse owner must defer behind a foreign display owner, or another negative GEMDOS error.',
       },
       {
         name: 'CUIS_DISPLAY_REDRAW', opcode: 49, handler: 'cuis_display_redraw', title: 'Mark a screen rectangle for redraw',
@@ -398,6 +406,7 @@ export const cuisGroups: CuisGroup[] = [
           ['fd', 'ULONG', 'CDIS surface fd. CUIS_SURFACE_DETACH (0xFFFFFFFF) detaches a window or background surface.'],
           ['x', 'ULONG', 'Horizontal backing offset within the window, in pixels.'],
           ['y', 'ULONG', 'Vertical backing offset within the window, in pixels.'],
+          ['options', 'ULONG', '0 for an ordinary bind, CUIS_SURFACE_DRAWN (1) for complete backing, or CUIS_SURFACE_PARTIAL (2) for clipped or incomplete backing.'],
         ],
         detail: 'Requires CONF_WITH_CDIS_SURFACES. The offsets must be zero for overlay windows, the menu bar, the background and detach. Menu-bar binding requires an active menu paint transaction on the calling thread. Binding retains the file description, and replacement acquires the new surface before releasing the old one.',
         result: 'E_OK or a negative GEMDOS error.',

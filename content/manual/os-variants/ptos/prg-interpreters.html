@@ -72,6 +72,11 @@
   supported <a href="/subsystems/gemdos/signals/#paratos-signals">MiNT signal calls</a> at guest boundaries.
   Native pTOS-hosted ParaTOS supports an optional shared libvdi adapter on ARM and x32.</p>
 
+<p>Classic guest handles use the bounded kernel ABI. <code>Fpipe</code>, <code>Fsocketpair</code> and raw
+  received rights return guest-order WORDs. Private search cursors use full-width native descriptors.
+  See <a href="/subsystems/gemdos/file-functions/native-descriptors/">native descriptors</a> and
+  <a href="/subsystems/gemdos/network/">local sockets</a>.</p>
+
 <h3 id="paratos-vdi">ParaTOS VDI</h3>
 <p>Build with <code>PTOS_VDI_LIBRARY</code>, <code>PTOS_SHARED_LIBC</code> and <code>PTOS_KERNEL_DIR</code> for the target.
   Install <code>LD.SO</code>, <code>LIBC.SO</code>, <code>LIBCMPT.SO</code>, <code>LIBVDI.SO</code> and <code>LIBFT2.SO</code>
@@ -83,19 +88,27 @@
   supplies virtual workstation, drawing, clipping, inquiry and raster operations. Guest VDI callbacks and
   font chains are unsupported. The POSIX build has no graphics adapter.</p>
 
+<h3 id="paratos-line-a">ParaTOS Line-A</h3>
+<p>ARM and x32 builds with native VDI expose a per-image Line-A table and 68k stubs. The bridge provides
+  initialization, pixel reads and writes, solid lines, spans and rectangles, mouse visibility and raster copies.
+  The font table is empty. Unsupported operations return <code>ENOSYS</code>. Geometry outside the 68k table fields
+  returns <code>ERANGE</code>, and reversed clip bounds leave the target untouched.</p>
+<p>For GEMBench, supervisor byte reads at <code>0xFFFFFC00</code> and <code>0xFFFFFC02</code> report an idle
+  keyboard ACIA. Keyboard and mouse input continue through AES and BIOS.</p>
+
 <h3 id="paratos-aes">ParaTOS AES image</h3>
 <p>ParaTOS main can run classic GEM applications under ARM and x32 pTOS. Build with
   <code>PARATOS_GUEST_AES=ON</code> and the shared VDI options above. Set <code>PARATOS_M68K_CC</code>
   if the build cannot find your pTOS SDK or MiNT ELF m68k compiler. Use a matching pTOS kernel with
   <code>CONF_WITH_LIBAES</code> and <code>CONF_WITH_CDIS_SURFACES</code>. Install the native shared runtime
-  and register the PRG signature as usual. The current ParaTOS main contains this image support.
-  The ParaTOS revision bundled at this pTOS source pin covers the OrthoTOS integration.</p>
-<p>The build embeds <code>libaes.img</code> into <code>para.tos</code>. AES selector 200 redirects the guest PC
-  to the m68000 image entry and stores the continuation in <code>A2</code>. AESPB dispatch, resource relocation
-  and AES USERDEF callbacks execute in the guest. The VDI adapter can draw into the current application’s native CDIS redraw context.</p>
+  and register the PRG signature as usual. The current pTOS submodule revision includes this image support.</p>
+<p>The build embeds <code>libaes.img</code> into <code>para.tos</code>. AES selector 200 saves guest <code>A7</code> and the continuation, then enters the m68000 image on a dedicated stack.
+  The image returns through an internal trap which restores them. Nested calls, including from USERDEF, get their own
+  stacks. A USERDEF callback may switch briefly to an application stack and must restore its AES stack before returning.
+  The VDI adapter can draw into the current application’s native CDIS redraw context.</p>
 <p>With the image enabled, guest <code>membot</code> is <code>0x00020000</code> and <code>memtop</code> is
   <code>0x00e00000</code>. The image starts at <code>memtop</code>, above the guest allocation arena.
-  Its TEXT and RODATA are read-only and its DATA and BSS are guest-writable. The native CPU cannot execute the image.
+  Its TEXT and RODATA are read-only. DATA, BSS and AES stacks are guest-writable. The AES stack pool stays outside the guest heap. The native CPU cannot execute the image.
   ParaTOS saves writable image data per guest basepage across task switches. Guest
   <a href="/subsystems/gemdos/memory-management/mxalloc/">Mxalloc()</a> accepts the MiNT global selector,
   ignores bit 3 and falls back to ordinary guest RAM for a preferred TT-RAM request. Allocations stay

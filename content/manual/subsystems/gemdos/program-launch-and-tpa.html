@@ -48,7 +48,9 @@
 <section aria-labelledby="elf-startup">
 <h2 id="elf-startup" class="prm-section-heading ruled">ELF startup and memory in pTOS</h2>
 <p>A native process has private user pages. For static ELF, the kernel maps its load segments, prepares the basepage and stack, and enters at <code>AT_ENTRY</code>.
-  For a <code>PT_INTERP</code> launch, it also maps the runtime linker and enters it first. The linker resolves shared-library dependencies before entering the application.</p>
+  For a <code>PT_INTERP</code> launch, it also maps the runtime linker and enters it first. The linker resolves shared-library dependencies before entering the application.
+  The executable and interpreter use <a href="/subsystems/gemdos/the-program-format/#file-backed-images">private file-backed segments</a>
+  for dynamic launches. The static loader places an eager image.</p>
 <p>The initial stack contains <code>argc</code>, <code>argv</code>, <code>envp</code> and the auxiliary vector. Use <code>AT_PTOS_BASEPAGE</code> to find the basepage.
   The image and stack have their own ranges. Use ELF <code>PT_LOAD</code> records for individual segment boundaries.
   Link pt/libc’s <code>elfcrt0.o</code> for native static and shared C programs.

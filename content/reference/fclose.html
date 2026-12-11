@@ -27,13 +27,13 @@
   "params": [
     [
       "handle",
-      "Signed 16-bit file handle to close."
+      "The descriptor to close. The pTOS SDK takes a signed 32-bit gemdos_fd_t. The classic binding takes a signed 16-bit handle."
     ]
   ],
   "targets": {
     "68k": {
       "status": "implemented",
-      "scope": "Native pTOS GEMDOS",
+      "scope": "Classic GEMDOS",
       "detail": "TRAP #1 uses the caller’s word-aligned argument stack and returns through D0. Adjust SP by four bytes after return.",
       "stack": {
         "caption": "Caller stack at GEMDOS trap entry",

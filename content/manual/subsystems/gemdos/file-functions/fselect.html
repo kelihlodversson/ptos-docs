@@ -186,10 +186,9 @@ As of the first in MultiTOS integrated MiNT version 1.04 and
 
 <pre class="prm-code"><code>int Fselect(unsigned short timeout, void *read_mask, void *write_mask, void *except_mask);</code></pre>
 
-<p>The pTOS binding in pt/libc calls native <code>Fpoll_time64</code> (opcode <code>0x194</code>) on all three architectures. OrthoTOS handles the original m68k trap for guest PRGs. The native readiness interface requires
-<code>CONF_WITH_FPOLL_TIME64</code> and a supported managed caller.</p>
+<p>The pTOS binding in pt/libc calls native <code>Fpoll_time64</code> (opcode <code>0x194</code>) on all three architectures. The kernel also services the original trap. Readiness waits require a supported managed caller.</p>
 
-<p>ParaTOS supports this legacy call through its POSIX backend. The pTOS-hosted guest dispatcher leaves it unimplemented.</p>
+<p>The pTOS-hosted ParaTOS bridge supports the classic call and converts its output back to guest byte order. The POSIX backend also supports it.</p>
 </template>
 
 <template data-part="assembly">

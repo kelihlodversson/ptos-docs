@@ -44,10 +44,10 @@ assert.doesNotMatch(x32Trap, /VDI_SERVICE_CLASS/);
 
 const dispatch = fromKernel('bdos/bdosmain.c');
 assert.match(dispatch, /F\(xclose\).*W_N\(1,W\).*0x3E/);
-assert.match(dispatch, /F\(xexec\).*W_N\(4,WLLL\).*0x4B/);
-assert.match(dispatch, /#if CONF_WITH_USER_ASPACE \|\| ARCH_ARM\s+\{ NI,[^\n]+0x4B: historical Pexec/);
-assert.match(dispatch, /#if CONF_WITH_PEXECVE\s+if \(fn == GEMDOS_PEXECVE\)/);
+assert.match(dispatch, /\{ NI,[^\n]+0x4B: historical Pexec/);
+assert.match(dispatch, /if \(fn == GEMDOS_PEXECVE\)/);
 const m68k = fromSdk('include/mint/osbind.h');
+assert.match(m68k, /trap_1_wl\(GEMDOS_FCLOSE32,\(gemdos_fd_t\)\(handle\)\)/);
 assert.match(m68k, /trap_1_ww\(\(short\)\(0x3E\),\(short\)\(handle\)\)/);
 assert.match(m68k, /trap_1_wwlll\(\(short\)\(0x4B\),\(short\)\(mode\),\(long\)\(prog\),/);
 assert.match(fromSdk('include/mint/mintbind.h'), /trap_1_wwll\(0x154, \(short\)\(mode\), \(long\)\(arg1\), \(long\)\(arg2\)\)/);
@@ -111,21 +111,20 @@ for (const [name, value] of pollCall.eventFlags) {
   assert.equal(define(pollHeader, `PTOS_${name}`), value, name);
   assert.equal(define(sdkPollHeader, name), value, name);
 }
-assert.match(dispatch, /#if CONF_WITH_FPOLL_TIME64[\s\S]*?POLL_ARG\(3\) << 32\) \| \(ULONG\)POLL_ARG\(4\)/);
-assert.doesNotMatch(dispatch, /if \(fn == GEMDOS_F(?:POLL|SELECT)\)/);
+assert.match(dispatch, /if \(fn == GEMDOS_FPOLL_TIME64\)[\s\S]*?POLL_ARG\(3\) << 32\) \| \(ULONG\)POLL_ARG\(4\)/);
+assert.match(dispatch, /if \(fn == GEMDOS_FPOLL\)\s+return xfpoll_legacy/);
+assert.match(dispatch, /if \(fn == GEMDOS_FSELECT\)/);
 const sdkPoll = fromSdk('sources/cmpt_poll.c');
 assert.match(sdkPoll, /Fpoll_time64\(fds, nfds, timeout_ms < 0 \? -1 : timeout_ms\)/);
 assert.match(sdkPoll, /timeout \? \(int64_t\)timeout : -1/);
 assert.match(sdkPoll, /masks\[i\] \|= masks\[j\];\s+output\[j\] = NULL;/);
 assert.equal(define(fromKernel('bdos/fs.h'), 'GEMDOS_FCNTL'), 0x104);
 assert.equal(define(fromKernel('bdos/fs.h'), 'GEMDOS_F_GETFL'), 3);
-assert.match(dispatch, /#if CONF_WITH_USER_ASPACE\s+if \(fn == GEMDOS_FCNTL\)/);
+assert.match(dispatch, /if \(fn == GEMDOS_FCNTL\) \{\s+if \(native_fd\)/);
 const fileClose = fromKernel('bdos/fsclose.c');
-assert.match(fileClose, /if \(command == GEMDOS_F_GETFL\) \{\s+#if CONF_WITH_FPIPE[\s\S]*?return xfs_handle_status_flags\(&handle\);[\s\S]*?return file_open_mode\(&handle\);/);
+assert.match(fileClose, /if \(command == GEMDOS_F_GETFL\) \{[\s\S]*?return xfs_handle_status_flags\(&handle\);[\s\S]*?return file_open_mode\(&handle\);/);
 assert.match(fileClose, /if \(!handle.bios && handle.slot->f_xfs\)\s+return DISK_CALL\(xfs_handle_user_ioctl\(&handle, command, arg\)\);/);
-const xfsConfig = fromKernel('fs/Kconfig');
-assert.match(xfsConfig, /config CONF_WITH_XFS\s+def_bool y\s+select CONF_WITH_KPROC/);
-assert.match(fromKernel('bios/Kconfig'), /config CONF_WITH_VIRTIO_9P\s+bool [^\n]+\s+depends on CONF_WITH_VIRTIO && CONF_WITH_XFS/);
+assert.match(fromKernel('bios/Kconfig'), /config CONF_WITH_VIRTIO_9P\s+bool [^\n]+\s+depends on CONF_WITH_VIRTIO/);
 assert.match(fromKernel('bios/Kconfig'), /config CONF_VIRTIO_9P_DRIVE[\s\S]*?default 16\s+range 0 25/);
 assert.equal(define(fromKernel('fs/xfs.h'), 'PTOS_XFS_EXT_VERSION'), 1);
 assert.equal(define(fromKernel('bdos/mem.h'), 'OSM_PAYLOAD_BYTES'), 128);
@@ -165,6 +164,8 @@ for (const [mode, selector] of [['START_ATTRS', 101], ['DEFER_ATTRS', 300], ['CA
 }
 assert.equal(define(fromKernel('include/process_fd_abi.h'), 'GEMDOS_PFDOPEN'), get('Pfdopen').opcode);
 assert.equal(define(fromSdk('include/mint/dreadents.h'), 'GEMDOS_DREADENTS'), get('Dreadents').opcode);
+assert.match(fromSdk('include/mint/mintbind.h'), /trap_1_wllll\(GEMDOS_DREADENTS,\(gemdos_fd_t\)\(fd\)/);
+assert.equal(get('Dreadents').args[0][1], 4);
 assert.match(dispatch, /if \(fn == GEMDOS_DREADENTS\)/);
 assert.match(dispatch, /if \(fn == GEMDOS_PFDOPEN\)/);
 assert.equal(define(fromKernel('include/gem_shelw.h'), 'SWM_LAUNCHACC'), 3);
@@ -273,6 +274,11 @@ assert.match(errors, /^#define EPIPE\s+-81L/m);
 assert.match(fromKernel('bdos/arch/m68k/uspace.c'), /BOOL ksignal_backend_ready\(void\)\s*\{[^}]*return mcpu == 40;/);
 console.log('Verified CUIS polling, bound descriptor and signal layouts against the pinned C headers');
 assert.equal(define(cuis, 'CUIS_STREAM_READ_ORIGIN'), 2);
+assert.equal(define(cuis, 'CUIS_WINDOW_MOVE_PREVIEW'), 100);
+assert.equal(define(cuis, 'CUIS_SURFACE_DRAWN'), 1);
+assert.equal(define(cuis, 'CUIS_SURFACE_PARTIAL'), 2);
+assert.equal(define(cuis, 'CUIS_DISPLAY_TRY_REDRAW'), 2);
+assert.equal(define(cuisPollHeader, 'CUIS_POLL_REDRAW_DISPLAY'), 2);
 assert.equal(define(cuis, 'CUIS_SESSION_BE_WORDS'), 2);
 assert.equal(define(cuis, 'CUIS_STREAM_WORDS'), 0x80000000);
 assert.equal(define(cuis, 'CUIS_BARRIER_ACQUIRE_WORDS'), 2);
@@ -284,16 +290,14 @@ function configBody(name) {
   assert.ok(definition, name);
   return definition.split('\nconfig ')[0].split('\n    help')[0];
 }
-assert.match(configBody('CONF_WITH_PEXECVE'), /def_bool CONF_WITH_MULTITHREADING \|\| CONF_WITH_NATIVE_ABI/);
-assert.match(configBody('CONF_WITH_MULTITHREADING'), /depends on CONF_WITH_USER_ASPACE\s+default y/);
-assert.match(configBody('CONF_WITH_PREEMPTION'), /depends on CONF_WITH_MULTITHREADING[\s\S]+default y/);
-assert.match(configBody('CONF_WITH_EXEC_REPLACE'), /depends on CONF_WITH_MULTITHREADING\s+depends on CONF_WITH_ELF_LOADER\s+default y/);
+assert.match(configBody('CONF_WITH_PEXECVE'), /def_bool y/);
+assert.match(configBody('CONF_WITH_PREEMPTION'), /depends on ARCH_X86_64 \|\| \(ARCH_ARM && CPU_ARMV7\)[\s\S]+default y/);
+assert.match(configBody('CONF_WITH_EXEC_REPLACE'), /def_bool y/);
 const fork = configBody('CONF_WITH_FORK');
 assert.match(fork, /depends on CONF_WITH_EXEC_REPLACE[\s\S]+!CONF_M68K_ROM_WINDOW && !CONF_WITH_MFASTCALL[\s\S]+default y/);
 assert.doesNotMatch(fork, /CONF_WITH_DEMAND_PAGING/);
-assert.match(configBody('CONF_WITH_MMAP'), /depends on CONF_WITH_USER_ASPACE && CONF_WITH_DEMAND_PAGING/);
-assert.match(configBody('CONF_WITH_FPOLL_TIME64'), /def_bool CONF_WITH_PROCESS_FILES && CONF_WITH_USER_COPY\s+depends on !TARGET_AMIGA_ROM \|\| CONF_AMIGA_ROM_512K/);
-assert.match(fromKernel('bdos/proc.c'), /#if CONF_WITH_EXEC_REPLACE\s+if \(flag == PE_EXEC_REPLACE\) return proc_exec_replace/);
+assert.match(configBody('CONF_WITH_MMAP'), /depends on CONF_WITH_DEMAND_PAGING/);
+assert.match(fromKernel('bdos/proc.c'), /if \(flag == PE_EXEC_REPLACE\) return proc_exec_replace/);
 assert.match(fromKernel('lib/aes/application.c'), /global->ap_id = \(short\)identity.client_id/);
 assert.match(fromSdk('include/mint/mintbind.h'), /#define Ptermgrp\(status\).*0x192/);
 assert.match(show(guest, paratos, 'host/posix/README.md'), /The first staged launch copies the accessible RAM/);
@@ -356,7 +360,8 @@ const guestIntegration = execFileSync('git', ['-C', kernel, 'ls-tree', ptos.revi
 assert.ok(guestIntegration.includes(paraTosIntegration.revision));
 assert.match(show(guest, paratos, 'host/ptos/CMakeLists.txt'), /option\(PARATOS_GUEST_AES [^\n]+ OFF\)/);
 const guestAes = show(guest, paratos, 'host/ptos/aes_image.c');
-assert.match(guestAes, /m68k_set_reg\(M68K_REG_A2,m68k_get_reg\(NULL,M68K_REG_PC\)\)/);
+assert.match(guestAes, /stack->caller_sp = m68k_get_reg\(NULL,M68K_REG_SP\);\s+stack->continuation = m68k_get_reg\(NULL,M68K_REG_PC\)/);
+assert.match(guestAes, /m68k_set_reg\(M68K_REG_SP,stack->caller_sp\);\s+m68k_set_reg\(M68K_REG_PC,stack->continuation\)/);
 assert.match(guestAes, /m68k_set_reg\(M68K_REG_PC,entry\)/);
 assert.match(show(guest, paratos, 'tests/ptos/kernel.cmake'), /ptos_kernel_aes_image/);
 assert.match(show(guest, paratos, 'gemdos/gemdos_dispatch.c'), /PosixSignalDeliverAfterPause\(pause_mask\)/);
@@ -400,3 +405,56 @@ execFileSync('cc', ['-std=c11', '-x', 'c', '-fsyntax-only', '-'], {
   input: [...recordHeaders, ...recordLayouts].join('\n'),
 });
 console.log('Verified native directory, process descriptor, typed launch and display ABIs');
+
+const { nativeFdCalls, nativeFdBinding } = await import('../src/data/native-descriptors.ts');
+const nativeDescriptors = fromKernel('include/native_fd_abi.h');
+const sdkDescriptors = fromSdk('include/mint/native_fd.h');
+const socketAbi = fromKernel('include/unix_socket_abi.h');
+const sdkSocket = fromSdk('include/mint/socket.h');
+const socketArities = new Map([...socketAbi.matchAll(/((?:case GEMDOS_\w+:\s*)+)return (\d+);/g)]
+  .flatMap(([, cases, count]) => [...cases.matchAll(/case (GEMDOS_\w+):/g)].map(([, name]) => [name, Number(count)])));
+assert.match(socketAbi, /default: return 3;/);
+for (const call of nativeFdCalls) {
+  const selector = 'GEMDOS_' + call.name.toUpperCase();
+  assert.equal(define(nativeDescriptors, selector + '32'), call.native, call.name);
+  assert.equal(define(sdkDescriptors, selector + '32'), call.native, call.name);
+  const stack = nativeFdBinding(call, '68k').stack;
+  const widths = stack.fields.slice(1).map(field => field.bytes);
+  if (call.section === 'network') {
+    assert.equal(define(socketAbi, selector), call.legacy, call.name);
+    assert.deepEqual(widths, Array(socketArities.get(selector) ?? 3).fill(4), call.name);
+  } else if (call.name === 'Fpipe') {
+    assert.equal(define(fromKernel('include/fpipe.h'), selector), call.legacy);
+    assert.deepEqual(widths, [4]);
+  } else {
+    const [, opcode, shape, words] = new RegExp(
+      `X\\(${selector}32,\\s+(0x[0-9a-f]+),\\s+"([lw]+)",\\s+(\\d+)\\)`,
+    ).exec(nativeDescriptors);
+    assert.equal(Number(opcode), call.legacy, call.name);
+    assert.deepEqual(widths, [...shape].map(width => width === 'w' ? 2 : 4), call.name);
+    assert.equal(stack.bytes, 2 * Number(words), call.name);
+  }
+}
+assert.match(sdkDescriptors, /typedef int32_t gemdos_fd_t;/);
+assert.match(dispatch, /unix_socket_call\(fn, args, wide \? INT32_MAX : INT16_MAX\)/);
+for (const [name, value] of Object.entries({ MSG_RIGHTS: 0x10000000, MSG_RESULT: 0x20000000, MSG_CMSG_CLOEXEC: 0x40000000 })) {
+  assert.equal(define(socketAbi, 'PTOS_' + name), value, name);
+  assert.equal(define(sdkSocket, 'MINT_' + name), value, name);
+}
+const socketLayouts = [
+  structCheck('PTOS_SOCKET_MSG', 24, 4,
+    ['name', 'namelen', 'iov', 'iovlen', 'rights', 'rightslen'].map((name, slot) => ({ name, offset: slot * 4, bytes: 4 }))),
+  structCheck('PTOS_SOCKET_IOV', 8, 4, [
+    { name: 'base', offset: 0, bytes: 4 }, { name: 'len', offset: 4, bytes: 4 },
+  ]),
+];
+execFileSync('cc', ['-std=c11', '-x', 'c', '-fsyntax-only', '-'], {
+  input: ['#include <stddef.h>', fromKernel('include/portab.h'), socketAbi, ...socketLayouts].join('\n'),
+});
+assert.match(fromKernel('include/ptos_xfs.h'), /int32_t links;/);
+assert.match(fromKernel('bdos/build.mk'), /^obj-y \+= elfld\.o$/m);
+assert.match(fromKernel('bdos/build.mk'), /^obj-y \+= fpoll\.o process_fd\.o$/m);
+assert.match(fromKernel('fs/build.mk'), /^obj-y \+= pipe_xfs\.o unix_socket\.o$/m);
+const interp = fromKernel('bdos/elfinterp.c');
+assert.match(interp, /kproc_set_interpreter\(pd, &main_plan, main_source.backing,\s+&interp_plan, interp_source.backing/);
+console.log(`Verified ${nativeFdCalls.length} native file and socket selectors, 68k argument layouts, raw socket records and file-backed ELF load sources`);

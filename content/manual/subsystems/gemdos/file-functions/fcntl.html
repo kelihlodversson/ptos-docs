@@ -828,19 +828,21 @@ As of the first in MultiTOS integrated MiNT version 1.04, and
 </template>
 
 <template data-part="notes">
-<p>Native pTOS builds with <code>CONF_WITH_USER_ASPACE</code> implement <code>Fcntl(handle, 0L, F_GETFL)</code>
+<p>pTOS implements <code>Fcntl(handle, 0L, F_GETFL)</code>
 with command value <code>3</code>. The <code>arg</code> slot is ignored. The result is the open access mode
 <code>0</code> for read-only, <code>1</code> for write-only or <code>2</code> for read/write. BIOS device handles
-      report <code>2</code>. On XFS builds with <code>CONF_WITH_FPIPE</code>, the result also includes the open description’s shared <code>O_NDELAY</code> bit if set. Invalid descriptors return a negative lookup error such as <code>EIHNDL</code>.</p>
+      report <code>2</code>. The result also includes the open description’s shared <code>O_NDELAY</code> bit if set. Invalid descriptors return a negative lookup error such as <code>EIHNDL</code>.</p>
 
 <h3 id="ptos-descriptor-flags" class="prm-section-heading">Descriptor flags and process observation</h3>
 <p><code>F_GETFD</code> and <code>F_SETFD</code> read and change flags of one managed descriptor. <code>FD_CLOEXEC</code> (1)
   closes it on exec, and <code>FD_CLOFORK</code> (2) omits it from a new PROCESS’s clone or fork table. Duplicating clears both flags on the new binding.</p>
 <p><code>PFD_INFO</code> (0x5050) copies a 32-byte non-consuming snapshot of a <a href="/reference/pfdopen/">process descriptor</a>.
   <code>CUIS_FD_STREAM</code> addresses the exact message queue on a <a href="/subsystems/cuis/input/pollable-endpoints/">CUIS endpoint</a>.</p>
+<p>For local sockets, <code>F_SETFL</code> can change <code>O_NDELAY</code> and <code>F_SETFD</code> can change close-on-exec.
+  See <a href="/subsystems/gemdos/network/#local-connections">local sockets</a>.</p>
 <h3 id="ptos-xfs-controls" class="prm-section-heading">Driver-specific XFS commands</h3>
 
-<p>With <code>CONF_WITH_XFS</code> and <code>CONF_WITH_USER_ASPACE</code>, other commands can be dispatched on an open
+<p>Other commands can be dispatched on an open
       XFS file. The driver’s <code>ioctl_spec</code> callback declares support and defines how to interpret <code>arg</code>
 before the kernel accesses caller memory. Unsupported commands return <code>EINVFN</code>.</p>
 

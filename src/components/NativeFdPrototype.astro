@@ -1,0 +1,16 @@
+---
+import { localSocketsPath, nativeDescriptorPath, nativeFdCall } from '../data/native-descriptors';
+
+interface Props { name: string }
+const call = nativeFdCall(Astro.props.name);
+const args = call?.args.map(([name, type]) => type.endsWith('*') ? type + name : type + ' ' + name);
+---
+{call && <div>
+  <h3 class="prm-section-heading">Native pTOS SDK</h3>
+  <pre class="prm-code"><code>{`long ${call.name}(${args?.join(', ')});`}</code></pre>
+  {call.detail && <p>{call.detail}</p>}
+  <p><a href={nativeDescriptorPath}>Native GEMDOS descriptors</a>
+    {call.section === 'network' && <> · <a href={localSocketsPath}>Local socket semantics</a></>}
+  </p>
+  <h3 class="prm-section-heading">Classic binding</h3>
+</div>}

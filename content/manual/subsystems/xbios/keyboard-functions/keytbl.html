@@ -28,6 +28,22 @@
         }
       ]
     }
+  },
+  "notes": {
+    "id": "classic-guest-keytbl",
+    "title": "Classic guest keyboard tables",
+    "sources": [
+      [
+        "paratos",
+        "guest_keytbl.c",
+        "Emulated keyboard table export"
+      ],
+      [
+        "paraTosIntegration",
+        "host/orthotos/entry.S",
+        "Native classic fallback for Keytbl"
+      ]
+    ]
   }
 }
 -->
@@ -123,4 +139,13 @@ trap      #14          ; Call <a href="/subsystems/xbios/">XBIOS</a>
 lea       $E(sp),sp    ; Correct stack
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="note">
+<p>A classic ParaTOS guest can query a default US Atari translation table with
+  <code>Keytbl((void *)-1, (void *)-1, (void *)-1)</code>. The emulator returns guest addresses.
+  The fallback serves the query without installing replacement tables. OrthoTOS also provides a
+  default table when the classic XBIOS trap reaches its fallback.</p>
+<p>On native pTOS with CUIS, use <a href="/reference/cuis-keymap-lookup/">CUIS_KEYMAP_LOOKUP</a>
+  to query an active map byte from userspace.</p>
 </template>

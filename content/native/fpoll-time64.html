@@ -105,9 +105,9 @@
       "Declared by the SDK. The pTOS poll engine does not report this event."
     ]
   ],
-  "result": "Returns the number of entries whose revents is nonzero, zero if none are ready or the wait expires, or a negative GEMDOS error. EINVAL covers counts above 1024 and timeouts below −1. A signal interruption with no ready entry returns EINTR (−128). An invalid buffer can return EIMBA. Unavailable builds and unsupported caller contexts return EINVFN. Errors before copyout leave the array untouched.",
-  "config": "Requires CONF_WITH_FPOLL_TIME64, derived from native PROCESS file tables and checked user copy. The caller must be a managed THREAD outside user callback continuations. Available on eligible x32, ARMv7 and 68k builds. Amiga MMU builds with polling use the 512 KiB ROM format, including eligible 68030, 68040 and 68060 builds.",
-  "paraTos": "Neither the POSIX nor the pTOS-hosted 68k guest dispatcher exposes this opcode.",
+  "result": "Returns the number of entries whose revents is nonzero, zero if none are ready or the wait expires, or a negative GEMDOS error. EINVAL covers counts above 1024 and timeouts below −1. A signal interruption with no ready entry returns EINTR (−128). An invalid buffer can return EIMBA. Unsupported caller contexts return EINVFN. Errors before copyout leave the array untouched.",
+  "config": "Built into supported pTOS kernels. The caller must be a managed THREAD outside user callback continuations. Accepts the full signed 32-bit descriptor range.",
+  "paraTos": "The pTOS-hosted 68k guest dispatcher translates Fpoll_time64 records and supports binding tokens. The POSIX backend exposes its own legacy polling support.",
   "sources": [
     [
       "libcmini",
