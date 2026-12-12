@@ -1,0 +1,17 @@
+---
+import CallingConvention from './CallingConvention.astro';
+import { classicFdName, nativeFdBinding } from '../data/native-descriptors';
+import type { NativeFdCall } from '../data/native-descriptors';
+import type { CPU } from '../data/targets';
+
+interface Props { call: NativeFdCall; cpu: CPU; example?: string | null }
+const { call, cpu, example } = Astro.props;
+---
+<section aria-label={call.name}>
+  <h3 class="prm-section-heading">{call.name}</h3>
+  <CallingConvention binding={nativeFdBinding(call, cpu)} />
+</section>
+<section aria-label={classicFdName(call)}>
+  <h3 class="prm-section-heading">{classicFdName(call)}</h3>
+  <CallingConvention binding={nativeFdBinding(call, cpu, 'classic')} {example} />
+</section>

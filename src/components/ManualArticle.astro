@@ -3,8 +3,9 @@ import { formatHistoricalTables } from '../data/format-historical-tables';
 import Layout from './Layout.astro';
 import Masthead from './Masthead.astro';
 import ManualSubtopics from './ManualSubtopics.astro';
-import NativeFdPrototype from './NativeFdPrototype.astro';
-import { nativeFdCall } from '../data/native-descriptors';
+import DescriptorPrototypes from './DescriptorPrototypes.astro';
+import DescriptorOpcodes from './DescriptorOpcodes.astro';
+import { classicFdName, nativeFdCall } from '../data/native-descriptors';
 import Fact from './Fact.astro';
 import TargetPanels from './TargetPanels.astro';
 import GfaBinding from './GfaBinding.astro';
@@ -23,6 +24,7 @@ const binding = page.bindings?.href;
 const wideDescriptor = page.subsystem === 'GEMDOS' && nativeFdCall(page.title);
 const subsystem = breadcrumbs[1]?.label ?? page.subsystem;
 const excerpts = [page.body, page.noteBody, page.bindings?.assembly, binding, ...page.facts.map(fact => fact.value)];
+const opcode = page.facts.findIndex(({ label }) => /^Opcode:?$/i.test(label));
 const availability = page.function ? page.facts.findIndex(({ label }) => /^Availability:?$/.test(label)) : -1;
 ---
 <Layout title={page.title} {description} running={subsystem} {breadcrumbs}>
@@ -31,12 +33,14 @@ const availability = page.function ? page.facts.findIndex(({ label }) => /^Avail
       : <header class="directory-head"><h1 id={page.id}>{page.title}</h1></header>}
     {page.prototype && <section aria-labelledby="prm-prototype-heading">
       <h2 id="prm-prototype-heading" class="prm-section-heading">C Prototype</h2>
-      {wideDescriptor && <NativeFdPrototype name={page.title} />}
-      <pre class="prm-prototype"><code>{page.prototype}</code></pre>
+      {wideDescriptor ? <DescriptorPrototypes call={wideDescriptor} />
+        : <pre class="prm-prototype"><code>{page.prototype}</code></pre>}
     </section>}
     {(page.facts.length > 0 || page.function) && <dl class="prm-facts">
-      {page.facts.map(({ label, value }, index) => <Fact label={label.replace(/:$/, '')}>
-        <div set:html={formatHistoricalTables(value, page.language)} />
+      {wideDescriptor && opcode < 0 && <Fact label="Opcodes"><DescriptorOpcodes call={wideDescriptor} /></Fact>}
+      {page.facts.map(({ label, value }, index) => <Fact label={wideDescriptor && index === opcode ? 'Opcodes' : label.replace(/:$/, '')}>
+        {wideDescriptor && index === opcode ? <DescriptorOpcodes call={wideDescriptor} />
+          : <div set:html={formatHistoricalTables(value, page.language)} />}
         {index === availability && <HistoricalPtosAvailability {page} history={value} />}
       </Fact>)}
       {page.function && availability < 0 && <Fact label="Availability">
@@ -52,8 +56,10 @@ const availability = page.function ? page.facts.findIndex(({ label }) => /^Avail
     {page.function && <TargetPanels>
       <div slot="68k">
         {(wideDescriptor || ['AES', 'VDI'].includes(page.subsystem) || page.path.startsWith('linea/')) && <HistoricalNativeTarget {page} cpu="68k" />}
-        {(page.bindings?.assembly || binding) && (wideDescriptor || ['AES', 'VDI'].includes(page.subsystem)) &&
-          <h3 class="prm-section-heading">Classic {page.subsystem} binding</h3>}
+        {(page.bindings?.assembly || binding) && wideDescriptor
+          ? <h3 class="prm-section-heading">{classicFdName(wideDescriptor)} assembly</h3>
+          : (page.bindings?.assembly || binding) && ['AES', 'VDI'].includes(page.subsystem) &&
+            <h3 class="prm-section-heading">Classic {page.subsystem} binding</h3>}
         {page.bindings?.assembly ? <div set:html={formatHistoricalTables(page.bindings.assembly)} />
           : !binding && !wideDescriptor && !['AES', 'VDI'].includes(page.subsystem) && !page.path.startsWith('linea/') &&
             <p>A 68k binding is undocumented for this entry.</p>}
@@ -61,8 +67,12 @@ const availability = page.function ? page.facts.findIndex(({ label }) => /^Avail
       </div>
       <HistoricalNativeTarget slot="arm" {page} cpu="arm" />
       <HistoricalNativeTarget slot="x32" {page} cpu="x32" />
-      <GfaBinding slot="gfa" code={page.bindings?.gfa} raw={page.bindings?.raw} symbol={page.title}
-        subsystem={page.subsystem} discardResult={/^void\s/.test(page.prototype)} language={page.language} />
+      <div slot="gfa">
+        {wideDescriptor && (page.bindings?.gfa || page.bindings?.raw) &&
+          <h3 class="prm-section-heading">{classicFdName(wideDescriptor)}</h3>}
+        <GfaBinding code={page.bindings?.gfa} raw={page.bindings?.raw} symbol={page.title}
+          subsystem={page.subsystem} discardResult={/^void\s/.test(page.prototype)} language={page.language} />
+      </div>
     </TargetPanels>}
     <ManualSubtopics href={article.href} {excerpts} />
     {page.sectionSources && <SourceList sources={page.sectionSources} />}

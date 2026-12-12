@@ -2,7 +2,7 @@
 import Layout from '../../../../components/Layout.astro';
 import SourceList from '../../../../components/SourceList.astro';
 import TableScroll from '../../../../components/TableScroll.astro';
-import { fdHex, localSocketsPath, nativeFdCalls } from '../../../../data/native-descriptors';
+import { classicFdName, fdHex, localSocketsPath, nativeFdCalls } from '../../../../data/native-descriptors';
 import { manualBreadcrumbs } from '../../../../data/manual-structure';
 ---
 <Layout title="Native GEMDOS descriptors" description="32-bit native pTOS file descriptors and classic TOS compatibility."
@@ -30,16 +30,21 @@ import { manualBreadcrumbs } from '../../../../data/manual-structure';
   <p>On m68k, push a WORD opcode followed in memory by the packed arguments and use <code>TRAP #1</code>.
     Signed native descriptor arguments are LONGs. Results are signed LONGs. ARM enters with
     <code>SVC #1</code> and x32 with GEMDOS class 1. Both use one register per argument.
-    The function pages show each target’s argument layout.</p>
+    Each function page shows both variants and their argument layouts. The <code>16</code> suffix labels
+    classic traps in this manual. The legacy pt/libc headers expose them under the unsuffixed names.</p>
   <TableScroll label="Legacy and native GEMDOS selectors">
     <table class="prm-rule-table prm-key-table">
       <caption>Legacy and native GEMDOS selectors</caption>
-      <thead><tr><th scope="col">Function</th><th scope="col">Classic</th><th scope="col">Native</th></tr></thead>
-      <tbody>{nativeFdCalls.map(call => <tr>
-        <th scope="row"><a href={call.name === 'Fclose' ? '/reference/fclose/' :
-          `/subsystems/gemdos/${call.section}/${call.name.toLowerCase()}/`}>{call.name}</a></th>
-        <td><code>{fdHex(call.legacy)}</code></td><td><code>{fdHex(call.native)}</code></td>
-      </tr>)}</tbody>
+      <thead><tr><th scope="col">Native</th><th scope="col">Opcode</th><th scope="col">Classic</th><th scope="col">Opcode</th></tr></thead>
+      <tbody>{nativeFdCalls.map(call => {
+        const path = call.name === 'Fclose' ? '/reference/fclose/' :
+          `/subsystems/gemdos/${call.section}/${call.name.toLowerCase()}/`;
+        const legacyName = classicFdName(call);
+        return <tr>
+          <th scope="row"><a href={path}>{call.name}</a></th><td><code>{fdHex(call.native)}</code></td>
+          <td><a href={path + '#' + legacyName}>{legacyName}</a></td><td><code>{fdHex(call.legacy)}</code></td>
+        </tr>;
+      })}</tbody>
     </table>
   </TableScroll>
   <p>pTOS-specific calls keep their existing opcodes, including

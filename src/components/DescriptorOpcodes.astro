@@ -1,0 +1,12 @@
+---
+import { classicFdName, fdHex } from '../data/native-descriptors';
+import type { NativeFdCall } from '../data/native-descriptors';
+
+interface Props { call: NativeFdCall }
+const { call } = Astro.props;
+const legacyName = classicFdName(call);
+---
+<ul class="availability-targets">
+  <li><code>{call.name}</code> · <code>{fdHex(call.native)}</code> · Native</li>
+  <li id={legacyName}><code>{legacyName}</code> · <code>{fdHex(call.legacy)}</code> · Classic</li>
+</ul>

@@ -414,12 +414,23 @@ const sdkSocket = fromSdk('include/mint/socket.h');
 const socketArities = new Map([...socketAbi.matchAll(/((?:case GEMDOS_\w+:\s*)+)return (\d+);/g)]
   .flatMap(([, cases, count]) => [...cases.matchAll(/case (GEMDOS_\w+):/g)].map(([, name]) => [name, Number(count)])));
 assert.match(socketAbi, /default: return 3;/);
+const m68kBindings = [m68k, fromSdk('include/mint/mintbind.h')].join('\n').replace(/\\\n/g, ' ').split('\n');
+function legacyBindingWidths(call) {
+  const declaration = new RegExp(`^#define\\s+${call.name}\\(`);
+  for (const line of m68kBindings.filter(line => declaration.test(line))) {
+    const match = /trap_1_w([lw]+)\(\s*(?:\(short\)\()?\s*(0x[0-9a-f]+)/i.exec(line);
+    if (match && Number(match[2]) === call.legacy) return [...match[1]].map(width => width === 'w' ? 2 : 4);
+  }
+  assert.fail(`Missing m68k classic SDK binding for ${call.name}`);
+}
 for (const call of nativeFdCalls) {
   const selector = 'GEMDOS_' + call.name.toUpperCase();
   assert.equal(define(nativeDescriptors, selector + '32'), call.native, call.name);
   assert.equal(define(sdkDescriptors, selector + '32'), call.native, call.name);
   const stack = nativeFdBinding(call, '68k').stack;
   const widths = stack.fields.slice(1).map(field => field.bytes);
+  const classic = nativeFdBinding(call, '68k', 'classic').stack;
+  assert.deepEqual(classic.fields.slice(1).map(field => field.bytes), legacyBindingWidths(call), call.name);
   if (call.section === 'network') {
     assert.equal(define(socketAbi, selector), call.legacy, call.name);
     assert.deepEqual(widths, Array(socketArities.get(selector) ?? 3).fill(4), call.name);
@@ -457,4 +468,4 @@ assert.match(fromKernel('bdos/build.mk'), /^obj-y \+= fpoll\.o process_fd\.o$/m)
 assert.match(fromKernel('fs/build.mk'), /^obj-y \+= pipe_xfs\.o unix_socket\.o$/m);
 const interp = fromKernel('bdos/elfinterp.c');
 assert.match(interp, /kproc_set_interpreter\(pd, &main_plan, main_source.backing,\s+&interp_plan, interp_source.backing/);
-console.log(`Verified ${nativeFdCalls.length} native file and socket selectors, 68k argument layouts, raw socket records and file-backed ELF load sources`);
+console.log(`Verified ${nativeFdCalls.length} native and classic file and socket selector pairs, 68k argument layouts, raw socket records and file-backed ELF load sources`);
