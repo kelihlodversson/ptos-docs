@@ -358,12 +358,30 @@ assert.match(show(guest, paratos, 'host/orthotos/pexec.c'), /Psetunimpl\(/);
 assert.match(show(guest, paratos, 'host/orthotos/graphics.c'), /function\(handle, "aes_prg"\)/);
 const guestIntegration = execFileSync('git', ['-C', kernel, 'ls-tree', ptos.revision, 'external/paratos'], { encoding: 'utf8' });
 assert.ok(guestIntegration.includes(paraTosIntegration.revision));
-assert.match(show(guest, paratos, 'host/ptos/CMakeLists.txt'), /option\(PARATOS_GUEST_AES [^\n]+ OFF\)/);
-const guestAes = show(guest, paratos, 'host/ptos/aes_image.c');
-assert.match(guestAes, /stack->caller_sp = m68k_get_reg\(NULL,M68K_REG_SP\);\s+stack->continuation = m68k_get_reg\(NULL,M68K_REG_PC\)/);
-assert.match(guestAes, /m68k_set_reg\(M68K_REG_SP,stack->caller_sp\);\s+m68k_set_reg\(M68K_REG_PC,stack->continuation\)/);
-assert.match(guestAes, /m68k_set_reg\(M68K_REG_PC,entry\)/);
-assert.match(show(guest, paratos, 'tests/ptos/kernel.cmake'), /ptos_kernel_aes_image/);
+const guestBuild = show(guest, paratos, 'host/ptos/CMakeLists.txt');
+assert.match(guestBuild, /set\(PTOS_AES_LIBRARY "" CACHE FILEPATH/);
+assert.match(guestBuild, /target_link_libraries\(paratos PRIVATE "\$\{PTOS_AES_LIBRARY\}"\)/);
+const guestAes = show(guest, paratos, 'host/ptos/aes_classic.c');
+assert.match(guestAes, /mt_appl_init_68k\(&client->global, &launch\)/);
+assert.match(guestAes, /mt_userdef_68k\(run_userdef, client, &client->global\)/);
+assert.match(guestAes, /length = extended;/);
+assert.match(guestAes, /legacy_length = length <= UINT16_MAX \? length : ordinary/);
+assert.match(show(guest, paratos, 'host/ptos/dispatch.c'), /ptos_aes_classic_dispatch\(m68k_get_reg\(NULL, M68K_REG_D1\)/);
+assert.match(show(guest, paratos, 'tests/ptos/kernel.cmake'), /ptos_kernel_aes_classic/);
+const guestMem = show(guest, paratos, 'host/ptos/host.h');
+assert.equal(define(guestMem, 'PTOS_RAM_START'), 0x10000);
+assert.equal(define(guestMem, 'PTOS_RAM_END'), 0x1000000);
+const arenaStart = define(guestMem, 'PTOS_RAM_START') + define(guestMem, 'PTOS_SUPER_STACK_BYTES');
+const callbackDepth = define(guestMem, 'PTOS_AES_CALLBACK_NESTING');
+const callbackStack = define(guestMem, 'PTOS_AES_CALLBACK_STACK_BYTES');
+const callbackGuard = define(guestMem, 'PTOS_PAGE_BYTES');
+assert.deepEqual([arenaStart, callbackDepth, callbackStack, callbackGuard], [0x20000, 4, 8192, 4096]);
+assert.match(guestMem, /PTOS_AES_CALLBACK_ARENA_BYTES \(16u \* PTOS_AES_CALLBACK_NESTING \* PTOS_AES_CALLBACK_SLOT_BYTES\)/);
+assert.equal(arenaStart + 16 * callbackDepth * (callbackStack + callbackGuard), 0x000e0000);
+const paratosBuild = show(guest, paratos, 'CMakeLists.txt');
+assert.match(paratosBuild, /^option\(M68K_EMULATE_TIMING [^\n]+ OFF\)/m);
+assert.match(paratosBuild, /^option\(M68K_THREADED_DISPATCH [^\n]+ OFF\)/m);
+assert.match(paratosBuild, /option\(CMAKE_INTERPROCEDURAL_OPTIMIZATION [^\n]+ ON\)/);
 assert.match(show(guest, paratos, 'gemdos/gemdos_dispatch.c'), /PosixSignalDeliverAfterPause\(pause_mask\)/);
 console.log('Verified integrated pt/libc runtime binding, native m68k compatibility calls, writeback and ParaTOS guest dispatch');
 
@@ -469,3 +487,22 @@ assert.match(fromKernel('fs/build.mk'), /^obj-y \+= pipe_xfs\.o unix_socket\.o$/
 const interp = fromKernel('bdos/elfinterp.c');
 assert.match(interp, /kproc_set_interpreter\(pd, &main_plan, main_source.backing,\s+&interp_plan, interp_source.backing/);
 console.log(`Verified ${nativeFdCalls.length} native and classic file and socket selector pairs, 68k argument layouts, raw socket records and file-backed ELF load sources`);
+
+const hostInterface = fromKernel('include/libaes_classic.h');
+const aesFundamentals = readFileSync(new URL('content/manual/subsystems/aes/aes-fundamentals.html', root), 'utf8');
+const hostHelpers = [...hostInterface.matchAll(/\b(mt_\w+)\(/g)].map(([, symbol]) => symbol).sort();
+assert.deepEqual([...aesFundamentals.matchAll(/<code>(mt_\w+)<\/code>/g)].map(([, symbol]) => symbol).sort(), hostHelpers);
+assert.match(hostInterface, /uint32_t start, end;/);
+assert.match(hostInterface, /libaes_classic_span ram\[2\];\s+libaes_classic_span transient\[4\];/);
+for (const [arch, symbol, number] of [
+  ['m68k', 'R_68K_COPY', 19], ['arm', 'R_ARM_COPY', 20], ['x32', 'R_COPY', 5],
+]) {
+  const reloc = fromKernel(`lib/ldso/arch/${arch}/reloc.c`);
+  assert.equal(define(reloc, symbol), number);
+  assert.match(reloc, new RegExp(`case ${symbol}: k.width = 0; k.flags = DL_RELOC_COPY`));
+}
+const relocator = fromKernel('lib/ldso/relocate.c');
+assert.match(relocator, /definition.size != target.size/);
+assert.match(relocator, /dl_image_range\(images\[i\], definition.value, definition.size, DL_PF_R\)/);
+assert.match(fromKernel('lib/ldso/runtime.c'), /dl_bind_file\(&o->file, graph.scope, graph.count\)[\s\S]*?bind_file\(&objects\[0\].file, graph.scope, graph.count, copy_images\)/);
+console.log(`Verified ${hostHelpers.length} classic AES host helpers, ParaTOS callback layout and build options, and ELF COPY relocation encodings`);

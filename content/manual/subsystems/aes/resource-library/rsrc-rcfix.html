@@ -118,6 +118,9 @@ presence of this call should also be checked for using <a href="/subsystems/aes/
 <p>For a native classic resource image, libaes fixes the caller’s storage in place.
   For a serialized version 4 image with packed colour icons, m68k fixes caller objects in place and retains
   the decoded colour icons until <a href="/subsystems/aes/resource-library/rsrc-free/">rsrc_free()</a>.
-  ARM and x32 publish an AES-owned native image. Use <a href="/subsystems/aes/resource-library/rsrc-gaddr/">rsrc_gaddr()</a>
+  For native ELF callers on ARM and x32, libaes publishes an AES-owned native image. Use <a href="/subsystems/aes/resource-library/rsrc-gaddr/">rsrc_gaddr()</a>
   to retrieve addresses from the active resource.</p>
+<p>For a ParaTOS guest, the classic host helper stages the resource and preserves the big-endian layout.
+  It can use the packed colour-icon extension’s 32-bit total length. The bridge commits the fixup to guest
+  storage after validation. <a href="/subsystems/aes/aes-fundamentals/#classic-host-interface">Classic guest host interface</a></p>
 </template>

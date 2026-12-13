@@ -10,6 +10,11 @@
     ["paratos", "host/ptos/README.txt", "ARM and x32 pTOS-hosted ParaTOS"],
     ["paratos", "vdi/README.md", "ParaTOS VDI marshalling, runtime and surface delegation"],
     ["paratos", "host/posix/README.md", "Linux and macOS ParaTOS"],
+    ["paratos", "host/posix/file.c", "POSIX FIFO open and guest signal handling"],
+    ["paratos", "host/ptos/host.h", "Guest RAM and callback stack bounds"],
+    ["paratos", "host/ptos/CMakeLists.txt", "Shared graphics configuration"],
+    ["paratos", "docs/mushashi.md", "Musashi configuration and regression tests"],
+    ["paraTosIntegration", "host/ptos/README.txt", "Bundled ParaTOS graphics configuration"],
     ["paraTosIntegration", "host/orthotos/entry.S", "OrthoTOS program and accessory entry"],
     ["paraTosIntegration", "host/orthotos/graphics.c", "OrthoTOS AES and VDI dispatch"],
     ["paraTosIntegration", "tests/orthotos/boot.sh", "Native PRG, AES and Line-A integration fixture"],
@@ -96,27 +101,50 @@
 <p>For GEMBench, supervisor byte reads at <code>0xFFFFFC00</code> and <code>0xFFFFFC02</code> report an idle
   keyboard ACIA. Keyboard and mouse input continue through AES and BIOS.</p>
 
-<h3 id="paratos-aes">ParaTOS AES image</h3>
-<p>ParaTOS main can run classic GEM applications under ARM and x32 pTOS. Build with
-  <code>PARATOS_GUEST_AES=ON</code> and the shared VDI options above. Set <code>PARATOS_M68K_CC</code>
-  if the build cannot find your pTOS SDK or MiNT ELF m68k compiler. Use a matching pTOS kernel with
-  <code>CONF_WITH_LIBAES</code> and <code>CONF_WITH_CDIS_SURFACES</code>. Install the native shared runtime
-  and register the PRG signature as usual. The current pTOS submodule revision includes this image support.</p>
-<p>The build embeds <code>libaes.img</code> into <code>para.tos</code>. AES selector 200 saves guest <code>A7</code> and the continuation, then enters the m68000 image on a dedicated stack.
-  The image returns through an internal trap which restores them. Nested calls, including from USERDEF, get their own
-  stacks. A USERDEF callback may switch briefly to an application stack and must restore its AES stack before returning.
-  The VDI adapter can draw into the current application’s native CDIS redraw context.</p>
-<p>With the image enabled, guest <code>membot</code> is <code>0x00020000</code> and <code>memtop</code> is
-  <code>0x00e00000</code>. The image starts at <code>memtop</code>, above the guest allocation arena.
-  Its TEXT and RODATA are read-only. DATA, BSS and AES stacks are guest-writable. The AES stack pool stays outside the guest heap. The native CPU cannot execute the image.
-  ParaTOS saves writable image data per guest basepage across task switches. Guest
-  <a href="/subsystems/gemdos/memory-management/mxalloc/">Mxalloc()</a> accepts the MiNT global selector,
+<h3 id="paratos-aes">ParaTOS native AES bridge</h3>
+<p>On ARM and x32 pTOS, build ParaTOS main with <code>PTOS_AES_LIBRARY</code> set to the matching
+  <code>libaes.so</code>, along with the shared VDI build options above. Use a kernel built with
+  <code>CONF_WITH_LIBAES</code> and <code>CONF_WITH_CDIS_SURFACES</code>. Install <code>LIBAES.SO</code>
+  beside <code>LIBVDI.SO</code> in <code>GEMSYS/LIB/ARM</code> or <code>GEMSYS/LIB/X32</code>.
+  The ParaTOS snapshot bundled with this pTOS revision still uses the embedded guest runtime.
+  Build ParaTOS main separately to use the native bridge.</p>
+<p>The classic AESPB uses guest byte order and 32-bit guest addresses. <code>TRAP #2</code> selector 200
+  dispatches into host libaes through the <a href="/subsystems/aes/aes-fundamentals/#classic-host-interface">classic host interface</a>.
+  Each initialized guest image has a host-owned AES context. Classic trees stay in guest RAM.
+  USERDEF routines run on the emulated CPU and share the application’s native VDI drawing context.
+  The emulator saves and restores guest registers across the callback.</p>
+<p>The RAM ceiling reported by <code>memtop</code> is <code>0x01000000</code>. From <code>0x00010000</code>
+  through <code>0x0001ffff</code>, mapped guest RAM holds the supervisor stacks. With the bridge enabled,
+  the callback arena occupies <code>0x00020000</code> up to <code>0x000e0000</code> exclusive.
+  The guest heap starts at <code>membot</code> (<code>0x000e0000</code> with the bridge or
+  <code>0x00020000</code> without it). The callback arena reserves four nesting slots per task slot,
+  each with an 8 KiB callback stack and a 4 KiB guard. The arena spans 768 KiB including guards.</p>
+<p>Staged children in separate pTOS processes receive independent CUIS endpoints. Classic AES wait and
+  backing descriptors stay private to the bridge. CUIS converts marked AES message words to guest byte
+  order. Application byte streams keep their original bytes.</p>
+<p>Guest <a href="/subsystems/gemdos/memory-management/mxalloc/">Mxalloc()</a> accepts the MiNT global selector,
   ignores bit 3 and falls back to ordinary guest RAM for a preferred TT-RAM request. Allocations stay
   in the guest arena and are accessible to tasks that share it.</p>
-<p>Staged children running in separate pTOS processes receive independent CUIS endpoints. An in-place overlay in
-  the same process cannot open a second endpoint while its parent’s default endpoint is active. CUIS converts marked
-  16-bit AES messages to big-endian at enqueue. Application byte streams keep their original bytes.</p>
-<p>The <code>ptos_kernel_aes_image</code> fixture covers classic AESPB dispatch, packed version 4 RSC files, nested
-  AES and VDI traps from USERDEF, drawing, staged launches and a classic shell launch mapped to native
-  <a href="/reference/pexecve/">Pexecve</a>.</p>
+<p>The <code>ptos_kernel_aes_classic</code> fixture covers classic lifecycle, event waits, resources,
+  object editing, nested AES and VDI calls from USERDEF, menus and desktop references.</p>
+
+<h3 id="paratos-build-options">ParaTOS build options</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="ParaTOS build options">
+  <table class="prm-rule-table prm-key-table">
+    <caption>ParaTOS build options</caption>
+    <thead><tr><th scope="col">CMake option</th><th scope="col">Default</th><th scope="col">Effect</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>M68K_EMULATE_TIMING</code></th><td>Off</td><td>Enable simulated cycle accounting and the per-CPU timing tables. The default counts dispatched instructions.</td></tr>
+      <tr><th scope="row"><code>M68K_THREADED_DISPATCH</code></th><td>Off</td><td>Enable computed-goto dispatch on a compiler with labels as values. The default calls an opcode handler through a function pointer.</td></tr>
+      <tr><th scope="row"><code>CMAKE_INTERPROCEDURAL_OPTIMIZATION</code></th><td>On for pTOS</td><td>Enable native link-time optimization. Shared graphics builds can need <a href="/os-variants/ptos/elf-entry/#copy-relocations">ELF COPY relocations</a>.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The Musashi options apply to the pTOS and POSIX backends. Both dispatch modes use the same decoder.
+  The untimed slice budget is 2,500 dispatched instructions. Timing builds budget 10,000 simulated cycles
+  and can finish an instruction after the budget expires. The core accounts for 68020 scaled indexed
+  addressing in both modes. The <code>mushashi_execution</code> fixture covers registers, memory,
+  indexed addressing, exception frames and cycle accounting.</p>
+<p>On POSIX, the filesystem bridge can retry an interrupted FIFO open after a host-only notification.
+  A pending guest signal ends that retry.</p>
 </template>

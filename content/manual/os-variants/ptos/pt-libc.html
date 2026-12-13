@@ -5,6 +5,7 @@
   "sectionOrder": 40,
   "sectionSources": [
     ["libcmini", "README.md", "pt/libc build and runtime guide"],
+    ["ptos", "tools/install-ptos-toolchain.sh", "Published SDK installer and minimum Debian package version"],
     ["libcmini", "tools/libc-so.mk", "Shared C libraries and SONAMEs"],
     ["libcmini", "include/mint/cmpt.h", "Compatibility API"],
     ["libcmini", "include/mint/native_fd.h", "Native descriptor type and trap selectors"],
@@ -18,6 +19,7 @@
 <template data-part="body">
 <p>pt/libc is the C library derived from FreeMiNT’s libcmini. Link new static programs with <code>-lc</code>
   (<code>libc.a</code>). Replace <code>-lcmini</code> in existing build recipes. Match the library and startup object to the SDK compiler flags used to build the program.</p>
+<p>The pTOS toolchain installer requires Debian SDK packages at version <code>1.0.4</code> or later.</p>
 
 <h2 id="shared-libraries" class="prm-section-heading ruled">Shared libraries</h2>
 <p>On pTOS with <code>CONF_WITH_ELF_SHARED</code>, use <code>elfcrt0.o</code> with <code>libc.so</code>, which depends on <code>libcmpt.so</code>.

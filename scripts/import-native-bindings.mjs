@@ -128,16 +128,21 @@ assert.doesNotMatch(source('aes/Kconfig'), /^config CONF_WITH_AES$/m);
 
 const aesLibrary = {};
 const exports = new Set([...source('lib/aes/exports.map').matchAll(/\bmt_(\w+);/g)].map(match => match[1]));
+// The emulator integration header has its own exports outside GEMlib.
+const classicHeader = source('include/libaes_classic.h');
+const classicExports = new Set([...classicHeader.matchAll(/\bmt_(\w+)\s*\(/g)].map(match => match[1]));
+assert.ok(classicExports.size > 0);
+for (const symbol of classicExports) assert.ok(exports.has(symbol), symbol);
 for (const line of source('doc/libaes-compatibility.md').split('\n')) {
   const [names, status] = line.split(' | ');
   if (!['available', 'partial'].includes(status)) continue;
   for (const [, name] of names.matchAll(/`(\w+)`/g)) {
     const symbol = name.replace(/^mt_/, '');
     assert.ok(exports.has(symbol), name);
-    aesLibrary[symbol] = status;
+    if (!classicExports.has(symbol)) aesLibrary[symbol] = status;
   }
 }
-assert.deepEqual(Object.keys(aesLibrary).sort(), [...exports].sort());
+assert.deepEqual(Object.keys(aesLibrary).sort(), [...exports].filter(symbol => !classicExports.has(symbol)).sort());
 
 const screen = source('lib/vdi/screen.c');
 const input = source('lib/vdi/input.c');
@@ -172,4 +177,4 @@ const output = JSON.stringify(inventory, null, 2) + '\n';
 const path = new URL('../src/data/native-inventory.json', import.meta.url);
 if (options.includes('--check')) assert.equal(readFileSync(path, 'utf8'), output, 'Regenerate the native inventory');
 else writeFileSync(path, output);
-console.log(`Verified native dispatch for ${Object.keys(gemdos).length} GEMDOS selectors, ${Object.keys(bios).length} BIOS vectors, ${Object.keys(xbios).length} XBIOS vectors, ${exports.size} libaes exports and ${nativeVdi.length} native libvdi opcodes`);
+console.log(`Verified native dispatch for ${Object.keys(gemdos).length} GEMDOS selectors, ${Object.keys(bios).length} BIOS vectors, ${Object.keys(xbios).length} XBIOS vectors, ${Object.keys(aesLibrary).length} GEM AES and ${classicExports.size} classic host exports and ${nativeVdi.length} native libvdi opcodes`);

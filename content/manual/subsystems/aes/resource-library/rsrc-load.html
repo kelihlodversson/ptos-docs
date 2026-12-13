@@ -118,6 +118,10 @@ All AES versions.
 
 <template data-part="note">
 <p>pTOS libaes accepts classic GEM resources and version 4 files with packed colour icons.
-  The file is decoded to the target’s native object and pointer layout. The decoded resource must fit the
+  The file is decoded to the target’s native object and pointer layout. For a native GEM client, the decoded resource must fit the
   16-bit resource length. RSX and embedded palette extensions are unsupported.</p>
+<p>The pTOS-hosted ParaTOS bridge keeps resources in classic guest storage. For packed colour icons,
+  it uses the extension’s 32-bit total length and preserves the 16-bit layout of the original header.
+  This path can load an extended resource larger than 65,535 bytes when it fits in the guest allocation.
+  See <a href="/subsystems/aes/aes-fundamentals/#classic-host-interface">classic guest host interface</a>.</p>
 </template>

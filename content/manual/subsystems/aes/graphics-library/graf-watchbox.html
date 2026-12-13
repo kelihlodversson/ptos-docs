@@ -10,6 +10,22 @@
   "function": true,
   "bindings": {
     "href": "/subsystems/aes/graphics-library/graf-watchbox/bindings-for-graf-watchbox/"
+  },
+  "notes": {
+    "id": "ptos-classic-watchbox",
+    "title": "Classic watchbox drawing on pTOS",
+    "sources": [
+      [
+        "ptos",
+        "lib/aes/object_tree.cpp",
+        "Native classic tree and watchbox drawing"
+      ],
+      [
+        "paratos",
+        "tests/ptos/aes_classic.c",
+        "Guest watchbox and backing-store regression"
+      ]
+    ]
   }
 }
 -->
@@ -150,4 +166,10 @@ All AES versions.
 }
 </pre>
 <!-- END_TOS.HYP -->
+</template>
+
+<template data-part="note">
+<p>For a classic ParaTOS guest, native libaes draws the watch gesture into the window backing or desktop
+  selected for the gesture. It clips decorations to that drawing target and updates the caller’s object
+  state in guest memory. See <a href="/subsystems/aes/graphics-library/native-redraw/#classic-redraw">classic redraw messages</a>.</p>
 </template>

@@ -66,6 +66,25 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
       Executable and interpreter image ranges cannot be passed to <a href="/reference/munmap/">Munmap</a>.
       <a href="/reference/mprot/">Mprot</a> can seal RELRO outside stack, basepage and segment gaps.
       Writable and executable protections cannot be combined.</p>
+    <h2 id="copy-relocations" class="prm-section-heading ruled">ELF COPY relocations</h2>
+    <p>At startup, <code>LD.SO</code> can initialize a writable data object in the executable by copying
+      the same-sized exported data object from a readable segment of a shared dependency.
+      The loader relocates the dependencies before copying, so the copied bytes already contain any relocated pointers
+      when preinitializers and constructors run. Ordinary symbol lookup starts with the executable, so its
+      references and the libraries’ references use the executable’s copy.</p>
+    <TableScroll label="COPY relocation by ELF target">
+      <table class="prm-rule-table prm-key-table">
+        <caption>COPY relocation by ELF target</caption>
+        <thead><tr><th scope="col">Target</th><th scope="col">Relocation</th><th scope="col">Value</th><th scope="col">Record</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">68k</th><td><code>R_68K_COPY</code></td><td>19</td><td><code>Elf32_Rela</code></td></tr>
+          <tr><th scope="row">ARM</th><td><code>R_ARM_COPY</code></td><td>20</td><td><code>Elf32_Rel</code></td></tr>
+          <tr><th scope="row">x32</th><td><code>R_X86_64_COPY</code></td><td>5</td><td><code>Elf32_Rela</code></td></tr>
+        </tbody>
+      </table>
+    </TableScroll>
+    <p>COPY is supported in the startup executable’s dynamic relocation table. A missing definition, size mismatch
+      or invalid segment range fails binding before application startup.</p>
     <h2 id="runtime-loading" class="prm-section-heading ruled">Loading a shared library at runtime</h2>
     <p>Include <code>&lt;dlfcn.h&gt;</code> and link against the target’s <code>ld.so</code>. The interpreter already mapped for
       <code>PT_INTERP</code> satisfies the dependency. Call <code>dlopen(name, RTLD_NOW | RTLD_LOCAL)</code> to bind a library and its dependencies.
@@ -81,6 +100,9 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
       ['ptos', 'doc/elf-shared.txt', 'Interpreter entry ABI by architecture'],
       ['ptos', 'doc/process-entry.txt', 'Static and classic entry contracts'],
       ['ptos', 'lib/ldso/startup.c', 'Stack packing and alignment'],
+      ['ptos', 'lib/ldso/relocate.c', 'COPY relocation planning and bounds checks'],
+      ['ptos', 'lib/ldso/runtime.c', 'Dependency binding and startup order'],
+      ['ptos', 'tests/ldso_runtime/program.c', 'Dynamic ELF startup regression'],
       ['ptos', 'lib/ldso/launch.h', 'Launch records and auxiliary tags'],
       ['ptos', 'lib/ldso/startup.h', 'Entry role auxiliary tag'],
       ['ptos', 'bdos/elfld.c', 'Native ELF loading and startup'],
