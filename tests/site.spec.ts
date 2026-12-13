@@ -1,6 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { classicFdName, fdHex, nativeFdCalls } from '../src/data/native-descriptors';
 
 const selectTarget = (page: import('@playwright/test').Page) => page.getByRole('combobox', { name: 'Target / Language' });
 const revisions = JSON.parse(readFileSync(new URL('../src/data/sources.json', import.meta.url), 'utf8'));
@@ -16,8 +17,11 @@ test('target changes in place and persists without moving or hiding the prototyp
   const prototype = page.locator('.prm-prototype');
   const rect = await prototype.boundingBox();
   const text = await prototype.textContent();
-  await expect(page.getByRole('caption').filter({ hasText: 'Caller stack at GEMDOS trap entry' })).toBeVisible();
+  await expect(page.getByRole('caption').filter({ hasText: 'Classic caller stack at TRAP #1' })).toBeVisible();
   await expect(page.getByRole('table', { name: /Native caller stack at TRAP #1/ })).toContainText('0x1A1');
+  await expect(prototype).toContainText('long Fclose(gemdos_fd_t fd);');
+  await expect(prototype).toContainText('long Fclose16(int16_t fd);');
+  await expect(page.locator('.prm-facts #Fclose16')).toContainText('0x03E');
   for (const [value, expected] of [['arm', 'SVC #1'], ['x32', 'SYSCALL'], ['gfa', 'ErrCode%=Gemdos(&H3E,W:handle%)']]) {
     await select.selectOption(value);
     await expect(page.locator(`[data-target-panel="${value}"]`)).toContainText(expected);
@@ -176,7 +180,7 @@ for (const path of ['/', '/reference/fclose/', '/reference/pexec/', '/reference/
 test('imported entries retain their availability and switchable bindings', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/subsystems/gemdos/file-functions/fopen/');
-  await expect(page.getByRole('heading', { name: 'Fopen', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Fopen', exact: true })).toBeVisible();
   await expect(page.locator('.prm-prototype')).toContainText('Fopen');
   await expect(page.getByText('All GEMDOS versions.')).toBeVisible();
   await expect(page.locator('.ptos-availability')).toHaveCount(0);
@@ -186,7 +190,7 @@ test('imported entries retain their availability and switchable bindings', async
   await expect(page.locator('[data-target-panel="arm"]')).toContainText('SVC #1');
   await expect(page.locator('[data-target-panel="arm"]')).toContainText('0x1A0');
   await select.selectOption('x32');
-  await expect(page.locator('[data-target-panel="x32"] .prm-bit-fields code')).toHaveText(['0x1', '0x1A0']);
+  await expect(page.locator('[data-target-panel="x32"] .prm-bit-fields code')).toHaveText(['0x1', '0x1A0', '0x1', '0x3D']);
   await select.selectOption('gfa');
   await expect(page.getByText('Handle%=Gemdos(&H3D,L:fname%,W:mode%)')).toBeVisible();
   await expect(page.locator('.prm-prototype')).toBeVisible();
@@ -816,7 +820,7 @@ test('GEMDOS groups system calls, programming notes, legacy extensions and index
   await main.getByRole('link', { name: 'Fsocket', exact: true }).click();
   await expect(page.getByRole('tabpanel', { name: '68k' })).toContainText('0x1B0');
   await selectTarget(page).selectOption('x32');
-  await expect(page.locator('.prm-bit-fields code')).toHaveText(['0x1', '0x1B0']);
+  await expect(page.locator('.prm-bit-fields code')).toHaveText(['0x1', '0x1B0', '0x1', '0x160']);
   await expect(main.getByRole('link', { name: 'Native GEMDOS descriptors' })).toBeVisible();
   await page.goBack();
   await expect(main.getByRole('link', { name: 'F_lock', exact: true })).toHaveCount(0);
@@ -1102,6 +1106,20 @@ test('Fpoll_time64 belongs to File functions and keeps the C and trap interfaces
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
+test('all descriptor variants share their original function page and list both opcodes', async ({ request }) => {
+  for (const call of nativeFdCalls) {
+    const path = call.name === 'Fclose' ? '/reference/fclose/' :
+      `/subsystems/gemdos/${call.section}/${call.name.toLowerCase()}/`;
+    const classic = classicFdName(call);
+    const response = await request.get(path);
+    expect(response.ok(), path).toBe(true);
+    const html = await response.text();
+    expect(html, path).toContain(`<code>${call.name}</code> · <code>${fdHex(call.native)}</code> · Native`);
+    expect(html, path).toContain(`id="${classic}"><code>${classic}</code> · <code>${fdHex(call.legacy)}</code> · Classic`);
+    expect(html, path).toContain(`long ${classic}(`);
+  }
+});
+
 test('legacy polling and Fcntl describe native pTOS support alongside historical availability', async ({ page }) => {
   for (const { name, text, legacy } of [
     { name: 'fpoll', text: 'Every negative value means an indefinite wait', legacy: 'FreeMiNT 1.15.12' },
@@ -1124,9 +1142,9 @@ test('legacy polling and Fcntl describe native pTOS support alongside historical
   await expect(page.getByRole('region', { name: 'pTOS behavior' })).toContainText('0 for read-only, 1 for write-only or 2 for read/write');
   await selectTarget(page).selectOption('x32');
   const fcntl = page.getByRole('tabpanel', { name: 'x32' });
-  await expect(fcntl).toContainText('The classic selector is 0x104');
+  await expect(fcntl.getByRole('region', { name: 'Fcntl16' })).toContainText('Fcntl16 uses opcode 0x104');
   await expect(fcntl).toContainText('signed 32-bit descriptors');
-  await expect(fcntl.locator('.prm-bit-fields code')).toHaveText(['0x1', '0x1A9']);
+  await expect(fcntl.locator('.prm-bit-fields code')).toHaveText(['0x1', '0x1A9', '0x1', '0x104']);
 });
 
 test('search covers current sections outside the function index', async ({ page }) => {
@@ -1169,9 +1187,10 @@ test('native pipes and signals expose their supported targets and layouts', asyn
   await page.goto('/subsystems/gemdos/file-functions/fpipe/');
   const main = page.getByRole('main');
   await expect(main.getByRole('region', { name: 'pTOS behavior' })).toContainText('4096 bytes');
+  await expect(main.locator('.prm-prototype')).toContainText('long Fpipe16(int16_t *pair);');
   await expect(main.getByRole('region', { name: 'pTOS behavior' })).toContainText('SIGPIPE');
   await selectTarget(page).selectOption('x32');
-  await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x1', '0x1A3']);
+  await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x1', '0x1A3', '0x1', '0x100']);
   await main.getByRole('link', { name: 'pipe controls', exact: true }).click();
   await expect(main.getByRole('row', { name: /F_SETFL/ }).last()).toContainText('O_NDELAY');
 

@@ -1,5 +1,6 @@
 ---
-import MemoryLayout from './MemoryLayout.astro';
+import DescriptorTarget from './DescriptorTarget.astro';
+import { nativeFdCall } from '../data/native-descriptors';
 import RegisterMap from './RegisterMap.astro';
 import RaxSelector from './RaxSelector.astro';
 import { sourceLink } from '../data/catalog';
@@ -10,16 +11,16 @@ interface Props { page: ManualPage; cpu: '68k' | 'arm' | 'x32' }
 const { page, cpu } = Astro.props;
 const english = page.language === 'en';
 const binding = historicalBinding(page, cpu);
+const descriptor = page.subsystem === 'GEMDOS' && nativeFdCall(page.title);
 const sources = [...new Set([binding.source, binding.extraSource].filter(path => path !== undefined))];
 ---
-<>
+{descriptor ? <DescriptorTarget call={descriptor} {cpu} /> : <>
   <p class:list={['binding-scope', { 'prm-unsupported': binding.status === 'unsupported' }]}>
     <strong>{english
       ? { implemented: 'Implemented', experimental: 'Experimental', unsupported: 'Unavailable', planned: 'Planned', unverified: 'Unverified' }[binding.status]
       : { implemented: 'Implementiert', experimental: 'Experimentell', unsupported: 'Nicht verfügbar', planned: 'Geplant', unverified: 'Ungeprüft' }[binding.status]}</strong>
     {' · '}{binding.scope}<br />{binding.detail}
   </p>
-  {binding.stack && <MemoryLayout {...binding.stack} />}
   {binding.registers && <RegisterMap rows={binding.registers}
     firstColumn={page.subsystem === 'VDI' ? 'Control word' : 'Register'} />}
   {page.subsystem === 'AES' && <p><a href="/subsystems/aes/aes-fundamentals/#ptos-bindings">Native and classic AES bindings</a></p>}
@@ -30,7 +31,7 @@ const sources = [...new Set([binding.source, binding.extraSource].filter(path =>
     </p>
   )}
   {binding.x32Selector && <RaxSelector selector={binding.x32Selector} language={page.language} />}
-  <p class="revision-note">{english ? 'pTOS source' : 'pTOS-Quellcode'} · {sources.map((path, index) => <>
+</>}
+<p class="revision-note">{english ? 'pTOS source' : 'pTOS-Quellcode'} · {sources.map((path, index) => <>
     {index > 0 && ' · '}<a href={sourceLink(['ptos', path, path]).href}><code>{path}</code></a>
   </>)}{binding.sdkSource && <> · <a href={sourceLink(['libcmini', binding.sdkSource, 'pt/libc']).href}>pt/libc</a></>}</p>
-</>

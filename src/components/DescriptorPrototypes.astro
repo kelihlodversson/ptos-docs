@@ -1,0 +1,16 @@
+---
+import { classicFdName, descriptorPrototype, localSocketsPath, nativeDescriptorPath } from '../data/native-descriptors';
+import type { NativeFdCall } from '../data/native-descriptors';
+
+interface Props { call: NativeFdCall }
+const { call } = Astro.props;
+const prototypes = [descriptorPrototype(call, 'native'), descriptorPrototype(call, 'classic')];
+---
+<pre class="prm-prototype"><code>{prototypes.join('\n')}</code></pre>
+{call.detail && <p><code>{call.name}</code> · {call.detail}</p>}
+{call.classicDetail && <p><code>{classicFdName(call)}</code> · {call.classicDetail}</p>}
+<p>The <code>16</code> suffix identifies the classic trap in this manual. When built with
+  <code>PTLIBC_LEGACY_GEMDOS_FDS</code>, pt/libc exposes it as <code>{call.name}</code>.</p>
+<p><a href={nativeDescriptorPath}>Native GEMDOS descriptors</a>
+  {call.section === 'network' && <> · <a href={localSocketsPath}>Local socket semantics</a></>}
+</p>
