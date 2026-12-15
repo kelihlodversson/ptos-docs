@@ -1,21 +1,22 @@
 :root {
-  --prm-paper: #f8f6f0;
-  --prm-ink: #26251f;
-  --prm-muted: #656057;
-  --prm-line: #d8d3c8;
-  --prm-rust: #963e20;
+  --desktop-green: #00ff00;
+  --prm-paper: rgb(255 255 255 / 94%);
+  --prm-ink: #000;
+  --prm-muted: #354535;
+  --prm-line: #91a591;
+  --prm-accent: #134d13;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: var(--prm-ink);
-  background: var(--prm-paper);
+  background: var(--desktop-green);
   font: 400 1rem/1.58 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; }
 [hidden] { display: none !important; }
-a { color: var(--prm-rust); text-underline-offset: .2em; }
+a { color: var(--prm-accent); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--prm-rust); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--prm-accent); outline-offset: 3px; }
 code { font-family: var(--mono); font-size: .93em; }
 p { margin: 0 0 .8rem; }
 article, section { min-width: 0; }
@@ -23,7 +24,7 @@ article, section { min-width: 0; }
 .prm-page {
   max-width: 1080px;
   margin-inline: auto;
-  padding: clamp(1.25rem, 4vw, 3.5rem);
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
 }
 
 .skip-link {
@@ -32,7 +33,7 @@ article, section { min-width: 0; }
   left: .5rem;
   z-index: 2;
   padding: .55rem .85rem;
-  background: var(--prm-paper);
+  background: #fff;
   transform: translateY(-200%);
 }
 .skip-link:focus { transform: none; }
@@ -63,14 +64,13 @@ article, section { min-width: 0; }
   line-height: 1;
   text-transform: none;
 }
-.wordmark span { color: var(--prm-rust); }
 .prm-running-topic { color: var(--prm-muted); text-align: end; margin-left: auto; padding-bottom: .3rem; }
 .prm-target-label { display: flex; align-items: center; gap: .55rem; }
 .prm-target-select, .site-search input {
   font: inherit;
   color: var(--prm-ink);
-  background: var(--prm-paper);
-  border: 1px solid #a9a396;
+  background: #fff;
+  border: 1px solid var(--prm-line);
   border-radius: 0;
   padding: .38rem .5rem;
   letter-spacing: normal;
@@ -83,11 +83,10 @@ article, section { min-width: 0; }
   flex-wrap: wrap;
   gap: .4rem 1.4rem;
   padding: .55rem 0;
-  border-bottom: 1px solid var(--prm-line);
   font-size: .83rem;
 }
 .site-nav a { color: var(--prm-ink); text-decoration: none; }
-.site-nav a:hover { color: var(--prm-rust); text-decoration: underline; }
+.site-nav a:hover { text-decoration: underline; }
 .breadcrumbs { margin-top: 1rem; font-size: .8rem; color: var(--prm-muted); }
 .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .35rem .55rem; margin: 0; padding: 0; list-style: none; }
 .breadcrumbs li + li::before { content: "/"; padding-right: .55rem; color: var(--prm-muted); }
@@ -123,7 +122,7 @@ article, section { min-width: 0; }
 .prm-prototype {
   margin: 0 0 1.5rem;
   padding: .55rem .8rem;
-  border-left: 2px solid var(--prm-rust);
+  border-left: 2px solid var(--prm-accent);
   background: transparent;
   overflow-x: auto;
 }
@@ -244,7 +243,7 @@ figure figcaption { margin-top: .4rem; color: var(--prm-muted); font-size: .8rem
   cursor: pointer;
 }
 .prm-target-tabs button[aria-selected="true"] {
-  color: var(--prm-rust);
+  color: var(--prm-accent);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: .25em;
@@ -253,12 +252,28 @@ figure figcaption { margin-top: .4rem; color: var(--prm-muted); font-size: .8rem
 .target-caption {
   padding-left: .65rem;
   border-left: 1px solid var(--prm-line);
-  color: var(--prm-rust);
+  color: var(--prm-accent);
 }
 @media screen {
+  .prm-menu {
+    background: #fff;
+    color: #000;
+    border-bottom: 1px solid #000;
+    padding-top: 1rem;
+  }
+  .prm-menu :focus-visible { outline-color: #000; }
+  .prm-running-topic { color: inherit; }
+  body > .prm-page { padding-block: 0 2rem; }
+  #main {
+    margin-top: 1rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--prm-paper);
+  }
+  #main > :first-child { margin-top: 0; }
+  #main > :last-child { margin-bottom: 0; }
   .prm-target-tabs:not([hidden]) + .target-caption { display: none; }
 }
-.prm-unsupported, .prm-notice { border-left: 2px solid var(--prm-rust); padding: .55rem .95rem; }
+.prm-unsupported, .prm-notice { border-left: 2px solid var(--prm-accent); padding: .55rem .95rem; }
 .prm-notice { margin-block: 1rem; }
 .binding-scope { margin: .65rem 0 .8rem; }
 .abi-intro { margin-top: 1rem; }
@@ -310,13 +325,18 @@ figure figcaption { margin-top: .4rem; color: var(--prm-muted); font-size: .8rem
   .fixed-layout thead th:nth-child(2) { min-width: 4rem; }
 }
 
+@media screen and (max-width: 760px) {
+  body > .prm-page { padding-inline: .5rem; }
+  #main { padding-inline: .75rem; }
+}
+
 @media print {
   @page {
     margin: 18mm;
     @top-left { content: "pTOS Programmer’s Reference Manual"; font: 8pt system-ui, sans-serif; }
     @bottom-right { content: counter(page); font: 8pt system-ui, sans-serif; }
   }
-  body, .prm-page { background: white; color: black; }
+  :root { background: white; color: black; }
   .prm-page { max-width: none; padding: 0; font-size: 10pt; }
   .prm-target-label, .prm-target-tabs, .site-nav, .site-search, .skip-link, .breadcrumbs { display: none !important; }
   .prm-running-topic { display: block; }

@@ -44,7 +44,7 @@ report shows text for editorial review and leaves the sources untouched.
 
 The original illustrations in `public/source/tos.hyp/bilder/gif/` keep their
 published URLs. Check asset licensing and provenance before adding a figure.
-The palette and system font choices come from the pinned ptos.dev CSS.
+The screen palette follows the TOS desktop colors used on ptos.dev.
 
 ## GFA BASIC reference
 
