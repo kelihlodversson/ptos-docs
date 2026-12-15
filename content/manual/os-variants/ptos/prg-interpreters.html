@@ -1,12 +1,12 @@
 <!--
 {
-  "title": "OrthoTOS and ParaTOS",
+  "title": "ParaTOS",
   "description": "Run legacy 68k programs from an ELF-only pTOS kernel.",
   "sectionOrder": 50,
   "sectionSources": [
     ["ptos", "doc/binfmt.txt", "Native ELF and format redirection"],
     ["ptos", "doc/pexec-legacy-modes.txt", "m68k staged Pexec"],
-    ["paratos", "README.md", "OrthoTOS installation and boot tests"],
+    ["paratos", "README.md", "ParaTOS installation and boot tests"],
     ["paratos", "host/ptos/README.txt", "ARM and x32 pTOS-hosted ParaTOS"],
     ["paratos", "vdi/README.md", "ParaTOS VDI marshalling, runtime and surface delegation"],
     ["paratos", "host/posix/README.md", "Linux and macOS ParaTOS"],
@@ -15,8 +15,8 @@
     ["paratos", "host/ptos/CMakeLists.txt", "Shared graphics configuration"],
     ["paratos", "docs/mushashi.md", "Musashi configuration and regression tests"],
     ["paraTosIntegration", "host/ptos/README.txt", "Bundled ParaTOS graphics configuration"],
-    ["paraTosIntegration", "host/orthotos/entry.S", "OrthoTOS program and accessory entry"],
-    ["paraTosIntegration", "host/orthotos/graphics.c", "OrthoTOS AES and VDI dispatch"],
+    ["paraTosIntegration", "host/orthotos/entry.S", "ParaTOS program and accessory entry"],
+    ["paraTosIntegration", "host/orthotos/graphics.c", "ParaTOS AES and VDI dispatch"],
     ["paraTosIntegration", "tests/orthotos/boot.sh", "Native PRG, AES and Line-A integration fixture"],
     ["paratos", ".github/workflows/build.yml", "pTOS revision used in ParaTOS guest AES tests"]
   ]
@@ -32,42 +32,45 @@
     <caption>PRG interpreters by host</caption>
     <thead><tr><th scope="col">Host</th><th scope="col">Interpreter</th><th scope="col">Execution</th></tr></thead>
     <tbody>
-      <tr><th scope="row">m68k pTOS</th><td><code>/BIN/ortho.tos</code></td><td>OrthoTOS runs the PRG directly on the CPU in its own userspace process.</td></tr>
+      <tr><th scope="row">m68k pTOS</th><td><code>/BIN/para.tos</code></td><td>ParaTOS runs the PRG’s user code on the CPU and emulates virtual supervisor intervals.</td></tr>
       <tr><th scope="row">ARM or x32 pTOS</th><td><code>/BIN/para.tos</code></td><td>ParaTOS emulates the 68k CPU. Its native backend translates guest syscalls and uses pTOS processes.</td></tr>
       <tr><th scope="row">Linux or macOS</th><td><code>para.tos</code></td><td>The POSIX backend emulates the 68k CPU and translates supported calls to the host operating system.</td></tr>
     </tbody>
   </table>
 </div>
 
-<h2 id="orthotos-entry" class="prm-section-heading ruled">OrthoTOS program entry</h2>
+<h2 id="orthotos-entry" class="prm-section-heading ruled">Native m68k program entry</h2>
 <p>An ordinary PRG starts with its basepage at <code>0x6f00</code>, TEXT at <code>0x7000</code>, <code>A0 = 0</code>,
   and the basepage address at <code>4(SP)</code>. An accessory receives the basepage address in <code>A0</code> as well.
-  OrthoTOS relocates its private mapping before entering the image.
+  ParaTOS relocates its private mapping before entering the image.
   Complete TEXT pages are write-protected. A page shared by TEXT and DATA or BSS remains writable through
   <a href="/reference/mprot/">Mprot(PROT_M68K_TEXTDATA)</a>. Stack storage is separately writable.</p>
-<p>Use the shared runtime pair that matches OrthoTOS. Stack builds use <code>LIBC.SO</code> and <code>LIBCMPT.SO</code>.
+<p>Use the shared runtime pair that matches ParaTOS. Stack builds use <code>LIBC.SO</code> and <code>LIBCMPT.SO</code>.
   Fastcall builds use <code>LIBCF.SO</code> and <code>LIBCMPTF.SO</code>. Install these and <code>LD.SO</code> in
   <code>GEMSYS/LIB/M68K</code>. Both variants accept the same WORD-aligned PRG trap ABI.</p>
-<p>OrthoTOS registers its <a href="/reference/psetunimpl/">Psetunimpl</a> fallback before guest entry.
+<p>ParaTOS registers its <a href="/reference/psetunimpl/">Psetunimpl</a> fallback before guest entry.
   It supplies legacy <a href="/reference/pexec/">Pexec</a>, DTA search and polling. It can start a staged child with shared mappings or a private snapshot.
   The interpreter preserves the role across the native launch. The accessory initializes AES and waits
   for <a href="/subsystems/aes/event-library/messages/#AC_OPEN">AC_OPEN</a> like a native desktop accessory.</p>
 
-<h3 id="orthotos-aes">OrthoTOS AES and VDI</h3>
+<h3 id="virtual-supervisor">Virtual supervisor mode on m68k</h3>
+<p>On native m68k, <code>Super</code> and <code>Supexec</code> can run classic supervisor code in a Musashi 68020 context using the same application mappings. The interpreter saves the guest registers, stack and continuation. Guest OS calls still run through the host’s normal userspace permission checks. <code>Super(1)</code> reports the virtual mode, <code>Super(0)</code> enters it on the current stack, and <code>Super(old)</code> returns to native execution. <code>Supexec</code> returns the callback’s <code>D0</code> while preserving the caller’s context. The compatibility layer supplies guest CPU state and selected low-memory values.</p>
+
+<h3 id="orthotos-aes">Native m68k AES and VDI</h3>
 <p>On a pTOS desktop build, install the matching <code>LIBAES.SO</code> and <code>LIBVDI.SO</code>, or
-  <code>LIBAESF.SO</code> and <code>LIBVDIF.SO</code> for fastcall OrthoTOS. The interpreter’s process-local
+  <code>LIBAESF.SO</code> and <code>LIBVDIF.SO</code> for fastcall ParaTOS. The interpreter’s process-local
   <code>TRAP #2</code> fallback dispatches selector 200 to <code>aes_prg()</code> with the classic AESPB
   from <code>D1</code>. Selector 115 dispatches a VDIPB to libvdi. The GEM results go into the AES output
   arrays, with the dispatch status in <code>D0</code>.</p>
-<p>For AES initialization, OrthoTOS passes the PRG’s saved command, 128-byte command tail, environment and role.
+<p>For AES initialization, ParaTOS passes the PRG’s saved command, 128-byte command tail, environment and role.
   A staged image supplies its own launch record even when it shares its parent’s address space.
   The classic AES global and USERDEF callback stack keep their m68k layout.
   See <a href="/subsystems/aes/aes-fundamentals/#ptos-bindings">native and classic AES bindings</a>.</p>
 
-<p>With native libvdi installed, OrthoTOS forwards a guest VDI <code>TRAP #2</code> to the library.
+<p>With native libvdi installed, ParaTOS forwards a guest VDI <code>TRAP #2</code> to the library.
   Supported Line-A instructions can draw to an inherited CDIS surface supplied as <code>PTOS_VDI_SURFACE=&lt;fd&gt;</code>.
   A000 provides local variables, font headers and routines. A001 and A002 access pixels, and A003 through A005 supply clipped lines and fills.
-  Drawing requires a bound surface. On builds with typed callbacks, OrthoTOS can deliver classic VDI timer
+  Drawing requires a bound surface. On builds with typed callbacks, ParaTOS can deliver classic VDI timer
   callbacks on a process-owned callback stack. Replacing the image retires its old callback registrations.
   See <a href="/subsystems/vdi/native-display/">Native display and VDI drivers</a>.</p>
 
@@ -82,7 +85,7 @@
   See <a href="/subsystems/gemdos/file-functions/native-descriptors/">native descriptors</a> and
   <a href="/subsystems/gemdos/network/">local sockets</a>.</p>
 
-<h3 id="paratos-vdi">ParaTOS VDI</h3>
+<h3 id="paratos-vdi">Emulated guest VDI</h3>
 <p>Build with <code>PTOS_VDI_LIBRARY</code>, <code>PTOS_SHARED_LIBC</code> and <code>PTOS_KERNEL_DIR</code> for the target.
   Install <code>LD.SO</code>, <code>LIBC.SO</code>, <code>LIBCMPT.SO</code>, <code>LIBVDI.SO</code> and <code>LIBFT2.SO</code>
   in <code>GEMSYS/LIB/ARM</code> or <code>GEMSYS/LIB/X32</code>. For VDI outside an AES session,
@@ -93,7 +96,7 @@
   supplies virtual workstation, drawing, clipping, inquiry and raster operations. Guest VDI callbacks and
   font chains are unsupported. The POSIX build has no graphics adapter.</p>
 
-<h3 id="paratos-line-a">ParaTOS Line-A</h3>
+<h3 id="paratos-line-a">Emulated guest Line-A</h3>
 <p>ARM and x32 builds with native VDI expose a per-image Line-A table and 68k stubs. The bridge provides
   initialization, pixel reads and writes, solid lines, spans and rectangles, mouse visibility and raster copies.
   The font table is empty. Unsupported operations return <code>ENOSYS</code>. Geometry outside the 68k table fields
@@ -106,8 +109,7 @@
   <code>libaes.so</code>, along with the shared VDI build options above. Use a kernel built with
   <code>CONF_WITH_LIBAES</code> and <code>CONF_WITH_CDIS_SURFACES</code>. Install <code>LIBAES.SO</code>
   beside <code>LIBVDI.SO</code> in <code>GEMSYS/LIB/ARM</code> or <code>GEMSYS/LIB/X32</code>.
-  The ParaTOS snapshot bundled with this pTOS revision still uses the embedded guest runtime.
-  Build ParaTOS main separately to use the native bridge.</p>
+  The ParaTOS submodule bundled with pTOS includes this bridge.</p>
 <p>The classic AESPB uses guest byte order and 32-bit guest addresses. <code>TRAP #2</code> selector 200
   dispatches into host libaes through the <a href="/subsystems/aes/aes-fundamentals/#classic-host-interface">classic host interface</a>.
   Each initialized guest image has a host-owned AES context. Classic trees stay in guest RAM.

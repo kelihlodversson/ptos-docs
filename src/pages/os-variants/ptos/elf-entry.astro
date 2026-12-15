@@ -53,11 +53,11 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
         <code>1</code>. The header and descriptor use target byte order, with the name and descriptor padded to
         four-byte boundaries. This note records the SDK entry convention. The kernel supplies the startup role separately.</p>
       <h3 id="basepage-entry" class="prm-section-heading">Classic basepage entry</h3>
-      <p>Use pt/libc’s <code>crt0.o</code> for 68k PRGs. OrthoTOS starts the guest with the basepage address at <code>4(SP)</code>
+      <p>Use pt/libc’s <code>crt0.o</code> for 68k PRGs. ParaTOS starts the guest with the basepage address at <code>4(SP)</code>
         for both roles. <code>A0</code> is zero for a program and holds the basepage address for an accessory.
         ParaTOS constructs the classic guest stack in emulated memory.
         Native x32 legacy basepage startup reads the basepage from <code>RDI</code> and the startup role from <code>RSI</code>.
-        See <a href="/os-variants/ptos/prg-interpreters/">OrthoTOS and ParaTOS</a>.</p>
+        See <a href="/os-variants/ptos/prg-interpreters/">ParaTOS</a>.</p>
     </section>
     <h2 id="file-backed-images" class="prm-section-heading ruled">File-backed executable and interpreter</h2>
     <p>With <code>CONF_WITH_ELF_SHARED</code>, dynamic ELF executables and their interpreters use
@@ -96,7 +96,10 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
       On the 68030, <code>LD.SO</code> reads each shared-library code page before execution to avoid a Hatari
       fault-replay problem with a cross-page <code>BSR</code>. The reads preserve clean file-backed sharing.</p>
     <p>See <a href="/reference/pexecve/">Pexecve</a> and <a href="/reference/pexec/">Pexec</a>.</p>
+    <h2 id="thread-local-storage" class="prm-section-heading ruled">Executable thread-local storage</h2>
+    <p>The loader checks the executable’s <code>PT_TLS</code> template against readable <code>PT_LOAD</code> mappings and requires 32-byte program headers for TLS. The C runtime allocates and initializes executable TLS before constructors. For dynamic executables, <code>LD.SO</code> invokes <code>__ptos_tls_start</code> before the preinit and init arrays. The DSO loader rejects module TLS and dynamic TLS relocations. Executable-local TLS uses offsets resolved at link time. See <a href="/subsystems/gemdos/hosted-runtime/#thread-pointer">thread pointer calls</a>.</p>
     <SourceList sources={[
+      ['ptos', 'doc/hosted-runtime.md', 'Executable TLS and thread pointer contract'],
       ['ptos', 'doc/elf-shared.txt', 'Interpreter entry ABI by architecture'],
       ['ptos', 'doc/process-entry.txt', 'Static and classic entry contracts'],
       ['ptos', 'lib/ldso/startup.c', 'Stack packing and alignment'],

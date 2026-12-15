@@ -24,7 +24,7 @@
   connect queued by the listener returns <code>EINPROGRESS</code>. Poll for write readiness and
   check <code>SO_ERROR</code>. A full listen queue returns <code>ETIMEDOUT</code>. The backlog is
   capped at 16. <code>SO_PEERCRED</code> reports the PID of the process that connected, listened,
-  or created the socket pair, and pTOS’s root UID and GID.</p>
+  or created the socket pair, with the effective UID and GID captured for that endpoint.</p>
 <p>Binding creates an exclusive pathname marker on RAMFS or FAT. Closing the listener drops
   pending connections and leaves its marker for the application to unlink. Existing connections
   survive unlink. Replacing the path or copying its marker does not attach it to the old endpoint.</p>
@@ -72,7 +72,7 @@
   <a href="/subsystems/gemdos/network/frecvmsg/">Frecvmsg</a> for <code>MSG_EOR</code>, <code>MSG_TRUNC</code>
   and <code>MSG_CTRUNC</code>. <code>MSG_CMSG_CLOEXEC</code> (<code>0x40000000</code>) makes
   received descriptors close-on-exec as they are published.</p>
-<p>OrthoTOS uses the classic m68k kernel traps. The pTOS-hosted ParaTOS translates the guest’s
+<p>On m68k, ParaTOS uses the classic kernel traps. On ARM and x32 it translates the guest’s
   WORD descriptors, big-endian scalar fields, and guest pointers including nested iovecs.
   Socket payload bytes pass through unchanged.</p>
 </template>

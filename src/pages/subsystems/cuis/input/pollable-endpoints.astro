@@ -33,7 +33,7 @@ import { manualBreadcrumbs } from '../../../../data/manual-structure';
   </ol>
   <p><code>Fread</code> can also copy and consume the current result for the owning THREAD when its buffer
     is at least 40 bytes. libaes uses <code>CUIS_FD_COMMIT</code> to match the exact generation after polling.
-    Stream and window control data still use their own authenticated reads.</p>
+    Messages and window control data use separate authenticated reads.</p>
   <p>A closed or replaced descriptor binding yields <code>POLLNVAL</code>. A still-open descriptor for
     a retired endpoint yields <code>POLLHUP</code>. The endpoint rejects duplication and use as an
     <code>Fforce</code> source. Child PROCESS snapshots omit its descriptor.</p>
@@ -47,7 +47,7 @@ import { manualBreadcrumbs } from '../../../../data/manual-structure';
       </tr>)}</tbody>
     </table>
   </TableScroll>
-  <p>libaes uses <code>CUIS_FD_CLOCK</code> and the original timer start when it rearms after internal servicing.
+  <p>libaes uses <code>CUIS_FD_CLOCK64</code> and the original timer start when it rearms after internal servicing.
     A zero-interval wait can give cooperative peers a turn before polling with a zero timeout.</p>
 
   <p>The <code>cuis_wait()</code> helper in <code>&lt;cuis_wait.h&gt;</code> performs registration, polling and commit
@@ -68,10 +68,10 @@ import { manualBreadcrumbs } from '../../../../data/manual-structure';
     Use zero for the reserved legacy observer count and array. Child readiness refers to endpoint process receipts.
     Observation leaves the completion available to <a href="/reference/pwaitpid/"><code>Pwaitpid</code></a>.</p>
 
-  <h2 id="stream" class="prm-section-heading ruled">Message stream</h2>
-  <p>Use <code>Fcntl(fd, &amp;request, CUIS_FD_STREAM)</code> for one exact read, a non-consuming snapshot, or queue state.
-    A snapshot can return the head token to require on the next consume. A failed transfer preserves the queue.
-    The returned record includes the sender and receipt or batch provenance. Use <code>CUIS_READY_STREAM</code> as the wait interest.</p>
+  <h2 id="stream" class="prm-section-heading ruled">Message readiness</h2>
+  <p><code>CUIS_READY_MESSAGE</code> reports records in the AES mailbox. Acquire the separate socket descriptor with
+    <code>CUIS_ENDPOINT_FD</code> if implementing the library transport. The former byte-queue ioctl <code>0x4354</code> is retired.
+    See <a href="/subsystems/aes/native-messaging/">Native AES messaging</a> for the application API.</p>
 
   <h2 id="record-layouts" class="prm-section-heading ruled">Record layouts</h2>
   <p>The tables give fixed wire offsets and sizes. The alignment shown is for ARM and x32 C objects.

@@ -19,7 +19,7 @@
 <template data-part="body">
 <p>pt/libc is the C library derived from FreeMiNT’s libcmini. Link new static programs with <code>-lc</code>
   (<code>libc.a</code>). Replace <code>-lcmini</code> in existing build recipes. Match the library and startup object to the SDK compiler flags used to build the program.</p>
-<p>The pTOS toolchain installer requires Debian SDK packages at version <code>1.0.4</code> or later.</p>
+<p>The pTOS toolchain installer requires Debian SDK packages at version <code>1.0.4</code> or later. SDK 1.0.5 adds optional Debian packages for hosted C++20 with static libstdc++. <a href="https://github.com/kelihlodversson/pTOS-toolchain/releases/tag/v1.0.5">SDK 1.0.5 release</a>.</p>
 
 <h2 id="shared-libraries" class="prm-section-heading ruled">Shared libraries</h2>
 <p>On pTOS with <code>CONF_WITH_ELF_SHARED</code>, use <code>elfcrt0.o</code> with <code>libc.so</code>, which depends on <code>libcmpt.so</code>.
@@ -51,7 +51,7 @@
   <code>sendmsg</code> and <code>recvmsg</code> translate <code>SCM_RIGHTS</code> controls to the raw GEMDOS message ABI.</p>
 
 <h2 id="gemdos-compatibility" class="prm-section-heading ruled">GEMDOS compatibility in userspace</h2>
-<p>Include <code>&lt;mint/cmpt.h&gt;</code> for explicit compatibility calls. OrthoTOS decodes the native m68k PRG’s stack and calls these functions.
+<p>Include <code>&lt;mint/cmpt.h&gt;</code> for explicit compatibility calls. ParaTOS decodes the native m68k PRG’s stack and calls these functions.
   ParaTOS owns emulated pointers and converts guest records between native and big-endian layouts. Loading the library does not register a trap handler.</p>
 <ul>
   <li><code>cmpt_dopendir</code>, <code>cmpt_dreaddir</code>, <code>cmpt_dxreaddir</code>, <code>cmpt_drewinddir</code> and <code>cmpt_dclosedir</code>
@@ -69,4 +69,6 @@
 <p><code>spawnve</code> in <code>&lt;process.h&gt;</code> maps <code>P_WAIT</code>, <code>P_NOWAIT</code>, and <code>P_OVERLAY</code> to
   <a href="/reference/pexecve/">Pexecve</a> modes 0, 100, and 200. POSIX <code>execve</code> uses mode 200 and reports errors through <code>errno</code>.
   The static m68k library can try the historical <a href="/reference/pexec/">Pexec</a> with extended <code>ARGV</code> when the vector call returns <code>EINVFN</code>.</p>
+<h2 id="hosted-runtime" class="prm-section-heading ruled">Hosted applications</h2>
+<p>Current pt/libc and pTOS provide executable thread-local storage, native clock and thread waits, and 64-bit file status for hosted applications. Use a matching SDK and kernel. See <a href="/subsystems/gemdos/hosted-runtime/">Hosted runtime</a> and <a href="/os-variants/ptos/elf-entry/#thread-local-storage">ELF32 TLS startup</a>. The pt/libc main revision recorded in this manual also provides <code>posix_openpt</code>, <code>grantpt</code>, <code>unlockpt</code> and <code>ptsname_r</code>. The copy pinned by pTOS at the documented revision predates those wrappers. <a href="/subsystems/gemdos/directory-functions/virtual-filesystems/#pseudoterminals">GEMDOS PTY controls</a> are in the kernel.</p>
 </template>

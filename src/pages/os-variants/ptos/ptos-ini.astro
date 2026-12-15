@@ -32,9 +32,8 @@ const example = [
     Section names and keys are ASCII case-insensitive. Values are literal, unquoted text. Paths may contain spaces and can use
     either slash. The parser accepts up to eight handler definitions and 512 bytes per line, excluding the line ending.</p>
   <pre class="prm-code"><code>{example}</code></pre>
-  <p>This rule selects ParaTOS for a file with a classic PRG header on ARM or x32. On m68k, set
-    <code>interpreter = /BIN/ortho.tos</code> instead and install its shared libraries.
-    See <a href="/os-variants/ptos/prg-interpreters/">OrthoTOS and ParaTOS</a>.</p>
+  <p>This rule selects <code>/BIN/para.tos</code> for a file with a classic PRG header on m68k, ARM and x32. Install the interpreter and shared libraries for the kernel’s target ABI.
+    See <a href="/os-variants/ptos/prg-interpreters/">ParaTOS</a>.</p>
 
   <TableScroll label="PTOS.INI executable handler keys">
     <table class="prm-rule-table prm-key-table">
@@ -61,5 +60,14 @@ const example = [
   <p>Native <a href="/reference/pexecve/">Pexecve</a> preserves argument boundaries through each redirect.
     When a native caller starts a PRG through a direct binfmt redirect, ParaTOS can recover the original
     <code>argv[0]</code> from <a href="/os-variants/ptos/elf-entry/#launch-vectors"><code>AT_PTOS_LAUNCH_VECTORS</code></a>.</p>
+  <h2 id="filesystem-defaults" class="prm-section-heading ruled">Filesystem defaults</h2>
+  <p>Use <code>[fat]</code> and <code>[ramfs]</code> to set <code>uid</code>, <code>gid</code>,
+    <code>file_mode</code> and <code>dir_mode</code>. <code>[ramfs]</code> also accepts <code>root_mode</code>.
+    IDs are decimal from 0 to 65535. Modes are octal. A valid FAT setting enables XFS permission checks on local FAT volumes.
+    Omitted values retain the provider’s defaults. The DOS read-only attribute still clears write bits.</p>
+  <pre class="prm-code"><code>{'[fat]\nuid = 1000\ngid = 100\nfile_mode = 0640\ndir_mode = 0750\n\n[ramfs]\nroot_mode = 01777'}</code></pre>
+  <p>FAT applies the configured ownership and modes across local volumes. On RAMFS, configured IDs set the owner of the root.
+    New entries use the creator’s effective credentials, the configured modes and its creation mask.
+    A setgid parent supplies the group. See <a href="/subsystems/gemdos/support-for-alternative-file-systems/#unix-permissions">XFS permissions</a>.</p>
   <p>For the system font setting, see <a href="/os-variants/ptos/fonts/#system-font">PTOS.INF under Font installation</a>.</p>
 </PtosGuide>

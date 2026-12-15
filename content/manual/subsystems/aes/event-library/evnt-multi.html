@@ -5,7 +5,7 @@
   "id": "evnt_multi",
   "subsystem": "AES",
   "description": "Wait for an arbitrary event.",
-  "prototype": "int16_t evnt_multi ( int16_t ev_mflags, int16_t ev_mbclicks,\nint16_t ev_mbmask, int16_t ev_mbstate, int16_t ev_mm1flags, int16_t\nev_mm1x, int16_t ev_mm1y, int16_t ev_mm1width, int16_t ev_mm1height,\nint16_t ev_mm2flags, int16_t ev_mm2x, int16_t ev_mm2y, int16_t\nev_mm2width, int16_t ev_mm2height, int16_t *ev_mmgpbuff, int16_t\nev_mtlocount, int16_t ev_mthicount, int16_t *ev_mmox, int16_t\n*ev_mmoy, int16_t *ev_mmbutton, int16_t *ev_mmokstate, int16_t\n*ev_mkreturn, int16_t *ev_mbreturn );",
+  "prototype": "int32_t evnt_multi(uint32_t flags, const struct EVNT_MULTI_OPTS *opts,\n                   struct EVNT_MULTI_OUTPUT *out);\n\nshort evnt_multi_16(short events, short clicks, short button_mask, short button_state,\n                    short m1_leave, short m1_x, short m1_y, short m1_w, short m1_h,\n                    short m2_leave, short m2_x, short m2_y, short m2_w, short m2_h,\n                    short message[], unsigned long interval, short *mx, short *my,\n                    short *buttons, short *modifiers, short *key, short *click_count);",
   "operation": "Wait for an arbitrary event.",
   "function": true,
   "bindings": {
@@ -29,6 +29,7 @@
 </template>
 
 <template data-part="fact" data-label="Description:">
+<p>In pTOS GEMlib, <code>evnt_multi</code> uses the record interface. The classic AES opcode and the byte-oriented or WORD-oriented semantics below apply to <code>evnt_multi_16</code>. See <a href="/subsystems/aes/native-messaging/">Native AES messaging</a> for the native interface and its result values.</p>
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/evnt_/evnt_multi.ui -->
 The evnt_multi call waits for a number of various events,
 combining the functionality of <a href="/subsystems/aes/event-library/evnt-button/">evnt_button</a>, <a href="/subsystems/aes/event-library/evnt-keybd/">evnt_keybd</a>, <a href="/subsystems/aes/event-library/evnt-mesag/">evnt_mesag</a>,

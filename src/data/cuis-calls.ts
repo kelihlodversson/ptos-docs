@@ -25,6 +25,8 @@ export const cuisPollPath = `${cuisGroupPath('input')}pollable-endpoints/`;
 export const retiredCuisSelectors = {
   CUIS_EVENT_WAIT: 20,
   CUIS_SESSION_DELAY: 24,
+  CUIS_STREAM_WRITE: 30,
+  CUIS_STREAM_READ: 31,
   CUIS_SESSION_WAIT: 32,
   CUIS_INPUT_RECT: 43,
   CUIS_INPUT_BUTTON: 44,
@@ -42,7 +44,7 @@ export function cuisPrototype(call: CuisCall) {
 
 export function cuisImplementation(call: CuisCall) {
   if (call.handler === 'keyboard_map_lookup') return 'bios/ikbd.c';
-  if (call.handler === 'cuis_stream_receipt') return 'aes/cuis_process_receipt.c';
+  if (call.handler === 'cuis_child_receipt') return 'aes/cuis_process_receipt.c';
   return 'aes/cuis_session.c';
 }
 
@@ -70,7 +72,7 @@ export const cuisGroups: CuisGroup[] = [
         handler: 'cuis_endpoint_start',
         title: 'Open a CUIS endpoint',
         parameters: [
-          ['flags', 'ULONG', '0 uses the default endpoint. CUIS_SESSION_NEW (1) creates an explicit endpoint. CUIS_SESSION_BE_WORDS (2) requests big-endian delivery of typed stream words.'],
+          ['flags', 'ULONG', '0 uses the default endpoint. CUIS_SESSION_NEW (1) creates an explicit endpoint. CUIS_SESSION_BE_WORDS (2) uses big-endian WORD messages. CUIS_SESSION_CONTEXT (4) claims the primary endpoint once, then creates distinct contexts.'],
           ['metadata', 'const CUIS_ENDPOINT_METADATA *', 'Optional initial record. Supply both CUIS_META_LABEL and CUIS_META_TAG or pass NULL.'],
         ],
         detail: 'Pass a 44-byte record with fields, tag, label_length and up to 32 label bytes. A metadata-bearing start publishes the metadata and the poll descriptor before returning. Unknown flag bits in the full argument slot return EINVAL.',
@@ -112,7 +114,7 @@ export const cuisGroups: CuisGroup[] = [
           ['output', 'CUIS_PEER_STATE *', 'Four-byte-aligned 60-byte snapshot.'],
           ['length', 'ULONG', 'Label bytes for BY_LABEL, otherwise zero.'],
         ],
-        detail: 'The record has seven 32-bit fields: endpoint, client ID, low and high PROCESS number, tag, state and label length. The 32 label bytes start at offset 28.',
+        detail: 'The record has seven 32-bit fields: endpoint, client ID, low and high PROCESS number, tag, state and label length. The 32 label bytes start at offset 28. State bit CUIS_PEER_MESSAGE_SOCKET (8) indicates a registered AES mailbox.',
         modes: [
           ['BY_ENDPOINT (0)', 'Query an endpoint handle.'],
           ['BY_ID (1)', 'Query a GUI client ID from 1 to 32767.'],
@@ -120,6 +122,7 @@ export const cuisGroups: CuisGroup[] = [
           ['ACTIVE (3)', 'Pass zero in query.'],
           ['BY_LABEL (4)', 'Supply the label pointer and byte length.'],
           ['AFTER (5)', 'Return the next live endpoint. Start with a sign-extended −1.'],
+          ['LATEST (6)', 'Pass zero in query. Return the upper endpoint bound for enumeration.'],
         ],
         result: 'E_OK after copyout, EFILNF when the peer is absent, or another negative GEMDOS error.',
       },
@@ -232,7 +235,7 @@ export const cuisGroups: CuisGroup[] = [
       },
       {
         name: 'CUIS_WINDOWS_RESET', opcode: 63, handler: 'cuis_windows_reset', title: 'Reset the default endpoint’s window state',
-        parameters: [defaultSession, ['head', 'UQUAD', 'Zero, or the exact stream head token required by this reset.']],
+        parameters: [defaultSession, ['head', 'UQUAD', 'Zero, or the exact shutdown-request serial at the head of the AES mailbox.']],
         detail: 'Destroys the caller’s windows and releases associated grabs and display coordination. The endpoint and peer windows stay available.',
         result: 'E_OK on success or a negative GEMDOS error.',
       },
@@ -243,12 +246,15 @@ export const cuisGroups: CuisGroup[] = [
     description: 'Pollable endpoints, input routing, click intervals, and pointer or keyboard ownership.',
     calls: [
       {
-        name: 'CUIS_ENDPOINT_FD', opcode: 97, handler: 'cuis_endpoint_fd', title: 'Acquire or release a pollable endpoint descriptor',
-        parameters: [session, ['action', 'ULONG', 'CUIS_FD_ACQUIRE (0) or CUIS_FD_RELEASE (1).']],
+        name: 'CUIS_ENDPOINT_FD', opcode: 97, handler: 'cuis_endpoint_fd', title: 'Manage the wait descriptor or AES mailbox',
+        parameters: [session, ['action', 'ULONG', 'Select a wait descriptor or mailbox operation.'],
+          ['binding', 'UQUAD *', 'Optional binding output for CUIS_FD_MESSAGE. Otherwise pass NULL.']],
         detail: 'Each endpoint has its own PROCESS-local descriptor. It cannot be duplicated or used as an Fforce source. Child snapshots omit it. Fclose, image replacement or PROCESS exit release it. If the endpoint retires while its descriptor remains open, the descriptor reports POLLHUP.',
         modes: [
           ['CUIS_FD_ACQUIRE (0)', 'Return the existing live descriptor or acquire a new one for this endpoint.'],
-          ['CUIS_FD_RELEASE (1)', 'Close the exact descriptor binding. Return E_OK if this endpoint has no descriptor.'],
+          ['CUIS_FD_RELEASE (1)', 'Close the exact wait descriptor binding. Return E_OK if this endpoint has no wait descriptor.'],
+          ['CUIS_FD_MESSAGE (2)', 'Acquire the AES mailbox descriptor and optionally write its 64-bit binding.'],
+          ['CUIS_FD_RECEIVER (3)', 'Claim mailbox read ownership for the calling thread and return the descriptor without consuming a record.'],
         ],
         result: 'A nonnegative descriptor on acquire, E_OK on release, or a negative GEMDOS error. EACCDN indicates an absent or foreign endpoint, EIHNDL a stale binding, and EINVAL an invalid handle or action.',
         related: ['CUIS_SESSION_START', 'CUIS_SESSION_END', 'CUIS_INPUT_STATE'],
@@ -415,25 +421,8 @@ export const cuisGroups: CuisGroup[] = [
   },
   {
     slug: 'messages', title: 'Messages and notifications',
-    description: 'Byte streams, typed GEM messages, window notices and publication receipts.',
+    description: 'Window notices and child completion records delivered through the AES mailbox.',
     calls: [
-      {
-        name: 'CUIS_STREAM_WRITE', opcode: 30, handler: 'cuis_stream_service', title: 'Append bytes to an endpoint’s stream',
-        parameters: [peer, ['buffer', 'const void *', 'Pointer to the bytes to send.'], ['length', 'ULONG', 'Byte count from 0 to 32767. OR with CUIS_STREAM_WORDS (0x80000000) for native-order 16-bit words and supply an even byte count.'],
-          ['block', 'ULONG', '0 polls, 1 waits for space.'], ['sender', 'ULONG', '0 uses the default endpoint. Otherwise pass one plus an owned sender endpoint handle.']],
-        detail: 'CUIS appends the whole transfer in FIFO order and attaches the authenticated sender’s GUI client ID. CUIS converts typed words to big-endian at enqueue for an endpoint opened with CUIS_SESSION_BE_WORDS. Unmarked transfers preserve their bytes. Blocking mode on an explicit endpoint returns EINVFN.',
-        result: 'The requested byte count, EAGAIN if a nonblocking write would wait, or another negative GEMDOS error.',
-        related: ['CUIS_STREAM_READ', 'CUIS_ENDPOINT_FD'],
-      },
-      {
-        name: 'CUIS_STREAM_READ', opcode: 31, handler: 'cuis_stream_service', title: 'Read and consume bytes from an owned endpoint',
-        parameters: [session, ['buffer', 'void *', 'Output buffer for the requested bytes.'], ['length', 'ULONG', 'Exact byte count from 0 to 32767.'],
-          ['block', 'ULONG', '0 polls, 1 waits, and CUIS_STREAM_READ_ORIGIN (2) polls for receipt provenance.'],
-          ['sender', 'LONG *', 'Optional LONG output for the first byte’s sender ID. Mode 2 requires an output and writes a receipt indicator instead.']],
-        detail: 'Mode 2 writes 1 only for an exact packet committed by a receipt to this endpoint. libaes uses it for CH_EXIT delivery. A failed copyout leaves the bytes queued. Blocking mode on an explicit endpoint returns EINVFN.',
-        result: 'The requested byte count, EAGAIN if a nonblocking read lacks enough bytes, or another negative GEMDOS error.',
-        related: ['CUIS_ENDPOINT_FD', 'CUIS_STREAM_RECEIPT'],
-      },
       {
         name: 'CUIS_NOTICE_PEEK',
         opcode: 39,
@@ -455,30 +444,31 @@ export const cuisGroups: CuisGroup[] = [
           ['window', 'LONG', 'Owned window handle.'],
           ['kind', 'ULONG', 'Redraw (1) or activate (2).'],
           ['sequence', 'UQUAD', 'Sequence returned by CUIS_NOTICE_PEEK.'],
-          ['buffer', 'const void *', 'Opaque message bytes.'],
-          ['length', 'ULONG', 'Message length from 1 to 32 bytes. OR with CUIS_STREAM_WORDS for an even-length payload of native-order WORDs.'],
+          ['message', 'const WORD *', 'Eight native-order GEM words.'],
+          ['length', 'ULONG', 'Pass 16 bytes.'],
         ],
+        detail: 'Publishes a canonical GEM message to the endpoint’s AES socket, then clears the specific notice. A retry preserves the notice until publication succeeds.',
         result: 'E_OK, E_CHNG if the sequence changed, EAGAIN for a full queue, or another negative GEMDOS error.',
       },
       {
-        name: 'CUIS_STREAM_RECEIPT',
+        name: 'CUIS_CHILD_RECEIPT',
         opcode: 94,
-        handler: 'cuis_stream_receipt',
+        handler: 'cuis_child_receipt',
         title: 'Route native process completion to an endpoint',
         parameters: [
           ['session', 'LONG', 'An endpoint owned by the caller.'],
           ['action', 'ULONG', 'Reservation, finish, snapshot or publication.'],
           ['a', 'UQUAD', 'Flags, process fd or record address.'],
           ['b', 'UQUAD', 'Record size or zero.'],
-          ['c', 'UQUAD', 'Message address or zero.'],
-          ['d', 'UQUAD', 'Message length or zero.'],
+          ['reserved1', 'UQUAD', 'Pass zero.'],
+          ['reserved2', 'UQUAD', 'Pass zero.'],
         ],
         detail: 'Libaes uses this protocol around typed GEMDOS launch. A CUIS_PROCESS_RECEIPT has 48 bytes and contains the generation and a 32-byte PROCESS_COMPLETION snapshot.',
         modes: [
           ['RESERVE_FD (5)', 'Use a for OBSERVE (1), CONSOLE (2) or both. Pass zero for b, c and d.'],
           ['FINISH_LAUNCH (6)', 'Use a for the reservation fd. Pass zero for b, c and d.'],
           ['NEXT_COMPLETION (7)', 'Use a and b for the output and size 48. Pass zero for c and d.'],
-          ['PUBLISH_COMPLETION (8)', 'Use a and b for the snapshot and size 48. Pass the address and length of 1–32 bytes in c and d. OR the length with CUIS_STREAM_WORDS for an even-length payload of native-order WORDs.'],
+          ['FLUSH (9)', 'Pass zero in all four action arguments. The kernel publishes pending authenticated CH_EXIT records to the AES mailbox.'],
         ],
         result: 'A process descriptor for reservation, 1 or 0 for the next-completion query, E_OK for other successful operations, or a negative GEMDOS error.',
       },
@@ -521,7 +511,7 @@ export const cuisGroups: CuisGroup[] = [
   },
   {
     slug: 'coordination', title: 'Endpoint coordination',
-    description: 'Endpoint barriers and coordinated stream batches.',
+    description: 'Endpoint barriers and coordinated shutdown records.',
     calls: [
       {
         name: 'CUIS_ENDPOINT_BARRIER', opcode: 95, handler: 'cuis_endpoint_barrier', title: 'Freeze or reopen endpoint registration',
@@ -531,11 +521,11 @@ export const cuisGroups: CuisGroup[] = [
         result: 'A positive generation on acquire, E_OK on release, EAGAIN when a barrier or GUI operation blocks acquisition, or another negative GEMDOS error.',
       },
       {
-        name: 'CUIS_STREAM_BATCH', opcode: 96, handler: 'cuis_stream_batch', title: 'Stage and deliver a coordinated stream batch',
+        name: 'CUIS_SHUTDOWN_BATCH', opcode: 96, handler: 'cuis_shutdown_batch', title: 'Stage and deliver a coordinated shutdown batch',
         parameters: [session, ['command', 'UQUAD', '64-bit CUIS_BATCH_COMMAND value. Bits 63–32 select the operation. Bits 31–0 carry the barrier generation or zero for QUERY.'],
           ['a', 'UQUAD', 'First mode-specific argument.'], ['b', 'UQUAD', 'Second mode-specific argument.'],
           ['c', 'UQUAD', 'Third mode-specific argument.'], ['d', 'UQUAD', 'Fourth mode-specific argument.']],
-        detail: 'Payloads carry up to 128 bytes. With CUIS_BARRIER_ACQUIRE_WORDS, staged requests and coordinator results contain native-order 16-bit words. CUIS converts them for big-endian endpoints at enqueue. Participant refusals remain opaque regardless of the acquire mode. CUIS tracks provenance for whole-range stream reads and wakes endpoints through CUIS_READY_BATCH.',
+        detail: 'Payloads carry up to 128 bytes. With CUIS_BARRIER_ACQUIRE_WORDS, staged requests and coordinator results contain native-order 16-bit words. The kernel publishes shutdown records to the AES mailbox, authenticates lifecycle records and tracks consumption. Participant refusals remain opaque. CUIS_READY_BATCH signals batch work.',
         modes: [
           ['CUIS_BATCH_STAGE (0)', '(peer, address, bytes, wait_for_retirement) stages a request for a peer captured by the barrier.'],
           ['CUIS_BATCH_SEAL (1)', '(result_bytes, reply_publish_bytes, 0, 0) validates staged requests and makes them available. A zero reply_publish_bytes uses the actual reply size.'],
@@ -544,13 +534,17 @@ export const cuisGroups: CuisGroup[] = [
           ['CUIS_BATCH_PUBLISH (4)', 'A receiving endpoint passes four zeros to append its request. The owner passes (address, bytes, release_barrier, expected_work), with expected_work set to CUIS_BATCH_DRAINED or CUIS_BATCH_REPLY.'],
           ['CUIS_BATCH_SETTLE (5)', 'Four zeros acknowledge a consumed request that can be accepted without retirement. (address, bytes, consumed_bytes, 0) records an opaque reply.'],
         ],
-        result: 'E_OK for QUERY, a byte count for READ, E_OK for state changes, or a negative GEMDOS error. EAGAIN signals pending work, changed state or insufficient stream space.',
+        result: 'E_OK for QUERY, a byte count for READ, E_OK for state changes, or a negative GEMDOS error. EAGAIN signals pending work, changed state or insufficient mailbox space.',
       },
     ],
   },
 ];
 
 export const relocatedCuisCalls = {
+  'cuis-stream-write': '/subsystems/aes/native-messaging/',
+  'cuis-stream-read': '/subsystems/aes/native-messaging/',
+  'cuis-stream-receipt': '/reference/cuis-child-receipt/',
+  'cuis-stream-batch': '/reference/cuis-shutdown-batch/',
   'cuis-session-label': '/reference/cuis-endpoint-publish/',
   'cuis-label-find': '/reference/cuis-peer-query/',
   'cuis-peer-next': '/reference/cuis-peer-query/',

@@ -26,6 +26,8 @@ short mt_wind_draw_end(AES_WINDOW_SCOPE *scope, AESGLOBAL *global);`}</code></pr
     A successful begin holds a display update and end restores the previous target. Closing or changing
     window geometry revokes the old selection. The functions return 1 on success and 0 on failure.</p>
 
+  <p>Retained window backing preserves existing pixels during resize where the work areas overlap. Newly exposed work-area pixels start white until the client redraws. Classic scroll and slider messages carry actions or positions. The application updates its own document content and redraws the affected area.</p>
+
   <h2 id="classic-redraw" class="prm-section-heading ruled">Classic redraw messages</h2>
   <p>libaes selects the retained target and clip for a classic <code>WM_REDRAW</code> as it delivers the message.
     If another client holds the display during a mouse gesture, libaes can defer the message until redraw is safe.

@@ -5,7 +5,7 @@
   "id": "appl_write",
   "subsystem": "AES",
   "description": "Send AES message to another application.",
-  "prototype": "int16_t appl_write ( int16_t ap_wid, int16_t ap_wlength, void\n*ap_wpbuff );",
+  "prototype": "int32_t appl_write(int16_t id, uint32_t name, const uint8_t *data, size_t size);\n\nshort appl_write_16(short id, short length, void *buffer);",
   "operation": "Send AES message to another\napplication.",
   "function": true,
   "bindings": {
@@ -30,6 +30,7 @@ application.
 </template>
 
 <template data-part="fact" data-label="Description:">
+<p>In pTOS GEMlib, <code>appl_write</code> uses the record interface. The classic AES opcode and the byte-oriented or WORD-oriented semantics below apply to <code>appl_write_16</code>. See <a href="/subsystems/aes/native-messaging/">Native AES messaging</a> for the native interface and its result values.</p>
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gem/aes/appl_/appl_write.ui -->
 The call appl_write writes a number of bytes to a valid message
 pipe. The following apply:

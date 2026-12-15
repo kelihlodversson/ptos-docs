@@ -837,9 +837,26 @@ with command value <code>3</code>. The <code>arg</code> slot is ignored. The res
 <p><code>F_GETFD</code> and <code>F_SETFD</code> read and change flags of one managed descriptor. <code>FD_CLOEXEC</code> (1)
   closes it on exec, and <code>FD_CLOFORK</code> (2) omits it from a new PROCESS’s clone or fork table. Duplicating clears both flags on the new binding.</p>
 <p><code>PFD_INFO</code> (0x5050) copies a 32-byte non-consuming snapshot of a <a href="/reference/pfdopen/">process descriptor</a>.
-  <code>CUIS_FD_STREAM</code> addresses the exact message queue on a <a href="/subsystems/cuis/input/pollable-endpoints/">CUIS endpoint</a>.</p>
+  <a href="/subsystems/cuis/input/pollable-endpoints/#descriptor-controls">CUIS endpoint controls</a> handle wait registration and result collection.</p>
 <p>For local sockets, <code>F_SETFL</code> can change <code>O_NDELAY</code> and <code>F_SETFD</code> can change close-on-exec.
   See <a href="/subsystems/gemdos/network/#local-connections">local sockets</a>.</p>
+<h3 id="pty-controls" class="prm-section-heading">Pseudoterminal controls</h3>
+<p>On <a href="/subsystems/gemdos/directory-functions/virtual-filesystems/#pseudoterminals">pTOS pseudoterminals</a>, use the following commands. The kernel’s <code>&lt;pty_abi.h&gt;</code> defines payloads in caller byte order.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="pTOS pseudoterminal commands">
+<table class="prm-rule-table">
+  <caption>pTOS pseudoterminal descriptor commands</caption>
+  <thead><tr><th scope="col">Command</th><th scope="col">Value</th><th scope="col">Argument and operation</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>PTOS_TCGETS</code></th><td><code>0x5401</code></td><td>Read terminal settings into <code>struct ptos_termios</code>.</td></tr>
+    <tr><th scope="row"><code>PTOS_TCSETS</code>, <code>PTOS_TCSETSW</code>, <code>PTOS_TCSETSF</code></th><td><code>0x5402</code>–<code>0x5404</code></td><td>Set terminal settings immediately, after output drains, or after draining and flushing input.</td></tr>
+    <tr><th scope="row"><code>PTOS_TCSBRK</code>, <code>PTOS_TCFLSH</code></th><td><code>0x5409</code>, <code>0x540B</code></td><td>Drain writes, or flush the queues selected by the scalar argument.</td></tr>
+    <tr><th scope="row"><code>PTOS_TIOCGWINSZ</code>, <code>PTOS_TIOCSWINSZ</code></th><td><code>0x5413</code>, <code>0x5414</code></td><td>Read or set the pair’s shared <code>struct ptos_winsize</code>.</td></tr>
+    <tr><th scope="row"><code>PTOS_TIOCGPTN</code></th><td><code>0x5430</code></td><td>Read the slave number into a 32-bit integer.</td></tr>
+    <tr><th scope="row"><code>PTOS_TIOCSPTLCK</code>, <code>PTOS_TIOCGPTLCK</code></th><td><code>0x5431</code>, <code>0x5439</code></td><td>Set or query the slave lock through a 32-bit integer.</td></tr>
+    <tr><th scope="row"><code>PTOS_TIOCGPTINFO</code></th><td><code>0x5470</code></td><td>Read the PTY number and endpoint flags into <code>struct ptos_pty_info</code>.</td></tr>
+  </tbody>
+</table>
+</div>
 <h3 id="ptos-xfs-controls" class="prm-section-heading">Driver-specific XFS commands</h3>
 
 <p>Other commands can be dispatched on an open

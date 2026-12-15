@@ -18,13 +18,14 @@
   ],
   "description": [
     "Include <psetunimpl.h>. An instruction-line class is the high byte of the opcode. Registrations belong to one PROCESS, are inherited by fork and vfork and are cleared on successful image replacement. Passing NULL removes the registration and returns the previous address.",
-    "Implemented GEMDOS, BIOS and XBIOS operations take precedence, including their errors. On protected TRAP #2, the CDIS selector takes precedence, then the registered handler. A bare TRAP #2 with no handler returns −1. OrthoTOS uses protected TRAP #2 for VDI and registers class 0xA0 for supported Atari Line-A calls.",
+    "Virtual supervisor class 0x100 (PTOS_TRAP_VIRTUAL_SUPER) handles Super, Supexec, Setexc and Ssystem cookie operations. Its synthetic user stack includes a trap-identifying word before the continuation. Registration keeps these operations in userspace.",
+    "Implemented GEMDOS, BIOS and XBIOS operations take precedence, including their errors. On protected TRAP #2, the CDIS selector takes precedence, then the registered handler. A bare TRAP #2 with no handler returns −1. ParaTOS uses protected TRAP #2 for VDI and registers class 0xA0 for supported Atari Line-A calls.",
     "The handler runs in user mode with the original registers, CCR and FPU state. The synthetic return address is at (SP). TRAP handlers return after the TRAP, and instruction-line handlers get the faulting word address plus two. GEMDOS, BIOS and XBIOS handlers get the original opcode at 4(SP) and packed arguments at 6(SP). Other classes define their own register and stack contract.",
     "For eligible Line-F faults, decode any extension words before returning and set the true continuation in the synthetic slot. Only qualified user exception frames enter this ABI. Use RTS to restore the previous user stack position."
   ],
   "result": "Previous entry address, zero for an empty slot, or a negative GEMDOS error. Interpret the result as a signed long before using it as a pointer. EINVAL means an unsupported trap class and EIMBA means an invalid handler address.",
   "config": "Native m68k with an MMU and private process address spaces.",
-  "paraTos": "OrthoTOS uses the native m68k call. The ARM/x32 and POSIX ParaTOS backends decode guest calls themselves.",
+  "paraTos": "ParaTOS uses the native m68k call. Its ARM, x32 and POSIX backends decode guest calls in the emulator.",
   "targets": {
     "arm": "ARM does not implement process-local m68k trap registration.",
     "x32": "x32 does not implement process-local m68k trap registration."
@@ -48,12 +49,12 @@
     [
       "paratos",
       "host/orthotos/gemdos.c",
-      "OrthoTOS GEMDOS fallback"
+      "ParaTOS GEMDOS fallback"
     ],
     [
       "paraTosIntegration",
       "host/orthotos/graphics.c",
-      "OrthoTOS native graphics adapters"
+      "ParaTOS native graphics adapters"
     ]
   ],
   "related": [

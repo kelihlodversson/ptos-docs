@@ -29,7 +29,7 @@ assert.match(dispatch, /if \(fn == GEMDOS_FPOLL\)\s+return xfpoll_legacy/);
 assert.match(dispatch, /if \(fn == GEMDOS_FSELECT\)/);
 gemdos[GEMDOS_FPOLL_TIME64] = { args: 'PLLL', source: 'bdos/bdosmain.c' };
 for (const [symbol, args] of Object.entries({
-  DPATHCONF: 'PW', DCNTL: 'WPL', DREADLABEL: 'PPW', DWRITELABEL: 'PP',
+  DPATHCONF: 'PW', DCNTL: 'WPL', DREADLABEL: 'PPW', DWRITELABEL: 'PP', FCHOWN: 'PWW', FCHMOD: 'PW',
 })) {
   const selector = 'GEMDOS_' + symbol;
   const opcode = defineNumbers(source('include/directory.h'))[selector];
@@ -46,10 +46,23 @@ const { GEMDOS_FPIPE } = defineNumbers(source('include/fpipe.h'));
 assert.match(dispatch, /if \(fn == GEMDOS_FPIPE \|\| fn == GEMDOS_FPIPE32\)\s+return xfpipe/);
 gemdos[GEMDOS_FPIPE] = { args: 'P', source: 'bdos/bdosmain.c' };
 
+const hosted = defineNumbers(source('include/hosted_runtime.h') + '\n' + source('include/native_fd_abi.h'));
+for (const [name, args] of Object.entries({
+  FSTAT64: 'WPP', FFSTAT64: 'WP', FFSTAT64_32: 'LP', FSYMLINK: 'PP', FREADLINK: 'WPP',
+  TGETTIMEOFDAY: 'PP', TSETTIMEOFDAY: 'PP', TCLOCK_GETTIME64: 'WP',
+  PWAITWORD: 'PLPW', PWAKEWORD: 'PL', PSETTHREADPTR: 'P', PGETTHREADPTR: 'P',
+})) {
+  const selector = 'GEMDOS_' + name;
+  assert.ok(hosted[selector] && new RegExp(`fn == ${selector}\\b`).test(dispatch), selector);
+  gemdos[hosted[selector]] = { args, source: 'bdos/bdosmain.c' };
+}
+
 const mint = source('bdos/mintproc.c');
 const mintNumbers = defineNumbers(source('bdos/mintproc.h'));
 const mintArgs = {
   PGETPID: '', PGETPPID: '', PGETUID: '', PGETEUID: '', PGETGID: '', PGETEGID: '',
+  PSETUID: 'W', PSETGID: 'W', PSETEUID: 'W', PSETEGID: 'W', PSETREUID: 'WW', PSETREGID: 'WW',
+  PGETGROUPS: 'WP', PSETGROUPS: 'WP', PUMASK: 'W',
   PGETAUID: '', PSETAUID: 'W', PGETPRIORITY: 'WW', PSETPRIORITY: 'WWW', PRUSAGE: 'P', DGETCWD: 'PWW',
 };
 for (const [name, args] of Object.entries(mintArgs)) {

@@ -5,6 +5,7 @@
   "id": "Support_20for_20alternative_20file-systems",
   "sectionOrder": 0,
   "sectionSources": [
+    ["ptos", "doc/mint-calls.txt", "PROCESS credentials and filesystem permissions"],
     [
       "ptos",
       "doc/xfs-source-compatibility.txt",
@@ -209,6 +210,9 @@
 </template>
 
 <template data-part="body">
+<h2 id="unix-permissions" class="prm-section-heading ruled">Unix ownership and permissions</h2>
+<p>For mounts with authoritative Unix attributes, XFS selects owner, group or other mode bits using the caller’s effective IDs and supplementary groups. Effective UID zero bypasses these checks. Filesystem read-only and sharing rules still apply. Directory traversal requires search permission, including traversal through the current directory and symlinks. Enumeration requires read and search permission. Namespace changes require write and search access on the parent. Sticky directories also check ownership when removing or replacing an entry.</p>
+<p>RAMFS records the creator’s effective IDs and applies its <code>Pumask</code> to new file and directory modes. A setgid parent supplies the group and passes setgid to new directories. <code>Fchmod</code> follows symlinks and accepts the owner or effective UID zero. <code>Fchown</code> acts on the named entry and accepts <code>0xFFFF</code> to keep an ID. Open files keep their admitted access across subsequent credential or mode changes. <a href="/os-variants/ptos/ptos-ini/#filesystem-defaults">PTOS.INI filesystem defaults</a> can enable mount-wide FAT permission enforcement and configure RAMFS modes. Remote mounts retain their provider’s authorization rules.</p>
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/filesys.u -->
 <a id="File-systems_2C_20alternative"></a>
 <a id="File-systems"></a>
