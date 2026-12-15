@@ -465,9 +465,9 @@ export const cuisGroups: CuisGroup[] = [
         ],
         detail: 'Libaes uses this protocol around typed GEMDOS launch. A CUIS_PROCESS_RECEIPT has 48 bytes and contains the generation and a 32-byte PROCESS_COMPLETION snapshot.',
         modes: [
-          ['RESERVE_FD (5)', 'Use a for OBSERVE (1), CONSOLE (2) or both. Pass zero for b, c and d.'],
-          ['FINISH_LAUNCH (6)', 'Use a for the reservation fd. Pass zero for b, c and d.'],
-          ['NEXT_COMPLETION (7)', 'Use a and b for the output and size 48. Pass zero for c and d.'],
+          ['RESERVE_FD (5)', 'Use a for OBSERVE (1), CONSOLE (2) or both. Pass zero for b and both reserved arguments.'],
+          ['FINISH_LAUNCH (6)', 'Use a for the reservation fd. Pass zero for b and both reserved arguments.'],
+          ['NEXT_COMPLETION (7)', 'Use a and b for the output and size 48. Pass zero for both reserved arguments.'],
           ['FLUSH (9)', 'Pass zero in all four action arguments. The kernel publishes pending authenticated CH_EXIT records to the AES mailbox.'],
         ],
         result: 'A process descriptor for reservation, 1 or 0 for the next-completion query, E_OK for other successful operations, or a negative GEMDOS error.',
