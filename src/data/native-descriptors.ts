@@ -48,6 +48,7 @@ export const nativeFdCalls = [
   file('Fcntl', 0x104, 0x1a9, [fd, ['arg', 'int32_t'], ['command', 'int16_t']]),
   file('Fdatime', 0x57, 0x1aa, [['timestamp', 'uint16_t *'], fd, ['set', 'int16_t']]),
   file('Fsync', 0x103, 0x1ab, [fd], 'Synchronizes participating filesystems. The descriptor argument is ignored.'),
+  file('Ffstat64', 0x15d, 0x1ac, [fd, ['out', 'STAT *']], 'Reads 64-bit status for the open description and leaves its file position unchanged.'),
   socket('Fsocket', 0x160, [['domain', 'int32_t'], ['type', 'int32_t'], ['protocol', 'int32_t']],
     'Open AF_UNIX with SOCK_STREAM or SOCK_SEQPACKET and protocol zero. Returns a close-on-exec descriptor or a negative GEMDOS error.'),
   socket('Fsocketpair', 0x161, [['domain', 'int32_t'], ['type', 'int32_t'], ['protocol', 'int32_t'], pair],

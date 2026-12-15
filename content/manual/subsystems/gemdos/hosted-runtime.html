@@ -1,0 +1,43 @@
+<!--
+{
+  "title": "Hosted runtime",
+  "description": "Native GEMDOS services for file metadata, clocks, thread waits and executable TLS.",
+  "sectionOrder": 32,
+  "sectionSources": [
+    ["ptos", "doc/hosted-runtime.md", "Hosted runtime syscall specification"],
+    ["ptos", "include/hosted_runtime.h", "Fixed-width clock and STAT records"],
+    ["ptos", "include/native_fd_abi.h", "32-bit file descriptor selector"],
+    ["libcmini", "README.md", "Native pt/libc startup and hosted runtime"]
+  ]
+}
+-->
+
+<template data-part="body">
+<p>Current pTOS kernels on m68k, ARM and x32 provide hosted-runtime GEMDOS calls. Use the corresponding <a href="/os-variants/ptos/pt-libc/">pt/libc</a> interfaces from a matching SDK. The table gives raw argument order. WORDs are 16 bits, LONGs and pointers are 32 bits, and records use the caller’s byte order.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Hosted runtime GEMDOS selectors">
+<table class="prm-rule-table">
+  <caption>Hosted runtime GEMDOS selectors</caption>
+  <thead><tr><th scope="col">Opcode</th><th scope="col">Call</th><th scope="col">Arguments</th></tr></thead>
+  <tbody>
+    <tr><td><code>0x14B</code></td><th scope="row"><code>Fstat64</code></th><td><code>WORD flag, const char *path, STAT *out</code></td></tr>
+    <tr><td><code>0x15D</code></td><th scope="row"><code>Ffstat64</code></th><td><code>WORD fd, STAT *out</code></td></tr>
+    <tr><td><code>0x1AC</code></td><th scope="row"><code>Ffstat64_32</code></th><td><code>LONG fd, STAT *out</code></td></tr>
+    <tr><td><code>0x12E</code></td><th scope="row"><code>Fsymlink</code></th><td><code>const char *target, const char *link</code></td></tr>
+    <tr><td><code>0x12F</code></td><th scope="row"><code>Freadlink</code></th><td><code>WORD capacity, char *out, const char *link</code></td></tr>
+    <tr><td><code>0x155</code></td><th scope="row"><code>Tgettimeofday</code></th><td><code>timeval32 *tv, timezone32 *tz</code></td></tr>
+    <tr><td><code>0x156</code></td><th scope="row"><code>Tsettimeofday</code></th><td><code>const timeval32 *tv, const timezone32 *tz</code></td></tr>
+    <tr><td><code>0x1C0</code></td><th scope="row"><code>Tclock_gettime64</code></th><td><code>WORD clock, timespec64 *out</code></td></tr>
+    <tr><td><code>0x1C1</code></td><th scope="row"><code>Pwaitword</code></th><td><code>volatile ULONG *word, ULONG expected, const timespec64 *deadline, WORD clock</code></td></tr>
+    <tr><td><code>0x1C2</code></td><th scope="row"><code>Pwakeword</code></th><td><code>volatile ULONG *word, ULONG count</code></td></tr>
+    <tr><td><code>0x1C3</code></td><th scope="row"><code>Psetthreadptr</code></th><td><code>void *thread_pointer</code></td></tr>
+    <tr><td><code>0x1C4</code></td><th scope="row"><code>Pgetthreadptr</code></th><td><code>void **out</code></td></tr>
+  </tbody>
+</table>
+</div>
+<h2 id="stat" class="prm-section-heading ruled">File status and links</h2>
+<p><code>Fstat64</code> follows the final link when <code>flag</code> is zero. A nonzero flag inspects the link itself. The descriptor variants query the current open description and leave its offset unchanged. <code>STAT</code> uses the 128-byte FreeMiNT layout with signed UTC seconds, unsigned nanoseconds and block counts in 512-byte sectors. Link support depends on the filesystem provider. <code>Freadlink</code> returns a NUL-terminated target or a range error.</p>
+<h2 id="clocks-and-waits" class="prm-section-heading ruled">Clocks and thread waits</h2>
+<p>Clock 0 is realtime from the Unix epoch. Clock 1 is monotonic time driven by the 200 Hz scheduler tick. <code>timespec64</code> contains signed 64-bit seconds, a 32-bit nanosecond field and 32 bits of zero padding. Setting realtime requires effective UID 0. <code>Pwaitword</code> parks a managed caller if an aligned word still equals <code>expected</code>. A null deadline waits indefinitely. A mismatch returns <code>EAGAIN</code>, expiry <code>ETIMEDOUT</code>, and interruption <code>EINTR</code>. <code>Pwakeword</code> wakes up to <code>count</code> waiters on that address in the calling process.</p>
+<h2 id="thread-pointer" class="prm-section-heading ruled">Thread pointer and executable TLS</h2>
+<p><a href="/reference/pclone/">Pclone</a> can bind an aligned <code>tls</code> pointer for a new thread in the same process. The application owns that storage until <a href="/reference/pthjoin/">Pthjoin</a> confirms exit. Fork preserves the caller’s pointer in the child address space. Exec resets it. x32 uses FS base, ARM uses TPIDRURO, and the m68k compiler helper uses <code>Pgetthreadptr</code>. See <a href="/os-variants/ptos/elf-entry/#thread-local-storage">ELF32 process entry</a> for executable TLS startup and loader limits.</p>
+</template>

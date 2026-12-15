@@ -82,7 +82,7 @@ export const chapterOverviewGroups: Record<string, { name: string; slugs: string
       'process-functions', 'memory-management', 'system-functions', 'network',
     ] },
     { name: 'Program formats and notes', slugs: [
-      'the-program-format', 'program-launch-and-tpa', 'signals', 'support-for-alternative-file-systems',
+      'the-program-format', 'program-launch-and-tpa', 'hosted-runtime', 'signals', 'support-for-alternative-file-systems',
       'pipes-test-for', 'gemdos-trap',
     ] },
     { name: 'Legacy compatibility', slugs: [extensionDirectories.gemdos.topic.slug] },
@@ -93,7 +93,7 @@ export const chapterOverviewGroups: Record<string, { name: string; slugs: string
       'application-library', 'event-library', 'window-library', 'menu-library', 'object-library',
       'form-library', 'graphics-library', 'file-selector-library', 'resource-library', 'scrap-library', 'shell-library',
     ] },
-    { name: 'Programming notes', slugs: ['aes-fundamentals', 'native-redraw'] },
+    { name: 'Programming notes', slugs: ['aes-fundamentals', 'native-messaging', 'native-redraw'] },
     { name: 'Extensions', slugs: [extensionDirectories.aes.topic.slug] },
     { name: 'Reference indexes', slugs: ['aes-function-list', 'aes-structures'] },
   ],

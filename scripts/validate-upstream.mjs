@@ -266,23 +266,30 @@ const headers = [fromKernel('include/portab.h'), cuis, cuisPollHeader, pollHeade
   .map(header => header.replace(/^#include "(?:cuis|portab)\.h"\n/gm, ''));
 execFileSync('cc', ['-std=c11', '-x', 'c', '-fsyntax-only', '-'], { input: [...headers, ...layoutChecks].join('\n') });
 assert.equal(define(pollHeader, 'PTOS_POLL_BINDINGS'), 0x80000000);
-assert.match(fromKernel('include/cuis_wait.h'), /PTOS_POLL_BINDINGS \| 1U[\s\S]*?CUIS_FD_COMMIT/);
+assert.match(fromKernel('include/cuis_wait.h'), /PTOS_POLL_BINDINGS \| count[\s\S]*?CUIS_FD_COMMIT/);
 assert.match(fromKernel('fs/pipe_xfs.c'), /#define PIPE_CAPACITY 4096U\s+#define PIPE_ATOMIC\s+1024U/);
 const errors = fromKernel('include/gemerror.h');
 assert.match(errors, /^#define EINTR\s+-128L/m);
 assert.match(errors, /^#define EPIPE\s+-81L/m);
 assert.match(fromKernel('bdos/arch/m68k/uspace.c'), /BOOL ksignal_backend_ready\(void\)\s*\{[^}]*return mcpu == 40;/);
 console.log('Verified CUIS polling, bound descriptor and signal layouts against the pinned C headers');
-assert.equal(define(cuis, 'CUIS_STREAM_READ_ORIGIN'), 2);
 assert.equal(define(cuis, 'CUIS_WINDOW_MOVE_PREVIEW'), 100);
 assert.equal(define(cuis, 'CUIS_SURFACE_DRAWN'), 1);
 assert.equal(define(cuis, 'CUIS_SURFACE_PARTIAL'), 2);
 assert.equal(define(cuis, 'CUIS_DISPLAY_TRY_REDRAW'), 2);
 assert.equal(define(cuisPollHeader, 'CUIS_POLL_REDRAW_DISPLAY'), 2);
 assert.equal(define(cuis, 'CUIS_SESSION_BE_WORDS'), 2);
-assert.equal(define(cuis, 'CUIS_STREAM_WORDS'), 0x80000000);
 assert.equal(define(cuis, 'CUIS_BARRIER_ACQUIRE_WORDS'), 2);
-assert.match(fromKernel('lib/aes/lifecycle.c'), /CUIS_FD_STREAM/);
+assert.equal(define(cuis, 'CUIS_SESSION_CONTEXT'), 4);
+assert.equal(define(cuis, 'CUIS_PEER_LATEST'), 6);
+assert.equal(define(cuisPollHeader, 'CUIS_FD_MESSAGE'), 2);
+assert.equal(define(cuisPollHeader, 'CUIS_FD_RECEIVER'), 3);
+const aesMessageAbi = fromKernel('include/aes_message_abi.h');
+assert.equal(define(aesMessageAbi, 'PTOS_AES_HEADER_SIZE'), 8);
+assert.equal(define(aesMessageAbi, 'PTOS_AES_PACKET_MAX'), 32776);
+assert.match(fromKernel('include/libaes.h'), /int32_t mt_appl_write\(int16_t id, uint32_t name, const uint8_t \*data, size_t size, AESGLOBAL \*global\)/);
+assert.equal(define(fromKernel('include/psetunimpl.h'), 'PTOS_TRAP_VIRTUAL_SUPER'), 0x100);
+
 assert.match(fromKernel('include/bdosdefs.h'), /PE_EXEC_REPLACE\s+200/);
 const bdosConfig = fromKernel('bdos/Kconfig');
 function configBody(name) {
@@ -352,18 +359,36 @@ assert.match(dispatch, /#if ARCH_M68K\s+case GEMDOS_MBINDALLOC:/);
 assert.equal(define(fromKernel('include/mman.h'), 'PROT_M68K_TEXTDATA'), 0x100);
 assert.match(dispatch, /if \(fn == GEMDOS_SYNC \|\| fn == GEMDOS_FSYNC\)\s+return fs_sync\(\)/);
 assert.match(fromKernel('bdos/binfmt.c'), /BINFMT/);
-assert.match(fromKernel('configs/m68k/PTOS.INI'), /interpreter\s*=\s*\/BIN\/ortho.tos/i);
+assert.match(fromKernel('configs/m68k/PTOS.INI'), /interpreter\s*=\s*\/BIN\/para.tos/i);
 assert.match(show(guest, paratos, 'host/ptos/native_search.c'), /cmpt_fsfirst_private/);
 assert.match(show(guest, paratos, 'host/orthotos/pexec.c'), /Psetunimpl\(/);
 assert.match(show(guest, paratos, 'host/orthotos/graphics.c'), /function\(handle, "aes_prg"\)/);
 const guestIntegration = execFileSync('git', ['-C', kernel, 'ls-tree', ptos.revision, 'external/paratos'], { encoding: 'utf8' });
 assert.ok(guestIntegration.includes(paraTosIntegration.revision));
-assert.match(show(guest, paratos, 'host/ptos/CMakeLists.txt'), /option\(PARATOS_GUEST_AES [^\n]+ OFF\)/);
-const guestAes = show(guest, paratos, 'host/ptos/aes_image.c');
-assert.match(guestAes, /stack->caller_sp = m68k_get_reg\(NULL,M68K_REG_SP\);\s+stack->continuation = m68k_get_reg\(NULL,M68K_REG_PC\)/);
-assert.match(guestAes, /m68k_set_reg\(M68K_REG_SP,stack->caller_sp\);\s+m68k_set_reg\(M68K_REG_PC,stack->continuation\)/);
-assert.match(guestAes, /m68k_set_reg\(M68K_REG_PC,entry\)/);
-assert.match(show(guest, paratos, 'tests/ptos/kernel.cmake'), /ptos_kernel_aes_image/);
+const guestBuild = show(guest, paratos, 'host/ptos/CMakeLists.txt');
+assert.match(guestBuild, /set\(PTOS_AES_LIBRARY "" CACHE FILEPATH/);
+assert.match(guestBuild, /target_link_libraries\(paratos PRIVATE "\$\{PTOS_AES_LIBRARY\}"\)/);
+const guestAes = show(guest, paratos, 'host/ptos/aes_classic.c');
+assert.match(guestAes, /mt_appl_init_68k\(&client->global, &launch\)/);
+assert.match(guestAes, /mt_userdef_68k\(run_userdef, client, &client->global\)/);
+assert.match(guestAes, /length = extended;/);
+assert.match(guestAes, /legacy_length = length <= UINT16_MAX \? length : ordinary/);
+assert.match(show(guest, paratos, 'host/ptos/dispatch.c'), /ptos_aes_classic_dispatch\(m68k_get_reg\(NULL, M68K_REG_D1\)/);
+assert.match(show(guest, paratos, 'tests/ptos/kernel.cmake'), /ptos_kernel_aes_classic/);
+const guestMem = show(guest, paratos, 'host/ptos/host.h');
+assert.equal(define(guestMem, 'PTOS_RAM_START'), 0x10000);
+assert.equal(define(guestMem, 'PTOS_RAM_END'), 0x1000000);
+const arenaStart = define(guestMem, 'PTOS_RAM_START') + define(guestMem, 'PTOS_SUPER_STACK_BYTES');
+const callbackDepth = define(guestMem, 'PTOS_AES_CALLBACK_NESTING');
+const callbackStack = define(guestMem, 'PTOS_AES_CALLBACK_STACK_BYTES');
+const callbackGuard = define(guestMem, 'PTOS_PAGE_BYTES');
+assert.deepEqual([arenaStart, callbackDepth, callbackStack, callbackGuard], [0x20000, 4, 8192, 4096]);
+assert.match(guestMem, /PTOS_AES_CALLBACK_ARENA_BYTES \(16u \* PTOS_AES_CALLBACK_NESTING \* PTOS_AES_CALLBACK_SLOT_BYTES\)/);
+assert.equal(arenaStart + 16 * callbackDepth * (callbackStack + callbackGuard), 0x000e0000);
+const paratosBuild = show(guest, paratos, 'CMakeLists.txt');
+assert.match(paratosBuild, /^option\(M68K_EMULATE_TIMING [^\n]+ OFF\)/m);
+assert.match(paratosBuild, /^option\(M68K_THREADED_DISPATCH [^\n]+ OFF\)/m);
+assert.match(paratosBuild, /option\(CMAKE_INTERPROCEDURAL_OPTIMIZATION [^\n]+ ON\)/);
 assert.match(show(guest, paratos, 'gemdos/gemdos_dispatch.c'), /PosixSignalDeliverAfterPause\(pause_mask\)/);
 console.log('Verified integrated pt/libc runtime binding, native m68k compatibility calls, writeback and ParaTOS guest dispatch');
 
@@ -425,6 +450,16 @@ function legacyBindingWidths(call) {
 }
 for (const call of nativeFdCalls) {
   const selector = 'GEMDOS_' + call.name.toUpperCase();
+  if (call.name === 'Ffstat64') {
+    const hosted = fromKernel('include/hosted_runtime.h');
+    const sdkHosted = fromSdk('include/mint/hosted_runtime.h');
+    assert.equal(define(hosted, selector), call.legacy);
+    assert.equal(define(nativeDescriptors, selector + '_32'), call.native);
+    assert.equal(define(sdkHosted, selector + '_32'), call.native);
+    assert.deepEqual(nativeFdBinding(call, '68k').stack.fields.slice(1).map(field => field.bytes), [4, 4]);
+    assert.deepEqual(nativeFdBinding(call, '68k', 'classic').stack.fields.slice(1).map(field => field.bytes), legacyBindingWidths(call));
+    continue;
+  }
   assert.equal(define(nativeDescriptors, selector + '32'), call.native, call.name);
   assert.equal(define(sdkDescriptors, selector + '32'), call.native, call.name);
   const stack = nativeFdBinding(call, '68k').stack;
@@ -464,8 +499,38 @@ execFileSync('cc', ['-std=c11', '-x', 'c', '-fsyntax-only', '-'], {
 });
 assert.match(fromKernel('include/ptos_xfs.h'), /int32_t links;/);
 assert.match(fromKernel('bdos/build.mk'), /^obj-y \+= elfld\.o$/m);
-assert.match(fromKernel('bdos/build.mk'), /^obj-y \+= fpoll\.o process_fd\.o$/m);
+assert.match(fromKernel('bdos/build.mk'), /^obj-y \+= fpoll\.o wait_word\.o process_fd\.o$/m);
 assert.match(fromKernel('fs/build.mk'), /^obj-y \+= pipe_xfs\.o unix_socket\.o$/m);
 const interp = fromKernel('bdos/elfinterp.c');
 assert.match(interp, /kproc_set_interpreter\(pd, &main_plan, main_source.backing,\s+&interp_plan, interp_source.backing/);
 console.log(`Verified ${nativeFdCalls.length} native and classic file and socket selector pairs, 68k argument layouts, raw socket records and file-backed ELF load sources`);
+
+const hostInterface = fromKernel('include/libaes_classic.h');
+const aesFundamentals = readFileSync(new URL('content/manual/subsystems/aes/aes-fundamentals.html', root), 'utf8');
+const hostHelpers = [...hostInterface.matchAll(/\b(mt_\w+)\(/g)].map(([, symbol]) => symbol).sort();
+assert.deepEqual([...aesFundamentals.matchAll(/<code>(mt_\w+)<\/code>/g)].map(([, symbol]) => symbol).sort(), hostHelpers);
+assert.match(hostInterface, /uint32_t start, end;/);
+assert.match(hostInterface, /libaes_classic_span ram\[2\];\s+libaes_classic_span transient\[4\];/);
+for (const [arch, symbol, number] of [
+  ['m68k', 'R_68K_COPY', 19], ['arm', 'R_ARM_COPY', 20], ['x32', 'R_COPY', 5],
+]) {
+  const reloc = fromKernel(`lib/ldso/arch/${arch}/reloc.c`);
+  assert.equal(define(reloc, symbol), number);
+  assert.match(reloc, new RegExp(`case ${symbol}: k.width = 0; k.flags = DL_RELOC_COPY`));
+}
+const relocator = fromKernel('lib/ldso/relocate.c');
+assert.match(relocator, /definition.size != target.size/);
+assert.match(relocator, /dl_image_range\(images\[i\], definition.value, definition.size, DL_PF_R\)/);
+assert.match(fromKernel('lib/ldso/runtime.c'), /dl_bind_file\(&o->file, graph.scope, graph.count\)[\s\S]*?bind_file\(&objects\[0\].file, graph.scope, graph.count, copy_images\)/);
+console.log(`Verified ${hostHelpers.length} classic AES host helpers, ParaTOS callback layout and build options, and ELF COPY relocation encodings`);
+
+const hostedHeader = fromKernel('include/hosted_runtime.h');
+assert.match(hostedHeader, /sizeof\(GEMDOS_STAT64\) == 128/);
+assert.match(hostedHeader, /sizeof\(GEMDOS_TIMESPEC64\) == 16/);
+const ptyHeader = fromKernel('include/pty_abi.h');
+assert.equal(define(ptyHeader, 'PTOS_TIOCGPTN'), 0x5430);
+assert.equal(define(ptyHeader, 'PTOS_TIOCSPTLCK'), 0x5431);
+assert.match(fromKernel('fs/unix_socket.c'), /credentials.uid = credentials.user.effective;\s*socket->credentials.gid = credentials.group.effective;/);
+assert.match(fromKernel('bdos/kproc.c'), /static void save_effective_ids[\s\S]*?credentials.user.saved = process->credentials.user.effective/);
+assert.match(fromSdk('sources/pty.c'), /\bposix_openpt\(/);
+console.log('Verified hosted-runtime record sizes, Unix98 PTY controls and effective peer credentials');

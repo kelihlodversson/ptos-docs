@@ -36,7 +36,7 @@
 
 <template data-part="introduction">
 <p>pTOS loads native ELF executables on m68k, ARM and x32. A <a href="/os-variants/ptos/ptos-ini/">PTOS.INI</a> handler starts
-  OrthoTOS on m68k or ParaTOS on ARM and x32 to run classic PRG files.</p>
+  ParaTOS on m68k, ARM and x32 to run classic PRG files.</p>
 </template>
 
 <template data-part="section">
@@ -62,7 +62,8 @@ or <code>RELA</code> sections.</td></tr> </tbody> </table>  </div> <p><code>CONF
   Gaps stay unmapped. The loader accepts program headers in either address order and rejects writable executable segments.</p>
 <p>The former whole-file 8 MiB limit does not apply to dynamic images. Address windows and process limits still apply.
   Static and embedded images use eager loading because their relocations can write into the loaded image.
-  See <a href="/os-variants/ptos/elf-entry/#file-backed-images">ELF32 process entry</a> for protection and startup details.</p> <p>See <a href="/subsystems/gemdos/program-launch-and-tpa/#elf-startup">Program launch and TPA</a> for
+  For dynamic startup, see the <a href="/os-variants/ptos/elf-entry/#file-backed-images">mapping and protection rules</a>
+  and <a href="/os-variants/ptos/elf-entry/#copy-relocations">COPY relocations</a>.</p> <p>See <a href="/subsystems/gemdos/program-launch-and-tpa/#elf-startup">Program launch and TPA</a> for
     placement in memory and <a href="/os-variants/ptos/elf-entry/">ELF32 process entry</a> for the static vector and interpreted startup ABI.</p> <p>Build dynamically linked graphics applications with the normal ELF interpreter (<code>PT_INTERP</code>)
   and <code>libvdi.so</code> for the target. Native AES applications also link <code>libaes.so</code>.
   The former private <code>PT_PTOS_IMPORTS</code> segment (<code>0x60000002</code>) fails with <code>EPLFMT</code>.

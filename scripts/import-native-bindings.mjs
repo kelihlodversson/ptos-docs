@@ -29,7 +29,7 @@ assert.match(dispatch, /if \(fn == GEMDOS_FPOLL\)\s+return xfpoll_legacy/);
 assert.match(dispatch, /if \(fn == GEMDOS_FSELECT\)/);
 gemdos[GEMDOS_FPOLL_TIME64] = { args: 'PLLL', source: 'bdos/bdosmain.c' };
 for (const [symbol, args] of Object.entries({
-  DPATHCONF: 'PW', DCNTL: 'WPL', DREADLABEL: 'PPW', DWRITELABEL: 'PP',
+  DPATHCONF: 'PW', DCNTL: 'WPL', DREADLABEL: 'PPW', DWRITELABEL: 'PP', FCHOWN: 'PWW', FCHMOD: 'PW',
 })) {
   const selector = 'GEMDOS_' + symbol;
   const opcode = defineNumbers(source('include/directory.h'))[selector];
@@ -46,10 +46,23 @@ const { GEMDOS_FPIPE } = defineNumbers(source('include/fpipe.h'));
 assert.match(dispatch, /if \(fn == GEMDOS_FPIPE \|\| fn == GEMDOS_FPIPE32\)\s+return xfpipe/);
 gemdos[GEMDOS_FPIPE] = { args: 'P', source: 'bdos/bdosmain.c' };
 
+const hosted = defineNumbers(source('include/hosted_runtime.h') + '\n' + source('include/native_fd_abi.h'));
+for (const [name, args] of Object.entries({
+  FSTAT64: 'WPP', FFSTAT64: 'WP', FFSTAT64_32: 'LP', FSYMLINK: 'PP', FREADLINK: 'WPP',
+  TGETTIMEOFDAY: 'PP', TSETTIMEOFDAY: 'PP', TCLOCK_GETTIME64: 'WP',
+  PWAITWORD: 'PLPW', PWAKEWORD: 'PL', PSETTHREADPTR: 'P', PGETTHREADPTR: 'P',
+})) {
+  const selector = 'GEMDOS_' + name;
+  assert.ok(hosted[selector] && new RegExp(`fn == ${selector}\\b`).test(dispatch), selector);
+  gemdos[hosted[selector]] = { args, source: 'bdos/bdosmain.c' };
+}
+
 const mint = source('bdos/mintproc.c');
 const mintNumbers = defineNumbers(source('bdos/mintproc.h'));
 const mintArgs = {
   PGETPID: '', PGETPPID: '', PGETUID: '', PGETEUID: '', PGETGID: '', PGETEGID: '',
+  PSETUID: 'W', PSETGID: 'W', PSETEUID: 'W', PSETEGID: 'W', PSETREUID: 'WW', PSETREGID: 'WW',
+  PGETGROUPS: 'WP', PSETGROUPS: 'WP', PUMASK: 'W',
   PGETAUID: '', PSETAUID: 'W', PGETPRIORITY: 'WW', PSETPRIORITY: 'WWW', PRUSAGE: 'P', DGETCWD: 'PWW',
 };
 for (const [name, args] of Object.entries(mintArgs)) {
@@ -128,16 +141,21 @@ assert.doesNotMatch(source('aes/Kconfig'), /^config CONF_WITH_AES$/m);
 
 const aesLibrary = {};
 const exports = new Set([...source('lib/aes/exports.map').matchAll(/\bmt_(\w+);/g)].map(match => match[1]));
+// The emulator integration header has its own exports outside GEMlib.
+const classicHeader = source('include/libaes_classic.h');
+const classicExports = new Set([...classicHeader.matchAll(/\bmt_(\w+)\s*\(/g)].map(match => match[1]));
+assert.ok(classicExports.size > 0);
+for (const symbol of classicExports) assert.ok(exports.has(symbol), symbol);
 for (const line of source('doc/libaes-compatibility.md').split('\n')) {
   const [names, status] = line.split(' | ');
   if (!['available', 'partial'].includes(status)) continue;
   for (const [, name] of names.matchAll(/`(\w+)`/g)) {
     const symbol = name.replace(/^mt_/, '');
     assert.ok(exports.has(symbol), name);
-    aesLibrary[symbol] = status;
+    if (!classicExports.has(symbol)) aesLibrary[symbol] = status;
   }
 }
-assert.deepEqual(Object.keys(aesLibrary).sort(), [...exports].sort());
+assert.deepEqual(Object.keys(aesLibrary).sort(), [...exports].filter(symbol => !classicExports.has(symbol)).sort());
 
 const screen = source('lib/vdi/screen.c');
 const input = source('lib/vdi/input.c');
@@ -172,4 +190,4 @@ const output = JSON.stringify(inventory, null, 2) + '\n';
 const path = new URL('../src/data/native-inventory.json', import.meta.url);
 if (options.includes('--check')) assert.equal(readFileSync(path, 'utf8'), output, 'Regenerate the native inventory');
 else writeFileSync(path, output);
-console.log(`Verified native dispatch for ${Object.keys(gemdos).length} GEMDOS selectors, ${Object.keys(bios).length} BIOS vectors, ${Object.keys(xbios).length} XBIOS vectors, ${exports.size} libaes exports and ${nativeVdi.length} native libvdi opcodes`);
+console.log(`Verified native dispatch for ${Object.keys(gemdos).length} GEMDOS selectors, ${Object.keys(bios).length} BIOS vectors, ${Object.keys(xbios).length} XBIOS vectors, ${Object.keys(aesLibrary).length} GEM AES and ${classicExports.size} classic host exports and ${nativeVdi.length} native libvdi opcodes`);

@@ -131,12 +131,12 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
         source: 'bdos/bdosmain.c', sdkSource: directory ? 'sources/cmpt_directory.c' : sdkSources[name],
         limitation: poll ? 'Requires a managed caller.' : 'Userspace binding. The native kernel does not dispatch the historical opcode.',
         detail: adapter + (poll ? ' The kernel also dispatches the classic opcode with its legacy descriptor limits.'
-          : cpu === '68k' ? ' Installed OrthoTOS also handles the classic PRG trap.'
+          : cpu === '68k' ? ' Installed ParaTOS also handles the classic PRG trap.'
           : ' The native kernel does not dispatch the historical opcode.'),
       };
     }
     if (opcode === 0x4b) return unavailable('bdos/bdosmain.c',
-      'Use Pexecve for native launch. On m68k, OrthoTOS handles the historical trap for classic PRGs.');
+      'Use Pexecve for native launch. On m68k, ParaTOS handles the historical trap for classic PRGs.');
     if (!entry || name === 'srealloc' && cpu !== '68k') return unavailable('bdos/bdosmain.c');
     if (name === 'maddalt' && cpu === 'x32') return unavailable('bdos/uaccess.c', t(
       'The kernel can add alternate RAM, but the ring-3 call returns EACCDN.',
@@ -234,7 +234,8 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
 
   if (page.subsystem === 'AES') {
     const symbol = name === '_appl_yield' ? 'appl_yield' : aesAliases[name] ?? name;
-    const publicSymbol = symbol === 'graf_rubbox' ? 'graf_rubberbox' : symbol;
+    const classicMessage = ['appl_read', 'appl_write', 'evnt_mesag', 'evnt_multi'].includes(symbol);
+    const publicSymbol = symbol === 'graf_rubbox' ? 'graf_rubberbox' : classicMessage ? symbol + '_16' : symbol;
     const entry = aesLibrary[publicSymbol];
     const source = 'doc/libaes-compatibility.md';
     if (!entry) return unavailable(source, t(
@@ -247,6 +248,7 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
         'Nur ein Teil der historischen Modi ist implementiert.')].filter(Boolean).join(' '),
       detail: t(`Use GEMlib ${publicSymbol}() or call libaes mt_${publicSymbol}() with caller-owned AESGLOBAL. Link GEMlib before libaes.`,
         `GEMlib ${publicSymbol}() oder libaes mt_${publicSymbol}() mit eigenem AESGLOBAL aufrufen. GEMlib vor libaes linken.`)
+        + (classicMessage ? ' The unsuffixed native signature uses structured records.' : '')
         + (entry === 'partial' ? ' ' + t('Only a subset of the historical modes is implemented. See the compatibility matrix.',
           'Nur ein Teil der historischen Modi ist implementiert. Siehe Kompatibilitätsmatrix.') : ''),
     };
@@ -280,8 +282,8 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
     const selector = /\$A00([\dA-F])\b/i.exec(text);
     if (cpu !== '68k' || !selector || ![0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 14, 15].includes(parseInt(selector[1], 16))) return unavailable(source);
     return {
-      status: 'experimental', scope: 'm68k · OrthoTOS', source,
-      detail: 'OrthoTOS registers a userspace handler for this instruction when the matching libvdi is installed.',
+      status: 'experimental', scope: 'm68k · ParaTOS', source,
+      detail: 'ParaTOS registers a userspace handler for this instruction when the matching libvdi is installed.',
       limitation: [9, 10, 11].includes(parseInt(selector[1], 16))
         ? 'Cursor control requires CUIS.'
         : 'Drawing requires a delegated CDIS surface.',

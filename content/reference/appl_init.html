@@ -50,7 +50,7 @@
     "68k": {
       "status": "experimental",
       "scope": "Native m68k GEMlib · CONF_WITH_LIBAES",
-      "detail": "GEMlib appl_init() invokes mt_appl_init(AESGLOBAL *) in userspace libaes. The library registers a CUIS client and classifies it from the saved startup role as APP_APPLICATION or APP_ACCESSORY. The returned GEM application ID is distinct from the PROCESS identity, MiNT PID and CUIS session handle. Classic PRGs and accessories in OrthoTOS use TRAP #2 selector 200 with an AESPB in D1."
+      "detail": "GEMlib appl_init() invokes mt_appl_init(AESGLOBAL *) in userspace libaes. The library registers a CUIS client and classifies it from the saved startup role as APP_APPLICATION or APP_ACCESSORY. The returned GEM application ID is distinct from the PROCESS identity, MiNT PID and CUIS session handle. Classic PRGs and accessories in ParaTOS use TRAP #2 selector 200 with an AESPB in D1."
     },
     "arm": {
       "status": "experimental",
@@ -117,15 +117,15 @@
     [
       "paraTosIntegration",
       "host/orthotos/graphics.c",
-      "OrthoTOS classic AES dispatch"
+      "ParaTOS classic AES dispatch"
     ],
     [
       "paratos",
       "host/ptos/README.txt",
-      "ParaTOS embedded classic AES runtime"
+      "ParaTOS native AES bridge"
     ]
   ],
-  "paraTos": "Classic clients can register with appl_init in OrthoTOS on m68k or in the embedded ParaTOS AES image on ARM and x32.",
+  "paraTos": "Classic clients can register with appl_init in ParaTOS on m68k or through the ParaTOS native AES bridge on ARM and x32.",
   "section": "application-library"
 }
 -->

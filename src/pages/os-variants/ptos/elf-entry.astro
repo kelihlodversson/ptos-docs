@@ -53,11 +53,11 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
         <code>1</code>. The header and descriptor use target byte order, with the name and descriptor padded to
         four-byte boundaries. This note records the SDK entry convention. The kernel supplies the startup role separately.</p>
       <h3 id="basepage-entry" class="prm-section-heading">Classic basepage entry</h3>
-      <p>Use pt/libc’s <code>crt0.o</code> for 68k PRGs. OrthoTOS starts the guest with the basepage address at <code>4(SP)</code>
+      <p>Use pt/libc’s <code>crt0.o</code> for 68k PRGs. ParaTOS starts the guest with the basepage address at <code>4(SP)</code>
         for both roles. <code>A0</code> is zero for a program and holds the basepage address for an accessory.
         ParaTOS constructs the classic guest stack in emulated memory.
         Native x32 legacy basepage startup reads the basepage from <code>RDI</code> and the startup role from <code>RSI</code>.
-        See <a href="/os-variants/ptos/prg-interpreters/">OrthoTOS and ParaTOS</a>.</p>
+        See <a href="/os-variants/ptos/prg-interpreters/">ParaTOS</a>.</p>
     </section>
     <h2 id="file-backed-images" class="prm-section-heading ruled">File-backed executable and interpreter</h2>
     <p>With <code>CONF_WITH_ELF_SHARED</code>, dynamic ELF executables and their interpreters use
@@ -66,6 +66,25 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
       Executable and interpreter image ranges cannot be passed to <a href="/reference/munmap/">Munmap</a>.
       <a href="/reference/mprot/">Mprot</a> can seal RELRO outside stack, basepage and segment gaps.
       Writable and executable protections cannot be combined.</p>
+    <h2 id="copy-relocations" class="prm-section-heading ruled">ELF COPY relocations</h2>
+    <p>At startup, <code>LD.SO</code> can initialize a writable data object in the executable by copying
+      the same-sized exported data object from a readable segment of a shared dependency.
+      The loader relocates the dependencies before copying, so the copied bytes already contain any relocated pointers
+      when preinitializers and constructors run. Ordinary symbol lookup starts with the executable, so its
+      references and the libraries’ references use the executable’s copy.</p>
+    <TableScroll label="COPY relocation by ELF target">
+      <table class="prm-rule-table prm-key-table">
+        <caption>COPY relocation by ELF target</caption>
+        <thead><tr><th scope="col">Target</th><th scope="col">Relocation</th><th scope="col">Value</th><th scope="col">Record</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">68k</th><td><code>R_68K_COPY</code></td><td>19</td><td><code>Elf32_Rela</code></td></tr>
+          <tr><th scope="row">ARM</th><td><code>R_ARM_COPY</code></td><td>20</td><td><code>Elf32_Rel</code></td></tr>
+          <tr><th scope="row">x32</th><td><code>R_X86_64_COPY</code></td><td>5</td><td><code>Elf32_Rela</code></td></tr>
+        </tbody>
+      </table>
+    </TableScroll>
+    <p>COPY is supported in the startup executable’s dynamic relocation table. A missing definition, size mismatch
+      or invalid segment range fails binding before application startup.</p>
     <h2 id="runtime-loading" class="prm-section-heading ruled">Loading a shared library at runtime</h2>
     <p>Include <code>&lt;dlfcn.h&gt;</code> and link against the target’s <code>ld.so</code>. The interpreter already mapped for
       <code>PT_INTERP</code> satisfies the dependency. Call <code>dlopen(name, RTLD_NOW | RTLD_LOCAL)</code> to bind a library and its dependencies.
@@ -77,10 +96,16 @@ import { manualBreadcrumbs } from '../../../data/manual-structure';
       On the 68030, <code>LD.SO</code> reads each shared-library code page before execution to avoid a Hatari
       fault-replay problem with a cross-page <code>BSR</code>. The reads preserve clean file-backed sharing.</p>
     <p>See <a href="/reference/pexecve/">Pexecve</a> and <a href="/reference/pexec/">Pexec</a>.</p>
+    <h2 id="thread-local-storage" class="prm-section-heading ruled">Executable thread-local storage</h2>
+    <p>The loader checks the executable’s <code>PT_TLS</code> template against readable <code>PT_LOAD</code> mappings and requires 32-byte program headers for TLS. The C runtime allocates and initializes executable TLS before constructors. For dynamic executables, <code>LD.SO</code> invokes <code>__ptos_tls_start</code> before the preinit and init arrays. The DSO loader rejects module TLS and dynamic TLS relocations. Executable-local TLS uses offsets resolved at link time. See <a href="/subsystems/gemdos/hosted-runtime/#thread-pointer">thread pointer calls</a>.</p>
     <SourceList sources={[
+      ['ptos', 'doc/hosted-runtime.md', 'Executable TLS and thread pointer contract'],
       ['ptos', 'doc/elf-shared.txt', 'Interpreter entry ABI by architecture'],
       ['ptos', 'doc/process-entry.txt', 'Static and classic entry contracts'],
       ['ptos', 'lib/ldso/startup.c', 'Stack packing and alignment'],
+      ['ptos', 'lib/ldso/relocate.c', 'COPY relocation planning and bounds checks'],
+      ['ptos', 'lib/ldso/runtime.c', 'Dependency binding and startup order'],
+      ['ptos', 'tests/ldso_runtime/program.c', 'Dynamic ELF startup regression'],
       ['ptos', 'lib/ldso/launch.h', 'Launch records and auxiliary tags'],
       ['ptos', 'lib/ldso/startup.h', 'Entry role auxiliary tag'],
       ['ptos', 'bdos/elfld.c', 'Native ELF loading and startup'],

@@ -26,11 +26,15 @@ short mt_wind_draw_end(AES_WINDOW_SCOPE *scope, AESGLOBAL *global);`}</code></pr
     A successful begin holds a display update and end restores the previous target. Closing or changing
     window geometry revokes the old selection. The functions return 1 on success and 0 on failure.</p>
 
+  <p>Retained window backing preserves existing pixels during resize where the work areas overlap. Newly exposed work-area pixels start white until the client redraws. Classic scroll and slider messages carry actions or positions. The application updates its own document content and redraws the affected area.</p>
+
   <h2 id="classic-redraw" class="prm-section-heading ruled">Classic redraw messages</h2>
   <p>libaes selects the retained target and clip for a classic <code>WM_REDRAW</code> as it delivers the message.
     If another client holds the display during a mouse gesture, libaes can defer the message until redraw is safe.
     Draw the rectangle in the message or iterate the window’s visible rectangles. The temporary selection belongs
-    to the receiving thread. For a new native application, use the explicit scopes above.</p>
+    to the receiving thread. For classic ParaTOS guests, watchbox painting uses the window or desktop
+    backing selected for the gesture and clips its decorations to that target. For a new native application,
+    use the explicit scopes above.</p>
 
   <h2 id="opaque-moves" class="prm-section-heading ruled">Opaque window moves</h2>
   <p>With <code>CONF_WITH_AES_OPAQUE_MOVES</code>, AES previews title-bar dragging at 70% opacity using
@@ -58,5 +62,6 @@ short mt_graf_xor_end(AES_XOR_SCOPE *scope, AESGLOBAL *global);`}</code></pre>
     ['ptos', 'lib/aes/gemwindows.c', 'Window work-area scopes'],
     ['ptos', 'lib/aes/draw.c', 'Inversion overlay scopes'],
     ['ptos', 'tests/cdis/aes_redraw.c', 'Nested redraw and window backing regression'],
+    ['paratos', 'tests/ptos/aes_classic.c', 'Classic watchbox and window backing regression'],
   ]} />
 </Layout>

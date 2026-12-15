@@ -69,8 +69,8 @@
   "targets": {
     "68k": {
       "status": "implemented",
-      "scope": "Classic m68k trap handled by OrthoTOS on pTOS",
-      "detail": "The classic binding issues TRAP #1 with the packed stack shown below. OrthoTOS registers the PROCESS-local GEMDOS fallback and returns the result in D0. A native ELF process with no handler receives EINVFN. Use Pexecve for native launch.",
+      "scope": "Classic m68k trap handled by ParaTOS on pTOS",
+      "detail": "The classic binding issues TRAP #1 with the packed stack shown below. ParaTOS registers the PROCESS-local GEMDOS fallback and returns the result in D0. A native ELF process with no handler receives EINVFN. Use Pexecve for native launch.",
       "stack": {
         "caption": "Caller stack at GEMDOS trap entry",
         "byteOrder": "Big endian",
@@ -215,7 +215,7 @@
     [
       "paratos",
       "host/orthotos/pexec.c",
-      "OrthoTOS pathname and staged Pexec dispatch"
+      "ParaTOS pathname and staged Pexec dispatch"
     ],
     [
       "ptos",
@@ -287,21 +287,21 @@ Address%=Gemdos(&H4B,W:mode%,L:name%,L:cmdline%,L:env)
 </template>
 
 <template data-part="availability-note">
-<p>On pTOS, use <a href="/reference/pexecve/">Pexecve</a> for native launch. On m68k, OrthoTOS handles the historical trap for classic PRGs via
+<p>On pTOS, use <a href="/reference/pexecve/">Pexecve</a> for native launch. On m68k, ParaTOS handles the historical trap for classic PRGs via
 <a href="/reference/psetunimpl/">Psetunimpl</a>. On ARM and x32, ParaTOS supplies the guest trap. Native pt/libc on ARM and x32 translates pathname modes 0, 100 and 200 to vector calls, using <code>environ</code> for a NULL environment. The wrapper returns <code>EINVFN</code> for staged modes.</p>
 </template>
 
 <template data-part="68k-note">
-<p>OrthoTOS supports the mode table below. The raw trap in a native ELF process without a registered handler returns <code>EINVFN</code>.</p>
+<p>ParaTOS supports the mode table below. The raw trap in a native ELF process without a registered handler returns <code>EINVFN</code>.</p>
 </template>
 
 <template data-part="section">
 <section aria-labelledby="mode-fields">
-<h2 id="mode-fields" class="prm-section-heading ruled">OrthoTOS Pexec modes on m68k</h2>
+<h2 id="mode-fields" class="prm-section-heading ruled">ParaTOS Pexec modes on m68k</h2>
 <p>Pathname and staging modes accept a NULL command tail or the full 128-byte GEMDOS tail buffer. The buffer may contain data beyond the declared tail length.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="OrthoTOS Pexec modes">
+<div class="table-scroll" tabindex="0" role="region" aria-label="ParaTOS Pexec modes">
 <table class="prm-rule-table">
-  <caption>OrthoTOS Pexec modes</caption>
+  <caption>ParaTOS Pexec modes</caption>
   <thead><tr><th scope="col">Mode</th><th scope="col">Operation</th><th scope="col">Ownership or result</th></tr></thead>
   <tbody>
     <tr><th scope="row">0, 100, 200</th><td>Launch by pathname through <code>Pexecve</code>.</td><td>Wait for the exit status, return a child PID, or replace the caller.</td></tr>
@@ -313,6 +313,6 @@ Address%=Gemdos(&H4B,W:mode%,L:name%,L:cmdline%,L:env)
 </table>
 </div>
 <p>A shared child pins both blocks while active. A failed private start leaves both blocks with the caller. For staged entry and mappings, see
-  <a href="/os-variants/ptos/prg-interpreters/#orthotos-entry">OrthoTOS program entry</a> and <a href="/reference/mbindalloc/">Mbindalloc</a>.</p>
+  <a href="/os-variants/ptos/prg-interpreters/#orthotos-entry">ParaTOS program entry</a> and <a href="/reference/mbindalloc/">Mbindalloc</a>.</p>
 </section>
 </template>

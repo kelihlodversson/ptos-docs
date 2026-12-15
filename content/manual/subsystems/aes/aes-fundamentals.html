@@ -9,19 +9,60 @@
     ["ptos", "doc/libaes-compatibility.md", "Library exports, classic bindings and operation coverage"],
     ["ptos", "include/aes_prg.h", "Classic AES image launch record"],
     ["ptos", "lib/aes/aespb.c", "Classic AES parameter validation and dispatch"],
-    ["paraTosIntegration", "host/orthotos/entry.S", "OrthoTOS program and accessory entry"],
-    ["paraTosIntegration", "host/orthotos/graphics.c", "OrthoTOS AES and VDI dispatch"],
-    ["paratos", "host/ptos/README.txt", "ParaTOS classic AES image"]
+    ["paraTosIntegration", "host/orthotos/entry.S", "ParaTOS program and accessory entry"],
+    ["paraTosIntegration", "host/orthotos/graphics.c", "ParaTOS AES and VDI dispatch"],
+    ["ptos", "include/libaes_classic.h", "Classic guest host interface"],
+    ["ptos", "tests/cuis/classic_offset.cpp", "Classic object operations regression"],
+    ["ptos", "tests/cuis/classic_rcfix.cpp", "Classic resource fixup regression"],
+    ["paratos", "host/ptos/aes_classic.c", "ParaTOS AESPB and guest context translation"],
+    ["paratos", "host/ptos/README.txt", "ParaTOS build and runtime configuration"]
   ]
 }
 -->
 
 <template data-part="introduction">
 <p>pTOS provides AES through userspace <code>libaes</code> over the <a href="/subsystems/cuis/">CUIS subsystem</a>. The application and accessory conventions below also cover classic TOS, MiNT and MagiC.</p>
+<p>For native record-oriented application messages and classic byte-stream bindings, see <a href="/subsystems/aes/native-messaging/">Native AES messaging</a>.</p>
 <h2 id="ptos-bindings" class="prm-section-heading ruled">Native and classic AES bindings</h2>
 <p>For a native ELF application on x32, ARM or classic m68k, build against GEMlib’s pTOS headers. Link its <code>libgem.a</code> before <code>-laes</code>, or <code>-laesf</code> for m68k fastcall. GEMlib wraps the <code>mt_*</code> entry points and supplies the <code>AESGLOBAL</code> argument. To manage that state explicitly, initialize a caller-owned <code>AESGLOBAL</code> with <code>mt_appl_init()</code> and pass it to the other <code>mt_*</code> calls. Build clients with the headers and libraries for their ABI. ARM and x32 native AES globals use native pointer fields and alignment. The classic m68k global is 15 WORDs.</p>
 <p>The library needs a matching pTOS build with <code>CONF_WITH_LIBAES</code>. ARM and classic m68k also require <code>CONF_WITH_CDIS_SURFACES</code>. See <a href="/os-variants/ptos/desktop-and-console/">external desktop and console</a> for installing the matching standard or m68k fastcall runtime. CUIS is the kernel service interface for libaes. Use GEMlib for the application API.</p>
-<p>A classic m68k binary uses the GEM parameter block. <code>TRAP #2</code> uses <code>D0 = 200</code> and <code>D1 = AESPB *</code>. <a href="/os-variants/ptos/prg-interpreters/#orthotos-aes">OrthoTOS</a> dispatches legacy AES opcodes to userspace <code>aes_prg()</code>. The <a href="/os-variants/ptos/prg-interpreters/#paratos-aes">ParaTOS AES image</a> executes the classic call on its emulated CPU. These bindings cover the supported classic opcodes and modes. The native shell vector extensions are C library entries.</p>
+<p>A classic m68k binary uses the GEM parameter block. <code>TRAP #2</code> uses <code>D0 = 200</code> and <code>D1 = AESPB *</code>. <a href="/os-variants/ptos/prg-interpreters/#orthotos-aes">ParaTOS</a> dispatches legacy AES opcodes to userspace <code>aes_prg()</code>. The <a href="/os-variants/ptos/prg-interpreters/#paratos-aes">ParaTOS native AES bridge</a> translates the classic call to host libaes on ARM and x32. These bindings cover the supported classic opcodes and modes. The native shell vector extensions are C library entries.</p>
+
+<h3 id="classic-host-interface" class="prm-section-heading">Classic guest host interface</h3>
+<p>On ARM and x32, <code>&lt;libaes_classic.h&gt;</code> exposes the integration API for emulators with
+  identity-mapped, writable guest RAM. Build the emulator and libaes from matching revisions.
+  GEM applications call the usual AES entry points.</p>
+<p>The emulator initializes a host <code>AESGLOBAL</code> to zero for each guest image. It supplies the
+  saved command, tail, environment and application or accessory role through <code>AES_PRG_LAUNCH</code>.
+  The guest’s 30-byte AES global stores classic scalar fields and guest resource addresses.
+  Native context pointers stay in the host.</p>
+<p><code>libaes_classic_memory</code> contains two permanent <code>ram</code> spans and four <code>transient</code>
+  spans. Each span holds two 32-bit addresses, <code>start</code> inclusive and <code>end</code> exclusive.
+  The C record uses host byte order. The trees and their payloads use the classic big-endian layout.
+  Keep a span mapped through the call. A retained menu or desktop must stay in permanent RAM
+  until replaced or removed. Active callback stacks can be supplied as transient spans.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Classic AES host helpers">
+  <table class="prm-rule-table prm-key-table">
+    <caption>Classic AES host helpers</caption>
+    <thead><tr><th scope="col">Entry point</th><th scope="col">Purpose</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>mt_appl_init_68k</code></th><td>Register the image with its classic launch record.</td></tr>
+      <tr><th scope="row"><code>mt_appl_abandon_68k</code></th><td>Release userspace state after the owning native PROCESS has exited and the kernel has retired its endpoint and descriptors.</td></tr>
+      <tr><th scope="row"><code>mt_appl_private_fd_68k</code></th><td>Return the next AES-owned wait or backing descriptor above the cursor, or a negative error.</td></tr>
+      <tr><th scope="row"><code>mt_evnt_prepare_68k</code></th><td>End the pending classic redraw scope before a native event wait.</td></tr>
+      <tr><th scope="row"><code>mt_objc_offset_68k_direct</code></th><td>Validate traversal and return host-order WORD coordinates. Failure preserves the outputs.</td></tr>
+      <tr><th scope="row"><code>mt_objc_tree_68k_direct</code></th><td>Run supported hit-test, link and state operations on the live classic tree.</td></tr>
+      <tr><th scope="row"><code>mt_objc_layout_68k_direct</code></th><td>Apply character-cell layout or center the tree using host workstation metrics.</td></tr>
+      <tr><th scope="row"><code>mt_objc_draw_68k_direct</code></th><td>Draw a classic tree with the native painter.</td></tr>
+      <tr><th scope="row"><code>mt_objc_form_68k_direct</code></th><td>Run supported modal form, editable text, button and watch gestures.</td></tr>
+      <tr><th scope="row"><code>mt_userdef_68k</code></th><td>Register the emulator trampoline for USERDEF. It receives the 30-byte classic <code>PARMBLK</code> and reports whether the guest has exited or faulted.</td></tr>
+      <tr><th scope="row"><code>mt_tree_install_68k_direct</code><br><code>mt_tree_address_68k</code></th><td>Retain a classic menu or desktop tree and recover its original guest address.</td></tr>
+      <tr><th scope="row"><code>mt_menu_item_68k_direct</code><br><code>mt_menu_popup_68k_direct</code></th><td>Update live classic menu items and track standalone popups.</td></tr>
+      <tr><th scope="row"><code>mt_rsrc_fix_68k</code></th><td>Stage resource relocation and coordinate fixup, including packed colour icons. Supply disjoint source, staging and byte-per-byte roles buffers.</td></tr>
+      <tr><th scope="row"><code>mt_rsrc_addr_68k</code></th><td>Resolve a relocated guest pointer or limit the query to an assignable pointer slot.</td></tr>
+    </tbody>
+  </table>
+</div>
 </template>
 
 <template data-part="body">

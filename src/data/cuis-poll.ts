@@ -13,7 +13,7 @@ export const cuisPollLayouts = [
     ['size', 8, 4, 'Set to 184.'],
     ['events', 12, 4, 'Nonzero CUIS_READY_* interest mask.'],
     ['milliseconds', 16, 4, 'Unsigned AES timer interval in milliseconds.'],
-    ['minimum', 20, 4, 'Stream threshold from 1 to 32767 bytes for CUIS_READY_STREAM.'],
+    ['minimum', 20, 4, 'Compatibility field from the retired queue. Set zero.'],
     ['window', 24, 4, 'Exact owned visible window handle when window_events is nonzero. Otherwise zero.'],
     ['window_events', 28, 4, 'Optional CUIS_EVENT_* window mask. Use CUIS_READY_CONTROL with an optional timer in events.'],
     ['button_mask', 32, 4, 'Unsigned 16-bit mask of buttons to examine.'],
@@ -52,23 +52,10 @@ export const cuisPollLayouts = [
     ['generation', 0, 8, 'Exact nonzero registration token returned by CUIS_FD_ARM.'],
     ['output', 8, 8, 'Zero-extended 32-bit user pointer to a writable CUIS_POLL_RESULT.'],
   ]),
-  layout('CUIS_STREAM_REQUEST', 40, 8, [
-    ['expected_head', 0, 8, 'Zero, or the exact head returned by a snapshot.'],
-    ['buffer', 8, 8, 'User address of the byte buffer.'],
-    ['output', 16, 8, 'User address of a CUIS_STREAM_STATE.'],
-    ['length', 24, 4, 'Exact byte count. Zero requests queue state only.'],
-    ['session', 28, 4, 'Expected endpoint handle plus one.'],
-    ['flags', 32, 4, 'CUIS_STREAM_SNAPSHOT (1) leaves bytes queued.'],
-    ['reserved', 36, 4, 'Set zero.'],
-  ]),
-  layout('CUIS_STREAM_STATE', 32, 8, [
-    ['head', 0, 8, 'Exact queue head for a later consume.'],
-    ['queued', 8, 4, 'Queue size before the operation.'],
-    ['sender', 12, 4, 'Authenticated sender when available.'],
-    ['batch', 16, 4, 'Batch provenance.'],
-    ['batch_offset', 20, 4, 'Offset within the batch.'],
-    ['flags', 24, 4, 'Own receipt, batch result and complete result flags.'],
-    ['reserved', 28, 4, 'Reserved.'],
+  layout('CUIS_POLL_REQUEST64', 200, 8, [
+    ['request', 0, 184, 'Base request. Set size to 200 and clear its milliseconds and timer_start fields.'],
+    ['milliseconds', 184, 8, 'Finite interval in milliseconds, at most INT64_MAX.'],
+    ['timer_start', 192, 8, 'Original full 200 Hz tick for an absolute timer. Otherwise zero.'],
   ]),
 ];
 
@@ -76,12 +63,13 @@ export const cuisPollCommands = [
   { name: 'CUIS_FD_ARM', value: 0x4350, detail: 'Read and write a CUIS_POLL_REQUEST. Returns E_OK with generation, binding and initial_events filled in.' },
   { name: 'CUIS_FD_DISARM', value: 0x4351, detail: 'Pass a pointer to the 64-bit generation. Removes a matching registration owned by this THREAD. An absent generation is a no-op.' },
   { name: 'CUIS_FD_CLOCK', value: 0x4352, detail: 'Write the low 31 bits of the current 200 Hz tick to a 32-bit output.' },
-  { name: 'CUIS_FD_STREAM', value: 0x4354, detail: 'Read an exact stream range or snapshot state. Pass CUIS_STREAM_REQUEST.' },
   { name: 'CUIS_FD_COMMIT', value: 0x4353, detail: 'Read a CUIS_POLL_COMMIT. Copy and consume the exact registration’s result. Returns 40 bytes on success.' },
+  { name: 'CUIS_FD_ARM64', value: 0x4355, detail: 'Read and write a CUIS_POLL_REQUEST64. Returns the same outputs as CUIS_FD_ARM.' },
+  { name: 'CUIS_FD_CLOCK64', value: 0x4356, detail: 'Write the full 200 Hz tick to a 64-bit output.' },
 ];
 
 export const cuisReadyEvents = [
-  ['CUIS_READY_STREAM', 1, 'Stream byte threshold.'],
+  ['CUIS_READY_MESSAGE', 1, 'Message available in the AES mailbox.'],
   ['CUIS_READY_TIMER', 2, 'Timer deadline.'],
   ['CUIS_READY_NOTICE', 4, 'Endpoint notice.'],
   ['CUIS_READY_KEY', 8, 'Keyboard input.'],
