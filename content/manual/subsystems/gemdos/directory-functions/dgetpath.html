@@ -27,7 +27,7 @@
   },
   "notes": {
     "id": "ptos-paths",
-    "title": "pTOS behavior",
+    "title": "pt/OS behavior",
     "sources": [
       [
         "ptos",
@@ -150,7 +150,7 @@ All GEMDOS versions.
 <p>Pass 0 for the active alias or 1 through 26 for <code>A:</code> through <code>Z:</code>. The returned path has
   a leading backslash outside the root and is an empty string at the root. It has no drive prefix and uses
   backslashes even if the input to <code>Dsetpath</code> used forward slashes.</p>
-<p>On pTOS allocate <code>GEMDOS_DGETPATH_CAPACITY</code> bytes (128) for the returned string and NUL. The trap accepts no length.
+<p>On pt/OS allocate <code>GEMDOS_DGETPATH_CAPACITY</code> bytes (128) for the returned string and NUL. The trap accepts no length.
   Use <a href="/subsystems/gemdos/directory-functions/dgetcwd/"><code>Dgetcwd</code></a> for a length-checked query where available.
   XFS checks the retained directory against the current media before copying it out. See <a href="/subsystems/gemdos/directory-functions/paths-and-drive-aliases/">Paths and drive aliases</a>.</p>
 </template>
@@ -174,6 +174,6 @@ Fehler%=Gemdos(&H47,L;path%,W:driveno%)
 </template>
 
 <template data-part="body">
-<p>On pTOS, <code>Dgetpath</code> writes the short spelling where the provider has a verified alias for each component. Use
+<p>On pt/OS, <code>Dgetpath</code> writes the short spelling where the provider has a verified alias for each component. Use
 <a href="/subsystems/gemdos/directory-functions/dgetcwd/">Dgetcwd</a> for the sized, canonical UTF-8 spelling.</p>
 </template>

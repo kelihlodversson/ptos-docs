@@ -22,7 +22,7 @@ function binding(cpu: keyof typeof targets): Binding {
   const library = cpu === '68k' ? 'libaes.so or libaesf.so, matching the client ABI' : 'libaes.so';
   return {
     status: 'experimental',
-    scope: `pTOS ${targets[cpu]} · CONF_WITH_LIBAES`,
+    scope: `pt/OS ${targets[cpu]} · CONF_WITH_LIBAES`,
     detail: `Use the native C calling convention. GEMlib delegates to mt_${call.name} in ${library}, passing its AESGLOBAL as the final argument. Call that entry directly to supply your own registered AESGLOBAL.`,
   };
 }
@@ -39,7 +39,7 @@ function binding(cpu: keyof typeof targets): Binding {
       <Fact label="Parameters"><ParameterList entries={call.parameters} /></Fact>
       <Fact label="Description">{call.description.map(text => <p>{text}</p>)}</Fact>
       <Fact label="Return Value">{call.result}</Fact>
-      <Fact label="Availability">pTOS x32, ARM and classic m68k with <code>CONF_WITH_LIBAES</code> and matching GEMlib and pt/libc.
+      <Fact label="Availability">pt/OS x32, ARM and classic m68k with <code>CONF_WITH_LIBAES</code> and matching GEMlib and pt/libc.
         The historical AES interface provides <a href={`/subsystems/aes/shell-library/${legacy.replaceAll('_', '-')}/`}>{legacy}</a>.</Fact>
     </dl>
     <TargetPanels>

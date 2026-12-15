@@ -1,7 +1,7 @@
 <!--
 {
   "title": "Device and process filesystems",
-  "description": "Open pTOS devices, allocate pseudoterminals and read process information through V:.",
+  "description": "Open pt/OS devices, allocate pseudoterminals and read process information through V:.",
   "sectionSources": [
     ["ptos", "doc/devfs.md", "Device nodes and pseudoterminal semantics"],
     ["ptos", "include/pty_abi.h", "PTY descriptor controls and payload layout"],
@@ -13,9 +13,9 @@
 -->
 
 <template data-part="body">
-<p>With the <a href="/subsystems/gemdos/directory-functions/volume-mounts-and-ramfs/">volume directory</a> enabled, pTOS mounts device nodes at <code>V:/dev</code> and read-only system and process information at <code>V:/proc</code>. Open either through the ordinary GEMDOS pathname and descriptor ABI.</p>
+<p>With the <a href="/subsystems/gemdos/directory-functions/volume-mounts-and-ramfs/">volume directory</a> enabled, pt/OS mounts device nodes at <code>V:/dev</code> and read-only system and process information at <code>V:/proc</code>. Open either through the ordinary GEMDOS pathname and descriptor ABI.</p>
 <h2 id="devices" class="prm-section-heading ruled">Device nodes</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="pTOS device nodes">
+<div class="table-scroll" tabindex="0" role="region" aria-label="pt/OS device nodes">
 <table class="prm-rule-table">
   <caption>Paths relative to <code>V:/dev</code></caption>
   <thead><tr><th scope="col">Path</th><th scope="col">Type</th><th scope="col">Device</th></tr></thead>
@@ -39,12 +39,12 @@
 </ol>
 <p>Use <a href="/subsystems/gemdos/file-functions/fcntl/#pty-controls">Fcntl</a> for termios, window size and status controls. The slave starts in canonical mode with echo and CR/NL processing. Both endpoints support nonblocking I/O and polling. Closing the final master removes the slave node and hangs up existing slave descriptors. The slave can reopen while the master is live and the node is unlocked. Current pt/libc additionally supplies <code>posix_openpt</code>, <code>grantpt</code>, <code>unlockpt</code> and <code>ptsname_r</code>. Check the runtime revision bundled with your SDK.</p>
 <h2 id="procfs" class="prm-section-heading ruled">Process information</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="pTOS process information">
+<div class="table-scroll" tabindex="0" role="region" aria-label="pt/OS process information">
 <table class="prm-rule-table">
   <caption>Paths relative to <code>V:/proc</code></caption>
   <thead><tr><th scope="col">Path</th><th scope="col">Contents</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>version</code></th><td>pTOS version string.</td></tr>
+    <tr><th scope="row"><code>version</code></th><td>pt/OS version string.</td></tr>
     <tr><th scope="row"><code>uptime</code></th><td>Seconds since boot with two fractional digits.</td></tr>
     <tr><th scope="row"><code>meminfo</code></th><td><code>MemTotal</code> and <code>MemFree</code> in KiB.</td></tr>
     <tr><th scope="row"><code>&lt;pid&gt;/status</code></th><td>Executable basename, PID and stable 64-bit identity in hexadecimal.</td></tr>

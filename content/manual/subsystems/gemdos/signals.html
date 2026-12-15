@@ -13,7 +13,7 @@
     [
       "ptos",
       "doc/mint-signals.txt",
-      "pTOS signal semantics and scope"
+      "pt/OS signal semantics and scope"
     ],
     [
       "ptos",
@@ -35,14 +35,14 @@
 -->
 
 <template data-part="introduction">
-<p>pTOS implements a subset of the MiNT GEMDOS signal interface for managed user THREADs. Use
+<p>pt/OS implements a subset of the MiNT GEMDOS signal interface for managed user THREADs. Use
   <a href="/subsystems/gemdos/process-functions/pkill/"><code>Pkill</code></a> to signal a PROCESS, <a href="/subsystems/gemdos/process-functions/psigaction/"><code>Psigaction</code></a> or
   <a href="/subsystems/gemdos/process-functions/psignal/"><code>Psignal</code></a> to set its disposition, and the mask and wait calls below to control delivery.</p>
 </template>
 
 <template data-part="section">
 
-<h2 id="ptos-signals" class="prm-section-heading ruled">Signals on pTOS</h2>
+<h2 id="ptos-signals" class="prm-section-heading ruled">Signals on pt/OS</h2>
 <p><code>CONF_WITH_SIGNALS</code> requires multithreading and checked user memory access.
   The supported return paths are x32, ARMv7 A32 and admitted 68040 MMU trap frames with supported FPU state.
   ROM-window, m68k fastcall and legacy non-MMU builds do not offer signal-frame delivery.
@@ -63,7 +63,7 @@
   An operation ready at the same time wins. If interrupted before any transfer or completion, the operation returns
   <code>EINTR</code> (−128). Internal exact-child Pexec waits retain their existing policy.</p>
 <h3 id="paratos-signals" class="prm-section-heading">Signals in ParaTOS</h3>
-<p>The POSIX and pTOS backends implement guest <code>Pkill</code>, <code>Psignal</code>, <code>Psigaction</code>, mask and pending calls,
+<p>The POSIX and pt/OS backends implement guest <code>Pkill</code>, <code>Psignal</code>, <code>Psigaction</code>, mask and pending calls,
   <code>Pause</code>, <code>Psigpause</code> and <code>Psigreturn</code> with MiNT signal numbers. The emulated handler runs at a guest trap return
   or CPU slice boundary. The guest record is packed and big-endian. The PID namespace and delivery policy belong to the emulator.
   Linux and macOS use host notification plumbing for staged-child completion and interruption of blocking I/O.
@@ -72,7 +72,7 @@
 <p><code>Psigaction</code> exchanges packed, native-byte-order 10-byte <code>MINT_SIGACTION</code> records.
   Handler addresses are 32-bit user addresses on all targets. Use <code>0</code> for <code>SIG_DFL</code> or
   <code>1</code> for <code>SIG_IGN</code>.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="pTOS signal action layout">
+<div class="table-scroll" tabindex="0" role="region" aria-label="pt/OS signal action layout">
 <table class="prm-rule-table">
   <caption>MINT_SIGACTION layout</caption>
   <thead><tr><th scope="col">Offset</th><th scope="col">Bytes</th><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>

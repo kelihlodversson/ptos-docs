@@ -33,8 +33,8 @@
     "Use Fseek(0, fd, 0) to rewind and Fclose to release the descriptor. DENT_SINGLE reads one record. Combined with it, DENT_NAME_LIMIT(n) bounds the provider-format name, including NUL and the four-byte index in long-name mode. DENT_PRIMARY_SHORT identifies a name produced by FO_SHORTNAME."
   ],
   "result": "The number of complete record bytes copied, zero at EOF, or a negative GEMDOS error. ERANGE for zero size or an undersized first record leaves the first entry pending. After partial progress the call returns the complete prefix, and a pending provider error is delivered on the next call. EIHNDL means an invalid fd, EPTHNF a nondirectory fd, EINVAL invalid flags, and EIMBA invalid user memory.",
-  "config": "Native 68k, ARM and x32 pTOS with XFS and user address spaces.",
-  "paraTos": "The native pTOS backend uses Dreadents to implement historical guest directory and search calls. ParaTOS forwards the old m68k traps to libcmpt.",
+  "config": "Native 68k, ARM and x32 pt/OS with XFS and user address spaces.",
+  "paraTos": "The native pt/OS backend uses Dreadents to implement historical guest directory and search calls. ParaTOS forwards the old m68k traps to libcmpt.",
   "layout": {
     "caption": "ptos_dirent",
     "bytes": 24,

@@ -62,8 +62,8 @@
     ]
   ],
   "result": "Mode 0 returns the child’s termination status on success. Mode 100 returns a positive PID. Mode 200 transfers control to the new image on success and returns an error to the original image on pre-commit failure. EINVFN means an unsupported mode or build, EACCDN means admission was refused, EIMBA covers null or unreadable user pointers, EFILNF covers an empty path, ERANGE covers limits, and ENSMEM covers allocation failure. Loader and copy errors can also propagate.",
-  "config": "Native pTOS on m68k, ARM and x32 with the built-in ELF loader. Mode 100 requires managed scheduling. For PRGs install ParaTOS and configure PTOS.INI. The typed launch and deferred-launch modes use native process descriptors.",
-  "paraTos": "Guest programs use classic Pexec. On a pTOS host, ParaTOS translates guest modes 0, 100 and 200 to native Pexecve. For a 68k PRG, ParaTOS launches a fresh copy of its native executable. Its command-line options carry the guest path, all 128 bytes of the original command tail and any explicit guest environment, followed by -- and the guest arguments. The new emulator restores the guest basepage from these inputs. Native executables and scripts use the normal kernel loader with the decoded vectors.",
+  "config": "Native pt/OS on m68k, ARM and x32 with the built-in ELF loader. Mode 100 requires managed scheduling. For PRGs install ParaTOS and configure PTOS.INI. The typed launch and deferred-launch modes use native process descriptors.",
+  "paraTos": "Guest programs use classic Pexec. On a pt/OS host, ParaTOS translates guest modes 0, 100 and 200 to native Pexecve. For a 68k PRG, ParaTOS launches a fresh copy of its native executable. Its command-line options carry the guest path, all 128 bytes of the original command tail and any explicit guest environment, followed by -- and the guest arguments. The new emulator restores the guest basepage from these inputs. Native executables and scripts use the normal kernel loader with the decoded vectors.",
   "sources": [
     [
       "libcmini",

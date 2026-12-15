@@ -9,13 +9,13 @@ from this repository with Astro. There is no historical import step.
 | Location | Content |
 | --- | --- |
 | `content/manual/` | Canonical sections and articles, stored by their published path |
-| `content/reference/` | Fclose, Pexec, appl_init and Ssystem, with their historical text and pTOS parameters, targets and sources |
+| `content/reference/` | Fclose, Pexec, appl_init and Ssystem, with their historical text and pt/OS parameters, targets and sources |
 | `content/native/` | Native GEMDOS calls, their ABI data and any historical material included on the same page |
 
 For example, edit
 `content/manual/subsystems/gemdos/file-functions/fcntl.html` to change the
-command descriptions or the pTOS XFS notes. Edit `content/reference/pexec.html` to change
-the main Pexec reference, including its pTOS availability and mode table. Each
+command descriptions or the pt/OS XFS notes. Edit `content/reference/pexec.html` to change
+the main Pexec reference, including its pt/OS availability and mode table. Each
 file begins with a JSON metadata comment. Its HTML templates hold the body,
 facts, notes and calling convention excerpts. Annotate facts with `data-label`
 and keep their order in the file. The file name provides the article slug.
@@ -28,7 +28,7 @@ and keep slugs, heading IDs and anchors stable.
 
 Adapted historical passages are marked with
 `<!-- BEGIN_TOS.HYP <commit> <source-path> -->` and `<!-- END_TOS.HYP -->`.
-Put pTOS additions outside those blocks. Keep code examples, identifiers,
+Put pt/OS additions outside those blocks. Keep code examples, identifiers,
 register assignments, calling conventions and historical availability intact
 unless an edit is supported by evidence. Check the affected links, targets and
 print layout in the preview.
@@ -66,8 +66,8 @@ scoped to the documented target and OS.
 
 Add page-specific material to the appropriate file in `content/`.
 The evidence baseline is the exact commit pinned in `src/data/sources.json`
-from pTOS `master`, alongside the pinned ParaTOS `main` and pt/libc `master` commits.
-Use the pTOS submodule pin for interfaces specific to the integrated pt/libc revision. Cite the
+from pt/OS `master`, alongside the pinned ParaTOS `main` and pt/libc `master` commits.
+Use the pt/OS submodule pin for interfaces specific to the integrated pt/libc revision. Cite the
 implementation, public header, configuration and corresponding test where
 available. Scope compatibility notes to the native kernel, host backend or
 guest interface the source verifies.
@@ -88,14 +88,14 @@ node scripts/import-native-bindings.mjs .upstream/pTOS --check
 The upstream validator uses a host C compiler (`cc`) to verify the documented wire record sizes and offsets against the pinned headers.
 
 The native binding inventory reads dispatch tables, libaes exports and the
-x32 VDI client at the pinned pTOS commit. To refresh the pin, review the
+x32 VDI client at the pinned pt/OS commit. To refresh the pin, review the
 changes on `origin/master`, set `ptos.revision` to the reviewed commit, and
 regenerate the inventory. Shared binding rules in
 `src/data/historical-bindings.ts` supply the Availability summary and native
 calling conventions. They account for shared opcodes, native argument
-structures, and build or privilege restrictions. The summary adds pTOS
+structures, and build or privilege restrictions. The summary adds pt/OS
 information alongside the historical Availability and omits a redundant summary
-when the original says that all versions support the call and every pTOS
+when the original says that all versions support the call and every pt/OS
 target implements it without qualification. Review these rules when repinning
 the source. Assign extensions to the closest historical subsection using
 `src/data/manual-structure.ts`.

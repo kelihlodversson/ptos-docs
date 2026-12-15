@@ -21,8 +21,8 @@
     "A failed output copy leaves the completion available to a subsequent join. Joining a THREAD leaves PROCESS child status and GUI notifications independent."
   ],
   "result": "Zero on success. The optional output zero-extends the raw 16-bit THREAD status, including 0xFFFF for a fault. ESRCH covers unknown or foreign TIDs, EDEADLK covers self or cyclic joins, EACCDN covers a competing claim, and EIMBA covers invalid output.",
-  "config": "Requires managed native scheduling. The scheduler is built into supported pTOS kernels. Unmanaged or disabled calls return EINVFN.",
-  "paraTos": "Neither the POSIX nor the pTOS-hosted 68k guest dispatcher exposes this opcode.",
+  "config": "Requires managed native scheduling. The scheduler is built into supported pt/OS kernels. Unmanaged or disabled calls return EINVFN.",
+  "paraTos": "Neither the POSIX nor the pt/OS-hosted 68k guest dispatcher exposes this opcode.",
   "sources": [
     [
       "ptos",
@@ -52,7 +52,7 @@
     [
       "paratos",
       "host/ptos/dispatch.c",
-      "pTOS-hosted guest GEMDOS dispatcher"
+      "pt/OS-hosted guest GEMDOS dispatcher"
     ],
     [
       "paratos",

@@ -4,7 +4,7 @@ import SourceList from '../../../../components/SourceList.astro';
 import TableScroll from '../../../../components/TableScroll.astro';
 import { manualBreadcrumbs } from '../../../../data/manual-structure';
 ---
-<Layout title="Native VDI callbacks" description="Typed timer and pointer callbacks for native pTOS applications."
+<Layout title="Native VDI callbacks" description="Typed timer and pointer callbacks for native pt/OS applications."
   running="VDI" breadcrumbs={manualBreadcrumbs('vdi', 'input-functions')}>
   <header class="directory-head"><h1>Native VDI callbacks</h1></header>
   <p>Native libvdi exchanges timer and pointer handlers through the typed userspace callback service.
@@ -40,7 +40,7 @@ import { manualBreadcrumbs } from '../../../../data/manual-structure';
     and can be superseded by newer input. Return normally through the kernel-provided thunk.
     The previous handler is a callable address for the same profile. It may be a protected thunk
     when the previous handler belongs to another process or the kernel.</p>
-  <p>Use the callback-safe syscall subset defined by pTOS. For instance,
+  <p>Use the callback-safe syscall subset defined by pt/OS. For instance,
     <a href="/reference/pinfo/"><code>Pinfo(PINFO_CURRENT_TID, NULL, 0)</code></a> can identify the
     managed thread. On native m68k, <a href="/os-variants/ptos/prg-interpreters/#orthotos-entry">ParaTOS</a>
     can deliver classic callbacks on a process-owned stack. ParaTOS emulated VDI does not exchange guest vectors.</p>

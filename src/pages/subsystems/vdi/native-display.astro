@@ -15,13 +15,13 @@ const definitions = ['Pixel format', 'Width in pixels', 'Height in pixels', 'Row
   running="VDI" breadcrumbs={manualBreadcrumbs('vdi')}>
   <header class="directory-head"><h1>Native display and VDI drivers</h1></header>
   <p>Core Display Interface Services (CDIS) provides file descriptors for shared packed-pixel surfaces on
-    supported pTOS 68k, ARM and x32 builds with <code>CONF_WITH_CDIS_SURFACES</code>.
+    supported pt/OS 68k, ARM and x32 builds with <code>CONF_WITH_CDIS_SURFACES</code>.
     Native <code>libvdi.so</code> uses these surfaces for drawing in userspace.
     On CUIS builds, <a href="/reference/cuis-window-surface/">CUIS_WINDOW_SURFACE</a> binds them to windows, the menu bar or a registered background.</p>
 
   <h2 class="prm-section-heading ruled">Surface operations</h2>
   <pre class="prm-prototype"><code>int32_t cdis_call(uint32_t op, const void *address, uint32_t size, uint32_t fd);</code></pre>
-  <p>Use <code>&lt;cdisbind.h&gt;</code> from pTOS. The selected operation determines whether the userspace buffer is input or output.</p>
+  <p>Use <code>&lt;cdisbind.h&gt;</code> from pt/OS. The selected operation determines whether the userspace buffer is input or output.</p>
   <TableScroll label="CDIS surface operations">
     <table class="prm-rule-table">
       <caption>CDIS surface operations</caption>
