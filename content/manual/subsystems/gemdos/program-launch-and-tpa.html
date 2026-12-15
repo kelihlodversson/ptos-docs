@@ -40,13 +40,13 @@
 -->
 
 <template data-part="introduction">
-<p>Use <a href="/reference/pexecve/">Pexecve</a> for native vector-based launch on pTOS. ELF is loaded by the kernel on all targets.
+<p>Use <a href="/reference/pexecve/">Pexecve</a> for native vector-based launch on pt/OS. ELF is loaded by the kernel on all targets.
   On m68k, ParaTOS launches legacy PRGs on the native CPU. On ARM and x32, ParaTOS emulates them.</p>
 </template>
 
 <template data-part="section">
 <section aria-labelledby="elf-startup">
-<h2 id="elf-startup" class="prm-section-heading ruled">ELF startup and memory in pTOS</h2>
+<h2 id="elf-startup" class="prm-section-heading ruled">ELF startup and memory in pt/OS</h2>
 <p>A native process has private user pages. For static ELF, the kernel maps its load segments, prepares the basepage and stack, and enters at <code>AT_ENTRY</code>.
   For a <code>PT_INTERP</code> launch, it also maps the runtime linker and enters it first. The linker resolves shared-library dependencies before entering the application.
   The executable and interpreter use <a href="/subsystems/gemdos/the-program-format/#file-backed-images">private file-backed segments</a>

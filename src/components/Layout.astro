@@ -19,27 +19,32 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href={canonical} />
-    <title>{title} · pTOS Programmer’s Reference Manual</title>
+    <title>{title} · pt/OS Programmer’s Reference Manual</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <header class="prm-menu">
+      <div class="prm-page">
+        <div class="prm-running-head">
+          <a class="prm-brand" href="/" aria-label="pt/OS manual home"><img class="wordmark" src="/pt-os-wordmark.webp" width="256" height="112" alt="" /><span>Programmer’s Reference Manual</span></a>
+          {running && <span class="prm-running-topic">{running}</span>}
+          <label class="prm-target-label" for="target">
+            <span>Target / Language</span>
+            <select id="target" class="prm-target-select" disabled>
+              {targets.map(([value, label]) => <option value={value}>{label}</option>)}
+            </select>
+          </label>
+        </div>
+        <nav class="site-nav" aria-label="Manual">
+          {manualAreas.map(({ name, href }) => <a href={href}>{name}</a>)}
+          <a href="/gfa-basic/">GFA BASIC</a>
+          <a href="/search/">Search</a>
+        </nav>
+      </div>
+    </header>
     <div class="prm-page">
-      <header class="prm-running-head">
-        <a class="prm-brand" href="/" aria-label="pTOS manual home"><span class="wordmark">pTOS<span>.</span></span><span>Programmer’s Reference Manual</span></a>
-        {running && <span class="prm-running-topic">{running}</span>}
-        <label class="prm-target-label" for="target">
-          <span>Target / Language</span>
-          <select id="target" class="prm-target-select" disabled>
-            {targets.map(([value, label]) => <option value={value}>{label}</option>)}
-          </select>
-        </label>
-      </header>
-      <nav class="site-nav" aria-label="Manual">
-        {manualAreas.map(({ name, href }) => <a href={href}>{name}</a>)}
-        <a href="/gfa-basic/">GFA BASIC</a>
-        <a href="/search/">Search</a>
-      </nav>
       {breadcrumbs.length > 0 && <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
           {breadcrumbs.map(crumb => <li><a href={crumb.href}>{crumb.label}</a></li>)}
@@ -48,7 +53,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </nav>}
       <main id="main" tabindex="-1"><slot /></main>
       <footer class="prm-running-footer">
-        <span>pTOS Programmer’s Reference Manual</span>
+        <span>pt/OS Programmer’s Reference Manual</span>
         <span>{running ? `${running} / ${title}` : title}</span>
         <a href="/sources/">Sources and licensing</a>
       </footer>

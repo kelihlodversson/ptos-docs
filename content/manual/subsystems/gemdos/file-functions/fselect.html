@@ -10,7 +10,7 @@
   "function": true,
   "notes": {
     "id": "ptos-file-notes",
-    "title": "pTOS behavior",
+    "title": "pt/OS behavior",
     "sources": [
       [
         "ptos",
@@ -45,7 +45,7 @@
       [
         "paratos",
         "host/ptos/dispatch.c",
-        "ParaTOS pTOS-hosted GEMDOS dispatch"
+        "ParaTOS pt/OS-hosted GEMDOS dispatch"
       ]
     ]
   },
@@ -186,9 +186,9 @@ As of the first in MultiTOS integrated MiNT version 1.04 and
 
 <pre class="prm-code"><code>int Fselect(unsigned short timeout, void *read_mask, void *write_mask, void *except_mask);</code></pre>
 
-<p>The pTOS binding in pt/libc calls native <code>Fpoll_time64</code> (opcode <code>0x194</code>) on all three architectures. The kernel also services the original trap. Readiness waits require a supported managed caller.</p>
+<p>The pt/OS binding in pt/libc calls native <code>Fpoll_time64</code> (opcode <code>0x194</code>) on all three architectures. The kernel also services the original trap. Readiness waits require a supported managed caller.</p>
 
-<p>The pTOS-hosted ParaTOS bridge supports the classic call and converts its output back to guest byte order. The POSIX backend also supports it.</p>
+<p>The pt/OS-hosted ParaTOS bridge supports the classic call and converts its output back to guest byte order. The POSIX backend also supports it.</p>
 </template>
 
 <template data-part="assembly">

@@ -10,7 +10,7 @@ export const argvProcedurePath = '/conventions/protocols/argv-procedure/';
 
 const areas = [
   {
-    slug: 'subsystems', name: 'Subsystems', description: 'pTOS interfaces for programs, graphics, devices and storage.',
+    slug: 'subsystems', name: 'Subsystems', description: 'pt/OS interfaces for programs, graphics, devices and storage.',
     chapters: ['bios', 'xbios', 'gemdos', 'aes', 'vdi', 'cuis', 'line-a', 'xhdi'],
   },
   {
@@ -109,7 +109,7 @@ export const chapterOverviewGroups: Record<string, { name: string; slugs: string
 };
 
 const nativeChapters: Record<string, Pick<ManualTopic, 'name' | 'standalone'>> = {
-  ptos: { name: 'pTOS' },
+  ptos: { name: 'pt/OS' },
   cuis: { name: 'CUIS', standalone: true },
 };
 

@@ -30,7 +30,7 @@ const availability = page.function ? page.facts.findIndex(({ label }) => /^Avail
 <Layout title={page.title} {description} running={subsystem} {breadcrumbs}>
   <article class="historical-entry" lang={page.language}>
     {page.function ? <div id={page.id}><Masthead name={page.title} title={page.operation} {subsystem} /></div>
-      : <header class="directory-head"><h1 id={page.id}>{page.title}</h1></header>}
+      : <header class="directory-head"><h1 id={page.id}>{page.title === 'pt/libc' ? <img class="prm-project-wordmark" src="/pt-libc-wordmark.svg" alt={page.title} /> : page.title}</h1></header>}
     {page.prototype && <section aria-labelledby="prm-prototype-heading">
       <h2 id="prm-prototype-heading" class="prm-section-heading">C Prototype</h2>
       {wideDescriptor ? <DescriptorPrototypes call={wideDescriptor} />

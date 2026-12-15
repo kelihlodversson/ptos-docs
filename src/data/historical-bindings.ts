@@ -49,11 +49,11 @@ function vdiOperation(name: string, opcode: number, subcode: number) {
 export function historicalBinding(page: ManualPage, cpu: CPU): Result {
   const t = (english: string, german: string) => page.language === 'en' ? english : german;
   const cpuName = cpu === 'arm' ? 'ARM' : cpu;
-  const scope = `pTOS · ${cpuName}`;
+  const scope = `pt/OS · ${cpuName}`;
   const unavailable = (source: string, why?: string): Result => ({
     status: 'unsupported', scope, source, limitation: why,
-    detail: why ?? t(`This call is not implemented for native ${cpuName} programs in pTOS.`,
-      `Dieser Aufruf ist für native ${cpuName}-Programme in pTOS nicht implementiert.`),
+    detail: why ?? t(`This call is not implemented for native ${cpuName} programs in pt/OS.`,
+      `Dieser Aufruf ist für native ${cpuName}-Programme in pt/OS nicht implementiert.`),
   });
   const requires = (flag: string) => t(`Requires ${flag}.`, `Erfordert ${flag}.`);
   const singleSpace = t('Requires a single address space.', 'Nur ohne getrennte Adressräume verfügbar.');
@@ -156,7 +156,7 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
         'Prüft nur den aktuellen Adressraum. Ist der Flags-Zeiger nicht null, wird dort ein 32-Bit-Nullwert abgelegt.'),
     };
     const limitations: Record<string, string> = {
-      dcntl: 'Native pTOS implements FS_INFO (0xF100) for providers that supply identification.',
+      dcntl: 'Native pt/OS implements FS_INFO (0xF100) for providers that supply identification.',
       super: t('Switching to supervisor mode requires a single address space. Otherwise Super(1) reports user mode and attempts to switch return EACCDN.',
         'Der Wechsel in den Supervisormodus ist nur ohne getrennte Adressräume verfügbar. Andernfalls meldet Super(1) den Benutzermodus und ein Wechsel liefert EACCDN.'),
       maddalt: singleSpace,
@@ -308,18 +308,18 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
     'This entry describes an application message. It has no system-call binding of its own.',
     'Dieser Eintrag beschreibt eine Anwendungsnachricht. Sie hat keine eigene Systemaufrufbindung.'));
   if (page.path === 'gem/cpxdoku.u') return unavailable('doc/libaes-compatibility.md', t(
-    'A CPX host supplies this interface. It is outside the pTOS system-call ABI.',
-    'Ein CPX-Host stellt diese Schnittstelle bereit. Sie gehört nicht zur pTOS-Systemaufruf-ABI.'));
+    'A CPX host supplies this interface. It is outside the pt/OS system-call ABI.',
+    'Ein CPX-Host stellt diese Schnittstelle bereit. Sie gehört nicht zur pt/OS-Systemaufruf-ABI.'));
   if (cpu === '68k' && page.path === 'anhang/anhang/pmmu.u') return {
     status: 'unverified', scope, source: 'doc/mmu-address-space.txt',
     limitation: t('Requires the external PMMU functions-handler.', 'Erfordert den externen PMMU-Funktionshandler.'),
-    detail: t('Requires the external PMMU functions-handler. Compatibility with pTOS is unverified.',
-      'Erfordert den externen PMMU-Funktionshandler. Die Kompatibilität mit pTOS wurde nicht geprüft.'),
+    detail: t('Requires the external PMMU functions-handler. Compatibility with pt/OS is unverified.',
+      'Erfordert den externen PMMU-Funktionshandler. Die Kompatibilität mit pt/OS wurde nicht geprüft.'),
   };
   if (page.path.startsWith('xaaes/')) return unavailable('aes/gemsuper.c', t(
-    'Legacy XaAES interface. The pTOS kernel and libaes do not supply it.',
-    'Historische XaAES-Schnittstelle. Der pTOS-Kernel und libaes stellen sie nicht bereit.'));
+    'Legacy XaAES interface. The pt/OS kernel and libaes do not supply it.',
+    'Historische XaAES-Schnittstelle. Der pt/OS-Kernel und libaes stellen sie nicht bereit.'));
   return unavailable('bios/arch/x86_64/trap.c', t(
-    'This historical interface has no native pTOS system-call binding.',
-    'Diese historische Schnittstelle hat keine native pTOS-Systemaufrufbindung.'));
+    'This historical interface has no native pt/OS system-call binding.',
+    'Diese historische Schnittstelle hat keine native pt/OS-Systemaufrufbindung.'));
 }

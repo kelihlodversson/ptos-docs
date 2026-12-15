@@ -11,8 +11,8 @@
     "On signal-enabled builds, a deliverable signal can interrupt the wait with EINTR. A ready child completion takes precedence."
   ],
   "result": "A successful reap consumes one completion. Bits 31–16 are PID, bits 15–8 are the terminating signal, and bits 7–0 are the normal exit code. Failed usage copyout leaves the completion available. No matching unreaped child returns EFILNF.",
-  "config": "Requires managed native scheduling. The scheduler is built into supported pTOS kernels.",
-  "paraTos": "The POSIX backend collects eligible staged and native children. Synchronous Pexec reserves its own child. Staged waits report zero resource usage. The pTOS-hosted guest dispatcher handles this call through its guest task wait path.",
+  "config": "Requires managed native scheduling. The scheduler is built into supported pt/OS kernels.",
+  "paraTos": "The POSIX backend collects eligible staged and native children. Synchronous Pexec reserves its own child. Staged waits report zero resource usage. The pt/OS-hosted guest dispatcher handles this call through its guest task wait path.",
   "sources": [
     [
       "ptos",
@@ -42,7 +42,7 @@
     [
       "paratos",
       "host/ptos/dispatch.c",
-      "pTOS-hosted guest GEMDOS dispatcher"
+      "pt/OS-hosted guest GEMDOS dispatcher"
     ],
     [
       "paratos",

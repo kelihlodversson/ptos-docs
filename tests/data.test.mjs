@@ -103,9 +103,9 @@ test('the canonical process startup page preserves the TPA transcription', () =>
   assert.match(body, /p_bbase.*p_dbase.*p_tbase.*p_lowtpa/s);
 });
 
-test('canonical pages keep legacy declarations and bindings alongside pTOS notes', () => {
+test('canonical pages keep legacy declarations and bindings alongside pt/OS notes', () => {
   const fcntl = manualPage('/subsystems/gemdos/file-functions/fcntl/');
-  assert.match(fcntl.facts.find(fact => fact.label === 'Description:').value, /id="F_GETFL"[\s\S]+pTOS return values and XFS commands/);
+  assert.match(fcntl.facts.find(fact => fact.label === 'Description:').value, /id="F_GETFL"[\s\S]+pt\/OS return values and XFS commands/);
   assert.match(fcntl.noteBody, /XFS_IOCTL_INOUT/);
   for (const href of ['/subsystems/bios/bconin/', '/subsystems/vdi/control-functions/v-opnvwk/',
     '/subsystems/aes/application-library/appl-find/', '/conventions/protocols/argv-procedure/']) {

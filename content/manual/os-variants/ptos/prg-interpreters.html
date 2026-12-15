@@ -1,13 +1,13 @@
 <!--
 {
   "title": "ParaTOS",
-  "description": "Run legacy 68k programs from an ELF-only pTOS kernel.",
+  "description": "Run legacy 68k programs from an ELF-only pt/OS kernel.",
   "sectionOrder": 50,
   "sectionSources": [
     ["ptos", "doc/binfmt.txt", "Native ELF and format redirection"],
     ["ptos", "doc/pexec-legacy-modes.txt", "m68k staged Pexec"],
     ["paratos", "README.md", "ParaTOS installation and boot tests"],
-    ["paratos", "host/ptos/README.txt", "ARM and x32 pTOS-hosted ParaTOS"],
+    ["paratos", "host/ptos/README.txt", "ARM and x32 pt/OS-hosted ParaTOS"],
     ["paratos", "vdi/README.md", "ParaTOS VDI marshalling, runtime and surface delegation"],
     ["paratos", "host/posix/README.md", "Linux and macOS ParaTOS"],
     ["paratos", "host/posix/file.c", "POSIX FIFO open and guest signal handling"],
@@ -18,13 +18,13 @@
     ["paraTosIntegration", "host/orthotos/entry.S", "ParaTOS program and accessory entry"],
     ["paraTosIntegration", "host/orthotos/graphics.c", "ParaTOS AES and VDI dispatch"],
     ["paraTosIntegration", "tests/orthotos/boot.sh", "Native PRG, AES and Line-A integration fixture"],
-    ["paratos", ".github/workflows/build.yml", "pTOS revision used in ParaTOS guest AES tests"]
+    ["paratos", ".github/workflows/build.yml", "pt/OS revision used in ParaTOS guest AES tests"]
   ]
 }
 -->
 
 <template data-part="body">
-<p>pTOS loads native ELF executables. To run a classic PRG, register the
+<p>pt/OS loads native ELF executables. To run a classic PRG, register the
   <code>60 1A</code> file signature in <a href="/os-variants/ptos/ptos-ini/">PTOS.INI</a>. A native ELF interpreter then loads the PRG.
   The interpreter and runtime libraries must match the host architecture.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="PRG interpreters by host">
@@ -32,8 +32,8 @@
     <caption>PRG interpreters by host</caption>
     <thead><tr><th scope="col">Host</th><th scope="col">Interpreter</th><th scope="col">Execution</th></tr></thead>
     <tbody>
-      <tr><th scope="row">m68k pTOS</th><td><code>/BIN/para.tos</code></td><td>ParaTOS runs the PRG’s user code on the CPU and emulates virtual supervisor intervals.</td></tr>
-      <tr><th scope="row">ARM or x32 pTOS</th><td><code>/BIN/para.tos</code></td><td>ParaTOS emulates the 68k CPU. Its native backend translates guest syscalls and uses pTOS processes.</td></tr>
+      <tr><th scope="row">m68k pt/OS</th><td><code>/BIN/para.tos</code></td><td>ParaTOS runs the PRG’s user code on the CPU and emulates virtual supervisor intervals.</td></tr>
+      <tr><th scope="row">ARM or x32 pt/OS</th><td><code>/BIN/para.tos</code></td><td>ParaTOS emulates the 68k CPU. Its native backend translates guest syscalls and uses pt/OS processes.</td></tr>
       <tr><th scope="row">Linux or macOS</th><td><code>para.tos</code></td><td>The POSIX backend emulates the 68k CPU and translates supported calls to the host operating system.</td></tr>
     </tbody>
   </table>
@@ -57,7 +57,7 @@
 <p>On native m68k, <code>Super</code> and <code>Supexec</code> can run classic supervisor code in a Musashi 68020 context using the same application mappings. The interpreter saves the guest registers, stack and continuation. Guest OS calls still run through the host’s normal userspace permission checks. <code>Super(1)</code> reports the virtual mode, <code>Super(0)</code> enters it on the current stack, and <code>Super(old)</code> returns to native execution. <code>Supexec</code> returns the callback’s <code>D0</code> while preserving the caller’s context. The compatibility layer supplies guest CPU state and selected low-memory values.</p>
 
 <h3 id="orthotos-aes">Native m68k AES and VDI</h3>
-<p>On a pTOS desktop build, install the matching <code>LIBAES.SO</code> and <code>LIBVDI.SO</code>, or
+<p>On a pt/OS desktop build, install the matching <code>LIBAES.SO</code> and <code>LIBVDI.SO</code>, or
   <code>LIBAESF.SO</code> and <code>LIBVDIF.SO</code> for fastcall ParaTOS. The interpreter’s process-local
   <code>TRAP #2</code> fallback dispatches selector 200 to <code>aes_prg()</code> with the classic AESPB
   from <code>D1</code>. Selector 115 dispatches a VDIPB to libvdi. The GEM results go into the AES output
@@ -76,9 +76,9 @@
 
 <h2 id="paratos-compatibility" class="prm-section-heading ruled">ParaTOS compatibility</h2>
 <p>ParaTOS keeps big-endian guest basepages and DTA and XATTR records. Native filesystem calls use the host ABI.
-  On pTOS, the interpreter translates pathname launches to <a href="/reference/pexecve/">Pexecve</a> and provides
+  On pt/OS, the interpreter translates pathname launches to <a href="/reference/pexecve/">Pexecve</a> and provides
   supported <a href="/subsystems/gemdos/signals/#paratos-signals">MiNT signal calls</a> at guest boundaries.
-  Native pTOS-hosted ParaTOS supports an optional shared libvdi adapter on ARM and x32.</p>
+  Native pt/OS-hosted ParaTOS supports an optional shared libvdi adapter on ARM and x32.</p>
 
 <p>Classic guest handles use the bounded kernel ABI. <code>Fpipe</code>, <code>Fsocketpair</code> and raw
   received rights return guest-order WORDs. Private search cursors use full-width native descriptors.
@@ -105,11 +105,11 @@
   keyboard ACIA. Keyboard and mouse input continue through AES and BIOS.</p>
 
 <h3 id="paratos-aes">ParaTOS native AES bridge</h3>
-<p>On ARM and x32 pTOS, build ParaTOS main with <code>PTOS_AES_LIBRARY</code> set to the matching
+<p>On ARM and x32 pt/OS, build ParaTOS main with <code>PTOS_AES_LIBRARY</code> set to the matching
   <code>libaes.so</code>, along with the shared VDI build options above. Use a kernel built with
   <code>CONF_WITH_LIBAES</code> and <code>CONF_WITH_CDIS_SURFACES</code>. Install <code>LIBAES.SO</code>
   beside <code>LIBVDI.SO</code> in <code>GEMSYS/LIB/ARM</code> or <code>GEMSYS/LIB/X32</code>.
-  The ParaTOS submodule bundled with pTOS includes this bridge.</p>
+  The ParaTOS submodule bundled with pt/OS includes this bridge.</p>
 <p>The classic AESPB uses guest byte order and 32-bit guest addresses. <code>TRAP #2</code> selector 200
   dispatches into host libaes through the <a href="/subsystems/aes/aes-fundamentals/#classic-host-interface">classic host interface</a>.
   Each initialized guest image has a host-owned AES context. Classic trees stay in guest RAM.
@@ -121,7 +121,7 @@
   The guest heap starts at <code>membot</code> (<code>0x000e0000</code> with the bridge or
   <code>0x00020000</code> without it). The callback arena reserves four nesting slots per task slot,
   each with an 8 KiB callback stack and a 4 KiB guard. The arena spans 768 KiB including guards.</p>
-<p>Staged children in separate pTOS processes receive independent CUIS endpoints. Classic AES wait and
+<p>Staged children in separate pt/OS processes receive independent CUIS endpoints. Classic AES wait and
   backing descriptors stay private to the bridge. CUIS converts marked AES message words to guest byte
   order. Application byte streams keep their original bytes.</p>
 <p>Guest <a href="/subsystems/gemdos/memory-management/mxalloc/">Mxalloc()</a> accepts the MiNT global selector,
@@ -138,11 +138,11 @@
     <tbody>
       <tr><th scope="row"><code>M68K_EMULATE_TIMING</code></th><td>Off</td><td>Enable simulated cycle accounting and the per-CPU timing tables. The default counts dispatched instructions.</td></tr>
       <tr><th scope="row"><code>M68K_THREADED_DISPATCH</code></th><td>Off</td><td>Enable computed-goto dispatch on a compiler with labels as values. The default calls an opcode handler through a function pointer.</td></tr>
-      <tr><th scope="row"><code>CMAKE_INTERPROCEDURAL_OPTIMIZATION</code></th><td>On for pTOS</td><td>Enable native link-time optimization. Shared graphics builds can need <a href="/os-variants/ptos/elf-entry/#copy-relocations">ELF COPY relocations</a>.</td></tr>
+      <tr><th scope="row"><code>CMAKE_INTERPROCEDURAL_OPTIMIZATION</code></th><td>On for pt/OS</td><td>Enable native link-time optimization. Shared graphics builds can need <a href="/os-variants/ptos/elf-entry/#copy-relocations">ELF COPY relocations</a>.</td></tr>
     </tbody>
   </table>
 </div>
-<p>The Musashi options apply to the pTOS and POSIX backends. Both dispatch modes use the same decoder.
+<p>The Musashi options apply to the pt/OS and POSIX backends. Both dispatch modes use the same decoder.
   The untimed slice budget is 2,500 dispatched instructions. Timing builds budget 10,000 simulated cycles
   and can finish an instruction after the budget expires. The core accounts for 68020 scaled indexed
   addressing in both modes. The <code>mushashi_execution</code> fixture covers registers, memory,

@@ -1,6 +1,6 @@
 import { nativeCalls, nativePath } from './native-calls.ts';
 
-export const ssystemDescription = 'Query the kernel, manage cookies and system variables, and access native pTOS services.';
+export const ssystemDescription = 'Query the kernel, manage cookies and system variables, and access native pt/OS services.';
 export const ssystemModePath = (name: string) => `/reference/ssystem/#${name}`;
 
 interface Mode {
@@ -16,7 +16,7 @@ interface Mode {
 export const ssystemModeGroups: { title: string; modes: Mode[] }[] = [
   { title: 'Discovery and build information', modes: [
     { name: 'S_INQUIRE', number: -1, args: ['selector', '0'],
-      result: 'Returns E_OK if pTOS advertises the signed 16-bit selector in arg1, or EINVFN otherwise.' },
+      result: 'Returns E_OK if pt/OS advertises the signed 16-bit selector in arg1, or EINVFN otherwise.' },
     { name: 'S_OSNAME', number: 0, args: ['0', '0'],
       result: 'Returns the four ASCII bytes pTOS packed most significant byte first (0x70544F53).' },
     { name: 'S_OSXNAME', number: 1, args: ['0', '0'],
@@ -56,7 +56,7 @@ export const ssystemModeGroups: { title: string; modes: Mode[] }[] = [
         : 'Returns EACCDN for user callers.',
     } satisfies Mode)),
   ] },
-  { title: 'pTOS extensions', modes: [
+  { title: 'pt/OS extensions', modes: [
     { name: 'S_CONSOLE_DIM', number: -2, args: ['console_dim *', 'bytes'],
       result: 'Copies columns, rows and font cell dimensions in pixels as four unsigned 16-bit fields. Returns the byte count or the kernel structure size when bytes is −1.' },
     ...nativeCalls.filter(call => call.opcode === 0x154 && call.mode !== undefined).map(call => ({

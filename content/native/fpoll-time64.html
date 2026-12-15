@@ -11,7 +11,7 @@
     ],
     [
       "nfds",
-      "Entry count from 0 to 1024, optionally ORed with PTOS_POLL_BINDINGS (0x80000000) for the raw pTOS ABI. Duplicate entries receive independent results."
+      "Entry count from 0 to 1024, optionally ORed with PTOS_POLL_BINDINGS (0x80000000) for the raw pt/OS ABI. Duplicate entries receive independent results."
     ],
     [
       "timeout_ms",
@@ -97,17 +97,17 @@
     [
       "POLLWRBAND",
       512,
-      "Declared by the SDK. The pTOS poll engine does not report this event."
+      "Declared by the SDK. The pt/OS poll engine does not report this event."
     ],
     [
       "POLLMSG",
       1024,
-      "Declared by the SDK. The pTOS poll engine does not report this event."
+      "Declared by the SDK. The pt/OS poll engine does not report this event."
     ]
   ],
   "result": "Returns the number of entries whose revents is nonzero, zero if none are ready or the wait expires, or a negative GEMDOS error. EINVAL covers counts above 1024 and timeouts below −1. A signal interruption with no ready entry returns EINTR (−128). An invalid buffer can return EIMBA. Unsupported caller contexts return EINVFN. Errors before copyout leave the array untouched.",
-  "config": "Built into supported pTOS kernels. The caller must be a managed THREAD outside user callback continuations. Accepts the full signed 32-bit descriptor range.",
-  "paraTos": "The pTOS-hosted 68k guest dispatcher translates Fpoll_time64 records and supports binding tokens. The POSIX backend exposes its own legacy polling support.",
+  "config": "Built into supported pt/OS kernels. The caller must be a managed THREAD outside user callback continuations. Accepts the full signed 32-bit descriptor range.",
+  "paraTos": "The pt/OS-hosted 68k guest dispatcher translates Fpoll_time64 records and supports binding tokens. The POSIX backend exposes its own legacy polling support.",
   "sources": [
     [
       "libcmini",
@@ -152,7 +152,7 @@
     [
       "paratos",
       "host/ptos/dispatch.c",
-      "pTOS-hosted guest GEMDOS dispatcher"
+      "pt/OS-hosted guest GEMDOS dispatcher"
     ],
     [
       "paratos",

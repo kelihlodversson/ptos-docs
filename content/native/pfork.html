@@ -14,7 +14,7 @@
   ],
   "result": "Parent receives the child PID, child receives zero, and failure returns a negative GEMDOS error.",
   "config": "CONF_WITH_FORK defaults on for eligible MMU builds with eager allocation or demand paging and requires CONF_WITH_EXEC_REPLACE. The saved-return path admits x32 with default segments and no FS/GS bases, ARMv7 A32 with idle VFP, or a 68040 format-0 trap frame with idle FPU on a stack-ABI build. Classic 68k ROM-window builds, fastcall builds and unsupported CPU return contexts return EINVFN.",
-  "paraTos": "On the POSIX backend, private guest RAM uses host copy-on-write. After staged Pexec enables shared guest RAM, an ordinary fork creates a private snapshot before the parent returns. The pTOS-hosted 68k guest dispatcher does not expose this call.",
+  "paraTos": "On the POSIX backend, private guest RAM uses host copy-on-write. After staged Pexec enables shared guest RAM, an ordinary fork creates a private snapshot before the parent returns. The pt/OS-hosted 68k guest dispatcher does not expose this call.",
   "sources": [
     [
       "ptos",
@@ -64,7 +64,7 @@
     [
       "paratos",
       "host/ptos/dispatch.c",
-      "pTOS-hosted guest GEMDOS dispatcher"
+      "pt/OS-hosted guest GEMDOS dispatcher"
     ],
     [
       "ptos",

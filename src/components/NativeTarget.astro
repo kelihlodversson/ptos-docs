@@ -29,8 +29,8 @@ const conventions = {
   x32: 'Use SYSCALL from ring 3. The kernel uses 64-bit register slots with 32-bit user pointers. SYSCALL clobbers RCX and R11.',
 };
 const binding: Binding = unavailable
-  ? { status: 'unsupported', scope: 'pTOS', detail: unavailable }
-  : { status: call.status ?? 'implemented', scope: 'pTOS', detail: conventions[cpu],
+  ? { status: 'unsupported', scope: 'pt/OS', detail: unavailable }
+  : { status: call.status ?? 'implemented', scope: 'pt/OS', detail: conventions[cpu],
     x32Selector: cpu === 'x32' ? { trapClass: abi.x32.classes.GEMDOS, functionNumber: call.opcode } : undefined,
     registers: cpu === '68k' ? undefined : registers };
 ---

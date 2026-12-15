@@ -22,7 +22,7 @@
     ]
   ],
   "description": [
-    "Include <mint/mintbind.h> and <mint/pinfo.h> from the pt/libc revision integrated with pTOS. This interface is intended for runtimes and interpreters that need a PROCESS-local record, including processes sharing a virtual address space.",
+    "Include <mint/mintbind.h> and <mint/pinfo.h> from the pt/libc revision integrated with pt/OS. This interface is intended for runtimes and interpreters that need a PROCESS-local record, including processes sharing a virtual address space.",
     "A zero override address tells the runtime to use its image’s default record. A private fork preserves the binding. A new CLONE_VM PROCESS starts with a separate record initialized from the registered prefix. CLONE_COPY_ALL_HANDLES starts with an empty record. Threads in the same PROCESS share a binding. Successful image replacement resets it.",
     "The registered prefix must be writable and its size must be from 1 through 512 bytes. Keep it valid while it is registered. The kernel leaves the binding intact if an operation fails."
   ],
@@ -41,7 +41,7 @@
     ]
   ],
   "result": "E_OK on success. EINVFN for an unknown operation, EINVAL for the wrong size or missing registration fields, and a GEMDOS memory error for inaccessible addresses.",
-  "config": "Available to native processes on supported pTOS 68k, ARM and x32 kernels.",
+  "config": "Available to native processes on supported pt/OS 68k, ARM and x32 kernels.",
   "paraTos": "ParaTOS uses this interface when entering a guest. ParaTOS does not expose it as a 68k guest syscall.",
   "layout": {
     "caption": "pinfo_runtime",

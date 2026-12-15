@@ -31,7 +31,7 @@
   },
   "notes": {
     "id": "ptos-paths",
-    "title": "pTOS behavior",
+    "title": "pt/OS behavior",
     "sources": [
       [
         "ptos",
@@ -120,7 +120,7 @@ exists, and <a href="/os-variants/magic/">MagiC</a> as of Version 3.0.
 </template>
 
 <template data-part="notes">
-<p>pTOS implements this call on builds with <code>CONF_WITH_KPROC</code>, which XFS selects.
+<p>pt/OS implements this call on builds with <code>CONF_WITH_KPROC</code>, which XFS selects.
   Pass 0 for the active alias or 1 through 26 for <code>A:</code> through <code>Z:</code>. It writes the canonical UTF-8 path. Use <a href="/subsystems/gemdos/directory-functions/dgetpath/"><code>Dgetpath</code></a> for the verified short spelling where the provider supports it. Both calls omit the drive prefix, begin with a backslash outside the root, and return an empty string at the root.</p>
 <p><code>size</code> is a signed WORD count in bytes including the NUL. Zero, a negative count, or an undersized buffer
   returns <code>ERANGE</code>. A successful call returns <code>E_OK</code>. An invalid output address detected by checked

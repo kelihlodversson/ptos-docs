@@ -69,7 +69,7 @@
   "targets": {
     "68k": {
       "status": "implemented",
-      "scope": "Classic m68k trap handled by ParaTOS on pTOS",
+      "scope": "Classic m68k trap handled by ParaTOS on pt/OS",
       "detail": "The classic binding issues TRAP #1 with the packed stack shown below. ParaTOS registers the PROCESS-local GEMDOS fallback and returns the result in D0. A native ELF process with no handler receives EINVFN. Use Pexecve for native launch.",
       "stack": {
         "caption": "Caller stack at GEMDOS trap entry",
@@ -195,7 +195,7 @@
     [
       "paratos",
       "tests/ptos/semantics.c",
-      "ParaTOS pTOS-hosted launch and overlay regression"
+      "ParaTOS pt/OS-hosted launch and overlay regression"
     ],
     [
       "paratos",
@@ -223,7 +223,7 @@
       "Userspace trap fallback"
     ]
   ],
-  "paraTos": "Both backends retain the guest Pexec trap. The POSIX backend uses fork/exec for modes 0 and 100. Staged starts 4, 6, 104 and 106 share guest RAM across a host fork. The POSIX mode 200 uses host execve, reaps finished host children before replacement and refuses a staged caller or an unsettled staged child. On a pTOS host, ParaTOS translates modes 0, 100 and 200 to native Pexecve. PRG targets run in a new ParaTOS image, which receives the original guest command tail and any explicit environment through launch options. The emulator handles guest PRG staging and basepage modes locally. Mode 200 is refused from a cloned guest or overlay and while cloned guests are outstanding.",
+  "paraTos": "Both backends retain the guest Pexec trap. The POSIX backend uses fork/exec for modes 0 and 100. Staged starts 4, 6, 104 and 106 share guest RAM across a host fork. The POSIX mode 200 uses host execve, reaps finished host children before replacement and refuses a staged caller or an unsettled staged child. On a pt/OS host, ParaTOS translates modes 0, 100 and 200 to native Pexecve. PRG targets run in a new ParaTOS image, which receives the original guest command tail and any explicit environment through launch options. The emulator handles guest PRG staging and basepage modes locally. Mode 200 is refused from a cloned guest or overlay and while cloned guests are outstanding.",
   "gfaTrap": {
     "routine": "GEMDOS",
     "opcode": 75,
@@ -287,7 +287,7 @@ Address%=Gemdos(&H4B,W:mode%,L:name%,L:cmdline%,L:env)
 </template>
 
 <template data-part="availability-note">
-<p>On pTOS, use <a href="/reference/pexecve/">Pexecve</a> for native launch. On m68k, ParaTOS handles the historical trap for classic PRGs via
+<p>On pt/OS, use <a href="/reference/pexecve/">Pexecve</a> for native launch. On m68k, ParaTOS handles the historical trap for classic PRGs via
 <a href="/reference/psetunimpl/">Psetunimpl</a>. On ARM and x32, ParaTOS supplies the guest trap. Native pt/libc on ARM and x32 translates pathname modes 0, 100 and 200 to vector calls, using <code>environ</code> for a NULL environment. The wrapper returns <code>EINVFN</code> for staged modes.</p>
 </template>
 

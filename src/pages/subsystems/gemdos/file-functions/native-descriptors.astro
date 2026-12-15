@@ -5,10 +5,10 @@ import TableScroll from '../../../../components/TableScroll.astro';
 import { classicFdName, fdHex, localSocketsPath, nativeFdCalls } from '../../../../data/native-descriptors';
 import { manualBreadcrumbs } from '../../../../data/manual-structure';
 ---
-<Layout title="Native GEMDOS descriptors" description="32-bit native pTOS file descriptors and classic TOS compatibility."
+<Layout title="Native GEMDOS descriptors" description="32-bit native pt/OS file descriptors and classic TOS compatibility."
   running="GEMDOS — File functions" breadcrumbs={manualBreadcrumbs('gemdos', 'file-functions')}>
   <header class="directory-head"><h1>Native GEMDOS descriptors</h1></header>
-  <p>Native pTOS uses signed 32-bit file descriptors on 68k, ARM and x32. Use the usual GEMDOS function
+  <p>Native pt/OS uses signed 32-bit file descriptors on 68k, ARM and x32. Use the usual GEMDOS function
     names in pt/libc, and use <code>gemdos_fd_t</code> from <code>&lt;mint/native_fd.h&gt;</code> for raw descriptor
     arrays. Rebuild native applications and libraries with the matching SDK and kernel. The POSIX wrappers
     carry 32-bit descriptors even in the m68k short-int and fastcall multilibs.</p>
@@ -47,13 +47,13 @@ import { manualBreadcrumbs } from '../../../../data/manual-structure';
       })}</tbody>
     </table>
   </TableScroll>
-  <p>pTOS-specific calls keep their existing opcodes, including
+  <p>pt/OS-specific calls keep their existing opcodes, including
     <a href="/reference/dreadents/">Dreadents</a> and <a href="/reference/fpoll-time64/">Fpoll_time64</a>.
     Legacy raw <a href="/subsystems/gemdos/file-functions/fpoll/">Fpoll</a> reports <code>POLLNVAL</code>
     for descriptors above 32767. <a href="/subsystems/gemdos/file-functions/fselect/">Fselect</a> uses
     masks for descriptors 0–31. Use <code>Fpoll_time64</code> for the full native range.</p>
   <p>Build raw classic guest bindings with <code>PTLIBC_LEGACY_GEMDOS_FDS</code> before including the SDK headers.
-    ParaTOS uses the classic kernel traps directly. The pTOS-hosted ParaTOS bridge translates classic layouts and
+    ParaTOS uses the classic kernel traps directly. The pt/OS-hosted ParaTOS bridge translates classic layouts and
     uses the bounded legacy entries when publishing guest handles.</p>
 
   <SourceList sources={[

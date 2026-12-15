@@ -57,7 +57,7 @@ export const catalog = [
     href: cuisCallPath(call.name),
   }))),
   { name: 'ELF32 process entry', description: 'Initial stack for static vector launches and dynamically interpreted ELF programs',
-    subsystem: 'pTOS', ...chapterLocation('ptos', 'elf-entry'), href: elfEntryPath, kind: 'abi' as const },
+    subsystem: 'pt/OS', ...chapterLocation('ptos', 'elf-entry'), href: elfEntryPath, kind: 'abi' as const },
 ].map(entry => ({ ...entry, group: entry.section?.name ?? entry.chapter?.name ?? entry.subsystem }))
   .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase(), 'en'));
 

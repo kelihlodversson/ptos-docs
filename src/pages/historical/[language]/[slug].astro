@@ -7,7 +7,7 @@ export function getStaticPaths() {
   return Object.entries(redirects).flatMap(([language, aliases]) =>
     Object.entries(aliases).map(([slug, destination]) => ({
       params: { language, slug },
-      props: { name: manualPage(destination)?.title ?? 'pTOS', destination },
+      props: { name: manualPage(destination)?.title ?? 'pt/OS', destination },
     })));
 }
 

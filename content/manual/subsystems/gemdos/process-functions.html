@@ -8,12 +8,12 @@
 -->
 
 <template data-part="introduction">
-<p>pTOS builds with native scheduling support process and thread creation
+<p>pt/OS builds with native scheduling support process and thread creation
   through <code>Pclone</code>, plus process waits and executable replacement. On eligible MMU
   builds, <code>Pfork</code> and <code>Pvfork</code> create private copy-on-write
   children. FreeMiNT’s <code>Pvfork</code> allows the child to share ordinary memory with the parent.</p>
 <h2 id="credentials" class="prm-section-heading ruled">Process credentials</h2>
-<p>pTOS implements FreeMiNT-compatible real, effective and saved user and group IDs, plus up to eight supplementary groups. The boot process starts with UID and GID zero. Threads share their process credentials. Fork, vfork and private process clones copy them. A successful exec copies effective IDs to the saved IDs and retains real IDs and supplementary groups.</p>
+<p>pt/OS implements FreeMiNT-compatible real, effective and saved user and group IDs, plus up to eight supplementary groups. The boot process starts with UID and GID zero. Threads share their process credentials. Fork, vfork and private process clones copy them. A successful exec copies effective IDs to the saved IDs and retains real IDs and supplementary groups.</p>
 <p>Effective UID zero authorizes arbitrary ID changes and replacement of the supplementary group list. Other callers can switch IDs only among the values permitted by the respective call. In a paired change, <code>0xFFFF</code> leaves the corresponding ID unchanged. Denied changes return <code>EACCDN</code>. <code>Pgetgroups(0, NULL)</code> returns the current count. <code>Psetgroups</code> returns the new count after a successful replacement. See <a href="/subsystems/gemdos/support-for-alternative-file-systems/#unix-permissions">XFS permissions</a> for filesystem checks.</p>
 <p>The <a href="/subsystems/gemdos/process-functions/process-credentials/">Process credentials</a> reference lists the ID, group and creation-mask opcodes and their return values.</p>
 </template>
