@@ -20,7 +20,7 @@ if (!isMessage && !isCpx) {
   for (const [cpu, label] of targets) {
     if (cpu === 'gfa') continue;
     const { limitation, status, source: path } = historicalBinding(page, cpu);
-    const source = sourceLink(['ptos', path, 'pt/OS']).href;
+    const source = sourceLink(['ptos', path, 'ptOS']).href;
     const group = rows.find(row => row.status === status && (row.limitation || '') === (limitation || ''));
     if (group) {
       group.architectures.push(label);
@@ -35,11 +35,11 @@ const allVersions = /^(?:All (?:versions|(?:TOS|GEMDOS|BIOS|XBIOS|AES|VDI) versi
 const redundant = allVersions && rows.length === 1 && rows[0].status === 'implemented' && !rows[0].limitation;
 ---
 {!redundant && <div class="ptos-availability">
-  <p><strong>pt/OS</strong> · <a href={ptosSourceTree}>{english ? 'master snapshot' : 'master-Stand'}</a></p>
+  <p><strong>ptOS</strong> · <a href={ptosSourceTree}>{english ? 'master snapshot' : 'master-Stand'}</a></p>
   {isMessage ? <p>{english ? 'Application message. Availability depends on the sending and receiving programs.'
     : 'Anwendungsnachricht. Die Verfügbarkeit hängt vom sendenden und empfangenden Programm ab.'}</p>
-    : isCpx ? <p>{english ? 'Requires a compatible CPX host. Compatibility with pt/OS is unverified.'
-      : 'Erfordert einen kompatiblen CPX-Host. Die Kompatibilität mit pt/OS wurde nicht geprüft.'}</p>
+    : isCpx ? <p>{english ? 'Requires a compatible CPX host. Compatibility with ptOS is unverified.'
+      : 'Erfordert einen kompatiblen CPX-Host. Die Kompatibilität mit ptOS wurde nicht geprüft.'}</p>
       : <ul class="availability-targets">
         {rows.map(({ architectures, status, limitation, sources }) => <li>
           <strong>{architectures.join(', ')}</strong> · {labels[status]}

@@ -26,8 +26,8 @@
     "CLONE_CLOSE_ON_EXEC (bit 8) with CLONE_COPY_ALL_HANDLES omits bindings marked FD_CLOEXEC before preparing child descriptors. FD_CLOFORK always applies. Directory aliases in the child refer to its independent directory cursor."
   ],
   "result": "Returns a positive TID. Optional child_tid and child_pid stores publish initial identities only. Invalid flags, size, alignment or TLS return EINVAL. Bad ranges return EIMBA. Allocation and backing failures can return ENSMEM or EREADF. An exhausted identity or task limit can return EAGAIN. Unsupported policies return EINVFN without publication.",
-  "config": "Requires managed native scheduling. The scheduler is built into supported pt/OS kernels. The caller also needs usable architecture startup. The function signature describes the GEMDOS wrapper ABI.",
-  "paraTos": "The pt/OS-hosted ParaTOS backend uses this native call internally to run a staged 68k guest in a distinct PROCESS sharing guest mappings. The guest GEMDOS dispatchers do not expose the opcode.",
+  "config": "Requires managed native scheduling. The scheduler is built into supported ptOS kernels. The caller also needs usable architecture startup. The function signature describes the GEMDOS wrapper ABI.",
+  "paraTos": "The ptOS-hosted ParaTOS backend uses this native call internally to run a staged 68k guest in a distinct PROCESS sharing guest mappings. The guest GEMDOS dispatchers do not expose the opcode.",
   "sources": [
     [
       "ptos",
@@ -72,7 +72,7 @@
     [
       "paratos",
       "host/ptos/dispatch.c",
-      "pt/OS-hosted guest GEMDOS dispatcher"
+      "ptOS-hosted guest GEMDOS dispatcher"
     ],
     [
       "paratos",

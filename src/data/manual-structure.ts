@@ -10,7 +10,7 @@ export const argvProcedurePath = '/conventions/protocols/argv-procedure/';
 
 const areas = [
   {
-    slug: 'subsystems', name: 'Subsystems', description: 'pt/OS interfaces for programs, graphics, devices and storage.',
+    slug: 'subsystems', name: 'Subsystems', description: 'ptOS interfaces for programs, graphics, devices and storage.',
     chapters: ['bios', 'xbios', 'gemdos', 'aes', 'vdi', 'cuis', 'line-a', 'xhdi'],
   },
   {

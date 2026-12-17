@@ -30,7 +30,7 @@ const mintNames = new Set(mintModes.map(mode => mode.name));
 const extensions = nativeModes.filter(mode => mode.number < -1)
   .map(ptos => ({ name: ptos.name, number: ptos.number, meaning: undefined, ptos }));
 if (mintModes.filter(mode => mode.ptos).length + extensions.length !== nativeModes.length ||
-    extensions.some(mode => mintNames.has(mode.name))) throw new Error('Unmatched pt/OS Ssystem selector');
+    extensions.some(mode => mintNames.has(mode.name))) throw new Error('Unmatched ptOS Ssystem selector');
 const modeSections = [
   { title: undefined, rows: mintModes },
   { title: 'pt/OS extensions', rows: extensions },
@@ -63,7 +63,7 @@ const modeSections = [
 
     <section class="historical-entry" aria-labelledby="historical-mint">
       <h2 id="historical-mint" class="prm-section-heading ruled">Ssystem modes</h2>
-      <p>Query a pt/OS mode with <code>Ssystem(-1, selector, 0L)</code>. A successful probe establishes that the kernel
+      <p>Query a ptOS mode with <code>Ssystem(-1, selector, 0L)</code>. A successful probe establishes that the kernel
         advertises the mode. Arguments, privileges and build features can further restrict the call.</p>
       <p id="S_PROCEXEC">The former <code>S_PROCEXEC</code> extension (−9) is retired. Use
         <a href="/reference/pexecve/">typed Pexecve launch</a> and <a href="/reference/pfdopen/">Pfdopen</a>.</p>
@@ -73,7 +73,7 @@ const modeSections = [
         <table class="prm-rule-table ssystem-mode-table">
           <caption>Ssystem mode reference</caption>
           <colgroup><col class="mode-number" /><col /><col class="mode-ptos" /></colgroup>
-          <thead><tr><th scope="col">Mode</th><th scope="col">MiNT (historical)</th><th scope="col">pt/OS</th></tr></thead>
+          <thead><tr><th scope="col">Mode</th><th scope="col">MiNT (historical)</th><th scope="col">ptOS</th></tr></thead>
           {modeSections.map(({ title, rows }) => <tbody>
             {title && <tr><th colspan="3" scope="rowgroup">{title}</th></tr>}
             {rows.map(({ name, number, meaning, ptos }) => <tr id={name}>

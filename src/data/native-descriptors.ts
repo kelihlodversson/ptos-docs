@@ -58,7 +58,7 @@ export const nativeFdCalls = [
   socket('Fconnect', 0x163, [fd, constAddr, length], 'Connect to a local pathname. Blocking connect waits for accept. A queued nonblocking connection returns EINPROGRESS.'),
   socket('Fbind', 0x164, [fd, constAddr, length], 'Bind an AF_UNIX pathname on a filesystem that supports socket identity, currently RAMFS or FAT.'),
   socket('Flisten', 0x165, [fd, ['backlog', 'int32_t']], 'Start accepting connections on a bound endpoint. The queue holds at most 16 pending connections.'),
-  socket('Frecvmsg', 0x166, [fd, ['message', 'struct mint_msghdr *'], flags], 'Receive into iovecs. Optional pt/OS flags enable descriptor receipt and receive status.', 'The optional rights array contains signed 16-bit handles.'),
+  socket('Frecvmsg', 0x166, [fd, ['message', 'struct mint_msghdr *'], flags], 'Receive into iovecs. Optional ptOS flags enable descriptor receipt and receive status.', 'The optional rights array contains signed 16-bit handles.'),
   socket('Fsendmsg', 0x167, [fd, ['message', 'const struct mint_msghdr *'], flags], 'Send from iovecs. MINT_MSG_RIGHTS enables the raw descriptor array.', 'The optional rights array contains signed 16-bit handles.'),
   socket('Frecvfrom', 0x168, [fd, buffer, length, flags, addr, ['address_length', 'int32_t *']], 'Receive data and optionally return the peer address. Returns the byte count or a negative GEMDOS error.'),
   socket('Fsendto', 0x169, [fd, data, length, flags, constAddr, ['address_length', 'int32_t']], 'Send on a connected local endpoint. Pass a null address and zero address length.'),

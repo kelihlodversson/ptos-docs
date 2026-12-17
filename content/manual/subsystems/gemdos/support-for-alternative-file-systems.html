@@ -19,7 +19,7 @@
     [
       "ptos",
       "fs/xfs.h",
-      "pt/OS extension tables and registration"
+      "ptOS extension tables and registration"
     ],
     [
       "ptos",
@@ -81,7 +81,7 @@
 -->
 
 <template data-part="section">
-<p>pt/OS provides GEMDOS file and directory services on its built-in FAT filesystem. With XFS enabled on all supported kernels,
+<p>ptOS provides GEMDOS file and directory services on its built-in FAT filesystem. With XFS enabled on all supported kernels,
   GEMDOS can also dispatch to filesystem drivers linked into the kernel using FreeMiNT’s <code>FILESYS</code> and
 <code>DEVDRV</code> source interfaces. Applications use the same GEMDOS calls and drive letters on these mounts.</p>
 
@@ -89,14 +89,14 @@
 
 <p>XFS is required on the supported 68k, ARM and x86-64 builds.
   It selects <code>CONF_WITH_KPROC</code> so GEMDOS keeps the active alias and current directories in the PROCESS record.
-  XFS is part of every supported pt/OS kernel.
+  XFS is part of every supported ptOS kernel.
   <code>CONF_WITH_XFS_TEST</code> adds test fixtures for kernel development.</p>
 <p>The native XFS source interface widens <code>FILEPTR.links</code> to a signed 32-bit counter.
   Rebuild provider binaries with the matching kernel headers. A managed XFS open has a dynamically allocated open-file description.
   Duplicating, inheriting or receiving a file through a socket retains the same description.
   See <a href="/subsystems/gemdos/file-functions/native-descriptors/">native descriptors</a>.</p>
 
-<div class="table-scroll" tabindex="0" role="region" aria-label="pt/OS filesystem drivers">  <table class="prm-rule-table"> <caption>pt/OS filesystem drivers</caption> <thead><tr><th scope="col">Driver</th><th scope="col">Availability</th><th scope="col">GEMDOS behavior</th></tr></thead> <tbody> <tr><th scope="row">FAT</th><td>Built-in on all targets.</td><td>XFS builds use the ported FreeMiNT FAT12/16/32 driver and the kernel’s buffered block I/O (BIO) service. It supports read/write VFAT long names. </td></tr> <tr><th scope="row">virtio-9p</th><td>QEMU <code>virt-arm</code> and <code>virt-m68k</code> with XFS and <code>CONF_WITH_VIRTIO_9P</code>.</td><td>Exposes one host directory as a GEMDOS drive, <code>Q:</code> by default. Long-name lookups use exact UTF-8 spelling. Directory records return UTF-8 names and can include a verified 8.3 alias. The driver provides <code>FILESYS.readlink</code> for existing host symlinks.</td></tr> </tbody> </table>  </div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="ptOS filesystem drivers">  <table class="prm-rule-table"> <caption>ptOS filesystem drivers</caption> <thead><tr><th scope="col">Driver</th><th scope="col">Availability</th><th scope="col">GEMDOS behavior</th></tr></thead> <tbody> <tr><th scope="row">FAT</th><td>Built-in on all targets.</td><td>XFS builds use the ported FreeMiNT FAT12/16/32 driver and the kernel’s buffered block I/O (BIO) service. It supports read/write VFAT long names. </td></tr> <tr><th scope="row">virtio-9p</th><td>QEMU <code>virt-arm</code> and <code>virt-m68k</code> with XFS and <code>CONF_WITH_VIRTIO_9P</code>.</td><td>Exposes one host directory as a GEMDOS drive, <code>Q:</code> by default. Long-name lookups use exact UTF-8 spelling. Directory records return UTF-8 names and can include a verified 8.3 alias. The driver provides <code>FILESYS.readlink</code> for existing host symlinks.</td></tr> </tbody> </table>  </div>
 
 <h3 id="virtio-9p" class="prm-section-heading">Access a host directory in QEMU</h3>
 
@@ -139,7 +139,7 @@
   FreeMiNT sleep/wake, timeout, locking and TTY services are outside this interface.</p>
 
 <h2 id="xfs-mounts" class="prm-section-heading ruled">Volume mounts and RAM files</h2>
-<p>Native pt/OS provides <code>V:\</code> as a directory of mounted volumes. Labels and drive aliases identify the same provider. Additional supported FAT partitions can appear there without a drive letter.
+<p>Native ptOS provides <code>V:\</code> as a directory of mounted volumes. Labels and drive aliases identify the same provider. Additional supported FAT partitions can appear there without a drive letter.
   <code>V:\ram</code> provides volatile files and directories, including shared memory mappings on supported kernels.
   See <a href="/subsystems/gemdos/directory-functions/volume-mounts-and-ramfs/">Volume mounts and RAM files</a>.</p>
 
@@ -165,7 +165,7 @@
   Physical FAT media removal invalidates directories and searches tied to that device, so working directories on every
   affected alias return to the root when revalidated.</p>
 <p><code>lookup</code> can return an owning cookie for a different registered provider and device.
-  pt/OS uses that provider’s mount and extensions for the returned node. The target provider’s <code>lookup("..")</code>
+  ptOS uses that provider’s mount and extensions for the returned node. The target provider’s <code>lookup("..")</code>
   supplies the containing directory on the way back across a mount boundary. <code>Frename</code> requires the
   resolved parents to use the same mounted provider and device.</p>
 <p>A provider reports symbolic links with the file type <code>XFS_IFLNK</code> and supplies <code>FILESYS.readlink</code>.
@@ -182,7 +182,7 @@
   inheriting an active search provides <code>clone_dir</code> and gives the child an independent iterator.</p>
 
 <p>The optional <code>ready</code> callback reports readiness without blocking. Drivers can notify a waiting poll after
-  publishing a change via <code>fpoll_notify()</code>. With no callback, pt/OS reports synchronous readiness for supported
+  publishing a change via <code>fpoll_notify()</code>. With no callback, ptOS reports synchronous readiness for supported
   read and write operations. The virtio-9p driver explicitly declines readiness, so a poll on a 9p file reports <code>POLLERR</code>.
 <a href="/reference/fpoll-time64/">Fpoll_time64</a></p>
 

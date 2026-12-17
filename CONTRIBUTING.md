@@ -9,13 +9,13 @@ from this repository with Astro. There is no historical import step.
 | Location | Content |
 | --- | --- |
 | `content/manual/` | Canonical sections and articles, stored by their published path |
-| `content/reference/` | Fclose, Pexec, appl_init and Ssystem, with their historical text and pt/OS parameters, targets and sources |
+| `content/reference/` | Fclose, Pexec, appl_init and Ssystem, with their historical text and ptOS parameters, targets and sources |
 | `content/native/` | Native GEMDOS calls, their ABI data and any historical material included on the same page |
 
 For example, edit
 `content/manual/subsystems/gemdos/file-functions/fcntl.html` to change the
-command descriptions or the pt/OS XFS notes. Edit `content/reference/pexec.html` to change
-the main Pexec reference, including its pt/OS availability and mode table. Each
+command descriptions or the ptOS XFS notes. Edit `content/reference/pexec.html` to change
+the main Pexec reference, including its ptOS availability and mode table. Each
 file begins with a JSON metadata comment. Its HTML templates hold the body,
 facts, notes and calling convention excerpts. Annotate facts with `data-label`
 and keep their order in the file. The file name provides the article slug.
@@ -28,7 +28,8 @@ and keep slugs, heading IDs and anchors stable.
 
 Adapted historical passages are marked with
 `<!-- BEGIN_TOS.HYP <commit> <source-path> -->` and `<!-- END_TOS.HYP -->`.
-Put pt/OS additions outside those blocks. Keep code examples, identifiers,
+Use the [project naming conventions](https://github.com/kelihlodversson/ptOS/blob/master/doc/design-book.md#project-names) for titles and prose.
+Put ptOS additions outside those blocks. Keep code examples, identifiers,
 register assignments, calling conventions and historical availability intact
 unless an edit is supported by evidence. Check the affected links, targets and
 print layout in the preview.
@@ -66,8 +67,8 @@ scoped to the documented target and OS.
 
 Add page-specific material to the appropriate file in `content/`.
 The evidence baseline is the exact commit pinned in `src/data/sources.json`
-from pt/OS `master`, alongside the pinned ParaTOS `main` and pt/libc `master` commits.
-Use the pt/OS submodule pin for interfaces specific to the integrated pt/libc revision. Cite the
+from ptOS `master`, alongside the pinned ParaTOS `main` and ptLibc `master` commits.
+Use the ptOS submodule pin for interfaces specific to the integrated ptLibc revision. Cite the
 implementation, public header, configuration and corresponding test where
 available. Scope compatibility notes to the native kernel, host backend or
 guest interface the source verifies.
@@ -75,7 +76,7 @@ guest interface the source verifies.
 ```sh
 git clone https://github.com/kelihlodversson/pTOS.git .upstream/pTOS
 git -C .upstream/pTOS fetch origin master
-git clone https://github.com/kelihlodversson/pt-libc.git .upstream/pt-libc
+git clone https://github.com/kelihlodversson/ptLibc.git .upstream/pt-libc
 pt_libc_integration=$(node -p "require('./src/data/sources.json').ptLibcIntegration.revision")
 git -C .upstream/pt-libc fetch origin "$pt_libc_integration"
 git clone https://github.com/SapionAps/ParaTos.git .upstream/ParaTos
@@ -88,14 +89,14 @@ node scripts/import-native-bindings.mjs .upstream/pTOS --check
 The upstream validator uses a host C compiler (`cc`) to verify the documented wire record sizes and offsets against the pinned headers.
 
 The native binding inventory reads dispatch tables, libaes exports and the
-x32 VDI client at the pinned pt/OS commit. To refresh the pin, review the
+x32 VDI client at the pinned ptOS commit. To refresh the pin, review the
 changes on `origin/master`, set `ptos.revision` to the reviewed commit, and
 regenerate the inventory. Shared binding rules in
 `src/data/historical-bindings.ts` supply the Availability summary and native
 calling conventions. They account for shared opcodes, native argument
-structures, and build or privilege restrictions. The summary adds pt/OS
+structures, and build or privilege restrictions. The summary adds ptOS
 information alongside the historical Availability and omits a redundant summary
-when the original says that all versions support the call and every pt/OS
+when the original says that all versions support the call and every ptOS
 target implements it without qualification. Review these rules when repinning
 the source. Assign extensions to the closest historical subsection using
 `src/data/manual-structure.ts`.

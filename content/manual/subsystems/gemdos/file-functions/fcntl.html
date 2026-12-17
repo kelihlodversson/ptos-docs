@@ -40,7 +40,7 @@
       [
         "paratos",
         "host/ptos/dispatch.c",
-        "ParaTOS pt/OS-hosted GEMDOS dispatch"
+        "ParaTOS ptOS-hosted GEMDOS dispatch"
       ],
       [
         "ptos",
@@ -127,7 +127,7 @@ specified at <a href="/subsystems/gemdos/file-functions/fopen/">Fopen</a>, as lo
 call of Fcntl. <i>arg</i> is ignored.
 <br>&nbsp;
 <!-- END_TOS.HYP -->
-<p><strong>pt/OS</strong> · Returns the open access mode. <a href="#ptos-file-notes">pt/OS return values and XFS commands</a></p>
+<p><strong>ptOS</strong> · Returns the open access mode. <a href="#ptos-file-notes">ptOS return values and XFS commands</a></p>
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/file/fcntl.ui -->
 <a id="F_SETFL"></a>
 <br><b>F_SETFL (4):</b>
@@ -828,7 +828,7 @@ As of the first in MultiTOS integrated MiNT version 1.04, and
 </template>
 
 <template data-part="notes">
-<p>pt/OS implements <code>Fcntl(handle, 0L, F_GETFL)</code>
+<p>ptOS implements <code>Fcntl(handle, 0L, F_GETFL)</code>
 with command value <code>3</code>. The <code>arg</code> slot is ignored. The result is the open access mode
 <code>0</code> for read-only, <code>1</code> for write-only or <code>2</code> for read/write. BIOS device handles
       report <code>2</code>. The result also includes the open description’s shared <code>O_NDELAY</code> bit if set. Invalid descriptors return a negative lookup error such as <code>EIHNDL</code>.</p>
@@ -841,10 +841,10 @@ with command value <code>3</code>. The <code>arg</code> slot is ignored. The res
 <p>For local sockets, <code>F_SETFL</code> can change <code>O_NDELAY</code> and <code>F_SETFD</code> can change close-on-exec.
   See <a href="/subsystems/gemdos/network/#local-connections">local sockets</a>.</p>
 <h3 id="pty-controls" class="prm-section-heading">Pseudoterminal controls</h3>
-<p>On <a href="/subsystems/gemdos/directory-functions/virtual-filesystems/#pseudoterminals">pt/OS pseudoterminals</a>, use the following commands. The kernel’s <code>&lt;pty_abi.h&gt;</code> defines payloads in caller byte order.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="pt/OS pseudoterminal commands">
+<p>On <a href="/subsystems/gemdos/directory-functions/virtual-filesystems/#pseudoterminals">ptOS pseudoterminals</a>, use the following commands. The kernel’s <code>&lt;pty_abi.h&gt;</code> defines payloads in caller byte order.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="ptOS pseudoterminal commands">
 <table class="prm-rule-table">
-  <caption>pt/OS pseudoterminal descriptor commands</caption>
+  <caption>ptOS pseudoterminal descriptor commands</caption>
   <thead><tr><th scope="col">Command</th><th scope="col">Value</th><th scope="col">Argument and operation</th></tr></thead>
   <tbody>
     <tr><th scope="row"><code>PTOS_TCGETS</code></th><td><code>0x5401</code></td><td>Read terminal settings into <code>struct ptos_termios</code>.</td></tr>
@@ -891,7 +891,7 @@ before the kernel accesses caller memory. Unsupported commands return <code>EINV
 <p>The count queries return <code>UNLIMITED</code> for the opposite endpoint. CUIS descriptors expose a separate
   <a href="/subsystems/cuis/input/pollable-endpoints/#descriptor-controls">documented set of controls</a>.</p>
 
-<p>ParaTOS supports this legacy call through its POSIX backend. The pt/OS-hosted guest dispatcher leaves it unimplemented.</p>
+<p>ParaTOS supports this legacy call through its POSIX backend. The ptOS-hosted guest dispatcher leaves it unimplemented.</p>
 </template>
 
 <template data-part="assembly">

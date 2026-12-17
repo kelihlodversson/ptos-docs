@@ -2,9 +2,9 @@
 
 Static Astro and TypeScript source for [docs.ptos.dev](https://docs.ptos.dev/).
 The manual includes searchable function and section indexes, adapted TOS reference
-material and pt/OS and ParaTOS implementation notes.
+material and ptOS and ParaTOS implementation notes.
 Article sources live in `content/` and the site builds directly from those files.
-Native references cite pinned revisions from pt/OS `master` and ParaTOS `main`. The GFA BASIC guide cites the Compendium from [BAFO](http://bafo.free.fr/).
+Native references cite pinned revisions from ptOS `master` and ParaTOS `main`. The GFA BASIC guide cites the Compendium from [BAFO](http://bafo.free.fr/).
 
 ## Development
 
