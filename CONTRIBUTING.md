@@ -76,7 +76,7 @@ guest interface the source verifies.
 ```sh
 git clone https://github.com/kelihlodversson/pTOS.git .upstream/pTOS
 git -C .upstream/pTOS fetch origin master
-git clone https://github.com/kelihlodversson/pt-libc.git .upstream/pt-libc
+git clone https://github.com/kelihlodversson/ptLibc.git .upstream/pt-libc
 pt_libc_integration=$(node -p "require('./src/data/sources.json').ptLibcIntegration.revision")
 git -C .upstream/pt-libc fetch origin "$pt_libc_integration"
 git clone https://github.com/SapionAps/ParaTos.git .upstream/ParaTos
