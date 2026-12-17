@@ -4,27 +4,27 @@
   "description": "C startup, linking and GEMDOS compatibility for native applications.",
   "sectionOrder": 40,
   "sectionSources": [
-    ["libcmini", "README.md", "pt/libc build and runtime guide"],
+    ["libcmini", "README.md", "ptLibc build and runtime guide"],
     ["ptos", "tools/install-ptos-toolchain.sh", "Published SDK installer and minimum Debian package version"],
     ["libcmini", "tools/libc-so.mk", "Shared C libraries and SONAMEs"],
     ["libcmini", "include/mint/cmpt.h", "Compatibility API"],
     ["libcmini", "include/mint/native_fd.h", "Native descriptor type and trap selectors"],
     ["libcmini", "include/sys/socket.h", "BSD local socket declarations"],
-    ["ptLibcIntegration", "include/mint/pinfo.h", "Runtime registration in the integrated pt/OS revision"],
+    ["ptLibcIntegration", "include/mint/pinfo.h", "Runtime registration in the integrated ptOS revision"],
     ["ptos", "doc/process-search-snapshot.md", "Per-PROCESS compatibility state"]
   ]
 }
 -->
 
 <template data-part="body">
-<p>pt/libc is the C library for pt/OS, previously published as libcmini. It is based on FreeMiNT’s libcmini. Link new static programs with <code>-lc</code>
+<p>ptLibc is the C library for ptOS, previously published as libcmini. It is based on FreeMiNT’s libcmini. Link new static programs with <code>-lc</code>
   (<code>libc.a</code>). Replace <code>-lcmini</code> in existing build recipes. Match the library and startup object to the SDK compiler flags used to build the program.</p>
-<p>The pt/OS toolchain installer requires Debian SDK packages at version <code>1.0.4</code> or later. SDK 1.0.5 adds optional Debian packages for hosted C++20 with static libstdc++. <a href="https://github.com/kelihlodversson/pTOS-toolchain/releases/tag/v1.0.5">SDK 1.0.5 release</a>.</p>
+<p>The ptOS toolchain installer requires Debian SDK packages at version <code>1.0.4</code> or later. SDK 1.0.5 adds optional Debian packages for hosted C++20 with static libstdc++. <a href="https://github.com/kelihlodversson/pTOS-toolchain/releases/tag/v1.0.5">SDK 1.0.5 release</a>.</p>
 
 <h2 id="shared-libraries" class="prm-section-heading ruled">Shared libraries</h2>
-<p>On pt/OS with <code>CONF_WITH_ELF_SHARED</code>, use <code>elfcrt0.o</code> with <code>libc.so</code>, which depends on <code>libcmpt.so</code>.
+<p>On ptOS with <code>CONF_WITH_ELF_SHARED</code>, use <code>elfcrt0.o</code> with <code>libc.so</code>, which depends on <code>libcmpt.so</code>.
   Set <code>PT_INTERP</code> to <code>/GEMSYS/LIB/<var>arch</var>/LD.SO</code> and install the matching libraries beside it on the boot drive.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="pt/libc shared ELF libraries">
+<div class="table-scroll" tabindex="0" role="region" aria-label="ptLibc shared ELF libraries">
   <table class="prm-rule-table">
     <caption>Shared ELF libraries by ABI</caption>
     <thead><tr><th scope="col">ABI</th><th scope="col">Boot directory</th><th scope="col">Link options for C and compatibility calls</th></tr></thead>
@@ -40,7 +40,7 @@
   Compile their clients with <code>-msoft-float</code>. The stack and fastcall variants have distinct SONAMEs and can coexist.
   A fastcall application uses <code>libcf.so</code>, <code>libcmptf.so</code>, and the fastcall <code>elfcrt0.o</code>.
   The application ABI is independent of the kernel build’s C calling convention.</p>
-<p>The native desktop uses the shared pt/libc runtime and <code>elfcrt0.o</code>. See
+<p>The native desktop uses the shared ptLibc runtime and <code>elfcrt0.o</code>. See
   <a href="/os-variants/ptos/elf-entry/">ELF32 process entry</a> for static and dynamic startup.</p>
 
 <h2 id="native-descriptors" class="prm-section-heading ruled">Native descriptors and local sockets</h2>
@@ -70,5 +70,5 @@
   <a href="/reference/pexecve/">Pexecve</a> modes 0, 100, and 200. POSIX <code>execve</code> uses mode 200 and reports errors through <code>errno</code>.
   The static m68k library can try the historical <a href="/reference/pexec/">Pexec</a> with extended <code>ARGV</code> when the vector call returns <code>EINVFN</code>.</p>
 <h2 id="hosted-runtime" class="prm-section-heading ruled">Hosted applications</h2>
-<p>Current pt/libc and pt/OS provide executable thread-local storage, native clock and thread waits, and 64-bit file status for hosted applications. Use a matching SDK and kernel. See <a href="/subsystems/gemdos/hosted-runtime/">Hosted runtime</a> and <a href="/os-variants/ptos/elf-entry/#thread-local-storage">ELF32 TLS startup</a>. The pt/libc main revision recorded in this manual also provides <code>posix_openpt</code>, <code>grantpt</code>, <code>unlockpt</code> and <code>ptsname_r</code>. The copy pinned by pt/OS at the documented revision predates those wrappers. <a href="/subsystems/gemdos/directory-functions/virtual-filesystems/#pseudoterminals">GEMDOS PTY controls</a> are in the kernel.</p>
+<p>Current ptLibc and ptOS provide executable thread-local storage, native clock and thread waits, and 64-bit file status for hosted applications. Use a matching SDK and kernel. See <a href="/subsystems/gemdos/hosted-runtime/">Hosted runtime</a> and <a href="/os-variants/ptos/elf-entry/#thread-local-storage">ELF32 TLS startup</a>. The ptLibc main revision recorded in this manual also provides <code>posix_openpt</code>, <code>grantpt</code>, <code>unlockpt</code> and <code>ptsname_r</code>. The copy pinned by ptOS at the documented revision predates those wrappers. <a href="/subsystems/gemdos/directory-functions/virtual-filesystems/#pseudoterminals">GEMDOS PTY controls</a> are in the kernel.</p>
 </template>

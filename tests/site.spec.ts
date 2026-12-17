@@ -199,7 +199,7 @@ test('imported entries retain their availability and switchable bindings', async
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
-test('historical availability reports pt/OS exceptions and build requirements across targets', async ({ page }) => {
+test('historical availability reports ptOS exceptions and build requirements across targets', async ({ page }) => {
   const availability = page.locator('.prm-fact-row').filter({ has: page.locator('dt').getByText(/^(Availability|Verfügbar)$/) });
   await page.goto('/subsystems/xbios/special-commands/supexec/');
   await expect(availability).toContainText('All TOS versions.');
@@ -260,7 +260,7 @@ test('GEMDOS format and launch topics document ELF and render the TPA layout as 
   const launch = '/subsystems/gemdos/program-launch-and-tpa/';
   const main = page.getByRole('main');
   await page.goto(format);
-  await expect(main.locator('p').first()).toContainText('pt/OS loads native ELF executables on m68k, ARM and x32');
+  await expect(main.locator('p').first()).toContainText('ptOS loads native ELF executables on m68k, ARM and x32');
   await expect(main.locator('p').first()).toContainText('ParaTOS on m68k, ARM and x32');
   const formats = main.getByRole('navigation', { name: 'Program formats' });
   await formats.getByRole('link', { name: 'ELF executables' }).click();
@@ -274,7 +274,7 @@ test('GEMDOS format and launch topics document ELF and render the TPA layout as 
     await expect(machines.getByRole('row').filter({ hasText: cpu })).toContainText(machine);
   }
   await expect(page.getByRole('rowheader', { name: 'PT_INTERP' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'pt/OS startup note' })).toHaveAttribute('href', '/os-variants/ptos/elf-entry/#entry-note');
+  await expect(page.getByRole('link', { name: 'ptOS startup note' })).toHaveAttribute('href', '/os-variants/ptos/elf-entry/#entry-note');
   await expect(page.getByRole('table', { name: 'Digital Research symbol types' }).getByRole('columnheader', { name: 'Value' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.getByRole('link', { name: 'Program launch and TPA', exact: true }).click();
@@ -301,7 +301,7 @@ test('GEMDOS format and launch topics document ELF and render the TPA layout as 
   expect(results.violations).toEqual([]);
 });
 
-test('Syield combines pt/OS and historical documentation under GEMDOS system functions', async ({ page }) => {
+test('Syield combines ptOS and historical documentation under GEMDOS system functions', async ({ page }) => {
   for (const language of ['en', 'de']) {
     await page.goto(`/historical/${language}/syield/#Syield`, { waitUntil: 'commit' });
     await expect(page).toHaveURL('/reference/syield/#Syield');
@@ -333,12 +333,12 @@ test('Syield combines pt/OS and historical documentation under GEMDOS system fun
   await expect(page.getByRole('link', { name: 'Syield', exact: true })).toHaveAttribute('href', '/reference/syield/');
 });
 
-test('Ssystem keeps the MiNT modes and pt/OS differences in one table', async ({ page }) => {
+test('Ssystem keeps the MiNT modes and ptOS differences in one table', async ({ page }) => {
   await page.goto('/reference/ssystem/');
   const table = page.getByRole('table', { name: 'Ssystem mode reference' });
   const mode = (name: string) => table.locator(`:scope > tbody > tr[id="${name}"]`);
   const ptos = (name: string) => mode(name).locator(':scope > td').last();
-  await expect(table.locator(':scope > thead').getByRole('columnheader')).toHaveText(['Mode', 'MiNT (historical)', 'pt/OS']);
+  await expect(table.locator(':scope > thead').getByRole('columnheader')).toHaveText(['Mode', 'MiNT (historical)', 'ptOS']);
   const historicalTables = page.locator('table.ssystem-mode-table table').filter({ has: page.locator('thead') });
   expect(await historicalTables.count()).toBeGreaterThanOrEqual(6);
   for (const nested of await historicalTables.all()) {
@@ -434,7 +434,7 @@ test('Cookie jar documents Ssystem lookup and links the known cookie keys from b
   const keyListLabel = 'Known cookie keys (Cookie and XBRA list)';
   await page.goto(cookieJar);
   const guide = page.getByRole('region', { name: 'Access with Ssystem' });
-  await expect(guide).toContainText('pt/OS builds with CONF_WITH_SSYSTEM');
+  await expect(guide).toContainText('ptOS builds with CONF_WITH_SSYSTEM');
   await expect(guide).toContainText('MiNT or FreeMiNT');
   await expect(guide.locator('pre')).toContainText('Ssystem(S_GETCOOKIE, 0x5F435055L, (long)value)');
   await expect(page.getByRole('heading', { name: 'Classic TOS cookie jar' })).toBeVisible();
@@ -595,14 +595,14 @@ test('imported function breadcrumbs return to the manual chapters', async ({ pag
   }
 });
 
-test('the homepage introduces the pt/OS manual and directs readers to its attribution', async ({ page }) => {
+test('the homepage introduces the ptOS manual and directs readers to its attribution', async ({ page }) => {
   await page.goto('/');
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1 })).toHaveText(/pt\/OS Programmer’s\s*Reference Manual/);
-  await expect(main).toContainText('reference for pt/OS development');
+  await expect(main).toContainText('reference for ptOS development');
   await expect(main).toContainText('interfaces from FreeMiNT and MagiC');
-  await expect(main).toContainText('external references that the pt/OS team has edited and extended');
-  await expect(main).toContainText('The pt/OS team is responsible for any errors or omissions');
+  await expect(main).toContainText('external references that the ptOS team has edited and extended');
+  await expect(main).toContainText('The ptOS team is responsible for any errors or omissions');
   await expect(main.locator('.manual-index')).toHaveCount(0);
   await expect(page.getByRole('navigation', { name: 'Manual' }).getByRole('link')).toHaveText([
     'Subsystems', 'OS variants and extensions', 'Conventions and misc.', 'GFA BASIC', 'Search',
@@ -619,7 +619,7 @@ test('the main sections contain only the assigned chapters', async ({ page }) =>
   const main = page.getByRole('main');
   const navigation = page.getByRole('navigation', { name: 'Manual' });
   await navigation.getByRole('link', { name: 'Subsystems', exact: true }).click();
-  await expect(main.locator('p').first()).toContainText('pt/OS organizes its system interfaces');
+  await expect(main.locator('p').first()).toContainText('ptOS organizes its system interfaces');
   await expect(main.getByText('Atari introduced TOS in 1985', { exact: false })).toBeVisible();
   await expect(main.locator('.manual-index a')).toHaveText([
     'BIOS', 'XBIOS', 'GEMDOS', 'AES', 'VDI', 'CUIS', 'Line-A', 'XHDI',
@@ -650,7 +650,7 @@ test('the main sections contain only the assigned chapters', async ({ page }) =>
 test('the GEMDOS overview introduces the subsystem and replaces the About subpage', async ({ page }) => {
   await page.goto('/subsystems/gemdos/');
   const main = page.getByRole('main');
-  await expect(main.locator('p').first()).toContainText('GEMDOS provides the highest-level operating system functions in pt/OS');
+  await expect(main.locator('p').first()).toContainText('GEMDOS provides the highest-level operating system functions in ptOS');
   await expect(main.locator('#MiNT-compatible_20functions')).toContainText('FreeMiNT and MagiC');
   await expect(main.locator('.manual-index').getByRole('link', { name: 'Process functions' })).toBeVisible();
   await expect(main.getByRole('link', { name: 'About the GEMDOS', exact: true })).toHaveCount(0);
@@ -661,8 +661,8 @@ test('the GEMDOS overview introduces the subsystem and replaces the About subpag
 
 test('the BIOS and XBIOS overviews replace their About subpages', async ({ page }) => {
   for (const [subsystem, opening, entry, extensionHeading, extension] of [
-    ['bios', 'pt/OS uses the Basic Input/Output System (BIOS)', 'Getmpb', 'Legacy extensions', 'BSIM-BIOS-Extension'],
-    ['xbios', 'pt/OS uses the Extended BIOS (XBIOS)', 'Drive functions', 'Platform compatibility', 'Platform extensions'],
+    ['bios', 'ptOS uses the Basic Input/Output System (BIOS)', 'Getmpb', 'Legacy extensions', 'BSIM-BIOS-Extension'],
+    ['xbios', 'ptOS uses the Extended BIOS (XBIOS)', 'Drive functions', 'Platform compatibility', 'Platform extensions'],
   ] as const) {
     const overview = `/subsystems/${subsystem}/`;
     await page.goto(overview);
@@ -714,7 +714,7 @@ test('AES and VDI fold their About material into grouped chapter overviews', asy
   ] as const) {
     const overview = `/subsystems/${slug}/`;
     await page.goto(overview);
-    await expect(main.locator('p').first()).toContainText('pt/OS');
+    await expect(main.locator('p').first()).toContainText('ptOS');
     await expect(main).toContainText(introduction);
     await expect(main.getByRole('heading', { level: 2 })).toHaveText([
       'Function groups', 'Programming notes', 'Extensions', 'Reference indexes',
@@ -749,10 +749,10 @@ test('AES extension libraries have their own directory and breadcrumb', async ({
     .toHaveAttribute('href', '/subsystems/aes/extensions/');
 });
 
-test('compatibility sections introduce pt/OS before other system behavior', async ({ page }) => {
+test('compatibility sections introduce ptOS before other system behavior', async ({ page }) => {
   const main = page.getByRole('main');
   await page.goto('/subsystems/aes/aes-fundamentals/');
-  await expect(main.locator('p').first()).toContainText('pt/OS provides AES through userspace libaes');
+  await expect(main.locator('p').first()).toContainText('ptOS provides AES through userspace libaes');
   await expect(main).toContainText('MagiC, MiNT or MultiTOS');
   const hostApi = main.getByRole('table', { name: 'Classic AES host helpers' });
   await expect(hostApi).toContainText('mt_objc_draw_68k_direct');
@@ -772,7 +772,7 @@ test('compatibility sections introduce pt/OS before other system behavior', asyn
   await expect(main.locator('p').first()).toContainText('built-in FAT filesystem');
   await expect(main).toContainText('MagiC as of Version 3.0');
   await page.goto('/subsystems/gemdos/signals/');
-  await expect(main.locator('p').first()).toContainText('pt/OS implements a subset of the MiNT GEMDOS signal interface');
+  await expect(main.locator('p').first()).toContainText('ptOS implements a subset of the MiNT GEMDOS signal interface');
   await expect(main.getByRole('table', { name: 'GEMDOS signal numbers and names' })).toBeVisible();
   await page.goto('/reference/pwaitpid/');
   await expect(main.locator('.historical-availability')).toContainText('MagiC as of Version 5.04');
@@ -783,7 +783,7 @@ test('the alternative filesystems chapter documents native XFS and links its fil
   await page.goto('/subsystems/gemdos/support-for-alternative-file-systems/');
   const main = page.getByRole('main');
   await expect(main.locator('p').first()).toContainText('XFS enabled on all supported kernels');
-  await expect(main.getByRole('table', { name: 'pt/OS filesystem drivers' }).getByRole('row', { name: /^virtio-9p/ })).toContainText('Q: by default');
+  await expect(main.getByRole('table', { name: 'ptOS filesystem drivers' }).getByRole('row', { name: /^virtio-9p/ })).toContainText('Q: by default');
   const x86 = main.getByRole('table', { name: 'Native XFS driver data models' }).getByRole('row', { name: /^x86-64/ });
   await expect(x86.getByRole('cell')).toHaveText(['32 bits', '64 bits', '64 bits', 'Little endian', 'SysV AMD64']);
   await expect(main.getByRole('link', { name: 'XFS source contract, scope and verification' })).toHaveAttribute('href',
@@ -797,7 +797,7 @@ test('the alternative filesystems chapter documents native XFS and links its fil
   await expect(main.getByRole('table', { name: 'XFS file control argument kinds' }).getByRole('rowheader')).toHaveText([
     'XFS_IOCTL_NONE', 'XFS_IOCTL_SCALAR', 'XFS_IOCTL_IN', 'XFS_IOCTL_OUT', 'XFS_IOCTL_INOUT',
   ]);
-  await expect(main.getByRole('link', { name: 'pt/OS return values and XFS commands' })).toHaveAttribute('href', '#ptos-file-notes');
+  await expect(main.getByRole('link', { name: 'ptOS return values and XFS commands' })).toHaveAttribute('href', '#ptos-file-notes');
   await main.getByRole('link', { name: 'Fpoll_time64', exact: true }).click();
   await expect(page.getByText('Virtio-9p declines polling and reports POLLERR', { exact: false })).toBeVisible();
 });
@@ -911,7 +911,7 @@ test('the ASCII tables retain readable fields at mobile width', async ({ page })
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
-test('pt/OS setup links document the boot files and moved ELF convention', async ({ page }) => {
+test('ptOS setup links document the boot files and moved ELF convention', async ({ page }) => {
   await page.goto('/os-variants/ptos/');
   const main = page.getByRole('main');
   await expect(main.locator('.manual-index a')).toHaveText([
@@ -1011,7 +1011,7 @@ test('variant, protocol and GFA BASIC links lead to the relocated material', asy
   await expect(main.locator('a[href^="/historical/"]')).toHaveCount(0);
 });
 
-test('the pt/OS master notes distinguish native staged execution, fork and PROCESS services', async ({ page }) => {
+test('the ptOS master notes distinguish native staged execution, fork and PROCESS services', async ({ page }) => {
   await page.goto('/reference/pexec/');
   const select = selectTarget(page);
   await select.selectOption('arm');
@@ -1049,7 +1049,7 @@ test('Pexecve documents the native ABI while ParaTOS keeps the guest Pexec trap'
   await select.selectOption('x32');
   await expect(page.locator('.prm-bit-fields code')).toHaveText(['0x1', '0x193']);
   await expect(prototype).toBeVisible();
-  await expect(page.getByText('Native pt/OS on m68k, ARM and x32 with the built-in ELF loader', { exact: false })).toContainText('Mode 100 requires managed scheduling');
+  await expect(page.getByText('Native ptOS on m68k, ARM and x32 with the built-in ELF loader', { exact: false })).toContainText('Mode 100 requires managed scheduling');
   await expect(page.getByText('causes ParaTOS to exit with status 1', { exact: false })).toContainText('mode 200 has already replaced the caller');
   await page.goto('/reference/pexecve-guest-ssystem/#calling-convention', { waitUntil: 'commit' });
   await expect(page).toHaveURL('/reference/pexecve/#paratos');
@@ -1130,7 +1130,7 @@ test('all descriptor variants share their original function page and list both o
   }
 });
 
-test('legacy polling and Fcntl describe native pt/OS support alongside historical availability', async ({ page }) => {
+test('legacy polling and Fcntl describe native ptOS support alongside historical availability', async ({ page }) => {
   for (const { name, text, legacy } of [
     { name: 'fpoll', text: 'Every negative value means an indefinite wait', legacy: 'FreeMiNT 1.15.12' },
     { name: 'fselect', text: 'An invalid selected descriptor clears the masks', legacy: 'MiNT version 1.04' },
@@ -1142,7 +1142,7 @@ test('legacy polling and Fcntl describe native pt/OS support alongside historica
     await expect(notes.getByRole('link', { name: 'Fpoll_time64' }).first()).toHaveAttribute('href', '/reference/fpoll-time64/');
     await selectTarget(page).selectOption('x32');
     const binding = page.getByRole('tabpanel', { name: 'x32' });
-    await expect(binding).toContainText('pt/libc implements this call over Fpoll_time64');
+    await expect(binding).toContainText('ptLibc implements this call over Fpoll_time64');
     await expect(binding).toContainText('The kernel also dispatches the classic opcode');
     await expect(binding.locator('.prm-bit-fields')).toHaveCount(0);
     await selectTarget(page).selectOption('68k');
@@ -1207,7 +1207,7 @@ test('native pipes and signals expose their supported targets and layouts', asyn
   await page.goto('/subsystems/gemdos/process-functions/psigaction/');
   await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x1', '0x137']);
   await expect(page.locator('.prm-prototype')).toBeVisible();
-  await main.getByRole('link', { name: 'pt/OS signals', exact: true }).click();
+  await main.getByRole('link', { name: 'ptOS signals', exact: true }).click();
   const action = main.getByRole('table', { name: 'MINT_SIGACTION layout' });
   await expect(action.getByRole('rowheader')).toHaveText(['handler', 'mask', 'flags']);
   await expect(action.getByRole('row').last()).toContainText('SA_RESETHAND');
@@ -1233,7 +1233,7 @@ test('pollable CUIS endpoints replace the reserved wait selectors', async ({ pag
   await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x103', '0x61']);
 });
 
-test('pt/OS path rules link the directory calls and XFS provider contract', async ({ page }) => {
+test('ptOS path rules link the directory calls and XFS provider contract', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/subsystems/gemdos/directory-functions/');
   const main = page.getByRole('main');
@@ -1247,7 +1247,7 @@ test('pt/OS path rules link the directory calls and XFS provider contract', asyn
   await main.getByRole('link', { name: 'Dgetcwd', exact: true }).click();
   await expect(main.getByRole('region', { name: 'pt/OS behavior' })).toContainText('including the NUL');
   await expect(main.getByRole('heading', { name: 'pt/libc getcwd()', exact: true })).toBeVisible();
-  await expect(main.getByRole('link', { name: 'pt/libc getcwd and legacy fallback' })).toHaveAttribute('href',
+  await expect(main.getByRole('link', { name: 'ptLibc getcwd and legacy fallback' })).toHaveAttribute('href',
     'https://github.com/'+revisions.libcmini.repo+'/blob/'+revisions.libcmini.revision+'/sources/getcwd.c');
   await selectTarget(page).selectOption('x32');
   await expect(page.getByRole('tabpanel', { name: 'x32' }).locator('.prm-bit-fields code')).toHaveText(['0x1', '0x13B']);

@@ -72,7 +72,7 @@ assert.equal(define(entryRole, 'PTOS_ENTRY_ACCESSORY'), 1);
 assert.match(startupHeader, /DL_SHARED_STACK_SIZE\s+\(256UL \* 1024\)/);
 assert.match(startup, /if \(vectors->entry_type != PTOS_ENTRY_PROGRAM\) \{\s+aux\[auxwords\+\+\] = DL_AT_PTOS_ENTRY_TYPE; aux\[auxwords\+\+\] = vectors->entry_type;/);
 assert.match(elfCrt, /_app = entry_type != PTOS_ENTRY_ACCESSORY;/);
-assert.match(fromSdk('sources/arch/elf-entry-note.h'), /\.balign 4\s+\.long 5, 4, 0x50544f53\s+\.asciz "pTOS"\s+\.balign 4\s+\.long 1/);
+assert.match(fromSdk('sources/arch/elf-entry-note.h'), /\.balign 4\s+\.long 5, 4, 0x50544f53\s+\.asciz "ptOS"\s+\.balign 4\s+\.long 1/);
 const probe = fromKernel('tests/interp_probe/check.c');
 assert.match(probe, /v \+= argc \+ 1/);
 assert.match(probe, /v \+= 3/);
@@ -151,7 +151,7 @@ const getcwd = fromSdk('sources/getcwd.c');
 assert.equal(define(getcwd, 'LEGACY_PATH_SIZE'), 128);
 assert.match(getcwd, /drive = Dgetdrv\(\);[\s\S]*?Dgetcwd\(buffer \+ 2, drive \+ 1, size\);\s+if \(result == -ENOSYS\)\s+\{\s+result = legacy_getcwd\(buffer \+ 2, path_size, drive \+ 1\);/);
 assert.match(fromKernel('bios/machine/pc-x86_64/startup.c'), /image_size = loaded_image->ImageSize;[\s\S]*?x86_64_build_page_tables\(image_base, image_size, &mapped_base\)/);
-console.log('Verified GEMDOS path limits, drive aliases, link traversal, pt/libc getcwd and UEFI image bounds');
+console.log('Verified GEMDOS path limits, drive aliases, link traversal, ptLibc getcwd and UEFI image bounds');
 console.log('Verified Fpoll_time64 layout and event masks, polling adapters, XFS configuration, Fcntl and readiness');
 assert.ok(m68k.includes(get('Pexecve').prototype.replace(/\s+/g, ' ')));
 assert.deepEqual(get('Pexecve').args.map(([, bytes]) => bytes), [2, 4, 4, 4]);
@@ -317,7 +317,7 @@ assert.match(show(guest, paratos, 'host/posix/proc.c'), /NOT_IMPLEMENTED\(GEMDOS
 assert.match(show(guest, paratos, 'host/posix/proc.c'), /int16_t Pvfork \( void \).*?return Pfork\(\);/s);
 assert.match(show(guest, paratos, 'host/ptos/dispatch.c'), /case GEMDOS_OP_SYIELD: ptos_task_yield/);
 assert.doesNotMatch(show(guest, paratos, 'host/ptos/dispatch.c'), /case GEMDOS_OP_P(?:CLONE|THJOIN|TERMGRP):/);
-console.log('Verified pTOS master native opcodes, discovery, ELF launch and ParaTOS main guest paths');
+console.log('Verified ptOS master native opcodes, discovery, ELF launch and ParaTOS main guest paths');
 
 const bootConfig = fromKernel('bdos/binfmt.c');
 assert.ok(bootConfig.includes(String.raw`"A:\\PTOS.INI"`));
@@ -339,7 +339,7 @@ for (const target of ['virt-arm', 'virt-m68k']) {
 assert.ok(fromKernel('lib/vdi/gdos.c').includes(String.raw`"\\GEMSYS\\FONTS"`));
 assert.ok(fromKernel('lib/vdi/gdos.c').includes(String.raw`"\\GEMSYS\\PTOS.INF"`));
 assert.match(fromKernel('lib/vdi/gdos.c'), /^#define SYSTEM_FONT_KEY\s+"SYSTEMFONT"/m);
-console.log('Verified pTOS boot configuration, external shell names, runtime files and font paths');
+console.log('Verified ptOS boot configuration, external shell names, runtime files and font paths');
 
 const pinfo = fromIntegratedSdk('include/mint/pinfo.h');
 assert.equal(define(pinfo, 'GEMDOS_PINFO'), get('Pinfo').opcode);
@@ -390,7 +390,7 @@ assert.match(paratosBuild, /^option\(M68K_EMULATE_TIMING [^\n]+ OFF\)/m);
 assert.match(paratosBuild, /^option\(M68K_THREADED_DISPATCH [^\n]+ OFF\)/m);
 assert.match(paratosBuild, /option\(CMAKE_INTERPROCEDURAL_OPTIMIZATION [^\n]+ ON\)/);
 assert.match(show(guest, paratos, 'gemdos/gemdos_dispatch.c'), /PosixSignalDeliverAfterPause\(pause_mask\)/);
-console.log('Verified integrated pt/libc runtime binding, native m68k compatibility calls, writeback and ParaTOS guest dispatch');
+console.log('Verified integrated ptLibc runtime binding, native m68k compatibility calls, writeback and ParaTOS guest dispatch');
 
 const cdis = fromKernel('include/cdis.h');
 assert.equal(define(cdis, 'CDIS_M68K_SELECTOR'), 0x43444953);

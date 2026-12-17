@@ -13,7 +13,7 @@
   ],
   "result": "Parent receives the child PID, child receives zero, and failure returns a negative GEMDOS error.",
   "config": "CONF_WITH_FORK defaults on for eligible MMU builds with eager allocation or demand paging and requires CONF_WITH_EXEC_REPLACE. The saved-return path admits x32 with default segments and no FS/GS bases, ARMv7 A32 with idle VFP, or a 68040 format-0 trap frame with idle FPU on a stack-ABI build. Classic 68k ROM-window builds, fastcall builds and unsupported CPU return contexts return EINVFN.",
-  "paraTos": "POSIX Pvfork calls Pfork, so the parent does not wait for exact-child exit or committed replacement. With shared guest RAM, it still waits for the child to acknowledge its private snapshot. The pt/OS-hosted guest dispatcher does not expose Pvfork.",
+  "paraTos": "POSIX Pvfork calls Pfork, so the parent does not wait for exact-child exit or committed replacement. With shared guest RAM, it still waits for the child to acknowledge its private snapshot. The ptOS-hosted guest dispatcher does not expose Pvfork.",
   "sources": [
     [
       "ptos",
@@ -63,7 +63,7 @@
     [
       "paratos",
       "host/ptos/dispatch.c",
-      "pt/OS-hosted guest GEMDOS dispatcher"
+      "ptOS-hosted guest GEMDOS dispatcher"
     ],
     [
       "ptos",

@@ -31,7 +31,7 @@
     "Native ELF programs receive argc, argv, envp and auxv on the initial stack. A binfmt redirect prepends the interpreter name, its options and the program path to the original operands after argv[0]. The requested path remains the executable identity.",
     "Standard vector launch selects ordinary program startup. The typed PexecveStart helper can select ELF accessory entry with PEXECVE_ACCESSORY.",
     "On m68k, a PRG selection starts ParaTOS as ELF and it builds the legacy tail and environment in userspace. A zero-entry environment is valid. An empty environment string, an ARGV= entry or a compatibility block larger than 32,766 bytes causes ParaTOS to exit with status 1 before entering the PRG. Mode 0 returns that status, mode 100 returns a PID whose wait reports it, and mode 200 has already replaced the caller when that error occurs.",
-    "The static m68k pt/libc wrapper can fall back to Pexec with extended ARGV when the vector call returns EINVFN. POSIX execve() uses mode 200 and returns −1 with errno on failure.",
+    "The static m68k ptLibc wrapper can fall back to Pexec with extended ARGV when the vector call returns EINVFN. POSIX execve() uses mode 200 and returns −1 with errno on failure.",
     "A managed child inherits the caller’s signal mask and ignored dispositions on signal-enabled kernels.",
     "Include <ptos_process.h> for PexecveStart, PexecveDefer and PexecveCancelDeferred. Modes 101 and 300 take the aligned 32-byte PEXECVE_LAUNCH address, byte size and zero in the three LONG slots. Mode 301 takes three zero slots. The optional directory changes the child’s default drive and CWD. An optional classic tail is a 128-byte buffer with a count at most 126. All record fields use native byte order and reserved must be zero."
   ],
@@ -62,8 +62,8 @@
     ]
   ],
   "result": "Mode 0 returns the child’s termination status on success. Mode 100 returns a positive PID. Mode 200 transfers control to the new image on success and returns an error to the original image on pre-commit failure. EINVFN means an unsupported mode or build, EACCDN means admission was refused, EIMBA covers null or unreadable user pointers, EFILNF covers an empty path, ERANGE covers limits, and ENSMEM covers allocation failure. Loader and copy errors can also propagate.",
-  "config": "Native pt/OS on m68k, ARM and x32 with the built-in ELF loader. Mode 100 requires managed scheduling. For PRGs install ParaTOS and configure PTOS.INI. The typed launch and deferred-launch modes use native process descriptors.",
-  "paraTos": "Guest programs use classic Pexec. On a pt/OS host, ParaTOS translates guest modes 0, 100 and 200 to native Pexecve. For a 68k PRG, ParaTOS launches a fresh copy of its native executable. Its command-line options carry the guest path, all 128 bytes of the original command tail and any explicit guest environment, followed by -- and the guest arguments. The new emulator restores the guest basepage from these inputs. Native executables and scripts use the normal kernel loader with the decoded vectors.",
+  "config": "Native ptOS on m68k, ARM and x32 with the built-in ELF loader. Mode 100 requires managed scheduling. For PRGs install ParaTOS and configure PTOS.INI. The typed launch and deferred-launch modes use native process descriptors.",
+  "paraTos": "Guest programs use classic Pexec. On a ptOS host, ParaTOS translates guest modes 0, 100 and 200 to native Pexecve. For a 68k PRG, ParaTOS launches a fresh copy of its native executable. Its command-line options carry the guest path, all 128 bytes of the original command tail and any explicit guest environment, followed by -- and the guest arguments. The new emulator restores the guest basepage from these inputs. Native executables and scripts use the normal kernel loader with the decoded vectors.",
   "sources": [
     [
       "libcmini",

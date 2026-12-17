@@ -1,6 +1,6 @@
 import { nativeCalls, nativePath } from './native-calls.ts';
 
-export const ssystemDescription = 'Query the kernel, manage cookies and system variables, and access native pt/OS services.';
+export const ssystemDescription = 'Query the kernel, manage cookies and system variables, and access native ptOS services.';
 export const ssystemModePath = (name: string) => `/reference/ssystem/#${name}`;
 
 interface Mode {
@@ -16,9 +16,9 @@ interface Mode {
 export const ssystemModeGroups: { title: string; modes: Mode[] }[] = [
   { title: 'Discovery and build information', modes: [
     { name: 'S_INQUIRE', number: -1, args: ['selector', '0'],
-      result: 'Returns E_OK if pt/OS advertises the signed 16-bit selector in arg1, or EINVFN otherwise.' },
+      result: 'Returns E_OK if ptOS advertises the signed 16-bit selector in arg1, or EINVFN otherwise.' },
     { name: 'S_OSNAME', number: 0, args: ['0', '0'],
-      result: 'Returns the four ASCII bytes pTOS packed most significant byte first (0x70544F53).' },
+      result: 'Returns the four ASCII bytes ptOS packed most significant byte first (0x70544F53).' },
     { name: 'S_OSXNAME', number: 1, args: ['0', '0'],
       result: 'Returns the EmuT subtype identifier (0x456D7554), packed most significant byte first.' },
     { name: 'S_OSVERSION', number: 2, args: ['0', '0'],
@@ -28,7 +28,7 @@ export const ssystemModeGroups: { title: string; modes: Mode[] }[] = [
     { name: 'S_OSFEATURES', number: 7, args: ['0', '0'],
       result: 'Returns a bit mask. Bit 0 is set for process address-space protection. The swapping and storage encryption bits are clear.' },
     { name: 'S_KNAME', number: 900, args: ['buffer', 'bytes'],
-      result: 'Copies the NUL-terminated string pTOS. Returns E_OK or ERANGE for a buffer shorter than five bytes.' },
+      result: 'Copies the NUL-terminated string ptOS. Returns E_OK or ERANGE for a buffer shorter than five bytes.' },
     { name: 'S_CNAME', number: 910, args: ['buffer', 'bytes'],
       result: 'Copies the NUL-terminated compiler name (gcc or clang). Returns E_OK, or ERANGE if it cannot fit the whole string.' },
     { name: 'S_CVERSION', number: 911, args: ['buffer', 'bytes'],

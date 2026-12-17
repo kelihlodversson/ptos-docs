@@ -118,9 +118,9 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
     const directory = ['dopendir', 'dreaddir', 'dxreaddir', 'drewinddir', 'dclosedir'].includes(name);
     if (directory || ['fpoll', 'fselect', 'fgetdta', 'fsetdta', 'fsfirst', 'fsnext'].includes(name)) {
       const poll = ['fpoll', 'fselect'].includes(name);
-      const adapter = poll ? 'pt/libc implements this call over Fpoll_time64.'
-        : directory ? 'pt/libc implements the MiNT interface over Dreadents and directory descriptors.'
-        : 'pt/libc keeps the DTA and search state in userspace and uses Dreadents for enumeration.';
+      const adapter = poll ? 'ptLibc implements this call over Fpoll_time64.'
+        : directory ? 'ptLibc implements the MiNT interface over Dreadents and directory descriptors.'
+        : 'ptLibc keeps the DTA and search state in userspace and uses Dreadents for enumeration.';
       const sdkSources: Record<string, string> = {
         fpoll: 'sources/cmpt_poll.c', fselect: 'sources/cmpt_poll.c',
         fgetdta: 'sources/cmpt_dta.c', fsetdta: 'sources/cmpt_dta.c',
@@ -156,7 +156,7 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
         'Prüft nur den aktuellen Adressraum. Ist der Flags-Zeiger nicht null, wird dort ein 32-Bit-Nullwert abgelegt.'),
     };
     const limitations: Record<string, string> = {
-      dcntl: 'Native pt/OS implements FS_INFO (0xF100) for providers that supply identification.',
+      dcntl: 'Native ptOS implements FS_INFO (0xF100) for providers that supply identification.',
       super: t('Switching to supervisor mode requires a single address space. Otherwise Super(1) reports user mode and attempts to switch return EACCDN.',
         'Der Wechsel in den Supervisormodus ist nur ohne getrennte Adressräume verfügbar. Andernfalls meldet Super(1) den Benutzermodus und ein Wechsel liefert EACCDN.'),
       maddalt: singleSpace,
@@ -308,18 +308,18 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
     'This entry describes an application message. It has no system-call binding of its own.',
     'Dieser Eintrag beschreibt eine Anwendungsnachricht. Sie hat keine eigene Systemaufrufbindung.'));
   if (page.path === 'gem/cpxdoku.u') return unavailable('doc/libaes-compatibility.md', t(
-    'A CPX host supplies this interface. It is outside the pt/OS system-call ABI.',
-    'Ein CPX-Host stellt diese Schnittstelle bereit. Sie gehört nicht zur pt/OS-Systemaufruf-ABI.'));
+    'A CPX host supplies this interface. It is outside the ptOS system-call ABI.',
+    'Ein CPX-Host stellt diese Schnittstelle bereit. Sie gehört nicht zur ptOS-Systemaufruf-ABI.'));
   if (cpu === '68k' && page.path === 'anhang/anhang/pmmu.u') return {
     status: 'unverified', scope, source: 'doc/mmu-address-space.txt',
     limitation: t('Requires the external PMMU functions-handler.', 'Erfordert den externen PMMU-Funktionshandler.'),
-    detail: t('Requires the external PMMU functions-handler. Compatibility with pt/OS is unverified.',
-      'Erfordert den externen PMMU-Funktionshandler. Die Kompatibilität mit pt/OS wurde nicht geprüft.'),
+    detail: t('Requires the external PMMU functions-handler. Compatibility with ptOS is unverified.',
+      'Erfordert den externen PMMU-Funktionshandler. Die Kompatibilität mit ptOS wurde nicht geprüft.'),
   };
   if (page.path.startsWith('xaaes/')) return unavailable('aes/gemsuper.c', t(
-    'Legacy XaAES interface. The pt/OS kernel and libaes do not supply it.',
-    'Historische XaAES-Schnittstelle. Der pt/OS-Kernel und libaes stellen sie nicht bereit.'));
+    'Legacy XaAES interface. The ptOS kernel and libaes do not supply it.',
+    'Historische XaAES-Schnittstelle. Der ptOS-Kernel und libaes stellen sie nicht bereit.'));
   return unavailable('bios/arch/x86_64/trap.c', t(
-    'This historical interface has no native pt/OS system-call binding.',
-    'Diese historische Schnittstelle hat keine native pt/OS-Systemaufrufbindung.'));
+    'This historical interface has no native ptOS system-call binding.',
+    'Diese historische Schnittstelle hat keine native ptOS-Systemaufrufbindung.'));
 }

@@ -1,7 +1,7 @@
 <!--
 {
   "title": "Native AES messaging",
-  "description": "Send sequenced messages and combine message, input, timer and descriptor events in pt/OS applications.",
+  "description": "Send sequenced messages and combine message, input, timer and descriptor events in ptOS applications.",
   "sectionOrder": 40,
   "sectionSources": [
     ["ptos", "doc/libaes-messaging.md", "Message and event contracts"],
@@ -15,7 +15,7 @@
 -->
 
 <template data-part="body">
-<p>On pt/OS desktop builds, GEMlib and native libaes provide record-oriented AES messages. Use the classic bindings for existing code that reads and writes byte streams. Each AES context has its own queue. The <code>mt_</code> entry points take an additional <code>AESGLOBAL *</code> as their last argument.</p>
+<p>On ptOS desktop builds, GEMlib and native libaes provide record-oriented AES messages. Use the classic bindings for existing code that reads and writes byte streams. Each AES context has its own queue. The <code>mt_</code> entry points take an additional <code>AESGLOBAL *</code> as their last argument.</p>
 
 <h2 id="records" class="prm-section-heading ruled">Send and receive records</h2>
 <pre class="prm-prototype"><code>int32_t appl_write(int16_t id, uint32_t name, const uint8_t *data, size_t size);
@@ -32,7 +32,7 @@ int32_t evnt_mesag(struct AES_MESSAGE_INFO *message);</code></pre>
 <p>The return value is the delivered event mask or a negative GEMDOS error. The options carry button and rectangle predicates, a signed 64-bit timer interval in milliseconds, and a <code>PTOS_POLLFD</code> array for <code>MU_IO</code>. Zero samples readiness and −1 sets no deadline. The caller keeps that array valid until the wait returns. A descriptor replaced during the wait reports <code>PTOS_POLLNVAL</code>. The result includes mouse and modifier state and the fields for each selected event. <code>MU_MESAG</code> describes the next record without consuming it.</p>
 
 <h2 id="classic" class="prm-section-heading ruled">Classic GEM bindings</h2>
-<p>Define <code>AES_LEGACY_API</code> before including the pt/OS GEMlib headers, or call <code>appl_write_16</code>, <code>appl_read_16</code>, <code>appl_broadcast_16</code>, <code>evnt_mesag_16</code> and <code>evnt_multi_16</code> explicitly. Classic AES trap numbers and the eight-WORD GEM message header are unchanged. The classic byte adapters retain partial-length reads and can combine bytes from several writes. Complete any partially buffered classic read using the classic interface. The classic message namespace uses 16-bit names. An opaque classic byte fragment is exposed to native receivers as <code>AES_LEGACY_BYTES</code>.</p>
+<p>Define <code>AES_LEGACY_API</code> before including the ptOS GEMlib headers, or call <code>appl_write_16</code>, <code>appl_read_16</code>, <code>appl_broadcast_16</code>, <code>evnt_mesag_16</code> and <code>evnt_multi_16</code> explicitly. Classic AES trap numbers and the eight-WORD GEM message header are unchanged. The classic byte adapters retain partial-length reads and can combine bytes from several writes. Complete any partially buffered classic read using the classic interface. The classic message namespace uses 16-bit names. An opaque classic byte fragment is exposed to native receivers as <code>AES_LEGACY_BYTES</code>.</p>
 
 <h2 id="transport" class="prm-section-heading ruled">Socket transport</h2>
 <p>Libaes and the kernel use a local <code>AF_UNIX/SOCK_SEQPACKET</code> mailbox. Its eight-byte header starts with version 1 and an encoding byte, followed by two zero bytes and a big-endian message name. Packet boundaries supply the length. An AES mailbox holds up to 16 records and 65,536 payload bytes, with up to 32,768 payload bytes per packet. The receive path checks the original mailbox binding and queue serial. The kernel authenticates child-completion and shutdown records. Consuming <code>CH_EXIT</code> leaves the independent GEMDOS wait result available.</p>

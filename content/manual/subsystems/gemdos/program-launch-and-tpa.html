@@ -40,7 +40,7 @@
 -->
 
 <template data-part="introduction">
-<p>Use <a href="/reference/pexecve/">Pexecve</a> for native vector-based launch on pt/OS. ELF is loaded by the kernel on all targets.
+<p>Use <a href="/reference/pexecve/">Pexecve</a> for native vector-based launch on ptOS. ELF is loaded by the kernel on all targets.
   On m68k, ParaTOS launches legacy PRGs on the native CPU. On ARM and x32, ParaTOS emulates them.</p>
 </template>
 
@@ -53,7 +53,7 @@
   for dynamic launches. The static loader places an eager image.</p>
 <p>The initial stack contains <code>argc</code>, <code>argv</code>, <code>envp</code> and the auxiliary vector. Use <code>AT_PTOS_BASEPAGE</code> to find the basepage.
   The image and stack have their own ranges. Use ELF <code>PT_LOAD</code> records for individual segment boundaries.
-  Link pt/libc’s <code>elfcrt0.o</code> for native static and shared C programs.
+  Link ptLibc’s <code>elfcrt0.o</code> for native static and shared C programs.
   See <a href="/os-variants/ptos/elf-entry/">ELF32 process entry</a> for registers and auxiliary values.</p>
 <p>Relative executable paths use the selected drive alias’s current directory.
   Image replacement preserves the existing PROCESS’s active alias and current directories.
