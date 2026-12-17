@@ -72,7 +72,7 @@ assert.equal(define(entryRole, 'PTOS_ENTRY_ACCESSORY'), 1);
 assert.match(startupHeader, /DL_SHARED_STACK_SIZE\s+\(256UL \* 1024\)/);
 assert.match(startup, /if \(vectors->entry_type != PTOS_ENTRY_PROGRAM\) \{\s+aux\[auxwords\+\+\] = DL_AT_PTOS_ENTRY_TYPE; aux\[auxwords\+\+\] = vectors->entry_type;/);
 assert.match(elfCrt, /_app = entry_type != PTOS_ENTRY_ACCESSORY;/);
-assert.match(fromSdk('sources/arch/elf-entry-note.h'), /\.balign 4\s+\.long 5, 4, 0x50544f53\s+\.asciz "ptOS"\s+\.balign 4\s+\.long 1/);
+assert.match(fromSdk('sources/arch/elf-entry-note.h'), /\.balign 4\s+\.long 5, 4, 0x50544f53\s+\.asciz "pTOS"\s+\.balign 4\s+\.long 1/);
 const probe = fromKernel('tests/interp_probe/check.c');
 assert.match(probe, /v \+= argc \+ 1/);
 assert.match(probe, /v \+= 3/);
