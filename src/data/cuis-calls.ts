@@ -43,7 +43,7 @@ export function cuisPrototype(call: CuisCall) {
 }
 
 export function cuisImplementation(call: CuisCall) {
-  if (call.handler === 'keyboard_map_lookup') return 'bios/ikbd.c';
+  if (call.handler === 'keyboard_map_lookup' || call.handler === 'keyboard_repeat_config') return 'bios/ikbd.c';
   if (call.handler === 'cuis_child_receipt') return 'aes/cuis_process_receipt.c';
   return 'aes/cuis_session.c';
 }
@@ -72,10 +72,10 @@ export const cuisGroups: CuisGroup[] = [
         handler: 'cuis_endpoint_start',
         title: 'Open a CUIS endpoint',
         parameters: [
-          ['flags', 'ULONG', '0 uses the default endpoint. CUIS_SESSION_NEW (1) creates an explicit endpoint. CUIS_SESSION_BE_WORDS (2) uses big-endian WORD messages. CUIS_SESSION_CONTEXT (4) claims the primary endpoint once, then creates distinct contexts.'],
+          ['flags', 'ULONG', '0 uses the default endpoint. CUIS_SESSION_NEW (1) creates an explicit endpoint. CUIS_SESSION_BE_WORDS (2) uses big-endian WORD messages. CUIS_SESSION_CONTEXT (4) claims the primary endpoint once, then creates distinct contexts. CUIS_SESSION_EXCHANGE (8) requires NEW and CONTEXT and creates a private reply endpoint.'],
           ['metadata', 'const CUIS_ENDPOINT_METADATA *', 'Optional initial record. Supply both CUIS_META_LABEL and CUIS_META_TAG or pass NULL.'],
         ],
-        detail: 'Pass a 44-byte record with fields, tag, label_length and up to 32 label bytes. A metadata-bearing start publishes the metadata and the poll descriptor before returning. Unknown flag bits in the full argument slot return EINVAL.',
+        detail: 'Pass a 44-byte record with fields, tag, label_length and up to 32 label bytes. An exchange requires metadata with an empty label and zero tag. Its AES ID may be reused after retirement, so use the endpoint identity for a specific exchange.',
         result: 'A nonnegative endpoint handle, or a negative GEMDOS error.',
       },
       {
@@ -198,6 +198,15 @@ export const cuisGroups: CuisGroup[] = [
         result: 'E_OK on success, EINVAL for a hidden window, or another negative GEMDOS error.',
       },
       {
+        name: 'CUIS_WINDOW_PRESENT', opcode: 102, handler: 'cuis_window_service',
+        title: 'Stack a managed window with an explicit focus policy',
+        parameters: [window, ['operation', 'ULONG', 'CUIS_WINDOW_SHOW (6), CUIS_WINDOW_RAISE (8) or CUIS_WINDOW_LOWER (9).'],
+          ['policy', 'ULONG', 'CUIS_WINDOW_NO_ACTIVATE (1), or CUIS_WINDOW_ACTIVATE_IF_FOCUSED (2) for show and raise.']],
+        detail: 'Pass zero in unused slots. A visible inactive window can still request activation on click. ACTIVATE_IF_FOCUSED may give focus to the window within the already active session.',
+        result: 'E_OK on success or a negative GEMDOS error. EINVAL covers invalid policies and unmanaged windows.',
+        related: ['CUIS_WINDOW_SHOW', 'CUIS_WINDOW_RAISE', 'CUIS_WINDOW_LOWER', 'CUIS_FOCUS_QUERY'],
+      },
+      {
         name: 'CUIS_FOCUS_QUERY', opcode: 15, handler: 'cuis_window_service', title: 'Check whether a window has focus',
         parameters: [window],
         result: '1 for the focused window, 0 for another owned window, or a negative GEMDOS error.',
@@ -245,6 +254,14 @@ export const cuisGroups: CuisGroup[] = [
     slug: 'input', title: 'Input and waits',
     description: 'Pollable endpoints, input routing, click intervals, and pointer or keyboard ownership.',
     calls: [
+      {
+        name: 'CUIS_KEY_REPEAT_CONFIG', opcode: 101, handler: 'keyboard_repeat_config',
+        title: 'Read the keyboard repeat timing',
+        parameters: [],
+        detail: 'The result uses the Kbrate delay and repeat bytes in 50 Hz units. Use the focused keyboard stream for keys and apply repeat timing in userspace.',
+        result: 'Zero if repeat is disabled, otherwise the zero-extended Kbrate word.',
+        related: ['CUIS_KEYMAP_LOOKUP'],
+      },
       {
         name: 'CUIS_ENDPOINT_FD', opcode: 97, handler: 'cuis_endpoint_fd', title: 'Manage the wait descriptor or AES mailbox',
         parameters: [session, ['action', 'ULONG', 'Select a wait descriptor or mailbox operation.'],

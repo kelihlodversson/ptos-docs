@@ -1,0 +1,26 @@
+<!--
+{
+  "name": "Pjobcontrol",
+  "title": "Query or change native process sessions and groups",
+  "opcode": 453,
+  "prototype": "long Pjobcontrol(short operation, short pid, short pgid);",
+  "args": [
+    ["operation", 2, "PTOS_JOB_GETSID (0), PTOS_JOB_SETSID (1), PTOS_JOB_GETPGID (2) or PTOS_JOB_SETPGID (3)."],
+    ["pid", 2, "Zero selects the caller. A positive PID selects a live process. SETSID operates on the caller."],
+    ["pgid", 2, "For SETPGID, zero selects the target’s PID. Otherwise specify a group in the same session or the target’s own PID. Pass zero for the other operations."]
+  ],
+  "description": [
+    "The native wrappers in <ptos_job.h> expose getsid, setsid, getpgid and setpgid with POSIX error reporting. The raw entry and operation constants are in <ptos_process.h> and <job_control.h>.",
+    "SETSID creates a session and process group numbered by the caller’s PID when that PID is not already a process group. SETPGID can change the caller or a direct child that has yet to exec. The group must be in the same session. A session leader keeps its group."
+  ],
+  "result": "Returns the selected session or process group ID on success. A negative GEMDOS error indicates failure. A missing process returns ESRCH, an invalid operation returns EINVAL, and a child that has already replaced its image returns EACCDN for SETPGID.",
+  "config": "Requires CONF_WITH_SIGNALS and a managed caller on native ptOS.",
+  "paraTos": "The native m68k interpreter can reach the kernel trap. The emulated 68k dispatchers do not expose this ptOS extension.",
+  "sources": [
+    ["ptos", "include/job_control.h", "Opcode, operation words and status constants"],
+    ["ptos", "include/ptos_job.h", "POSIX source bindings"],
+    ["ptos", "bdos/kproc.c", "Session and process-group rules"]
+  ],
+  "related": ["Pwaitpid", "Pkill", "Pexecve"]
+}
+-->

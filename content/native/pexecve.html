@@ -33,7 +33,8 @@
     "On m68k, a PRG selection starts ParaTOS as ELF and it builds the legacy tail and environment in userspace. A zero-entry environment is valid. An empty environment string, an ARGV= entry or a compatibility block larger than 32,766 bytes causes ParaTOS to exit with status 1 before entering the PRG. Mode 0 returns that status, mode 100 returns a PID whose wait reports it, and mode 200 has already replaced the caller when that error occurs.",
     "The static m68k ptLibc wrapper can fall back to Pexec with extended ARGV when the vector call returns EINVFN. POSIX execve() uses mode 200 and returns −1 with errno on failure.",
     "A managed child inherits the caller’s signal mask and ignored dispositions on signal-enabled kernels.",
-    "Include <ptos_process.h> for PexecveStart, PexecveDefer and PexecveCancelDeferred. Modes 101 and 300 take the aligned 32-byte PEXECVE_LAUNCH address, byte size and zero in the three LONG slots. Mode 301 takes three zero slots. The optional directory changes the child’s default drive and CWD. An optional classic tail is a 128-byte buffer with a count at most 126. All record fields use native byte order and reserved must be zero."
+    "Include <ptos_process.h> for PexecveStart, PexecveDefer and PexecveCancelDeferred. Modes 101 and 300 take the aligned 32-byte PEXECVE_LAUNCH address, byte size and zero in the three LONG slots. Mode 301 takes three zero slots. The optional directory changes the child’s default drive and CWD. An optional classic tail is a 128-byte buffer with a count at most 126. All record fields use native byte order.",
+    "For mode 101, PEXECVE_STDIO duplicates stdio_fd onto child descriptors 0 through 2. Add PEXECVE_CTTY with a PTY slave to create a fresh session and bind the slave as the controlling terminal and BIOS console. This requires signals and the volume directory. PEXECVE_DETACHED automatically reaps the child without an ordinary parent wait or SIGCHLD. Deferred mode accepts the accessory flag and requires process_fd = −1 and a zero reserved field."
   ],
   "modes": [
     [
@@ -188,7 +189,7 @@
         "name": "flags",
         "offset": 20,
         "bytes": 4,
-        "detail": "PEXECVE_ACCESSORY (1) or zero"
+        "detail": "PEXECVE_ACCESSORY (1), PEXECVE_STDIO (2), PEXECVE_DETACHED (4) and PEXECVE_CTTY (8). Zero selects an ordinary launch."
       },
       {
         "name": "process_fd",
@@ -197,10 +198,10 @@
         "detail": "Vacant Pfdopen fd or signed −1"
       },
       {
-        "name": "reserved",
+        "name": "stdio_fd",
         "offset": 28,
         "bytes": 4,
-        "detail": "Must be zero"
+        "detail": "Signed caller fd for mode 101 with PEXECVE_STDIO. Otherwise this slot is reserved and must be zero."
       }
     ]
   }

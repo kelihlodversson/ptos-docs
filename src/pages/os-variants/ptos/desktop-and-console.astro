@@ -17,6 +17,8 @@ import { elfEntryPath } from '../../../data/manual-structure';
   ['ptos', 'lib/aes/build.mk', 'libaes installation path'],
   ['ptos', 'desk/deskmain.c', 'External EmuDesk accessory selection'],
   ['ptos', 'doc/pexecve-migration.txt', 'Native EmuCON and external shell vector launch'],
+  ['ptos', 'doc/pt-login.txt', 'Graphical login profiles, boot layout and account setup'],
+  ['ptos', 'doc/install.txt', 'ROM boot and writable data initialization'],
 ]}>
   <h2 class="prm-section-heading ruled">Boot files</h2>
   <TableScroll label="Boot-drive paths">
@@ -45,6 +47,8 @@ import { elfEntryPath } from '../../../data/manual-structure';
   <p>The loader uses the firmware-reported <code>ImageSize</code> to map the kernel and to reserve its loaded image
     in the physical memory allocator. Startup uses 2 MiB pages. The image plus its offset in the first page
     must fit within the 1 GiB startup mapping window.</p>
+  <h2 id="m68k-rom-data" class="prm-section-heading ruled">Atari and Amiga ROM startup</h2>
+  <p>Initialized writable kernel data lives in RAM. The ROM holds its initial bytes after the boot MMU tables and copies them into RAM on cold boot and warm reset. The external EmuCON executable initializes its own data at launch. The bitmap wordmark appears on the graphical BIOS console, with blank lines in its place on the serial console.</p>
 
   <h2 class="prm-section-heading ruled">Shared runtime</h2>
   <p>Install the staged <code>GEMSYS</code> tree from <code>obj/ldso/runtime/GEMSYS</code> on the boot drive.
@@ -65,4 +69,8 @@ import { elfEntryPath } from '../../../data/manual-structure';
   <p>The native editor scrolls horizontally and accepts up to 199 input bytes and 30 arguments, including the command name.
     Quoted spaces and empty arguments survive the launch. The classic 68k console passes the historical GEMDOS tail.
     See <a href={elfEntryPath}>ELF32 process entry</a> for native vector startup.</p>
+  <p>On the desktop, set <a href="/subsystems/aes/shell-library/#tosrun"><code>TOSRUN</code></a> to route EmuCON through a terminal such as ptTerm. The child sees the terminal PTY on both its standard descriptors and its BIOS console.</p>
+  <h2 id="graphical-login" class="prm-section-heading ruled">Graphical login profiles</h2>
+  <p>Use a login build for x32 PC, QEMU virt-arm, QEMU virt-m68k or Falcon. Copy <code>pt/login.app</code> as <code>LOGIN.APP</code> to the trusted FAT volume mounted as <code>C:</code>, alongside <code>EMUDESK.PRG</code> and the matching <code>GEMSYS</code> tree. Provision <code>ETC/PASSWD</code>, <code>ETC/SHADOW</code> and <code>ETC/LOGIN.KEY</code> as described in the linked login setup.</p>
+  <p>The login profile always starts the greeter from <code>C:</code> and skips optional boot programs and the recovery console. On successful login, EmuDesk starts with the account’s UID, GID and home directory. Applications launched from the desktop inherit those credentials.</p>
 </PtosGuide>

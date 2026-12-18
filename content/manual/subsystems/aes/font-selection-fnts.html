@@ -3,6 +3,20 @@
   "title": "Font selection",
   "index": true,
   "id": "Font_20selection",
-  "sectionOrder": 23
+  "sectionOrder": 23,
+  "sectionSources": [
+    ["ptos", "doc/cuis.txt", "Native and classic FNTS contracts"],
+    ["ptos", "include/libaes_fnts.h", "Font selector types and bindings"],
+    ["paratos", "host/ptos/README.txt", "Classic FNTS dispatch and callbacks"]
+  ]
 }
 -->
+
+<template data-part="introduction">
+<p>ptOS libaes provides MagiC-compatible FNTS opcodes 180–187. Probe query 7 (<code>AES_WDIALOG</code>) for bit 2 of the first feature word, independently of FSLX. Use GEMlib or the typed <code>mt_fnts_*</code> bindings.</p>
+<h2 id="native-fnts" class="prm-section-heading ruled">Using FNTS on pt/OS</h2>
+<p>Pass the caller’s VDI workstation and the count of system and loaded fonts to <code>fnts_create</code>. A zero count lets FNTS load fonts. At deletion, pass the same workstation to request unloading or zero to keep fonts loaded. The caller owns the workstation.</p>
+<p><code>fnts_do</code> runs the modal selector and returns its exit button. For a window, pass each <code>EVNT</code> to <code>fnts_evnt</code>. It clears consumed event bits and returns zero after an exit button. <code>fnts_close</code> returns the last window position and leaves the descriptor reusable. Point size and width-to-height ratio use signed 16.16 values.</p>
+<p><code>fnts_add</code> copies font descriptions and point-size arrays. Keep display callbacks alive through <code>fnts_remove</code> or <code>fnts_delete</code>. A callback can query the selector while painting. Apply changes after the active paint or wait returns.</p>
+<p>ParaTOS exposes classic FNTS with a matching libaes. The adapter handles classic records and runs preview routines with a 24-byte big-endian argument frame. See the <a href="/os-variants/ptos/prg-interpreters/#paratos-aes">ParaTOS GEM bridge</a>.</p>
+</template>

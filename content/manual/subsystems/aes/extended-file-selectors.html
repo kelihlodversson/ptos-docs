@@ -3,6 +3,20 @@
   "title": "Extended file-selectors",
   "index": true,
   "id": "Extended_20file-selectors",
-  "sectionOrder": 8
+  "sectionOrder": 8,
+  "sectionSources": [
+    ["ptos", "doc/cuis.txt", "Native FSEL and FSLX contracts"],
+    ["ptos", "include/libaes.h", "FSLX bindings, flags and filter prototype"],
+    ["paratos", "host/ptos/README.txt", "Classic FSLX dispatch and callback coverage"]
+  ]
 }
 -->
+
+<template data-part="introduction">
+<p>ptOS libaes provides MagiC-compatible FSLX opcodes 190–195. Probe <code>appl_getinfo(AES_WDIALOG, ...)</code> (query 7) for bit 3 in the first feature word. Native code uses GEMlib or the <code>mt_fslx_*</code> bindings. ParaTOS advertises the bit for classic clients when the matching library and adapter support the complete envelope.</p>
+<h2 id="native-fslx" class="prm-section-heading ruled">Using FSLX on pt/OS</h2>
+<p><code>fslx_do</code> runs a modal selector. <code>fslx_open</code> opens a window and <code>fslx_evnt</code> processes caller-supplied events until it returns zero. Close every valid descriptor with <code>fslx_close</code>, including after Cancel. Descriptors belong to the initializing AES context.</p>
+<p>Supply an absolute drive path ending in a backslash and a separate filename buffer. Capacities include the NUL and apply to later output buffers. OK validates the whole result before writing the buffers. Cancel leaves both untouched. With <code>GETMULTI</code>, <code>nfiles</code> counts additional names. Read them with <code>fslx_getnxtfile</code> until it returns zero.</p>
+<p>The selector works in the long-name namespace by default. <code>DOSMODE</code> selects short aliases and <code>NFOLLOWSLKS</code> keeps link metadata. Patterns and path history use optional double-NUL lists. Keep the lists, AES context and filter alive until close. Treat filter arguments as borrowed and read-only. Return 1 to keep the entry or 0 to hide it.</p>
+<p>Classic <code>fsel_input</code> and <code>fsel_exinput</code> share the dialog. They display long names and return 8.3 aliases in the classic buffers. See the <a href="/os-variants/ptos/prg-interpreters/#paratos-aes">ParaTOS GEM bridge</a> for guest callback handling.</p>
+</template>

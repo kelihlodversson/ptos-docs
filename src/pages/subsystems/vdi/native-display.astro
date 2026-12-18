@@ -71,6 +71,9 @@ const definitions = ['Pixel format', 'Width in pixels', 'Height in pixels', 'Row
     natural pointer alignment. Use <code>vdi_gdos()</code> to query the built-in GDOS, which reports <code>_FSM</code> (<code>0x5F46534D</code>).
     See <a href="/os-variants/ptos/fonts/">font installation</a> and
     <a href="/subsystems/vdi/input-functions/native-callbacks/">native VDI callbacks</a> for target requirements.</p>
+  <h3 id="startup-palette" class="prm-section-heading">Startup palette</h3>
+  <p>To set the initial userspace VDI palette, put a 256-colour XaAES <code>PA01</code> file at <code>GEMSYS\PALETTE.PAL</code> on the boot drive. The file begins with four ASCII magic bytes, followed by 256 big-endian RGB triples in VDI pen order. Each component is a 16-bit value from 0 to 1000.</p>
+  <p>libvdi reads the file on the first screen workstation open in each process. New workstations receive a copy of that starting palette. An absent or invalid file selects the built-in palette. <code>vs_color</code> changes only the palette of its workstation.</p>
   <p>For CDIS drawing, use <code>vdi_open_surface()</code> to retain a mapping on a workstation or
     <code>vdi_draw_surface()</code> for a single call. A render context allows one workstation to follow nested
     selections with their own origin and clip. On desktop builds,
@@ -91,6 +94,7 @@ const definitions = ['Pixel format', 'Width in pixels', 'Height in pixels', 'Row
     ['ptos', 'include/cdisbind.h', 'Transport on all three native ABIs'],
     ['ptos', 'doc/cdis.txt', 'Surface, compositor and workstation contracts'],
     ['ptos', 'doc/vdi-cutover.md', 'Current userspace VDI coverage'],
+    ['ptos', 'lib/vdi/raster.c', 'Startup palette file and per-workstation initialization'],
     ['ptos', 'include/libvdi_surface.h', 'Mapped targets and redraw contexts'],
     ['ptos', 'include/libvdi_driver.h', 'Native workstation driver manifest'],
     ['ptos', 'tests/cdis/cdis.c', 'Shared surface and VDI ABI probes'],

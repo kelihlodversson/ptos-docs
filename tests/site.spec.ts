@@ -508,8 +508,9 @@ test('all CUIS call groups list distinct references with architecture-specific d
     callLinks.push(...await page.getByRole('main').locator('.manual-index a').evaluateAll(links => links.map(link => link.getAttribute('href')!)));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   }
-  expect(callLinks).toHaveLength(43);
-  expect(new Set(callLinks).size).toBe(43);
+  expect(callLinks).toHaveLength(45);
+  expect(new Set(callLinks).size).toBe(45);
+  expect(callLinks).toEqual(expect.arrayContaining(['/reference/cuis-window-present/', '/reference/cuis-key-repeat-config/']));
   for (const href of callLinks) {
     const symbol = href.split('/')[2].replaceAll('-', '_');
     const response = await page.request.get(href);
@@ -757,7 +758,7 @@ test('compatibility sections introduce ptOS before other system behavior', async
   const hostApi = main.getByRole('table', { name: 'Classic AES host helpers' });
   await expect(hostApi).toContainText('mt_objc_draw_68k_direct');
   await expect(hostApi).toContainText('mt_rsrc_fix_68k');
-  await main.getByRole('link', { name: 'ParaTOS native AES bridge' }).click();
+  await main.getByRole('link', { name: 'emulated 68k on ARM and x32' }).click();
   await expect(page).toHaveURL('/os-variants/ptos/prg-interpreters/#paratos-aes');
   await expect(main).toContainText('PTOS_AES_LIBRARY');
   await expect(main).toContainText('0x000e0000');

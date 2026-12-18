@@ -850,10 +850,12 @@ with command value <code>3</code>. The <code>arg</code> slot is ignored. The res
     <tr><th scope="row"><code>PTOS_TCGETS</code></th><td><code>0x5401</code></td><td>Read terminal settings into <code>struct ptos_termios</code>.</td></tr>
     <tr><th scope="row"><code>PTOS_TCSETS</code>, <code>PTOS_TCSETSW</code>, <code>PTOS_TCSETSF</code></th><td><code>0x5402</code>–<code>0x5404</code></td><td>Set terminal settings immediately, after output drains, or after draining and flushing input.</td></tr>
     <tr><th scope="row"><code>PTOS_TCSBRK</code>, <code>PTOS_TCFLSH</code></th><td><code>0x5409</code>, <code>0x540B</code></td><td>Drain writes, or flush the queues selected by the scalar argument.</td></tr>
+    <tr><th scope="row"><code>PTOS_TIOCSCTTY</code>, <code>PTOS_TIOCNOTTY</code></th><td><code>0x540E</code>, <code>0x5422</code></td><td>Acquire or release a controlling terminal. See <a href="/subsystems/gemdos/directory-functions/virtual-filesystems/#controlling-terminal">session and foreground group rules</a>.</td></tr>
+    <tr><th scope="row"><code>PTOS_TIOCGPGRP</code>, <code>PTOS_TIOCSPGRP</code>, <code>PTOS_TIOCGSID</code></th><td><code>0x540F</code>, <code>0x5410</code>, <code>0x5429</code></td><td>Read or set the foreground group, or read the controlling session ID, through a 32-bit integer pointer.</td></tr>
     <tr><th scope="row"><code>PTOS_TIOCGWINSZ</code>, <code>PTOS_TIOCSWINSZ</code></th><td><code>0x5413</code>, <code>0x5414</code></td><td>Read or set the pair’s shared <code>struct ptos_winsize</code>.</td></tr>
     <tr><th scope="row"><code>PTOS_TIOCGPTN</code></th><td><code>0x5430</code></td><td>Read the slave number into a 32-bit integer.</td></tr>
     <tr><th scope="row"><code>PTOS_TIOCSPTLCK</code>, <code>PTOS_TIOCGPTLCK</code></th><td><code>0x5431</code>, <code>0x5439</code></td><td>Set or query the slave lock through a 32-bit integer.</td></tr>
-    <tr><th scope="row"><code>PTOS_TIOCGPTINFO</code></th><td><code>0x5470</code></td><td>Read the PTY number and endpoint flags into <code>struct ptos_pty_info</code>.</td></tr>
+    <tr><th scope="row"><code>PTOS_TIOCGPTINFO</code></th><td><code>0x5470</code></td><td>Read the PTY number and endpoint flags into <code>struct ptos_pty_info</code>. On a master, <code>PTOS_PTY_SLAVE_OPENED</code> (2) records whether the slave was ever opened.</td></tr>
   </tbody>
 </table>
 </div>

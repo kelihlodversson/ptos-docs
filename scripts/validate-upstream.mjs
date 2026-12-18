@@ -174,8 +174,6 @@ const aesApplication = fromKernel('lib/aes/application.c');
 assert.match(aesApplication, /\*accessory = __ptos_entry_type\(\) == PTOS_ENTRY_ACCESSORY;/);
 assert.match(aesApplication, /\*accessory = prg->accessory != 0;/);
 assert.match(aesApplication, /metadata.tag = \*accessory \? APP_ACCESSORY : APP_APPLICATION/);
-assert.match(fromKernel('lib/aes/aespb.c'), /LONG aes_prg\(AESPB \*pb, const AES_PRG_LAUNCH \*prg\)/);
-assert.match(fromKernel('lib/aes/aespb.c'), /opcode == RSRC_GADDR && control\[4\] == 0/);
 assert.match(fromKernel('lib/aes/resources.c'), /extended \? fix_extended_resource\(/);
 const launchRecords = fromKernel('lib/ldso/launch.h');
 assert.equal(define(launchRecords, 'DL_AT_PTOS_LAUNCH_VECTORS'), 0x5004);
@@ -223,8 +221,8 @@ for (const handler of ['cuis_service', 'cuis_window_service', 'cuis_peer_service
 }
 assert.deepEqual(cuisCalls.map(call => call.name).sort(), [...dispatchedCuisCalls].sort());
 assert.equal(new Set(cuisCalls.map(call => call.opcode)).size, cuisCalls.length);
-const cuisDispatch = new Map(Array.from(cuisDispatchBody.matchAll(/(\w+)\((fn,\s*)?([a-f](?:,\s*[a-f])*)\)/g),
-  ([, handler, shared, args]) => [handler, { shared, slots: args.split(/,\s*/) }]));
+const cuisDispatch = new Map(Array.from(cuisDispatchBody.matchAll(/(\w+)\((fn,\s*)?([a-f](?:,\s*[a-f])*)?\)/g),
+  ([, handler, shared, args]) => [handler, { shared, slots: args ? args.split(/,\s*/) : [] }]));
 const implementationSources = new Map([...new Set(cuisCalls.map(cuisImplementation))].map(path => [path, fromKernel(path)]));
 for (const call of cuisCalls) {
   assert.equal(define(cuis, call.name), call.opcode, call.name);
@@ -239,6 +237,17 @@ console.log(`Verified all ${cuisCalls.length} documented CUIS selectors and argu
 const { cuisPollCommands, cuisPollLayouts, cuisReadyEvents } = await import('../src/data/cuis-poll.ts');
 const cuisPollHeader = fromKernel('include/cuis_poll.h');
 const signalHeader = fromKernel('include/mintsignal.h');
+const jobHeader = fromKernel('include/job_control.h');
+assert.equal(define(jobHeader, 'GEMDOS_PJOBCONTROL'), get('Pjobcontrol').opcode);
+assert.deepEqual(get('Pjobcontrol').args.map(([, bytes]) => bytes), [2, 2, 2]);
+for (const [operation, selector] of Object.entries({ GETSID: 0, SETSID: 1, GETPGID: 2, SETPGID: 3 })) {
+  assert.equal(define(jobHeader, 'PTOS_JOB_' + operation), selector);
+}
+const keyboardHeader = fromKernel('include/kbd.h');
+const aesKeyHeader = fromKernel('include/aes_key_event.h').replace('#include "kbd.h"', '');
+assert.equal(define(fromKernel('include/libaes.h'), 'MU_KEYBD_EXT'), 0x20000);
+assert.equal(define(cuis, 'CUIS_WINDOW_NO_ACTIVATE'), 1);
+assert.equal(define(cuis, 'CUIS_WINDOW_ACTIVATE_IF_FOCUSED'), 2);
 for (const { name, value } of cuisPollCommands) assert.equal(define(cuisPollHeader, name), value, name);
 for (const [name, value] of cuisReadyEvents) assert.equal(define(cuis, name), value, name);
 for (const [name, selector] of Object.entries(retiredCuisSelectors)) {
@@ -262,7 +271,9 @@ layoutChecks.push(structCheck('PTOS_BOUND_POLLFD', 16, 8, [
 layoutChecks.push(structCheck('MINT_SIGACTION', 10, 1, [
   { name: 'handler', offset: 0, bytes: 4 }, { name: 'mask', offset: 4, bytes: 4 }, { name: 'flags', offset: 8, bytes: 2 },
 ]));
-const headers = [fromKernel('include/portab.h'), cuis, cuisPollHeader, pollHeader, signalHeader]
+layoutChecks.push(structCheck('KBD_STATE', 32, 1, [{ name: 'bytes', offset: 0, bytes: 32 }]));
+layoutChecks.push(structCheck('AES_KEY_EVENT', 40, 2, [{ name: 'chord', offset: 8, bytes: 32 }]));
+const headers = [fromKernel('include/portab.h'), cuis, cuisPollHeader, pollHeader, signalHeader, keyboardHeader, aesKeyHeader]
   .map(header => header.replace(/^#include "(?:cuis|portab)\.h"\n/gm, ''));
 execFileSync('cc', ['-std=c11', '-x', 'c', '-fsyntax-only', '-'], { input: [...headers, ...layoutChecks].join('\n') });
 assert.equal(define(pollHeader, 'PTOS_POLL_BINDINGS'), 0x80000000);
@@ -362,15 +373,18 @@ assert.match(fromKernel('bdos/binfmt.c'), /BINFMT/);
 assert.match(fromKernel('configs/m68k/PTOS.INI'), /interpreter\s*=\s*\/BIN\/para.tos/i);
 assert.match(show(guest, paratos, 'host/ptos/native_search.c'), /cmpt_fsfirst_private/);
 assert.match(show(guest, paratos, 'host/orthotos/pexec.c'), /Psetunimpl\(/);
-assert.match(show(guest, paratos, 'host/orthotos/graphics.c'), /function\(handle, "aes_prg"\)/);
+assert.match(show(guest, paratos, 'host/orthotos/graphics.c'), /case 200:\s+return ortho_aes_dispatch\(/);
 const guestIntegration = execFileSync('git', ['-C', kernel, 'ls-tree', ptos.revision, 'external/paratos'], { encoding: 'utf8' });
 assert.ok(guestIntegration.includes(paraTosIntegration.revision));
 const guestBuild = show(guest, paratos, 'host/ptos/CMakeLists.txt');
 assert.match(guestBuild, /set\(PTOS_AES_LIBRARY "" CACHE FILEPATH/);
 assert.match(guestBuild, /target_link_libraries\(paratos PRIVATE "\$\{PTOS_AES_LIBRARY\}"\)/);
-const guestAes = show(guest, paratos, 'host/ptos/aes_classic.c');
-assert.match(guestAes, /mt_appl_init_68k\(&client->global, &launch\)/);
-assert.match(guestAes, /mt_userdef_68k\(run_userdef, client, &client->global\)/);
+const guestAes = show(guest, paratos, 'host/aes_classic.c');
+assert.match(guestAes, /AES\(mt_appl_init_68k\)\(&client->global, launch\)/);
+assert.match(guestAes, /AES\(mt_userdef_68k\)\(run_userdef, client, &client->global\)/);
+assert.match(guestAes, /opcode == RSRC_GADDR && !declared_results/);
+assert.match(guestAes, /AES\(mt_fslx_enable_68k\)\(&client->global\)/);
+assert.match(guestAes, /AES\(mt_fnts_enable_68k\)\(&client->global\)/);
 assert.match(guestAes, /length = extended;/);
 assert.match(guestAes, /legacy_length = length <= UINT16_MAX \? length : ordinary/);
 assert.match(show(guest, paratos, 'host/ptos/dispatch.c'), /ptos_aes_classic_dispatch\(m68k_get_reg\(NULL, M68K_REG_D1\)/);

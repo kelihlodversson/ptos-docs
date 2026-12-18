@@ -40,7 +40,7 @@ export const cuisPollLayouts = [
   layout('CUIS_POLL_RESULT', 40, 8, [
     ['generation', 0, 8, 'Registration whose result was committed.'],
     ['events', 8, 4, 'Mask of ready CUIS sources returned together.'],
-    ['key', 12, 4, 'Native BIOS key value for CUIS_READY_KEY. Otherwise zero.'],
+    ['reserved_key', 12, 4, 'Zero. Keyboard input uses the separate keyboard descriptor.'],
     ['x', 16, 4, 'Signed pointer x coordinate.'],
     ['y', 20, 4, 'Signed pointer y coordinate.'],
     ['buttons', 24, 4, 'Pointer button mask.'],
@@ -72,7 +72,6 @@ export const cuisReadyEvents = [
   ['CUIS_READY_MESSAGE', 1, 'Message available in the AES mailbox.'],
   ['CUIS_READY_TIMER', 2, 'Timer deadline.'],
   ['CUIS_READY_NOTICE', 4, 'Endpoint notice.'],
-  ['CUIS_READY_KEY', 8, 'Keyboard input.'],
   ['CUIS_READY_BUTTON', 16, 'Button or click predicate.'],
   ['CUIS_READY_RECT1', 32, 'First pointer rectangle predicate.'],
   ['CUIS_READY_RECT2', 64, 'Second pointer rectangle predicate.'],

@@ -70,10 +70,11 @@ for (const [name, args] of Object.entries(mintArgs)) {
   assert.ok(symbol in mintNumbers && mint.includes('case ' + symbol + ':'), symbol);
   gemdos[mintNumbers[symbol]] = { args, source: 'bdos/mintproc.c' };
 }
-const signalNumbers = defineNumbers(source('include/mintsignal.h'));
+const signalNumbers = defineNumbers([source('include/mintsignal.h'), source('include/job_control.h')].join('\n'));
 for (const [name, args] of Object.entries({
   PKILL: 'WW', PSIGNAL: 'WP', PSIGACTION: 'WPP', PSIGBLOCK: 'L', PSIGSETMASK: 'L',
   PSIGPAUSE: 'L', PSIGRETURN: '', PSIGPENDING: '', PAUSE: '',
+  TALARM: 'L', TMALARM: 'L', TSETITIMER: 'WPPPP', PGETPGRP: '', PSETPGRP: 'WW', PJOBCONTROL: 'WWW',
 })) {
   const symbol = 'GEMDOS_' + name;
   assert.ok(symbol in signalNumbers && mint.includes('case ' + symbol + ':'), symbol);

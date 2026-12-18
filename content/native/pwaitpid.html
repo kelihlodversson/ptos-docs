@@ -8,12 +8,12 @@
     [
       "pid",
       2,
-      "Positive direct-child PID or −1 for any direct child. Group selectors return EINVFN."
+      "Positive direct-child PID or −1 for any direct child. On signal-enabled builds, zero selects the caller’s process group and a value below −1 selects the group numbered by its absolute value."
     ],
     [
       "flags",
       2,
-      "Bit 0 is WNOHANG. Bit 1 is accepted for compatibility with stopped-child reporting. Other bits return EINVAL."
+      "Bit 0 is PTOS_WAIT_NOHANG, bit 1 includes stopped children, and bit 2 includes continued children. Unknown bits return EINVAL."
     ],
     [
       "usage",
@@ -22,11 +22,11 @@
     ]
   ],
   "description": [
-    "WNOHANG returns zero for an eligible child that is still running. An exact wait claimed by another THREAD returns EACCDN. ptOS has no stopped-child states.",
+    "WNOHANG returns zero when a matching child exists and no requested status is ready. An exact wait claimed by another THREAD returns EACCDN.",
     "The caller can reap direct children once. A public wait cannot consume the child claimed by synchronous managed Pexecve(0) or native 68k Pexec(0). An optional CUIS notification keeps its independent completion.",
     "With CONF_WITH_SIGNALS, a deliverable signal can interrupt a blocking public wait. A ready child completion takes precedence. The interrupted wait returns EINTR without consuming completion. Terminal child exits post SIGCHLD when signals are enabled."
   ],
-  "result": "A successful reap consumes one completion. Bits 31–16 are PID, bits 15–8 are the terminating signal, and bits 7–0 are the normal exit code. Failed usage copyout leaves the completion available. No matching unreaped child returns EFILNF.",
+  "result": "Bits 31–16 give the PID. The low WORD gives the terminating signal in bits 15–8 and the normal exit code in bits 7–0. Stopped status uses the stop signal in bits 15–8 and 0x7F in bits 7–0. Continued status is 0xFFFF. A successful wait consumes the reported status. Only terminal completion reaps the child. Failed usage copyout leaves the status available. No matching unreaped child returns EFILNF.",
   "config": "Requires managed native scheduling. The scheduler is built into supported ptOS kernels.",
   "paraTos": "The POSIX backend collects eligible staged and native children. Synchronous Pexec reserves its own child. Staged waits report zero resource usage. The ptOS-hosted guest dispatcher handles this call through its guest task wait path.",
   "sources": [

@@ -28,6 +28,7 @@ const argumentStructs: Record<string, string> = {
 const biosAliases: Record<string, string> = {
   rwabs: 'lrwabs', initmouse: 'initmous', mon_type: 'vmontype', validmode: 'vfixmode',
   vsetscreen: 'setscreen', setmode: 'setsndmode',
+  bconstat: 'bios_1', bconin: 'bios_2', bconout: 'bios_3', bcostat: 'bios_8', ikbdws: 'ikbdws_user',
 };
 const aesAliases: Record<string, string> = {
   'graf_mbox/graf_movebox': 'graf_mbox',
@@ -154,6 +155,7 @@ export function historicalBinding(page: ManualPage, cpu: CPU): Result {
         'Liefert ERANGE, wenn der Pfad des aktuellen Verzeichnisses nicht in den Puffer passt.'),
       mvalidate: t('Checks the current address space only. If the flags pointer is non-null, writes a 32-bit zero to it.',
         'Prüft nur den aktuellen Adressraum. Ist der Flags-Zeiger nicht null, wird dort ein 32-Bit-Nullwert abgelegt.'),
+      tsetitimer: 'ptOS supports ITIMER_REAL. The four optional pointers address signed 32-bit millisecond values.',
     };
     const limitations: Record<string, string> = {
       dcntl: 'Native ptOS implements FS_INFO (0xF100) for providers that supply identification.',
