@@ -8,13 +8,12 @@
     ["ptos", "aes/Kconfig", "Native libaes configurations"],
     ["ptos", "doc/libaes-compatibility.md", "Library exports, classic bindings and operation coverage"],
     ["ptos", "include/aes_prg.h", "Classic AES image launch record"],
-    ["ptos", "lib/aes/aespb.c", "Classic AES parameter validation and dispatch"],
     ["paraTosIntegration", "host/orthotos/entry.S", "ParaTOS program and accessory entry"],
     ["paraTosIntegration", "host/orthotos/graphics.c", "ParaTOS AES and VDI dispatch"],
     ["ptos", "include/libaes_classic.h", "Classic guest host interface"],
     ["ptos", "tests/cuis/classic_offset.cpp", "Classic object operations regression"],
     ["ptos", "tests/cuis/classic_rcfix.cpp", "Classic resource fixup regression"],
-    ["paratos", "host/ptos/aes_classic.c", "ParaTOS AESPB and guest context translation"],
+    ["paratos", "host/aes_classic.c", "Shared ParaTOS AESPB dispatcher and per-image context"],
     ["paratos", "host/ptos/README.txt", "ParaTOS build and runtime configuration"]
   ]
 }
@@ -26,12 +25,10 @@
 <h2 id="ptos-bindings" class="prm-section-heading ruled">Native and classic AES bindings</h2>
 <p>For a native ELF application on x32, ARM or classic m68k, build against GEMlib’s ptOS headers. Link its <code>libgem.a</code> before <code>-laes</code>, or <code>-laesf</code> for m68k fastcall. GEMlib wraps the <code>mt_*</code> entry points and supplies the <code>AESGLOBAL</code> argument. To manage that state explicitly, initialize a caller-owned <code>AESGLOBAL</code> with <code>mt_appl_init()</code> and pass it to the other <code>mt_*</code> calls. Build clients with the headers and libraries for their ABI. ARM and x32 native AES globals use native pointer fields and alignment. The classic m68k global is 15 WORDs.</p>
 <p>The library needs a matching ptOS build with <code>CONF_WITH_LIBAES</code>. ARM and classic m68k also require <code>CONF_WITH_CDIS_SURFACES</code>. See <a href="/os-variants/ptos/desktop-and-console/">external desktop and console</a> for installing the matching standard or m68k fastcall runtime. CUIS is the kernel service interface for libaes. Use GEMlib for the application API.</p>
-<p>A classic m68k binary uses the GEM parameter block. <code>TRAP #2</code> uses <code>D0 = 200</code> and <code>D1 = AESPB *</code>. <a href="/os-variants/ptos/prg-interpreters/#orthotos-aes">ParaTOS</a> dispatches legacy AES opcodes to userspace <code>aes_prg()</code>. The <a href="/os-variants/ptos/prg-interpreters/#paratos-aes">ParaTOS native AES bridge</a> translates the classic call to host libaes on ARM and x32. These bindings cover the supported classic opcodes and modes. The native shell vector extensions are C library entries.</p>
+<p>A classic m68k binary uses the GEM parameter block. <code>TRAP #2</code> uses <code>D0 = 200</code> and <code>D1 = AESPB *</code>. ParaTOS uses one classic dispatcher for <a href="/os-variants/ptos/prg-interpreters/#orthotos-aes">native m68k</a> and <a href="/os-variants/ptos/prg-interpreters/#paratos-aes">emulated 68k on ARM and x32</a>. It calls typed libaes bindings, including the classic WORD messaging and event adapters. The native shell vector extensions are C library entries.</p>
 
 <h3 id="classic-host-interface" class="prm-section-heading">Classic guest host interface</h3>
-<p>On ARM and x32, <code>&lt;libaes_classic.h&gt;</code> exposes the integration API for emulators with
-  identity-mapped, writable guest RAM. Build the emulator and libaes from matching revisions.
-  GEM applications call the usual AES entry points.</p>
+<p><code>&lt;libaes_classic.h&gt;</code> exposes the integration API for classic big-endian GEM data. Emulated hosts pass their mapped guest RAM ranges. On native m68k, the adapter uses the caller’s user address range and native memory protection. Build ParaTOS and libaes from matching revisions. GEM applications call the usual AES entry points.</p>
 <p>The emulator initializes a host <code>AESGLOBAL</code> to zero for each guest image. It supplies the
   saved command, tail, environment and application or accessory role through <code>AES_PRG_LAUNCH</code>.
   The guest’s 30-byte AES global stores classic scalar fields and guest resource addresses.
@@ -60,6 +57,8 @@
       <tr><th scope="row"><code>mt_menu_item_68k_direct</code><br><code>mt_menu_popup_68k_direct</code></th><td>Update live classic menu items and track standalone popups.</td></tr>
       <tr><th scope="row"><code>mt_rsrc_fix_68k</code></th><td>Stage resource relocation and coordinate fixup, including packed colour icons. Supply disjoint source, staging and byte-per-byte roles buffers.</td></tr>
       <tr><th scope="row"><code>mt_rsrc_addr_68k</code></th><td>Resolve a relocated guest pointer or limit the query to an assignable pointer slot.</td></tr>
+      <tr><th scope="row"><code>mt_fslx_68k_direct</code><br><code>mt_fslx_enable_68k</code></th><td>Dispatch FSLX with a guest filter callback and advertise it for the client.</td></tr>
+      <tr><th scope="row"><code>mt_fnts_68k_direct</code><br><code>mt_fnts_enable_68k</code></th><td>Dispatch FNTS with a guest display callback and advertise it for the client.</td></tr>
     </tbody>
   </table>
 </div>

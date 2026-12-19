@@ -13,6 +13,7 @@
     ["paratos", "host/posix/file.c", "POSIX FIFO open and guest signal handling"],
     ["paratos", "host/ptos/host.h", "Guest RAM and callback stack bounds"],
     ["paratos", "host/ptos/CMakeLists.txt", "Shared graphics configuration"],
+    ["paratos", "host/aes_classic.c", "Shared classic AES dispatch and resource ownership"],
     ["paratos", "docs/mushashi.md", "Musashi configuration and regression tests"],
     ["paraTosIntegration", "host/ptos/README.txt", "Bundled ParaTOS graphics configuration"],
     ["paraTosIntegration", "host/orthotos/entry.S", "ParaTOS program and accessory entry"],
@@ -59,12 +60,11 @@
 <h3 id="orthotos-aes">Native m68k AES and VDI</h3>
 <p>On a ptOS desktop build, install the matching <code>LIBAES.SO</code> and <code>LIBVDI.SO</code>, or
   <code>LIBAESF.SO</code> and <code>LIBVDIF.SO</code> for fastcall ParaTOS. The interpreter’s process-local
-  <code>TRAP #2</code> fallback dispatches selector 200 to <code>aes_prg()</code> with the classic AESPB
-  from <code>D1</code>. Selector 115 dispatches a VDIPB to libvdi. The GEM results go into the AES output
+  <code>TRAP #2</code> fallback passes selector 200 and the classic AESPB from <code>D1</code> to the shared ParaTOS dispatcher, which calls typed libaes entry points. Selector 115 dispatches a VDIPB to libvdi. The GEM results go into the AES output
   arrays, with the dispatch status in <code>D0</code>.</p>
 <p>For AES initialization, ParaTOS passes the PRG’s saved command, 128-byte command tail, environment and role.
   A staged image supplies its own launch record even when it shares its parent’s address space.
-  The classic AES global and USERDEF callback stack keep their m68k layout.
+  The classic AES global and callbacks keep their m68k layout. The adapter preserves a separate AES context per process and ties retained resource records to the allocation that owns them. Changes to protection within a mapping preserve its allocation identity.
   See <a href="/subsystems/aes/aes-fundamentals/#ptos-bindings">native and classic AES bindings</a>.</p>
 
 <p>With native libvdi installed, ParaTOS forwards a guest VDI <code>TRAP #2</code> to the library.
@@ -127,8 +127,8 @@
 <p>Guest <a href="/subsystems/gemdos/memory-management/mxalloc/">Mxalloc()</a> accepts the MiNT global selector,
   ignores bit 3 and falls back to ordinary guest RAM for a preferred TT-RAM request. Allocations stay
   in the guest arena and are accessible to tasks that share it.</p>
-<p>The <code>ptos_kernel_aes_classic</code> fixture covers classic lifecycle, event waits, resources,
-  object editing, nested AES and VDI calls from USERDEF, menus and desktop references.</p>
+<p>The same dispatcher implements <a href="/subsystems/aes/extended-file-selectors/#native-fslx">FSLX</a> (190–195) and <a href="/subsystems/aes/font-selection-fnts/#native-fnts">FNTS</a> (180–187) with matching libaes. On ARM and x32, filter and preview callbacks run on dedicated guest callback stacks. On native m68k, the adapter calls them with the classic stack ABI, including when built with fastcall. FSLX passes three classic addresses. FNTS uses a 24-byte encoded preview argument frame.</p>
+<p>The <code>ptos_kernel_aes_classic</code> fixture exercises classic lifecycle, resources, nested AES and VDI, selector callback re-entry, long filenames and multiple selections. Native m68k boot fixtures exercise the shared dispatcher with its native address adapter.</p>
 
 <h3 id="paratos-build-options">ParaTOS build options</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="ParaTOS build options">

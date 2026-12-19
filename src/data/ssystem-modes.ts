@@ -58,7 +58,7 @@ export const ssystemModeGroups: { title: string; modes: Mode[] }[] = [
   ] },
   { title: 'pt/OS extensions', modes: [
     { name: 'S_CONSOLE_DIM', number: -2, args: ['console_dim *', 'bytes'],
-      result: 'Copies columns, rows and font cell dimensions in pixels as four unsigned 16-bit fields. Returns the byte count or the kernel structure size when bytes is −1.' },
+      result: 'Copies columns, rows and font cell dimensions in pixels as four unsigned 16-bit fields. With a redirected BIOS PTY, dimensions come from its window size. Returns the byte count or the kernel structure size when bytes is −1.' },
     ...nativeCalls.filter(call => call.opcode === 0x154 && call.mode !== undefined).map(call => ({
       name: call.name, number: call.mode!, args: [call.args[1][0], call.args[2][0]],
       result: call.title + '. ' + call.result,

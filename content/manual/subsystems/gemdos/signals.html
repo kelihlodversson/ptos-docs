@@ -29,7 +29,9 @@
       "ptos",
       "tests/pclone/signals.h",
       "Native signal regression"
-    ]
+    ],
+    ["ptos", "include/job_control.h", "Process groups, terminal requests and wait status"],
+    ["libcmini", "README.md#signals-and-interval-timers", "ptLibc signal and interval timer bindings"]
   ]
 }
 -->
@@ -47,8 +49,7 @@
   The supported return paths are x32, ARMv7 A32 and admitted 68040 MMU trap frames with supported FPU state.
   ROM-window, m68k fastcall and legacy non-MMU builds do not offer signal-frame delivery.
   Caught signals run at an eligible outer user syscall return. A CPU-bound program can keep a signal pending until that point.
-  IRQ-return delivery, fault conversion to handlers, alarms, job control, alternate signal stacks and automatic syscall restart
-  are outside this implementation.</p>
+  The implemented delivery path is the syscall return. Use the timer and job-control interfaces below on signal-enabled builds.</p>
 <p><a href="/subsystems/gemdos/process-functions/pkill/"><code>Pkill</code></a> · <a href="/subsystems/gemdos/process-functions/psigaction/"><code>Psigaction</code></a> · <a href="/subsystems/gemdos/process-functions/psignal/"><code>Psignal</code></a> · <a href="/subsystems/gemdos/process-functions/psigblock/"><code>Psigblock</code></a> · <a href="/subsystems/gemdos/process-functions/psigsetmask/"><code>Psigsetmask</code></a> · <a href="/subsystems/gemdos/process-functions/psigpending/"><code>Psigpending</code></a> · <a href="/subsystems/gemdos/process-functions/pause/"><code>Pause</code></a> · <a href="/subsystems/gemdos/process-functions/psigpause/"><code>Psigpause</code></a> · <a href="/subsystems/gemdos/process-functions/psigreturn/"><code>Psigreturn</code></a></p>
 <p>Dispositions are shared across the PROCESS. Masks and THREAD-directed pending bits belong to individual THREADs.
   Standard signals coalesce per recipient. A blocked signal stays pending until deliverable or discarded. The signal number is the bit
@@ -80,13 +81,30 @@
     <tr><td>0</td><td>4</td><th scope="row"><code>handler</code></th><td>User handler address or disposition constant.</td></tr>
     <tr><td>4</td><td>4</td><th scope="row"><code>mask</code></th><td>Additional signals blocked during the handler.</td></tr>
     <tr><td>8</td><td>2</td><th scope="row"><code>flags</code></th><td><code>SA_NODEFER</code> (0x0010) leaves the delivered signal unblocked unless in the mask.
-      <code>SA_RESETHAND</code> (0x8000) resets the handler to default when selected. The kernel accepts <code>SA_NOCLDSTOP</code> (0x0001) for compatibility.</td></tr>
+      <code>SA_RESETHAND</code> (0x8000) resets the handler to default when selected. <code>SA_NOCLDSTOP</code> (0x0001) suppresses stop and continue notifications to the parent.</td></tr>
   </tbody>
 </table>
 </div>
 <p>x32 passes the signal number in <code>RDI</code>. ARM A32 passes it in <code>R0</code> with the return bridge in <code>LR</code>.
   On 68k, the user stack holds a 32-bit return address, signal number, vector offset and context pointer, in that order.
   The context is observational. The kernel restores its own saved state when the handler returns.</p>
+<h3 id="interval-timers" class="prm-section-heading">Alarms and interval timers</h3>
+<p><a href="/subsystems/gemdos/date-and-time/talarm/"><code>Talarm</code></a> and
+  <a href="/subsystems/gemdos/date-and-time/tmalarm/"><code>Tmalarm</code></a> share a per-process timer and use seconds or milliseconds respectively.
+  A negative duration queries the timer, zero cancels it, and a positive value replaces it. The return value is the previous time remaining in the call’s units, rounded up.
+  <a href="/subsystems/gemdos/date-and-time/tsetitimer/"><code>Tsetitimer</code></a> configures a separate real-time timer with an optional repeat interval.
+  Both timers deliver <code>SIGALRM</code>. ptLibc provides <code>getitimer</code> and <code>setitimer</code> for <code>ITIMER_REAL</code>.</p>
+<p><code>Tsetitimer</code> takes pointers to the new interval, new delay, old interval and old remaining delay, in that order. Each refers to a signed 32-bit millisecond value. A null pointer skips that field. Zero delay disarms the timer and zero interval selects one-shot operation. Both timers survive executable replacement. A newly created process starts with its timers disarmed.</p>
+<h3 id="job-control" class="prm-section-heading">Sessions and job control</h3>
+<p>A new process inherits its parent’s session and group. Executable replacement preserves both. Use <code>&lt;ptos_job.h&gt;</code> for
+  <code>setsid</code>, <code>getsid</code>, <code>getpgid</code>, <code>setpgid</code> and terminal group helpers.
+  The native <a href="/reference/pjobcontrol/"><code>Pjobcontrol</code></a> trap (<code>0x1C5</code>) takes three WORDs for operation, PID and group.
+  The classic <code>Pgetpgrp</code> and <code>Psetpgrp</code> bindings are also available.</p>
+<p><code>Pkill</code> targets a positive PID, the calling process group for zero, or the group identified by the magnitude of a negative PID.
+  <code>SIGSTOP</code> stops all threads in a process. <code>SIGCONT</code> resumes it even when the signal is masked or ignored.
+  Wait for separate stop and continue status with <code>PTOS_WAIT_UNTRACED</code> (2) and <code>PTOS_WAIT_CONTINUED</code> (4) in
+  <a href="/reference/pwaitpid/"><code>Pwaitpid</code></a>. Alarms keep counting while a process is stopped.</p>
+<p>See <a href="/subsystems/gemdos/directory-functions/virtual-filesystems/#controlling-terminal">controlling pseudoterminals</a> for foreground group routing.</p>
 <h2 class="prm-section-heading ruled">MiNT and MagiC reference</h2>
 <!-- BEGIN_TOS.HYP 20a9cfb4b78cd2c01579664289ddf5cd21721c08 gemdos/signale.u -->
 <div class="historical-entry" data-astro-cid-a6qcl6ta> <div data-astro-cid-a6qcl6ta><p>The "signal" concept, originating from the U*NIX

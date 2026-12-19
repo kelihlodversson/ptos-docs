@@ -33,7 +33,8 @@ import { manualBreadcrumbs } from '../../../../data/manual-structure';
   </ol>
   <p><code>Fread</code> can also copy and consume the current result for the owning THREAD when its buffer
     is at least 40 bytes. libaes uses <code>CUIS_FD_COMMIT</code> to match the exact generation after polling.
-    Messages and window control data use separate authenticated reads.</p>
+    Messages and window control data use separate authenticated reads. Poll
+    <a href="/subsystems/aes/event-library/#focused-keyboard"><code>V:/dev/kbd</code></a> alongside the endpoint for keyboard input.</p>
   <p>A closed or replaced descriptor binding yields <code>POLLNVAL</code>. A still-open descriptor for
     a retired endpoint yields <code>POLLHUP</code>. The endpoint rejects duplication and use as an
     <code>Fforce</code> source. Child PROCESS snapshots omit its descriptor.</p>
@@ -63,8 +64,9 @@ import { manualBreadcrumbs } from '../../../../data/manual-structure';
     </table>
   </TableScroll>
   <p><code>window_events</code> selects an exact window and uses a separate mask.
-    <code>CUIS_EVENT_KEY</code> (1), <code>CUIS_EVENT_POINTER</code> (2), <code>CUIS_EVENT_REDRAW</code> (4)
+    <code>CUIS_EVENT_POINTER</code> (2), <code>CUIS_EVENT_REDRAW</code> (4)
     and <code>CUIS_EVENT_CONTROL</code> (16) report through <code>CUIS_READY_CONTROL</code>.
+    Leave the former keyboard readiness bit (8) clear.
     Use zero for the reserved legacy observer count and array. Child readiness refers to endpoint process receipts.
     Observation leaves the completion available to <a href="/reference/pwaitpid/"><code>Pwaitpid</code></a>.</p>
 

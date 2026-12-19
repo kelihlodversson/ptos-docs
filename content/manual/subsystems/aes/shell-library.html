@@ -3,13 +3,23 @@
   "title": "Shell library",
   "index": true,
   "id": "Shell_20library",
-  "sectionOrder": 20
+  "sectionOrder": 20,
+  "sectionSources": [
+    ["ptos", "doc/cuis.txt", "Shell launch and TOSRUN protocol"],
+    ["ptos", "include/aes_tosrun_abi.h", "Terminal request and response format"],
+    ["ptos", "lib/aes/shell.c", "Terminal discovery and console launch"]
+  ]
 }
 -->
 
 <template data-part="introduction">
-<p>On ptOS x32, use <a href="/reference/shel-writeve/">shel_writeve</a> to
+<p>On native ptOS libaes builds, use <a href="/reference/shel-writeve/">shel_writeve</a> to
   launch from GEM with explicit vectors and <a href="/reference/shel-readve/">shel_readve</a> to inspect the
   application’s startup snapshot. Both <a href="/subsystems/aes/shell-library/shel-write/#ptos-launch">shel_write</a> and
   <code>shel_writeve</code> can select ELF accessory startup.</p>
+<h2 id="tosrun" class="prm-section-heading ruled">Routing console programs through TOSRUN</h2>
+<p>Set <code>TOSRUN</code> in the launcher’s environment to the terminal executable, such as <code>C:\PTTERM\PTTERM.PRG</code>. For an AES console launch, libaes uses a live terminal with that basename or starts the configured path. An unset or empty variable selects the full-screen console.</p>
+<p>libaes sends <code>VA_STARTVE</code> with the absolute path and a vector of NUL-terminated arguments. A legacy <code>shel_write</code> request also carries the original command tail. An over-limit message falls back to <code>VA_START</code> with the path. The terminal answers with <code>AV_STARTED</code> and the slave pathname under <code>V:/dev/pts/</code>.</p>
+<p>Each request uses a private reply endpoint. A reused AES ID has a new endpoint incarnation. Match both the sender and incarnation, and prefix replies with the request’s incarnation. The terminal can use <code>mt_appl_peer_endpoint</code> to check whether the requester is still the same endpoint.</p>
+<p>The child keeps the launch environment and working directory. libaes attaches the slave to its standard streams and gives it a controlling terminal and redirected BIOS console. The return PID and any <code>CH_EXIT</code> belong to the console program. Failure to acquire a PTY or launch the program returns zero. See <a href="/subsystems/gemdos/directory-functions/virtual-filesystems/#controlling-terminal">controlling terminals</a>.</p>
 </template>

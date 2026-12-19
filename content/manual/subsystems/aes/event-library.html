@@ -3,12 +3,30 @@
   "title": "Event library",
   "index": true,
   "id": "Event_20library",
-  "sectionOrder": 5
+  "sectionOrder": 5,
+  "sectionSources": [
+    ["ptos", "doc/keyboard.md", "Keyboard record, focus and overflow contract"],
+    ["ptos", "include/kbd.h", "Device controls and physical key identities"],
+    ["ptos", "include/aes_key_event.h", "Extended AES keyboard result"]
+  ]
 }
 -->
 
 <template data-part="introduction">
-<p>ptOS libaes implements classic GEM waits using the <a href="/subsystems/cuis/input/pollable-endpoints/">pollable CUIS endpoint</a>.
+<p>ptOS libaes implements classic GEM waits using the <a href="/subsystems/cuis/input/pollable-endpoints/">pollable CUIS endpoint</a> and a separate keyboard descriptor.
   <code>evnt_multi_16</code> can return simultaneous classic GEM events and retains one timer deadline during internal servicing. The <a href="/subsystems/aes/native-messaging/#combined-waits">native evnt_multi</a> uses structured options and can also wait on ordinary file descriptors.
-  Extended wheel and rectangle masks are outside the current libaes implementation.</p>
+  Other extended event masks depend on the target’s AES capabilities.</p>
+<h2 id="focused-keyboard" class="prm-section-heading ruled">Focused keyboard input</h2>
+<p>With the native <code>&lt;libaes.h&gt;</code> binding, request <code>MU_KEYBD_EXT</code> (<code>0x20000</code>) and read <code>EVNT_MULTI_OUTPUT.keyboard</code>.
+  An <code>AES_KEY_EVENT</code> gives physical identity, modifiers and the GEM key where applicable. Each result has one primary flag, <code>AES_KEY_DOWN</code>, <code>AES_KEY_UP</code> or <code>AES_KEY_CANCEL</code>.
+  <code>AES_KEY_REPEAT</code> qualifies a generated press. <code>AES_KEY_GLOBAL</code> selects a separate registered-chord stream with a chord bitmap.</p>
+<p>Each wait returns at most one keyboard result alongside other ready event types. <code>MU_KEYBD_EXT</code> takes precedence when both keyboard masks are requested. Classic <code>evnt_keybd</code> and <code>MU_KEYBD</code> filter the stream to cooked GEM keys and repeats.</p>
+<p>In the cooked GEM stream, PC F11 and F12 map to Atari Help and Undo, and Page Up and Page Down map to keypad parentheses. The physical stream distinguishes the PC keys and keeps the numeric keypad separate from navigation.</p>
+<p><code>mt_evnt_key_state</code> samples the visible keys without consuming queued AES results. If it returns <code>EAGAIN</code>, drain AES events before retrying. Use <code>mt_evnt_key_global</code> to register an exact chord on the AES context’s reader. Commit a shortcut action on genuine release and discard provisional actions on cancellation.</p>
+<h3 id="keyboard-device" class="prm-section-heading">Physical keyboard descriptor</h3>
+<p>After creating a CUIS session, open <code>V:/dev/kbd</code> read-only. Before I/O, <code>KBD_BIND_SESSION</code> can bind the descriptor to another session owned by the process. Each open has its own queue and belongs to the opening process. Use one reader per open file description.</p>
+<p>Read multiples of 32 bytes. Each <code>KBD_STATE</code> record has a flag byte and a bitmap. Physical identity <var>k</var> maps to bit <var>8+k</var>, least-significant bit first within each byte. Bytes 1–16 store Atari physical scancodes and bytes 17–31 store native extensions. Track ordinary and global state separately.</p>
+<p>Flag <code>0</code> is ordinary state, <code>1</code> is global state, <code>2</code> cancels ordinary state and <code>3</code> cancels global state. A focus transfer cancels the old context after queued records. Keys held at the transfer stay excluded from the new context until released and pressed again.</p>
+<p>A nonblocking empty read returns <code>EAGAIN</code>. After retirement, pending records can be drained before EOF and hangup. On overflow, acknowledge <code>POLLERR</code> by reading <code>EOVERFLOW</code> and invalidate both cached states. The next four records cancel ordinary and global state, then supply ordinary and global snapshots. Use these snapshots to restore state without generating a press.</p>
+<p>Use <code>KBD_GET_CAPS</code> for the lock state captured with the most recently read ordinary snapshot. For direct global shortcuts, <code>KBD_REGISTER_GLOBAL</code> and <code>KBD_UNREGISTER_GLOBAL</code> take a <code>KBD_STATE</code> with its flags byte clear. Under the default policy, a chord needs Ctrl or Meta and a nonmodifier. The descriptor supports up to eight exact chords.</p>
 </template>
